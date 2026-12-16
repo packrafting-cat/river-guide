@@ -347,7 +347,7 @@ async function select(id, { fly = true } = {}) {
   selectionLayer.clearLayers();
   L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
   if (s.e) {
-    L.polyline([s.p, s.e], { color: '#ffd400', weight: 2, opacity: 0.7, dashArray: '6 6' }).addTo(selectionLayer);
+    L.polyline([s.p, s.e], { color: '#ffd400', weight: 4, opacity: 0.9, dashArray: '10 8' }).addTo(selectionLayer);
     L.circleMarker(s.e, { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
       .bindTooltip('Fin del tramo').addTo(selectionLayer);
   }

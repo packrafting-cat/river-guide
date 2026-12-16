@@ -25,7 +25,7 @@ if (el && window.L && data.start) {
     pts.push(data.end);
     L.circleMarker(data.end, { radius: 7, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
       .bindTooltip('Fin (desembarque)').addTo(map);
-    L.polyline([data.start, data.end], { color: '#0b2230', weight: 2, opacity: 0.5, dashArray: '6 6' }).addTo(map);
+    L.polyline([data.start, data.end], { color: '#0b2230', weight: 4, opacity: 0.75, dashArray: '10 8' }).addTo(map);
   }
   if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
   else map.setView(data.start, 12);
