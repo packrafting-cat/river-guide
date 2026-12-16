@@ -179,7 +179,11 @@ async function overpass(bbox) {
         if (remark && /runtime error|timed out|rate_limited/i.test(remark)) { errs.push(`${new URL(url).host}: ${remark.trim().slice(0, 60)}`); await sleep(15000); continue; }
         return xmlToJson(t);
       }
-      errs.push(`${new URL(url).host}: ${r.status} ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)}`);
+      // Página de error de Overpass (HTML «OSM3S Response» con estado 200): se extrae el motivo.
+      const why = (t.match(/<strong[^>]*>\s*Error\s*<\/strong>:?\s*([^<]+)/i) || [])[1]
+        || t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/^.*?openstreetmap\.org[^.]*\.?/i, '').trim();
+      errs.push(`${new URL(url).host}: ${r.status} ${why.slice(0, 110)}`);
+      if (/rate_limited|Too many|timed out|timeout/i.test(why)) { await sleep(20000); continue; }
       await sleep(r.status === 429 || r.status === 504 ? 20000 : 3000);
     } catch (err) { errs.push(`${new URL(url).host}: ${err.name === 'TimeoutError' ? 'timeout' : err.message}`); }
   }
