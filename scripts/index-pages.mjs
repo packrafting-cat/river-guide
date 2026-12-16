@@ -22,6 +22,9 @@ function gradeColor(gmax) {
   if (gmax === 4) return '#e0671f';
   return '#1b1b1b';
 }
+// Imagen destacada propia (no el logo ni la miniatura de relleno).
+const PLACEHOLDER_IMG = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl/;
+const hasImg = (s) => !!s.image && !PLACEHOLDER_IMG.test(s.image);
 const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
   : s.blogState === 'draft' ? '<span class="bm draft" title="Artículo en construcción">en construcción</span>' : '';
@@ -75,6 +78,13 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
           <option value="val">Mejor valorados</option>
         </select>
       </label>
+      <label>Imagen destacada
+        <select id="idx-img">
+          <option value="">Todas</option>
+          <option value="1">Con imagen</option>
+          <option value="0">Sin imagen (logo o nada)</option>
+        </select>
+      </label>
       <label>Agrupar por
         <select id="idx-group">
           <option value="letra">Inicial del río</option>
@@ -114,7 +124,7 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
+        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {

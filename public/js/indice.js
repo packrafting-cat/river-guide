@@ -117,17 +117,19 @@ function setParam(k, v) {
 
 function apply() {
   const words = norm(input.value).split(/\s+/).filter(Boolean);
+  const img = $('#idx-img')?.value ?? '';
   let n = 0;
   for (const el of $$('[data-q]')) {
-    const ok = words.every((w) => el.dataset.q.includes(w));
+    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img);
     el.hidden = !ok;
     if (ok) n++;
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
   for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
   if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length ? `${n} de ${total}` : total;
+  if (out) out.textContent = words.length || img !== '' ? `${n} de ${total}` : total;
   setParam('q', words.length ? input.value : '');
+  setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
 }
 
 if (sortSel && groupSel && rows.length) {
@@ -140,6 +142,13 @@ if (sortSel && groupSel && rows.length) {
 
 if (input) {
   const q = params.get('q');
-  if (q) { input.value = q; apply(); }
+  const imgSel = $('#idx-img');
+  if (imgSel) {
+    const v = params.get('imagen');
+    imgSel.value = v === 'con' ? '1' : v === 'sin' ? '0' : '';
+    imgSel.addEventListener('change', apply);
+  }
+  if (q) input.value = q;
+  if (q || imgSel?.value) apply();
   input.addEventListener('input', apply);
 }
