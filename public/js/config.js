@@ -14,8 +14,7 @@ export const CONFIG = {
     instagram: 'https://www.instagram.com/packrafting_cat/',
     youtube: 'https://www.youtube.com/@packrafting_cat',
     facebook: 'https://www.facebook.com/p/packraftingcat-61563360628362/',
-    // TODO: poner la URL del perfil de Wikiloc de Packrafting.cat
-    wikiloc: 'https://www.wikiloc.com/',
+    wikiloc: 'https://es.wikiloc.com/wikiloc/user.do?id=82727',
     github: 'https://github.com/packrafting-cat/river-guide',
   },
   // Vista inicial: Pirineo / península
