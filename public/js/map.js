@@ -317,7 +317,7 @@ function detailHtml(d) {
       <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
-      ${d.page || d.gallery?.length ? `<p class="to-page-row">${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ver la ficha completa</a>` : ''}${d.gallery?.length ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería de imágenes (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
+      ${d.page || d.gallery?.length ? `<p class="to-page-row">${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>

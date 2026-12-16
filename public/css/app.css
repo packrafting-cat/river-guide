@@ -216,3 +216,8 @@ body.detail-open .leaflet-right { right: 412px; }
 /* Botón de galería en la ficha */
 .btn.gallery-btn { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 600px) { .lb-mosaic { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 6px 16px; } .lb-grid-btn { right: 60px; } }
+
+/* Botones «Ficha completa» y «Galería» de la ficha lateral: uno al lado del otro y compactos */
+.to-page-row { display: flex; gap: 8px; margin: 4px 0 12px; }
+.to-page-row .btn { flex: 1 1 0; justify-content: center; padding: 6px 10px; min-height: 0; font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
+.to-page-row .btn svg { width: 14px; height: 14px; }
