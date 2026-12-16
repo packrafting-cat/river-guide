@@ -31,16 +31,19 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 504
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMkpQ4740Zne0fynMjfLpROomLasPk6NaJ1UoR2oVN_Ki84F8YZNC7pQZ8c5oHCq50JJkfv0wZlGs0MdGQsTj9IkP-Z9Bt7DWIElkC4UIND84LcF09Ucg0E4l2N0Z8PJ5TMc1PrYbqUhk18IWebxKiIcA=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-aguas-bravas-inflable-en-el-rio-mino",
     "wikiloc": "https://loc.wiki/t/259365587?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc",
+    "photos": "https://photos.app.goo.gl/zwRFhsPcQBNDuRxa8"
   },
   "track": null
 }

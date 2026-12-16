@@ -31,17 +31,20 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 337
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/PANO_20250927_175449.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-venetikos-grecia",
     "wikiloc": "https://loc.wiki/t/233844006?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1C07klxSUMaE0dlws0tsQKaE5FGdBLHg",
-    "rivermap": "https://rivermap.org/map/?inf=634#qKw---XwEJwyX4Qm7qwHN09XX8zV"
+    "rivermap": "https://rivermap.org/map/?inf=634#qKw---XwEJwyX4Qm7qwHN09XX8zV",
+    "photos": "https://photos.app.goo.gl/66Q3yc9zL1W2sS2R9"
   },
   "track": null
 }

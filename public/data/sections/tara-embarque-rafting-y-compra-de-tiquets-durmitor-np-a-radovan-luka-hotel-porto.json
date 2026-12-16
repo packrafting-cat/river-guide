@@ -31,18 +31,21 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 317
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/t1-rio-tara-montenegro-canon-del-tara-de-camping-kapija-kanjona-ca-a-entrada-del-parque-nacional",
     "wikiloc": "https://loc.wiki/t/230172264?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
     "rivermap": "https://rivermap.org/map/?inf=1121#qKz---XEmjRsW5-gCIsiV_NMmzHDy",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642",
+    "photos": "https://photos.app.goo.gl/xQhpxBRPgvz4NvYHA"
   },
   "track": null
 }

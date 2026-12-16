@@ -28,13 +28,17 @@
   "description": null,
   "year": 2021,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 22
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM4XrAhGd1aKG9s5nuvpP9OnFUUpSPVePtf08iJjqlcvdQ-b3JlX7cFDuW3Dws8TBOcQuop6gOVOPvklB4vHn34ZvIuY4Jdp9rVeYWMm-vGtM6RtStSkJqcv7EAqg1eygd3twgxSV3fFtrt_EFiZJcf8Q=w1600-h900-p-no-gm",
   "imageAlt": null,
-  "links": {},
+  "links": {
+    "blog": "https://blog.packrafting.cat/paddle-surf-tyulenovo-bulgaria-mar-negro",
+    "photos": "https://photos.app.goo.gl/FCWU5ZRBprYw7FrX8"
+  },
   "track": null
 }

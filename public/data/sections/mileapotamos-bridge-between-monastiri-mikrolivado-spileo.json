@@ -31,18 +31,21 @@
   "description": "Un gran río con corriente continua.Los primeros dos kilometros son muy tranquilos y sirven para calentar. El cañón es amplio lo que significa que siempre se puede portear por las orillas. Casi todo puede ser valorado des del agua con excepción de dos puntos. Al final hay 4km de aguas otra vez tranquilas de clase II. Peligros: Arboles y ramas.",
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 336
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20250928_105840.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/mileapotamos-kayak-packraft-en-grecia",
     "wikiloc": "https://loc.wiki/t/233839832?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1C07klxSUMaE0dlws0tsQKaE5FGdBLHg",
     "rivermap": "https://rivermap.org/map/?inf=619#qKy---XwAZwyEFKm7iLnh0pmCtgRG",
-    "video": "https://youtu.be/rjnU5Uv-UbQ?si=H0nPIiDWhG3y4cDo"
+    "video": "https://youtu.be/rjnU5Uv-UbQ?si=H0nPIiDWhG3y4cDo",
+    "photos": "https://photos.app.goo.gl/tRQTbPMAELDuVpTR9"
   },
   "track": null
 }

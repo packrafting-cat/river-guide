@@ -28,6 +28,7 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 265
@@ -40,13 +41,15 @@
     "max": "110cm",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-sesia-de-piode-a-scopa-kayak-boss",
     "wikiloc": "https://loc.wiki/t/230235687?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
     "rivermap": "https://rivermap.org/map/?inf=3305#qKy---XNoK2RQl7I-2PI-0pmDtgpG",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",
+    "photos": "https://photos.app.goo.gl/FjynonBmZtBGB58G8"
   },
   "track": null
 }

@@ -31,6 +31,7 @@
   "description": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 791
@@ -43,7 +44,7 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": "Logo Packrafting.cat — imagen provisional",
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p8-langeac-lavoute-chilhac-mapa-de-referencia-299648459",

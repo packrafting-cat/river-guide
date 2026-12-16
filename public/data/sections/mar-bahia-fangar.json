@@ -28,6 +28,7 @@
   "description": "Packraft i Fideua",
   "year": 2023,
   "verified": false,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 80

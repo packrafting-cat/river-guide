@@ -28,6 +28,7 @@
   "description": null,
   "year": null,
   "verified": false,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 193

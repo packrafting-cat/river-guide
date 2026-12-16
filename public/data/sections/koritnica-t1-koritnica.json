@@ -31,19 +31,22 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 103
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-koritnica-afluente-del-soca-178505718",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=561#mKx---XwmtwWROMmDafpV7Ey3owYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
-    "video": "https://youtu.be/DgSUWgFRWZ0?si=BtBhppGq1iq30meo"
+    "video": "https://youtu.be/DgSUWgFRWZ0?si=BtBhppGq1iq30meo",
+    "photos": "https://photos.app.goo.gl/y5kJhnMP5Bx4UDFf6"
   },
   "track": {
     "km": 60.59,

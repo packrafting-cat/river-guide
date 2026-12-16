@@ -28,6 +28,7 @@
   "description": "Visita a las majilloneras y el faro de Buda",
   "year": 2022,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 65

@@ -28,16 +28,19 @@
   "description": "La ruta wikiloc es mas larga de lo necesaria porque me perdi",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 178
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-kalarritikos-gorge-grecia-epirus",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/bike-i-packrafting-greece-kalarritikos-potamos-i-arachthos-173510293",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
+    "photos": "https://photos.app.goo.gl/yZW4ztHZEWRUtgGN8"
   },
   "track": null
 }

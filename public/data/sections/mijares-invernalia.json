@@ -28,17 +28,20 @@
   "description": "Conoci a Curro",
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 68
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-ro-mijares-tramo-invernalia",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-millars-mijares-tramo-invernalia-121567909",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
+    "photos": "https://photos.app.goo.gl/zqSAPMsucDXuvZdA7"
   },
   "track": null
 }

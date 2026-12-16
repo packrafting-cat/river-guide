@@ -31,6 +31,7 @@
   "description": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 785
@@ -43,7 +44,7 @@
     "max": "40",
     "units": "m³/s"
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": "Logo Packrafting.cat — imagen provisional",
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p2-saint-etienne-du-vigan-joncheres-mapa-de-referencia-299648067",

@@ -28,6 +28,7 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 168
@@ -40,15 +41,14 @@
     "max": "50",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-esera-integral-campo-puente-romanico-de-besians-perarvua-178021720",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
-    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra",
-    "photos": "https://photos.app.goo.gl/vgFXNJic6F26Mtdu5"
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra"
   },
   "track": null
 }

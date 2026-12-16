@@ -31,6 +31,7 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 107
@@ -43,13 +44,18 @@
     "max": "150",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-sprenica-1-tronovo1-180206198",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWM6YmC5EMV7Ey8mC7a",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
+    "photos": "https://photos.app.goo.gl/oNHh81zvmya8dyK98"
   },
-  "track": null
+  "track": {
+    "km": 5.02,
+    "matched": true
+  }
 }

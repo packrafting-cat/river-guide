@@ -31,6 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 502
@@ -43,13 +44,15 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOyqNRhjjRRUk1HO6-rkt9liNQNtwzsfAIUHSHvnXz7tzBbQPMLIfC2OdQ8y3uI3tsLZ0H2wI4MGh1PAFfWpfQ5VeFWOOicqqN0wAoRO4EL45ezT5BHKFcp5WuOEGG6fZur9jjoGlId3R_pRgKBAwE8Vw=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-cabe",
     "wikiloc": "https://loc.wiki/t/257976980?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Vzt_74tEXp1ipmVP3NGz8DL39sc8BfQ",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabe",
-    "video": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f"
+    "video": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f",
+    "photos": "https://photos.app.goo.gl/sHjm9Y3M8to5HPvFA"
   },
   "track": null
 }

@@ -55,6 +55,13 @@
   "matched": false,
   "at": "2026-12-16T10:37:09.328Z"
  },
+ "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": {
+  "key": "f492d6a0e282",
+  "status": "ok",
+  "km": 7.3,
+  "matched": true,
+  "at": "2026-12-16T11:31:45.173Z"
+ },
  "koritnica-t1-fort-kluze-to-soca": {
   "key": "2c3d541d42fd",
   "status": "ok",
@@ -166,6 +173,34 @@
   "km": 1.79,
   "matched": true,
   "at": "2026-12-16T10:32:51.739Z"
+ },
+ "soca-t2-sprenica-1-tronovo-1-2": {
+  "key": "31bb04c0ab30",
+  "status": "ok",
+  "km": 5.02,
+  "matched": true,
+  "at": "2026-12-16T11:28:51.959Z"
+ },
+ "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
+  "key": "fbbebf73c3fb",
+  "status": "ok",
+  "km": 8.33,
+  "matched": true,
+  "at": "2026-12-16T11:28:11.455Z"
+ },
+ "soca-t3-slalom-section-tronovo1-tronov2": {
+  "key": "fb605dad1d8e",
+  "status": "ok",
+  "km": 0.13,
+  "matched": true,
+  "at": "2026-12-16T11:29:34.596Z"
+ },
+ "soca-t6-kobarid-tolmin": {
+  "key": "5e8b8305adbe",
+  "status": "ok",
+  "km": 13.78,
+  "matched": true,
+  "at": "2026-12-16T11:30:22.207Z"
  },
  "tarn-les-vignes-le-rozier": {
   "key": "5ba15940e5d3",

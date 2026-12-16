@@ -28,6 +28,7 @@
   "description": "final despues del puente de metal. Playa de piedras. SAlida en Murillot",
   "year": 2022,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 33
@@ -40,13 +41,15 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/bikerafting-rio-gallego",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-rio-gallego-murillo-de-gallego-puente-de-santa-eulalia-de-gallego-121608965",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/8z1AKCy5NwBaiQSi6"
   },
   "track": null
 }

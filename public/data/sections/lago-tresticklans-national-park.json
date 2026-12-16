@@ -15,9 +15,9 @@
   "end": null,
   "km": 15,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "lake",
   "craft": "packraft-at",
@@ -28,6 +28,7 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 110

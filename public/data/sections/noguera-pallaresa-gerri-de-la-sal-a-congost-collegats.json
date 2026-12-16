@@ -28,6 +28,7 @@
   "description": "Rio Noguera Pallaresa",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 76
@@ -40,14 +41,16 @@
     "max": "200",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNc9GkwzC6FxynVdVMOfBqomjfmDEgkKKnI6L_q5JflMoMYPQF150lSxxpZD8QoNdPS7S9eBtn9_MxB9aaH5a2NWS4ZiCvAD3pi07WtmKwBYHDxIRA9OUg7PS7ciMn7ccdToLPqmlArbxQhWHdwuBF8yQ=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrat-en-el-congost-de-collegats-de-sort-a-la-font-de-la-figuereta",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-kayak-llavorsi-pont-de-gulleri-santuari-darbolo-monestir-de-santa-maria-de-gerri-ortone-146116606",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/LpXEnt56dZMXTZoK6"
   },
   "track": null
 }

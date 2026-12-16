@@ -31,6 +31,7 @@
   "description": "Gorges del Gardon",
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 259

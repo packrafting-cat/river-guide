@@ -18,9 +18,9 @@
   ],
   "km": 9,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "lake",
   "craft": "packraft-at",
@@ -31,6 +31,7 @@
   "description": "Visitar el pueblo abandonado. Soledad total",
   "year": 2023,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 82

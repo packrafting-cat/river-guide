@@ -31,17 +31,20 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 311
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mreznica-croacia",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/upper-mrzenica-waterfall-section-229999930",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1i2zpESyHZMczGxa9LTfdxFf7jHrjBg4",
-    "rivermap": "https://rivermap.org/map/?inf=1498"
+    "rivermap": "https://rivermap.org/map/?inf=1498",
+    "photos": "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9"
   },
   "track": null
 }

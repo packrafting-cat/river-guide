@@ -31,6 +31,7 @@
   "description": "Descenso por las gargantas del Rioni desde el Sharaula hasta Adventure Camping: aproximadamente 6,0 km medidos sobre cartografía.",
   "year": 2026,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 740

@@ -31,6 +31,7 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 271
@@ -43,14 +44,16 @@
     "max": "100",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/alpine-sprint-tramo-estrella-kayak-aguas-bravas-del-ro-sesia-valsesia-kayak-tour-y-un-packraft-2025",
     "wikiloc": "https://loc.wiki/t/237930088?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
     "rivermap": "https://rivermap.org/map/?inf=225#qKu---XhHnA8gjeV0hJX-xZhAOhS",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:846",
-    "video": "https://youtu.be/Q_FpuyjjCuI?si=BzmjA3tCYqdSAwk2"
+    "video": "https://youtu.be/Q_FpuyjjCuI?si=BzmjA3tCYqdSAwk2",
+    "photos": "https://photos.app.goo.gl/T6gzQcrgemPLVaEc6"
   },
   "track": null
 }

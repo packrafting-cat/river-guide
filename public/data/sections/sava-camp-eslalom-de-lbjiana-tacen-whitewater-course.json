@@ -28,6 +28,7 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 287
@@ -40,11 +41,13 @@
     "max": "120",
     "units": null
   },
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20250626_170301_1.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-tacen-whitewater-course-rio-sava-eslovenia",
     "wikiloc": "https://loc.wiki/t/230215652?wa=sc",
-    "rivermap": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
+    "rivermap": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6",
+    "photos": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
   },
   "track": null
 }

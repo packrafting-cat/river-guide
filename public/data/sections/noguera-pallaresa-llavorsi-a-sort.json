@@ -31,6 +31,7 @@
   "description": "Packrafting en el río Noguera Pallaresa. Packraft en el tramo clásico del pirineo.",
   "year": 2025,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 330
@@ -43,15 +44,17 @@
     "max": "200",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNw7xCXgqMESuwMYxreSxTOXf7u0tH-R_ej_qVXIE4lhe5c7oFpu1Ul675qUBRoNd3gh5ulbXfNgKO5A07b4iXD_xYo1NFGIWyoiwPWNGKzpOOmFCtNtEnYuqOQxqAk8mbF4bUQzciLpr9FE2yQL7l0OQ=w1600-h900-p-no-gm",
   "imageAlt": "Ivan en la Lavadora",
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://loc.wiki/t/179386736?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=1569#mKu---XFejRq4B1fmWvH-tZgGvrq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
-    "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e"
+    "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
+    "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA"
   },
   "track": null
 }

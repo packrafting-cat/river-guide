@@ -31,17 +31,20 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 310
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mreznica-croacia",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/lower-mrzenica-standard-section-packraft-en-croacia-de-roknici-a-keici-clase-i-multiples-cascada-de-229990248",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1i2zpESyHZMczGxa9LTfdxFf7jHrjBg4",
-    "rivermap": "https://rivermap.org/map/?inf=1499"
+    "rivermap": "https://rivermap.org/map/?inf=1499",
+    "photos": "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8"
   },
   "track": null
 }

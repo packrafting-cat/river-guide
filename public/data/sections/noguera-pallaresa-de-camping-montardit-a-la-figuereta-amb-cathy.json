@@ -31,6 +31,7 @@
   "description": "Packrafting en el río Noguera Pallaresa. Packraft en el tramo clásico del pirineo.",
   "year": 2026,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 704

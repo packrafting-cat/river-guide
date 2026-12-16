@@ -31,18 +31,21 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 268
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/kayak-y-packraft-en-el-rio-egua-valsesia-govin-kayak-tour-2025-fiume-egua-fiume-egua-el-clsico-de-aguas-bravas-del-piemonte-italiano",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-packraft-en-el-rio-egua-govin-kayak-val-sesia-tour-218227139",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1iH-tX1aQJEATQ63uYxHsO6a5TQwpIu0",
     "rivermap": "https://rivermap.org/map/?inf=240#qKu---XhWnA9jNiV0Gt--tZhEfEK",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Egua/parcours:2053"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Egua/parcours:2053",
+    "photos": "https://photos.app.goo.gl/Rxj4pesWr9oDThv69"
   },
   "track": null
 }

@@ -31,18 +31,21 @@
   "description": "Blog de mekong",
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 84
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-la-severaisse-el-pequeno-himalaya-en-los-alpes",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-severaisse-ruta-rio-caminata-mekong-packraft-festival-2023-y-2024-178388070",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/severaisse/parcours:1149",
-    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9"
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+    "photos": "https://photos.app.goo.gl/kpZE6P4pvF6SCsjN6"
   },
   "track": {
     "km": 0.22,

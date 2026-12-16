@@ -28,6 +28,7 @@
   "description": "Bajada realizada con Luis, Ivan, Davi,Sergi y Jaycee de Govin Kayak Galicia.",
   "year": 2025,
   "verified": false,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 237

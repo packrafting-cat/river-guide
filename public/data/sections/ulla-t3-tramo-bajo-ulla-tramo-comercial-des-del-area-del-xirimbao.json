@@ -31,6 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 505
@@ -43,12 +44,14 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-ulla-mitico",
     "wikiloc": "https://loc.wiki/t/259131555?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oe4CnQ2lBbw6MSYejNXStHX7UKATB18",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Ulla/parcours:3143"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Ulla/parcours:3143",
+    "photos": "https://photos.app.goo.gl/v82VTzZZVcAoiiBN7"
   },
   "track": null
 }

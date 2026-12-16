@@ -31,6 +31,7 @@
   "description": "Wikiloc Voxnan 2",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 124
@@ -43,13 +44,15 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-suecia-rio-voxnan-packrafting-en-un-rio-de-65-rapidos",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-bike-rafting-voxnan-river-de-rullbo-a-camp-vinstrommen-180375448",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
-    "video": "https://www.google.com/maps/d/u/0/viewer?mid=14wnonos74M9eI0_ClyOfVe7_BT8&hl=sv&ll=61.58949160847136%2C15.148902000000007&z=10"
+    "video": "https://www.google.com/maps/d/u/0/viewer?mid=14wnonos74M9eI0_ClyOfVe7_BT8&hl=sv&ll=61.58949160847136%2C15.148902000000007&z=10",
+    "photos": "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8"
   },
   "track": null
 }

@@ -15,9 +15,9 @@
   "end": null,
   "km": 3,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "lake",
   "craft": "packraft-at",
@@ -28,15 +28,18 @@
   "description": "Pacraft En familia con los niños",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 43
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-aigues-tranquiles-loch-lomond-en-familia-rowardennan-179281983"
+    "blog": "https://blog.packrafting.cat/loch-lommond-packraft-familiar-en-escocia",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-aigues-tranquiles-loch-lomond-en-familia-rowardennan-179281983",
+    "photos": "https://photos.app.goo.gl/zRvGiLKrrW8D3Bwz9"
   },
   "track": null
 }

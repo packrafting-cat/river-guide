@@ -31,15 +31,18 @@
   "description": "No se ni si se puede realizar, és parque nacional pero que sitio más bonito para hacer packraft",
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 114
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996"
+    "blog": "https://blog.packrafting.cat/canon-abisko-national-park-suecia-packraft-e-inicio-del-tramo-del-camino-del-rei-kungsleden-suecia",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996",
+    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
   },
   "track": null
 }

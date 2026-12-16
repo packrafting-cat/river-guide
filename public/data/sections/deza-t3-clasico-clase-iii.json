@@ -31,6 +31,7 @@
   "description": "Bajada realizada con Luis, Ivan y Sergi hecho a primera vista en solitario sin guias",
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 231

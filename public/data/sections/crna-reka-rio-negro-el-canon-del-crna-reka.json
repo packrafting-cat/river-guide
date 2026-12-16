@@ -28,16 +28,19 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 335
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20250927_121930.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-crna-reka-black-river--macedonia-del-norte-macedonia-del-norte",
     "wikiloc": "https://loc.wiki/t/232431409?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs",
+    "photos": "https://photos.app.goo.gl/32z6qoPidzyAhewv8"
   },
   "track": null
 }

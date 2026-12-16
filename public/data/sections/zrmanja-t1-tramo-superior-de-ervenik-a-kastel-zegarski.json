@@ -31,16 +31,19 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 358
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-zrmanja-zadar-croacia",
     "wikiloc": "https://loc.wiki/t/237575549?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1g-R05q0CfARjAG5VG-ckRZSMxKKAt6o"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1g-R05q0CfARjAG5VG-ckRZSMxKKAt6o",
+    "photos": "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8"
   },
   "track": null
 }

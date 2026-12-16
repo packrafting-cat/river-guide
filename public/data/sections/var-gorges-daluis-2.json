@@ -31,6 +31,7 @@
   "description": "Vuelta en bici",
   "year": 2026,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 536

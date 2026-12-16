@@ -31,6 +31,7 @@
   "description": null,
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 148
@@ -43,14 +44,16 @@
     "max": "450",
     "units": null
   },
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20231119_135825.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nive-o-errobi-pais-vasco-frances",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-ascarat-paso-de-roland-campo-slalom-178909867",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",
     "rivermap": "https://rivermap.org/map/?inf=5037#mKx---XUDAA1OUWHvsT-p7_y6r3ma",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
-    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw"
+    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw",
+    "photos": "https://photos.app.goo.gl/3aTGCsgn5c3MxkJb7"
   },
   "track": null
 }

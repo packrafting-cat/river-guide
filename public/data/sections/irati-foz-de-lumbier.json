@@ -31,6 +31,7 @@
   "description": "Se trata de un interesante cañón excavado por el río Irati en la roca caliza de las proximidades de la Sierra de Leyre. Tiene algo más de 1 km de longitud, transcurriendo entre paredes casi verticales de 150 a 400 m de altura.",
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 146
@@ -43,14 +44,16 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/foz-de-lumbier-rio-irati-desfilando-en-packraft-entre-paredes-verticales",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/pacrafting-rio-irati-lumbier-foz-de-lumbier-puente-del-diablo-liedena-179439878",
     "rivermap": "https://rivermap.org/map/?inf=1572#mKx---XFeHRxZPQgmsQih0pl7AFYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/iraty/parcours:2855",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
-    "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou"
+    "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou",
+    "photos": "https://photos.app.goo.gl/e2Ybq8La5g653JT57"
   },
   "track": null
 }

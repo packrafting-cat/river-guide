@@ -28,6 +28,7 @@
   "description": "Creo que solo se puede realizar este dia del meeting",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 62

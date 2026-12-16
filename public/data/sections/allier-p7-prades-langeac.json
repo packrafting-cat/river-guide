@@ -31,6 +31,7 @@
   "description": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 790
@@ -43,7 +44,7 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": "Logo Packrafting.cat — imagen provisional",
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p7-prades-langeac-mapa-de-referencia-299648449",

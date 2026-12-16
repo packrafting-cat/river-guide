@@ -31,6 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 503
@@ -43,11 +44,13 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOF8n5UbYi6T3V7qCxlo94EzuK8tjb0_1opXQNurVW2jR3mRedF5TSibGyoNKx2xQr88ZY1tt25Y8xBOlrW10a8oTL7u3dnoLRSgO68dmCS6THgKNl4iPNnKjMhUQE_pFWZZm2RLzJh1GnqDrYz5OAQ8w=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sil-canon-del-rio-sil",
     "wikiloc": "https://loc.wiki/t/259370597?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zoy2XUzwOVvMSePQRhKmFC3Dgrn-6gw"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zoy2XUzwOVvMSePQRhKmFC3Dgrn-6gw",
+    "photos": "https://photos.app.goo.gl/Kzx7ujHLHRZgW85L8"
   },
   "track": null
 }

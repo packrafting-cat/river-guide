@@ -31,6 +31,7 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 375
@@ -43,13 +44,15 @@
     "max": "40",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-verdon-grand-canyon-europeo",
     "wikiloc": "https://loc.wiki/t/213189313?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
     "rivermap": "https://rivermap.org/map/?inf=399#qKv---XphMTo6Ywx4tbv-P6Jlvj1",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907",
+    "photos": "https://photos.app.goo.gl/BGb5TbzX7ETdaiRP6"
   },
   "track": null
 }

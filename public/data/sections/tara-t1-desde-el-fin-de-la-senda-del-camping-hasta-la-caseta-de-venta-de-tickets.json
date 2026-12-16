@@ -31,17 +31,20 @@
   "description": "https://lavidaessilbar.blogspot.com/2024/07/packraft-en-el-rio-tara-montenegro.html",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 189
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/t1-rio-tara-montenegro-canon-del-tara-de-camping-kapija-kanjona-ca-a-entrada-del-parque-nacional",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-river-tara-donja-dobrilovina-scepan-polje-tramos-t1-t2-y-t3-178565740",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA",
+    "photos": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6"
   },
   "track": null
 }

@@ -31,6 +31,7 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 352
@@ -43,9 +44,10 @@
     "max": "90",
     "units": "cm"
   },
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-bregava-bosnia-herzegovina",
     "wikiloc": "https://loc.wiki/t/263698106?wa=sc",
     "rivermap": "https://rivermap.org/map/?inf=5170"
   },

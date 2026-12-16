@@ -28,6 +28,7 @@
   "description": "Ruta larga pero que permite llegar des de la iglesia de Sau y su parking a ver los saltos de agua del miradors del Ter",
   "year": 2021,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 19

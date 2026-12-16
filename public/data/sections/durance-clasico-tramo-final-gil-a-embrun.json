@@ -28,6 +28,7 @@
   "description": "El único paso de IV és la Rabioux i és porteable",
   "year": 2024,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 170

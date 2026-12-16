@@ -31,6 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 423
@@ -43,11 +44,13 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/dia-7-tramo-t5-grand-canyon-de-nankoweap-a-tanner-camp-little-colorado-river-marble-canyon",
     "wikiloc": "https://loc.wiki/t/242802120?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1arX9aQWWlLUv5pzmm7nIDKV-eUyXL84"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1arX9aQWWlLUv5pzmm7nIDKV-eUyXL84",
+    "photos": "https://photos.app.goo.gl/rWRUutnTj73djJNf6"
   },
   "track": null
 }

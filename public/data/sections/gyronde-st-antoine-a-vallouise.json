@@ -31,12 +31,13 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 582
   },
   "flow": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": null,
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde"

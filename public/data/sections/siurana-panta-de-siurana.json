@@ -28,13 +28,17 @@
   "description": null,
   "year": 2014,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 4
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
-  "links": {},
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-al-embassament-de-siurana",
+    "photos": "https://photos.app.goo.gl/amxmr2GpLuMLrxAx5"
+  },
   "track": null
 }

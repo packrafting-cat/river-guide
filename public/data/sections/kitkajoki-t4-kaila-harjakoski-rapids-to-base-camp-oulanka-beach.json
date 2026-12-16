@@ -28,6 +28,7 @@
   "description": "Bonito entorno",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 121

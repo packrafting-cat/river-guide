@@ -28,16 +28,19 @@
   "description": "Vistas del imponente puente romana y acueducto del Pnt Du Gard des del río Gardon",
   "year": 2021,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 16
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/size/w1000/2025/09/IMG_20210812_113810.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-pont-du-gard",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-pont-du-gard-collias-pont-du-gard-lafoux-182869709",
-    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon"
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon",
+    "photos": "https://photos.app.goo.gl/5JkPgunZGguevV2k8"
   },
   "track": null
 }

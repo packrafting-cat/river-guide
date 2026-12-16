@@ -28,16 +28,19 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 174
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-eslalon-vinon-sur-verdon",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-campo-eslalom-vinon-sur-verdon-178695398",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon",
+    "photos": "https://photos.app.goo.gl/mzBie5zHrJAW57228"
   },
   "track": null
 }

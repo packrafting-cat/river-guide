@@ -31,16 +31,19 @@
   "description": null,
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 123
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMqlFOT-ty9NtUb7M1SCrn9lMynrnqQ6W5KX-u3U7zzQEfAN-OxNWMozN4HOEbf60KDa-1pc-_mRuSilXDzYC-0zTtoHc20hIewzFpQxu0AaeI1x3nQ1H0tTeYGFF8t6c9U0FxYKli4yXLYU2rU_gK1pw=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-oulanka-national-park-finlandia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/integral-packrafting-expedition-oulanka-nnal-park-rio-koutajoki-savinajoki-oulankajoki-kitkajoki-y-179169798",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
+    "photos": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
   },
   "track": null
 }

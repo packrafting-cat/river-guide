@@ -31,6 +31,7 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 467
@@ -43,12 +44,14 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-cinca",
     "wikiloc": "https://loc.wiki/t/213454409?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
+    "photos": "https://photos.app.goo.gl/t5tXjU5P87aZUC8EA"
   },
   "track": null
 }

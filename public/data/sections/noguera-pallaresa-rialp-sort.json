@@ -28,6 +28,7 @@
   "description": null,
   "year": null,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 194
@@ -40,14 +41,16 @@
     "max": "200",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-noguera-pallaresa-rialp-sort-178801007",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=5018#mKx---XUC1A1noVrxh4jp7Ey1_HAa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/XTTGTf1z1LbU3Ku77"
   },
   "track": null
 }

@@ -31,6 +31,7 @@
   "description": null,
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 108
@@ -45,5 +46,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1497",
     "photos": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
   },
-  "track": null
+  "track": {
+    "km": 0.13,
+    "matched": true
+  }
 }

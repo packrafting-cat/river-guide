@@ -28,6 +28,7 @@
   "description": "Bonito valle muy boscoso. HAcer scouting en la zona de las cañas",
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 150

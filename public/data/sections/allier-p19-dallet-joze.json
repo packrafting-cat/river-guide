@@ -31,6 +31,7 @@
   "description": "Umbral Les Madeleines, olas de Pont-du-Château y Joze; riesgo de árboles y recirculaciones.",
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 796
@@ -43,13 +44,12 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": "Logo Packrafting.cat — imagen provisional",
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p19-dallet-joze-mapa-de-referencia-299648592",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "photos": "https://photos.app.goo.gl/gD8KSMbLwRXgURTP9"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
   },
   "track": null
 }

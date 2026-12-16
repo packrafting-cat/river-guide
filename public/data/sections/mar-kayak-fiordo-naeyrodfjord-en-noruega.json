@@ -18,9 +18,9 @@
   ],
   "km": 5,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "sea",
   "craft": "packraft-at",
@@ -31,15 +31,18 @@
   "description": "Realizado muy tarde y no tuve tiempo de ir muy lejos, buen sitio para pasar unos dias de kayak",
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 113
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-inflable-camping-bakka-naeyrodfjord-fiordo-179343941"
+    "blog": "https://blog.packrafting.cat/kayak-en-los-fiordos-noruegos-naeyrodfjord",
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-inflable-camping-bakka-naeyrodfjord-fiordo-179343941",
+    "photos": "https://photos.app.goo.gl/AWzrdNqgkg4XxxnE9"
   },
   "track": null
 }

@@ -31,18 +31,21 @@
   "description": null,
   "year": 2025,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 328
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/10/IMG_20240606_205656.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/el-esera-en-packraft",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-esera-integral-campo-puente-romanico-de-besians-perarvua-178021720",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "photos": "https://photos.app.goo.gl/XVkmaS64wH1KeqNk6"
   },
   "track": null
 }

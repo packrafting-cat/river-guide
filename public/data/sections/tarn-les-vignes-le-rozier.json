@@ -31,6 +31,7 @@
   "description": "Una de las rutas fàciles y clasicas imprescindibles",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 61

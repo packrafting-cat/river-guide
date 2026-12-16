@@ -31,6 +31,7 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 102
@@ -43,13 +44,15 @@
     "max": "30",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-upper-soca-section-prima-gola-bunker-run-lepena-zmuklica-180025381",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584",
+    "photos": "https://photos.app.goo.gl/xvQLHJR87TZqFrpu6"
   },
   "track": {
     "km": 5.1,

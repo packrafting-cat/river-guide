@@ -18,9 +18,9 @@
   ],
   "km": 17.7,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
   "craft": "packraft-at",
@@ -31,17 +31,20 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 350
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/aoos-vjosa-descendiendo-el-ultimo-rio-salvaje-de-europa",
     "wikiloc": "https://loc.wiki/t/237207286?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS",
+    "photos": "https://photos.app.goo.gl/Y9rBHeBZNy2GFzQv9"
   },
   "track": null
 }

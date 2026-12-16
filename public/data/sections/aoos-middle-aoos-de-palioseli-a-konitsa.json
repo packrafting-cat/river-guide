@@ -31,6 +31,7 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 339
@@ -43,13 +44,15 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft--kayak-en-el-rio-aoos-grecia",
     "wikiloc": "https://loc.wiki/t/234019797?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1LBp06TJF6hQr5jOKmBtfIQ8Qo-GZ7MI",
     "rivermap": "https://rivermap.org/map/?inf=605#qKy---XwxtwyErcm65hc-0FmBb6Ba",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690",
+    "photos": "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97"
   },
   "track": null
 }

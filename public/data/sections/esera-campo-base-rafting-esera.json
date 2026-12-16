@@ -28,6 +28,7 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 97
@@ -40,14 +41,16 @@
     "max": "50",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-esera-tramo-de-campo-a-silla",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-esera-de-campo-santa-liestra-y-san-quilez-180342131",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563#mKt---XFdzRqRA-e_Z7l_NMndI7G",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/ZBxThHhPHxKTvUJu6"
   },
   "track": null
 }

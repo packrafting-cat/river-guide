@@ -28,17 +28,20 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 166
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-marruecos-sources-del-oum-er-ribia",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-tramo-1-sources-oum-er-ribia-des-de-tramo-clase-iv-v-sources-confluencia-rio-a-puente-178652668",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia",
-    "video": "https://youtu.be/cuR4DhWFEYk?si=5vxGt10t44Ttpsej"
+    "video": "https://youtu.be/cuR4DhWFEYk?si=5vxGt10t44Ttpsej",
+    "photos": "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
   },
   "track": null
 }

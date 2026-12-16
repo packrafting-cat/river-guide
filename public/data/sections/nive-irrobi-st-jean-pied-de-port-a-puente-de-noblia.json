@@ -28,6 +28,7 @@
   "description": "Dos pasos de clase III-IV muy interesantes el rapido Arrondaya y el paso de Roland. Al final hay un campo de Eslalom muy entretenido y interesante para practicar",
   "year": 2023,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 147
@@ -40,14 +41,16 @@
     "max": "450",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nive-o-errobi-pais-vasco-frances",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-ascarat-paso-de-roland-campo-slalom-178909867",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",
     "rivermap": "https://rivermap.org/map/?inf=5040#lat=43.27770&lng=-1.35526&styled=1&zoom=13.25340&topic=geo",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
-    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw"
+    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw",
+    "photos": "https://photos.app.goo.gl/fxijvComYH2VY3Xf9"
   },
   "track": null
 }

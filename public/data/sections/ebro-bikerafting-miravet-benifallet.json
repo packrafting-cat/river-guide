@@ -18,9 +18,9 @@
   ],
   "km": 25,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
   "craft": "packraft-at",
@@ -31,15 +31,18 @@
   "description": "Uno de los tramos más bonitos del rio Ebro",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 140
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-benifallet-pas-de-barrufemes-miravet-benifallet-180615931"
+    "blog": "https://blog.packrafting.cat/bikerafting-miravet-benifallet-pel-pas-de-barrufemes",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-benifallet-pas-de-barrufemes-miravet-benifallet-180615931",
+    "photos": "https://photos.app.goo.gl/wyJvJXY327DbSB6X9"
   },
   "track": null
 }

@@ -31,14 +31,16 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 344
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/10/IMG_20240606_205656.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-arachtos-potamos-grecia-epirus",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos/description"
   },

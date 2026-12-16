@@ -31,6 +31,7 @@
   "description": "Algunos rápidos con mucho volument me recuerdan a la Rabioux",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 112

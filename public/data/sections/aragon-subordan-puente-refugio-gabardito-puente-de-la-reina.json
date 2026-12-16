@@ -31,6 +31,7 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 226
@@ -43,14 +44,16 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/11/IMG_20250215_130254.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-subordan",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-rio-subordan-de-puente-de-gabarito-a-puente-la-reina-de-jaca-202316631",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VZR8lgP3WyuMuJwY4XCHEqiRt1eqK8I",
     "rivermap": "https://rivermap.org/map/?inf=1565#qKu---XFdPRruDhLgpRl-tZgOUBm",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Aragon_Subordan/parcours:3176",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/syiCx8dvfUHZgMdg6"
   },
   "track": null
 }

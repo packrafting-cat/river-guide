@@ -31,6 +31,7 @@
   "description": "Zona de aguia tranquilas diria que no hay ni rápidos de clase II",
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 109
@@ -45,5 +46,8 @@
     "rivermap": "https://rivermap.org/map/?inf=571",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca"
   },
-  "track": null
+  "track": {
+    "km": 13.78,
+    "matched": true
+  }
 }

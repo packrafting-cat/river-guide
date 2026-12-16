@@ -28,6 +28,7 @@
   "description": "Ir en bici i packraft hast precioso pueblo de Sourney",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 53
@@ -40,13 +41,15 @@
     "max": "150",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-rio-doubs-de-soubey--camping-tariche-frontera-suiza-francia",
     "wikiloc": "https://fr.wikiloc.com/itineraires-rafting/bikerafting-packrafting-doubs-river-soubey-a-camping-177801176",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WoqJ5CpUdQbNa86FtLy9-h-TVZ7xry8",
     "rivermap": "https://rivermap.org/map/?inf=22#mKr---WUXRAv4Sf_Qx1p7Ey2Cl3a",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs",
+    "photos": "https://photos.app.goo.gl/kVpjdvkGBMta2cdu9"
   },
   "track": null
 }

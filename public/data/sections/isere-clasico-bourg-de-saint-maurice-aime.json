@@ -28,6 +28,7 @@
   "description": "Aguas bravas con bastantes pasos de nivel IV",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 56
@@ -40,9 +41,10 @@
     "max": "60",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isere-clasico-de-bourg-de-saint-maurice-a-aime",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-val-isere-tramo-clasico-177913996",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1evVMrysd3B1A955oK_LqG1ddcZrp1QM",
     "rivermap": "https://rivermap.org/map/?inf=326#mKv---XoJgTBPv1x6Jty-P6JX3Vq",

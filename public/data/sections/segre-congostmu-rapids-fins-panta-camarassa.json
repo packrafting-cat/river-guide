@@ -28,17 +28,20 @@
   "description": "Ruta completa de dia molt completa y molt recomanable que té una mica de tot, aigües tranquiles en un entorn majestuos en el Congost del Mu, pont penjant, el salt d'aigua de Camarasa, tres ràpids senzills però molt entretinguts al Riu Noguera Palleresa i l'arribada a la platja de Camarassa i la tornada en bici per carreteres isolades i tranquiles",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 32
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-bici-y-aguas-bravas-en-el-congost-del-mu-y-el-congost-de-camarasa-rio-segre",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-congost-mu-font-de-lespadella-pont-penjant-de-camarasa-i-pont-del-pastor-des-de-alos-de-178017636",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
+    "photos": "https://photos.app.goo.gl/3pYGZLs1X7bD6KjG9"
   },
   "track": null
 }

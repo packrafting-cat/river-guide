@@ -28,6 +28,7 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 172

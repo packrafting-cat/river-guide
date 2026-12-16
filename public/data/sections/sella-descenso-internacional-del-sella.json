@@ -28,16 +28,19 @@
   "description": null,
   "year": 2003,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 3
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/descenso-internacional-del-sella-en-kayak-o-packraft",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-sella-descenso-internacional-del-sella-182504233",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sella"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sella",
+    "photos": "https://photos.app.goo.gl/7NRTrMJBqZE1RcLY7"
   },
   "track": null
 }

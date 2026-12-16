@@ -31,6 +31,7 @@
   "description": "Antiguo infranqueable de Frecenet; desprendimientos, bloques sifonantes y madera; reconocer y evaluar porteo.",
   "year": null,
   "verified": true,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 786
@@ -43,7 +44,7 @@
     "max": "40",
     "units": "m³/s"
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": null,
   "imageAlt": "Logo Packrafting.cat — imagen provisional",
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p3-joncheres-chapeauroux-mapa-de-referencia-299648243",

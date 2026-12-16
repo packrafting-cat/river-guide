@@ -28,6 +28,7 @@
   "description": "Hay la posibilidad de hacer bivouac detras de la muralla china",
   "year": 2020,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 17
@@ -40,10 +41,12 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20200824_192043.jpg",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayap-sit-on-top-finestres-la-muralla-china-181209683"
+    "blog": "https://blog.packrafting.cat/kayak-packraft-finestres-la-muralla-china-serra-del-montsec",
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayap-sit-on-top-finestres-la-muralla-china-181209683",
+    "photos": "https://photos.app.goo.gl/biXTagpEi5v8ddbH7"
   },
   "track": null
 }

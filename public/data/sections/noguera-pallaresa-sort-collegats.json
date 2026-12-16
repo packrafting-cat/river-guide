@@ -31,6 +31,7 @@
   "description": "La zona antes de Gerri de la Salt con el puente colgante de XXX i el pastís és una zona con los raìdos más complicados del tramo comercial del Noguera Pallaresa",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 134
@@ -43,9 +44,10 @@
     "max": "200",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-noguera-pallaresa-sort-pont-darcalis-pont-darbolo-parking-font-de-la-font-de-la-figuere-180591342",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=5017#mKx---XUCYA1noVrxh4jp7Ey1_HAa",

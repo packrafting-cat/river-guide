@@ -31,17 +31,20 @@
   "description": "Práctiques, curs informal Packraft aigues braves",
   "year": 2025,
   "verified": false,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 257
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-campo-eslalon-de-ponts-rio-segre",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/camp-eslalom-regates-club-nautic-mig-segre-178709145",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
+    "photos": "https://photos.app.goo.gl/G3iW7w6Jsyu6zQRZA"
   },
   "track": null
 }

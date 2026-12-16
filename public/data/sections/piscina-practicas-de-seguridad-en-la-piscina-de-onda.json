@@ -15,9 +15,9 @@
   "end": null,
   "km": 0,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
   "craft": "packraft-at",
@@ -28,13 +28,17 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 381
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/12/IMG-20251213-WA0055.jpg",
   "imageAlt": null,
-  "links": {},
+  "links": {
+    "blog": "https://blog.packrafting.cat/practicas-de-seguridad-packraft-kayak--en-la-piscina-de-onda-club-espada-millars",
+    "photos": "https://photos.app.goo.gl/8hDT81wfNZowfCDh9"
+  },
   "track": null
 }

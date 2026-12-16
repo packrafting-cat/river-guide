@@ -31,17 +31,20 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 260
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/size/w1000/2025/09/IMG_20250529_120948_718.jpg",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-le-drac-packraft-dans-le-mekong-festival-packraft",
     "wikiloc": "https://loc.wiki/t/230268411?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drac"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drac",
+    "photos": "https://photos.app.goo.gl/SKeEkynqvWyZDACd8"
   },
   "track": null
 }

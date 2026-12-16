@@ -31,17 +31,20 @@
   "description": "Buena zona para iniciarse y combinar con una visita al Congost de Collegats. En verano hay mucha afluencia de personas para bañarse",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 83
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-congost-de-camarasa-riu-segre",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-familiar-cova-de-larena-i-presa-dalos-des-de-camarasa-178494799",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
+    "photos": "https://photos.app.goo.gl/VswxYBfJztwpd4BT7"
   },
   "track": {
     "km": 0.25,

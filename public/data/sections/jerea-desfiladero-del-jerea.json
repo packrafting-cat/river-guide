@@ -28,6 +28,7 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 487
@@ -40,10 +41,12 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPyX91UeDwULntvEO2WMblckG_RV_p-B2KeSlZTFx5rChLKGy_UhYK0WCitucFayd7BxQfz6RBcRygSYH1pMTWZtA9R32DlV02NyPCfuff9sD0mwfqP-7-Vews9_Se0lFo0X-BY4t4qcQm2hFCb6R6MEg=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S6irL4MV_swKaWcYr12vD1Nk6X_tRw8"
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-jerea-burgos-las-merindades",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S6irL4MV_swKaWcYr12vD1Nk6X_tRw8",
+    "photos": "https://photos.app.goo.gl/JLPcneJfxDcgcGik9"
   },
   "track": null
 }

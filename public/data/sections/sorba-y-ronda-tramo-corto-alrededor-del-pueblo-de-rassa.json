@@ -31,18 +31,21 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 269
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-y-kayak-en-gronda-y-sorba-los-mejores-saltos-fotognicos-y-los-mejores-slides-del-govin-kayak-valsesia-kayak-tour-2025",
     "wikiloc": "https://loc.wiki/t/220138492?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1tLhZGxlLCFzbiYY7g-S7MGd4TzxbXcw",
     "rivermap": "https://rivermap.org/map/?inf=232#qKu---XhOnA7x8CV0jK8-tZhfG-5",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sorba/parcours:1076"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sorba/parcours:1076",
+    "photos": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
   },
   "track": null
 }

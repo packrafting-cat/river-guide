@@ -31,17 +31,20 @@
   "description": "Bestial Rio con volumen, trenes de Olas continuos non Stop",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 156
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-rio-deza-en-galicia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-dio-deza-bascuas-cira-164054023",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
-    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp"
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/mshWi81SvTyZAdcj9"
   },
   "track": null
 }

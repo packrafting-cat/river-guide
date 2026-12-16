@@ -31,6 +31,7 @@
   "description": "Clubs: https://www.aepallars.org/ | https://www.kayakinsort.com/",
   "year": 2023,
   "verified": false,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 133

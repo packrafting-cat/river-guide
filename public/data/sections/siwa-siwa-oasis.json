@@ -18,9 +18,9 @@
   ],
   "km": 1,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
   "craft": "packraft-at",
@@ -31,13 +31,17 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 219
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
-  "links": {},
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-lago-de-siwa-oasis-de-siwa",
+    "photos": "https://photos.app.goo.gl/vNMHTgktfeczcHYt6"
+  },
   "track": null
 }

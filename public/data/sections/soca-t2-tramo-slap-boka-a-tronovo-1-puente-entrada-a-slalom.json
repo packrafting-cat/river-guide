@@ -31,6 +31,7 @@
   "description": "Hay un tramo con buenas olas y posibles sifones díficiles de ver, evitar perder el packraft si se nada",
   "year": 2023,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 92
@@ -54,5 +55,8 @@
     "video": "https://www.youtube.com/@Packraftexplorers/search?query=soca",
     "photos": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
   },
-  "track": null
+  "track": {
+    "km": 8.33,
+    "matched": true
+  }
 }

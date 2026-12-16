@@ -31,6 +31,7 @@
   "description": "La gorga más estrecha (y potencialmente peligrosa) que he hecho",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 188

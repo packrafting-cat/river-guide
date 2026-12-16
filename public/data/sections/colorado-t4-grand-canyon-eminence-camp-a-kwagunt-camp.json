@@ -31,6 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 422
@@ -43,11 +44,13 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPWx39Jiji1qcnPT4qYy6CAOKUKjLqesoxcSRAce25pErNWqc2VYAHYv5u9GYZ2vMR-qDpefB7V1hUnyuPmdX-TwGafSIQzAN0FAsjGqhMfCOBg35gLtot6a1iMQVTz0hoA4Ci7nYCk0H8TTgbMA4zItA=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/dia-6-tramo-4-expedicion-al-gran-can-del-colorado-en-packraft-2026-de-eminence-camp-a-nankoweap-camp",
     "wikiloc": "https://loc.wiki/t/242800217?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1649G9lqa9K4Wr6mbz1h-yUvDyd32Efg"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1649G9lqa9K4Wr6mbz1h-yUvDyd32Efg",
+    "photos": "https://photos.app.goo.gl/Yms7juw3Jeav7DA58"
   },
   "track": null
 }

@@ -18,9 +18,9 @@
   ],
   "km": 28,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "sea",
   "craft": "packraft-at",
@@ -31,6 +31,7 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 111

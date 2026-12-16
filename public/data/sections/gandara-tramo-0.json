@@ -31,15 +31,18 @@
   "description": null,
   "year": null,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 472
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg"
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-gandara-y-anson",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg",
+    "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427"
   },
   "track": null
 }

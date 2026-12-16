@@ -31,6 +31,7 @@
   "description": "Pablo nos acompaña todo el fin de semana",
   "year": 2023,
   "verified": false,
+  "blogState": null,
   "source": {
     "sheet": "Rutas",
     "row": 143

@@ -28,15 +28,18 @@
   "description": "El hermano menor del congost de Montrebei, muy tranquilo y con conmovedores reflejos en el agua.",
   "year": 2020,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 18
   },
   "flow": null,
-  "image": null,
+  "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20200825_094206.jpg",
   "imageAlt": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-confost-del-fet-embasament-de-cabyelles-embarcador-de-corca-182519726"
+    "blog": "https://blog.packrafting.cat/kayak-congost-de-fet-embalse-de-canyelles-serra-del-montsec",
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-confost-del-fet-embasament-de-cabyelles-embarcador-de-corca-182519726",
+    "photos": "https://photos.app.goo.gl/UHzATQBpmfFH9qYj6"
   },
   "track": null
 }

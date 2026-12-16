@@ -28,6 +28,7 @@
   "description": null,
   "year": 2024,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 210
@@ -40,11 +41,13 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/kayak-riu-ebre-otoal-club-espada-millars-2024",
     "wikiloc": "https://es.wikiloc.com/rutas-remo/kayak-otonal-2024-club-espada-millars-garcia-pont-de-mora-debre-platja-de-miravet-pont-del-llaguter-192135007",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "photos": "https://photos.app.goo.gl/mpr24T18pfDmW4iGA"
   },
   "track": null
 }

@@ -31,6 +31,7 @@
   "description": "Cauce amplio con sectores tranquilos y rampas de agua blanca, concentradas en los meandros. Recorrido de iniciación según la guía de 2013.",
   "year": 2026,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 629

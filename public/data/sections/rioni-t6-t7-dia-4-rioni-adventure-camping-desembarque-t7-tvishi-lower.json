@@ -31,6 +31,7 @@
   "description": "Último día del Rioni: desde Adventure Camping hasta el desembarque estándar de Tvishi Lower, completando la parte restante de T6 y todo T7. Aproximadamente 19,0 km.",
   "year": 2026,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 741

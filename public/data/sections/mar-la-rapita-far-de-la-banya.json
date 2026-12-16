@@ -31,16 +31,19 @@
   "description": "Excursión que permite conocer el faro de la Banya. Antes habia una época en que se permitia caminar por la playa, ahora navegar es la única opción para llegar al faro",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 28
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/kayak-de-la-rapita-al-far-de-la-banya",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-far-de-la-punta-de-la-banya-102639063",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "photos": "https://photos.app.goo.gl/gDfQyXH3fgaPdnno6"
   },
   "track": null
 }

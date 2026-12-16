@@ -31,6 +31,7 @@
   "description": null,
   "year": 2025,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 362
@@ -43,9 +44,10 @@
     "max": "180",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNGqOmJOeWLoordWkGyzGlfQTjXElyL4UPo-JpzpHzZov6BlPYZ4aC8BBg28hg6If5bFGcLFM6ZCRmXebBrm1Weh3gXBn0gxDG-OWcaJJ1yhdYl1ky_IcxlshQfVfwSY6RjmoANlsifKfDn1NhXmDW-dA=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-lima-apeninos-italianos-aguas-bravas-en-la-toscana-italiana",
     "wikiloc": "https://loc.wiki/t/239215465?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
     "rivermap": "https://rivermap.org/map/?inf=3083#qKz---XNaS2QagXJgI5ph_NMnDFmq",

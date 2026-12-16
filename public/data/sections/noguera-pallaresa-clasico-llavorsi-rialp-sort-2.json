@@ -28,6 +28,7 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 99
@@ -40,15 +41,17 @@
     "max": "200",
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-llavorsi-pont-de-gulleri-pont-de-santa-caterina-pont-de-les-vernedes-sort-179386736",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=1569#mKt---XFejRrtbde-eqB_NMmO2XG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
-    "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_"
+    "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
+    "photos": "https://photos.app.goo.gl/A8Xd13r9ynu9WQAe7"
   },
   "track": null
 }

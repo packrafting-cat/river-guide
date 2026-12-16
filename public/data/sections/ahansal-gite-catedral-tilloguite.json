@@ -31,17 +31,20 @@
   "description": "Nos recogen el el puente de Tiloguite",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 160
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/t2-rios-ahansal-y-dunachale-de-la-gite-de-la-cathedrale-al-puente-de-tiloguite",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-ahansal-i-dunachale-gite-etape-la-cathedral-afluente-melloul-dunachale-tilouguite-178605838",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
-    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW"
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
+    "photos": "https://photos.app.goo.gl/erLx8QsNXcfavHqM6"
   },
   "track": null
 }

@@ -31,18 +31,21 @@
   "description": null,
   "year": null,
   "verified": false,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 465
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mijares-tramo-clasico-kayak-hinchable-en-el-fabuloso-tramo-cercano-a-montanejos-del-ro-mijares-estrecho-de-chillapajaros-y-el-chorro",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-tramo-clasico-el-chorro-al-estrecho-de-chillapajaros-180611495?_gl=1*10zocq5*_gcl_au*MTk5ODQ5NjkyNy4xNzE3ODU4ODI5*_ga*MTMzNTMwNTQ0NC4xNjU2NTM0Mjg0*_ga_3L0VBYJNY2*MTcyMzQ1NTI5NS40LjEuMTcyMzQ1Njc1MC41MC4xLjkxNjI4MjA2OQ..",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
+    "photos": "https://photos.app.goo.gl/SWUrmP97N1xTv2g66"
   },
   "track": null
 }

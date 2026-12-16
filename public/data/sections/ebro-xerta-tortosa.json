@@ -15,9 +15,9 @@
   "end": null,
   "km": 25,
   "duration": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
   "craft": "packraft-at",
@@ -28,16 +28,19 @@
   "description": "Tram amb més corrent de l'Ebre",
   "year": 2022,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 25
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-riu-ebre-de-xerta-a-tortosa",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/pacrafting-bikeraft-xerta-tortosa-rio-ebro-178012287",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "photos": "https://photos.app.goo.gl/7SuqrogVJ1wMs7Z67"
   },
   "track": null
 }

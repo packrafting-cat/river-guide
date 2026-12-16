@@ -31,6 +31,7 @@
   "description": "Los pro hichieron tramo superior luego de nosotros",
   "year": 2024,
   "verified": true,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 155

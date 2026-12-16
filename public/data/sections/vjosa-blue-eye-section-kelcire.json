@@ -28,18 +28,21 @@
   "description": "Tramo más bonito del Vjosa",
   "year": 2024,
   "verified": true,
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 183
   },
   "flow": null,
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-vjosa-blue-eye-section-y-cascadas-cerca-kelcire-albania",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-i-bicicleta-albania-rio-vjosa-blue-eye-section-173910647",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1noyfTxgvDGhxTE6yR7Dltujvf_iZBkY",
     "rivermap": "https://rivermap.org/map/?inf=628#qKy---XwDdwzsBIm6UB-h0pmBztSq",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS",
+    "photos": "https://photos.app.goo.gl/wvo4bouijoTQejcu6"
   },
   "track": null
 }
