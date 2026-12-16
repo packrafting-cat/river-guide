@@ -41,13 +41,31 @@ npm run dev        # http://localhost:8787
 
 ## Puesta en marcha
 
-### 1. Cuenta de servicio de Google (lectura de la hoja)
-1. En [Google Cloud Console](https://console.cloud.google.com/projectcreate) crea un proyecto (p. ej. `river-guide`).
-2. Activa la [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) y la [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com).
-3. En [Cuentas de servicio](https://console.cloud.google.com/iam-admin/serviceaccounts) crea una, y en «Claves» genera una clave JSON.
-4. Comparte la hoja con el email de la cuenta de servicio como **Lector**.
-5. En el repo: [Settings → Secrets → Actions](https://github.com/packrafting-cat/river-guide/settings/secrets/actions) → nuevo secreto `GOOGLE_SERVICE_ACCOUNT_JSON` con el contenido completo del JSON.
-6. Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions).
+### 1. Acceso a la hoja sin claves (Workload Identity Federation)
+La organización bloquea las claves de cuentas de servicio (`iam.disableServiceAccountKeyCreation`), así que GitHub Actions se identifica ante Google con OIDC:
+
+- Proyecto de Google Cloud: `river-guide-517907` (número `99458022832`).
+- Cuenta de servicio: `river-guide-sync@river-guide-517907.iam.gserviceaccount.com`, compartida como **Lector** en la hoja.
+- Pool `github` y proveedor `river-guide`, restringido al repositorio `packrafting-cat/river-guide`.
+- APIs activas: Sheets, Drive, IAM Credentials y STS.
+
+Comandos usados (Cloud Shell):
+
+```bash
+gcloud config set project river-guide-517907
+gcloud services enable sheets.googleapis.com drive.googleapis.com iamcredentials.googleapis.com sts.googleapis.com
+gcloud iam workload-identity-pools create github --location=global --display-name="GitHub Actions"
+gcloud iam workload-identity-pools providers create-oidc river-guide --location=global \
+  --workload-identity-pool=github --display-name="river-guide repo" \
+  --issuer-uri="https://token.actions.githubusercontent.com" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
+  --attribute-condition="assertion.repository=='packrafting-cat/river-guide'"
+gcloud iam service-accounts add-iam-policy-binding river-guide-sync@river-guide-517907.iam.gserviceaccount.com \
+  --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/99458022832/locations/global/workloadIdentityPools/github/attribute.repository/packrafting-cat/river-guide"
+```
+
+Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml).
 
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.

@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # necesario para identificarse ante Google sin claves
 
 concurrency:
   group: sync-data
@@ -32,9 +33,18 @@ jobs:
         with:
           node-version: 22
 
+      # Workload Identity Federation: GitHub se identifica ante Google sin ninguna clave guardada.
+      - id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/99458022832/locations/global/workloadIdentityPools/github/providers/river-guide
+          service_account: river-guide-sync@river-guide-517907.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/drive.metadata.readonly
+
       - name: Leer hoja y regenerar JSON (solo lo que cambia)
         env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           SHEET_ID: ${{ vars.SHEET_ID }}
         run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
 

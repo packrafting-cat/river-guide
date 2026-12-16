@@ -140,8 +140,10 @@ function parseCSV(text) {
 }
 
 async function googleToken() {
+  // En GitHub Actions el token llega ya hecho mediante Workload Identity Federation (sin claves).
+  if (process.env.GOOGLE_ACCESS_TOKEN) return process.env.GOOGLE_ACCESS_TOKEN;
   const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
-  if (!raw) throw new Error('Falta GOOGLE_SERVICE_ACCOUNT_JSON (o usa --csv para desarrollo).');
+  if (!raw) throw new Error('Falta GOOGLE_ACCESS_TOKEN o GOOGLE_SERVICE_ACCOUNT_JSON (o usa --csv para desarrollo).');
   const key = JSON.parse(raw);
   const now = Math.floor(Date.now() / 1000);
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
