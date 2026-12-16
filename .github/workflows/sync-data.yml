@@ -62,14 +62,14 @@ jobs:
 
       - name: Commit si hay cambios
         run: |
-          if [ -n "$(git status --porcelain public/data public/t public/feed.xml public/sitemap.xml data-cache)" ]; then
+          if [ -n "$(git status --porcelain public/data public/t public/rios public/tramos public/feed.xml public/sitemap.xml data-cache)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data public/t public/feed.xml public/sitemap.xml data-cache
+            git add public/data public/t public/rios public/tramos public/feed.xml public/sitemap.xml data-cache
             CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
             TRACKS=$(git diff --cached --name-only -- public/data/tracks | wc -l)
             git commit -m "data: sincronización con la hoja (${CHANGED} fichas, ${TRACKS} trazados)"
-            git pull --rebase -q origin main && git push
+            git pull --rebase --autostash -q origin main && git push
           else
             echo "Sin cambios en los datos."
           fi
@@ -87,5 +87,5 @@ jobs:
           if [ -n "$(git status --porcelain data-cache/notified.json)" ]; then
             git add data-cache/notified.json
             git commit -m "avisos: rutas nuevas anunciadas"
-            git pull --rebase -q && git push
+            git pull --rebase --autostash -q && git push
           fi
