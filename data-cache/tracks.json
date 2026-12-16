@@ -1,4 +1,11 @@
 {
+ "abiskojakka-abisko-canyon": {
+  "key": "4c458de0220e",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:24:22.953Z"
+ },
  "ara-broto-fiscal": {
   "key": "a0e1bbb309fa",
   "status": "fail",
@@ -83,12 +90,19 @@
   "matched": true,
   "at": "2026-12-16T10:18:08.546Z"
  },
+ "kuusinkijoki-t6-kuusinkijoki": {
+  "key": "48b37147237a",
+  "status": "ok",
+  "km": 11.93,
+  "matched": false,
+  "at": "2026-12-16T12:27:22.005Z"
+ },
  "mar-la-rapita-far-de-la-banya": {
   "key": "a41a88727e3c",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T10:12:33.441Z"
+  "tries": 2,
+  "at": "2026-12-16T12:21:44.380Z"
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
   "key": "1b23b47f279b",
@@ -103,6 +117,20 @@
   "km": 14.92,
   "matched": true,
   "at": "2026-12-16T10:22:31.780Z"
+ },
+ "oulankajoki-oulanka-integral": {
+  "key": "2d466ff177c6",
+  "status": "ok",
+  "km": 1.15,
+  "matched": true,
+  "at": "2026-12-16T12:28:43.774Z"
+ },
+ "oulankajoki-t3-lower-part-centro-visitantes-rusia": {
+  "key": "8c18d1a83fef",
+  "status": "ok",
+  "km": 0.83,
+  "matched": true,
+  "at": "2026-12-16T12:25:45.661Z"
  },
  "sava-kranjska-gora-dovje": {
   "key": "2bee120ac6db",
@@ -215,5 +243,26 @@
   "km": 7.45,
   "matched": true,
   "at": "2026-12-16T10:13:26.778Z"
+ },
+ "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
+  "key": "ca834462e83f",
+  "status": "ok",
+  "km": 20.07,
+  "matched": true,
+  "at": "2026-12-16T12:29:40.649Z"
+ },
+ "voxnan-t3-rastplats-voxbron-a-hylstrommen": {
+  "key": "e40b523f2f7f",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:32:15.675Z"
+ },
+ "voxnan-t4-hylstrommen-a-vinstrommen-10-3": {
+  "key": "2f113d7b6698",
+  "status": "ok",
+  "km": 10.25,
+  "matched": true,
+  "at": "2026-12-16T12:32:26.659Z"
  }
 }

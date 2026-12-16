@@ -54,5 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan"
   },
-  "track": null
+  "track": {
+    "km": 20.07,
+    "matched": true
+  }
 }
