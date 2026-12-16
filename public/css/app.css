@@ -121,7 +121,19 @@ a { color: var(--accent-ink); }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .disclaimer { font-size: 12px; color: var(--muted); margin-top: 20px; line-height: 1.4; }
-.share { font-size: 13px; }
+.pt-links { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 4px; }
+.pt-links a { display: inline-flex; align-items: center; gap: 3px; }
+.pt-links svg { width: 13px; height: 13px; fill: currentColor; }
+.note { font-size: 12px; color: var(--muted); }
+.share-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+.sh svg { width: 15px; height: 15px; fill: currentColor; }
+.sh:hover { border-color: var(--accent); }
+.sh-wa { background: #25d366; border-color: #25d366; color: #fff; }
+.sh-tg { background: #2aa3df; border-color: #2aa3df; color: #fff; }
+.sh-fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+.sh-x { background: #111; border-color: #111; color: #fff; }
+.sh-native { background: var(--deep); border-color: var(--deep); color: #fff; }
 .source { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
 .loading { padding: 40px 18px; color: var(--muted); }
 

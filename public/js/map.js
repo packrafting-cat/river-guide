@@ -1,5 +1,5 @@
 import { CONFIG, GRADES, KINDS, gradeColor } from './config.js';
-import { loadIndex, loadSection, matches, stars, esc } from './data.js';
+import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -247,9 +247,40 @@ const LINKS = [
 ];
 const KIND_LABEL = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 
+const gmapsPoint = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}`;
+const gmapsRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
+const ICON = {
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 00-2.4 1.2l-6.8-3.4a3 3 0 000-1.6l6.8-3.4A3 3 0 1015 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 100 3.6l6.8 3.4A3 3 0 1018 16z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 010-1.4l3.5-3.5a1 1 0 111.4 1.4L12 13.4a1 1 0 01-1.4 0zM7 17a3 3 0 010-4.2l2-2 1.4 1.4-2 2a1 1 0 001.4 1.4l2-2 1.4 1.4-2 2A3 3 0 017 17zm10-10a3 3 0 010 4.2l-2 2-1.4-1.4 2-2a1 1 0 00-1.4-1.4l-2 2-1.4-1.4 2-2A3 3 0 0117 7z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 2.9l-7 4.5-7-4.5V17h14z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z"/></svg>',
+  route: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 9-9 9-9-9zm1 6v3H9v4h2v-2h2v3l4-4z"/></svg>',
+};
+
+function pointLinks(p) {
+  return `<span class="pt-links"><a href="${gmapsPoint(p)}" target="_blank" rel="noopener" class="mini">${ICON.pin}Ver en Google Maps</a><a href="${gmapsRoute(p)}" target="_blank" rel="noopener" class="mini">${ICON.route}Cómo llegar</a></span>`;
+}
+
+function shareHtml(d) {
+  const url = CONFIG.shareUrl(d.id);
+  const text = `${d.river} · ${d.section} — The River Guide by Packrafting.cat`;
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  const nets = [
+    ['WhatsApp', `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, 'wa'],
+    ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`, 'tg'],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`, 'fb'],
+    ['X', `https://x.com/intent/post?url=${u}&text=${t}`, 'x'],
+  ];
+  return `<section class="block share-block"><h3>Compartir este tramo</h3>
+    <div class="share-row">
+      ${nets.map(([n, href, c]) => `<a class="sh sh-${c}" href="${href}" target="_blank" rel="noopener">${n}</a>`).join('')}
+      <a class="sh" href="mailto:?subject=${t}&body=${encodeURIComponent(text + '\n' + url)}">${ICON.mail}Email</a>
+      <button class="sh" type="button" data-copy="${esc(url)}">${ICON.link}<span>Copiar enlace</span></button>
+      ${navigator.share ? `<button class="sh sh-native" type="button" data-native>${ICON.share}Más (Instagram…)</button>` : ''}
+    </div></section>`;
+}
+
 function detailHtml(d) {
-  const nav = `https://www.google.com/maps/dir/?api=1&destination=${d.start[0]},${d.start[1]}`;
-  const navEnd = d.end ? `https://www.google.com/maps/dir/?api=1&destination=${d.end[0]},${d.end[1]}` : null;
   const facts = [
     d.grade && ['Dificultad', `<span class="grade" style="background:${gradeColor(d.gmax)}">${esc(d.grade)}</span>`],
     d.km && ['Distancia', `${String(d.km).replace('.', ',')} km`],
@@ -258,6 +289,7 @@ function detailHtml(d) {
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
+    d.track && ['Por el cauce', `${String(d.track.km.toFixed(1)).replace('.', ',')} km`],
     d.basin && ['Cuenca', esc(d.basin)],
   ].filter(Boolean);
   const f = d.flow;
@@ -278,8 +310,9 @@ function detailHtml(d) {
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>
-        <p><b>Inicio:</b> ${esc(d.putIn || '—')} <a href="${nav}" target="_blank" rel="noopener" class="mini">Cómo llegar ↗</a></p>
-        <p><b>Fin:</b> ${esc(d.takeOut || '—')} ${navEnd ? `<a href="${navEnd}" target="_blank" rel="noopener" class="mini">Cómo llegar ↗</a>` : ''}</p>
+        <p><b>Inicio:</b> ${esc(d.putIn || '—')} ${pointLinks(d.start)}</p>
+        <p><b>Fin:</b> ${esc(d.takeOut || '—')} ${d.end ? pointLinks(d.end) : ''}</p>
+        ${d.track ? '<p class="note">La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.</p>' : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
       ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
@@ -287,7 +320,7 @@ function detailHtml(d) {
       ${links ? `<div class="links">${links}</div>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
-      <button class="btn-link share" data-share>Copiar enlace a este tramo</button>
+      ${shareHtml(d)}
     </div>`;
 }
 
@@ -298,7 +331,7 @@ async function select(id, { fly = true } = {}) {
   selectionLayer.clearLayers();
   L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
   if (s.e) {
-    L.polyline([s.p, s.e], { color: '#ffd400', weight: 3, dashArray: '6 6' }).addTo(selectionLayer);
+    L.polyline([s.p, s.e], { color: '#ffd400', weight: 2, opacity: 0.7, dashArray: '6 6' }).addTo(selectionLayer);
     L.circleMarker(s.e, { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
       .bindTooltip('Fin del tramo').addTo(selectionLayer);
   }
@@ -319,14 +352,36 @@ async function select(id, { fly = true } = {}) {
     const d = await loadSection(id);
     if (state.selected !== id) return;
     body.innerHTML = detailHtml(d);
-    body.querySelector('[data-share]')?.addEventListener('click', async (e) => {
-      await navigator.clipboard?.writeText(location.href);
-      e.target.textContent = 'Enlace copiado ✓';
+    body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+      const b = e.currentTarget;
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch { prompt('Copia este enlace:', b.dataset.copy); }
+      b.querySelector('span').textContent = 'Enlace copiado ✓';
     });
+    body.querySelector('[data-native]')?.addEventListener('click', () => {
+      navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: CONFIG.shareUrl(d.id) }).catch(() => {});
+    });
+    if (s.tr) drawTrack(s, fly);
     panel.scrollTop = 0;
     document.title = `${d.river} · ${d.section} · The River Guide`;
   } catch (err) {
     body.innerHTML = `<p class="loading">No se pudo cargar la ficha (${esc(err.message)}).</p>`;
+  }
+}
+
+/** Dibuja el trayecto por el cauce (si la sincronización lo ha calculado). */
+async function drawTrack(s, fly) {
+  const t = await loadTrack(s.id);
+  if (!t || state.selected !== s.id) return;
+  const casing = L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false });
+  const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
+    .bindTooltip(`Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true });
+  selectionLayer.addLayer(casing); selectionLayer.addLayer(line);
+  casing.bringToBack();
+  if (fly) {
+    const mobile = window.innerWidth < 720;
+    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
+                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
+    map.flyToBounds(line.getBounds(), { ...pad, maxZoom: 14, duration: 0.6 });
   }
 }
 

@@ -31,11 +31,18 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Qué aparece en el mapa**: por defecto, los tramos con `Map = 1`. El filtro «Incluir tramos pendientes de revisar» muestra también los `Map = 0` que tienen coordenadas.
 - **ID de cada tramo**: `río-tramo` en formato slug (o la columna `id` si algún día se añade a la hoja, recomendado para que los enlaces no cambien al renombrar un tramo).
 
+## Trazados, páginas para compartir y feed
+
+- **Trazado por el cauce** (`scripts/river-tracks.mjs`): para cada tramo con inicio y fin, la sincronización descarga de OpenStreetMap (Overpass) los cursos de agua de la zona y une embarque y desembarque por el camino más corto a lo largo del río (prefiere el río con el mismo nombre que en la hoja). Se guarda en `public/data/tracks/<id>.json` con caché en `data-cache/tracks.json`: solo se recalcula si cambian las coordenadas. Máximo `TRACKS_MAX` tramos por ejecución (40 en las horarias).
+- **Páginas para compartir** (`scripts/site-pages.mjs`): `/t/<id>/` tiene las etiquetas Open Graph y Twitter de cada tramo (tarjetas en WhatsApp, Facebook, Telegram, X…) y redirige al mapa. Si el tramo está publicado se usa su imagen destacada y, si no, `img/og-default.jpg`.
+- **Feed** `feed.xml`: últimos tramos añadidos (fecha de primera aparición en `data-cache/seen.json`).
+- **Iconos**: `python3 scripts/make-icons.py` regenera el favicon, los iconos de la app y la imagen Open Graph por defecto.
+
 ## Desarrollo local
 
 ```bash
 # Con un CSV exportado de la pestaña Rutas
-node scripts/sync-sheet.mjs --csv ~/Descargas/Rutas.csv
+node scripts/sync-sheet.mjs --csv ~/Descargas/Rutas.csv          # sin trazados (añade --tracks para calcularlos)
 npm run dev        # http://localhost:8787
 ```
 
@@ -81,7 +88,9 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [x] Buscador sin acentos, filtros por país, región, dificultad, tipo, valoración y blog
 - [x] Ficha del tramo con enlaces (blog, Wikiloc, Rivermap, Eaux-Vives, Kayaking Spain…) y enlace directo `?t=<id>`
 - [x] Landing `/guia/` por regiones
-- [ ] Trazado real del río (GPX/KML de Wikiloc o Drive → GeoJSON simplificado)
+- [x] Trazado por el cauce (OpenStreetMap)
+- [x] Compartir en redes con tarjetas Open Graph, favicon e iconos de la app
+- [ ] Avisos de rutas nuevas (notificaciones push)
 - [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
 - [ ] Catalán e inglés
 - [ ] Caudales en tiempo real (Rivermap / SAIH)

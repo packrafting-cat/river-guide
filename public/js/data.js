@@ -32,6 +32,15 @@ export function matches(s, q) {
   return norm(q).split(/\s+/).filter(Boolean).every((w) => s._q.includes(w));
 }
 
+const trackCache = new Map();
+/** Trazado por el cauce (OpenStreetMap) generado en la sincronización. */
+export async function loadTrack(id) {
+  if (!trackCache.has(id)) {
+    trackCache.set(id, fetch(CONFIG.trackUrl(id)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return trackCache.get(id);
+}
+
 export const stars = (n) => (n ? '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n)) : '');
 
 export const esc = (s) =>

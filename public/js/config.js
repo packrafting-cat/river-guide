@@ -5,6 +5,8 @@ export const CONFIG = {
   logo: 'https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png',
   dataUrl: '/data/index.json',
   sectionUrl: (id) => `/data/sections/${id}.json`,
+  trackUrl: (id) => `/data/tracks/${id}.json`,
+  shareUrl: (id) => `${location.origin}/t/${id}/`,
   links: {
     web: 'https://packrafting.cat',
     blog: 'https://blog.packrafting.cat',

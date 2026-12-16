@@ -29,10 +29,15 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateTracks } from './river-tracks.mjs';
+import { buildSitePages } from './site-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
 const SECTIONS = path.join(OUT, 'sections');
+const TRACKS = path.join(OUT, 'tracks');
+const CACHE = path.join(ROOT, 'data-cache');
+const SITE = (process.env.SITE_URL || 'https://river-guide.packrafting.cat').replace(/\/$/, '');
 
 const SHEET_ID = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SHEET_RANGE = process.env.SHEET_RANGE || 'Rutas';
@@ -40,6 +45,9 @@ const SHEET_RANGE = process.env.SHEET_RANGE || 'Rutas';
 const args = process.argv.slice(2);
 const csvPath = args.includes('--csv') ? args[args.indexOf('--csv') + 1] : null;
 const force = args.includes('--force');
+// Trazados por el cauce (Overpass): activados por defecto salvo en modo --csv; --tracks / --no-tracks lo fuerzan.
+const doTracks = args.includes('--tracks') || (!csvPath && !args.includes('--no-tracks'));
+const tracksMax = Number(process.env.TRACKS_MAX || 60);
 
 // ---------------------------------------------------------------- utilidades
 
@@ -257,7 +265,7 @@ const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, v: s.rating, b: s.links.blog ? 1 : 0, ok: s.verified ? 1 : 0,
-  pi: s.putIn, to: s.takeOut,
+  pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
@@ -275,19 +283,45 @@ async function main() {
   const metaFile = path.join(OUT, 'meta.json');
   const prevMeta = existsSync(metaFile) ? JSON.parse(await readFile(metaFile, 'utf8')) : {};
 
-  let rows, sourceModified = null;
+  let rows = null, sourceModified = null;
   if (csvPath) {
     rows = parseCSV(await readFile(csvPath, 'utf8'));
   } else {
     const token = await googleToken();
     sourceModified = await sheetModifiedTime(token);
     if (!force && sourceModified && sourceModified === prevMeta.sourceModified) {
-      console.log(`Sin cambios en la hoja desde ${sourceModified}. Nada que hacer.`);
-      return;
+      console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
+    } else {
+      rows = await readSheet(token);
     }
-    rows = await readSheet(token);
   }
 
+  const sections = rows ? sectionsFromRows(rows) : await sectionsFromDisk();
+
+  // Trazados por el cauce (solo se calculan los nuevos o los que cambian de coordenadas).
+  let tracks = new Map();
+  if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax });
+  else if (existsSync(path.join(CACHE, 'tracks.json'))) {
+    const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
+    for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
+  }
+  for (const s of sections) s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
+
+  await writeAll(sections, prevMeta, sourceModified, metaFile);
+
+  const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
+  console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
+  if (process.env.GITHUB_OUTPUT && pages.fresh.length) await writeFile(process.env.GITHUB_OUTPUT, `new_sections=${pages.fresh.join(',')}\n`, { flag: 'a' });
+}
+
+async function sectionsFromDisk() {
+  const out = [];
+  for (const f of (await readdir(SECTIONS)).sort()) if (f.endsWith('.json')) out.push(JSON.parse(await readFile(path.join(SECTIONS, f), 'utf8')));
+  // Mantiene el orden de la hoja (por fila de origen).
+  return out.sort((a, b) => (a.source?.row || 0) - (b.source?.row || 0));
+}
+
+function sectionsFromRows(rows) {
   const header = rows[0].map((h) => String(h));
   const col = new Map();
   header.forEach((h, i) => {
@@ -309,7 +343,10 @@ async function main() {
     const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
   }
+  return sections;
+}
 
+async function writeAll(sections, prevMeta, sourceModified, metaFile) {
   const hashes = {};
   let created = 0, updated = 0;
   for (const s of sections) {
