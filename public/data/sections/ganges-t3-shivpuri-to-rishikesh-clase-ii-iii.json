@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "294786254",
+  "gpxId": "18S_V2acA6LbGmNcT9PDdW0tm7elspa5d",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -49,8 +50,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ganges-india",
     "wikiloc": "https://loc.wiki/t/294786254?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "gpx": "https://drive.google.com/uc?export=download&id=18S_V2acA6LbGmNcT9PDdW0tm7elspa5d"
   },
-  "track": null,
+  "track": {
+    "km": 11.49,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii/"
 }

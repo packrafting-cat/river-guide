@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-20",
   "wikilocId": "242805758",
+  "gpxId": "1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -246,8 +247,13 @@
     "blog": "https://blog.packrafting.cat/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
     "wikiloc": "https://loc.wiki/t/242805758?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM",
-    "photos": "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7"
+    "photos": "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy"
   },
-  "track": null,
+  "track": {
+    "km": 20.5,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch/"
 }

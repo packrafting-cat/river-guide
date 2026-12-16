@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "294877261",
+  "gpxId": "1cBTrnQ-lx1w4FVx0fl47nCQDbBrcprdO",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -49,8 +50,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ganges-india",
     "wikiloc": "https://loc.wiki/t/294877261?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "gpx": "https://drive.google.com/uc?export=download&id=1cBTrnQ-lx1w4FVx0fl47nCQDbBrcprdO"
   },
-  "track": null,
+  "track": {
+    "km": 18.92,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ganges/t2-kaudilaya-a-shivpuri-clase-ii-iii-iii/"
 }

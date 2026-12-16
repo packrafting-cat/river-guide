@@ -32,6 +32,7 @@
   "year": 2022,
   "date": "2022-07-17",
   "wikilocId": "1121750",
+  "gpxId": "17z-4eRTGNl8A_k7G82gy0rZWl1HL3cZm",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -66,11 +67,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ter",
     "video": "https://youtu.be/pzDfcI2tSM8?si=_VsMGTd4facSWon_",
-    "photos2": "https://photos.app.goo.gl/TGR3JLVgizS7Pwjs9"
+    "photos2": "https://photos.app.goo.gl/TGR3JLVgizS7Pwjs9",
+    "gpx": "https://drive.google.com/uc?export=download&id=17z-4eRTGNl8A_k7G82gy0rZWl1HL3cZm"
   },
   "track": {
-    "km": 7.45,
-    "matched": true
+    "km": 7.66,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ter/bescano-girona/"
 }

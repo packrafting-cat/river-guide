@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-06-07",
   "wikilocId": "268961464",
+  "gpxId": "19YLdqgctM-BRCsDjKlw5Gj2gkd6n2jAz",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -72,8 +73,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=778#sKy---9vWO2QW0Es-i0s40FmAyE1W",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
-    "photos": "https://photos.app.goo.gl/pnawgyoCqajpopeHA"
+    "photos": "https://photos.app.goo.gl/pnawgyoCqajpopeHA",
+    "gpx": "https://drive.google.com/uc?export=download&id=19YLdqgctM-BRCsDjKlw5Gj2gkd6n2jAz"
   },
-  "track": null,
+  "track": {
+    "km": 38.07,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/"
 }

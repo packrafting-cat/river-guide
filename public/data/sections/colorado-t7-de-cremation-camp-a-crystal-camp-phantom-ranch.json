@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-22",
   "wikilocId": "242805758",
+  "gpxId": "1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -244,8 +245,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242805758?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM",
+    "gpx": "https://drive.google.com/uc?export=download&id=1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy"
   },
-  "track": null,
+  "track": {
+    "km": 20.5,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/"
 }

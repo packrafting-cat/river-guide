@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-01",
   "wikilocId": "242906185",
+  "gpxId": "1an4G5fWJvukQ0AI04PMwQkoyiTw2zMr5",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -152,8 +153,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242906185?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo",
+    "gpx": "https://drive.google.com/uc?export=download&id=1an4G5fWJvukQ0AI04PMwQkoyiTw2zMr5"
   },
-  "track": null,
+  "track": {
+    "km": 36.52,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon/"
 }

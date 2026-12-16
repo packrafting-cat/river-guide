@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-27",
   "wikilocId": "242901415",
+  "gpxId": "1_U1ZyVCK-i4i5i4HFFQoVPITWltyyqBo",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -118,8 +119,13 @@
     "blog": "https://blog.packrafting.cat/t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
     "wikiloc": "https://loc.wiki/t/242901415?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ztEWkERdrCNPY1sTtNOg95NmSli46Fo",
-    "photos": "https://photos.app.goo.gl/GCDKgKK3qqXi4UMd7"
+    "photos": "https://photos.app.goo.gl/GCDKgKK3qqXi4UMd7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1_U1ZyVCK-i4i5i4HFFQoVPITWltyyqBo"
   },
-  "track": null,
+  "track": {
+    "km": 22.25,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp/"
 }

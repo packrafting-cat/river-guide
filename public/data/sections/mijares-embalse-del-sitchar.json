@@ -29,6 +29,7 @@
   "year": 2025,
   "date": "2025-12-13",
   "wikilocId": "244851258",
+  "gpxId": "1NZH_3DbaJAiHDGEpeSW7Z5dRw-qdWA2Z",
   "flatwater": true,
   "verified": true,
   "blogState": "draft",
@@ -62,8 +63,13 @@
     "wikiloc": "https://loc.wiki/t/244851258?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
-    "photos": "https://photos.app.goo.gl/Aw4R4eGHxiW9cR3y7"
+    "photos": "https://photos.app.goo.gl/Aw4R4eGHxiW9cR3y7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1NZH_3DbaJAiHDGEpeSW7Z5dRw-qdWA2Z"
   },
-  "track": null,
+  "track": {
+    "km": 3.72,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/mijares/embalse-del-sitchar/"
 }

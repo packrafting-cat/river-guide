@@ -32,6 +32,7 @@
   "year": 2025,
   "date": "2025-12-19",
   "wikilocId": "244855942",
+  "gpxId": "1GYHWXZOLyl_VKrt3i6w3jrFA_trezami",
   "flatwater": true,
   "verified": true,
   "blogState": "draft",
@@ -69,8 +70,13 @@
     "blog": "https://blog.packrafting.cat/packraft-al-riu-ebre-embarcadero-del-club-de-rem-de-tortosa-al-parc-de-la-pedrera",
     "wikiloc": "https://loc.wiki/t/244855942?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
-    "photos": "https://photos.app.goo.gl/AeDH25mG7beucsgF8"
+    "photos": "https://photos.app.goo.gl/AeDH25mG7beucsgF8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1GYHWXZOLyl_VKrt3i6w3jrFA_trezami"
   },
-  "track": null,
+  "track": {
+    "km": 6.31,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/"
 }

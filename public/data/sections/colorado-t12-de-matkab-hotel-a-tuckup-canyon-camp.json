@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-25",
   "wikilocId": "242888042",
+  "gpxId": "1S1bvOdVGSjrfW492_JHOsdI7fvkWdyWY",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -148,8 +149,13 @@
     "blog": "https://blog.packrafting.cat/t12-de-matkab-hotel-a-tuckup-canyon-camp",
     "wikiloc": "https://loc.wiki/t/242888042?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1kfBOy7ognAM8t50J_O_XFDc8JQVj50E",
-    "photos": "https://photos.app.goo.gl/UvBiNQXsexpKHdax6"
+    "photos": "https://photos.app.goo.gl/UvBiNQXsexpKHdax6",
+    "gpx": "https://drive.google.com/uc?export=download&id=1S1bvOdVGSjrfW492_JHOsdI7fvkWdyWY"
   },
-  "track": null,
+  "track": {
+    "km": 26.22,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/"
 }

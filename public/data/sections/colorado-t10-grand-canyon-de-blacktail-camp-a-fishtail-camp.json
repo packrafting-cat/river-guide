@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-26",
   "wikilocId": "242878123",
+  "gpxId": "1ODVTBBYWTnlxTVfKU7mPO_b-A3HGynz6",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -129,8 +130,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242878123?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1US26HERlBDt3vKuxWKN_FbDKHvVSbxc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1US26HERlBDt3vKuxWKN_FbDKHvVSbxc",
+    "gpx": "https://drive.google.com/uc?export=download&id=1ODVTBBYWTnlxTVfKU7mPO_b-A3HGynz6"
   },
-  "track": null,
+  "track": {
+    "km": 26.68,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-fishtail-camp/"
 }

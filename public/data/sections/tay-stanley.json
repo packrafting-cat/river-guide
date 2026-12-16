@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-09-05",
   "wikilocId": "286379904",
+  "gpxId": "1sAA5LJrI5mED482-s1wh_6Z0XZo1qMI1",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -138,8 +139,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1x9hde-Fn1T1B9A7PHZq7ZRzOHE5CsBc",
     "rivermap": "https://rivermap.org/map/?inf=4872#sKA---9BMegUU2tQwANZT-tZg-BX9",
     "photos": "https://photos.app.goo.gl/SmgwvvzdcfbEuVvf9",
-    "photos2": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
+    "photos2": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9",
+    "gpx": "https://drive.google.com/uc?export=download&id=1sAA5LJrI5mED482-s1wh_6Z0XZo1qMI1"
   },
-  "track": null,
+  "track": {
+    "km": 3.81,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/tay/stanley/"
 }

@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-12-08",
   "wikilocId": "177955722",
+  "gpxId": "1iWw81yKS6bIUu-mbd6Lsk969K6KFE-7p",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -262,8 +263,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=1332",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:2403",
-    "photos2": "https://photos.app.goo.gl/kofnm5z4GJGBy1rT8"
+    "photos2": "https://photos.app.goo.gl/kofnm5z4GJGBy1rT8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1iWw81yKS6bIUu-mbd6Lsk969K6KFE-7p"
   },
-  "track": null,
+  "track": {
+    "km": 11.16,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/"
 }

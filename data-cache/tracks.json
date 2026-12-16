@@ -6,6 +6,30 @@
   "tries": 2,
   "at": "2026-12-16T15:54:24.851Z"
  },
+ "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
+  "key": "e03cf689bfed",
+  "status": "ok",
+  "km": 29.78,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:02.833Z"
+ },
+ "alaknanda-t2-middle-alaknanda": {
+  "key": "66b39bee9753",
+  "status": "ok",
+  "km": 17.28,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:11.184Z"
+ },
+ "alaknanda-t3-lower-alaknanda": {
+  "key": "3b327d848e8d",
+  "status": "ok",
+  "km": 17.02,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:58.717Z"
+ },
  "ara-broto-fiscal": {
   "key": "a0e1bbb309fa",
   "status": "fail",
@@ -13,12 +37,412 @@
   "tries": 2,
   "at": "2026-12-16T13:30:24.878Z"
  },
+ "ara-t2-broto-a-fiscal": {
+  "key": "af9e104a94ab",
+  "status": "ok",
+  "km": 14.43,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:56.503Z"
+ },
+ "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara": {
+  "key": "441515706db3",
+  "status": "ok",
+  "km": 16.15,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:00.313Z"
+ },
+ "aude-t4-gorges-de-saint-georges": {
+  "key": "aff486993960",
+  "status": "ok",
+  "km": 3.17,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:32.740Z"
+ },
+ "aude-t4-gorges-de-saint-georges-2": {
+  "key": "aff486993960",
+  "status": "ok",
+  "km": 3.17,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:37.460Z"
+ },
+ "aude-t5-l-entre-2-gorges": {
+  "key": "bba8453b6264",
+  "status": "ok",
+  "km": 7.23,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:34.522Z"
+ },
+ "aude-t5-l-entre-2-gorges-2": {
+  "key": "bba8453b6264",
+  "status": "ok",
+  "km": 7.23,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:38.886Z"
+ },
+ "aude-t5-l-entre-2-gorges-amb-xiquets": {
+  "key": "bba8453b6264",
+  "status": "ok",
+  "km": 7.23,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:43.246Z"
+ },
+ "aude-t6-defile-de-pierre-lys": {
+  "key": "64cea5885b3c",
+  "status": "ok",
+  "km": 1.87,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:36.198Z"
+ },
+ "aude-t6-defile-de-pierre-lys-2": {
+  "key": "64cea5885b3c",
+  "status": "ok",
+  "km": 1.87,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:40.302Z"
+ },
+ "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges": {
+  "key": "80dbfcadac25",
+  "status": "ok",
+  "km": 21.63,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:00.011Z"
+ },
+ "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2": {
+  "key": "80dbfcadac25",
+  "status": "ok",
+  "km": 21.63,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:01.250Z"
+ },
+ "bregava-de-do-a-stolac": {
+  "key": "5548f4cfdf39",
+  "status": "ok",
+  "km": 5.83,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:50.931Z"
+ },
+ "cabe-t1-alto-cabe": {
+  "key": "598eb9376c21",
+  "status": "ok",
+  "km": 4.25,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:49.704Z"
+ },
+ "cabe-t2-bajo-cabe": {
+  "key": "1f373c8e4e8c",
+  "status": "ok",
+  "km": 7.22,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:51.051Z"
+ },
+ "cemit-canyon-cijevna": {
+  "key": "e2ef64a0c761",
+  "status": "ok",
+  "km": 7.83,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:43.578Z"
+ },
  "cinca-fraga-aiguabarreig": {
   "key": "04bb8d9ab1c0",
   "status": "ok",
   "km": 1.23,
   "matched": true,
   "at": "2026-12-16T10:16:09.131Z"
+ },
+ "cinca-osso-de-cinca-a-fraga": {
+  "key": "58d0eb4021f4",
+  "status": "ok",
+  "km": 23.19,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:46.611Z"
+ },
+ "colorado-integral-grand-canyon": {
+  "key": "8dd0b7ed149d",
+  "status": "ok",
+  "km": 362.67,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:19.697Z"
+ },
+ "colorado-integral-grand-canyon-2": {
+  "key": "8dd0b7ed149d",
+  "status": "ok",
+  "km": 362.67,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:42.716Z"
+ },
+ "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon": {
+  "key": "c742d87a4fa8",
+  "status": "ok",
+  "km": 18.31,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:21.026Z"
+ },
+ "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon": {
+  "key": "c742d87a4fa8",
+  "status": "ok",
+  "km": 18.31,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:56.773Z"
+ },
+ "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek": {
+  "key": "1f810b06d034",
+  "status": "ok",
+  "km": 26.68,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:09.256Z"
+ },
+ "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp": {
+  "key": "1f810b06d034",
+  "status": "ok",
+  "km": 26.68,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:33.051Z"
+ },
+ "colorado-t11-de-granite-narrows-a-matkab-hotel-camp": {
+  "key": "de04df834f31",
+  "status": "ok",
+  "km": 19.14,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:10.606Z"
+ },
+ "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp": {
+  "key": "de04df834f31",
+  "status": "ok",
+  "km": 19.14,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:34.409Z"
+ },
+ "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp": {
+  "key": "a71579a31b14",
+  "status": "ok",
+  "km": 26.22,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:36.301Z"
+ },
+ "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp": {
+  "key": "a71579a31b14",
+  "status": "ok",
+  "km": 26.22,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:12.533Z"
+ },
+ "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp": {
+  "key": "f3c04ccca359",
+  "status": "ok",
+  "km": 37.79,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:37.593Z"
+ },
+ "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp": {
+  "key": "f3c04ccca359",
+  "status": "ok",
+  "km": 37.79,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:13.911Z"
+ },
+ "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp": {
+  "key": "cb22f3843d51",
+  "status": "ok",
+  "km": 22.25,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:15.398Z"
+ },
+ "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp": {
+  "key": "cb22f3843d51",
+  "status": "ok",
+  "km": 22.25,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:39.002Z"
+ },
+ "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon": {
+  "key": "cd7cd156a57c",
+  "status": "ok",
+  "km": 36.52,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:16.728Z"
+ },
+ "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon": {
+  "key": "cd7cd156a57c",
+  "status": "ok",
+  "km": 36.52,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:40.148Z"
+ },
+ "colorado-t16-223-mile-camp-a-diamond-creek": {
+  "key": "9f6b27db0bac",
+  "status": "ok",
+  "km": 1.74,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:41.211Z"
+ },
+ "colorado-t16-232-mile-camp-a-diamond-creek": {
+  "key": "9f6b27db0bac",
+  "status": "ok",
+  "km": 1.74,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:17.994Z"
+ },
+ "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble": {
+  "key": "8c5504430ce5",
+  "status": "ok",
+  "km": 29.35,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:22.303Z"
+ },
+ "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon": {
+  "key": "8c5504430ce5",
+  "status": "ok",
+  "km": 29.35,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:58.259Z"
+ },
+ "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp": {
+  "key": "74e077474d72",
+  "status": "ok",
+  "km": 23.68,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:23.571Z"
+ },
+ "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026": {
+  "key": "74e077474d72",
+  "status": "ok",
+  "km": 23.68,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:59.497Z"
+ },
+ "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp": {
+  "key": "fd550e1e06bd",
+  "status": "ok",
+  "km": 15.19,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:00.846Z"
+ },
+ "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2": {
+  "key": "fd550e1e06bd",
+  "status": "ok",
+  "km": 15.19,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:24.851Z"
+ },
+ "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m": {
+  "key": "b321788353b2",
+  "status": "ok",
+  "km": 25.26,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:26.261Z"
+ },
+ "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca": {
+  "key": "b321788353b2",
+  "status": "ok",
+  "km": 25.26,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:02.232Z"
+ },
+ "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp": {
+  "key": "8bca0f02e0b0",
+  "status": "ok",
+  "km": 25.01,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:27.831Z"
+ },
+ "colorado-t6-grand-canyon-tanner-a-clear-creek-camp": {
+  "key": "8bca0f02e0b0",
+  "status": "ok",
+  "km": 25.01,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:03.853Z"
+ },
+ "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch": {
+  "key": "04a5066f1600",
+  "status": "ok",
+  "km": 20.5,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:05.185Z"
+ },
+ "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch": {
+  "key": "04a5066f1600",
+  "status": "ok",
+  "km": 20.5,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:29.156Z"
+ },
+ "colorado-t8-boucher-camp-a-bass-camp": {
+  "key": "dfc1b8548e72",
+  "status": "ok",
+  "km": 19.06,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:06.514Z"
+ },
+ "colorado-t8-crystal-camp-a-bass-camp": {
+  "key": "dfc1b8548e72",
+  "status": "ok",
+  "km": 19.06,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:30.382Z"
+ },
+ "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp": {
+  "key": "51c68795e4ee",
+  "status": "ok",
+  "km": 18.65,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:07.836Z"
+ },
+ "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2": {
+  "key": "51c68795e4ee",
+  "status": "ok",
+  "km": 18.65,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:31.634Z"
  },
  "dee-horseshoe-llangollen": {
   "key": "96df4bad507e",
@@ -41,12 +465,36 @@
   "matched": true,
   "at": "2026-12-16T18:45:17.383Z"
  },
+ "drome-de-die-a-salhans-trainrafting": {
+  "key": "a14f1e8ec578",
+  "status": "ok",
+  "km": 23.37,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:01.918Z"
+ },
+ "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon": {
+  "key": "550a2ef1b794",
+  "status": "ok",
+  "km": 38.07,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:09.928Z"
+ },
  "ebro-bikerafting-miravet-benifallet": {
   "key": "bc9a08598408",
   "status": "ok",
   "km": 5.76,
   "matched": true,
   "at": "2026-12-16T13:34:20.256Z"
+ },
+ "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera": {
+  "key": "c9f893327256",
+  "status": "ok",
+  "km": 6.31,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:55.318Z"
  },
  "ebro-tortosa-amposta-2": {
   "key": "792fdbcf1d64",
@@ -62,6 +510,14 @@
   "tries": 3,
   "at": "2026-12-16T18:22:48.496Z"
  },
+ "esla-t1-de-cremenes-a-sabero": {
+  "key": "9da390581816",
+  "status": "ok",
+  "km": 12.82,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:48.024Z"
+ },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "key": "faeede21ab99",
   "status": "ok",
@@ -69,12 +525,132 @@
   "matched": true,
   "at": "2026-12-16T10:21:01.572Z"
  },
+ "ganges-dia-2-wet-ganges-expedition-india": {
+  "key": "28c6f8f5ec0b",
+  "status": "ok",
+  "km": 15,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:04.499Z"
+ },
+ "ganges-dia-3-wet-ganges-expedition-india": {
+  "key": "e975b2918bd0",
+  "status": "ok",
+  "km": 29.28,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:06.162Z"
+ },
+ "ganges-t1-nacimiento-del-ganges-en-devprayag-a-kaudilaya": {
+  "key": "d9e4c9eb49a3",
+  "status": "ok",
+  "km": 30.11,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:53.111Z"
+ },
+ "ganges-t2-kaudilaya-a-shivpuri-clase-ii-iii-iii": {
+  "key": "35f0166215ee",
+  "status": "ok",
+  "km": 18.92,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:54.558Z"
+ },
+ "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii": {
+  "key": "f1acfbc89c0b",
+  "status": "ok",
+  "km": 11.49,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:56.362Z"
+ },
+ "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii-2": {
+  "key": "a7c64bd93aaa",
+  "status": "ok",
+  "km": 9.2,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:57.458Z"
+ },
  "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
   "key": "5aeb07b970b7",
   "status": "ok",
   "km": 0.76,
   "matched": false,
   "at": "2026-12-16T10:37:09.328Z"
+ },
+ "guil-t1-de-abries-a-aiguilles": {
+  "key": "c9192d4b7b2e",
+  "status": "ok",
+  "km": 5.67,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:25.468Z"
+ },
+ "guil-t2-aiguilles-a-ville-vieille-chateau-queyras": {
+  "key": "f73012536c62",
+  "status": "ok",
+  "km": 6.47,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:26.918Z"
+ },
+ "guil-t3-combes-du-guil-chateau-queyras-ange-gardien": {
+  "key": "534fbb715f85",
+  "status": "ok",
+  "km": 4.4,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:28.320Z"
+ },
+ "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille": {
+  "key": "674039880475",
+  "status": "ok",
+  "km": 5.08,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:29.681Z"
+ },
+ "guil-t5-la-grille-lac-de-la-maison-du-roy": {
+  "key": "f9473680588e",
+  "status": "ok",
+  "km": 3.67,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:31.396Z"
+ },
+ "gyronde-durance-ruta-completa-porteando-el-infranqueable": {
+  "key": "c72cace8e4c2",
+  "status": "ok",
+  "km": 10.22,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:08.604Z"
+ },
+ "gyronde-t1-vallouise-les-vigneaux": {
+  "key": "ef048dd4e9fe",
+  "status": "ok",
+  "km": 3.63,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:04.353Z"
+ },
+ "gyronde-t2-rapide-des-vigneaux": {
+  "key": "9e503ac9ec2a",
+  "status": "ok",
+  "km": 1.17,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:06.111Z"
+ },
+ "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance": {
+  "key": "28ac69ce1ce6",
+  "status": "ok",
+  "km": 2.99,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:07.443Z"
  },
  "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac": {
   "key": "4c433ae313d3",
@@ -90,6 +666,14 @@
   "matched": true,
   "at": "2026-12-16T13:36:32.416Z"
  },
+ "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad": {
+  "key": "eb66aed99a75",
+  "status": "ok",
+  "km": 1,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:44.042Z"
+ },
  "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": {
   "key": "f492d6a0e282",
   "status": "ok",
@@ -97,12 +681,28 @@
   "matched": true,
   "at": "2026-12-16T11:31:45.173Z"
  },
+ "khobistskali-t2-lower-2": {
+  "key": "425dd9098dc4",
+  "status": "ok",
+  "km": 7.14,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:51.432Z"
+ },
  "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana": {
   "key": "8403f69067f1",
   "status": "ok",
   "km": 2.82,
   "matched": true,
   "at": "2026-12-16T13:18:13.356Z"
+ },
+ "komarnica-komarnica-canyon": {
+  "key": "174afc6a7756",
+  "status": "ok",
+  "km": 12.78,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:15.798Z"
  },
  "koritnica-t1-fort-kluze-to-soca": {
   "key": "2c3d541d42fd",
@@ -132,6 +732,30 @@
   "matched": false,
   "at": "2026-12-16T12:27:22.005Z"
  },
+ "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re": {
+  "key": "6ed70e4b7e93",
+  "status": "ok",
+  "km": 9.11,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:46.359Z"
+ },
+ "lumi-i-shales-t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder": {
+  "key": "45fca075def2",
+  "status": "ok",
+  "km": 22.2,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:49.299Z"
+ },
+ "lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts": {
+  "key": "bd3b69e51ebe",
+  "status": "ok",
+  "km": 15.97,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:47.900Z"
+ },
  "mar-la-rapita-far-de-la-banya": {
   "key": "a41a88727e3c",
   "status": "fail",
@@ -159,6 +783,62 @@
   "km": 1.43,
   "matched": true,
   "at": "2026-12-16T18:41:04.079Z"
+ },
+ "mijares-embalse-del-sitchar": {
+  "key": "a6f8c3cff5e4",
+  "status": "ok",
+  "km": 3.72,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:53.726Z"
+ },
+ "mijares-tramo-despues-embalse-sitjar": {
+  "key": "7192237fcc88",
+  "status": "ok",
+  "km": 3.01,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:41.659Z"
+ },
+ "mino-t1-tramo-belesar-chantada": {
+  "key": "bb9092206d1d",
+  "status": "ok",
+  "km": 2.43,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:53.703Z"
+ },
+ "moraca-lower": {
+  "key": "e495dbe33a9a",
+  "status": "ok",
+  "km": 12.25,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:21.224Z"
+ },
+ "moraca-middle": {
+  "key": "90bdd43f2383",
+  "status": "ok",
+  "km": 9.41,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:18.541Z"
+ },
+ "moraca-platje-canyon": {
+  "key": "5cea7e52004a",
+  "status": "ok",
+  "km": 19.86,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:19.924Z"
+ },
+ "moraca-upper": {
+  "key": "9c063cc06302",
+  "status": "ok",
+  "km": 15.4,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:17.238Z"
  },
  "nive-irrobi-stade-d-eaux-vives-itxassou": {
   "key": "344c5724d3ae",
@@ -192,8 +872,8 @@
   "key": "6cde56369c65",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T13:31:52.169Z"
+  "tries": 2,
+  "at": "2026-12-16T18:57:46.230Z"
  },
  "noguera-ribagorzana-congost-montrebei": {
   "key": "0f54d2640903",
@@ -201,6 +881,22 @@
   "km": 5.47,
   "matched": false,
   "at": "2026-12-16T12:41:18.434Z"
+ },
+ "orb-t1-colombieres-tarassac": {
+  "key": "4e316e048206",
+  "status": "ok",
+  "km": 35.17,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:59.023Z"
+ },
+ "orb-tobogan-de-colombiers-aire-de-reals": {
+  "key": "4e316e048206",
+  "status": "ok",
+  "km": 35.17,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:44.959Z"
  },
  "oulankajoki-oulanka-integral": {
   "key": "2d466ff177c6",
@@ -222,6 +918,38 @@
   "km": 0.83,
   "matched": true,
   "at": "2026-12-16T12:25:45.661Z"
+ },
+ "pindar-t1-upper-pindar": {
+  "key": "e2d2c3898a72",
+  "status": "ok",
+  "km": 16.75,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:07.852Z"
+ },
+ "pindar-t2-lower-pindar": {
+  "key": "45a893fb0022",
+  "status": "ok",
+  "km": 28.05,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:09.484Z"
+ },
+ "piva-tramo-final-hasta-confluencia-con-el-rio-tara": {
+  "key": "73ddc277e1c7",
+  "status": "ok",
+  "km": 9.13,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:14.170Z"
+ },
+ "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
+  "key": "33f17187f789",
+  "status": "ok",
+  "km": 14.28,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:45.235Z"
  },
  "sava-kranjska-gora-dovje": {
   "key": "2bee120ac6db",
@@ -258,12 +986,35 @@
   "matched": true,
   "at": "2026-12-16T09:44:10.970Z"
  },
+ "sesia-clasico": {
+  "key": "f3d21452108d",
+  "status": "ok",
+  "km": 5.47,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:22.589Z"
+ },
+ "sesia-piode-scopello-desembarque-confirmado": {
+  "key": "11dcace551ed",
+  "status": "fail",
+  "error": "GPX sin puntos",
+  "tries": 1,
+  "at": "2026-12-16T18:53:24.343Z"
+ },
  "severaisse-clasico-le-bourg-a-puente-antes-presa": {
   "key": "2ac1b7da93bf",
   "status": "ok",
   "km": 0.22,
   "matched": true,
   "at": "2026-12-16T10:05:41.127Z"
+ },
+ "sil-canon-de-sobradelo-en-el-rio-sil": {
+  "key": "d563e5ad6849",
+  "status": "ok",
+  "km": 4.89,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:52.433Z"
  },
  "soca-t0-upper-soca-bunkerji-koritnica": {
   "key": "ca954b677ee5",
@@ -336,18 +1087,162 @@
   "at": "2026-12-16T11:30:22.207Z"
  },
  "tarn-les-vignes-le-rozier": {
-  "key": "5ba15940e5d3",
+  "key": "9aaef81c85b1",
   "status": "ok",
-  "km": 11.26,
+  "km": 11.16,
   "matched": true,
-  "at": "2026-12-16T09:49:19.696Z"
+  "source": "gpx",
+  "at": "2026-12-16T18:51:42.119Z"
+ },
+ "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy": {
+  "key": "9aaef81c85b1",
+  "status": "ok",
+  "km": 11.16,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:21.893Z"
+ },
+ "tarn-p4-haut-tarn": {
+  "key": "d7532a5561ed",
+  "status": "ok",
+  "km": 7.95,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:12.850Z"
+ },
+ "tarn-p5-moyen-tarn-classique": {
+  "key": "b94c4a5f6ee0",
+  "status": "ok",
+  "km": 5.19,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:14.509Z"
+ },
+ "tarn-p6-cocures-florac": {
+  "key": "21c35d4142cf",
+  "status": "ok",
+  "km": 3.53,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:15.846Z"
+ },
+ "tarn-p7-florac-sainte-enimie": {
+  "key": "4b206b910bfa",
+  "status": "ok",
+  "km": 29.32,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:17.476Z"
+ },
+ "tarn-p8a-sainte-enimie-la-malene": {
+  "key": "0d30a3992d88",
+  "status": "ok",
+  "km": 13.89,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:18.839Z"
+ },
+ "tarn-p8b-la-malene-pas-de-soucy": {
+  "key": "d87b8a403454",
+  "status": "ok",
+  "km": 9.22,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:54:20.574Z"
+ },
+ "tay-grandtully-to-dunkeld": {
+  "key": "895489db2b9a",
+  "status": "ok",
+  "km": 19.93,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:44.955Z"
+ },
+ "tay-stanley": {
+  "key": "93147669d975",
+  "status": "ok",
+  "km": 3.81,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:46.683Z"
+ },
+ "tech-t1-alto-tech": {
+  "key": "16a7b75a67b1",
+  "status": "ok",
+  "km": 6.7,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:57.892Z"
+ },
+ "tekhuri-t3-nakalaveki-gorge": {
+  "key": "496bd4553111",
+  "status": "fail",
+  "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
+  "tries": 1,
+  "at": "2026-12-16T18:53:50.116Z"
  },
  "ter-bescano-girona": {
-  "key": "8fcceaa8bf52",
+  "key": "5930991ac898",
   "status": "ok",
-  "km": 7.45,
+  "km": 7.66,
   "matched": true,
-  "at": "2026-12-16T10:13:26.778Z"
+  "source": "gpx",
+  "at": "2026-12-16T18:51:40.709Z"
+ },
+ "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
+  "key": "eb66aed99a75",
+  "status": "ok",
+  "km": 1,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:39.349Z"
+ },
+ "tskhenitskhali-t5-lower": {
+  "key": "83bd49153938",
+  "status": "ok",
+  "km": 26.02,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:48.769Z"
+ },
+ "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls": {
+  "key": "73fec1442d3d",
+  "status": "fail",
+  "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
+  "tries": 1,
+  "at": "2026-12-16T18:53:47.462Z"
+ },
+ "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
+  "key": "58995a4441a4",
+  "status": "ok",
+  "km": 7.88,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:52:55.090Z"
+ },
+ "una-kostel-to-bosanska-krupa": {
+  "key": "3f267f0c5815",
+  "status": "ok",
+  "km": 23.62,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:12.807Z"
+ },
+ "verdon-precanon-canon-del-verdon-hasta-estelliere": {
+  "key": "b882b4cfbc88",
+  "status": "ok",
+  "km": 14.14,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:03.022Z"
+ },
+ "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-": {
+  "key": "3111460ea4ba",
+  "status": "ok",
+  "km": 10.21,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:51:52.382Z"
  },
  "voxnan-del-rapido-6-al-60-vinstrommen": {
   "key": "e84c18071af3",
@@ -397,5 +1292,13 @@
   "km": 30.44,
   "matched": true,
   "at": "2026-12-16T12:49:43.529Z"
+ },
+ "vrbas-babin-potok-jajce": {
+  "key": "c6a0e45ef437",
+  "status": "ok",
+  "km": 27.58,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-16T18:53:11.178Z"
  }
 }

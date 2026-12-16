@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-02",
   "wikilocId": "242908058",
+  "gpxId": "1SVAvz_DRpnxSWxIMXpc0I5WvmJM33C1y",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -84,8 +85,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242908058?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo",
+    "gpx": "https://drive.google.com/uc?export=download&id=1SVAvz_DRpnxSWxIMXpc0I5WvmJM33C1y"
   },
-  "track": null,
+  "track": {
+    "km": 1.74,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t16-223-mile-camp-a-diamond-creek/"
 }

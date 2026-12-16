@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-06-08",
   "wikilocId": "269322422",
+  "gpxId": "1gyWPTXDQd6cRyzyF3ZpN5vSRJXykNtFd",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -86,8 +87,13 @@
     "rivermap": "https://rivermap.org/map/?inf=377#sKx---9tVjRvxCmL_ETup7_y2OOhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1075",
     "video": "https://youtu.be/Oe7RfixqnuI?si=g-fnlp-6IO2DT-5N",
-    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1gyWPTXDQd6cRyzyF3ZpN5vSRJXykNtFd"
   },
-  "track": null,
+  "track": {
+    "km": 4.4,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/"
 }

@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-16",
   "wikilocId": "242346377",
+  "gpxId": "1LTbWWw9bYvX6851WUvG5eVXgZRH4GDKo",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -262,8 +263,13 @@
     "wikiloc": "https://loc.wiki/t/242346377?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17QsakTqiHodwg5ACj3eDVZZ3Qaohbv4",
     "photos": "https://photos.app.goo.gl/Hq1inaQbmivfvEpz8",
-    "photos2": "https://photos.app.goo.gl/fL44HR3ZKaBXKPCn8"
+    "photos2": "https://photos.app.goo.gl/fL44HR3ZKaBXKPCn8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1LTbWWw9bYvX6851WUvG5eVXgZRH4GDKo"
   },
-  "track": null,
+  "track": {
+    "km": 23.68,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/"
 }

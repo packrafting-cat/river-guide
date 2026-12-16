@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "299406876",
+  "gpxId": "1C-ml5BTIQC0UUxFxcDHHHzFwwAyMTKRH",
   "flatwater": true,
   "verified": true,
   "blogState": "draft",
@@ -58,8 +59,13 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-tarn-p4-haut-tarn-299406876",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=713",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
+    "gpx": "https://drive.google.com/uc?export=download&id=1C-ml5BTIQC0UUxFxcDHHHzFwwAyMTKRH"
   },
-  "track": null,
+  "track": {
+    "km": 7.95,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/tarn/p4-haut-tarn/"
 }

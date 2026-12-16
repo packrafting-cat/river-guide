@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-06-08",
   "wikilocId": "269319644",
+  "gpxId": "1TCFPPwS1DN9ru4A_NK6VqiZjcS6aganF",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -85,8 +86,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=376#sKx---9tVbRvwPGf_imw-7_yWi5RG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1689",
-    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1TCFPPwS1DN9ru4A_NK6VqiZjcS6aganF"
   },
-  "track": null,
+  "track": {
+    "km": 6.47,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"
 }

@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-24",
   "wikilocId": "242883490",
+  "gpxId": "1lho3KEDmuPb4SYHHUbFG6ZOq9FviBCOq",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -117,8 +118,13 @@
     "blog": "https://blog.packrafting.cat/t11-de-granite-narrows-a-matkab-hotel-camp",
     "wikiloc": "https://loc.wiki/t/242883490?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1KrqCxtJKC6e3cbpdDZWBQK5Vh8RZs-8",
-    "photos": "https://photos.app.goo.gl/agbw1vnx9RKgDDNZ7"
+    "photos": "https://photos.app.goo.gl/agbw1vnx9RKgDDNZ7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1lho3KEDmuPb4SYHHUbFG6ZOq9FviBCOq"
   },
-  "track": null,
+  "track": {
+    "km": 19.14,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t11-de-granite-narrows-a-matkab-hotel-camp/"
 }

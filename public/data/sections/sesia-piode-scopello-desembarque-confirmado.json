@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-06-01",
   "wikilocId": null,
+  "gpxId": "1hXRJPH3W9iYuhUOCOnZFI4ROtcTLE-h1",
   "flatwater": false,
   "verified": true,
   "blogState": null,
@@ -54,7 +55,8 @@
   "imageCaption": null,
   "imageAlt": null,
   "links": {
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",
+    "gpx": "https://drive.google.com/uc?export=download&id=1hXRJPH3W9iYuhUOCOnZFI4ROtcTLE-h1"
   },
   "track": null,
   "page": "/rios/sesia/piode-scopello-desembarque-confirmado/"

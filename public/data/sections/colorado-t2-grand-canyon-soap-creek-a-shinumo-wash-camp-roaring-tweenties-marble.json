@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-15",
   "wikilocId": "242797922",
+  "gpxId": "1HqtLF9GWJeOGvFGBVum66mS366fgwOjH",
   "flatwater": false,
   "verified": false,
   "blogState": "draft",
@@ -262,8 +263,13 @@
     "wikiloc": "https://loc.wiki/t/242797922?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1YQRZ4T_C7x13TpTAAUBy3xqw2Hqtxus",
     "photos": "https://photos.app.goo.gl/2krSUsfGVvsUvJ737",
-    "photos2": "https://photos.app.goo.gl/QKJRJRYpoZR5Y5cU6"
+    "photos2": "https://photos.app.goo.gl/QKJRJRYpoZR5Y5cU6",
+    "gpx": "https://drive.google.com/uc?export=download&id=1HqtLF9GWJeOGvFGBVum66mS366fgwOjH"
   },
-  "track": null,
+  "track": {
+    "km": 29.35,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/"
 }

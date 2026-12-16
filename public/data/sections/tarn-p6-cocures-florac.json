@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "299407189",
+  "gpxId": "1qSzN6PY5PlShNqQQJemHVCZYrkudKeKu",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -58,8 +59,13 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-tarn-p6-cocures-florac-299407189",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=715",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
+    "gpx": "https://drive.google.com/uc?export=download&id=1qSzN6PY5PlShNqQQJemHVCZYrkudKeKu"
   },
-  "track": null,
+  "track": {
+    "km": 3.53,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/tarn/p6-cocures-florac/"
 }

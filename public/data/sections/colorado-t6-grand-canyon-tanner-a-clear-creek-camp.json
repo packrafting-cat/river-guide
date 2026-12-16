@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-19",
   "wikilocId": "242803769",
+  "gpxId": "13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -142,8 +143,13 @@
     "blog": "https://blog.packrafting.cat/t6-grand-canyon-tanner-a-clear-creek-camp",
     "wikiloc": "https://loc.wiki/t/242803769?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1doHkon-rcwM0Fwsm6abezFJ1jLL5CVE",
-    "photos": "https://photos.app.goo.gl/KNUxKP8vqgBgKgFV7"
+    "photos": "https://photos.app.goo.gl/KNUxKP8vqgBgKgFV7",
+    "gpx": "https://drive.google.com/uc?export=download&id=13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa"
   },
-  "track": null,
+  "track": {
+    "km": 25.01,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t6-grand-canyon-tanner-a-clear-creek-camp/"
 }

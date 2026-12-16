@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-25",
   "wikilocId": "242871894",
+  "gpxId": "1rhbaHMd0c0X-cAoB-rUoAuwbVjsfS6VP",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -129,8 +130,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242871894?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1O4lhZxcLusgiMEM8C4mGlDwtiCE9tjc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1O4lhZxcLusgiMEM8C4mGlDwtiCE9tjc",
+    "gpx": "https://drive.google.com/uc?export=download&id=1rhbaHMd0c0X-cAoB-rUoAuwbVjsfS6VP"
   },
-  "track": null,
+  "track": {
+    "km": 18.65,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/"
 }

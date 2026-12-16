@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "259525618",
+  "gpxId": "16HI62D0WT97bwwp3pA9UnNJ_H5uwl9x0",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -106,8 +107,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
     "rivermap": "https://rivermap.org/map/?inf=399#qKv---XphMTo6Ywx4tbv-P6Jlvj1",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907",
-    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA"
+    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA",
+    "gpx": "https://drive.google.com/uc?export=download&id=16HI62D0WT97bwwp3pA9UnNJ_H5uwl9x0"
   },
-  "track": null,
+  "track": {
+    "km": 10.21,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/"
 }

@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-06-08",
   "wikilocId": "269451250",
+  "gpxId": "12AtMzb_TMllkO4F__5dbSPTAc34Kvmw4",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -85,8 +86,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=378#sKx---9tVrRvxCmL_ETup7Ey2OOhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1093",
-    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
+    "gpx": "https://drive.google.com/uc?export=download&id=12AtMzb_TMllkO4F__5dbSPTAc34Kvmw4"
   },
-  "track": null,
+  "track": {
+    "km": 5.08,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/"
 }

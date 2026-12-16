@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-04-30",
   "wikilocId": "262761491",
+  "gpxId": "1spjlIinXKkSYu_r_An76Jl_HiL_u2ufR",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -101,8 +102,13 @@
     "rivermap": "https://rivermap.org/map/?inf=398",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon",
     "photos": "https://photos.app.goo.gl/h2wR7beLcCudrrGX6Packraft%20en%20el%20Preca%C3%B1on%20y%2010%20km%20iniciales%20del%20Ca%C3%B1%C3%B3n%20del%20Verd%C3%B3n.%20Francia",
-    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA"
+    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA",
+    "gpx": "https://drive.google.com/uc?export=download&id=1spjlIinXKkSYu_r_An76Jl_HiL_u2ufR"
   },
-  "track": null,
+  "track": {
+    "km": 14.14,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/"
 }

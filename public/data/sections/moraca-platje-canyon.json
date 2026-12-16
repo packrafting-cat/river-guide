@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-05-28",
   "wikilocId": "267421381",
+  "gpxId": "1SgO_gOGTadebI4SuurlhnGdVFJFeGxt2",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -90,8 +91,13 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Moraca",
     "video": "https://youtu.be/1Xyj_SaJ0zY?si=JFsAHS_AML5QLn9g",
     "photos": "https://photos.app.goo.gl/trxgX3wNXNUDg1Zt6",
-    "photos2": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
+    "photos2": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5",
+    "gpx": "https://drive.google.com/uc?export=download&id=1SgO_gOGTadebI4SuurlhnGdVFJFeGxt2"
   },
-  "track": null,
+  "track": {
+    "km": 19.86,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/moraca/platje-canyon/"
 }

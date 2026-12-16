@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-11-09",
   "wikilocId": "297956567",
+  "gpxId": "1xNhXvysi_aIBMaW76jlSKaezyUsX46qq",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -94,8 +95,13 @@
     "wikiloc": "https://loc.wiki/t/297956567?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
     "photos": "https://photos.app.goo.gl/15xo5ehENYkVt8kD8",
-    "photos2": "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6"
+    "photos2": "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6",
+    "gpx": "https://drive.google.com/uc?export=download&id=1xNhXvysi_aIBMaW76jlSKaezyUsX46qq"
   },
-  "track": null,
+  "track": {
+    "km": 9.2,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii-2/"
 }

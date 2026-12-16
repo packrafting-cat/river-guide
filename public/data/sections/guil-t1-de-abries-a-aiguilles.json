@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "269318208",
+  "gpxId": "1TyKkl16wZL009cZ85gg-eDa1-qJ8v9QA",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -85,8 +86,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=791#sKy---9vXC2QRuWc-eglF0pmyeCvW",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil",
-    "photos2": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+    "photos2": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1TyKkl16wZL009cZ85gg-eDa1-qJ8v9QA"
   },
-  "track": null,
+  "track": {
+    "km": 5.67,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/guil/t1-de-abries-a-aiguilles/"
 }

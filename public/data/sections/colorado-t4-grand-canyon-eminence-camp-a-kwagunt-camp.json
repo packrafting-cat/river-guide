@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-18",
   "wikilocId": "242800217",
+  "gpxId": "1unJgrnbX49TAnjI6OULJ0IpQ_rtLqD9C",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -189,8 +190,13 @@
     "blog": "https://blog.packrafting.cat/dia-6-tramo-4-expedicion-al-gran-can-del-colorado-en-packraft-2026-de-eminence-camp-a-nankoweap-camp",
     "wikiloc": "https://loc.wiki/t/242800217?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1649G9lqa9K4Wr6mbz1h-yUvDyd32Efg",
-    "photos": "https://photos.app.goo.gl/Yms7juw3Jeav7DA58"
+    "photos": "https://photos.app.goo.gl/Yms7juw3Jeav7DA58",
+    "gpx": "https://drive.google.com/uc?export=download&id=1unJgrnbX49TAnjI6OULJ0IpQ_rtLqD9C"
   },
-  "track": null,
+  "track": {
+    "km": 15.19,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp/"
 }

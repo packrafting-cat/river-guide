@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-04-26",
   "wikilocId": "260959464",
+  "gpxId": "1dRnAgbi_ooBO9Mj4LX8lRS2pDItE5k6U",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -72,8 +73,13 @@
     "rivermap": "https://rivermap.org/map/?inf=1560#sKt---9xWWA1r3OPfn04_NMm6YIq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
     "video": "https://youtu.be/qoxwVrpBpvE?si=eq-hWqJDfKYYP9Ir",
-    "photos": "https://photos.app.goo.gl/EgnGKLj4LrgoYvaz5"
+    "photos": "https://photos.app.goo.gl/EgnGKLj4LrgoYvaz5",
+    "gpx": "https://drive.google.com/uc?export=download&id=1dRnAgbi_ooBO9Mj4LX8lRS2pDItE5k6U"
   },
-  "track": null,
+  "track": {
+    "km": 14.43,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ara/t2-broto-a-fiscal/"
 }

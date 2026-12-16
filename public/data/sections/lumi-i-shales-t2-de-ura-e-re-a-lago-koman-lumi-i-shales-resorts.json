@@ -32,6 +32,7 @@
   "year": 2025,
   "date": "2025-08-18",
   "wikilocId": "227489472",
+  "gpxId": "1icsSRRBx4UEoV4pMAUAcicMigbUTX74q",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -137,8 +138,13 @@
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Lumi_i_Shales/parcours:3210",
     "video": "https://vimeo.com/319483561?fl=pl&fe=sh",
     "photos": "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
-    "photos2": "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
+    "photos2": "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n",
+    "gpx": "https://drive.google.com/uc?export=download&id=1icsSRRBx4UEoV4pMAUAcicMigbUTX74q"
   },
-  "track": null,
+  "track": {
+    "km": 15.97,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/lumi-i-shales/t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts/"
 }

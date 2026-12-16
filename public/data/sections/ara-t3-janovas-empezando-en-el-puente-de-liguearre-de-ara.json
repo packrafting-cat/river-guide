@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-04-25",
   "wikilocId": "262986330",
+  "gpxId": "1dwEX9F4tnGhRyE7EA7v1c5KAG72FfMJH",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -57,8 +58,13 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ara",
     "wikiloc": "https://loc.wiki/t/262986330?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
+    "gpx": "https://drive.google.com/uc?export=download&id=1dwEX9F4tnGhRyE7EA7v1c5KAG72FfMJH"
   },
-  "track": null,
+  "track": {
+    "km": 16.15,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/"
 }

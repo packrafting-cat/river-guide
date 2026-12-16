@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-08-17",
   "wikilocId": null,
+  "gpxId": "1nEtEvWkOX32Ho8iZeKSCgX9ucPXYLBMV",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -81,8 +82,13 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-mijares-tramo-posterior-al-embalse-del-sitchar",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
-    "photos": "https://photos.app.goo.gl/M8RdyePuBV27HAFs7"
+    "photos": "https://photos.app.goo.gl/M8RdyePuBV27HAFs7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1nEtEvWkOX32Ho8iZeKSCgX9ucPXYLBMV"
   },
-  "track": null,
+  "track": {
+    "km": 3.01,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/mijares/tramo-despues-embalse-sitjar/"
 }

@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-21",
   "wikilocId": "242864323",
+  "gpxId": "1Y6A3Z-Xf2WSnQlX78d8UK9fHWg1oolg1",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -180,8 +181,13 @@
     "wikiloc": "https://loc.wiki/t/242864323?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1T0RBGN40UIJgGYl7DNIhw_yK7uG55aI",
     "photos": "https://photos.app.goo.gl/ta2fuyAJoEwi7UKB6",
-    "photos2": "https://photos.app.goo.gl/GVdraxrJw6uqiAiz7"
+    "photos2": "https://photos.app.goo.gl/GVdraxrJw6uqiAiz7",
+    "gpx": "https://drive.google.com/uc?export=download&id=1Y6A3Z-Xf2WSnQlX78d8UK9fHWg1oolg1"
   },
-  "track": null,
+  "track": {
+    "km": 19.06,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t8-boucher-camp-a-bass-camp/"
 }

@@ -29,6 +29,7 @@
   "year": 2026,
   "date": "2026-04-28",
   "wikilocId": "263037881",
+  "gpxId": "1jArxICwdnXvJ9KNQnBztIYM4p1ZJk6NA",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -72,8 +73,13 @@
     "rivermap": "https://rivermap.org/map/?inf=857#mKw---XxwtwQTk9l7jDpF19X3QAs",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
     "video": "https://www.youtube.com/watch?v=027R8vU-RA8",
-    "photos": "https://photos.app.goo.gl/8yChmmTkFzTcmzFh9"
+    "photos": "https://photos.app.goo.gl/8yChmmTkFzTcmzFh9",
+    "gpx": "https://drive.google.com/uc?export=download&id=1jArxICwdnXvJ9KNQnBztIYM4p1ZJk6NA"
   },
-  "track": null,
+  "track": {
+    "km": 23.37,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/drome/de-die-a-salhans-trainrafting/"
 }

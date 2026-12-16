@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "193710496",
+  "gpxId": "1aFfLfJho9sBEDtjEDnwszEuPtm7Qxoxz",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -199,8 +200,13 @@
     "rivermap": "https://rivermap.org/map/?inf=1217#mKw---XEyjRtgBSfTS0cF19X0G7_",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
     "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
-    "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093"
+    "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093",
+    "gpx": "https://drive.google.com/uc?export=download&id=1aFfLfJho9sBEDtjEDnwszEuPtm7Qxoxz"
   },
-  "track": null,
+  "track": {
+    "km": 35.17,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/orb/t1-colombieres-tarassac/"
 }

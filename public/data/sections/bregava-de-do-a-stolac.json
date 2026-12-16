@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "263698106",
+  "gpxId": "1IMqRlydW22eHyPWNnW5lk4ia2ua50y7C",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -56,8 +57,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-bregava-bosnia-herzegovina",
     "wikiloc": "https://loc.wiki/t/263698106?wa=sc",
-    "rivermap": "https://rivermap.org/map/?inf=5170"
+    "rivermap": "https://rivermap.org/map/?inf=5170",
+    "gpx": "https://drive.google.com/uc?export=download&id=1IMqRlydW22eHyPWNnW5lk4ia2ua50y7C"
   },
-  "track": null,
+  "track": {
+    "km": 5.83,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/bregava/de-do-a-stolac/"
 }

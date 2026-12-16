@@ -32,6 +32,7 @@
   "year": 2024,
   "date": "2024-07-01",
   "wikilocId": "177765845",
+  "gpxId": "1SzKOOUVZlI3Tdh_LPPTqb18rmpdiQqD8",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -61,8 +62,13 @@
     "blog": "https://blog.packrafting.cat/packrafting-cemit-river-montenegro",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/cemit-river-packrafting-y-bici-177765845",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Cemit_Cijevna",
-    "photos": "https://photos.app.goo.gl/1broVxLtkUoGj85z8"
+    "photos": "https://photos.app.goo.gl/1broVxLtkUoGj85z8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1SzKOOUVZlI3Tdh_LPPTqb18rmpdiQqD8"
   },
-  "track": null,
+  "track": {
+    "km": 7.83,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/cemit/canyon-cijevna/"
 }

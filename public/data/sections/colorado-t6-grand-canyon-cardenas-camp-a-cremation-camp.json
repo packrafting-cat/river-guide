@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-01-21",
   "wikilocId": "242803769",
+  "gpxId": "13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa",
   "flatwater": false,
   "verified": false,
   "blogState": null,
@@ -140,8 +141,13 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/242803769?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1doHkon-rcwM0Fwsm6abezFJ1jLL5CVE"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1doHkon-rcwM0Fwsm6abezFJ1jLL5CVE",
+    "gpx": "https://drive.google.com/uc?export=download&id=13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa"
   },
-  "track": null,
+  "track": {
+    "km": 25.01,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/"
 }

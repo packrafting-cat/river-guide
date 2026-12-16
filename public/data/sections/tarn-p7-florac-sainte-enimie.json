@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-12-06",
   "wikilocId": "299407279",
+  "gpxId": "1QVD6XAvsJ6YlSDxvYPAzQ5IHJaSwkvQr",
   "flatwater": false,
   "verified": true,
   "blogState": "draft",
@@ -261,8 +262,13 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-tarn-p7-florac-sainte-enimie-299407279",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
-    "photos2": "https://photos.app.goo.gl/kofnm5z4GJGBy1rT8"
+    "photos2": "https://photos.app.goo.gl/kofnm5z4GJGBy1rT8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1QVD6XAvsJ6YlSDxvYPAzQ5IHJaSwkvQr"
   },
-  "track": null,
+  "track": {
+    "km": 29.32,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/tarn/p7-florac-sainte-enimie/"
 }

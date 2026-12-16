@@ -32,6 +32,7 @@
   "year": 2026,
   "date": "2026-02-15",
   "wikilocId": "250833874",
+  "gpxId": "1gKndyOdJarJ__MTmTVyKDwCodwdzJTno",
   "flatwater": false,
   "verified": false,
   "blogState": "draft",
@@ -75,8 +76,13 @@
     "wikiloc": "https://loc.wiki/t/250833874?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
     "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO",
-    "photos": "https://photos.app.goo.gl/2HLxnfQwRRHFc8Ru8"
+    "photos": "https://photos.app.goo.gl/2HLxnfQwRRHFc8Ru8",
+    "gpx": "https://drive.google.com/uc?export=download&id=1gKndyOdJarJ__MTmTVyKDwCodwdzJTno"
   },
-  "track": null,
+  "track": {
+    "km": 1,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/isabena/t3-tramo-bajo-de-la-colomina-a-torrelabad/"
 }

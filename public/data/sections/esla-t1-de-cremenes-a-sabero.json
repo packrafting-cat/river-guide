@@ -32,6 +32,7 @@
   "year": null,
   "date": null,
   "wikilocId": "273094649",
+  "gpxId": "1CYlgEANBFBqP-NvP5gL7iKmB_ssoMNbG",
   "flatwater": false,
   "verified": true,
   "blogState": "published",
@@ -125,8 +126,13 @@
     "wikiloc": "https://loc.wiki/t/273094649?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Ee2rV7PZ_coz45Nrk0q4_39fbxULQLY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Esla/parcours:3250",
-    "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76"
+    "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76",
+    "gpx": "https://drive.google.com/uc?export=download&id=1CYlgEANBFBqP-NvP5gL7iKmB_ssoMNbG"
   },
-  "track": null,
+  "track": {
+    "km": 12.82,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/esla/t1-de-cremenes-a-sabero/"
 }
