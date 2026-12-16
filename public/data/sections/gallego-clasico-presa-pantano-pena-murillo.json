@@ -52,5 +52,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
   },
-  "track": null
+  "track": {
+    "km": 2.42,
+    "matched": true
+  }
 }

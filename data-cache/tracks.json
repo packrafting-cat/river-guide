@@ -1,4 +1,11 @@
 {
+ "cinca-fraga-aiguabarreig": {
+  "key": "04bb8d9ab1c0",
+  "status": "ok",
+  "km": 1.23,
+  "matched": true,
+  "at": "2026-12-16T10:16:09.131Z"
+ },
  "dee-horseshoe-llangollen": {
   "key": "96df4bad507e",
   "status": "ok",
@@ -20,12 +27,61 @@
   "matched": true,
   "at": "2026-12-16T09:58:41.263Z"
  },
+ "gallego-clasico-presa-pantano-pena-murillo": {
+  "key": "faeede21ab99",
+  "status": "ok",
+  "km": 2.42,
+  "matched": true,
+  "at": "2026-12-16T10:21:01.572Z"
+ },
+ "koritnica-t1-fort-kluze-to-soca": {
+  "key": "2c3d541d42fd",
+  "status": "ok",
+  "km": 60.45,
+  "matched": true,
+  "at": "2026-12-16T10:19:35.619Z"
+ },
+ "koritnica-t1-koritnica-fort-kluze-to-soca": {
+  "key": "fbcfc5779379",
+  "status": "ok",
+  "km": 4.7,
+  "matched": true,
+  "at": "2026-12-16T10:18:08.546Z"
+ },
+ "mar-la-rapita-far-de-la-banya": {
+  "key": "a41a88727e3c",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T10:12:33.441Z"
+ },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
   "key": "1b23b47f279b",
   "status": "ok",
   "km": 13.91,
   "matched": true,
   "at": "2026-12-16T10:01:20.121Z"
+ },
+ "noguera-pallaresa-clasico-llavorsi-rialp-sort": {
+  "key": "dfe933b5de71",
+  "status": "ok",
+  "km": 14.92,
+  "matched": true,
+  "at": "2026-12-16T10:22:31.780Z"
+ },
+ "sava-kranjska-gora-dovje": {
+  "key": "2bee120ac6db",
+  "status": "ok",
+  "km": 0.77,
+  "matched": true,
+  "at": "2026-12-16T10:23:17.906Z"
+ },
+ "segre-cua-panta-camarassa": {
+  "key": "b218a0d5acab",
+  "status": "ok",
+  "km": 0.25,
+  "matched": true,
+  "at": "2026-12-16T10:17:22.200Z"
  },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "92a25708553a",
@@ -54,5 +110,12 @@
   "km": 11.26,
   "matched": true,
   "at": "2026-12-16T09:49:19.696Z"
+ },
+ "ter-bescano-girona": {
+  "key": "8fcceaa8bf52",
+  "status": "ok",
+  "km": 7.45,
+  "matched": true,
+  "at": "2026-12-16T10:13:26.778Z"
  }
 }
