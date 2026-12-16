@@ -28,6 +28,8 @@ kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #c
 .toggle input { width: 17px; height: 17px; accent-color: var(--accent); }
 .ph .video { position: absolute; left: 6px; top: 6px; font-size: 11px; background: #c0392b; color: #fff; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
 .grid.only-photos .ph.is-video { display: none; }
+.grid.only-good .ph:not(.good) { display: none; }
+.ph .ok { position: absolute; left: 6px; top: 6px; font-size: 11px; background: #19a7a0; color: #fff; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
 .msg { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(5,15,20,.92); display: grid; place-items: center; cursor: zoom-out; }
 .zoom[hidden] { display: none; }
