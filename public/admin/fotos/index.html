@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Asistente de imágenes destacadas · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/fotos/fotos.css">
+</head>
+<body>
+  <header class="top">
+    <div class="who">
+      <span class="tag" id="state">…</span>
+      <h1 id="name">Cargando…</h1>
+      <p id="meta"></p>
+    </div>
+    <div class="progress"><b id="count">0</b> elegidas · <span id="left">–</span> por hacer<div class="bar"><i id="bar"></i></div></div>
+    <div class="actions">
+      <button type="button" id="undo" title="Deshacer la última (Z)">↶ Deshacer</button>
+      <button type="button" id="skip" title="Saltar este tramo (S)">Saltar →</button>
+      <button type="button" id="copy" class="primary" title="Copiar las elegidas para pegarlas en el chat con Claude">Copiar elegidas</button>
+    </div>
+  </header>
+  <p class="help">Haz clic en la foto que quieras como imagen destacada: se guarda y pasa al siguiente tramo al instante. <kbd>S</kbd> salta, <kbd>Z</kbd> deshace, clic derecho o <kbd>Mayús</kbd>+clic amplía la foto. Primero van los tramos con artículo publicado, luego los borradores y al final los que no tienen artículo. Lo elegido se guarda en este navegador; cuando quieras, pulsa «Copiar elegidas» y pégalo en el chat.</p>
+  <main id="grid" class="grid"></main>
+  <div id="zoom" class="zoom" hidden><img alt=""></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/admin/fotos/fotos.js"></script>
+</body>
+</html>

@@ -318,7 +318,7 @@ const toIndex = (s) => ({
 // ----------------------------------------------------------------- escritura
 
 async function writeIfChanged(file, data) {
-  const json = JSON.stringify(data, null, /(index|calendar)\.json$/.test(file) ? 0 : 2) + '\n';
+  const json = JSON.stringify(data, null, /(index|calendar|fotos)\.json$/.test(file) ? 0 : 2) + '\n';
   const prev = existsSync(file) ? await readFile(file, 'utf8') : null;
   if (prev === json) return false;
   await writeFile(file, json);
@@ -355,7 +355,7 @@ async function main() {
   for (const s of sections) { s.track = tracks.has(s.id) ? tracks.get(s.id) : null; s.page = pagePath(s); }
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
-  if (rows) await writeCalendar();
+  if (rows) { await writeCalendar(); await writePhotoPicks(); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -405,6 +405,7 @@ function sectionsFromRows(rows) {
     const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
     calendarRow(get, s, sourceRow);
+    photoPickRow(get, s, sourceRow);
   }
   return sections;
 }
@@ -436,6 +437,35 @@ function calendarRow(get, s, row) {
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
   });
+}
+
+// ------------------------------------------- asistente de imágenes destacadas (/admin/fotos/)
+// Filas con álbum de Google Fotos cuya imagen destacada falta o es el logo de relleno.
+const PLACEHOLDERS = [
+  'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OB', // logo Packrafting.cat
+  'https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2G', // miniatura de relleno
+];
+const photoPicks = [];
+function photoPickRow(get, s, row) {
+  const albums = [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u));
+  if (!albums.length) return;
+  const img = url(get('feature_image')) || url(get('featureImageUrl')) || '';
+  const placeholder = !img || PLACEHOLDERS.some((p) => img.startsWith(p));
+  if (!placeholder) return;
+  const blog = url(get('blogURL'));
+  const hasBlog = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
+  const pub = clean(get('Publish')).toLowerCase();
+  photoPicks.push({
+    row, id: s?.id || null, r: clean(get('Río')), s: clean(get('Tramo')) || null,
+    b: hasBlog ? (pub === 's' ? 1 : 2) : 0, // 1 publicado, 2 borrador, 0 sin artículo
+    albums, ...(s?.page ? { page: s.page } : {}), ...(img ? { now: 'placeholder' } : {}),
+  });
+}
+async function writePhotoPicks() {
+  const prio = { 1: 0, 2: 1, 0: 2 };
+  photoPicks.sort((a, b) => prio[a.b] - prio[b.b] || a.row - b.row);
+  await writeIfChanged(path.join(OUT, 'fotos.json'), photoPicks);
+  console.log(`Asistente de fotos: ${photoPicks.length} filas sin imagen destacada propia.`);
 }
 
 async function writeCalendar() {

@@ -1,0 +1,45 @@
+/**
+ * GET /api/album?u=<enlace compartido de Google Fotos>
+ * Devuelve las fotos de un álbum compartido públicamente: { title, photos: [{ u, w, h }] }.
+ * «u» es la URL directa de la imagen (lh3.googleusercontent.com), sin sufijo de tamaño.
+ * Solo acepta enlaces de Google Fotos (no es un proxy abierto) y guarda la respuesta 12 h en caché.
+ * Lo usa el asistente de imágenes destacadas (/admin/fotos/).
+ */
+const OK_HOSTS = /^(photos\.app\.goo\.gl|photos\.google\.com|goo\.gl)$/;
+
+const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
+  status,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=43200', ...extra },
+});
+
+export async function onRequestGet({ request, waitUntil }) {
+  const u = new URL(request.url).searchParams.get('u') || '';
+  let target;
+  try { target = new URL(u); } catch { return json({ error: 'enlace no válido' }, 400); }
+  if (target.protocol !== 'https:' || !OK_HOSTS.test(target.hostname)) return json({ error: 'solo enlaces de Google Fotos' }, 400);
+
+  const cache = caches.default;
+  const key = new Request(`https://album-cache.local/${encodeURIComponent(target.href)}`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+
+  let res;
+  try {
+    res = await fetch(target.href, { redirect: 'follow', headers: { 'accept-language': 'es-ES,es;q=0.9', 'user-agent': 'Mozilla/5.0 (compatible; RiverGuideBot/1.0; +https://kayak-whitewater-river-guide.packrafting.cat)' } });
+  } catch { return json({ error: 'no se pudo abrir el álbum' }, 502); }
+  if (!res.ok) return json({ error: `Google Fotos respondió ${res.status}` }, 502);
+  const html = await res.text();
+  const seen = new Set();
+  const photos = [];
+  for (const m of html.matchAll(/\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[^"]+)",(\d+),(\d+)/g)) {
+    const base = m[1].replace(/=[^/=]*$/, '');
+    if (seen.has(base)) continue;
+    seen.add(base);
+    photos.push({ u: base, w: Number(m[2]), h: Number(m[3]) });
+    if (photos.length >= 400) break;
+  }
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]?.replace(/\s*-\s*Google (Fotos|Photos)\s*$/, '') || '';
+  const out = json({ title, photos, album: res.url });
+  if (photos.length) waitUntil(cache.put(key, out.clone()));
+  return out;
+}
