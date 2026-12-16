@@ -20,7 +20,7 @@ const albumCache = new Map(); // enlace → Promise<{title, photos}>
 
 function loadAlbum(u) {
   if (!albumCache.has(u)) {
-    albumCache.set(u, fetch(`/api/album?u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión', photos: [] })));
+    albumCache.set(u, fetch(`/api/album?v=2&u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión', photos: [] })));
   }
   return albumCache.get(u);
 }
