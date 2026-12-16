@@ -222,7 +222,7 @@ async function readSheet(token) {
 function buildSection(get, id, sourceRow) {
   const pick = pickFor(id, sourceRow);
   const sheetImg = url(get('feature_image')) || url(get('featureImageUrl')) || '';
-  const sheetIsPlaceholder = !sheetImg || PLACEHOLDERS.some((p) => sheetImg.startsWith(p));
+  const sheetIsPlaceholder = isPlaceholderImg(sheetImg);
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
   if (!start) return null;
   let end = point(get('LatitudFin'), get('LongitudFin'));
@@ -248,7 +248,8 @@ function buildSection(get, id, sourceRow) {
   const published = blogState === 'published';
   const hasPost = !!blogState;
   // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
-  const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature : hasPost ? sheetImg || null : null;
+  const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature
+    : hasPost && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -469,12 +470,15 @@ const PLACEHOLDERS = [
   'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OB', // logo Packrafting.cat
   'https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2G', // miniatura de relleno
 ];
+// Imágenes de la antigua web www.packrafting.cat: ya no se sirven, cuentan como «sin imagen».
+const BROKEN_IMG = /^https?:\/\/(www\.)?packrafting\.cat\/content\//;
+const isPlaceholderImg = (img) => !img || BROKEN_IMG.test(img) || PLACEHOLDERS.some((p) => img.startsWith(p));
 const photoPicks = [];
 function photoPickRow(get, s, row) {
   const albums = [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u));
   if (!albums.length) return;
   const img = url(get('feature_image')) || url(get('featureImageUrl')) || '';
-  const placeholder = !img || PLACEHOLDERS.some((p) => img.startsWith(p));
+  const placeholder = isPlaceholderImg(img);
   // Sin imagen propia → elegir destacada y galería. Con imagen propia y sin galería → solo galería.
   if (!placeholder && pickFor(s?.id || clean(get('id')), row)) return;
   const mode = placeholder ? 'feature' : 'gallery';
