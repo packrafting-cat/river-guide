@@ -66,19 +66,43 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
             <dl class="facts tr-facts"><div><dt>Distancia</dt><dd>27,6 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Vrbas</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Krivace <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=44.194839,17.339759" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=44.194839,17.339759" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Jajce <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=44.337274,17.270478" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=44.337274,17.270478" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Krivace</td><td class="mono">44.19484, 17.33976</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=44.194839,17.339759" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=44.194839,17.339759" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=44.194839,17.339759&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>27,6 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Jajce</td><td class="mono">44.33727, 17.27048</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=44.337274,17.270478" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=44.337274,17.270478" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=44.337274,17.270478&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/44.195/17.340?44.195,17.340,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
+          
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1Z6P90AR6GOm3psbkMOO8AVsodu_b3us" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://loc.wiki/t/270143431?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/rio-vrbas-bosnia-herzegovina" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://loc.wiki/t/270143431?wa=sc" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://rivermap.org/map/?inf=5179" target="_blank" rel="noopener">Rivermap</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1Z6P90AR6GOm3psbkMOO8AVsodu_b3us" target="_blank" rel="noopener">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
         </div>
@@ -87,17 +111,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=vrbas-babin-potok-jajce" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Vrbas <small>1</small></h2>
+            <ol><li class="cur" aria-current="page"><a href="/rios/vrbas/babin-potok-jajce/"><i class="gb" style="background:#8a97a0">–</i><span>Babin Potok - Jajce <small>27,6 km</small></span></a></li></ol>
+            <p><a href="/rios/vrbas/">Página del río Vrbas →</a></p>
+          </section>
         </aside>
       </div>
 
-      
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Vrbas%20%C2%B7%20Babin%20Potok%20-%20Jajce%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fvrbas%2Fbabin-potok-jajce%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fvrbas%2Fbabin-potok-jajce%2F&text=Vrbas%20%C2%B7%20Babin%20Potok%20-%20Jajce%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fvrbas%2Fbabin-potok-jajce%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fvrbas%2Fbabin-potok-jajce%2F&text=Vrbas%20%C2%B7%20Babin%20Potok%20-%20Jajce%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Vrbas%20%C2%B7%20Babin%20Potok%20-%20Jajce%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Vrbas%20%C2%B7%20Babin%20Potok%20-%20Jajce%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fvrbas%2Fbabin-potok-jajce%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/vrbas/babin-potok-jajce/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 572. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A572" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"vrbas-babin-potok-jajce","start":[44.194839,17.339759],"end":[44.337274,17.270478],"track":false,"color":"#8a97a0","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Vrbas · Babin Potok - Jajce","imageCaption":null,"title":"Vrbas · Babin Potok - Jajce","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vrbas/babin-potok-jajce/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"vrbas-babin-potok-jajce","start":[44.194839,17.339759],"end":[44.337274,17.270478],"track":false,"color":"#8a97a0","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Vrbas · Babin Potok - Jajce","imageCaption":null,"title":"Vrbas · Babin Potok - Jajce","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vrbas/babin-potok-jajce/","km":27.58}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

@@ -66,19 +66,40 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
             <dl class="facts tr-facts"><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Presa de Sopeira <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.312215,0.7419" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.312215,0.7419" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Central hidroeléctrica de Montañana <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.119353,0.702277" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.119353,0.702277" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Presa de Sopeira</td><td class="mono">42.31222, 0.74190</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.312215,0.7419" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.312215,0.7419" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.312215,0.7419&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>—</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Central hidroeléctrica de Montañana</td><td class="mono">42.11935, 0.70228</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.119353,0.702277" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.119353,0.702277" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.119353,0.702277&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/42.312/0.742?42.312,0.742,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
+          
+          
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-kayak-noguera-ribagorana" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana" target="_blank" rel="noopener">Eaux-Vives</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
         </div>
@@ -87,20 +108,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=noguera-ribagorzana-t1-sopeira-a-panta-de-canelles" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Noguera Ribagorzana <small>3</small></h2>
+            <ol><li><a href="/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"><i class="gb" style="background:#2f9e5b">II</i><span>Congost de Montrebei - Alberg Montfalco <small>26 km</small></span></a></li><li><a href="/rios/noguera-ribagorzana/congost-montrebei/"><i class="gb" style="background:#2f9e5b">II</i><span>Congost Montrebei <small>27 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/"><i class="gb" style="background:#8a97a0">–</i><span>T1 Sopeira a Panta de Cañelles</span></a></li></ol>
+            <p><a href="/rios/noguera-ribagorzana/">Página del río Noguera Ribagorzana →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Noguera Ribagorzana</h2>
-        <ol class="sections"><li><a href="/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Congost de Montrebei - Alberg Montfalco</b><small>Cataluña, España · 26 km</small></span></a></li><li><a href="/rios/noguera-ribagorzana/congost-montrebei/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Congost Montrebei</b><small>Lleida, España · 27 km</small></span></a></li></ol>
-        <p><a href="/rios/noguera-ribagorzana/">Todos los tramos del Noguera Ribagorzana →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Noguera%20Ribagorzana%20%C2%B7%20T1%20Sopeira%20a%20Panta%20de%20Ca%C3%B1elles%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fnoguera-ribagorzana%2Ft1-sopeira-a-panta-de-canelles%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fnoguera-ribagorzana%2Ft1-sopeira-a-panta-de-canelles%2F&text=Noguera%20Ribagorzana%20%C2%B7%20T1%20Sopeira%20a%20Panta%20de%20Ca%C3%B1elles%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fnoguera-ribagorzana%2Ft1-sopeira-a-panta-de-canelles%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fnoguera-ribagorzana%2Ft1-sopeira-a-panta-de-canelles%2F&text=Noguera%20Ribagorzana%20%C2%B7%20T1%20Sopeira%20a%20Panta%20de%20Ca%C3%B1elles%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Noguera%20Ribagorzana%20%C2%B7%20T1%20Sopeira%20a%20Panta%20de%20Ca%C3%B1elles%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Noguera%20Ribagorzana%20%C2%B7%20T1%20Sopeira%20a%20Panta%20de%20Ca%C3%B1elles%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fnoguera-ribagorzana%2Ft1-sopeira-a-panta-de-canelles%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 397. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A397" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"noguera-ribagorzana-t1-sopeira-a-panta-de-canelles","start":[42.312215,0.7419],"end":[42.119353,0.702277],"track":false,"color":"#8a97a0","image":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm","imageAlt":"Noguera Ribagorzana · T1 Sopeira a Panta de Cañelles","imageCaption":null,"title":"Noguera Ribagorzana · T1 Sopeira a Panta de Cañelles","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"noguera-ribagorzana-t1-sopeira-a-panta-de-canelles","start":[42.312215,0.7419],"end":[42.119353,0.702277],"track":false,"color":"#8a97a0","image":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm","imageAlt":"Noguera Ribagorzana · T1 Sopeira a Panta de Cañelles","imageCaption":null,"title":"Noguera Ribagorzana · T1 Sopeira a Panta de Cañelles","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/","km":null}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

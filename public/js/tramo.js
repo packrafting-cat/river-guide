@@ -3,6 +3,13 @@
 import { openGallery } from './gallery.js';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
+const $ = (q) => document.querySelector(q);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmt = (n, d = 0) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
+// Trazado por el cauce (si existe); lo usan el mapa, el perfil y el GPX.
+const trackPromise = data.track
+  ? fetch(`/data/tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  : Promise.resolve(null);
 
 // ------------------------------------------------------------------ mapa
 const el = document.getElementById('tr-map');
@@ -34,7 +41,7 @@ if (el && window.L && data.start) {
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());
 
   if (data.track) {
-    fetch(`/data/tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).then((t) => {
+    trackPromise.then((t) => {
       if (!t?.coords?.length) return;
       L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(map);
       const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
@@ -62,3 +69,130 @@ if (native && navigator.share) {
   native.hidden = false;
   native.addEventListener('click', () => navigator.share({ title: data.title, url: data.url }).catch(() => {}));
 }
+
+// ------------------------------------------------------------------ perfil altimétrico
+const R = 6371;
+function dist(a, b) {
+  const toRad = (x) => (x * Math.PI) / 180;
+  const dLat = toRad(b[0] - a[0]), dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+/** Reparte n puntos a distancias iguales a lo largo de una línea. */
+function resample(coords, n) {
+  const acc = [0];
+  for (let i = 1; i < coords.length; i++) acc.push(acc[i - 1] + dist(coords[i - 1], coords[i]));
+  const total = acc[acc.length - 1];
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    const d = (total * k) / (n - 1);
+    let i = acc.findIndex((x) => x >= d);
+    if (i <= 0) { out.push({ p: coords[0], d: 0 }); continue; }
+    const f = (d - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1);
+    out.push({ p: [coords[i - 1][0] + f * (coords[i][0] - coords[i - 1][0]), coords[i - 1][1] + f * (coords[i][1] - coords[i - 1][1])], d });
+  }
+  return out;
+}
+
+async function profile() {
+  const box = $('#tr-profile');
+  if (!box) return;
+  const t = await trackPromise;
+  let line = t?.coords?.length > 1 ? t.coords : null;
+  const straight = !line;
+  if (!line && data.start && data.end) line = [data.start, data.end];
+  if (!line) { box.innerHTML = '<p class="note">Sin coordenadas de desembarque: no se puede calcular el perfil.</p>'; return; }
+  const pts = resample(line, 80);
+  try {
+    const q = new URLSearchParams({ latitude: pts.map((x) => x.p[0].toFixed(5)).join(','), longitude: pts.map((x) => x.p[1].toFixed(5)).join(',') });
+    const res = await fetch(`https://api.open-meteo.com/v1/elevation?${q}`);
+    const { elevation } = await res.json();
+    if (!elevation?.length) throw new Error('sin datos');
+    // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
+    const ele = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 2), i + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
+    const km = pts[pts.length - 1].d;
+    const max = Math.max(...ele), min = Math.min(...ele);
+    const drop = ele[0] - ele[ele.length - 1];
+    const W = 600, H = 190, P = { l: 44, r: 10, t: 12, b: 26 };
+    const x = (d) => P.l + (d / (km || 1)) * (W - P.l - P.r);
+    const span = Math.max(20, max - min);
+    const lo = min - span * 0.1, hi = max + span * 0.1;
+    const y = (e) => P.t + (1 - (e - lo) / (hi - lo)) * (H - P.t - P.b);
+    const path = ele.map((e, i) => `${i ? 'L' : 'M'}${x(pts[i].d).toFixed(1)},${y(e).toFixed(1)}`).join('');
+    const area = `${path}L${x(km).toFixed(1)},${H - P.b}L${x(0).toFixed(1)},${H - P.b}Z`;
+    const ticks = [lo + (hi - lo) * 0.15, (lo + hi) / 2, hi - (hi - lo) * 0.15];
+    box.innerHTML = `
+      <dl class="tr-pstats">
+        <div><dt>Embarque</dt><dd>${fmt(ele[0])} m</dd></div>
+        <div><dt>Desembarque</dt><dd>${fmt(ele[ele.length - 1])} m</dd></div>
+        <div><dt>Desnivel</dt><dd>${fmt(drop)} m</dd></div>
+        <div><dt>Pendiente media</dt><dd>${fmt(drop / (km || 1), 1)} m/km · ${fmt((drop / ((km || 1) * 1000)) * 100, 2)} %</dd></div>
+      </dl>
+      <svg class="tr-psvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil altimétrico: de ${fmt(ele[0])} m a ${fmt(ele[ele.length - 1])} m en ${fmt(km, 1)} km">
+        ${ticks.map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)} m</text>`).join('')}
+        <path d="${area}" class="area"/><path d="${path}" class="line"/>
+        <circle cx="${x(0)}" cy="${y(ele[0])}" r="5" class="pin"/><circle cx="${x(km)}" cy="${y(ele[ele.length - 1])}" r="5" class="pout"/>
+        <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(km, 1)} km</text>
+      </svg>
+      <p class="note">${straight ? 'Calculado en línea recta entre embarque y desembarque (todavía no hay trazado por el cauce): muy orientativo. ' : 'Calculado sobre el trazado por el cauce. '}Altitudes del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, suavizadas.</p>`;
+  } catch {
+    box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
+  }
+}
+
+// ------------------------------------------------------------------ previsión meteorológica
+const WMO = [[0, '☀️', 'Despejado'], [1, '🌤️', 'Poco nuboso'], [2, '⛅', 'Nubes y claros'], [3, '☁️', 'Cubierto'], [45, '🌫️', 'Niebla'], [48, '🌫️', 'Niebla'],
+  [51, '🌦️', 'Llovizna'], [53, '🌦️', 'Llovizna'], [55, '🌦️', 'Llovizna'], [56, '🌧️', 'Llovizna helada'], [57, '🌧️', 'Llovizna helada'],
+  [61, '🌧️', 'Lluvia débil'], [63, '🌧️', 'Lluvia'], [65, '🌧️', 'Lluvia fuerte'], [66, '🌧️', 'Lluvia helada'], [67, '🌧️', 'Lluvia helada'],
+  [71, '🌨️', 'Nieve débil'], [73, '🌨️', 'Nieve'], [75, '❄️', 'Nieve fuerte'], [77, '🌨️', 'Granos de nieve'], [80, '🌦️', 'Chubascos'], [81, '🌧️', 'Chubascos'],
+  [82, '⛈️', 'Chubascos fuertes'], [85, '🌨️', 'Chubascos de nieve'], [86, '🌨️', 'Chubascos de nieve'], [95, '⛈️', 'Tormenta'], [96, '⛈️', 'Tormenta con granizo'], [99, '⛈️', 'Tormenta con granizo']];
+const wmo = (c) => WMO.find((w) => w[0] === c) || [c, '🌡️', ''];
+
+async function weather() {
+  const box = $('#tr-weather');
+  if (!box || !data.start) { if (box) box.innerHTML = '<p class="note">Sin coordenadas.</p>'; return; }
+  try {
+    const q = new URLSearchParams({ latitude: data.start[0], longitude: data.start[1], timezone: 'auto', forecast_days: 7,
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max' });
+    const d = (await (await fetch(`https://api.open-meteo.com/v1/forecast?${q}`)).json()).daily;
+    box.innerHTML = `<ol class="tr-days">${d.time.map((t, i) => {
+      const [, icon, label] = wmo(d.weather_code[i]);
+      const day = new Date(`${t}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
+      return `<li title="${esc(label)}"><b>${esc(i === 0 ? 'Hoy' : day)}</b><span class="wi" aria-hidden="true">${icon}</span><span class="wl">${esc(label)}</span>
+        <span class="tt">${fmt(d.temperature_2m_max[i])}° <small>${fmt(d.temperature_2m_min[i])}°</small></span>
+        <span class="pp">💧 ${fmt(d.precipitation_sum[i], 1)} mm${d.precipitation_probability_max?.[i] != null ? ` · ${d.precipitation_probability_max[i]}%` : ''}</span>
+        <span class="ww">💨 ${fmt(d.wind_speed_10m_max[i])} km/h</span></li>`;
+    }).join('')}</ol>`;
+  } catch {
+    box.innerHTML = '<p class="note">No se ha podido cargar la previsión ahora mismo.</p>';
+  }
+}
+
+// ------------------------------------------------------------------ descargas GPX
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/gpx+xml' }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const xml = (v) => esc(v).replace(/&#39;/g, '&apos;');
+const wpt = (p, name) => `  <wpt lat="${p[0]}" lon="${p[1]}"><name>${xml(name)}</name></wpt>\n`;
+function gpx(points, trk) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="The River Guide by Packrafting.cat" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${xml(data.title)}</name><link href="${xml(data.url)}"/></metadata>\n`
+    + points + (trk ? `  <trk><name>${xml(data.title)} (cauce, OpenStreetMap)</name><trkseg>\n${trk.map((p) => `    <trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('\n')}\n  </trkseg></trk>\n` : '') + '</gpx>\n';
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-gpx]');
+  if (!b) return;
+  const pts = (data.start ? wpt(data.start, 'Embarque') : '') + (data.end ? wpt(data.end, 'Desembarque') : '');
+  if (b.dataset.gpx === 'track') {
+    const t = await trackPromise;
+    download(`${data.id}-cauce.gpx`, gpx(pts, t?.coords));
+  } else {
+    download(`${data.id}-puntos.gpx`, gpx(pts));
+  }
+});
+
+profile();
+weather();

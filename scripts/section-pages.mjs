@@ -83,9 +83,14 @@ const summary = (s) => {
   return t.length > 200 ? t.slice(0, 197).replace(/\s+\S*$/, '') + '…' : t;
 };
 const pointLinks = (p) => `<span class="pt-links"><a class="mini" href="${gPoint(p)}" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="${gRoute(p)}" target="_blank" rel="noopener">Cómo llegar</a></span>`;
+const norm = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Clave para agrupar descensos del mismo tramo (mismo río y mismo nombre de tramo). */
+export const descentKey = (river, section) => `${norm(river)}|${norm(section)}`;
+const waze = (p) => `https://waze.com/ul?ll=${p[0]},${p[1]}&navigate=yes`;
+const fmtCoord = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
 const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-function sectionPage(s, siblings, t, site) {
+function sectionPage(s, siblings, t, site, descents = []) {
   const url = `${site}${s.page}`;
   const title = `${s.river} · ${s.section}`;
   const place = [s.area, s.region, s.country].filter(Boolean).join(', ');
@@ -107,7 +112,8 @@ function sectionPage(s, siblings, t, site) {
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
     s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
     s.basin && ['Cuenca', esc(s.basin)],
-    s.date && ['Descendido', esc(fmtDate(s.date))],
+    descents.length ? ['Descensos', `${descents.length}`] : null,
+    descents.length ? ['Último descenso', esc(fmtDate(descents[0]))] : s.date && ['Descendido', esc(fmtDate(s.date))],
   ].filter(Boolean);
   const f = s.flow || {};
   const hasFlow = f.min || f.good || f.max || f.gauge;
@@ -120,9 +126,17 @@ function sectionPage(s, siblings, t, site) {
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, color: colorFor(s),
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption,
-    title, url,
+    title, url, km: s.track?.km || s.km || null,
   };
-  const nav = [['#informacion', 'Información'], hasFlow && ['#caudal', 'Caudal'], ['#mapa', 'Mapa'], links && ['#enlaces', 'Enlaces'], others.length && ['#otros', 'Otros tramos'], ['#compartir', 'Compartir']].filter(Boolean);
+  const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
+  const nav = [['#informacion', 'Información'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
+    siblings.length > 1 && ['#otros', 'Otros tramos'], ['#compartir', 'Compartir']].filter(Boolean);
+  const endKm = s.track?.km || s.km;
+  const wps = [
+    s.start && { pk: 0, type: 'Embarque', name: s.putIn, p: s.start },
+    s.end && { pk: endKm, type: 'Desembarque', name: s.takeOut, p: s.end },
+  ].filter(Boolean);
   const share = (() => {
     const text = `${title} — The River Guide by Packrafting.cat`;
     const u = encodeURIComponent(url), tt = encodeURIComponent(text);
@@ -156,15 +170,41 @@ function sectionPage(s, siblings, t, site) {
           <section id="informacion" class="tr-block">
             <dl class="facts tr-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> ${esc(s.putIn || '—')} ${s.start ? pointLinks(s.start) : ''}</p>
-            <p><b>Fin:</b> ${esc(s.takeOut || '—')} ${s.end ? pointLinks(s.end) : ''}</p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody>${wps.map((w) => `<tr><td>${w.pk != null ? `${fmtKm(w.pk)} km` : '—'}</td><td><span class="wp-type wp-${w.type === 'Embarque' ? 'in' : 'out'}">${w.type}</span></td><td>${esc(w.name || '—')}</td><td class="mono">${fmtCoord(w.p)}</td><td class="wp-go"><a href="${gPoint(w.p)}" target="_blank" rel="noopener">Google Maps</a><a href="${gRoute(w.p)}" target="_blank" rel="noopener">Cómo llegar</a><a href="${waze(w.p)}" target="_blank" rel="noopener">Waze</a></td></tr>`).join('')}</tbody>
+            </table></div>
+            ${s.end ? '' : '<p class="note">Falta la coordenada del desembarque en la hoja.</p>'}
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
           ${s.highlights ? `<section class="tr-block"><h2>Rápidos y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            ${s.start ? `<p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>` : ''}
+          </section>
           ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
             ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
+          </section>` : ''}
+          ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            ${s.wikilocId ? `<h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe>` : ''}
+            ${myMapsMid ? `<h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe>` : ''}
+          </section>` : ''}
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              ${s.track ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
+              ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
+              ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}
+            </div>
+            <p class="note">${s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          ${descents.length ? `<section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${descents.length}</small></h2>
+            <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>
           </section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
         </div>
@@ -173,13 +213,14 @@ function sectionPage(s, siblings, t, site) {
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note">${s.track ? 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
+            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
+            <p><a href="${riverHref}">Página del río ${esc(s.river)} →</a></p>
+          </section>
         </aside>
       </div>
 
-      ${others.length ? `<section id="otros" class="tr-block"><h2>Otros tramos del ${esc(s.river)}</h2>
-        <ol class="sections">${others.map((x) => `<li><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span></a></li>`).join('')}</ol>
-        <p><a href="${riverHref}">Todos los tramos del ${esc(s.river)} →</a></p>
-      </section>` : ''}
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row">${share}</div></section>
       ${s.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(s.source.sheet)}», fila ${s.source.row}. <a href="${SHEET}&amp;range=A${s.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
@@ -220,6 +261,17 @@ function riverPage(name, list, t, site) {
 
 export async function buildSectionPages(sections, { publicDir, site, writeIfChanged }) {
   const t = await template(publicDir);
+  // Fechas de descenso de cada tramo (mismo río y nombre de tramo), de la más reciente a la más antigua.
+  const calFile = path.join(publicDir, 'data', 'calendar.json');
+  const byKey = new Map();
+  if (existsSync(calFile)) {
+    for (const e of JSON.parse(await readFile(calFile, 'utf8'))) {
+      const k = descentKey(e.r, e.s);
+      if (!byKey.has(k)) byKey.set(k, new Set());
+      byKey.get(k).add(e.d);
+    }
+  }
+  const descentsOf = (x) => [...(byKey.get(descentKey(x.river, x.section)) || [])].sort().reverse();
   const byRiver = new Map();
   for (const s of sections) {
     s.page = s.page || pagePath(s);
@@ -233,7 +285,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     list.sort((a, b) => coll.compare(a.section || '', b.section || ''));
     keep.add(r);
     if (await writeIfChanged(path.join(publicDir, 'rios', r, 'index.html'), riverPage(list[0].river, list, t, site))) n++;
-    for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site))) n++;
+    for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site, descentsOf(s)))) n++;
   }
   // Borra páginas de ríos y tramos que ya no existen.
   const rios = path.join(publicDir, 'rios');

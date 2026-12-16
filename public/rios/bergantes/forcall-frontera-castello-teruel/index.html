@@ -66,20 +66,46 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Distancia</dt><dd>39 km</dd></div><div><dt>Duración</dt><dd>23</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div><div><dt>Descendido</dt><dd>10 de noviembre de 2024</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Distancia</dt><dd>39 km</dd></div><div><dt>Duración</dt><dd>23</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>10 de noviembre de 2024</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Pont del Forcall <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=40.645299,-0.200437" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=40.645299,-0.200437" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Frontera Castelló - Teruel </p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Pont del Forcall</td><td class="mono">40.64530, -0.20044</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=40.645299,-0.200437" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=40.645299,-0.200437" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.645299,-0.200437&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            <p class="note">Falta la coordenada del desembarque en la hoja.</p>
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/40.645/-0.200?40.645,-0.200,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1GRICxyG1bI1U0z9X3J_XV-_Z0QELlY0" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://www.wikiloc.com/rafting-trails/packraft-rio-bergantes-tramo-navegable-forcall-frontera-castello-teruel-186381779" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
+            <ul class="tr-dates"><li><a href="/calendario/?dia=2024-11-10">10 de noviembre de 2024</a></li></ul>
+          </section>
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn primary" href="https://blog.packrafting.cat/packraft-en-el-rio-bergantes" target="_blank" rel="noopener">Artículo en el blog</a><a class="btn " href="https://www.wikiloc.com/rafting-trails/packraft-rio-bergantes-tramo-navegable-forcall-frontera-castello-teruel-186381779" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/Bergantes" target="_blank" rel="noopener">Eaux-Vives</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1GRICxyG1bI1U0z9X3J_XV-_Z0QELlY0" target="_blank" rel="noopener">Google My Maps</a><a class="btn " href="https://photos.app.goo.gl/49TYQsBtHLweH7Dj7" target="_blank" rel="noopener">Fotos</a><a class="btn " href="https://photos.app.goo.gl/ipkGQo6EyNjEZhSL7" target="_blank" rel="noopener">Más fotos</a></div></section>
         </div>
         <aside class="tr-side">
@@ -87,20 +113,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=bergantes-forcall-frontera-castello-teruel" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Bergantes <small>4</small></h2>
+            <ol><li><a href="/rios/bergantes/bajada-con-carlos/"><i class="gb" style="background:#2378c8">II-III</i><span>Bajada con Carlos <small>39 km</small></span></a></li><li><a href="/rios/bergantes/bajada-con-david/"><i class="gb" style="background:#2378c8">II-III</i><span>Bajada con David <small>39 km</small></span></a></li><li><a href="/rios/bergantes/bajada-con-luis/"><i class="gb" style="background:#2378c8">II-III</i><span>Bajada con Luis <small>39 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/bergantes/forcall-frontera-castello-teruel/"><i class="gb" style="background:#2378c8">II-III</i><span>Forcall - Frontera Castelló - Teruel <small>39 km</small></span></a></li></ol>
+            <p><a href="/rios/bergantes/">Página del río Bergantes →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Bergantes</h2>
-        <ol class="sections"><li><a href="/rios/bergantes/bajada-con-carlos/"><i class="gb" style="background:#2378c8">II-III</i><span><b>Bajada con Carlos</b><small>Valencia, España · 39 km</small></span></a></li><li><a href="/rios/bergantes/bajada-con-david/"><i class="gb" style="background:#2378c8">II-III</i><span><b>Bajada con David</b><small>Valencia, España · 39 km</small></span></a></li><li><a href="/rios/bergantes/bajada-con-luis/"><i class="gb" style="background:#2378c8">II-III</i><span><b>Bajada con Luis</b><small>Valencia, España · 39 km</small></span></a></li></ol>
-        <p><a href="/rios/bergantes/">Todos los tramos del Bergantes →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Bergantes%20%C2%B7%20Forcall%20-%20Frontera%20Castell%C3%B3%20-%20Teruel%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fbergantes%2Fforcall-frontera-castello-teruel%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fbergantes%2Fforcall-frontera-castello-teruel%2F&text=Bergantes%20%C2%B7%20Forcall%20-%20Frontera%20Castell%C3%B3%20-%20Teruel%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fbergantes%2Fforcall-frontera-castello-teruel%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fbergantes%2Fforcall-frontera-castello-teruel%2F&text=Bergantes%20%C2%B7%20Forcall%20-%20Frontera%20Castell%C3%B3%20-%20Teruel%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Bergantes%20%C2%B7%20Forcall%20-%20Frontera%20Castell%C3%B3%20-%20Teruel%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Bergantes%20%C2%B7%20Forcall%20-%20Frontera%20Castell%C3%B3%20-%20Teruel%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fbergantes%2Fforcall-frontera-castello-teruel%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/bergantes/forcall-frontera-castello-teruel/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 209. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A209" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"bergantes-forcall-frontera-castello-teruel","start":[40.645299,-0.200437],"end":null,"track":false,"color":"#2378c8","image":"https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg","imageFull":"https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg","imageAlt":"Bergantes · Forcall - Frontera Castelló - Teruel","imageCaption":null,"title":"Bergantes · Forcall - Frontera Castelló - Teruel","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/bergantes/forcall-frontera-castello-teruel/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"bergantes-forcall-frontera-castello-teruel","start":[40.645299,-0.200437],"end":null,"track":false,"color":"#2378c8","image":"https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg","imageFull":"https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg","imageAlt":"Bergantes · Forcall - Frontera Castelló - Teruel","imageCaption":null,"title":"Bergantes · Forcall - Frontera Castelló - Teruel","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/bergantes/forcall-frontera-castello-teruel/","km":39}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

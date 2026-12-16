@@ -22,7 +22,7 @@
 .tr-block h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; }
 .tr-block p { line-height: 1.55; margin: 6px 0; }
 .tr-facts { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 0; }
-.tr-side { position: sticky; top: calc(var(--top) + 64px); }
+.tr-side { position: static; }
 .tr-side .tr-block { padding: 10px; }
 .tr-map { height: min(62vh, 520px); border-radius: 10px; z-index: 0; }
 .tr-side .note { padding: 4px 6px 0; font-size: 13px; color: var(--muted); }
@@ -37,3 +37,55 @@
   .tr-side { position: static; order: -1; }
   .tr-map { height: 320px; }
 }
+
+/* Waypoints */
+.tr-block h2 small { font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 600; margin-left: 4px; }
+.tr-block h3 { font-size: 14px; margin: 14px 0 6px; }
+.tr-table-wrap { overflow-x: auto; }
+.tr-wps { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tr-wps th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tr-wps td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tr-wps .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; white-space: nowrap; }
+.wp-type { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.wp-in { background: #e3f4f2; color: #0f6f68; } .wp-out { background: #fde8e6; color: #a1281b; }
+.wp-go a { display: inline-block; margin: 0 8px 2px 0; font-size: 13px; font-weight: 600; color: var(--accent-ink, #0f6f68); white-space: nowrap; }
+
+/* Perfil altimétrico */
+.tr-pstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 0 0 10px; }
+.tr-pstats div { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.tr-pstats dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tr-pstats dd { margin: 2px 0 0; font-weight: 700; }
+.tr-psvg { width: 100%; height: auto; display: block; }
+.tr-psvg .grid { stroke: #e3e9ec; stroke-width: 1; }
+.tr-psvg text { font-size: 11px; fill: #7a8a93; font-family: inherit; }
+.tr-psvg .area { fill: rgba(30,111,217,.15); }
+.tr-psvg .line { fill: none; stroke: #1e6fd9; stroke-width: 2.5; stroke-linejoin: round; }
+.tr-psvg .pin { fill: #19a7a0; stroke: #fff; stroke-width: 2; } .tr-psvg .pout { fill: #c0392b; stroke: #fff; stroke-width: 2; }
+
+/* Meteo */
+.tr-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(96px, 1fr)); gap: 8px; overflow-x: auto; }
+.tr-days li { background: var(--bg); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 2px; text-align: center; font-size: 13px; }
+.tr-days b { text-transform: capitalize; }
+.tr-days .wi { font-size: 26px; line-height: 1.2; }
+.tr-days .wl { color: var(--muted); font-size: 12px; min-height: 2.4em; }
+.tr-days .tt { font-weight: 700; font-size: 15px; } .tr-days .tt small { color: var(--muted); font-weight: 600; }
+.tr-days .pp, .tr-days .ww { font-size: 12px; color: #33505e; }
+@media (max-width: 860px) { .tr-days { grid-template-columns: repeat(7, 110px); } }
+
+/* Mapas incrustados */
+.tr-embed { width: 100%; height: 420px; border: 0; border-radius: 10px; background: var(--bg); }
+
+/* Descensos */
+.tr-dates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-dates a { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; }
+.tr-dates a:hover { background: var(--deep); color: #fff; }
+
+/* Otros tramos del río (columna lateral) */
+.tr-others { padding: 14px 16px !important; }
+.tr-others ol { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
+.tr-others li a { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.tr-others li a:hover { background: var(--bg); }
+.tr-others li.cur a { background: #e3f4f2; font-weight: 700; }
+.tr-others li small { color: var(--muted); font-weight: 400; }
+.tr-others .gb { min-width: 40px; font-size: 11px; }
+.tr-others p { font-size: 13px; margin: 8px 0 0; }

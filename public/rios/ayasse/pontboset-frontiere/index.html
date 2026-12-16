@@ -66,23 +66,44 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#caudal">Caudal</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
             <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#1b1b1b">V</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ayasse</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> — <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=45.609515,7.683478" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=45.609515,7.683478" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> — <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=45.604734,7.689957" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=45.604734,7.689957" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>—</td><td class="mono">45.60952, 7.68348</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=45.609515,7.683478" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=45.609515,7.683478" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=45.609515,7.683478&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>0 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>—</td><td class="mono">45.60473, 7.68996</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=45.604734,7.689957" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=45.604734,7.689957" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=45.604734,7.689957&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/45.610/7.683?45.610,7.683,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow"><span><small>Mín.</small>25</span><span class="good"><small>Óptimo</small>29-40</span></div>
             
           </section>
+          
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn " href="https://rivermap.org/map/?inf=1147#sKE---9xJ3A2V49bF2oXcf0pmEQkhG" target="_blank" rel="noopener">Rivermap</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/ayasse" target="_blank" rel="noopener">Eaux-Vives</a></div></section>
         </div>
         <aside class="tr-side">
@@ -90,20 +111,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=ayasse-pontboset-frontiere" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Ayasse <small>2</small></h2>
+            <ol><li class="cur" aria-current="page"><a href="/rios/ayasse/pontboset-frontiere/"><i class="gb" style="background:#1b1b1b">V</i><span>Pontboset - Frontiere</span></a></li><li><a href="/rios/ayasse/trambesere-la-chataigne/"><i class="gb" style="background:#e0671f">IV</i><span>Trambesere - La Chataigne</span></a></li></ol>
+            <p><a href="/rios/ayasse/">Página del río Ayasse →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Ayasse</h2>
-        <ol class="sections"><li><a href="/rios/ayasse/trambesere-la-chataigne/"><i class="gb" style="background:#e0671f">IV</i><span><b>Trambesere - La Chataigne</b><small>Alpes Italianos, Italia</small></span></a></li></ol>
-        <p><a href="/rios/ayasse/">Todos los tramos del Ayasse →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Ayasse%20%C2%B7%20Pontboset%20-%20Frontiere%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fayasse%2Fpontboset-frontiere%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fayasse%2Fpontboset-frontiere%2F&text=Ayasse%20%C2%B7%20Pontboset%20-%20Frontiere%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fayasse%2Fpontboset-frontiere%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fayasse%2Fpontboset-frontiere%2F&text=Ayasse%20%C2%B7%20Pontboset%20-%20Frontiere%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Ayasse%20%C2%B7%20Pontboset%20-%20Frontiere%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Ayasse%20%C2%B7%20Pontboset%20-%20Frontiere%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fayasse%2Fpontboset-frontiere%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/ayasse/pontboset-frontiere/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 274. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A274" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"ayasse-pontboset-frontiere","start":[45.609515,7.683478],"end":[45.604734,7.689957],"track":false,"color":"#1b1b1b","image":null,"imageFull":null,"imageAlt":"Ayasse · Pontboset - Frontiere","imageCaption":null,"title":"Ayasse · Pontboset - Frontiere","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ayasse/pontboset-frontiere/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"ayasse-pontboset-frontiere","start":[45.609515,7.683478],"end":[45.604734,7.689957],"track":false,"color":"#1b1b1b","image":null,"imageFull":null,"imageAlt":"Ayasse · Pontboset - Frontiere","imageCaption":null,"title":"Ayasse · Pontboset - Frontiere","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ayasse/pontboset-frontiere/","km":null}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

@@ -67,22 +67,48 @@
         </div>
       </header>
       <p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#caudal">Caudal</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2f9e5b">II</span></dd></div><div><dt>Distancia</dt><dd>12,8 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Duero</dd></div><div><dt>Descendido</dt><dd>1 de julio de 2026</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2f9e5b">II</span></dd></div><div><dt>Distancia</dt><dd>12,8 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Duero</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>1 de julio de 2026</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Crémenes <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.9055,-5.14121" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.9055,-5.14121" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Playa fluvial de Sabero <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.837418,-5.126103" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.837418,-5.126103" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Crémenes</td><td class="mono">42.90550, -5.14121</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.9055,-5.14121" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.9055,-5.14121" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.9055,-5.14121&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>12,8 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Playa fluvial de Sabero</td><td class="mono">42.83742, -5.12610</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.837418,-5.126103" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.837418,-5.126103" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.837418,-5.126103&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           <section class="tr-block"><h2>Descripción</h2><p>Cauce amplio con sectores tranquilos y rampas de agua blanca, concentradas en los meandros. Recorrido de iniciación según la guía de 2013.</p></section>
           <section class="tr-block"><h2>Rápidos y puntos de interés</h2><p>Doble meandro con rampas y trenes de olas; zona de eslalon de Alejico. Agua fría por desembalse de fondo (guía de 2013).</p></section>
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/42.906/-5.141?42.906,-5.141,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow"></div>
             <p>Medidor: <a href="https://www.saihduero.es/risr/EA102" target="_blank" rel="noopener">EA102. Caudal en Esla en Las Salas ↗</a></p>
+          </section>
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1Ee2rV7PZ_coz45Nrk0q4_39fbxULQLY" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://loc.wiki/t/273094649?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
+            <ul class="tr-dates"><li><a href="/calendario/?dia=2026-07-01">1 de julio de 2026</a></li></ul>
           </section>
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn primary" href="https://blog.packrafting.cat/packraft-kayak-rio-esla-leon" target="_blank" rel="noopener">Artículo en el blog</a><a class="btn " href="https://loc.wiki/t/273094649?wa=sc" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/Esla" target="_blank" rel="noopener">Eaux-Vives</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1Ee2rV7PZ_coz45Nrk0q4_39fbxULQLY" target="_blank" rel="noopener">Google My Maps</a><a class="btn " href="https://photos.app.goo.gl/saV7nAU8mid3QAG76" target="_blank" rel="noopener">Fotos</a><a class="btn " href="https://photos.app.goo.gl/TJv3LDM1R1pqu7x86" target="_blank" rel="noopener">Más fotos</a></div></section>
         </div>
@@ -91,20 +117,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=esla-t1-de-cremenes-a-sabero-2" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Esla <small>3</small></h2>
+            <ol><li><a href="/rios/esla/classic-comercial-eslalom/"><i class="gb" style="background:#2f9e5b">II</i><span>Classic/Comercial. Eslálom <small>6 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/esla/t1-de-cremenes-a-sabero-2/"><i class="gb" style="background:#2f9e5b">II</i><span>T1 de Crémenes a Sabero <small>12,8 km</small></span></a></li><li><a href="/rios/esla/t1-de-cremenes-a-sabero/"><i class="gb" style="background:#2378c8">II-III</i><span>T1 de Crémenes a Sabero <small>12,8 km</small></span></a></li></ol>
+            <p><a href="/rios/esla/">Página del río Esla →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Esla</h2>
-        <ol class="sections"><li><a href="/rios/esla/classic-comercial-eslalom/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Classic/Comercial. Eslálom</b><small>León, España · 6 km</small></span></a></li><li><a href="/rios/esla/t1-de-cremenes-a-sabero/"><i class="gb" style="background:#2378c8">II-III</i><span><b>T1 de Crémenes a Sabero</b><small>León, España · 12,8 km</small></span></a></li></ol>
-        <p><a href="/rios/esla/">Todos los tramos del Esla →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Esla%20%C2%B7%20T1%20de%20Cr%C3%A9menes%20a%20Sabero%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fesla%2Ft1-de-cremenes-a-sabero-2%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fesla%2Ft1-de-cremenes-a-sabero-2%2F&text=Esla%20%C2%B7%20T1%20de%20Cr%C3%A9menes%20a%20Sabero%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fesla%2Ft1-de-cremenes-a-sabero-2%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fesla%2Ft1-de-cremenes-a-sabero-2%2F&text=Esla%20%C2%B7%20T1%20de%20Cr%C3%A9menes%20a%20Sabero%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Esla%20%C2%B7%20T1%20de%20Cr%C3%A9menes%20a%20Sabero%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Esla%20%C2%B7%20T1%20de%20Cr%C3%A9menes%20a%20Sabero%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fesla%2Ft1-de-cremenes-a-sabero-2%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/esla/t1-de-cremenes-a-sabero-2/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 629. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A629" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"esla-t1-de-cremenes-a-sabero-2","start":[42.9055,-5.14121],"end":[42.837418,-5.126103],"track":false,"color":"#2f9e5b","image":"https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg","imageFull":"https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg","imageAlt":"Esla · T1 de Crémenes a Sabero","imageCaption":null,"title":"Esla · T1 de Crémenes a Sabero","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/esla/t1-de-cremenes-a-sabero-2/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"esla-t1-de-cremenes-a-sabero-2","start":[42.9055,-5.14121],"end":[42.837418,-5.126103],"track":false,"color":"#2f9e5b","image":"https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg","imageFull":"https://www.packrafting.cat/content/images/size/w1140/2025/09/LogoPackraftingCat-1.jpg","imageAlt":"Esla · T1 de Crémenes a Sabero","imageCaption":null,"title":"Esla · T1 de Crémenes a Sabero","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/esla/t1-de-cremenes-a-sabero-2/","km":12.8}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

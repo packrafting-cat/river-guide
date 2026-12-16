@@ -66,22 +66,48 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#caudal">Caudal</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd>19,9 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd>Morača</dd></div><div><dt>Descendido</dt><dd>28 de mayo de 2026</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd>19,9 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd>Morača</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>28 de mayo de 2026</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Playa antes puente E65 <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.719152,19.367631" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.719152,19.367631" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Elvedelta <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=42.601227,19.379574" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=42.601227,19.379574" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Playa antes puente E65</td><td class="mono">42.71915, 19.36763</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.719152,19.367631" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.719152,19.367631" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.719152,19.367631&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>19,9 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Elvedelta</td><td class="mono">42.60123, 19.37957</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.601227,19.379574" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.601227,19.379574" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.601227,19.379574&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           <section class="tr-block"><h2>Rápidos y puntos de interés</h2><p>La mayoria del tramo es de clase II-III, tranquilo excepto cinco pasos destacados que son clase III-IV o IV+ con volumen</p></section>
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/42.719/19.368?42.719,19.368,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow"></div>
             <p>Medidor: <a href="https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&amp;d=14d&amp;name=Pernica+Mora%C4%8Da" target="_blank" rel="noopener">Pernica Moraca ↗</a></p>
+          </section>
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://loc.wiki/t/267421381?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
+            <ul class="tr-dates"><li><a href="/calendario/?dia=2026-05-28">28 de mayo de 2026</a></li></ul>
           </section>
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn primary" href="https://blog.packrafting.cat/rio-moraca-packraft-montenegro" target="_blank" rel="noopener">Artículo en el blog</a><a class="btn " href="https://loc.wiki/t/267421381?wa=sc" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://rivermap.org/map/?inf=1126#sKB---9xJmA1vD9zNiUo9-R6Jlvj1" target="_blank" rel="noopener">Rivermap</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/Moraca" target="_blank" rel="noopener">Eaux-Vives</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA" target="_blank" rel="noopener">Google My Maps</a><a class="btn " href="https://youtu.be/1Xyj_SaJ0zY?si=JFsAHS_AML5QLn9g" target="_blank" rel="noopener">Vídeo</a><a class="btn " href="https://photos.app.goo.gl/trxgX3wNXNUDg1Zt6" target="_blank" rel="noopener">Fotos</a><a class="btn " href="https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5" target="_blank" rel="noopener">Más fotos</a></div></section>
         </div>
@@ -90,20 +116,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=moraca-platje-canyon" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Morača <small>4</small></h2>
+            <ol><li><a href="/rios/moraca/lower/"><i class="gb" style="background:#2f9e5b">II</i><span>Lower <small>12,3 km</small></span></a></li><li><a href="/rios/moraca/middle/"><i class="gb" style="background:#e0671f">III-IV</i><span>Middle <small>9,4 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/moraca/platje-canyon/"><i class="gb" style="background:#e0671f">IV</i><span>Platje Canyon <small>19,9 km</small></span></a></li><li><a href="/rios/moraca/upper/"><i class="gb" style="background:#e0671f">IV</i><span>Upper <small>15,4 km</small></span></a></li></ol>
+            <p><a href="/rios/moraca/">Página del río Morača →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Morača</h2>
-        <ol class="sections"><li><a href="/rios/moraca/lower/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Lower</b><small>Podgorica, Montenegro · 12,3 km</small></span></a></li><li><a href="/rios/moraca/middle/"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Middle</b><small>Podgorica, Montenegro · 9,4 km</small></span></a></li><li><a href="/rios/moraca/upper/"><i class="gb" style="background:#e0671f">IV</i><span><b>Upper</b><small>Podgorica, Montenegro · 15,4 km</small></span></a></li></ol>
-        <p><a href="/rios/moraca/">Todos los tramos del Morača →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Mora%C4%8Da%20%C2%B7%20Platje%20Canyon%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmoraca%2Fplatje-canyon%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmoraca%2Fplatje-canyon%2F&text=Mora%C4%8Da%20%C2%B7%20Platje%20Canyon%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmoraca%2Fplatje-canyon%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmoraca%2Fplatje-canyon%2F&text=Mora%C4%8Da%20%C2%B7%20Platje%20Canyon%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Mora%C4%8Da%20%C2%B7%20Platje%20Canyon%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Mora%C4%8Da%20%C2%B7%20Platje%20Canyon%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmoraca%2Fplatje-canyon%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/moraca/platje-canyon/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 599. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A599" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"moraca-platje-canyon","start":[42.719152,19.367631],"end":[42.601227,19.379574],"track":false,"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczN1kuGFNhXKFWDhYNJB6aL8Whss-b-blIKr_7QOUm6yqQKphV2vCpMAoZtnd5lGj6oQ5_Q_sTlHlkhiHBn92r7iA2SjleWerJOCEVTd_xlh0YCOXfkOKgawAYBoLrrXR8H6Pt0WdR2AJG7Roibsj3xZnQ=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczN1kuGFNhXKFWDhYNJB6aL8Whss-b-blIKr_7QOUm6yqQKphV2vCpMAoZtnd5lGj6oQ5_Q_sTlHlkhiHBn92r7iA2SjleWerJOCEVTd_xlh0YCOXfkOKgawAYBoLrrXR8H6Pt0WdR2AJG7Roibsj3xZnQ=w2400-h2400-no-gm","imageAlt":"Morača · Platje Canyon","imageCaption":null,"title":"Morača · Platje Canyon","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/moraca/platje-canyon/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"moraca-platje-canyon","start":[42.719152,19.367631],"end":[42.601227,19.379574],"track":false,"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczN1kuGFNhXKFWDhYNJB6aL8Whss-b-blIKr_7QOUm6yqQKphV2vCpMAoZtnd5lGj6oQ5_Q_sTlHlkhiHBn92r7iA2SjleWerJOCEVTd_xlh0YCOXfkOKgawAYBoLrrXR8H6Pt0WdR2AJG7Roibsj3xZnQ=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczN1kuGFNhXKFWDhYNJB6aL8Whss-b-blIKr_7QOUm6yqQKphV2vCpMAoZtnd5lGj6oQ5_Q_sTlHlkhiHBn92r7iA2SjleWerJOCEVTd_xlh0YCOXfkOKgawAYBoLrrXR8H6Pt0WdR2AJG7Roibsj3xZnQ=w2400-h2400-no-gm","imageAlt":"Morača · Platje Canyon","imageCaption":null,"title":"Morača · Platje Canyon","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/moraca/platje-canyon/","km":19.9}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

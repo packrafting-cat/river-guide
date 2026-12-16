@@ -142,6 +142,14 @@ export function parseDate(v) {
   return dt.toISOString().slice(0, 10);
 }
 
+/** Id numérico de una ruta de Wikiloc (columna wikiloc_id o el propio enlace). */
+function wikilocId(idCol, link) {
+  const a = clean(idCol);
+  if (/^\d{4,}$/.test(a)) return a;
+  const u = clean(link);
+  return (u.match(/loc\.wiki\/t\/(\d+)/) || u.match(/[?&]id=(\d{4,})/) || u.match(/-(\d{4,})(?:[/?#]|$)/) || [])[1] || null;
+}
+
 /** Convierte un enlace de edición de Google My Maps en enlace de visualización. */
 const myMapsViewer = (v) => {
   const u = url(v);
@@ -272,6 +280,7 @@ function buildSection(get, id, sourceRow) {
     description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
     year: year ? Number(year) : null,
     date: parseDate(get('Dia')),
+    wikilocId: wikilocId(get('wikiloc_id'), get('wikilocUrl')),
     flatwater,
     verified: clean(get('Map')) === '1',
     blogState,

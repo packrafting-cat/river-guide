@@ -66,23 +66,47 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#caudal">Caudal</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
             <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2f9e5b">II</span></dd></div><div><dt>Distancia</dt><dd>6,7 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Tajo</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Campamento de fuente del Berro <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=40.663785,-2.009568" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=40.663785,-2.009568" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Puente de Peñalén </p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Campamento de fuente del Berro</td><td class="mono">40.66378, -2.00957</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=40.663785,-2.009568" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=40.663785,-2.009568" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.663785,-2.009568&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            <p class="note">Falta la coordenada del desembarque en la hoja.</p>
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           <section class="tr-block"><h2>Descripción</h2><p>Tramo Fte Berro al Puente Peñalen</p></section>
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/40.664/-2.010?40.664,-2.010,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow"></div>
             <p>Medidor: <a href="https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1" target="_blank" rel="noopener">AR03TAJO EN AZUD DE C.N. TRILLO ↗</a></p>
           </section>
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://es.wikiloc.com/rutas-kayac/tramo-fte-berro-al-puente-penalen-14324937?showFollow=1" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/t3-fuente-del-berro-puente-de-penalen-packraft-rio-tajo" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://es.wikiloc.com/rutas-kayac/tramo-fte-berro-al-puente-penalen-14324937?showFollow=1" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4" target="_blank" rel="noopener">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
         </div>
         <aside class="tr-side">
@@ -90,20 +114,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=tajo-tramo-fte-berro-al-puente-penalen" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Tajo <small>4</small></h2>
+            <ol><li><a href="/rios/tajo/rio-tajo-todos-los-tramos-alto-tajo/"><i class="gb" style="background:#2378c8">I-III</i><span>Río Tajo. Todos los tramos (Alto Tajo)</span></a></li><li><a href="/rios/tajo/tramo-de-las-gradas-alto-tajo/"><i class="gb" style="background:#2f9e5b">II</i><span>Tramo de las Gradas Alto Tajo <small>4 km</small></span></a></li><li><a href="/rios/tajo/tramo-del-camping-al-salto-de-la-rata/"><i class="gb" style="background:#2378c8">II-III</i><span>Tramo del Camping al Salto de la Rata <small>3 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/tajo/tramo-fte-berro-al-puente-penalen/"><i class="gb" style="background:#2f9e5b">II</i><span>Tramo Fte Berro al Puente Peñalen <small>6,7 km</small></span></a></li></ol>
+            <p><a href="/rios/tajo/">Página del río Tajo →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Tajo</h2>
-        <ol class="sections"><li><a href="/rios/tajo/rio-tajo-todos-los-tramos-alto-tajo/"><i class="gb" style="background:#2378c8">I-III</i><span><b>Río Tajo. Todos los tramos (Alto Tajo)</b><small>Castilla-La Mancha, España</small></span></a></li><li><a href="/rios/tajo/tramo-de-las-gradas-alto-tajo/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Tramo de las Gradas Alto Tajo</b><small>Castilla-La Mancha, España · 4 km</small></span></a></li><li><a href="/rios/tajo/tramo-del-camping-al-salto-de-la-rata/"><i class="gb" style="background:#2378c8">II-III</i><span><b>Tramo del Camping al Salto de la Rata</b><small>Castilla-La Mancha, España · 3 km</small></span></a></li></ol>
-        <p><a href="/rios/tajo/">Todos los tramos del Tajo →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Tajo%20%C2%B7%20Tramo%20Fte%20Berro%20al%20Puente%20Pe%C3%B1alen%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Ftajo%2Ftramo-fte-berro-al-puente-penalen%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Ftajo%2Ftramo-fte-berro-al-puente-penalen%2F&text=Tajo%20%C2%B7%20Tramo%20Fte%20Berro%20al%20Puente%20Pe%C3%B1alen%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Ftajo%2Ftramo-fte-berro-al-puente-penalen%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Ftajo%2Ftramo-fte-berro-al-puente-penalen%2F&text=Tajo%20%C2%B7%20Tramo%20Fte%20Berro%20al%20Puente%20Pe%C3%B1alen%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Tajo%20%C2%B7%20Tramo%20Fte%20Berro%20al%20Puente%20Pe%C3%B1alen%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Tajo%20%C2%B7%20Tramo%20Fte%20Berro%20al%20Puente%20Pe%C3%B1alen%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Ftajo%2Ftramo-fte-berro-al-puente-penalen%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/tajo/tramo-fte-berro-al-puente-penalen/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 203. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A203" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"tajo-tramo-fte-berro-al-puente-penalen","start":[40.663785,-2.009568],"end":null,"track":false,"color":"#2f9e5b","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Tajo · Tramo Fte Berro al Puente Peñalen","imageCaption":null,"title":"Tajo · Tramo Fte Berro al Puente Peñalen","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/tajo/tramo-fte-berro-al-puente-penalen/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"tajo-tramo-fte-berro-al-puente-penalen","start":[40.663785,-2.009568],"end":null,"track":false,"color":"#2f9e5b","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Tajo · Tramo Fte Berro al Puente Peñalen","imageCaption":null,"title":"Tajo · Tramo Fte Berro al Puente Peñalen","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/tajo/tramo-fte-berro-al-puente-penalen/","km":6.7}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

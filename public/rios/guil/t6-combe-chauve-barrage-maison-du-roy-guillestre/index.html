@@ -66,20 +66,46 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd>3,7 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ródano</dd></div><div><dt>Descendido</dt><dd>8 de junio de 2026</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd>3,7 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ródano</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>8 de junio de 2026</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Embarque <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=44.6743,6.6864" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=44.6743,6.6864" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Pont du Simoust <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=44.6716,6.6452" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=44.6716,6.6452" target="_blank" rel="noopener">Cómo llegar</a></span></p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Embarque</td><td class="mono">44.67430, 6.68640</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=44.6743,6.6864" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=44.6743,6.6864" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=44.6743,6.6864&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>3,7 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Pont du Simoust</td><td class="mono">44.67160, 6.64520</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=44.6716,6.6452" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=44.6716,6.6452" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=44.6716,6.6452&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/44.674/6.686?44.674,6.686,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
+            <ul class="tr-dates"><li><a href="/calendario/?dia=2026-06-08">8 de junio de 2026</a></li></ul>
+          </section>
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://rivermap.org/map/?inf=380#sKx---9tVHRvxCmL_ETup7Ey2OOhG" target="_blank" rel="noopener">Rivermap</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:2261" target="_blank" rel="noopener">Eaux-Vives</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4" target="_blank" rel="noopener">Google My Maps</a><a class="btn " href="https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7" target="_blank" rel="noopener">Fotos</a><a class="btn " href="https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7" target="_blank" rel="noopener">Más fotos</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
         </div>
         <aside class="tr-side">
@@ -87,20 +113,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=guil-t6-combe-chauve-barrage-maison-du-roy-guillestre" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Guil <small>7</small></h2>
+            <ol><li><a href="/rios/guil/t1-de-abries-a-aiguilles/"><i class="gb" style="background:#e0671f">III-IV</i><span>T1 De Abriés a Aiguilles <small>5,7 km</small></span></a></li><li><a href="/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"><i class="gb" style="background:#e0671f">III-IV</i><span>T2 Aiguilles a Ville Vieille (Château Queyras) <small>6,5 km</small></span></a></li><li><a href="/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/"><i class="gb" style="background:#e0671f">IV</i><span>T3 Combes du guil (Château Queyras + Ange Gardien) <small>4,4 km</small></span></a></li><li><a href="/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/"><i class="gb" style="background:#e0671f">III-IV</i><span>T4 Clasic La Triple Chute (La Chapelue) - La Grille <small>5 km</small></span></a></li><li><a href="/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/"><i class="gb" style="background:#e0671f">IV</i><span>T5 La Grille - Lac de la Maison du Roy <small>3,7 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/"><i class="gb" style="background:#e0671f">IV</i><span>T6 Combe Chauve (Barrage Maison du Roy - Guillestre) <small>3,7 km</small></span></a></li><li><a href="/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/"><i class="gb" style="background:#2378c8">II-III</i><span>T7 Vallée des Masques (Guillestre - Saint Clément)</span></a></li></ol>
+            <p><a href="/rios/guil/">Página del río Guil →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Guil</h2>
-        <ol class="sections"><li><a href="/rios/guil/t1-de-abries-a-aiguilles/"><i class="gb" style="background:#e0671f">III-IV</i><span><b>T1 De Abriés a Aiguilles</b><small>Ecrins, Francia · 5,7 km</small></span></a></li><li><a href="/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"><i class="gb" style="background:#e0671f">III-IV</i><span><b>T2 Aiguilles a Ville Vieille (Château Queyras)</b><small>Ecrins, Francia · 6,5 km</small></span></a></li><li><a href="/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/"><i class="gb" style="background:#e0671f">IV</i><span><b>T3 Combes du guil (Château Queyras + Ange Gardien)</b><small>Ecrins, Francia · 4,4 km</small></span></a></li><li><a href="/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/"><i class="gb" style="background:#e0671f">III-IV</i><span><b>T4 Clasic La Triple Chute (La Chapelue) - La Grille</b><small>Ecrins, Francia · 5 km</small></span></a></li><li><a href="/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/"><i class="gb" style="background:#e0671f">IV</i><span><b>T5 La Grille - Lac de la Maison du Roy</b><small>Ecrins, Francia · 3,7 km</small></span></a></li><li><a href="/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/"><i class="gb" style="background:#2378c8">II-III</i><span><b>T7 Vallée des Masques (Guillestre - Saint Clément)</b><small>Ecrins, Francia</small></span></a></li></ol>
-        <p><a href="/rios/guil/">Todos los tramos del Guil →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Guil%20%C2%B7%20T6%20Combe%20Chauve%20(Barrage%20Maison%20du%20Roy%20-%20Guillestre)%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fguil%2Ft6-combe-chauve-barrage-maison-du-roy-guillestre%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fguil%2Ft6-combe-chauve-barrage-maison-du-roy-guillestre%2F&text=Guil%20%C2%B7%20T6%20Combe%20Chauve%20(Barrage%20Maison%20du%20Roy%20-%20Guillestre)%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fguil%2Ft6-combe-chauve-barrage-maison-du-roy-guillestre%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fguil%2Ft6-combe-chauve-barrage-maison-du-roy-guillestre%2F&text=Guil%20%C2%B7%20T6%20Combe%20Chauve%20(Barrage%20Maison%20du%20Roy%20-%20Guillestre)%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Guil%20%C2%B7%20T6%20Combe%20Chauve%20(Barrage%20Maison%20du%20Roy%20-%20Guillestre)%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Guil%20%C2%B7%20T6%20Combe%20Chauve%20(Barrage%20Maison%20du%20Roy%20-%20Guillestre)%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fguil%2Ft6-combe-chauve-barrage-maison-du-roy-guillestre%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 619. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A619" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"guil-t6-combe-chauve-barrage-maison-du-roy-guillestre","start":[44.6743,6.6864],"end":[44.6716,6.6452],"track":false,"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w2400-h2400-no-gm","imageAlt":"Guil · T6 Combe Chauve (Barrage Maison du Roy - Guillestre)","imageCaption":null,"title":"Guil · T6 Combe Chauve (Barrage Maison du Roy - Guillestre)","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"guil-t6-combe-chauve-barrage-maison-du-roy-guillestre","start":[44.6743,6.6864],"end":[44.6716,6.6452],"track":false,"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w2400-h2400-no-gm","imageAlt":"Guil · T6 Combe Chauve (Barrage Maison du Roy - Guillestre)","imageCaption":null,"title":"Guil · T6 Combe Chauve (Barrage Maison du Roy - Guillestre)","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/","km":3.7}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

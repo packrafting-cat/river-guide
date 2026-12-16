@@ -66,20 +66,46 @@
         </div>
       </header>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#mapa">Mapa</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd>25 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div><div><dt>Descendido</dt><dd>27 de marzo de 2022</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd>25 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>27 de marzo de 2022</dd></div></dl>
           </section>
-          <section class="tr-block"><h2>Embarque y desembarque</h2>
-            <p><b>Inicio:</b> Embarcador de Xerta <span class="pt-links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=40.904024,0.492354" target="_blank" rel="noopener">Ver en Google Maps</a><a class="mini" href="https://www.google.com/maps/dir/?api=1&destination=40.904024,0.492354" target="_blank" rel="noopener">Cómo llegar</a></span></p>
-            <p><b>Fin:</b> Moixonet Feixista </p>
+          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+            <div class="tr-table-wrap"><table class="tr-wps">
+              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Embarcador de Xerta</td><td class="mono">40.90402, 0.49235</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=40.904024,0.492354" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=40.904024,0.492354" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.904024,0.492354&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+            </table></div>
+            <p class="note">Falta la coordenada del desembarque en la hoja.</p>
+            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           <section class="tr-block"><h2>Descripción</h2><p>Tram amb més corrent de l&#39;Ebre</p></section>
           
+          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
+          </section>
+          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/40.904/0.492?40.904,0.492,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+          </section>
           
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            
+            <h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc" allowfullscreen></iframe>
+          </section>
+          <section id="tracks" class="tr-block"><h2>Tracks</h2>
+            <div class="links">
+              
+              <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
+              <a class="btn" href="https://es.wikiloc.com/rutas-descenso-de-rios-rafting/pacrafting-bikeraft-xerta-tortosa-rio-ebro-178012287" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
+            </div>
+            <p class="note">El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+          </section>
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
+            <ul class="tr-dates"><li><a href="/calendario/?dia=2022-03-27">27 de marzo de 2022</a></li></ul>
+          </section>
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/kayak-packraft-riu-ebre-de-xerta-a-tortosa" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://es.wikiloc.com/rutas-descenso-de-rios-rafting/pacrafting-bikeraft-xerta-tortosa-rio-ebro-178012287" target="_blank" rel="noopener">Track en Wikiloc</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc" target="_blank" rel="noopener">Google My Maps</a><a class="btn " href="https://photos.app.goo.gl/7SuqrogVJ1wMs7Z67" target="_blank" rel="noopener">Fotos</a><a class="btn " href="https://photos.app.goo.gl/FmkUhhBKrzrzYpLj9" target="_blank" rel="noopener">Más fotos</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
         </div>
         <aside class="tr-side">
@@ -87,20 +113,21 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <p class="note"><a href="/?t=ebro-xerta-tortosa" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del Ebro <small>12</small></h2>
+            <ol><li><a href="/rios/ebro/alto-ebro/"><i class="gb" style="background:#2378c8">II-III</i><span>Alto Ebro</span></a></li><li><a href="/rios/ebro/bikerafting-miravet-benifallet/"><i class="gb" style="background:#4fb3d9">AT</i><span>Bikerafting Miravet -Benifallet <small>25 km</small></span></a></li><li><a href="/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/"><i class="gb" style="background:#4fb3d9">AT</i><span>Club de Rem a pont del tren sobre l&#39;Ebre ( Parc de la pedrera) <small>6,3 km</small></span></a></li><li><a href="/rios/ebro/desfiladero-de-los-hocinos/"><i class="gb" style="background:#2f9e5b">II</i><span>Desfiladero de los Hocinos</span></a></li><li><a href="/rios/ebro/garcia-benifallet-otonal/"><i class="gb" style="background:#4fb3d9">AT</i><span>Garcia - Benifallet Otoñal <small>30 km</small></span></a></li><li><a href="/rios/ebro/hoces-del-alto-ebro-y-rudron/"><i class="gb" style="background:#2f9e5b">I-II</i><span>Hoces del Alto Ebro y Rudrón</span></a></li><li><a href="/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/"><i class="gb" style="background:#2f9e5b">I-II</i><span>Primaveral del Ebre 2026. Kayak Espada Millars</span></a></li><li><a href="/rios/ebro/rio-ebro-todos-los-tramos/"><i class="gb" style="background:#4fb3d9">AT</i><span>Río Ebro. Todos los tramos</span></a></li><li><a href="/rios/ebro/tortosa-amposta-2/"><i class="gb" style="background:#8a97a0">–</i><span>Tortosa- Amposta <small>15 km</small></span></a></li><li><a href="/rios/ebro/tortosa-amposta-3/"><i class="gb" style="background:#8a97a0">–</i><span>Tortosa-Amposta <small>15 km</small></span></a></li><li><a href="/rios/ebro/tortosa-amposta/"><i class="gb" style="background:#8a97a0">–</i><span>Tortosa-Amposta <small>15 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/ebro/xerta-tortosa/"><i class="gb" style="background:#4fb3d9">AT</i><span>Xerta-Tortosa <small>25 km</small></span></a></li></ol>
+            <p><a href="/rios/ebro/">Página del río Ebro →</a></p>
+          </section>
         </aside>
       </div>
 
-      <section id="otros" class="tr-block"><h2>Otros tramos del Ebro</h2>
-        <ol class="sections"><li><a href="/rios/ebro/alto-ebro/"><i class="gb" style="background:#2378c8">II-III</i><span><b>Alto Ebro</b><small>Montes Calros, España</small></span></a></li><li><a href="/rios/ebro/bikerafting-miravet-benifallet/"><i class="gb" style="background:#4fb3d9">AT</i><span><b>Bikerafting Miravet -Benifallet</b><small>Ebro, España · 25 km</small></span></a></li><li><a href="/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/"><i class="gb" style="background:#4fb3d9">AT</i><span><b>Club de Rem a pont del tren sobre l&#39;Ebre ( Parc de la pedrera)</b><small>Tarragona, España · 6,3 km</small></span></a></li><li><a href="/rios/ebro/desfiladero-de-los-hocinos/"><i class="gb" style="background:#2f9e5b">II</i><span><b>Desfiladero de los Hocinos</b><small>Las Merindades, España</small></span></a></li><li><a href="/rios/ebro/garcia-benifallet-otonal/"><i class="gb" style="background:#4fb3d9">AT</i><span><b>Garcia - Benifallet Otoñal</b><small>Cataluña, España · 30 km</small></span></a></li><li><a href="/rios/ebro/hoces-del-alto-ebro-y-rudron/"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>Hoces del Alto Ebro y Rudrón</b><small>Las Merindades, España</small></span></a></li><li><a href="/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>Primaveral del Ebre 2026. Kayak Espada Millars</b><small>Cataluña, España</small></span></a></li><li><a href="/rios/ebro/rio-ebro-todos-los-tramos/"><i class="gb" style="background:#4fb3d9">AT</i><span><b>Río Ebro. Todos los tramos</b><small>Tarragona, España</small></span></a></li><li><a href="/rios/ebro/tortosa-amposta-2/"><i class="gb" style="background:#8a97a0">–</i><span><b>Tortosa- Amposta</b><small>Tarragona, España · 15 km</small></span></a></li><li><a href="/rios/ebro/tortosa-amposta/"><i class="gb" style="background:#8a97a0">–</i><span><b>Tortosa-Amposta</b><small>Tarragona, España · 15 km</small></span></a></li><li><a href="/rios/ebro/tortosa-amposta-3/"><i class="gb" style="background:#8a97a0">–</i><span><b>Tortosa-Amposta</b><small>Tarragona, España · 15 km</small></span></a></li></ol>
-        <p><a href="/rios/ebro/">Todos los tramos del Ebro →</a></p>
-      </section>
+
 
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Ebro%20%C2%B7%20Xerta-Tortosa%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Febro%2Fxerta-tortosa%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Febro%2Fxerta-tortosa%2F&text=Ebro%20%C2%B7%20Xerta-Tortosa%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Febro%2Fxerta-tortosa%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Febro%2Fxerta-tortosa%2F&text=Ebro%20%C2%B7%20Xerta-Tortosa%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Ebro%20%C2%B7%20Xerta-Tortosa%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Ebro%20%C2%B7%20Xerta-Tortosa%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Febro%2Fxerta-tortosa%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/ebro/xerta-tortosa/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 25. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A25" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"ebro-xerta-tortosa","start":[40.904024,0.492354],"end":null,"track":false,"color":"#4fb3d9","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Ebro · Xerta-Tortosa","imageCaption":null,"title":"Ebro · Xerta-Tortosa","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ebro/xerta-tortosa/"}</script>
+  <script type="application/json" id="tramo-data">{"id":"ebro-xerta-tortosa","start":[40.904024,0.492354],"end":null,"track":false,"color":"#4fb3d9","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Ebro · Xerta-Tortosa","imageCaption":null,"title":"Ebro · Xerta-Tortosa","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ebro/xerta-tortosa/","km":25}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
