@@ -30,6 +30,11 @@ kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #c
 .grid.only-photos .ph.is-video { display: none; }
 .grid.only-good .ph:not(.good) { display: none; }
 .ph .ok { position: absolute; left: 6px; top: 6px; font-size: 11px; background: #19a7a0; color: #fff; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+.ph.excluded img { opacity: .25; filter: grayscale(1); }
+.ph .out { display: none; position: absolute; inset: auto 0 40% 0; text-align: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+.ph.excluded .out { display: block; }
+.conn.ok { background: #145a52; border-color: #19a7a0; }
+.conn.off { background: #5a3b14; border-color: #f2a900; }
 .msg { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(5,15,20,.92); display: grid; place-items: center; cursor: zoom-out; }
 .zoom[hidden] { display: none; }

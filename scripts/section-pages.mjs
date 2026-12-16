@@ -125,11 +125,11 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, color: colorFor(s),
-    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption,
+    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null,
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
+  const nav = [['#informacion', 'Información'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
@@ -158,6 +158,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
         </div>
         <div class="tr-actions">
           <a class="btn primary" href="${mapHref}" data-to-map>Ver en el mapa</a>
+          ${s.gallery?.length ? `<button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${s.gallery.length + (s.image && !s.gallery.includes(String(s.image).replace(/=[^/=]*$/, '')) ? 1 : 0)})</button>` : ''}
           ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">Artículo${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
           <a class="btn" href="#compartir">Compartir</a>
         </div>
@@ -206,6 +207,15 @@ function sectionPage(s, siblings, t, site, descents = []) {
       </div>
 
       <div class="tr-full">
+      ${(() => {
+        if (!s.gallery?.length) return '';
+        const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
+        const all = [...(s.image ? [base(s.image)] : []), ...s.gallery.filter((u) => u !== base(s.image))];
+        return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
+          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(u)}=w400-h300-c" alt="${esc(title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
+          <p class="note">Fotos de Packrafting.cat en Google Fotos.</p>
+        </section>`;
+      })()}
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>` : ''}
             ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe></div>` : ''}</div>

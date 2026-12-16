@@ -1,6 +1,6 @@
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
-import { openGallery } from './gallery.js';
+import { openGallery, tramoPhotos } from './gallery.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -236,12 +236,7 @@ function bindSearch() {
 
 // ----------------------------------------------------------------- ficha
 /** Fotos del tramo para el visor. Hoy solo la destacada; preparado para d.gallery = [{src, alt, caption}]. */
-function galleryItems(d) {
-  const alt = d.imageAlt || `${d.river} – ${d.section}`;
-  const list = d.image ? [{ src: d.imageFull || d.image, thumb: d.image, alt, caption: d.imageCaption || alt }] : [];
-  for (const g of d.gallery || []) if (g?.src && g.src !== list[0]?.src) list.push(g);
-  return list;
-}
+const galleryItems = tramoPhotos;
 
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
@@ -322,7 +317,7 @@ function detailHtml(d) {
       <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
-      ${d.page ? `<p class="to-page-row"><a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ver la ficha completa</a></p>` : ''}
+      ${d.page || d.gallery?.length ? `<p class="to-page-row">${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ver la ficha completa</a>` : ''}${d.gallery?.length ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería de imágenes (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>
@@ -369,6 +364,7 @@ async function select(id, { fly = true } = {}) {
     if (state.selected !== id) return;
     body.innerHTML = detailHtml(d);
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0));
+    body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(b.dataset.copy); } catch { prompt('Copia este enlace:', b.dataset.copy); }

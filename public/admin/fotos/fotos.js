@@ -1,26 +1,25 @@
-// Asistente de imágenes destacadas: un tramo cada vez, clic en una foto = elegida y siguiente.
-// Los álbumes de los próximos tramos se cargan por adelantado para que nunca haya que esperar.
+// Asistente de fotos: para cada tramo, un clic elige la imagen destacada y guarda como galería
+// todas las fotos visibles (por defecto: fotos recomendadas, sin vídeos). Ctrl+clic quita o
+// vuelve a poner una foto en la galería. Se guarda al instante en el servidor (D1) y se pasa al
+// siguiente tramo, que ya está precargado.
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v1';
-const AHEAD = 4; // tramos que se preparan por adelantado
-const THUMB = '=w400-h300-c'; // miniatura recortada
-const FULL = '=w2048-h2048-no-gm'; // lo que se guarda: imagen directa, sin recorte
+const KEY = 'rg-fotos-v2';
+const AHEAD = 4;
+const THUMB = '=w400-h300-c';
 
 const store = (() => {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { picks: {}, skipped: {}, history: [] }; }
-  catch { return { picks: {}, skipped: {}, history: [] }; }
+  let s;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch { /* nada */ }
+  return { picks: {}, skipped: {}, history: [], outbox: {}, onlyPhotos: true, onlyGood: true, token: '', ...(s || {}) };
 })();
-store.onlyPhotos = store.onlyPhotos ?? true;
-store.onlyGood = store.onlyGood ?? true;
-// Recomendada: foto (no vídeo) apaisada (≥ 4:3) y de al menos 1200 px de ancho. Queda bien en la
-// ficha, en la página completa y en la tarjeta de redes (1200×630, recortada por el centro).
-const good = (p) => !p.v && p.w >= 1200 && p.w / p.h >= 1.3;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* sin almacenamiento */ } };
+const good = (p) => !p.v && p.w >= 1200 && p.w / p.h >= 1.3;
+const keyOf = (item) => item.id || `fila-${item.row}`;
 
 let queue = [];
-let pos = 0;
-const albumCache = new Map(); // enlace → Promise<{title, photos}>
+let serverDone = new Set();
+const albumCache = new Map();
 
 function loadAlbum(u) {
   if (!albumCache.has(u)) {
@@ -31,23 +30,54 @@ function loadAlbum(u) {
 async function prepare(item) {
   if (!item) return;
   const albums = await Promise.all(item.albums.map(loadAlbum));
-  // Precarga de las primeras miniaturas en el navegador.
-  albums.flatMap((a) => a.photos || []).slice(0, 24).forEach((p) => { new Image().src = p.u + THUMB; });
+  albums.flatMap((a) => a.photos || []).filter((p) => !p.v).slice(0, 24).forEach((p) => { new Image().src = p.u + THUMB; });
 }
-const pending = () => queue.filter((x) => !store.picks[x.row] && !store.skipped[x.row]);
+const pending = () => queue.filter((x) => !store.picks[keyOf(x)] && !store.skipped[keyOf(x)] && !serverDone.has(keyOf(x)));
 
-function toast(text) {
+function toast(text, ms = 1800) {
   const t = $('#toast');
   t.textContent = text;
   t.hidden = false;
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => { t.hidden = true; }, 1800);
+  toast.t = setTimeout(() => { t.hidden = true; }, ms);
 }
 
+// --------------------------------------------------------------- servidor
+const api = (path, opts = {}) => fetch(`/api/picks${path}`, {
+  ...opts, headers: { 'content-type': 'application/json', authorization: `Bearer ${store.token}`, ...(opts.headers || {}) },
+});
+async function flush() {
+  if (!store.token) { setConn(false); return; }
+  for (const [k, job] of Object.entries(store.outbox)) {
+    try {
+      const r = job.del ? await api(`/${k}`, { method: 'DELETE' }) : await api(`/${k}`, { method: 'PUT', body: JSON.stringify(job) });
+      if (r.ok) { delete store.outbox[k]; save(); }
+      else if (r.status === 401 || r.status === 503) { setConn(false, (await r.json().catch(() => ({}))).error); return; }
+    } catch { setConn(false, 'Sin conexión: se reintentará'); return; }
+  }
+  setConn(true);
+}
+function setConn(ok, why) {
+  const n = Object.keys(store.outbox).length;
+  const el = $('#conn');
+  el.className = `conn ${ok ? 'ok' : 'off'}`;
+  el.textContent = ok ? (n ? `Guardando… (${n})` : '● Guardado en el servidor') : `○ Sin conectar${n ? ` · ${n} por guardar` : ''}`;
+  el.title = why || (ok ? 'Las elecciones se guardan al momento' : 'Pulsa para introducir la clave de administración');
+}
+async function connect() {
+  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', store.token || '');
+  if (t == null) return;
+  store.token = t.trim();
+  save();
+  const r = await api('/auth').catch(() => null);
+  if (r?.ok) { toast('Conectado: las elecciones se guardan en el servidor.'); flush(); }
+  else { setConn(false, (await r?.json().catch(() => ({})))?.error || 'Clave incorrecta'); toast('Clave incorrecta o falta ADMIN_TOKEN en Cloudflare', 3000); }
+}
+
+// --------------------------------------------------------------- pantalla
 function progress() {
-  const done = Object.keys(store.picks).length;
   const left = pending().length;
-  $('#count').textContent = done;
+  $('#count').textContent = queue.length - left;
   $('#left').textContent = left;
   $('#bar').style.width = `${(100 * (queue.length - left)) / (queue.length || 1)}%`;
 }
@@ -61,7 +91,7 @@ async function show() {
     $('#name').textContent = '¡Terminado!';
     $('#meta').textContent = '';
     $('#state').textContent = '✓';
-    $('#grid').innerHTML = '<p class="msg">No quedan tramos por elegir. Pulsa «Copiar elegidas» y pégalo en el chat.</p>';
+    $('#grid').innerHTML = '<p class="msg">No quedan tramos por elegir.</p>';
     return;
   }
   const state = { 1: ['s1', 'Publicado en el blog'], 2: ['s2', 'Borrador en el blog'], 0: ['s0', 'Sin artículo'] }[item.b];
@@ -71,15 +101,15 @@ async function show() {
   $('#meta').innerHTML = `Fila ${item.row}${item.page ? ` · <a href="${esc(item.page)}" target="_blank" rel="noopener">ficha</a>` : ''} · ${item.albums.map((a, i) => `<a href="${esc(a)}" target="_blank" rel="noopener">álbum${item.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}`;
   $('#grid').innerHTML = '<p class="msg">Cargando el álbum…</p>';
   const albums = await Promise.all(item.albums.map(loadAlbum));
-  if (pending()[0] !== item) return; // el usuario ya ha pasado al siguiente
+  if (pending()[0] !== item) return;
   let html = '';
   albums.forEach((a, i) => {
     const ps = a.photos || [];
     const nv = ps.filter((p) => p.v).length;
     if (albums.length > 1 || a.title) html += `<h2>${esc(a.title || `Álbum ${i + 1}`)} · ${ps.length - nv} fotos${nv ? ` y ${nv} vídeos` : ''}</h2>`;
     if (a.error) html += `<p class="msg">No se ha podido leer este álbum (${esc(a.error)}). Ábrelo con el enlace de arriba o pulsa «Saltar».</p>`;
-    for (const p of a.photos || []) {
-      html += `<button type="button" class="ph${p.v ? ' is-video' : ''}${good(p) ? ' good' : ''}" data-u="${esc(p.u)}" title="${p.v ? 'Vídeo · ' : ''}${p.w}×${p.h}">${p.v ? '<span class="video">▶ vídeo</span>' : good(p) ? '<span class="ok">✓</span>' : ''}<img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}</button>`;
+    for (const p of ps) {
+      html += `<button type="button" class="ph${p.v ? ' is-video' : ''}${good(p) ? ' good' : ''}" data-u="${esc(p.u)}" title="${p.v ? 'Vídeo · ' : ''}${p.w}×${p.h}">${p.v ? '<span class="video">▶ vídeo</span>' : good(p) ? '<span class="ok">✓</span>' : ''}<img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}<span class="out">fuera de la galería</span></button>`;
     }
   });
   if (!albums.some((a) => (a.photos || []).length) && !albums.some((a) => a.error)) html += '<p class="msg">El álbum está vacío. Pulsa «Saltar».</p>';
@@ -88,52 +118,70 @@ async function show() {
   window.scrollTo({ top: 0 });
 }
 
-function pick(u) {
+const visible = (el) => getComputedStyle(el).display !== 'none';
+function galleryCount() {
+  const n = [...document.querySelectorAll('.ph')].filter((b) => visible(b) && !b.classList.contains('excluded')).length;
+  $('#gcount').textContent = n;
+}
+
+function pick(featureU) {
   const item = pending()[0];
   if (!item) return;
-  store.picks[item.row] = { url: u + FULL, id: item.id, name: `${item.r}${item.s ? ` · ${item.s}` : ''}` };
-  store.history.push(item.row);
+  const k = keyOf(item);
+  // Galería: fotos visibles y no excluidas, en el orden del álbum, con la destacada primero.
+  const gallery = [featureU, ...[...document.querySelectorAll('.ph')]
+    .filter((b) => visible(b) && !b.classList.contains('excluded') && b.dataset.u !== featureU)
+    .map((b) => b.dataset.u)];
+  const job = { row: item.row, feature: featureU, gallery };
+  store.picks[k] = job;
+  store.outbox[k] = job;
+  store.history.push(k);
   save();
-  toast(`✓ ${item.r}${item.s ? ` · ${item.s}` : ''}`);
+  toast(`✓ ${item.r}${item.s ? ` · ${item.s}` : ''} · galería de ${gallery.length}`);
   show();
+  flush();
 }
 function skip() {
   const item = pending()[0];
   if (!item) return;
-  store.skipped[item.row] = 1;
-  store.history.push(item.row);
+  store.skipped[keyOf(item)] = 1;
+  store.history.push(keyOf(item));
   save();
   show();
 }
 function undo() {
-  const row = store.history.pop();
-  if (row == null) return;
-  delete store.picks[row];
-  delete store.skipped[row];
-  // El deshecho vuelve a ser el primero.
-  queue = [queue.find((x) => x.row === row), ...queue.filter((x) => x.row !== row)].filter(Boolean);
+  const k = store.history.pop();
+  if (k == null) return;
+  if (store.picks[k]) store.outbox[k] = { del: 1 };
+  delete store.picks[k];
+  delete store.skipped[k];
+  serverDone.delete(k);
+  queue = [queue.find((x) => keyOf(x) === k), ...queue.filter((x) => keyOf(x) !== k)].filter(Boolean);
   save();
   show();
+  flush();
 }
 
-async function copy() {
-  const lines = Object.entries(store.picks).map(([row, p]) => `${row}\t${p.url}`);
-  if (!lines.length) { toast('Todavía no has elegido ninguna'); return; }
-  const text = `Imágenes destacadas elegidas (fila → URL), ${lines.length}:\n${lines.join('\n')}`;
-  try { await navigator.clipboard.writeText(text); toast(`Copiadas ${lines.length}. Pégalas en el chat.`); }
-  catch {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-    a.download = 'imagenes-destacadas.txt';
-    a.click();
-    toast('Descargado imagenes-destacadas.txt');
+function applyFilter() {
+  const g = $('#grid');
+  const anyGood = !!g.querySelector('.ph.good');
+  g.classList.toggle('only-photos', store.onlyPhotos);
+  g.classList.toggle('only-good', store.onlyGood && anyGood);
+  $('#onlyPhotos').checked = store.onlyPhotos;
+  $('#onlyGood').checked = store.onlyGood;
+  g.querySelector('.no-good')?.remove();
+  if (store.onlyGood && !anyGood && g.querySelector('.ph')) {
+    g.insertAdjacentHTML('afterbegin', '<p class="msg no-good">Este álbum no tiene fotos apaisadas de 1200 px o más: se muestran todas.</p>');
   }
+  galleryCount();
 }
 
 $('#grid').addEventListener('click', (e) => {
   const b = e.target.closest('.ph');
   if (!b) return;
+  if (e.ctrlKey || e.metaKey) { b.classList.toggle('excluded'); galleryCount(); return; }
   if (e.shiftKey) { zoom(b.dataset.u); return; }
+  b.classList.remove('excluded');
   pick(b.dataset.u);
 });
 $('#grid').addEventListener('contextmenu', (e) => {
@@ -148,24 +196,11 @@ function zoom(u) {
   z.hidden = false;
 }
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true; });
-function applyFilter() {
-  const g = $('#grid');
-  // Si en este tramo no hay ninguna recomendada, se muestran todas (avisando).
-  const anyGood = !!g.querySelector('.ph.good');
-  g.classList.toggle('only-photos', store.onlyPhotos);
-  g.classList.toggle('only-good', store.onlyGood && anyGood);
-  $('#onlyPhotos').checked = store.onlyPhotos;
-  $('#onlyGood').checked = store.onlyGood;
-  g.querySelector('.no-good')?.remove();
-  if (store.onlyGood && !anyGood && g.querySelector('.ph')) {
-    g.insertAdjacentHTML('afterbegin', '<p class="msg no-good">Este álbum no tiene fotos apaisadas de 1200 px o más: se muestran todas.</p>');
-  }
-}
-$('#onlyGood').addEventListener('change', (e) => { store.onlyGood = e.target.checked; save(); applyFilter(); });
 $('#onlyPhotos').addEventListener('change', (e) => { store.onlyPhotos = e.target.checked; save(); applyFilter(); });
+$('#onlyGood').addEventListener('change', (e) => { store.onlyGood = e.target.checked; save(); applyFilter(); });
 $('#skip').addEventListener('click', skip);
 $('#undo').addEventListener('click', undo);
-$('#copy').addEventListener('click', copy);
+$('#conn').addEventListener('click', connect);
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
   if (e.key === 'Escape') $('#zoom').hidden = true;
@@ -174,13 +209,20 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'v' || e.key === 'V') { store.onlyPhotos = !store.onlyPhotos; save(); applyFilter(); }
   else if (e.key === 'r' || e.key === 'R') { store.onlyGood = !store.onlyGood; save(); applyFilter(); }
 });
+setInterval(() => { if (Object.keys(store.outbox).length) flush(); }, 15000);
 
 (async () => {
   try {
-    queue = await (await fetch('/data/fotos.json', { cache: 'no-cache' })).json();
+    const [list, srv] = await Promise.all([
+      fetch('/data/fotos.json', { cache: 'no-cache' }).then((r) => r.json()),
+      fetch('/api/picks', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ picks: {} })),
+    ]);
+    queue = list;
+    serverDone = new Set(Object.keys(srv.picks || {}));
   } catch {
     $('#grid').innerHTML = '<p class="msg">No se ha podido cargar la lista de tramos.</p>';
     return;
   }
+  flush();
   show();
 })();

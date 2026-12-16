@@ -1,6 +1,6 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
-import { openGallery } from './gallery.js';
+import { openGallery, tramoPhotos } from './gallery.js';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -52,10 +52,13 @@ if (el && window.L && data.start) {
 }
 
 // ------------------------------------------------------------------ fotos
-document.querySelector('[data-gallery]')?.addEventListener('click', () => {
-  if (!data.image) return;
-  openGallery([{ src: data.imageFull || data.image, thumb: data.image, alt: data.imageAlt, caption: data.imageCaption || data.imageAlt }], 0);
+const photos = tramoPhotos({ ...data, river: data.title, section: '' });
+document.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(photos, 0));
+document.querySelector('.tr-gal')?.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-i]');
+  if (b) openGallery(photos, Number(b.dataset.i));
 });
+document.querySelectorAll('[data-mosaic]').forEach((b) => b.addEventListener('click', () => openGallery(photos, 0, { mosaic: true })));
 
 // ------------------------------------------------------------------ compartir
 document.querySelector('[data-copy]')?.addEventListener('click', async (e) => {

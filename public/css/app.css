@@ -203,3 +203,16 @@ body.detail-open .leaflet-right { right: 412px; }
 .btn.to-page { display: inline-flex; align-items: center; gap: 7px; background: var(--deep); border-color: var(--deep); color: #fff; }
 .btn.to-page:hover { background: var(--deep-2); }
 .btn.to-page svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Galería: mosaico dentro del visor */
+.lb-grid-btn { position: absolute; top: 8px; right: 62px; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: rgba(255,255,255,.12); color: #fff; font: inherit; font-weight: 600; cursor: pointer; z-index: 2; }
+.lb-grid-btn:hover { background: rgba(255,255,255,.25); }
+.lb-mosaic { position: absolute; inset: 60px 0 0 0; overflow-y: auto; padding: 0 16px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; align-content: start; z-index: 1; }
+.lb-mosaic[hidden] { display: none; }
+.lb-mosaic button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; background: #1d2c33; cursor: zoom-in; }
+.lb-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .15s; }
+.lb-mosaic button:hover img { transform: scale(1.05); }
+.lightbox.mosaic .lb-fig, .lightbox.mosaic .lb-nav, .lightbox.mosaic .lb-count { visibility: hidden; }
+/* Botón de galería en la ficha */
+.btn.gallery-btn { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 600px) { .lb-mosaic { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 6px 16px; } .lb-grid-btn { right: 60px; } }

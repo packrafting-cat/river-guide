@@ -25,17 +25,25 @@ function build() {
       <figcaption class="lb-cap"></figcaption>
     </figure>
     <button type="button" class="lb-nav lb-next" aria-label="Foto siguiente">›</button>
-    <span class="lb-count"></span>`;
+    <span class="lb-count"></span>
+    <button type="button" class="lb-grid-btn" aria-label="Ver en mosaico" title="Mosaico">▦ Mosaico</button>
+    <div class="lb-mosaic" hidden></div>`;
   document.body.appendChild(root);
   img = root.querySelector('.lb-img');
   cap = root.querySelector('.lb-cap');
   count = root.querySelector('.lb-count');
   prev = root.querySelector('.lb-prev');
   next = root.querySelector('.lb-next');
-  root.querySelector('.lb-close').addEventListener('click', closeGallery);
+  root.querySelector('.lb-close').addEventListener('click', () => (mosaicOpen() && items.length > 1 && !root.dataset.startMosaic ? toggleMosaic(false) : closeGallery()));
+  root.querySelector('.lb-grid-btn').addEventListener('click', (e) => { e.stopPropagation(); toggleMosaic(); });
+  root.querySelector('.lb-mosaic').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = e.target.closest('[data-i]');
+    if (b) { toggleMosaic(false); show(Number(b.dataset.i)); }
+  });
   prev.addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
   next.addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
-  root.addEventListener('click', (e) => { if (e.target === root || e.target.classList.contains('lb-fig')) closeGallery(); });
+  root.addEventListener('click', (e) => { if (!mosaicOpen() && (e.target === root || e.target.classList.contains('lb-fig'))) closeGallery(); });
   root.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
   root.addEventListener('touchend', (e) => {
     if (touchX == null) return;
@@ -45,10 +53,24 @@ function build() {
   });
   document.addEventListener('keydown', (e) => {
     if (root.hidden) return;
-    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'Escape') { if (mosaicOpen() && !root.dataset.startMosaic) toggleMosaic(false); else closeGallery(); return; }
+    if (mosaicOpen()) return;
     else if (e.key === 'ArrowLeft') show(at - 1);
     else if (e.key === 'ArrowRight') show(at + 1);
   });
+}
+
+const mosaicOpen = () => root && !root.querySelector('.lb-mosaic').hidden;
+/** Mosaico con todas las fotos; clic en una la abre en grande. */
+function toggleMosaic(force) {
+  const m = root.querySelector('.lb-mosaic');
+  const open = force ?? m.hidden;
+  if (open && !m.childElementCount) {
+    m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(it.mosaic || it.thumb || it.src)}" alt="${esc(it.alt || '')}" referrerpolicy="no-referrer"></button>`).join('');
+  }
+  m.hidden = !open;
+  root.classList.toggle('mosaic', open);
+  if (open) m.querySelector(`[data-i="${at}"]`)?.scrollIntoView({ block: 'center' });
 }
 
 function show(i) {
@@ -68,6 +90,7 @@ function show(i) {
   cap.hidden = !it.caption && !it.credit;
   const many = items.length > 1;
   prev.hidden = next.hidden = count.hidden = !many;
+  root.querySelector('.lb-grid-btn').hidden = !many;
   count.textContent = many ? `${at + 1} / ${items.length}` : '';
   if (many) { // precarga la siguiente
     const n = items[(at + 1) % items.length];
@@ -75,14 +98,17 @@ function show(i) {
   }
 }
 
-export function openGallery(list, index = 0) {
+export function openGallery(list, index = 0, { mosaic = false } = {}) {
   if (!root) build();
   items = (list || []).filter((x) => x && x.src);
   if (!items.length) return;
   lastFocus = document.activeElement;
   root.hidden = false;
   document.documentElement.classList.add('lb-open');
+  root.querySelector('.lb-mosaic').innerHTML = '';
+  toggleMosaic(false);
   show(index);
+  if (mosaic && items.length > 1) { root.dataset.startMosaic = ''; toggleMosaic(true); } else delete root.dataset.startMosaic;
   root.querySelector('.lb-close').focus();
 }
 
@@ -92,4 +118,20 @@ export function closeGallery() {
   img.removeAttribute('src');
   document.documentElement.classList.remove('lb-open');
   lastFocus?.focus?.();
+}
+
+/**
+ * Fotos de un tramo para el visor: la destacada y la galería elegida en el asistente
+ * (d.gallery = URLs directas de Google Fotos sin sufijo de tamaño).
+ */
+export function tramoPhotos(d) {
+  const alt = d.imageAlt || `${d.river} – ${d.section}`;
+  const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
+  const list = [];
+  if (d.image) list.push({ src: d.imageFull || d.image, thumb: d.image, mosaic: `${base(d.image)}=w400-h300-c`, alt, caption: d.imageCaption || alt, key: base(d.image) });
+  for (const u of d.gallery || []) {
+    if (typeof u !== 'string' || list.some((x) => x.key === u)) continue;
+    list.push({ src: `${u}=w2048-h2048-no-gm`, thumb: `${u}=w800-h800-no-gm`, mosaic: `${u}=w400-h300-c`, alt, key: u });
+  }
+  return list;
 }

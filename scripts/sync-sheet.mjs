@@ -220,6 +220,9 @@ async function readSheet(token) {
 
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
+  const pick = pickFor(id, sourceRow);
+  const sheetImg = url(get('feature_image')) || url(get('featureImageUrl')) || '';
+  const sheetIsPlaceholder = !sheetImg || PLACEHOLDERS.some((p) => sheetImg.startsWith(p));
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
   if (!start) return null;
   let end = point(get('LatitudFin'), get('LongitudFin'));
@@ -244,6 +247,8 @@ function buildSection(get, id, sourceRow) {
   const blogState = blogLink && /^https:\/\/blog\.packrafting\.cat\//.test(blogLink) ? (publishFlag === 's' ? 'published' : 'draft') : null;
   const published = blogState === 'published';
   const hasPost = !!blogState;
+  // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
+  const featureSrc = pick?.feature && sheetIsPlaceholder ? pick.feature : hasPost ? sheetImg || null : null;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -288,8 +293,9 @@ function buildSection(get, id, sourceRow) {
     source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
     // Foto entera (sin recortar) para la ficha y versión grande para el visor.
-    image: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 1600, false) : null,
-    imageFull: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 2400, 2400, false) : null,
+    image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
+    imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
+    gallery: pick?.gallery?.length ? pick.gallery : null,
     imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     links: Object.fromEntries(Object.entries({
@@ -336,7 +342,10 @@ async function main() {
   } else {
     const token = await googleToken();
     sourceModified = await sheetModifiedTime(token);
-    if (!force && sourceModified && sourceModified === prevMeta.sourceModified) {
+    await loadPicks();
+    // Las fotos elegidas cambian aparte de la hoja: si cambian, también hay que regenerar.
+    picksHash = createHash('sha1').update(JSON.stringify(PICKS)).digest('hex').slice(0, 12);
+    if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
       rows = await readSheet(token);
@@ -439,6 +448,21 @@ function calendarRow(get, s, row) {
   });
 }
 
+// ------------------------------------- fotos elegidas con el asistente (destacada + galería)
+// Se leen de /api/picks (D1). La imagen destacada elegida sustituye a la de la hoja solo si esta
+// falta o es el logo de relleno; la galería se añade a la ficha.
+let PICKS = {};
+let picksHash = null;
+async function loadPicks() {
+  const base = process.env.PUSH_BASE || SITE;
+  try {
+    const r = await fetch(`${base}/api/picks`, { headers: { 'user-agent': 'river-guide-sync' } });
+    if (r.ok) PICKS = (await r.json()).picks || {};
+    console.log(`Fotos elegidas en el asistente: ${Object.keys(PICKS).length} tramos.`);
+  } catch (e) { console.log('No se pudieron leer las fotos elegidas:', e.message); }
+}
+const pickFor = (id, row) => PICKS[id] || PICKS[`fila-${row}`] || null;
+
 // ------------------------------------------- asistente de imágenes destacadas (/admin/fotos/)
 // Filas con álbum de Google Fotos cuya imagen destacada falta o es el logo de relleno.
 const PLACEHOLDERS = [
@@ -497,6 +521,7 @@ async function writeAll(sections, prevMeta, sourceModified, metaFile) {
   const meta = {
     generatedAt: changed || !prevMeta.generatedAt ? new Date().toISOString() : prevMeta.generatedAt,
     sourceModified: sourceModified || prevMeta.sourceModified || null,
+    picksHash: picksHash || prevMeta.picksHash || null,
     version: sha(JSON.stringify(index)),
     counts: {
       sections: sections.length,
