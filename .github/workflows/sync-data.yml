@@ -69,7 +69,7 @@ jobs:
             CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
             TRACKS=$(git diff --cached --name-only -- public/data/tracks | wc -l)
             git commit -m "data: sincronización con la hoja (${CHANGED} fichas, ${TRACKS} trazados)"
-            git push
+            git pull --rebase -q origin main && git push
           else
             echo "Sin cambios en los datos."
           fi

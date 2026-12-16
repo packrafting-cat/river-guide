@@ -354,10 +354,14 @@ function sectionsFromRows(rows) {
     const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
-    let base = slugify(get('id') || get('ID')) || slugify(`${get('Río')} ${get('Tramo')}`);
+    const fixed = clean(get('id') || get('ID')).toLowerCase();
+    // Un id fijo válido se respeta tal cual (algunos antiguos acaban en «-»); si no, se normaliza.
+    let base = (/^[a-z0-9-]+$/.test(fixed) ? fixed : slugify(fixed)) || slugify(`${get('Río')} ${get('Tramo')}`);
     if (!base) continue;
-    const n = (used.get(base) || 0) + 1; used.set(base, n);
-    const id = n === 1 ? base : `${base}-${n}`;
+    // Único aunque convivan ids fijos (p. ej. «x-2») con ids calculados.
+    let id = base, n = 1;
+    while (used.has(id)) id = `${base}-${++n}`;
+    used.set(id, 1);
     const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
   }
