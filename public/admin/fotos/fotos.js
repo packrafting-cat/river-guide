@@ -11,6 +11,7 @@ const store = (() => {
   try { return JSON.parse(localStorage.getItem(KEY)) || { picks: {}, skipped: {}, history: [] }; }
   catch { return { picks: {}, skipped: {}, history: [] }; }
 })();
+store.onlyPhotos = store.onlyPhotos ?? true;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* sin almacenamiento */ } };
 
 let queue = [];
@@ -69,14 +70,17 @@ async function show() {
   if (pending()[0] !== item) return; // el usuario ya ha pasado al siguiente
   let html = '';
   albums.forEach((a, i) => {
-    if (albums.length > 1 || a.title) html += `<h2>${esc(a.title || `Álbum ${i + 1}`)} · ${(a.photos || []).length} fotos</h2>`;
+    const ps = a.photos || [];
+    const nv = ps.filter((p) => p.v).length;
+    if (albums.length > 1 || a.title) html += `<h2>${esc(a.title || `Álbum ${i + 1}`)} · ${ps.length - nv} fotos${nv ? ` y ${nv} vídeos` : ''}</h2>`;
     if (a.error) html += `<p class="msg">No se ha podido leer este álbum (${esc(a.error)}). Ábrelo con el enlace de arriba o pulsa «Saltar».</p>`;
     for (const p of a.photos || []) {
-      html += `<button type="button" class="ph" data-u="${esc(p.u)}" title="${p.w}×${p.h}"><img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}</button>`;
+      html += `<button type="button" class="ph${p.v ? ' is-video' : ''}" data-u="${esc(p.u)}" title="${p.v ? 'Vídeo · ' : ''}${p.w}×${p.h}">${p.v ? '<span class="video">▶ vídeo</span>' : ''}<img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}</button>`;
     }
   });
   if (!albums.some((a) => (a.photos || []).length) && !albums.some((a) => a.error)) html += '<p class="msg">El álbum está vacío. Pulsa «Saltar».</p>';
   $('#grid').innerHTML = html;
+  applyFilter();
   window.scrollTo({ top: 0 });
 }
 
@@ -140,6 +144,11 @@ function zoom(u) {
   z.hidden = false;
 }
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true; });
+function applyFilter() {
+  $('#grid').classList.toggle('only-photos', store.onlyPhotos);
+  $('#onlyPhotos').checked = store.onlyPhotos;
+}
+$('#onlyPhotos').addEventListener('change', (e) => { store.onlyPhotos = e.target.checked; save(); applyFilter(); });
 $('#skip').addEventListener('click', skip);
 $('#undo').addEventListener('click', undo);
 $('#copy').addEventListener('click', copy);
@@ -148,6 +157,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') $('#zoom').hidden = true;
   else if (e.key === 's' || e.key === 'S') skip();
   else if (e.key === 'z' || e.key === 'Z') undo();
+  else if (e.key === 'v' || e.key === 'V') { store.onlyPhotos = !store.onlyPhotos; save(); applyFilter(); }
 });
 
 (async () => {

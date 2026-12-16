@@ -24,6 +24,10 @@ kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #c
 .ph:hover { outline: 3px solid var(--accent); }
 .ph .dims { position: absolute; right: 6px; bottom: 6px; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; padding: 1px 6px; border-radius: 6px; }
 .ph .portrait { position: absolute; left: 6px; bottom: 6px; font-size: 11px; background: #f2a900; color: #2b2000; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; padding: 0 6px; cursor: pointer; }
+.toggle input { width: 17px; height: 17px; accent-color: var(--accent); }
+.ph .video { position: absolute; left: 6px; top: 6px; font-size: 11px; background: #c0392b; color: #fff; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+.grid.only-photos .ph.is-video { display: none; }
 .msg { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(5,15,20,.92); display: grid; place-items: center; cursor: zoom-out; }
 .zoom[hidden] { display: none; }
