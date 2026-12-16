@@ -2,7 +2,7 @@
 
 Mapa de ríos y tramos para packraft y kayak de aguas bravas documentados por la
 [Asociación Packrafting.cat](https://packrafting.cat). Se publicará en
-**river-guide.packrafting.cat**.
+**kayak-whitewater-river-guide.packrafting.cat**.
 
 - `/` → mapa a pantalla completa con buscador, filtros y ficha de cada tramo.
 - `/guia/` → página de presentación con estadísticas, navegación por países/regiones y tramos destacados.
@@ -44,7 +44,7 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Web**: `public/sw.js` (service worker) y `public/js/push.js` (botón «Avisos» en el menú y en la guía). En iPhone/iPad requiere añadir la web a la pantalla de inicio (iOS 16.4+).
 - **Envío**: la sincronización compara los tramos verificados (Map = 1) con `data-cache/notified.json`. La primera vez toma todos los existentes como ya anunciados. Si hay nuevos, `scripts/notify.mjs` llama a `/api/push/notify` identificándose con el token OIDC de GitHub Actions (solo se acepta este repositorio) y los marca como anunciados.
 - **Prueba**: [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml) con «Enviar un aviso de prueba».
-- **Configuración (una vez)**: en Cloudflare crea una base de datos D1 (p. ej. `river-guide-push`) y añádela al proyecto de Pages en *Settings → Bindings → D1 database* con el nombre `DB` (Production y Preview). Opcional: variable de repositorio `PUSH_BASE` con el dominio definitivo (por defecto `https://river-guide.pages.dev`).
+- **Configuración (una vez)**: en Cloudflare crea una base de datos D1 (p. ej. `river-guide-push`) y añádela al proyecto de Pages en *Settings → Bindings → D1 database* con el nombre `DB` (Production y Preview). Opcional: variable de repositorio `PUSH_BASE` con el dominio definitivo (por defecto `https://kayak-whitewater-river-guide.packrafting.cat`).
 
 ## Desarrollo local
 
@@ -85,7 +85,7 @@ Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://gi
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.
 2. Framework preset: **None** · Build command: *(vacío)* · Build output directory: **`public`**.
-3. Custom domains → `river-guide.packrafting.cat`.
+3. Custom domains → `kayak-whitewater-river-guide.packrafting.cat`.
 
 ### 3. (Opcional) Actualización inmediata al editar la hoja
 Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 minutos sin ediciones y el workflow se lanza al momento.

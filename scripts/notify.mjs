@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = (process.env.PUSH_BASE || 'https://river-guide.pages.dev').replace(/\/$/, '');
+const BASE = (process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 const test = process.argv.includes('--test');
 
 async function oidcToken() {

@@ -37,7 +37,7 @@ const OUT = path.join(ROOT, 'public', 'data');
 const SECTIONS = path.join(OUT, 'sections');
 const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
-const SITE = (process.env.SITE_URL || 'https://river-guide.packrafting.cat').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 
 const SHEET_ID = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SHEET_RANGE = process.env.SHEET_RANGE || 'Rutas';

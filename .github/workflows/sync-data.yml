@@ -78,7 +78,7 @@ jobs:
         continue-on-error: true
         env:
           ANNOUNCE_FILE: ${{ runner.temp }}/announce.json
-          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://river-guide.pages.dev' }}
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
         run: |
           git config user.name "river-guide-bot"
           git config user.email "river-guide-bot@users.noreply.github.com"

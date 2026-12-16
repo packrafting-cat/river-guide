@@ -24,7 +24,7 @@ const ENDPOINTS = [
   'https://overpass.kumi.systems/api/interpreter',
 ];
 // Overpass pide identificarse; el contacto opcional se pasa por la variable OVERPASS_CONTACT.
-const UA = `TheRiverGuide/1.0 (+https://river-guide.packrafting.cat${process.env.OVERPASS_CONTACT ? '; ' + process.env.OVERPASS_CONTACT : ''})`;
+const UA = `TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat${process.env.OVERPASS_CONTACT ? '; ' + process.env.OVERPASS_CONTACT : ''})`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const R = 6371;

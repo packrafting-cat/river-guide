@@ -16,7 +16,7 @@
  * Configuración en Cloudflare Pages: un binding D1 llamado DB. Nada más (sin secretos).
  */
 
-const SUBJECT = 'https://river-guide.packrafting.cat';
+const SUBJECT = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'river-guide-notify';
 const REPO = 'packrafting-cat/river-guide';
