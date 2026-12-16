@@ -6,11 +6,25 @@
   "matched": true,
   "at": "2026-12-16T09:44:59.127Z"
  },
+ "dee-tramo-superior-de-corwen-a-horseshoe-falls": {
+  "key": "37303d929b29",
+  "status": "ok",
+  "km": 20.08,
+  "matched": true,
+  "at": "2026-12-16T09:48:37.148Z"
+ },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "92a25708553a",
   "status": "ok",
   "km": 0.76,
   "matched": true,
   "at": "2026-12-16T09:44:10.970Z"
+ },
+ "tarn-les-vignes-le-rozier": {
+  "key": "5ba15940e5d3",
+  "status": "ok",
+  "km": 11.26,
+  "matched": true,
+  "at": "2026-12-16T09:49:19.696Z"
  }
 }
