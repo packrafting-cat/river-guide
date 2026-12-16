@@ -1,6 +1,7 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
+import { toggleHazard } from './hazard.js';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -210,3 +211,5 @@ document.addEventListener('click', async (e) => {
 
 profile();
 weather();
+
+document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));

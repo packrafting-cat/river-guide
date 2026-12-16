@@ -106,3 +106,6 @@
 
 .tr-others li a .th { width: 44px; height: 33px; flex: none; border-radius: 5px; object-fit: cover; background: var(--bg); display: block; }
 .tr-others li a .th-logo { object-fit: contain; background: #fff; padding: 2px; opacity: .8; }
+
+.tr-actions .hz-btn { margin: 0; padding: 8px 14px; border-radius: 10px; }
+.tr-hazard { border-left: 4px solid #f2a900; }

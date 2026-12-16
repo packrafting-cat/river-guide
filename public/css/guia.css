@@ -166,3 +166,4 @@ a.cal-item:hover b { text-decoration: underline; }
 .sections li a.card .tags .gb { min-width: 0; padding: 2px 7px; font-size: 11px; }
 
 .cal-item .th { width: 56px; height: 42px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); display: block; }
+.sections li a.card .tags .hz { font-size: 13px; line-height: 1; cursor: help; }

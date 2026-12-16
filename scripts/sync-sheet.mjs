@@ -320,7 +320,7 @@ function buildSection(get, id, sourceRow) {
 const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
-  t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
+  t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
 });
 

@@ -226,3 +226,14 @@ body.detail-open .leaflet-right { right: 412px; }
 .lb-albums a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 600; color: #fff; text-decoration: none; background: rgba(255,255,255,.14); padding: 7px 12px; border-radius: 999px; }
 .lb-albums a:hover { background: rgba(255,255,255,.28); }
 @media (max-width: 600px) { .lb-albums { top: auto; bottom: 74px; max-width: 92%; } }
+
+/* Aviso de rápidos y peligros */
+.hz-btn { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px; padding: 5px 11px; border: 1px solid #f2b84b; background: #fff6dd; color: #6b4a00; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.hz-btn:hover, .hz-btn[aria-expanded="true"] { background: #ffe7a6; }
+.hazard-pop { position: fixed; z-index: 4000; background: #fff; color: #1b2a31; border-radius: 12px; padding: 14px 16px 12px; box-shadow: 0 10px 34px rgba(0,0,0,.28); border-top: 4px solid #f2a900; font-size: 14px; line-height: 1.5; }
+.hazard-pop h4 { margin: 0 24px 6px 0; font-size: 14px; }
+.hazard-pop p { margin: 0 0 8px; }
+.hazard-pop .hz-note { font-size: 12px; color: #6b7c84; }
+.hazard-pop .hz-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.hazard-pop .hz-links a { font-weight: 700; font-size: 13px; color: #0f6f68; }
+.hazard-pop .hz-close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: #6b7c84; }

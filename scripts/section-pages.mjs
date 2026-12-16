@@ -131,11 +131,11 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, color: colorFor(s),
-    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null,
+    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft',
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
+  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
@@ -167,6 +167,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
           ${s.gallery?.length ? `<button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${s.gallery.length + (s.image && !s.gallery.includes(String(s.image).replace(/=[^/=]*$/, '')) ? 1 : 0)})</button>` : ''}
           ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">Artículo${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
           <a class="btn" href="#compartir">Compartir</a>
+          ${s.highlights ? `<button type="button" class="btn hz-btn" data-hazard aria-expanded="false">⚠️ Rápidos y peligros</button>` : ''}
         </div>
       </header>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
@@ -186,7 +187,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
           </section>
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
-          ${s.highlights ? `<section class="tr-block"><h2>Rápidos y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
+          ${s.highlights ? `<section id="peligros" class="tr-block tr-hazard"><h2>⚠️ Rápidos, peligros y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
