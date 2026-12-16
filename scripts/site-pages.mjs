@@ -131,6 +131,14 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
  * Tramos verificados (Map = 1) que aún no se han anunciado. La primera vez se toma como línea
  * base todo lo que ya existe, para no enviar cientos de avisos.
  */
+/** Mensaje del aviso de uno o varios tramos nuevos (también lo usa el aviso de ejemplo). */
+export function announcementMessage(fresh) {
+  const name = (s) => `${s.river} · ${s.section}`;
+  return fresh.length === 1
+    ? { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: fresh[0].page || `/t/${fresh[0].id}/` }
+    : { title: `${fresh.length} tramos nuevos en The River Guide`, body: fresh.slice(0, 3).map(name).join(', ') + (fresh.length > 3 ? ` y ${fresh.length - 3} más` : ''), url: '/' };
+}
+
 export async function pendingAnnouncements(sections, cacheDir) {
   const file = path.join(cacheDir, 'notified.json');
   const verified = sections.filter((s) => s.verified);
@@ -141,9 +149,5 @@ export async function pendingAnnouncements(sections, cacheDir) {
   const done = new Set(JSON.parse(await readFile(file, 'utf8')));
   const fresh = verified.filter((s) => !done.has(s.id));
   if (!fresh.length) return null;
-  const name = (s) => `${s.river} · ${s.section}`;
-  const message = fresh.length === 1
-    ? { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: `/t/${fresh[0].id}/` }
-    : { title: `${fresh.length} tramos nuevos en The River Guide`, body: fresh.slice(0, 3).map(name).join(', ') + (fresh.length > 3 ? ` y ${fresh.length - 3} más` : ''), url: '/' };
-  return { ids: fresh.map((s) => s.id), message };
+  return { ids: fresh.map((s) => s.id), message: announcementMessage(fresh) };
 }

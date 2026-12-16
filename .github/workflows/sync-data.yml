@@ -18,6 +18,10 @@ on:
         description: 'Enviar un aviso de prueba a los suscriptores'
         type: boolean
         default: false
+      push_sample:
+        description: 'Enviar un aviso de ejemplo de «tramo nuevo» con este id (no lo marca como anunciado)'
+        type: string
+        default: ''
       tracks_max:
         description: 'Máximo de trazados por el cauce a calcular en esta ejecución'
         type: number
@@ -79,10 +83,12 @@ jobs:
         env:
           ANNOUNCE_FILE: ${{ runner.temp }}/announce.json
           PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+          PUSH_SAMPLE: ${{ inputs.push_sample }}
         run: |
           git config user.name "river-guide-bot"
           git config user.email "river-guide-bot@users.noreply.github.com"
           if [ "${{ inputs.push_test }}" = "true" ]; then node scripts/notify.mjs --test; fi
+          if [ -n "$PUSH_SAMPLE" ]; then node scripts/notify.mjs --sample "$PUSH_SAMPLE"; fi
           node scripts/notify.mjs
           if [ -n "$(git status --porcelain data-cache/notified.json)" ]; then
             git add data-cache/notified.json

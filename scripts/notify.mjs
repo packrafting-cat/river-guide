@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 const test = process.argv.includes('--test');
+// --sample <id>: aviso de ejemplo idéntico al de un tramo nuevo (no marca nada como anunciado).
+const sampleId = (() => { const i = process.argv.indexOf('--sample'); return i > -1 ? process.argv[i + 1] : null; })();
 
 async function oidcToken() {
   const { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: tok } = process.env;
@@ -25,7 +27,11 @@ async function oidcToken() {
 
 async function main() {
   let announce;
-  if (test) {
+  if (sampleId) {
+    const { announcementMessage } = await import('./site-pages.mjs');
+    const s = JSON.parse(await readFile(new URL(`../public/data/sections/${sampleId}.json`, import.meta.url), 'utf8'));
+    announce = { ids: [], message: announcementMessage([s]) };
+  } else if (test) {
     announce = { ids: [], message: { title: 'Prueba de avisos · The River Guide', body: 'Si ves esto, los avisos de rutas nuevas funcionan. ¡Nos vemos en el río!', url: '/' } };
   } else {
     const f = process.env.ANNOUNCE_FILE;
@@ -45,7 +51,7 @@ async function main() {
     body = { messageId: j.messageId, cursor: j.next };
   }
   console.log(`Aviso «${announce.message.title}»: enviados ${totals.sent}, suscripciones caducadas ${totals.gone}, fallos ${totals.failed} (suscriptores: ${totals.total}).`);
-  if (!test && announce.ids.length) {
+  if (!test && !sampleId && announce.ids.length) {
     const file = path.join(ROOT, 'data-cache', 'notified.json');
     const done = new Set(existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : []);
     announce.ids.forEach((id) => done.add(id));
