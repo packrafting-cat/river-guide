@@ -40,6 +40,7 @@
       <a href="/guia/" aria-current="page">Guía y regiones</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
   </header>
 
@@ -72,6 +73,14 @@
       <h2>Tramos mejor valorados</h2>
       <p class="sub">Los favoritos de los socios, con crónica en el blog.</p>
       <ol id="top" class="toplist"></ol>
+    </section>
+
+    <section class="sect push-cta">
+      <div>
+        <h2>Avisos de rutas nuevas</h2>
+        <p class="sub">Activa las notificaciones y te avisaremos cada vez que añadamos un río o un tramo nuevo a la guía.</p>
+      </div>
+      <button type="button" class="btn primary big" data-push>Avisarme de rutas nuevas</button>
     </section>
 
     <section class="sect about">
@@ -116,5 +125,6 @@
   </footer>
 
   <script type="module" src="/js/guia.js"></script>
+  <script type="module" src="/js/push.js"></script>
 </body>
 </html>

@@ -58,3 +58,6 @@
   .about, .foot-grid { grid-template-columns: 1fr; }
   .toplist { grid-template-columns: 1fr; }
 }
+.push-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border-radius: var(--radius); padding: 24px 28px; margin-top: 44px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.push-cta .sub { margin-bottom: 0; }
+@media (max-width: 720px) { .push-cta { flex-direction: column; align-items: flex-start; } }

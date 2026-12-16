@@ -14,6 +14,10 @@ on:
         description: 'Regenerar aunque la hoja no haya cambiado'
         type: boolean
         default: false
+      push_test:
+        description: 'Enviar un aviso de prueba a los suscriptores'
+        type: boolean
+        default: false
       tracks_max:
         description: 'Máximo de trazados por el cauce a calcular en esta ejecución'
         type: number
@@ -53,6 +57,7 @@ jobs:
           SHEET_ID: ${{ vars.SHEET_ID }}
           TRACKS_MAX: ${{ inputs.tracks_max || 40 }}
           TRACKS_BUDGET_MIN: 12
+          ANNOUNCE_FILE: ${{ runner.temp }}/announce.json
         run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
 
       - name: Commit si hay cambios
@@ -67,4 +72,20 @@ jobs:
             git push
           else
             echo "Sin cambios en los datos."
+          fi
+
+      - name: Avisos de rutas nuevas
+        continue-on-error: true
+        env:
+          ANNOUNCE_FILE: ${{ runner.temp }}/announce.json
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://river-guide.pages.dev' }}
+        run: |
+          git config user.name "river-guide-bot"
+          git config user.email "river-guide-bot@users.noreply.github.com"
+          if [ "${{ inputs.push_test }}" = "true" ]; then node scripts/notify.mjs --test; fi
+          node scripts/notify.mjs
+          if [ -n "$(git status --porcelain data-cache/notified.json)" ]; then
+            git add data-cache/notified.json
+            git commit -m "avisos: rutas nuevas anunciadas"
+            git pull --rebase -q && git push
           fi

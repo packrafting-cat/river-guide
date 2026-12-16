@@ -122,3 +122,24 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   return { written, fresh };
 }
+
+/**
+ * Tramos verificados (Map = 1) que aún no se han anunciado. La primera vez se toma como línea
+ * base todo lo que ya existe, para no enviar cientos de avisos.
+ */
+export async function pendingAnnouncements(sections, cacheDir) {
+  const file = path.join(cacheDir, 'notified.json');
+  const verified = sections.filter((s) => s.verified);
+  if (!existsSync(file)) {
+    await writeFile(file, JSON.stringify(verified.map((s) => s.id).sort(), null, 1) + '\n');
+    return null;
+  }
+  const done = new Set(JSON.parse(await readFile(file, 'utf8')));
+  const fresh = verified.filter((s) => !done.has(s.id));
+  if (!fresh.length) return null;
+  const name = (s) => `${s.river} · ${s.section}`;
+  const message = fresh.length === 1
+    ? { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: `/t/${fresh[0].id}/` }
+    : { title: `${fresh.length} tramos nuevos en The River Guide`, body: fresh.slice(0, 3).map(name).join(', ') + (fresh.length > 3 ? ` y ${fresh.length - 3} más` : ''), url: '/' };
+  return { ids: fresh.map((s) => s.id), message };
+}

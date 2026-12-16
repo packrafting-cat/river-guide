@@ -38,6 +38,14 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Feed** `feed.xml`: últimos tramos añadidos (fecha de primera aparición en `data-cache/seen.json`).
 - **Iconos**: `python3 scripts/make-icons.py` regenera el favicon, los iconos de la app y la imagen Open Graph por defecto.
 
+## Avisos de rutas nuevas (Web Push)
+
+- **Función** `functions/api/push/[[path]].js` (Cloudflare Pages Functions, se despliega con cada push) con una base de datos **D1** enlazada como `DB`. Guarda las suscripciones y las claves VAPID, que genera ella misma la primera vez: no hay secretos que configurar.
+- **Web**: `public/sw.js` (service worker) y `public/js/push.js` (botón «Avisos» en el menú y en la guía). En iPhone/iPad requiere añadir la web a la pantalla de inicio (iOS 16.4+).
+- **Envío**: la sincronización compara los tramos verificados (Map = 1) con `data-cache/notified.json`. La primera vez toma todos los existentes como ya anunciados. Si hay nuevos, `scripts/notify.mjs` llama a `/api/push/notify` identificándose con el token OIDC de GitHub Actions (solo se acepta este repositorio) y los marca como anunciados.
+- **Prueba**: [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml) con «Enviar un aviso de prueba».
+- **Configuración (una vez)**: en Cloudflare crea una base de datos D1 (p. ej. `river-guide-push`) y añádela al proyecto de Pages en *Settings → Bindings → D1 database* con el nombre `DB` (Production y Preview). Opcional: variable de repositorio `PUSH_BASE` con el dominio definitivo (por defecto `https://river-guide.pages.dev`).
+
 ## Desarrollo local
 
 ```bash
@@ -90,7 +98,7 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [x] Landing `/guia/` por regiones
 - [x] Trazado por el cauce (OpenStreetMap)
 - [x] Compartir en redes con tarjetas Open Graph, favicon e iconos de la app
-- [ ] Avisos de rutas nuevas (notificaciones push)
+- [x] Avisos de rutas nuevas (notificaciones push con Cloudflare Pages Functions + D1)
 - [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
 - [ ] Catalán e inglés
 - [ ] Caudales en tiempo real (Rivermap / SAIH)
