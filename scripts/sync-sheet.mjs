@@ -130,6 +130,17 @@ export function lh3(u, w, h, crop = true) {
   return u.replace(/=[^/=?]*(\?.*)?$/, `=w${w}-h${h}${crop ? '-p' : ''}-no-gm`);
 }
 
+/** «d/m/aaaa» → «aaaa-mm-dd». Devuelve null si la fecha no existe (p. ej. 31/2) o el año no es razonable. */
+export function parseDate(v) {
+  const m = clean(v).match(/^(\d{1,2})\/(\d{1,3})\/(\d{4})$/);
+  if (!m) return null;
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (y < 1990 || y > 2100) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return dt.toISOString().slice(0, 10);
+}
+
 /** Convierte un enlace de edición de Google My Maps en enlace de visualización. */
 const myMapsViewer = (v) => {
   const u = url(v);
@@ -212,8 +223,11 @@ function buildSection(get, id, sourceRow) {
 
   const cat = clean(get('Categoría'));
   // «Packraft AT» = aguas tranquilas: si no hay otro grado, se considera grado I.
-  const g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'))
-    || (/\bAT\b/.test(cat) || /\bAT\b/.test(clean(get('river_class'))) ? { min: 1, max: 1, label: 'I' } : null);
+  const isAT = /\bAT\b/.test(cat) || /\bAT\b/.test(clean(get('river_class')));
+  let g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'));
+  // Aguas tranquilas: categoría propia («AT») salvo que el tramo tenga un grado de aguas bravas (II o más).
+  const flatwater = isAT && (!g || g.max <= 1);
+  if (flatwater) g = { min: 1, max: 1, label: 'AT' };
   const kind = get('Mar') === 's' ? 'sea' : get('Lake') === 's' ? 'lake' : 'river';
   // Estado del artículo del blog (columna Publish): s = publicado, b = borrador, n = sin artículo.
   // Si hay enlace al blog pero Publish no es «s», se trata como borrador («en construcción»).
@@ -257,6 +271,8 @@ function buildSection(get, id, sourceRow) {
     highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')) || null,
     description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
     year: year ? Number(year) : null,
+    date: parseDate(get('Dia')),
+    flatwater,
     verified: clean(get('Map')) === '1',
     blogState,
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
@@ -286,14 +302,14 @@ function buildSection(get, id, sourceRow) {
 const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
-  t: s.kind, cr: s.craft, v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
+  t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
 
 async function writeIfChanged(file, data) {
-  const json = JSON.stringify(data, null, file.endsWith('index.json') ? 0 : 2) + '\n';
+  const json = JSON.stringify(data, null, /(index|calendar)\.json$/.test(file) ? 0 : 2) + '\n';
   const prev = existsSync(file) ? await readFile(file, 'utf8') : null;
   if (prev === json) return false;
   await writeFile(file, json);
@@ -330,6 +346,7 @@ async function main() {
   for (const s of sections) s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
+  if (rows) await writeCalendar();
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -371,8 +388,45 @@ function sectionsFromRows(rows) {
     used.set(id, 1);
     const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
+    calendarRow(get, s, sourceRow);
   }
   return sections;
+}
+
+// --------------------------------------------------------------- calendario de descensos
+// Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
+// nunca personas, compañeros ni notas.
+const calendar = { entries: [], invalid: [] };
+function calendarRow(get, s, row) {
+  const raw = clean(get('Dia'));
+  if (!raw) return;
+  const river = clean(get('Río')) || clean(get('River'));
+  if (!river) return;
+  const date = parseDate(raw);
+  if (!date) { calendar.invalid.push({ row, raw, river, section: clean(get('Tramo')) || null }); return; }
+  const blog = url(get('blogURL'));
+  const blogOk = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
+  const pub = clean(get('Publish')).toLowerCase() === 's';
+  calendar.entries.push({
+    d: date,
+    r: river,
+    s: clean(get('Tramo')) || clean(get('Section')) || null,
+    c: clean(get('País')) || null,
+    rg: clean(get('Región 1')) || null,
+    k: s ? s.km : num(get('km')),
+    g: s ? s.grade : null, g1: s ? s.gmax : null,
+    ...(s?.flatwater ? { at: 1 } : {}),
+    // Ficha en el mapa (solo si el tramo tiene coordenadas)
+    ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
+    ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
+  });
+}
+
+async function writeCalendar() {
+  calendar.entries.sort((a, b) => b.d.localeCompare(a.d) || a.r.localeCompare(b.r, 'es'));
+  await writeIfChanged(path.join(OUT, 'calendar.json'), calendar.entries);
+  await writeIfChanged(path.join(CACHE, 'calendar-invalid.json'), calendar.invalid);
+  console.log(`Calendario: ${calendar.entries.length} descensos con fecha; ${calendar.invalid.length} fechas que no se entienden${calendar.invalid.length ? ': ' + calendar.invalid.map((x) => `fila ${x.row} «${x.raw}»`).join(', ') : ''}.`);
 }
 
 async function writeAll(sections, prevMeta, sourceModified, metaFile) {

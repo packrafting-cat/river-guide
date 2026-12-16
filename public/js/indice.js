@@ -41,6 +41,7 @@ const SORTS = {
 
 const gradeGroup = (el) => {
   const g = num(el, 'gx');
+  if (g === 0.5) return [0, 'Aguas tranquilas (AT)'];
   if (!g) return [9, 'Sin grado'];
   if (g <= 2) return [1, 'Grado I–II'];
   if (g === 3) return [3, 'Grado III'];

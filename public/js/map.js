@@ -1,4 +1,4 @@
-import { CONFIG, GRADES, KINDS, gradeColor } from './config.js';
+import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery } from './gallery.js';
 
@@ -82,7 +82,7 @@ let all = [];
 
 function markerFor(s) {
   const m = L.circleMarker(s.p, {
-    radius: 8, weight: 2, color: '#fff', fillColor: gradeColor(s.g1), fillOpacity: s.ok ? 0.95 : 0.55,
+    radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55,
     dashArray: s.ok ? null : '2 3',
   });
   m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}`, { direction: 'top', offset: [0, -6] });
@@ -144,7 +144,7 @@ function refreshSelects() {
 
 function buildChips() {
   $('#f-grades').innerHTML = GRADES.map((g) =>
-    `<button type="button" class="chip" data-grade="${g.id}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
+    `<button type="button" class="chip" data-grade="${g.id}" title="${g.title || ''}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
   $('#f-kinds').innerHTML = Object.entries(KINDS).map(([k, l]) =>
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
   $('#legend').innerHTML = GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('');
@@ -205,7 +205,7 @@ function bindSearch() {
     current = all.filter((s) => (state.all || s.ok) && matches(s, q)).slice(0, 8);
     active = -1;
     results.innerHTML = current.length
-      ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${gradeColor(s.g1)}"></i><span><b>${esc(s.r)}</b> · ${esc(s.s)}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
+      ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${colorFor(s)}"></i><span><b>${esc(s.r)}</b> · ${esc(s.s)}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
       : '<li class="empty">Sin resultados</li>';
     results.hidden = false;
   };
@@ -292,7 +292,7 @@ function shareHtml(d) {
 
 function detailHtml(d) {
   const facts = [
-    d.grade && ['Dificultad', `<span class="grade" style="background:${gradeColor(d.gmax)}">${esc(d.grade)}</span>`],
+    d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>`],
     d.km && ['Distancia', `${String(d.km).replace('.', ',')} km`],
     d.duration && ['Duración', esc(d.duration)],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],

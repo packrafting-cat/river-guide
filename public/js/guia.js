@@ -1,4 +1,4 @@
-import { gradeColor } from './config.js';
+import { colorFor } from './config.js';
 import { loadIndex, stars, esc } from './data.js';
 
 const fmt = new Intl.NumberFormat('es-ES');
@@ -51,7 +51,7 @@ const mapLink = (p) => '/?' + new URLSearchParams(p).toString();
   const top = visible.filter((s) => s.b === 1 && s.v).sort((a, b) => b.v - a.v || (b.g1 || 0) - (a.g1 || 0)).slice(0, 12);
   document.getElementById('top').innerHTML = top.map((s) => `
     <li><a href="${mapLink({ t: s.id })}">
-      <i style="background:${gradeColor(s.g1)}">${esc(s.g || '–')}</i>
+      <i style="background:${colorFor(s)}">${esc(s.g || '–')}</i>
       <span><b>${esc(s.r)}</b> · ${esc(s.s)}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.k ? ` · ${String(s.k).replace('.', ',')} km` : ''}</small></span>
       <em>${stars(s.v)}</em>
     </a></li>`).join('');

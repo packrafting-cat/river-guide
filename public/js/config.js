@@ -32,8 +32,13 @@ export function gradeColor(gmax) {
   return '#1b1b1b';
 }
 
+/** Color del marcador / etiqueta de un tramo (las aguas tranquilas tienen el suyo). */
+export const AT_COLOR = '#4fb3d9';
+export const colorFor = (s) => (s.at || s.flatwater ? AT_COLOR : gradeColor(s.g1 ?? s.gmax));
+
 export const GRADES = [
-  { id: 1, label: 'I–II', test: (s) => s.g1 && s.g1 <= 2, color: gradeColor(2) },
+  { id: 6, label: 'AT', title: 'Aguas tranquilas', test: (s) => !!s.at, color: AT_COLOR },
+  { id: 1, label: 'I–II', test: (s) => !s.at && s.g1 && s.g1 <= 2, color: gradeColor(2) },
   { id: 3, label: 'III', test: (s) => s.g1 === 3, color: gradeColor(3) },
   { id: 4, label: 'IV', test: (s) => s.g1 === 4, color: gradeColor(4) },
   { id: 5, label: 'V+', test: (s) => s.g1 >= 5, color: gradeColor(5) },

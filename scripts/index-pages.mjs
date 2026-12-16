@@ -21,7 +21,7 @@ function gradeColor(gmax) {
   if (gmax === 4) return '#e0671f';
   return '#1b1b1b';
 }
-const badge = (s) => `<i class="gb" style="background:${gradeColor(s.gmax)}">${esc(s.grade || '–')}</i>`;
+const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
   : s.blogState === 'draft' ? '<span class="bm draft" title="Artículo en construcción">en construcción</span>' : '';
 const tLink = (s) => `/?t=${encodeURIComponent(s.id)}`;
@@ -113,7 +113,7 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
+        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
@@ -122,6 +122,55 @@ function sectionsPage(list, rivers, t, site) {
     url: `${site}/tramos/`,
   }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${list.length} tramos`, 'Filtra por río, tramo, región, grado…')
     + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+}
+
+function calendarPage(t, site) {
+  return meta(t.head, {
+    title: 'Calendario de descensos · The River Guide by Packrafting.cat',
+    desc: 'Calendario de los descensos en packraft y kayak de Packrafting.cat: qué días se ha remado, en qué ríos y con enlace a cada tramo y su crónica.',
+    url: `${site}/calendario/`,
+  }) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Calendario de descensos</h1>
+      <p class="lead">Los días que hemos remado, año a año. Pulsa un día o un mes para ver sus descensos; debajo tienes la lista completa con filtros.</p>
+      <dl class="stats" id="cal-stats">
+        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
+        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
+        <div><dt>Km</dt><dd data-k="km">–</dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+      </dl>
+    </div>
+  </section>
+  <main class="wrap idx cal">
+    <section class="sect cal-year" aria-label="Calendario anual">
+      <div class="cal-head">
+        <button type="button" class="btn" id="cal-prev" aria-label="Año anterior">‹</button>
+        <h2 id="cal-title">–</h2>
+        <button type="button" class="btn" id="cal-next" aria-label="Año siguiente">›</button>
+        <select id="cal-years" aria-label="Elegir año"></select>
+        <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos</span>
+      </div>
+      <div class="cal-months" id="cal-months"></div>
+    </section>
+    <section class="sect cal-list" aria-label="Lista de descensos">
+      <div class="cal-filterbar">
+        <h2 id="list-title">Descensos</h2>
+        <button type="button" class="btn-link" id="cal-clear" hidden>Quitar filtros</button>
+      </div>
+      <div class="idx-tools">
+        <label class="idx-search grow"><span class="sr">Buscar</span><input type="search" id="cal-q" placeholder="Río, tramo, región…" autocomplete="off"></label>
+        <label>Ámbito <select id="cal-scope"><option value="year">Año elegido</option><option value="all">Todos los años</option></select></label>
+        <label>País <select id="cal-country"><option value="">Todos</option></select></label>
+        <label>Dificultad <select id="cal-grade"><option value="">Todas</option><option value="6">Aguas tranquilas</option><option value="1">I–II</option><option value="3">III</option><option value="4">IV</option><option value="5">V o más</option><option value="0">Sin grado</option></select></label>
+        <label>Artículo <select id="cal-blog"><option value="">Todos</option><option value="1">Publicado</option><option value="2">En construcción</option><option value="0">Sin artículo</option></select></label>
+        <label>Orden <select id="cal-order"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
+      </div>
+      <div id="cal-out"><p class="loading">Cargando…</p></div>
+    </section>
+  </main>
+
+  ` + t.foot.replace('/js/indice.js', '/js/calendario.js');
 }
 
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
@@ -141,5 +190,6 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   let n = 0;
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), riversPage(rivers, list.length, tr, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), sectionsPage(list, rivers, ts, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), calendarPage(await template(publicDir, 'calendario'), site))) n++;
   return n;
 }
