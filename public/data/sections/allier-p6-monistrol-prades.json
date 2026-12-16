@@ -31,6 +31,10 @@
   "description": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 789
+  },
   "flow": {
     "gauge": "Prades [Pont amont Seuges]",
     "gaugeUrl": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",

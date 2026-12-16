@@ -31,6 +31,10 @@
   "description": "Tramo muy tranquilo, aguas cristalinas, paisaje precioso",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 101
+  },
   "flow": {
     "gauge": "Kršovec",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",

@@ -28,6 +28,10 @@
   "description": "Dos pasos de clase III-IV muy interesantes el rapido Arrondaya y el paso de Roland. Al final hay un campo de Eslalom muy entretenido y interesante para practicar",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 147
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

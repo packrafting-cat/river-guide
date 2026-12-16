@@ -31,6 +31,10 @@
   "description": "Excursión que permite conocer el faro de la Banya. Antes habia una época en que se permitia caminar por la playa, ahora navegar es la única opción para llegar al faro",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 28
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

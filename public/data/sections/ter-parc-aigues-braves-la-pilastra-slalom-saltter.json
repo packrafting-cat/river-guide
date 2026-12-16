@@ -28,6 +28,10 @@
   "description": "Packraft aigues braves",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 30
+  },
   "flow": {
     "gauge": "https://aplicacions.aca.gencat.cat/aetr/vishid//?lang=es#riverChartModal",
     "gaugeUrl": "https://aplicacions.aca.gencat.cat/aetr/vishid//?lang=es#riverChartModal",

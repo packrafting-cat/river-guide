@@ -28,6 +28,10 @@
   "description": "El vaig fer amb el kayak inflable",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 175
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

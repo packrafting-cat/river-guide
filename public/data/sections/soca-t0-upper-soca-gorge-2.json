@@ -28,6 +28,10 @@
   "description": "Es ideal para packraft puro si no tienes coche el camino/senda que sigue el rio des del camping de la confluencia con el Koritnica és una senda preciosa que hay que caminar-la y aprovechar para hacer scouting del rio",
   "year": 2023,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 93
+  },
   "flow": {
     "gauge": "Kršovec",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",

@@ -31,6 +31,10 @@
   "description": "Bajada realizada con Fredy de Govin Kayak Gredos.",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 245
+  },
   "flow": {
     "gauge": "https://www.saihduero.es/risr/EA085",
     "gaugeUrl": "https://www.saihduero.es/risr/EA085",

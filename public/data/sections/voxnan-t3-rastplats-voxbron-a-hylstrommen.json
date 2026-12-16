@@ -31,6 +31,10 @@
   "description": null,
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 127
+  },
   "flow": {
     "gauge": "Nybro SMHI's station",
     "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",

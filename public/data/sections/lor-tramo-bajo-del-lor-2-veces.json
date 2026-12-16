@@ -28,6 +28,10 @@
   "description": "Bajamos dos veces este tramo uno por la mañana y otro por la tarde",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 232
+  },
   "flow": {
     "gauge": "A031 (1753) Río Lor Parada",
     "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A031/area:HID",

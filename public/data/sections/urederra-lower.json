@@ -31,6 +31,10 @@
   "description": null,
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 471
+  },
   "flow": {
     "gauge": "A070 Urederra Eraul",
     "gaugeUrl": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",

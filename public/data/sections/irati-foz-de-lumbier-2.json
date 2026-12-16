@@ -31,6 +31,10 @@
   "description": "Se trata de un interesante cañón excavado por el río Irati en la roca caliza de las proximidades de la Sierra de Leyre. Tiene algo más de 1 km de longitud, transcurriendo entre paredes casi verticales de 150 a 400 m de altura.",
   "year": 2026,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 633
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

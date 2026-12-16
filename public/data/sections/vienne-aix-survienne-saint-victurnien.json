@@ -28,6 +28,10 @@
   "description": "Combinacio de packraft i tren ideal",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 41
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

@@ -28,6 +28,10 @@
   "description": "Packraft a vela aprovechando el \"vent de dalt\"",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 66
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

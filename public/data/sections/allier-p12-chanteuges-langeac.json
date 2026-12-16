@@ -31,6 +31,10 @@
   "description": "Île d’Amour: solo paso acondicionado derecho según orden 2024-409; reconocimiento y porteo si no es seguro.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 795
+  },
   "flow": {
     "gauge": "Langeac",
     "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",

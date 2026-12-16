@@ -28,6 +28,10 @@
   "description": "Tram amb nomes un raìf clase I/II. Molta fauna i ocells",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 26
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

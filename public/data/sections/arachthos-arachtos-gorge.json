@@ -28,6 +28,10 @@
   "description": "Precioso cañon, con muchos saltos de agua y xorros de agua saliendo directamente de agujeros en la roca",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 177
+  },
   "flow": {
     "gauge": "Gef_Politsas Station - Arachthos river",
     "gaugeUrl": "https://hydro-stations.hcmr.gr/station/politsa/realtime/",

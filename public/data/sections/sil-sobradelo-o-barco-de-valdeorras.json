@@ -31,6 +31,10 @@
   "description": "Tramo de adaptación y prueba primera mañana",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 154
+  },
   "flow": {
     "gauge": "RÍO SIL EN BARCO DE VALDEORRAS A030 (1739)",
     "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",

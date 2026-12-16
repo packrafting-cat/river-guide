@@ -28,6 +28,10 @@
   "description": "Recomendable un packraft aguas bravas o andar vacaiando el kayak después de cada ola",
   "year": 2025,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 253
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

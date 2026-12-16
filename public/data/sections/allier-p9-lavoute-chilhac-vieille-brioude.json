@@ -31,6 +31,10 @@
   "description": "Moulin de Barreyre / azud Vieille-Brioude: porteo derecho obligatorio según orden 2024-409; salida alternativa Villeneuve-d’Allier.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 792
+  },
   "flow": {
     "gauge": "Vieille-Brioude",
     "gaugeUrl": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",

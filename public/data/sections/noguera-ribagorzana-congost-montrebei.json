@@ -31,6 +31,10 @@
   "description": "Packrafting en el río Noguera Ribagorzana. Amazing Packraft route in Montrebei Canyon in Catalonia Spain. Packraft en solitario en el río Noguera Ribagorçana cruzando el Congost de Montrebei y volviendo por las pasarelas de Montfalcó",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 74
+  },
   "flow": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOp6XqqixHdm49Bg4FIPcLy0zvO0sEZ_is18ZSfQ_ouJsTRiFGmAsm-FUJiMWCV8_2rYQ-O_XUFmHCOImum7G8btm9AqzfOSjTk_Bb_waLj2d8iscBZkknaeJJbjiLIAll1P2vjf-crCoI0R70y_9K1=w708-h1300-s-no",
   "imageAlt": "Congost de Montrebei des del mirador de les llúdrigues",

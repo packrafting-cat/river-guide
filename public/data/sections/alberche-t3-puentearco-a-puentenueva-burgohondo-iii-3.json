@@ -31,6 +31,10 @@
   "description": "Bajada realizada con Fredy de Govin Kayak Gredos y Jose de Gecko aventuras.",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 251
+  },
   "flow": {
     "gauge": "Estación AR21 Alberche en Navaluenga",
     "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",

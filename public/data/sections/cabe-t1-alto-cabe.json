@@ -31,6 +31,10 @@
   "description": "Sector inicial del Cabe con pasos técnicos encadenados y bloques, hasta Ponte de Areas; descripción basada en la variante corta de la guía de 2013.",
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 501
+  },
   "flow": {
     "gauge": "A022 Cabe Montforte de Lemos",
     "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",

@@ -31,6 +31,10 @@
   "description": "La zona antes de Gerri de la Salt con el puente colgante de XXX i el pastís és una zona con los raìdos más complicados del tramo comercial del Noguera Pallaresa",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 134
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

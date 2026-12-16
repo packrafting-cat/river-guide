@@ -31,6 +31,10 @@
   "description": "Tramo fàcil que realizan algunas empresas de rafting, con buenas olas y un tobogán único en toda europa",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 217
+  },
   "flow": {
     "gauge": "VigiCrues - Station Arreau-Aure (Neste)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/O014402001",

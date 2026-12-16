@@ -31,6 +31,10 @@
   "description": "Se acaba en el puente que da entrada a la zona de eslalom. El slalom es corto i tinen un camino de vueta una opció és pes añadir el eslalom",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 105
+  },
   "flow": {
     "gauge": "Log Čezsoški",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",

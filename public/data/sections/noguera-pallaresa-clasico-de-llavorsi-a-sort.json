@@ -31,6 +31,10 @@
   "description": "Packrafting en el río Noguera Pallaresa. Packraft en el tramo clásico del pirineo.",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 75
+  },
   "flow": {
     "gauge": "A252 Escaló",
     "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",

@@ -28,6 +28,10 @@
   "description": "La idea era llegar andando por el Kunglseden a l'inicio del rio i seguir la gui PDF adunta",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 115
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

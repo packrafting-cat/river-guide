@@ -31,6 +31,10 @@
   "description": "La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 793
+  },
   "flow": {
     "gauge": "Vieille-Brioude",
     "gaugeUrl": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",

@@ -28,6 +28,10 @@
   "description": "Preguntar a Abdoo, el puente no tiene la pista al lado hay que subir un poco. LA pista esta nueva y no sale en las fotos aereas de algunos mapas",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 162
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

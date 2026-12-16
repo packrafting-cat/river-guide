@@ -31,6 +31,10 @@
   "description": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 790
+  },
   "flow": {
     "gauge": "Langeac",
     "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",

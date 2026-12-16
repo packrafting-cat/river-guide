@@ -31,6 +31,10 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 560
+  },
   "flow": {
     "gauge": "X001 5613 01 : La Durance à Briançon [aval - EDF]",
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X001561301/fiche",

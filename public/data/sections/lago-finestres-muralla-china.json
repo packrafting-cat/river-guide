@@ -28,6 +28,10 @@
   "description": "Hay la posibilidad de hacer bivouac detras de la muralla china",
   "year": 2020,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 17
+  },
   "flow": {
     "gauge": "Cañelles",
     "gaugeUrl": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",

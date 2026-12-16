@@ -28,6 +28,10 @@
   "description": "Entorno idilico alpino, hacer scouting de la Gorga des del puente colgante y por un camino un poco complicado acercarse al rapido de la entrada de la Gorga, este rapido con alto nivel agua puede ser peligroso",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 55
+  },
   "flow": {
     "gauge": "Station Samoëns [DREAL] (Giffre)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V012000202",

@@ -28,6 +28,10 @@
   "description": "Clubs: https://www.aepallars.org/ | https://www.kayakinsort.com/",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 29
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

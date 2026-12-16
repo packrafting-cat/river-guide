@@ -28,6 +28,10 @@
   "description": "Ruta completa de dia molt completa y molt recomanable que té una mica de tot, aigües tranquiles en un entorn majestuos en el Congost del Mu, pont penjant, el salt d'aigua de Camarasa, tres ràpids senzills però molt entretinguts al Riu Noguera Palleresa i l'arribada a la platja de Camarassa i la tornada en bici per carreteres isolades i tranquiles",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 32
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

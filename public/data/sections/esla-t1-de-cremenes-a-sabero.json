@@ -31,6 +31,10 @@
   "description": "Cauce amplio con sectores tranquilos y rampas de agua blanca, concentradas en los meandros. Recorrido de iniciación según la guía de 2013.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 484
+  },
   "flow": {
     "gauge": "EA102. Caudal en Esla en Las Salas",
     "gaugeUrl": "https://www.saihduero.es/risr/EA102",

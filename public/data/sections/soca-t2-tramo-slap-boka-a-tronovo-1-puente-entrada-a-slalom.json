@@ -31,6 +31,10 @@
   "description": "Hay un tramo con buenas olas y posibles sifones díficiles de ver, evitar perder el packraft si se nada",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 92
+  },
   "flow": {
     "gauge": "Log Čezsoški",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",

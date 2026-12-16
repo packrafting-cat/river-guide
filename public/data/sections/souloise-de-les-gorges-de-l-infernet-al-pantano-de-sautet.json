@@ -28,6 +28,10 @@
   "description": "Se puede realizar con guias contratados en el Mekong Packraft Festival",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 171
+  },
   "flow": {
     "gauge": "Pasarela del Infran",
     "gaugeUrl": "https://visual.rivermap.org/?lang=fr&uuid=c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",

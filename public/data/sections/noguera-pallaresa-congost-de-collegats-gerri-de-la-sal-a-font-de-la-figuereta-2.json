@@ -31,6 +31,10 @@
   "description": null,
   "year": 2026,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 696
+  },
   "flow": {
     "gauge": "A252 Escaló",
     "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",

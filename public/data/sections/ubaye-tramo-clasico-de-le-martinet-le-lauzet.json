@@ -28,6 +28,10 @@
   "description": "Por fín después de múltiples visitas anuladas por exceso de agua puedo realizar el clásico del Ubaye con la mejor compañia.",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 282
+  },
   "flow": {
     "gauge": "Station Le Lauzet-Ubaye [Roche-Rousse] (Ubaye)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X045401001",

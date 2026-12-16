@@ -28,6 +28,10 @@
   "description": "Bajada realizada durante el Packraft Kayak Tour Galicia 2025 con Luis, Ivan y David guiados por Fredy de Govin Kayak Galicia",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 234
+  },
   "flow": {
     "gauge": "Arnego_Ulla",
     "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",

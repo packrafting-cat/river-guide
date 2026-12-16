@@ -31,6 +31,10 @@
   "description": "Randonee acuatico, puro postureo rapelando con packrafts porque el cañón no tenia suficiente agua",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 334
+  },
   "flow": {
     "gauge": "A381 Esera Congosto Olvena",
     "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A381-esera-congosto-olvena",

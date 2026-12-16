@@ -28,6 +28,10 @@
   "description": "Bajada realizada con Luis, Ivan, Davi,Sergi y Jaycee de Govin Kayak Galicia.",
   "year": 2025,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 237
+  },
   "flow": {
     "gauge": "Deza",
     "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",

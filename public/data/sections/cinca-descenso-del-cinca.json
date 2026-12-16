@@ -28,6 +28,10 @@
   "description": "El clásico y veraniego descenso internacional del Cinca",
   "year": 2014,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 11
+  },
   "flow": {
     "gauge": "Fraga",
     "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",

@@ -31,6 +31,10 @@
   "description": "Ficha 4-paddlers — Les Vignes – Le Rozier",
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 781
+  },
   "flow": {
     "gauge": "Millau · Tarn (SCHAPI / Vigicrues)",
     "gaugeUrl": "https://4-paddlers.com/en/flussfuehrer/gewaesser/tarn/pegel/online/millau/",

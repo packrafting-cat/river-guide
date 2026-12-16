@@ -31,6 +31,10 @@
   "description": "Tramo integral del río Gállego",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 248
+  },
   "flow": {
     "gauge": "A059 Gállego Santa Eulalia",
     "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",

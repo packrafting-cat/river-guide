@@ -31,6 +31,10 @@
   "description": "Ficha 4-paddlers",
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 778
+  },
   "flow": {
     "gauge": "Montbrun [Pont de Montbrun]",
     "gaugeUrl": "https://www.riverapp.net/fr/station/52a0c9e6e4b03f58295e715a",

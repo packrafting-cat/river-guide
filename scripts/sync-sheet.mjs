@@ -182,7 +182,7 @@ async function readSheet(token) {
 // ------------------------------------------------------ transformación datos
 
 /** Lista blanca: lo único que se publica de cada fila. */
-function buildSection(get, id) {
+function buildSection(get, id, sourceRow) {
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
   if (!start) return null;
   let end = point(get('LatitudFin'), get('LongitudFin'));
@@ -233,6 +233,8 @@ function buildSection(get, id) {
     description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
     year: year ? Number(year) : null,
     verified: clean(get('Map')) === '1',
+    // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
+    source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
     image: published ? (url(get('featureImageUrl')) || url(get('feature_image'))) : null,
     imageAlt: clean(get('feature_image_alt')) || null,
@@ -296,14 +298,15 @@ async function main() {
 
   const used = new Map();
   const sections = [];
-  for (const r of rows.slice(1)) {
+  for (const [i, r] of rows.slice(1).entries()) {
+    const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
     let base = slugify(get('id') || get('ID')) || slugify(`${get('Río')} ${get('Tramo')}`);
     if (!base) continue;
     const n = (used.get(base) || 0) + 1; used.set(base, n);
     const id = n === 1 ? base : `${base}-${n}`;
-    const s = buildSection(get, id);
+    const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
   }
 

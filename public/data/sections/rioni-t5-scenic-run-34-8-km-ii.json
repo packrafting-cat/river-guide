@@ -31,6 +31,10 @@
   "description": "Scenic Run (T5): sección de referencia de 34,8 km, clase II, entre el puente de Khidikari y la confluencia del Sharaula. Ficha documental de la sección completa; los descensos personales del 23, 24 y 25 de octubre de 2026 se registran por separado.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 735
+  },
   "flow": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
   "imageAlt": null,

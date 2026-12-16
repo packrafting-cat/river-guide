@@ -31,6 +31,10 @@
   "description": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 791
+  },
   "flow": {
     "gauge": "Langeac",
     "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",

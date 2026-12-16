@@ -31,6 +31,10 @@
   "description": "Subtramo P7; iglesia Saint-Julien-des-Chazes; acceso por camping.",
   "year": null,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 794
+  },
   "flow": {
     "gauge": "Langeac",
     "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",

@@ -28,6 +28,10 @@
   "description": "Combinació 2 cotxes",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 58
+  },
   "flow": {
     "gauge": "Drome",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V428701202",

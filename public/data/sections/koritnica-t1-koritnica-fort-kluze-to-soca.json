@@ -31,6 +31,10 @@
   "description": "No hay medidor ni Gauge y suele ser el primer tramo en quedar-se seco. Lo bueno és que con el packraft és más possible poder disfrutrar de este rio",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 89
+  },
   "flow": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
   "imageAlt": null,

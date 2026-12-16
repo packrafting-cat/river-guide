@@ -31,6 +31,10 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 607
+  },
   "flow": {
     "gauge": "Campertogno",
     "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",

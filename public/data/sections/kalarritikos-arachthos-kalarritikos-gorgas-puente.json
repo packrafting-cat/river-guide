@@ -28,6 +28,10 @@
   "description": "La ruta wikiloc es mas larga de lo necesaria porque me perdi",
   "year": 2024,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 178
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,

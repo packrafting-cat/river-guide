@@ -31,6 +31,10 @@
   "description": "Bajada realizada con Fredy de Govin Kayak Gredos con rápidos muy interesantes como los de Cabezuela o el rápido de las monjas.",
   "year": 2025,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 249
+  },
   "flow": {
     "gauge": "AR-42 Jerte en el torno",
     "gaugeUrl": "https://saihtajo.chtajo.es/index.php#nav",

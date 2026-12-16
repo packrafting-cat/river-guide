@@ -31,6 +31,10 @@
   "description": "Corto carto slalom",
   "year": 2023,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 149
+  },
   "flow": {
     "gauge": null,
     "gaugeUrl": null,

@@ -28,6 +28,10 @@
   "description": "Primera trobada packraft",
   "year": 2022,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 37
+  },
   "flow": {
     "gauge": "A102 Collegats",
     "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A102",

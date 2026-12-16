@@ -31,6 +31,10 @@
   "description": "Bonita valle de agua oscura, con unos 6 rápidos destacados de nivel III, caudal minimos de 4 cumecs, tipod drop and pool, roca de granito, scouting y porteo fácil.",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 378
+  },
   "flow": {
     "gauge": "Gignac",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Y214001002",

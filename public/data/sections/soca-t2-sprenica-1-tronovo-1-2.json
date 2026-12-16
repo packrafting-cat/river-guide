@@ -31,6 +31,10 @@
   "description": null,
   "year": 2023,
   "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 107
+  },
   "flow": {
     "gauge": "Log Čezsoški",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",

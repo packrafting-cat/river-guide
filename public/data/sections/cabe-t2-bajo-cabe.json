@@ -31,6 +31,10 @@
   "description": null,
   "year": 2026,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 502
+  },
   "flow": {
     "gauge": "A022 Cabe Montforte de Lemos",
     "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",

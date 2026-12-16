@@ -28,6 +28,10 @@
   "description": "Ruta larga pero que permite llegar des de la iglesia de Sau y su parking a ver los saltos de agua del miradors del Ter",
   "year": 2021,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 19
+  },
   "flow": {
     "gauge": "Pantano de Sau",
     "gaugeUrl": "https://www.embalses.net/pantano-1230-sau.html",

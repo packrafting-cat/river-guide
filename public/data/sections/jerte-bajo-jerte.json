@@ -28,6 +28,10 @@
   "description": "Bajada realizada con Fredy de Govin Kayak Gredos y Jose de Gecko aventuras.",
   "year": 2025,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 244
+  },
   "flow": {
     "gauge": "AR-42 Jerte en el torno",
     "gaugeUrl": "https://saihtajo.chtajo.es/index.php#nav",

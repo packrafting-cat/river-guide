@@ -28,6 +28,10 @@
   "description": "Hicimos un descanso y comimos en el xiringuito situado en una mejillonera enmedio de ka badia del FAngar",
   "year": 2021,
   "verified": true,
+  "source": {
+    "sheet": "Rutas",
+    "row": 20
+  },
   "flow": null,
   "image": null,
   "imageAlt": null,
