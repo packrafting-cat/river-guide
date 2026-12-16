@@ -223,12 +223,11 @@ function buildSection(get, id, sourceRow) {
 
   const cat = clean(get('Categoría'));
   // «Packraft AT» = aguas tranquilas: si no hay otro grado, se considera grado I.
-  const isAT = /\bAT\b/.test(cat) || /\bAT\b/.test(clean(get('river_class')));
   let g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'));
-  // Aguas tranquilas: categoría propia («AT») salvo que el tramo tenga un grado de aguas bravas (II o más).
-  const flatwater = isAT && (!g || g.max <= 1);
-  if (flatwater) g = { min: 1, max: 1, label: 'AT' };
   const kind = get('Mar') === 's' ? 'sea' : get('Lake') === 's' ? 'lake' : 'river';
+  // Aguas tranquilas («AT», categoría propia): Categoría «Kayak» o «Packraft AT», y todo lo que se hace en lago o mar.
+  const flatwater = /^kayak$/i.test(cat) || /\bAT\b/.test(cat) || kind !== 'river';
+  if (flatwater) g = { min: 1, max: 1, label: 'AT' };
   // Estado del artículo del blog (columna Publish): s = publicado, b = borrador, n = sin artículo.
   // Si hay enlace al blog pero Publish no es «s», se trata como borrador («en construcción»).
   const blogLink = url(get('blogURL'));
