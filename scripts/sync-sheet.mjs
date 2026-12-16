@@ -329,7 +329,7 @@ const toIndex = (s) => ({
 // ----------------------------------------------------------------- escritura
 
 async function writeIfChanged(file, data) {
-  const json = JSON.stringify(data, null, /(index|calendar|fotos)\.json$/.test(file) ? 0 : 2) + '\n';
+  const json = JSON.stringify(data, null, /(index|calendar|fotos|wikiloc)\.json$/.test(file) ? 0 : 2) + '\n';
   const prev = existsSync(file) ? await readFile(file, 'utf8') : null;
   if (prev === json) return false;
   await writeFile(file, json);
@@ -348,8 +348,9 @@ async function main() {
     const token = await googleToken();
     sourceModified = await sheetModifiedTime(token);
     await loadPicks();
-    // Las fotos elegidas cambian aparte de la hoja: si cambian, también hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify(PICKS)).digest('hex').slice(0, 12);
+    await loadWikilocGpx();
+    // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX])).digest('hex').slice(0, 12);
     if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
@@ -360,8 +361,10 @@ async function main() {
   const sections = rows ? sectionsFromRows(rows) : await sectionsFromDisk();
 
   // Trazados por el cauce (solo se calculan los nuevos o los que cambian de coordenadas).
+  if (!Object.keys(WLGPX).length) await loadWikilocGpx();
+  for (const s of sections) s.wlGpx = !s.gpxId && s.wikilocId && WLGPX[s.wikilocId] ? WLGPX[s.wikilocId].updated : null;
   let tracks = new Map();
-  if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12) });
+  if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
@@ -370,7 +373,10 @@ async function main() {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
     if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
+    else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocId}.gpx` };
+    delete s.wlGpx;
   }
+  await writeWikilocList(sections);
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (rows) { await writeCalendar(); await writePhotoPicks(); }
@@ -476,6 +482,29 @@ async function loadPicks() {
     console.log(`Fotos elegidas en el asistente: ${Object.keys(PICKS).length} tramos.`);
   } catch (e) { console.log('No se pudieron leer las fotos elegidas:', e.message); }
 }
+// ------------------------------------- GPX de Wikiloc guardados en /api/gpx (asistente /admin/gpx/)
+let WLGPX = {};
+async function loadWikilocGpx() {
+  const base = process.env.PUSH_BASE || SITE;
+  try {
+    const r = await fetch(`${base}/api/gpx`, { headers: { 'user-agent': 'river-guide-sync' } });
+    if (r.ok) WLGPX = (await r.json()).gpx || {};
+    console.log(`GPX de Wikiloc guardados: ${Object.keys(WLGPX).length}.`);
+  } catch (e) { console.log('No se pudieron leer los GPX de Wikiloc:', e.message); }
+}
+
+/** Lista para el asistente de GPX: rutas de Wikiloc de tramos sin GPX de Drive. */
+async function writeWikilocList(sections) {
+  const by = new Map();
+  for (const s of sections) {
+    if (!s.wikilocId || s.gpxId) continue;
+    if (!by.has(s.wikilocId)) by.set(s.wikilocId, { w: s.wikilocId, ids: [], n: `${s.river} · ${s.name}` });
+    by.get(s.wikilocId).ids.push(s.id);
+  }
+  const list = [...by.values()].sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  await writeIfChanged(path.join(OUT, 'wikiloc.json'), list);
+}
+
 const pickFor = (id, row) => PICKS[id] || PICKS[`fila-${row}`] || null;
 
 // ------------------------------------------- asistente de imágenes destacadas (/admin/fotos/)

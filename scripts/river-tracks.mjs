@@ -192,7 +192,8 @@ async function overpass(bbox) {
   throw err;
 }
 
-const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
+const ownGpx = (s) => !!(s.gpxId || s.wlGpx);
+const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
 
 /** Descarga un GPX público de Google Drive y devuelve sus puntos [lat, lon, ele]. */
 async function driveGpx(id) {
@@ -208,6 +209,15 @@ async function driveGpx(id) {
     if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push([lat, lon, Number.isFinite(ele) ? ele : null]);
   }
   if (pts.length < 2) throw new Error('GPX sin puntos');
+  return pts;
+}
+
+/** Puntos de un GPX de Wikiloc guardado en la propia web (/api/gpx). */
+async function storedGpx(base, wid) {
+  const r = await fetch(`${base}/api/gpx/${wid}.json`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`GPX Wikiloc: ${r.status}`);
+  const { pts } = await r.json();
+  if (!Array.isArray(pts) || pts.length < 2) throw new Error('GPX sin puntos');
   return pts;
 }
 
@@ -230,13 +240,13 @@ function simplifyWithEle(pts, tolM = 8) {
 /**
  * Actualiza los trazados. Devuelve Map id -> { km, matched } de los tramos con trazado.
  */
-export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 5000, budgetMin = 12, log = console.log } = {}) {
+export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 5000, budgetMin = 12, gpxBase = '', log = console.log } = {}) {
   await mkdir(outDir, { recursive: true });
   await mkdir(path.dirname(cacheFile), { recursive: true });
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const now = Date.now();
   // Con GPX propio: cualquier tramo (también lagos y mar). Sin GPX: río con inicio y fin razonables.
-  const eligible = sections.filter((s) => s.gpxId || (s.start && s.end && s.kind === 'river' && dist(s.start, s.end) <= 60));
+  const eligible = sections.filter((s) => ownGpx(s) || (s.start && s.end && s.kind === 'river' && dist(s.start, s.end) <= 60));
   const ids = new Set(eligible.map((s) => s.id));
 
   // Pendientes: sin caché, con caché obsoleta o fallidos cuyo tiempo de espera ya pasó.
@@ -254,22 +264,22 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     await writeFile(cacheFile, JSON.stringify(sorted, null, 1) + '\n');
   };
   // Primero los GPX propios (Google Drive, sin límites de Overpass), luego el cauce de OpenStreetMap.
-  pending.sort((a, b) => (b.gpxId ? 1 : 0) - (a.gpxId ? 1 : 0));
+  pending.sort((a, b) => (ownGpx(b) ? 1 : 0) - (ownGpx(a) ? 1 : 0));
   let osmDone = 0;
   for (const s of pending) {
-    if (!s.gpxId && osmDone >= max) break;
+    if (!ownGpx(s) && osmDone >= max) break;
     if (Date.now() - t0 > budgetMin * 60e3) { log(`Límite de tiempo (${budgetMin} min) alcanzado; el resto queda para la próxima ejecución.`); break; }
     if (down >= 4) { log('Overpass no responde; se reintentará en la próxima ejecución.'); break; }
     const k = keyOf(s);
-    if (s.gpxId) {
+    if (ownGpx(s)) {
       try {
-        const pts = await driveGpx(s.gpxId);
+        const pts = s.gpxId ? await driveGpx(s.gpxId) : await storedGpx(gpxBase, s.wikilocId);
         let km = 0;
         for (let i = 1; i < pts.length; i++) km += dist(pts[i - 1], pts[i]);
         const coords = simplifyWithEle(pts);
         const hasEle = coords.some((p) => p[2] != null);
         await writeFile(path.join(outDir, `${s.id}.json`), JSON.stringify({ id: s.id, km: +km.toFixed(2), matched: true, source: 'GPX', coords: coords.map((p) => [p[0], p[1]]), ...(hasEle ? { ele: coords.map((p) => p[2]) } : {}) }) + '\n');
-        cache[s.id] = { key: k, status: 'ok', km: +km.toFixed(2), matched: true, source: 'gpx', at: new Date().toISOString() };
+        cache[s.id] = { key: k, status: 'ok', km: +km.toFixed(2), matched: true, source: s.gpxId ? 'gpx' : 'wikiloc', at: new Date().toISOString() };
         ok++;
         log(`  ${s.id}: GPX ${km.toFixed(1)} km${hasEle ? ' con altitud' : ''}`);
       } catch (e) {
