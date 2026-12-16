@@ -22,6 +22,8 @@ function gradeColor(gmax) {
   if (gmax === 4) return '#e0671f';
   return '#1b1b1b';
 }
+// Logo de Packrafting.cat: miniatura de los tramos sin foto propia.
+export const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
 // Imagen destacada propia (no el logo ni la miniatura de relleno).
 const PLACEHOLDER_IMG = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl/;
 const hasImg = (s) => !!s.image && !PLACEHOLDER_IMG.test(s.image);
@@ -29,7 +31,7 @@ const hasImg = (s) => !!s.image && !PLACEHOLDER_IMG.test(s.image);
 const thumbUrl = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w160-h120-c' : u);
 const thumb = (s) => (hasImg(s)
   ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48" onerror="this.style.visibility='hidden'">`
-  : '<span class="th th-empty" aria-hidden="true">🛶</span>');
+  : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48">`);
 const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
   : s.blogState === 'draft' ? '<span class="bm draft" title="Artículo en construcción">en construcción</span>' : '';
@@ -180,6 +182,7 @@ function calendarPage(t, site) {
         <label>País <select id="cal-country"><option value="">Todos</option></select></label>
         <label>Dificultad <select id="cal-grade"><option value="">Todas</option><option value="6">Aguas tranquilas</option><option value="1">I–II</option><option value="3">III</option><option value="4">IV</option><option value="5">V o más</option><option value="0">Sin grado</option></select></label>
         <label>Artículo <select id="cal-blog"><option value="">Todos</option><option value="1">Publicado</option><option value="2">En construcción</option><option value="0">Sin artículo</option></select></label>
+        <label>Imagen <select id="cal-img"><option value="">Todas</option><option value="1">Con imagen</option><option value="0">Sin imagen</option></select></label>
         <label>Orden <select id="cal-order"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
       </div>
       <div id="cal-out"><p class="loading">Cargando…</p></div>

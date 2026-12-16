@@ -445,6 +445,12 @@ function calendarRow(get, s, row) {
     k: s ? s.km : num(get('km')),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),
+    // Miniatura de la imagen destacada (de la ficha, o la elegida en el asistente si no tiene ficha)
+    ...(() => {
+      const im = s?.image || (pickFor(clean(get('id')), row)?.feature) || null;
+      if (!im || isPlaceholderImg(im)) return {};
+      return { im: /^https:\/\/lh3\.googleusercontent\.com\//.test(im) ? im.replace(/=[^/=]*$/, '') : im };
+    })(),
     // Ficha en el mapa (solo si el tramo tiene coordenadas)
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),

@@ -23,6 +23,12 @@ function gradeColor(g) {
   if (g === 4) return '#e0671f';
   return '#1b1b1b';
 }
+const PLACEHOLDER_IMG = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl/;
+const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
+const thumbSrc = (s) => (s.image && !PLACEHOLDER_IMG.test(s.image)
+  ? (/^https:\/\/lh3\.googleusercontent\.com\//.test(s.image) ? s.image.replace(/=[^/=]*$/, '') + '=w160-h160-c' : s.image)
+  : `${LOGO}=w160-h160-c`);
+const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER_IMG.test(s.image) ? '' : ' th-logo'}" src="${esc(thumbSrc(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
 const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 const LINKS = [
@@ -197,7 +203,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <p class="note">${s.track ? 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
-            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
+            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
             <p><a href="${riverHref}">Página del río ${esc(s.river)} →</a></p>
           </section>
         </aside>
@@ -268,7 +274,7 @@ function riverPage(name, list, t, site) {
       <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a></div>
     </div></section>
     <div class="wrap idx">
-      <ol class="sections tr-river-list">${list.map((x) => `<li><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('')}</ol>
+      <ol class="sections tr-river-list">${list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('')}</ol>
     </div>
   </main>
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');

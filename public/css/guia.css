@@ -152,7 +152,7 @@ a.cal-item:hover b { text-decoration: underline; }
 
 /* Miniatura de la imagen destacada en las listas de tramos */
 .sections li a .th { width: 64px; height: 48px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); display: block; }
-.sections li a .th-empty { display: grid; place-items: center; font-size: 20px; opacity: .45; }
+.sections li a .th-logo, .river li a .th-logo, .tr-others .th-logo, .cal-item .th-logo { object-fit: contain; background: #fff; padding: 3px; opacity: .8; }
 .river li a .th { width: 48px; height: 36px; flex: none; border-radius: 5px; object-fit: cover; background: var(--bg); display: block; }
 .river li a .th-empty { display: grid; place-items: center; font-size: 16px; opacity: .45; }
 
@@ -164,3 +164,5 @@ a.cal-item:hover b { text-decoration: underline; }
 .sections li a.card small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sections li a.card .tags { display: flex; gap: 6px; align-items: center; }
 .sections li a.card .tags .gb { min-width: 0; padding: 2px 7px; font-size: 11px; }
+
+.cal-item .th { width: 56px; height: 42px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); display: block; }

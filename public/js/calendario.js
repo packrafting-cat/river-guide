@@ -32,7 +32,10 @@ const st = {
   grade: params.get('g') || '',
   blog: params.get('blog') || '',
   order: params.get('orden') || 'desc',
+  img: params.get('imagen') === 'con' ? '1' : params.get('imagen') === 'sin' ? '0' : '',
 };
+const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
+const thumbOf = (e) => (e.im ? (/^https:\/\/lh3\./.test(e.im) ? `${e.im}=w160-h160-c` : e.im) : `${LOGO}=w160-h160-c`);
 let all = [], years = [];
 
 function saveUrl() {
@@ -46,6 +49,7 @@ function saveUrl() {
   if (st.grade) p.set('g', st.grade);
   if (st.blog) p.set('blog', st.blog);
   if (st.order !== 'desc') p.set('orden', st.order);
+  if (st.img) p.set('imagen', st.img === '1' ? 'con' : 'sin');
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -54,6 +58,7 @@ function matchesFilters(e) {
   if (st.country && e.c !== st.country) return false;
   if (st.grade !== '' && String(gradeKey(e)) !== st.grade) return false;
   if (st.blog !== '' && String(e.b || 0) !== st.blog) return false;
+  if (st.img !== '' && (e.im ? '1' : '0') !== st.img) return false;
   if (st.q) {
     const hay = norm([e.r, e.s, e.c, e.rg].join(' '));
     if (!norm(st.q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
@@ -124,7 +129,7 @@ function renderList() {
   }
   if (st.order === 'asc') list = [...list].reverse();
   $('#list-title').textContent = `${title} · ${list.length}`;
-  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog);
+  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog || st.img);
 
   if (!list.length) { $('#cal-out').innerHTML = '<p class="idx-empty">No hay descensos con estos filtros.</p>'; return; }
   let html = '', cur = '';
@@ -141,7 +146,7 @@ function renderList() {
     const dayLabel = dt.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
     const color = e.at ? AT : gradeColor(e.g1);
     const blog = e.u ? `<a class="bm ${e.b === 1 ? 'pub' : 'draft'}" href="${esc(e.u)}" target="_blank" rel="noopener">${e.b === 1 ? 'blog' : 'blog · en construcción'}</a>` : '';
-    const main = `<i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), e.k && `${fmtKm(e.k)} km`].filter(Boolean).join(' · '))}</small></span>`;
+    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), e.k && `${fmtKm(e.k)} km`].filter(Boolean).join(' · '))}</small></span>`;
     html += `<li><time datetime="${e.d}">${esc(dayLabel)}</time>${e.id ? `<a class="cal-item" href="/?t=${encodeURIComponent(e.id)}">${main}</a>` : `<div class="cal-item">${main}</div>`}${blog}</li>`;
   }
   $('#cal-out').innerHTML = html + '</ol>';
@@ -164,10 +169,10 @@ function bind() {
     if (st.day || st.month) $('#list-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   const on = (id, k, ev = 'change') => $(id).addEventListener(ev, (e) => { st[k] = e.target.value; render(); });
-  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order');
+  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order'); on('#cal-img', 'img');
   $('#cal-clear').addEventListener('click', () => {
-    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '' });
-    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog']) $(id).value = '';
+    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '', img: '' });
+    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog', '#cal-img']) $(id).value = '';
     render();
   });
 }
@@ -188,7 +193,7 @@ async function init() {
   const countries = [...new Set(all.map((e) => e.c).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#cal-country').innerHTML += countries.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#cal-q').value = st.q; $('#cal-scope').value = st.scope; $('#cal-country').value = st.country;
-  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order;
+  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img;
   bind();
   render();
 }
