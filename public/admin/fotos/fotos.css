@@ -35,6 +35,10 @@ kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #c
 .ph.excluded .out { display: block; }
 .conn.ok { background: #145a52; border-color: #19a7a0; }
 .conn.off { background: #5a3b14; border-color: #f2a900; }
+.mode { margin: 10px 18px 0; padding: 10px 14px; border-radius: 10px; background: #fff6dd; color: #5a4300; font-size: 14px; }
+.mode[hidden] { display: none; }
+.ph.current { outline: 4px solid #f2a900; }
+.ph.current::after { content: '★ destacada actual'; position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 700; background: #f2a900; color: #2b2000; padding: 1px 6px; border-radius: 6px; }
 .msg { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(5,15,20,.92); display: grid; place-items: center; cursor: zoom-out; }
 .zoom[hidden] { display: none; }

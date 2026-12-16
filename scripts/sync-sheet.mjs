@@ -248,7 +248,7 @@ function buildSection(get, id, sourceRow) {
   const published = blogState === 'published';
   const hasPost = !!blogState;
   // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
-  const featureSrc = pick?.feature && sheetIsPlaceholder ? pick.feature : hasPost ? sheetImg || null : null;
+  const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature : hasPost ? sheetImg || null : null;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -475,21 +475,24 @@ function photoPickRow(get, s, row) {
   if (!albums.length) return;
   const img = url(get('feature_image')) || url(get('featureImageUrl')) || '';
   const placeholder = !img || PLACEHOLDERS.some((p) => img.startsWith(p));
-  if (!placeholder) return;
+  // Sin imagen propia → elegir destacada y galería. Con imagen propia y sin galería → solo galería.
+  if (!placeholder && pickFor(s?.id || clean(get('id')), row)) return;
+  const mode = placeholder ? 'feature' : 'gallery';
   const blog = url(get('blogURL'));
   const hasBlog = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
   const pub = clean(get('Publish')).toLowerCase();
   photoPicks.push({
     row, id: s?.id || null, r: clean(get('Río')), s: clean(get('Tramo')) || null,
     b: hasBlog ? (pub === 's' ? 1 : 2) : 0, // 1 publicado, 2 borrador, 0 sin artículo
-    albums, ...(s?.page ? { page: s.page } : {}), ...(img ? { now: 'placeholder' } : {}),
+    albums, mode, ...(s?.page ? { page: s.page } : {}),
+    ...(mode === 'gallery' && /^https:\/\/lh3\.googleusercontent\.com\//.test(img) ? { now: img.replace(/=[^/=]*$/, '') } : {}),
   });
 }
 async function writePhotoPicks() {
   const prio = { 1: 0, 2: 1, 0: 2 };
-  photoPicks.sort((a, b) => prio[a.b] - prio[b.b] || a.row - b.row);
+  photoPicks.sort((a, b) => (a.mode === 'feature' ? 0 : 1) - (b.mode === 'feature' ? 0 : 1) || prio[a.b] - prio[b.b] || a.row - b.row);
   await writeIfChanged(path.join(OUT, 'fotos.json'), photoPicks);
-  console.log(`Asistente de fotos: ${photoPicks.length} filas sin imagen destacada propia.`);
+  console.log(`Asistente de fotos: ${photoPicks.filter((x) => x.mode === 'feature').length} filas sin imagen destacada propia y ${photoPicks.filter((x) => x.mode === 'gallery').length} con imagen pero sin galería.`);
 }
 
 async function writeCalendar() {

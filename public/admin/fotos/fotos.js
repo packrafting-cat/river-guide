@@ -99,6 +99,8 @@ async function show() {
   $('#state').textContent = state[1];
   $('#name').textContent = `${item.r}${item.s ? ` · ${item.s}` : ''}`;
   $('#meta').innerHTML = `Fila ${item.row}${item.page ? ` · <a href="${esc(item.page)}" target="_blank" rel="noopener">ficha</a>` : ''} · ${item.albums.map((a, i) => `<a href="${esc(a)}" target="_blank" rel="noopener">álbum${item.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}`;
+  $('#mode').hidden = item.mode !== 'gallery';
+  $('#keep').hidden = item.mode !== 'gallery';
   $('#grid').innerHTML = '<p class="msg">Cargando el álbum…</p>';
   const albums = await Promise.all(item.albums.map(loadAlbum));
   if (pending()[0] !== item) return;
@@ -109,7 +111,7 @@ async function show() {
     if (albums.length > 1 || a.title) html += `<h2>${esc(a.title || `Álbum ${i + 1}`)} · ${ps.length - nv} fotos${nv ? ` y ${nv} vídeos` : ''}</h2>`;
     if (a.error) html += `<p class="msg">No se ha podido leer este álbum (${esc(a.error)}). Ábrelo con el enlace de arriba o pulsa «Saltar».</p>`;
     for (const p of ps) {
-      html += `<button type="button" class="ph${p.v ? ' is-video' : ''}${good(p) ? ' good' : ''}" data-u="${esc(p.u)}" title="${p.v ? 'Vídeo · ' : ''}${p.w}×${p.h}">${p.v ? '<span class="video">▶ vídeo</span>' : good(p) ? '<span class="ok">✓</span>' : ''}<img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}<span class="out">fuera de la galería</span></button>`;
+      html += `<button type="button" class="ph${p.v ? ' is-video' : ''}${good(p) ? ' good' : ''}${item.now && p.u === item.now ? ' current' : ''}" data-u="${esc(p.u)}" title="${p.v ? 'Vídeo · ' : ''}${p.w}×${p.h}">${p.v ? '<span class="video">▶ vídeo</span>' : good(p) ? '<span class="ok">✓</span>' : ''}<img loading="lazy" src="${esc(p.u + THUMB)}" alt="" referrerpolicy="no-referrer"><span class="dims">${p.w}×${p.h}</span>${p.h > p.w ? '<span class="portrait">vertical</span>' : ''}<span class="out">fuera de la galería</span></button>`;
     }
   });
   if (!albums.some((a) => (a.photos || []).length) && !albums.some((a) => a.error)) html += '<p class="msg">El álbum está vacío. Pulsa «Saltar».</p>';
@@ -128,11 +130,15 @@ function pick(featureU) {
   const item = pending()[0];
   if (!item) return;
   const k = keyOf(item);
+  // Modo galería sin clic en foto: se mantiene la destacada actual de la hoja.
+  const first = featureU || (item.mode === 'gallery' ? item.now : null);
   // Galería: fotos visibles y no excluidas, en el orden del álbum, con la destacada primero.
-  const gallery = [featureU, ...[...document.querySelectorAll('.ph')]
-    .filter((b) => visible(b) && !b.classList.contains('excluded') && b.dataset.u !== featureU)
-    .map((b) => b.dataset.u)];
-  const job = { row: item.row, feature: featureU, gallery };
+  const rest = [...document.querySelectorAll('.ph')]
+    .filter((b) => visible(b) && !b.classList.contains('excluded') && b.dataset.u !== first)
+    .map((b) => b.dataset.u);
+  const gallery = first && (featureU || document.querySelector(`.ph[data-u="${CSS.escape(first)}"]`)) ? [first, ...rest] : rest;
+  if (!gallery.length) { toast('No hay ninguna foto en la galería'); return; }
+  const job = { row: item.row, feature: featureU || null, gallery, ...(featureU && item.mode === 'gallery' ? { force: 1 } : {}) };
   store.picks[k] = job;
   store.outbox[k] = job;
   store.history.push(k);
@@ -198,6 +204,7 @@ function zoom(u) {
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true; });
 $('#onlyPhotos').addEventListener('change', (e) => { store.onlyPhotos = e.target.checked; save(); applyFilter(); });
 $('#onlyGood').addEventListener('change', (e) => { store.onlyGood = e.target.checked; save(); applyFilter(); });
+$('#keep').addEventListener('click', () => pick(null));
 $('#skip').addEventListener('click', skip);
 $('#undo').addEventListener('click', undo);
 $('#conn').addEventListener('click', connect);
@@ -205,6 +212,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
   if (e.key === 'Escape') $('#zoom').hidden = true;
   else if (e.key === 's' || e.key === 'S') skip();
+  else if (e.key === 'Enter' && pending()[0]?.mode === 'gallery') pick(null);
   else if (e.key === 'z' || e.key === 'Z') undo();
   else if (e.key === 'v' || e.key === 'V') { store.onlyPhotos = !store.onlyPhotos; save(); applyFilter(); }
   else if (e.key === 'r' || e.key === 'R') { store.onlyGood = !store.onlyGood; save(); applyFilter(); }

@@ -16,6 +16,8 @@ const LH3 = /^https:\/\/lh3\.googleusercontent\.com\/pw\/[\w-]+$/;
 
 async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS picks (key TEXT PRIMARY KEY, row INTEGER, feature TEXT, gallery TEXT, updated TEXT)').run();
+  // «force»: la destacada elegida sustituye también a una imagen propia de la hoja.
+  try { await db.prepare('ALTER TABLE picks ADD COLUMN force INTEGER DEFAULT 0').run(); } catch { /* ya existe */ }
 }
 
 function authorized(request, env) {
@@ -33,9 +35,9 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
 
   if (m === 'GET' && !key) {
-    const { results } = await db.prepare('SELECT key, row, feature, gallery, updated FROM picks').all();
+    const { results } = await db.prepare('SELECT key, row, feature, gallery, updated, force FROM picks').all();
     const picks = {};
-    for (const r of results) picks[r.key] = { row: r.row, feature: r.feature, gallery: JSON.parse(r.gallery || '[]'), updated: r.updated };
+    for (const r of results) picks[r.key] = { row: r.row, feature: r.feature, gallery: JSON.parse(r.gallery || '[]'), updated: r.updated, ...(r.force ? { force: 1 } : {}) };
     return json({ picks });
   }
   if (m === 'GET' && key === 'auth') {
@@ -52,8 +54,8 @@ export async function onRequest({ request, env, params }) {
     const feature = body.feature && LH3.test(body.feature) ? body.feature : null;
     const gallery = (Array.isArray(body.gallery) ? body.gallery : []).filter((u) => typeof u === 'string' && LH3.test(u)).slice(0, 200);
     if (!feature && !gallery.length) return json({ error: 'nada que guardar' }, 400);
-    await db.prepare('INSERT INTO picks (key, row, feature, gallery, updated) VALUES (?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET row = excluded.row, feature = excluded.feature, gallery = excluded.gallery, updated = excluded.updated')
-      .bind(key, Number(body.row) || null, feature, JSON.stringify(gallery), new Date().toISOString()).run();
+    await db.prepare('INSERT INTO picks (key, row, feature, gallery, updated, force) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET row = excluded.row, feature = excluded.feature, gallery = excluded.gallery, updated = excluded.updated, force = excluded.force')
+      .bind(key, Number(body.row) || null, feature, JSON.stringify(gallery), new Date().toISOString(), body.force ? 1 : 0).run();
     return json({ ok: true, key, gallery: gallery.length });
   }
   if (m === 'DELETE') {
