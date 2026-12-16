@@ -10,8 +10,15 @@
   "key": "a0e1bbb309fa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T10:29:10.306Z"
+  "tries": 2,
+  "at": "2026-12-16T13:17:30.553Z"
+ },
+ "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
+  "key": "ad2a1b265049",
+  "status": "ok",
+  "km": 9.03,
+  "matched": true,
+  "at": "2026-12-16T13:20:00.337Z"
  },
  "cinca-fraga-aiguabarreig": {
   "key": "04bb8d9ab1c0",
@@ -34,6 +41,13 @@
   "matched": true,
   "at": "2026-12-16T09:48:37.148Z"
  },
+ "ebro-bikerafting-miravet-benifallet": {
+  "key": "bc9a08598408",
+  "status": "ok",
+  "km": 5.76,
+  "matched": true,
+  "at": "2026-12-16T13:21:29.023Z"
+ },
  "ebro-tortosa-amposta-2": {
   "key": "792fdbcf1d64",
   "status": "ok",
@@ -45,8 +59,8 @@
   "key": "63b4deed8f86",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T10:25:11.375Z"
+  "tries": 2,
+  "at": "2026-12-16T13:16:32.460Z"
  },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "key": "faeede21ab99",
@@ -75,6 +89,13 @@
   "km": 7.3,
   "matched": true,
   "at": "2026-12-16T11:31:45.173Z"
+ },
+ "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana": {
+  "key": "8403f69067f1",
+  "status": "ok",
+  "km": 2.82,
+  "matched": true,
+  "at": "2026-12-16T13:18:13.356Z"
  },
  "koritnica-t1-fort-kluze-to-soca": {
   "key": "2c3d541d42fd",
@@ -118,6 +139,13 @@
   "matched": true,
   "at": "2026-12-16T13:04:50.191Z"
  },
+ "mijares-clasico-el-chorro-estrecho-chillapajaros-2": {
+  "key": "2d1047d94634",
+  "status": "ok",
+  "km": 0.43,
+  "matched": true,
+  "at": "2026-12-16T13:22:12.597Z"
+ },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
   "key": "1b23b47f279b",
   "status": "ok",
@@ -138,6 +166,13 @@
   "error": "sin camino por el cauce",
   "tries": 1,
   "at": "2026-12-16T12:50:38.621Z"
+ },
+ "noguera-pallaresa-sort-collegats": {
+  "key": "6cde56369c65",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T13:19:03.706Z"
  },
  "noguera-ribagorzana-congost-montrebei": {
   "key": "0f54d2640903",

@@ -6,12 +6,6 @@
     "section": "2017"
   },
   {
-    "row": 68,
-    "raw": "18/12/0222",
-    "river": "Mijares",
-    "section": "Invernalia"
-  },
-  {
     "row": 69,
     "raw": "2022",
     "river": "TOTALES",
@@ -24,27 +18,9 @@
     "section": "TOTALES"
   },
   {
-    "row": 254,
-    "raw": "31/04/2025",
-    "river": "Ésera",
-    "section": "Despues de Piramides a Besians"
-  },
-  {
-    "row": 278,
-    "raw": "11/6/0205",
-    "river": "Dora Baltea",
-    "section": "T4 Pré-Saint-Didier - Morgex. Clase III (IV)"
-  },
-  {
     "row": 449,
-    "raw": "31/2/2026",
+    "raw": "31/1/0205",
     "river": "Colorado",
     "section": "T14 Grand Canyon packraft de Whitmore a 202 mile Canyon camp"
-  },
-  {
-    "row": 469,
-    "raw": "28/3/0226",
-    "river": "Cinca",
-    "section": "Osso de Cinca a Fraga"
   }
 ]
