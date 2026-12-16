@@ -62,6 +62,13 @@
   "matched": false,
   "at": "2026-12-16T10:37:09.328Z"
  },
+ "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac": {
+  "key": "4c433ae313d3",
+  "status": "ok",
+  "km": 5.39,
+  "matched": true,
+  "at": "2026-12-16T13:05:32.348Z"
+ },
  "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": {
   "key": "f492d6a0e282",
   "status": "ok",
@@ -103,6 +110,13 @@
   "error": "sin camino por el cauce",
   "tries": 2,
   "at": "2026-12-16T12:21:44.380Z"
+ },
+ "mijares-clasico-el-chorro-estrecho-chillapajaros": {
+  "key": "2d1047d94634",
+  "status": "ok",
+  "km": 0.43,
+  "matched": true,
+  "at": "2026-12-16T13:04:50.191Z"
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
   "key": "1b23b47f279b",
@@ -293,6 +307,13 @@
   "matched": true,
   "at": "2026-12-16T12:29:40.649Z"
  },
+ "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310": {
+  "key": "9435e8e94a5f",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:58:30.237Z"
+ },
  "voxnan-t3-rastplats-voxbron-a-hylstrommen": {
   "key": "e40b523f2f7f",
   "status": "fail",
@@ -306,6 +327,13 @@
   "km": 10.25,
   "matched": true,
   "at": "2026-12-16T12:32:26.659Z"
+ },
+ "voxnan-t5-vinstrommen-a-voxnabruck-17-4": {
+  "key": "58d364ad6ef7",
+  "status": "ok",
+  "km": 17.57,
+  "matched": true,
+  "at": "2026-12-16T12:59:20.522Z"
  },
  "voxnan-t6-voxnabruck-a-edsbyn-30-9": {
   "key": "03578b5ee255",
