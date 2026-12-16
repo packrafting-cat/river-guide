@@ -72,8 +72,10 @@ function regroup() {
     groups.get(key).items.push(el);
   }
   const dir = groupOrder(g, s);
-  const list = [...groups.values()].sort((a, b) =>
-    typeof a.key === 'number' ? (a.key - b.key) * dir : coll.compare(String(a.key), String(b.key)));
+  // «Sin grado» / «Sin país» siempre al final.
+  const last = (x) => x.key === 9 || x.key === '~' || x.label === 'Sin país';
+  const list = [...groups.values()].sort((a, b) => (last(a) - last(b)) ||
+    (typeof a.key === 'number' ? (a.key - b.key) * dir : coll.compare(String(a.key), String(b.key))));
 
   const frag = document.createDocumentFragment();
   if (g !== 'no' && list.length > 1) {
