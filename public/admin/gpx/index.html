@@ -23,19 +23,27 @@
     tr.ok td:first-child::before { content: '✓ '; color: #2e8b57; }
     tr.err td { color: #c0392b; }
     a { color: #0d6b92; }
+    .drop { display: block; border: 2px dashed #8fb3c4; border-radius: 10px; padding: 26px; text-align: center; background: #fff; margin: 10px 0 16px; cursor: pointer; }
+    .drop.over { background: #e4f3fa; border-color: #0d6b92; }
+    .primary { background: #0d6b92; color: #fff; }
+    #todo { font-size: 14px; columns: 2; } #todo li.done { display: none; }
     code { background: #eef2f4; padding: 1px 4px; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <header><h1>GPX de Wikiloc → The River Guide</h1><span id="status">Esperando…</span><button type="button" id="conn" class="conn off">○ Sin conectar</button></header>
+  <header><h1>GPX de Wikiloc → The River Guide</h1><span id="status"></span><button type="button" id="conn" class="conn off">○ Sin conectar</button></header>
   <main>
     <div class="stats">
       <div><b id="nTotal">–</b> rutas de Wikiloc sin GPX de Drive</div>
       <div><b id="nSaved">–</b> ya guardadas aquí</div>
       <div><b id="nLeft">–</b> pendientes</div>
     </div>
-    <p class="help">Esta página guarda en la River Guide los GPX de las rutas de Wikiloc que todavía no tienen GPX en Drive. La pestaña de Wikiloc (con la sesión iniciada) los descarga y los envía aquí; esta página los guarda con la clave de administración. La siguiente sincronización los usa como track GPS del tramo y como enlace «Descargar GPX del descenso». No hace falta subir nada a Drive ni tocar la hoja.</p>
+    <p class="help"><b>1.</b> Pulsa <b>«Abrir siguiente en Wikiloc»</b>: se abre la página de descarga de la siguiente ruta pendiente. Allí pulsa <b>Descarga</b> (formato GPX). Repite tantas veces como quieras (puedes abrir varias seguidas).<br><b>2.</b> Arrastra aquí <b>todos los GPX descargados a la vez</b> (o pulsa en el recuadro para elegirlos). Cada archivo se reconoce por el enlace de Wikiloc que lleva dentro y se guarda en la River Guide. La siguiente sincronización los usa como track GPS del tramo y para «Descargar GPX del descenso». No hace falta Drive, ni el KML, ni tocar la hoja.</p>
+    <p><button type="button" id="next" class="primary">Abrir siguiente en Wikiloc ↗</button> <span id="nextInfo"></span></p>
+    <label id="drop" class="drop"><input type="file" id="files" accept=".gpx,application/gpx+xml" multiple hidden><b>Suelta aquí los GPX</b><br><small>o pulsa para elegirlos</small></label>
     <table><thead><tr><th>Ruta</th><th>Wikiloc</th><th>Resultado</th></tr></thead><tbody id="log"></tbody></table>
+    <h2>Pendientes</h2>
+    <ol id="todo"></ol>
   </main>
   <script src="/admin/gpx/gpx.js" type="module"></script>
 </body>
