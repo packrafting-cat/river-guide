@@ -296,7 +296,7 @@ function detailHtml(d) {
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
-    d.track && ['Por el cauce', `${String(d.track.km.toFixed(1)).replace('.', ',')} km`],
+    d.track && [d.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${String(d.track.km.toFixed(1)).replace('.', ',')} km`],
     d.basin && ['Cuenca', esc(d.basin)],
   ].filter(Boolean);
   const f = d.flow;
@@ -325,7 +325,7 @@ function detailHtml(d) {
       <section class="block"><h3>Embarque y desembarque</h3>
         <p><b>Inicio:</b> ${esc(d.putIn || '—')} ${pointLinks(d.start)}</p>
         <p><b>Fin:</b> ${esc(d.takeOut || '—')} ${d.end ? pointLinks(d.end) : ''}</p>
-        ${d.track ? '<p class="note">La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.</p>' : ''}
+        ${d.track ? `<p class="note">${d.track.source === 'gpx' ? 'La línea azul del mapa es el track GPS grabado durante el descenso.' : 'La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.'}</p>` : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
       ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
@@ -390,7 +390,7 @@ async function drawTrack(s, fly) {
   if (!t || state.selected !== s.id) return;
   const casing = L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false });
   const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
-    .bindTooltip(`Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true });
+    .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true });
   selectionLayer.addLayer(casing); selectionLayer.addLayer(line);
   casing.bringToBack();
   if (fly) {

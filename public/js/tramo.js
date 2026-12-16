@@ -46,7 +46,7 @@ if (el && window.L && data.start) {
       if (!t?.coords?.length) return;
       L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(map);
       const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
-        .bindTooltip(`Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true }).addTo(map);
+        .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true }).addTo(map);
       map.fitBounds(line.getBounds(), { padding: [30, 30], maxZoom: 15 });
     }).catch(() => {});
   }
@@ -99,28 +99,8 @@ function resample(coords, n) {
   return out;
 }
 
-async function profile() {
-  const box = $('#tr-profile');
-  if (!box) return;
-  const t = await trackPromise;
-  let line = t?.coords?.length > 1 ? t.coords : null;
-  const straight = !line;
-  if (!line && data.start && data.end) line = [data.start, data.end];
-  if (!line) { box.innerHTML = '<p class="note">Sin coordenadas de desembarque: no se puede calcular el perfil.</p>'; return; }
-  // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
-  // embarque y desembarque y la pendiente media con los km de la hoja.
-  const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
-  try {
-    const q = new URLSearchParams({ latitude: pts.map((x) => x.p[0].toFixed(5)).join(','), longitude: pts.map((x) => x.p[1].toFixed(5)).join(',') });
-    const res = await fetch(`https://api.open-meteo.com/v1/elevation?${q}`);
-    const { elevation } = await res.json();
-    if (!elevation?.length) throw new Error('sin datos');
-    // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
-    // El modelo del terreno (~90 m) mezcla el cauce con las laderas: mediana móvil y, como el
-    // agua siempre baja, cada punto no puede estar más alto que los anteriores.
-    const med = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 3), i + 4).sort((a, b) => a - b); return w[w.length >> 1]; });
-    const ele = straight ? elevation : med.map((e, i, a) => Math.min(...a.slice(0, i + 1)));
-    const km = pts[pts.length - 1].d;
+function drawProfile(box, pts, ele, km, kind) {
+  const straight = kind === 'straight';
     const max = Math.max(...ele), min = Math.min(...ele);
     const drop = ele[0] - ele[ele.length - 1];
     const W = 600, H = 190, P = { l: 44, r: 10, t: 12, b: 26 };
@@ -149,7 +129,38 @@ async function profile() {
         <circle cx="${x(0)}" cy="${y(ele[0])}" r="5" class="pin"/><circle cx="${x(km)}" cy="${y(ele[ele.length - 1])}" r="5" class="pout"/>
         <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(km, 1)} km</text>
       </svg>
-      <p class="note">Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.</p>`;
+      <p class="note">${kind === 'gps' ? 'Altitudes del track GPS grabado durante el descenso.' : `Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.`}</p>`;
+}
+
+async function profile() {
+  const box = $('#tr-profile');
+  if (!box) return;
+  const t = await trackPromise;
+  let line = t?.coords?.length > 1 ? t.coords : null;
+  const straight = !line;
+  if (!line && data.start && data.end) line = [data.start, data.end];
+  if (!line) { box.innerHTML = '<p class="note">Sin coordenadas de desembarque: no se puede calcular el perfil.</p>'; return; }
+  // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
+  // embarque y desembarque y la pendiente media con los km de la hoja.
+  // Track GPS con altitud: perfil directo, sin pedir altitudes a nadie.
+  if (t?.ele?.length === t?.coords?.length && t.ele.filter((e) => e != null).length > 5) {
+    let acc = 0;
+    const raw = t.coords.map((p, i) => { if (i) acc += dist(t.coords[i - 1], p); return { d: acc, e: t.ele[i] }; }).filter((x) => x.e != null);
+    drawProfile(box, raw.map((x) => ({ d: x.d })), raw.map((x) => x.e), acc, 'gps');
+    return;
+  }
+  const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
+  try {
+    const q = new URLSearchParams({ latitude: pts.map((x) => x.p[0].toFixed(5)).join(','), longitude: pts.map((x) => x.p[1].toFixed(5)).join(',') });
+    const res = await fetch(`https://api.open-meteo.com/v1/elevation?${q}`);
+    const { elevation } = await res.json();
+    if (!elevation?.length) throw new Error('sin datos');
+    // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
+    // El modelo del terreno (~90 m) mezcla el cauce con las laderas: mediana móvil y, como el
+    // agua siempre baja, cada punto no puede estar más alto que los anteriores.
+    const med = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 3), i + 4).sort((a, b) => a - b); return w[w.length >> 1]; });
+    const ele = straight ? elevation : med.map((e, i, a) => Math.min(...a.slice(0, i + 1)));
+    drawProfile(box, pts, ele, pts[pts.length - 1].d, straight ? 'straight' : 'osm');
   } catch {
     box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
   }
@@ -195,7 +206,7 @@ const xml = (v) => esc(v).replace(/&#39;/g, '&apos;');
 const wpt = (p, name) => `  <wpt lat="${p[0]}" lon="${p[1]}"><name>${xml(name)}</name></wpt>\n`;
 function gpx(points, trk) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="The River Guide by Packrafting.cat" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${xml(data.title)}</name><link href="${xml(data.url)}"/></metadata>\n`
-    + points + (trk ? `  <trk><name>${xml(data.title)} (cauce, OpenStreetMap)</name><trkseg>\n${trk.map((p) => `    <trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('\n')}\n  </trkseg></trk>\n` : '') + '</gpx>\n';
+    + points + (trk ? `  <trk><name>${xml(data.title)}</name><trkseg>\n${trk.map((p) => `    <trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('\n')}\n  </trkseg></trk>\n` : '') + '</gpx>\n';
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-gpx]');

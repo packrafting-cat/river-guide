@@ -287,6 +287,8 @@ function buildSection(get, id, sourceRow) {
     year: year ? Number(year) : null,
     date: parseDate(get('Dia')),
     wikilocId: wikilocId(get('wikiloc_id'), get('wikilocUrl')),
+    // GPX propio en Google Drive (columna «GPX»): track grabado, mejor que el cauce de OpenStreetMap.
+    gpxId: (clean(get('GPX')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
     flatwater,
     verified: clean(get('Map')) === '1',
     blogState,
@@ -364,7 +366,11 @@ async function main() {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
   }
-  for (const s of sections) { s.track = tracks.has(s.id) ? tracks.get(s.id) : null; s.page = pagePath(s); }
+  for (const s of sections) {
+    s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
+    s.page = pagePath(s);
+    if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
+  }
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (rows) { await writeCalendar(); await writePhotoPicks(); }

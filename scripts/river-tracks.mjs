@@ -192,7 +192,40 @@ async function overpass(bbox) {
   throw err;
 }
 
-const keyOf = (s) => createHash('sha256').update(JSON.stringify([s.start, s.end, s.river])).digest('hex').slice(0, 12);
+const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
+
+/** Descarga un GPX público de Google Drive y devuelve sus puntos [lat, lon, ele]. */
+async function driveGpx(id) {
+  const r = await fetch(`https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download`, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`GPX: Drive respondió ${r.status}`);
+  const t = await r.text();
+  if (!/<gpx[\s>]/.test(t)) throw new Error('GPX: el enlace no devuelve un GPX (¿no es público?)');
+  const pts = [];
+  for (const m of t.matchAll(/<(?:trkpt|rtept)\s+([^>]*?)\/?>([\s\S]*?)(?:<\/(?:trkpt|rtept)>|(?=<(?:trkpt|rtept)\s)|$)/g)) {
+    const lat = Number((m[1].match(/lat="([^"]+)"/) || [])[1]);
+    const lon = Number((m[1].match(/lon="([^"]+)"/) || [])[1]);
+    const ele = Number((m[2].match(/<ele>([^<]+)<\/ele>/) || [])[1]);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push([lat, lon, Number.isFinite(ele) ? ele : null]);
+  }
+  if (pts.length < 2) throw new Error('GPX sin puntos');
+  return pts;
+}
+
+/** Simplifica un track con altitud: Douglas-Peucker sobre la posición conservando la altitud. */
+function simplifyWithEle(pts, tolM = 8) {
+  const kept = simplify(pts.map((p) => [p[0], p[1]]), tolM);
+  // Reasigna la altitud del punto original más cercano de cada punto conservado.
+  let j = 0;
+  return kept.map(([la, lo]) => {
+    let best = j, bd = Infinity;
+    for (let k = j; k < Math.min(pts.length, j + 2000); k++) {
+      const d = Math.abs(pts[k][0] - la) + Math.abs(pts[k][1] - lo);
+      if (d < bd) { bd = d; best = k; if (d < 1e-6) break; }
+    }
+    j = best;
+    return [la, lo, pts[best][2] == null ? null : Math.round(pts[best][2])];
+  });
+}
 
 /**
  * Actualiza los trazados. Devuelve Map id -> { km, matched } de los tramos con trazado.
@@ -202,7 +235,8 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   await mkdir(path.dirname(cacheFile), { recursive: true });
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const now = Date.now();
-  const eligible = sections.filter((s) => s.start && s.end && s.kind === 'river' && dist(s.start, s.end) <= 60);
+  // Con GPX propio: cualquier tramo (también lagos y mar). Sin GPX: río con inicio y fin razonables.
+  const eligible = sections.filter((s) => s.gpxId || (s.start && s.end && s.kind === 'river' && dist(s.start, s.end) <= 60));
   const ids = new Set(eligible.map((s) => s.id));
 
   // Pendientes: sin caché, con caché obsoleta o fallidos cuyo tiempo de espera ya pasó.
@@ -219,10 +253,37 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     const sorted = Object.fromEntries(Object.keys(cache).sort().map((k) => [k, cache[k]]));
     await writeFile(cacheFile, JSON.stringify(sorted, null, 1) + '\n');
   };
-  for (const s of pending.slice(0, max)) {
+  // Primero los GPX propios (Google Drive, sin límites de Overpass), luego el cauce de OpenStreetMap.
+  pending.sort((a, b) => (b.gpxId ? 1 : 0) - (a.gpxId ? 1 : 0));
+  let osmDone = 0;
+  for (const s of pending) {
+    if (!s.gpxId && osmDone >= max) break;
     if (Date.now() - t0 > budgetMin * 60e3) { log(`Límite de tiempo (${budgetMin} min) alcanzado; el resto queda para la próxima ejecución.`); break; }
     if (down >= 4) { log('Overpass no responde; se reintentará en la próxima ejecución.'); break; }
     const k = keyOf(s);
+    if (s.gpxId) {
+      try {
+        const pts = await driveGpx(s.gpxId);
+        let km = 0;
+        for (let i = 1; i < pts.length; i++) km += dist(pts[i - 1], pts[i]);
+        const coords = simplifyWithEle(pts);
+        const hasEle = coords.some((p) => p[2] != null);
+        await writeFile(path.join(outDir, `${s.id}.json`), JSON.stringify({ id: s.id, km: +km.toFixed(2), matched: true, source: 'GPX', coords: coords.map((p) => [p[0], p[1]]), ...(hasEle ? { ele: coords.map((p) => p[2]) } : {}) }) + '\n');
+        cache[s.id] = { key: k, status: 'ok', km: +km.toFixed(2), matched: true, source: 'gpx', at: new Date().toISOString() };
+        ok++;
+        log(`  ${s.id}: GPX ${km.toFixed(1)} km${hasEle ? ' con altitud' : ''}`);
+      } catch (e) {
+        const prev = cache[s.id];
+        cache[s.id] = { key: k, status: 'fail', error: String(e.message || e).slice(0, 120), tries: (prev && prev.key === k && prev.status === 'fail' ? prev.tries : 0) + 1, at: new Date().toISOString() };
+        fail++;
+        log(`  ${s.id}: GPX no válido (${cache[s.id].error})`);
+      }
+      done++;
+      if (done % 10 === 0) await saveCache();
+      await sleep(400);
+      continue;
+    }
+    osmDone++;
     const span = dist(s.start, s.end);
     const pad = Math.max(0.02, Math.min(0.12, (span / 111) * 0.35)); // grados
     const bbox = [Math.min(s.start[0], s.end[0]) - pad, Math.min(s.start[1], s.end[1]) - pad,
@@ -269,6 +330,6 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   log(`Trazados: ${done} calculados (${ok} ok, ${fail} sin trazado); pendientes ${left}; total con trazado ${Object.values(cache).filter((c) => c.status === 'ok').length}/${eligible.length}.`);
 
   const out = new Map();
-  for (const [id, c] of Object.entries(cache)) if (c.status === 'ok' && ids.has(id) && existsSync(path.join(outDir, `${id}.json`))) out.set(id, { km: c.km, matched: c.matched });
+  for (const [id, c] of Object.entries(cache)) if (c.status === 'ok' && ids.has(id) && existsSync(path.join(outDir, `${id}.json`))) out.set(id, { km: c.km, matched: c.matched, ...(c.source === 'gpx' ? { source: 'gpx' } : {}) });
   return out;
 }

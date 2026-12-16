@@ -111,7 +111,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const facts = [
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
     s.km && ['Distancia', `${fmtKm(s.km)} km`],
-    s.track && ['Por el cauce', `${fmtKm(s.track.km)} km`],
+    s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
     s.duration && ['Duración', esc(s.duration)],
     ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
@@ -201,7 +201,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">${s.track ? 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">${s.track ? (s.track.source === 'gpx' ? 'La línea azul es el track GPS grabado durante el descenso. ' : 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
             <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
@@ -230,11 +230,12 @@ function sectionPage(s, siblings, t, site, descents = []) {
           </section>` : ''}
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
-              ${s.track ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
+              ${s.links?.gpx ? `<a class="btn primary" href="${esc(s.links.gpx)}" target="_blank" rel="noopener">Descargar GPX del descenso</a>` : ''}
+              ${s.track && s.track.source !== 'gpx' ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
               ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
               ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}
             </div>
-            <p class="note">${s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}El track grabado durante el descenso está en Wikiloc cuando existe.</p>
+            <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
           ${descents.length ? `<section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${descents.length}</small></h2>
             <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>
