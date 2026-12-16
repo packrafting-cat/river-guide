@@ -44,5 +44,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1iqWVHlUDmdTk4P_2ZwpGYLLxup3fKIo",
     "photos": "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8"
   },
-  "track": null
+  "track": {
+    "km": 0.76,
+    "matched": false
+  }
 }

@@ -43,5 +43,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
   },
-  "track": null
+  "track": {
+    "km": 0.28,
+    "matched": true
+  }
 }

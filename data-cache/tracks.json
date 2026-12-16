@@ -1,4 +1,11 @@
 {
+ "ara-broto-fiscal": {
+  "key": "a0e1bbb309fa",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T10:29:10.306Z"
+ },
  "cinca-fraga-aiguabarreig": {
   "key": "04bb8d9ab1c0",
   "status": "ok",
@@ -27,6 +34,13 @@
   "matched": true,
   "at": "2026-12-16T09:58:41.263Z"
  },
+ "ebro-tortosa-amposta-3": {
+  "key": "63b4deed8f86",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T10:25:11.375Z"
+ },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "key": "faeede21ab99",
   "status": "ok",
@@ -34,12 +48,26 @@
   "matched": true,
   "at": "2026-12-16T10:21:01.572Z"
  },
+ "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
+  "key": "5aeb07b970b7",
+  "status": "ok",
+  "km": 0.76,
+  "matched": false,
+  "at": "2026-12-16T10:37:09.328Z"
+ },
  "koritnica-t1-fort-kluze-to-soca": {
   "key": "2c3d541d42fd",
   "status": "ok",
   "km": 60.45,
   "matched": true,
   "at": "2026-12-16T10:19:35.619Z"
+ },
+ "koritnica-t1-koritnica": {
+  "key": "a28180f01724",
+  "status": "ok",
+  "km": 60.59,
+  "matched": true,
+  "at": "2026-12-16T10:31:27.307Z"
  },
  "koritnica-t1-koritnica-fort-kluze-to-soca": {
   "key": "fbcfc5779379",
@@ -83,6 +111,13 @@
   "matched": true,
   "at": "2026-12-16T10:17:22.200Z"
  },
+ "segre-slalom-ponts-2": {
+  "key": "6932f82973f6",
+  "status": "ok",
+  "km": 0.28,
+  "matched": true,
+  "at": "2026-12-16T10:26:30.946Z"
+ },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "92a25708553a",
   "status": "ok",
@@ -97,12 +132,40 @@
   "matched": true,
   "at": "2026-12-16T10:05:41.127Z"
  },
+ "soca-t0-upper-soca-bunkerji-koritnica": {
+  "key": "ca954b677ee5",
+  "status": "ok",
+  "km": 5.1,
+  "matched": true,
+  "at": "2026-12-16T10:30:26.311Z"
+ },
+ "soca-t0-upper-soca-bunkerji-koritnica-2": {
+  "key": "ca954b677ee5",
+  "status": "ok",
+  "km": 5.1,
+  "matched": true,
+  "at": "2026-12-16T10:32:12.993Z"
+ },
  "soca-t0-upper-soca-gorge": {
   "key": "ca954b677ee5",
   "status": "ok",
   "km": 5.1,
   "matched": true,
   "at": "2026-12-16T10:06:31.697Z"
+ },
+ "soca-t1-camping-liza-koritnica-sprenica-1": {
+  "key": "e89bc86770d1",
+  "status": "ok",
+  "km": 2.82,
+  "matched": true,
+  "at": "2026-12-16T10:29:50.137Z"
+ },
+ "soca-t2-sprenica-1-tronovo-1": {
+  "key": "0cebd61d3487",
+  "status": "ok",
+  "km": 1.79,
+  "matched": true,
+  "at": "2026-12-16T10:32:51.739Z"
  },
  "tarn-les-vignes-le-rozier": {
   "key": "5ba15940e5d3",

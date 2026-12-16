@@ -51,5 +51,8 @@
     "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584"
   },
-  "track": null
+  "track": {
+    "km": 5.1,
+    "matched": true
+  }
 }
