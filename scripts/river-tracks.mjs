@@ -151,13 +151,14 @@ async function overpass(bbox) {
   let lastErr;
   for (const url of ENDPOINTS) {
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(120000) });
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(45000) });
       const t = await r.text();
       if (r.ok && t.startsWith('{')) return JSON.parse(t);
       lastErr = new Error(`${new URL(url).host} ${r.status}`);
     } catch (e) { lastErr = e; }
-    await sleep(3000);
+    await sleep(2000);
   }
+  lastErr.unavailable = true;
   throw lastErr;
 }
 
@@ -166,7 +167,7 @@ const keyOf = (s) => createHash('sha256').update(JSON.stringify([s.start, s.end,
 /**
  * Actualiza los trazados. Devuelve Map id -> { km, matched } de los tramos con trazado.
  */
-export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 1500, log = console.log } = {}) {
+export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 1500, budgetMin = 12, log = console.log } = {}) {
   await mkdir(outDir, { recursive: true });
   await mkdir(path.dirname(cacheFile), { recursive: true });
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
@@ -182,15 +183,30 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     const wait = Math.min(30, 2 ** (c.tries || 1)) * 3600e3; // 2h, 4h, 8h… máximo 30 h
     return now - Date.parse(c.at) > wait;
   });
-  let done = 0, ok = 0, fail = 0;
+  let done = 0, ok = 0, fail = 0, down = 0;
+  const t0 = Date.now();
+  const saveCache = async () => {
+    const sorted = Object.fromEntries(Object.keys(cache).sort().map((k) => [k, cache[k]]));
+    await writeFile(cacheFile, JSON.stringify(sorted, null, 1) + '\n');
+  };
   for (const s of pending.slice(0, max)) {
+    if (Date.now() - t0 > budgetMin * 60e3) { log(`Límite de tiempo (${budgetMin} min) alcanzado; el resto queda para la próxima ejecución.`); break; }
+    if (down >= 3) { log('Overpass no responde; se reintentará en la próxima ejecución.'); break; }
     const k = keyOf(s);
     const span = dist(s.start, s.end);
     const pad = Math.max(0.02, Math.min(0.12, (span / 111) * 0.35)); // grados
     const bbox = [Math.min(s.start[0], s.end[0]) - pad, Math.min(s.start[1], s.end[1]) - pad,
       Math.max(s.start[0], s.end[0]) + pad, Math.max(s.start[1], s.end[1]) + pad];
+    let osm;
     try {
-      const osm = await overpass(bbox);
+      osm = await overpass(bbox);
+      down = 0;
+    } catch (e) {
+      down++;
+      log(`  ${s.id}: Overpass no disponible (${e.message || e})`);
+      continue; // no cuenta como fallo del tramo: se reintenta tal cual
+    }
+    try {
       const res = routeAlongRiver(osm, s.start, s.end, s.river);
       const limit = Math.max(span * 4, (s.km || 0) * 1.8 + 3);
       if (!res || res.km > limit || res.km < span * 0.9) throw new Error(res ? `longitud no plausible (${res.km.toFixed(1)} km)` : 'sin camino por el cauce');
@@ -198,12 +214,15 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
       await writeFile(path.join(outDir, `${s.id}.json`), JSON.stringify({ id: s.id, km: +res.km.toFixed(2), matched: res.matched, source: 'OpenStreetMap', coords }) + '\n');
       cache[s.id] = { key: k, status: 'ok', km: +res.km.toFixed(2), matched: res.matched, at: new Date().toISOString() };
       ok++;
+      log(`  ${s.id}: ${res.km.toFixed(1)} km${res.matched ? '' : ' (sin coincidencia de nombre)'}`);
     } catch (e) {
       const prev = cache[s.id];
       cache[s.id] = { key: k, status: 'fail', error: String(e.message || e).slice(0, 120), tries: (prev && prev.key === k && prev.status === 'fail' ? prev.tries : 0) + 1, at: new Date().toISOString() };
       fail++;
+      log(`  ${s.id}: sin trazado (${cache[s.id].error})`);
     }
     done++;
+    if (done % 5 === 0) await saveCache();
     await sleep(delayMs);
   }
 
@@ -214,8 +233,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   }
   for (const id of Object.keys(cache)) if (!ids.has(id)) delete cache[id];
 
-  const sorted = Object.fromEntries(Object.keys(cache).sort().map((k) => [k, cache[k]]));
-  await writeFile(cacheFile, JSON.stringify(sorted, null, 1) + '\n');
+  await saveCache();
   const left = pending.length - done;
   log(`Trazados: ${done} calculados (${ok} ok, ${fail} sin trazado); pendientes ${left}; total con trazado ${Object.values(cache).filter((c) => c.status === 'ok').length}/${eligible.length}.`);
 

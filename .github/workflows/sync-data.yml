@@ -30,7 +30,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -52,14 +52,15 @@ jobs:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           SHEET_ID: ${{ vars.SHEET_ID }}
           TRACKS_MAX: ${{ inputs.tracks_max || 40 }}
+          TRACKS_BUDGET_MIN: 12
         run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
 
       - name: Commit si hay cambios
         run: |
-          if [ -n "$(git status --porcelain public/data public/t public/feed.xml data-cache)" ]; then
+          if [ -n "$(git status --porcelain public/data public/t public/feed.xml public/sitemap.xml data-cache)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data public/t public/feed.xml data-cache
+            git add public/data public/t public/feed.xml public/sitemap.xml data-cache
             CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
             TRACKS=$(git diff --cached --name-only -- public/data/tracks | wc -l)
             git commit -m "data: sincronización con la hoja (${CHANGED} fichas, ${TRACKS} trazados)"

@@ -118,5 +118,7 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   const ids = new Set(sections.map((s) => s.id));
   if (existsSync(tDir)) for (const d of await readdir(tDir)) if (!ids.has(d)) await rm(path.join(tDir, d), { recursive: true, force: true });
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
+  const urls = [`${site}/`, `${site}/guia/`, ...sections.filter((s) => s.verified).map((s) => `${site}/t/${s.id}/`)];
+  await writeIfChanged(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   return { written, fresh };
 }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://river-guide.packrafting.cat/sitemap.xml
