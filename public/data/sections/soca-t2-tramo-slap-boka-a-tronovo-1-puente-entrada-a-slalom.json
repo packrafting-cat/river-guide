@@ -1,0 +1,53 @@
+{
+  "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+  "river": "Soča",
+  "section": "T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
+  "country": "Eslovenia",
+  "region": "Alpes Julianos",
+  "area": "Triglav National Park",
+  "basin": "Soča",
+  "putIn": "Puente Slap Boka",
+  "takeOut": "Tronovo 1",
+  "start": [
+    46.315427,
+    13.494936
+  ],
+  "end": [
+    46.284422,
+    13.549168
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Hay un tramo con buenas olas y posibles sifones díficiles de ver, evitar perder el packraft si se nada",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Log Čezsoški",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+    "min": "7",
+    "good": "20-70",
+    "max": "150",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-tramo-slap-boka-tronovo-2-justo-antes-campo-eslalom-178507641",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
+    "video": "https://www.youtube.com/@Packraftexplorers/search?query=soca",
+    "photos": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
+  }
+}

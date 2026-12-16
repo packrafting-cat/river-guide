@@ -1,0 +1,45 @@
+{
+  "id": "dee-horseshoe-llangollen",
+  "river": "Dee",
+  "section": "HorseShoe - Llangollen",
+  "country": "Reino Unido",
+  "region": "Gales",
+  "area": "Llangollen",
+  "basin": "Dee",
+  "putIn": "Horseshoe Falls",
+  "takeOut": "Langollen Town Falls",
+  "start": [
+    52.981345,
+    -3.199778
+  ],
+  "end": [
+    52.970926,
+    -3.170376
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Town Falls clase IV y rápido de la serpiente clase III",
+  "description": "Horseshoe rebufo, Serpent falls II i el paso IV de Town Falls",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczN8jNMD1GpXR2laE96jQblxUclBa_wEVFj6E46tnlxDH8574mdOufy96GT0JmND24vOYBCfqFPAiSfj9T8LxoJdXkrpG_o1QPkcPW1CZQ5LLUTryH2GgUAEj7DVOzjQ-QJzuTS6h8610cnIGugRkLafiQ=w2065-h952-s-no-gm?authuser=2",
+  "imageAlt": "Packrafting in Llangollen Wales",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-in-wales-river-dee-langollen",
+    "wikiloc": "https://ca.wikiloc.com/rutes-kaiac/packraft-river-dee-wales-gales-horseshoe-falls-serpent-falls-town-falls-canal-123247360",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=12PfQmUTnJH9VTljqWu0BM85CEWCUpEU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
+    "video": "https://youtu.be/TYPgJZVFk0U?si=d_Jh3y1zddcNTL4f",
+    "photos": "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9"
+  }
+}

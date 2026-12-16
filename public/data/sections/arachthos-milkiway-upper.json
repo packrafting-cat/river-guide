@@ -1,0 +1,41 @@
+{
+  "id": "arachthos-milkiway-upper",
+  "river": "Arachthos",
+  "section": "Milkiway ( Upper )",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Tzourmerka",
+  "basin": "Arachthos",
+  "putIn": "Puente del paso Tsimovou",
+  "takeOut": "Politsa ancient stone bridge",
+  "start": [
+    39.57615,
+    20.976268
+  ],
+  "end": [
+    39.512089,
+    21.006846
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos/description"
+  }
+}

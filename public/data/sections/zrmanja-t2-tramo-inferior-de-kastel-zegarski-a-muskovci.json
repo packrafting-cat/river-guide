@@ -1,0 +1,41 @@
+{
+  "id": "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci",
+  "river": "Zrmanja",
+  "section": "T2 Tramo inferior de Kastel Zegarski a Muskovci",
+  "country": "Croacia",
+  "region": "Zadar",
+  "area": "Muškovci",
+  "basin": "Zrmanja",
+  "putIn": "Antiguo molino de Kastel Zegarski",
+  "takeOut": "Puente de Muskovci",
+  "start": [
+    44.160447,
+    15.853544
+  ],
+  "end": [
+    44.197146,
+    15.768296
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Hay que portear la cascada de 11m",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/184254906?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1g-R05q0CfARjAG5VG-ckRZSMxKKAt6o"
+  }
+}

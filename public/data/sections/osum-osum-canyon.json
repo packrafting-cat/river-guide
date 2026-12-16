@@ -1,0 +1,45 @@
+{
+  "id": "osum-osum-canyon",
+  "river": "Osum",
+  "section": "Osum Canyon",
+  "country": "Albania",
+  "region": "Berat",
+  "area": "Çorovodë",
+  "basin": "Osum",
+  "putIn": "Rafting_star_point",
+  "takeOut": "Puente antes de Corovode",
+  "start": [
+    40.448654,
+    20.274047
+  ],
+  "end": [
+    40.495191,
+    20.225644
+  ],
+  "km": 18,
+  "duration": "4-5 horas en el agua 7-8 completo",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Desfiladero del rio Osum",
+  "description": "Packraft + bicicleta en un río color chocolate blanco cuyas agua escarpan un hermoso cañón mediterráneo.",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPwwdQzYY56qwiMLWyybs4VpwBdflGNd6SgcBusolVqVFJsrjMsnbMuWSKxU8bqkW7b5x9R-O_U1PpAul5oyrbCqFqUajZJgVcDexJ1yTtUOkEXH7Z7x7320AvCw8YsLds7EtWFtdZeS1OCpfUfJX2I=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": "Packrafting Osum Canyon",
+  "links": {
+    "blog": "https://blog.packrafting.cat/solo-packrafting-en-osum-canyon-albania",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-albania-osum-canyon-kanionet-e-sumit-175347046",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1r_hSsYPkGBUBh7YFYbWMbNXBfHw6tFo",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Osum/parcours:3202",
+    "video": "https://youtube.com/shorts/0JEcjmXG3zA?si=tXabtj8vOfabRN3f",
+    "photos": "https://photos.app.goo.gl/s2FNUUYjCp1x34hB7"
+  }
+}

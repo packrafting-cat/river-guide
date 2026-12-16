@@ -1,0 +1,49 @@
+{
+  "id": "jerte-bajo-jerte",
+  "river": "Jerte",
+  "section": "Bajo Jerte",
+  "country": "España",
+  "region": "Extremadura",
+  "area": "Valle del Jerte",
+  "basin": "Tajo",
+  "putIn": "Hotel Balneario Valle del Jerte",
+  "takeOut": "Piscina Natural Charco Del Puente Del Torno",
+  "start": [
+    40.134944,
+    -5.907914
+  ],
+  "end": null,
+  "km": 4.7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Bajada realizada con Fredy de Govin Kayak Gredos y Jose de Gecko aventuras.",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "AR-42 Jerte en el torno",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczO_cwpww4OAsBQK5zVEzhn-hW6gmpV5YlCFgwh2b4996WTxPFDpyWxayKyP4WZP68IvAkcXU05a4pEeFqPh_lvt0KqRpgI2qwDsGkKT9j5NtQVANSnOwv4fbmQfCcQ3_ZczNScBLTHwbF6TkSgS5jLXUg=w2560-h1155-s-no-gm?authuser=0",
+  "imageAlt": "Río Jerte con Fredy",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-de-aguas-bravas-en-extremadura-kayak-hinchable-en-el-rio-jerte#section-6703882",
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-en-el-valle-del-jerte-kayak-hinchable-en-el-tramo-bajo-del-jerte-205380783",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GWjnpfWF0dtQvtf31EZFJBLCGLrCmsE",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Jerte",
+    "video": "https://youtu.be/vCS6zxoheVo?si=8kmnwqs5P4fCkpVa",
+    "photos": "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
+  }
+}

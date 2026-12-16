@@ -1,0 +1,52 @@
+{
+  "id": "noguera-pallaresa-llavorsi-a-rialp",
+  "river": "Noguera Pallaresa",
+  "section": "Llavorsí a Rialp",
+  "country": "España",
+  "region": "Pirineos Lleida",
+  "area": "Llavorsí",
+  "basin": "Ebro",
+  "putIn": "Parking exterior del camping Llavorsi",
+  "takeOut": "Sort camp de regates",
+  "start": [
+    42.495564,
+    1.214548
+  ],
+  "end": [
+    42.418547,
+    1.133218
+  ],
+  "km": 11,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "La lavadora, el 800, el tobogan de Rialp",
+  "description": "Packrafting en el río Noguera Pallaresa. Packraft en el tramo clásico del pirineo.",
+  "year": 2025,
+  "verified": false,
+  "flow": {
+    "gauge": "A252 Escaló",
+    "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": "Ivan en la Lavadora",
+  "links": {
+    "wikiloc": "https://loc.wiki/t/179386736?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=1569#mKu---XFejRq4B1fmWvH-tZgGvrq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "moraca-upper",
+  "river": "Morača",
+  "section": "Upper",
+  "country": "Montenegro",
+  "region": "Podgorica",
+  "area": "Cañón del río Moraca",
+  "basin": "Morača",
+  "putIn": "Puente de embarque",
+  "takeOut": "Radunov Most",
+  "start": [
+    42.868808,
+    19.308827
+  ],
+  "end": [
+    42.759609,
+    19.390195
+  ],
+  "km": 15.4,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Aún no lo hemos realizado, hicimos el scouting pero habia muchas dudas sobre su dificultad real y estado del río",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Pernica Moraca",
+    "gaugeUrl": "https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&d=14d&name=Pernica+Mora%C4%8Da",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOw0LTNBM9czSSCh_Q6an4MrZ3JV2nBy1zi2MpxwcwkjGf0pTpEYKG2gV2p-TWBNZn1R6xAA53l7k6uXf7jkhjnnj24rxgHdseSmlQhrRJ-KZphVDkDioyBcAG10Ana-5O4pQub_YXBHHoXfw1_PW2kdQ=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-moraca-packraft-montenegro",
+    "wikiloc": "https://loc.wiki/t/269682373?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA",
+    "rivermap": "https://rivermap.org/map/?inf=1124#sKB---9xJiA1vD9zNiUo9-P6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Moraca/parcours:3028"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ayasse-trambesere-la-chataigne",
+  "river": "Ayasse",
+  "section": "Trambesere - La Chataigne",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Ayasse",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.617144,
+    7.671689
+  ],
+  "end": [
+    45.612627,
+    7.679768
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "35-50",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=625#sKD---9vNe2RFV5c-QDIel7Ey0uupa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ayasse"
+  }
+}

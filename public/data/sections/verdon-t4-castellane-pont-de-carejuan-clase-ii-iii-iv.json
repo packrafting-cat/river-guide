@@ -1,0 +1,43 @@
+{
+  "id": "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
+  "river": "Verdon",
+  "section": "T4 Castellane - Pont de Carejuan. Clase II-III (IV)",
+  "country": "Francia",
+  "region": "Var Department",
+  "area": "Castellane",
+  "basin": "Verdon",
+  "putIn": "Pont castellane",
+  "takeOut": "Gorges del Verdon y Gorgas del Loup",
+  "start": [
+    43.845667,
+    6.514127
+  ],
+  "end": [
+    43.79187,
+    6.43212
+  ],
+  "km": 15.3,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259578163?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "rivermap": "https://rivermap.org/map/?inf=397#qKv---XpgMTo6Ywx4tbv-O6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1449"
+  }
+}

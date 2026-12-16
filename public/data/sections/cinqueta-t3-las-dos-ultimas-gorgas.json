@@ -1,0 +1,38 @@
+{
+  "id": "cinqueta-t3-las-dos-ultimas-gorgas",
+  "river": "Cinqueta",
+  "section": "T3 Las dos últimas Gorgas",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.605814,
+    0.344663
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:954"
+  }
+}

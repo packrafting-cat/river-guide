@@ -1,0 +1,46 @@
+{
+  "id": "noguera-pallaresa-sort-gerri-de-la-sal",
+  "river": "Noguera Pallaresa",
+  "section": "Sort-Gerri de la Sal",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Pirineos",
+  "basin": "Ebro",
+  "putIn": "Camp de regates l'Aigüerola",
+  "takeOut": "Puente de Gerri de la Sal",
+  "start": [
+    42.495564,
+    1.214548
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:904",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

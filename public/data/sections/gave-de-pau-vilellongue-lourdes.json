@@ -1,0 +1,52 @@
+{
+  "id": "gave-de-pau-vilellongue-lourdes",
+  "river": "Gave de Pau",
+  "section": "Vilellongue - Lourdes",
+  "country": "Francia",
+  "region": "Pirineos centrales",
+  "area": "Gave",
+  "basin": "Gave",
+  "putIn": "Parking de Tom Rafting",
+  "takeOut": "Lourdes -Empresa autobuses",
+  "start": [
+    42.958799,
+    -0.062915
+  ],
+  "end": [
+    43.086853,
+    -0.049682
+  ],
+  "km": 18.3,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Atención con las presas",
+  "description": "Ruta ideal para Bikerafting o bici + Packraft. Hay una via verde paralela, con un parque de BTT con peraltes muy interesante por el camino, ideal para combinar las dos disciplinas.",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Argelès-Gazost (Gave de Pau)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Q470101001",
+    "min": "20",
+    "good": "30-70",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPCavHMKT4VaCxZEJDtQCtBcNALEZxGPa3TyEQSjur8WwNsq53UTWHkp9z7-rfBBLh4uc39DhRHjMEOPdYjnhIlYX1Yu5g--0klS4Ub9fZBQnILPo0iHgJlfIappUt0U4hZZoNSgDZr0zQRQrPvBoL_7A=w2560-h1155-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-gave-de-pau",
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-gave-de-pau-villelongue-argeles-gazost-le-pont-de-fer-lourdes-197381932",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1sQxYp50bsZEb_9aW4iMAWZmZ4DRwC0U",
+    "rivermap": "https://rivermap.org/map/?inf=5031#mKt---XUDoA1BhrHhCUB_NMm9FdW",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gave-de-pau-1/parcours:1423",
+    "photos": "https://photos.google.com/u/1/share/AF1QipNlQucfk9k9bbpSSI4LrYSimrM54J28QmVUWGf8pIqtgr7Z1-Qe9f5tUNxu_Eu_pg?key=cnIzWTd5Ql94OVVRYWQ3QjQ5V3BpWTVENzc1QjNn"
+  }
+}

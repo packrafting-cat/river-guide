@@ -1,0 +1,39 @@
+{
+  "id": "segre-congostmu-rapids-fins-panta-camarassa",
+  "river": "Segre",
+  "section": "CongostMu + ràpids fins Panta Camarassa",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Camarasa",
+  "basin": "Ebro",
+  "putIn": "Playa Alòs de Balaguer",
+  "takeOut": "Platja de Camarasa",
+  "start": [
+    41.912656,
+    0.960066
+  ],
+  "end": null,
+  "km": 25,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "3 rápidos senzillos luego de la presa",
+  "description": "Ruta completa de dia molt completa y molt recomanable que té una mica de tot, aigües tranquiles en un entorn majestuos en el Congost del Mu, pont penjant, el salt d'aigua de Camarasa, tres ràpids senzills però molt entretinguts al Riu Noguera Palleresa i l'arribada a la platja de Camarassa i la tornada en bici per carreteres isolades i tranquiles",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-congost-mu-font-de-lespadella-pont-penjant-de-camarasa-i-pont-del-pastor-des-de-alos-de-178017636",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
+  "river": "Soča",
+  "section": "T1 Koritnica + T2 Soca to Slap Boka",
+  "country": "Eslovenia",
+  "region": "Alpes Julianos",
+  "area": "Triglav National Park",
+  "basin": "Soča",
+  "putIn": "Parking inicio Upper Soca",
+  "takeOut": "Salida en puente Slap Boka",
+  "start": [
+    46.359648,
+    13.591586
+  ],
+  "end": [
+    46.315958,
+    13.494311
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 5,
+  "highlights": "Tramo sín rápidos destacables. A disfrutar del paisaje!",
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Kršovec",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+    "min": "5",
+    "good": "18-65",
+    "max": "100",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
+    "wikiloc": "https://www.wikiloc.com/hiking-trails/packrafting-rio-soca-camping-liza-ultimo-tramo-koritnica-log-cezsoski-slap-boka-bridge-179376394",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
+    "video": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",
+    "photos": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
+  }
+}

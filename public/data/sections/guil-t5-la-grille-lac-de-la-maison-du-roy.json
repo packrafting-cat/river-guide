@@ -1,0 +1,49 @@
+{
+  "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+  "river": "Guil",
+  "section": "T5 La Grille - Lac de la Maison du Roy",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Embarque",
+  "takeOut": "Desembarque",
+  "start": [
+    44.7047,
+    6.7234
+  ],
+  "end": null,
+  "km": 3.7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Impresionante tramo con una concentración de rápidos muy continua y pushy",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Quey'raft",
+    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "min": "30",
+    "good": "35-80",
+    "max": "0",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-JZi5OtURM1cVAzjaoWLCR0MujBskSNPjUS0PC1q9NFLe7B4A77gVu-WCsVgMj4-2SRbaAZuuAzqeAFVRlHynuIIYv-krVelTx4TG1C_pXg1MSVKyVRBK7vyISE3COFnwix_vkKrzBjQJ4fp4HR7FbQ=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-ro-guil-t5-la-grille-lac-de-la-maison-du-roy",
+    "wikiloc": "https://loc.wiki/t/269473898?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=379#sKx---9tVzRvxCmL_ETup7Ey2OOhG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1093",
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+  }
+}

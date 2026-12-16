@@ -1,0 +1,49 @@
+{
+  "id": "urederra-upper",
+  "river": "Urederra",
+  "section": "Upper",
+  "country": "España",
+  "region": "Navarra",
+  "area": "Artavia",
+  "basin": "Ebro",
+  "putIn": "Embarque",
+  "takeOut": "Puente medieval de Artavia.",
+  "start": [
+    42.744713,
+    -2.089507
+  ],
+  "end": [
+    42.734857,
+    -2.081543
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A070 Urederra Eraul",
+    "gaugeUrl": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
+    "min": "90",
+    "good": "125",
+    "max": "180",
+    "units": "cm"
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
+    "rivermap": "https://rivermap.org/map/?inf=1496",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2754"
+  }
+}

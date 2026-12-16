@@ -1,0 +1,44 @@
+{
+  "id": "burbia-paradaseca-villafranca-del-bierzo",
+  "river": "Burbia",
+  "section": "Paradaseca - Villafranca del Bierzo",
+  "country": "España",
+  "region": "León",
+  "area": "Burbia",
+  "basin": "Miño-Sil",
+  "putIn": "Inicio Río Burbia",
+  "takeOut": "Parking Area Autocaravanas Vilafranca del Bierzo",
+  "start": [
+    42.666999,
+    -6.793496
+  ],
+  "end": [
+    42.612323,
+    -6.804825
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Entorno boscoso de arboles caducifolios, en otoño tiene que ser impresionante",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-burbia",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-burbia-paradaseca-villafranca-del-bierzo-164088523",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/ZuBVtesAsKzjiBPbA"
+  }
+}

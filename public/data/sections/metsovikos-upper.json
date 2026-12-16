@@ -1,0 +1,40 @@
+{
+  "id": "metsovikos-upper",
+  "river": "Metsovikos",
+  "section": "Upper",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Metsovo",
+  "basin": "Arachthos",
+  "putIn": "Puente de Mikro Peristeri",
+  "takeOut": "Puente a Megalo Peristeri",
+  "start": [
+    39.748966,
+    21.074989
+  ],
+  "end": [
+    39.737182,
+    21.058132
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY"
+  }
+}

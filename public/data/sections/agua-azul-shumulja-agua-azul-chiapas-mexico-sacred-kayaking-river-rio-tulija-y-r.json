@@ -1,0 +1,43 @@
+{
+  "id": "agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r",
+  "river": "Agua Azul. Shumulja",
+  "section": "Agua Azul Chiapas Mexico sacred kayaking river. Rio Tulija y rio Shumulja",
+  "country": "México",
+  "region": "Chiapas",
+  "area": "Arroyo Agua Azul",
+  "basin": "Usumacinta",
+  "putIn": "Cascadas de Agua Azul",
+  "takeOut": "Desembarque",
+  "start": [
+    17.257248,
+    -92.11523
+  ],
+  "end": [
+    17.267761,
+    -92.106641
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-rio-shumulja",
+    "wikiloc": "https://loc.wiki/t/259734826?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Vwp5xn3zc6eNPtdVXtFWfkrIr4koejk",
+    "video": "https://www.youtube.com/watch?v=4bt5OWZ0mgo"
+  }
+}

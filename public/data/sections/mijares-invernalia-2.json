@@ -1,0 +1,40 @@
+{
+  "id": "mijares-invernalia-2",
+  "river": "Mijares",
+  "section": "Invernalia",
+  "country": "España",
+  "region": "Teruel",
+  "area": "Olbia",
+  "basin": "Júcar",
+  "putIn": "Central Hidroelectrica Albentosa",
+  "takeOut": "Puente y parking de salida",
+  "start": [
+    40.128623,
+    -0.683283
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Tramo con pasos muy tecnicos y mucho caos",
+  "description": "Corto pero intenso tramo con pasos entretenidos y que hay que hacer scouting",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-millars-mijares-tramo-invernalia-121567909",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "aude-t5-l-entre-2-gorges",
+  "river": "Aude",
+  "section": "T5 L'entre 2 Gorges",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Pont d'Alies",
+  "basin": "Aude",
+  "putIn": "Axat",
+  "takeOut": "Area Picnic Entrada Gorges Pierre Lys",
+  "start": [
+    42.796048,
+    2.22625
+  ],
+  "end": [
+    42.831505,
+    2.210438
+  ],
+  "km": 7.2,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Nada destacable, tramo ideal para iniciarse",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Seuil de St Georges - Axat",
+    "gaugeUrl": "https://www.riverapp.net/en/station/64904a99b122625fe12a8b48",
+    "min": "4",
+    "good": "6",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/gorgas-del-rio-aude-en-packraft-kayak-hinchable-en-las-gorgas-de-st-georges-y-las-gorgas-de-pierre-lys",
+    "wikiloc": "https://loc.wiki/t/274416700?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1QC2kW_3AR9lY6lD-kylQfZkUuj20Hyc",
+    "rivermap": "https://rivermap.org/map/?inf=5202#sKA---9BOPgTgFIywW9yV-tZho41i",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:853",
+    "photos": "https://photos.app.goo.gl/tTB4Usvppca58gKA8"
+  }
+}

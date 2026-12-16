@@ -1,0 +1,41 @@
+{
+  "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
+  "river": "Kitkajoki",
+  "section": "T4 Kaïla - Harjakoski rapids to Base camp Oulanka Beach",
+  "country": "Finlandia",
+  "region": "Oulanka NP",
+  "area": "Oulankajoki",
+  "basin": "Kitkajoki",
+  "putIn": "Käylänkoski Rapids",
+  "takeOut": "Basecamp Oulanka",
+  "start": [
+    66.302427,
+    29.146615
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Planes de futuro. Scouting hecho",
+  "description": "Bonito entorno",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/t4-packrafting-kitkajoki-upper-part-oulanka-national-park-kaylankoski-rapids",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-kitkajoki-river-kaila-harjakoski-rapids-to-base-camp-outlanka-beach-179154315",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kitkajoki",
+    "video": "https://youtu.be/7IqpXxUcALA"
+  }
+}

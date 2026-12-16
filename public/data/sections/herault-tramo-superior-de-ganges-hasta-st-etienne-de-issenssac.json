@@ -1,0 +1,42 @@
+{
+  "id": "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac",
+  "river": "Hérault",
+  "section": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
+  "country": "Francia",
+  "region": "Herault",
+  "area": "Ganges",
+  "basin": "Hérault",
+  "putIn": "Ganges",
+  "takeOut": "Parque despues del puente Pont de Saint-Étienne d'Issensac",
+  "start": [
+    43.933983,
+    3.708847
+  ],
+  "end": [
+    43.909847,
+    3.736626
+  ],
+  "km": 30,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Rápido de la S y paredes de las gorgas de la Roque",
+  "description": "Ver el blog de Carlos Izquierdo",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-herault-ganges-saint-ettiene-issensac-180564657",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=13GVl8AWpkgGvUa-Og01rrFbsLnEIFp0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault"
+  }
+}

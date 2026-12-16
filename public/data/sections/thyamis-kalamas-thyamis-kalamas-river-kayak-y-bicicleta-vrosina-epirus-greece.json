@@ -1,0 +1,37 @@
+{
+  "id": "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece",
+  "river": "Thyamis/Kalamas",
+  "section": "Thyamis (Kalamas) river. Kayak y bicicleta. Vrosína, Epirus (Greece)",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Kalamas",
+  "basin": "Thyamis/Kalamas",
+  "putIn": "Parking inicio en Vrosina",
+  "takeOut": "Puente final",
+  "start": [
+    39.646034,
+    20.51674
+  ],
+  "end": null,
+  "km": 49,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "El vaig fer amb el kayak inflable",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/vrosina-epirus-greece-173117901"
+  }
+}

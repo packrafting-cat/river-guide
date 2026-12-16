@@ -1,0 +1,50 @@
+{
+  "id": "soca-t0-upper-soca-bunkerji-koritnica",
+  "river": "Soča",
+  "section": "T0 Upper Soca - Bunkerji - Koritnica",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Soča",
+  "basin": "Soča",
+  "putIn": "Parking inicio Upper Soca",
+  "takeOut": "Camping Liza",
+  "start": [
+    46.334412,
+    13.645188
+  ],
+  "end": [
+    46.333117,
+    13.592458
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Rápidos del puente y entrada Gorga del Soca",
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": {
+    "gauge": "Kršovec",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+    "min": "10",
+    "good": "14-24",
+    "max": "30",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-upper-soca-section-prima-gola-bunker-run-lepena-zmuklica-180025381",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584"
+  }
+}

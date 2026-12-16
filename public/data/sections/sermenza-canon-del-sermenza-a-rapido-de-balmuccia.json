@@ -1,0 +1,44 @@
+{
+  "id": "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
+  "river": "Sermenza",
+  "section": "Cañón del Sermenza a rápido de Balmuccia.",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Cerva",
+  "takeOut": "Embarque empresas rafting tramo clásico Sesia",
+  "start": [
+    45.824282,
+    8.133926
+  ],
+  "end": [
+    45.824221,
+    8.062337
+  ],
+  "km": 2.2,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Rápido de Balmuccia, y los rápidos must run del cañón, especialmente la entrada al cañón",
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/221336759?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GGwZTQFyWdx_l59rYiReIC20K67LiZ8",
+    "rivermap": "https://rivermap.org/map/?inf=239#qKu---XhVnA8tGSV_isx-tZhfG-5",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sermenza/parcours:1745",
+    "video": "https://youtu.be/mo3kC_oo1g0?si=v-RUESukxXcbRczw"
+  }
+}

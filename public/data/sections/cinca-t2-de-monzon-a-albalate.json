@@ -1,0 +1,49 @@
+{
+  "id": "cinca-t2-de-monzon-a-albalate",
+  "river": "Cinca",
+  "section": "T2 De Monzón a Albalate",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Cinca Medio y Bajo Martín",
+  "basin": "Ebro",
+  "putIn": "Puente Monzón N-240",
+  "takeOut": "Puente Albalate A-1235",
+  "start": [
+    41.918461,
+    0.175876
+  ],
+  "end": [
+    41.725798,
+    0.136734
+  ],
+  "km": 27.2,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A017 Cinca en Fraga",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/213454409?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "nela-tramo-final-hasta-el-rio-ebro-en-trespaderne",
+  "river": "Nela",
+  "section": "Tramo final hasta el río Ebro en Trespaderne",
+  "country": "España",
+  "region": "León",
+  "area": "Trespaderne",
+  "basin": "Ebro",
+  "putIn": "Puente de Mijangos",
+  "takeOut": "Afluencia río Nela al Ebro",
+  "start": [
+    42.829937,
+    -3.420539
+  ],
+  "end": [
+    42.797007,
+    -3.389855
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A092 Nela en Trespaderne",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092-nela-trespaderne",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-nela"
+  }
+}

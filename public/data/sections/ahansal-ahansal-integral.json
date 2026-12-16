@@ -1,0 +1,39 @@
+{
+  "id": "ahansal-ahansal-integral",
+  "river": "Ahansal",
+  "section": "Ahansal Integral",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": "Ahansal",
+  "basin": "Ahansal Integral",
+  "putIn": "Zaouiat Ahansal",
+  "takeOut": "Pont traditionnel sur oued ahensal",
+  "start": [
+    31.833126,
+    -6.104334
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-integral-riu-ahansal-zaouiat-ahansal-catedral-imsfrane-tilouguite-bin-el-ouidane-151754417",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW"
+  }
+}

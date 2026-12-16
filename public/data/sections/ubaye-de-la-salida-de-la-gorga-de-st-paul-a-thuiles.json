@@ -1,0 +1,44 @@
+{
+  "id": "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+  "river": "Ubaye",
+  "section": "De la salida de la Gorga de St Paul a Thuiles",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Saint-Paul-sur-Ubaye",
+  "basin": "Ródano",
+  "putIn": "Puente despues de St Paul",
+  "takeOut": "Aire de détente Les Thuiles",
+  "start": [
+    44.509301,
+    6.746907
+  ],
+  "end": [
+    44.391627,
+    6.571078
+  ],
+  "km": 28.4,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Un paso estrecho de clase III, con un buen par de agujeros",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNYhzpZuNvpEqMEgYgKV87oOyqcA8k4Azy-7ckBykFCW_iCyM8gXUDvQ_tUTid-GkIQyE8dcV3BQkQCD7n8ojsmUx4O4BQr1qR2eaS4mCSQ4z0v69M4WdPMFYL5uIE9Bx7MF6uiuk3A3jp0oijmcemz1w=w1920-h1080-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-ubaye",
+    "wikiloc": "https://loc.wiki/t/263048951?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
+    "photos": "https://photos.app.goo.gl/kRZNK1uJHYATUyfT9"
+  }
+}

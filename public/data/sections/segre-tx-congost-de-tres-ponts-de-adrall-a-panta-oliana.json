@@ -1,0 +1,38 @@
+{
+  "id": "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+  "river": "Segre",
+  "section": "TX Congost de Tres Ponts de Adrall a Panta Oliana",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Adrall",
+  "basin": "Ebro",
+  "putIn": "Puente El Pla - Adrall",
+  "takeOut": null,
+  "start": [
+    42.324949,
+    1.398084
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

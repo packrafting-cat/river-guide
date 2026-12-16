@@ -1,0 +1,51 @@
+{
+  "id": "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-",
+  "river": "Rambla de la Viuda",
+  "section": "T1 Tramo del puente de la Viuda en la Barona a Mas de Flores antes del embalse",
+  "country": "España",
+  "region": "Valencia",
+  "area": "Castellón de la Plana",
+  "basin": "Júcar",
+  "putIn": "Embarque debajo del Salto",
+  "takeOut": "Mas de Flors",
+  "start": [
+    40.158151,
+    -0.090454
+  ],
+  "end": [
+    40.078692,
+    -0.158228
+  ],
+  "km": 14.3,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Salto del embarque",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "MC VALL D'ALBA - CAUDAL RAMBLA DE LA VIUDA",
+    "gaugeUrl": "https://saih.chj.es/aforos/13917/chart",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPuSduzp2hOrzPx2bFkIygjkJIBGbPdOuptwcIqV282-Vvh4BhTCefAtmGPY_DvmipAgweoXApttmG85ouDxTbkAEWK7xvsMl0vwEm9bXq4LGMqttCRxz-aFqbMe6L0qzsHKPNjwhyY0c5Ro_IZ7yxJ0Q=w1110-h838-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rambla-de-la-viuda",
+    "wikiloc": "https://loc.wiki/t/253951525?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1QnA8XQW82Aty0kSLsoo53GHmXXdaJeE",
+    "video": "https://youtu.be/JqnnysaZ_Ik?si=sVu8VVe8UyWHEle1",
+    "photos": "https://photos.app.goo.gl/gWqjrPkTCaQdak2C6"
+  }
+}

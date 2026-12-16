@@ -1,0 +1,47 @@
+{
+  "id": "serchio-t1-castenuovo-campia",
+  "river": "Serchio",
+  "section": "T1 Castenuovo -Campia",
+  "country": "Italia",
+  "region": "Apenins Toscano-Emilians",
+  "area": "Castenuovo",
+  "basin": "Serchio",
+  "putIn": "Embarque",
+  "takeOut": "Fiume Serchio River Bridge",
+  "start": [
+    44.113815,
+    10.417961
+  ],
+  "end": [
+    44.089971,
+    10.453183
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "-50",
+    "good": "-25",
+    "max": null,
+    "units": "cm"
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=3094"
+  }
+}

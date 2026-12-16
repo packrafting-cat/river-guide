@@ -1,0 +1,38 @@
+{
+  "id": "aude-puicheric-tourozelle",
+  "river": "Aude",
+  "section": "Puichéric - Tourozelle",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Puichéric",
+  "basin": "Aude",
+  "putIn": "Puichéric | Eaurizon (Base Nautique)se Nautique)",
+  "takeOut": "Tourozelle",
+  "start": [
+    43.22321,
+    2.626344
+  ],
+  "end": null,
+  "km": 9,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Tobogan de la presa inicial",
+  "description": "Río de aguas tranquilas con un tobogan de diversión en un paisaje selvático.",
+  "year": 2021,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-rio-aude-puicheric-tourouzelle-182852977",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude"
+  }
+}

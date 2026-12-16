@@ -1,0 +1,49 @@
+{
+  "id": "cinca-congosto-de-las-devotas",
+  "river": "Cinca",
+  "section": "Congosto de las Devotas",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "putIn": "Puente después de la gorga de las Salinas",
+  "takeOut": "Puente de la Fortunada",
+  "start": [
+    42.585026,
+    0.224254
+  ],
+  "end": [
+    42.542888,
+    0.195189
+  ],
+  "km": null,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A172 Cinca La fortunada",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A172-cinca-lafortunada",
+    "min": "15",
+    "good": "25-45",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1562#sKu---9xW1A1s8hzlIkd-xZhmuZu",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-cinca-congosto-de-las-devotas"
+  }
+}

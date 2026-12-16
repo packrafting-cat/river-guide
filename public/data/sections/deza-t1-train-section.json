@@ -1,0 +1,51 @@
+{
+  "id": "deza-t1-train-section",
+  "river": "Deza",
+  "section": "T1 Train section",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Santiago de Compostela",
+  "basin": "Miño-Sil",
+  "putIn": "Puente de Taboada",
+  "takeOut": "Viaducto del Deza. PO-205",
+  "start": [
+    42.679493,
+    -8.20992
+  ],
+  "end": [
+    42.700928,
+    -8.206796
+  ],
+  "km": 9.8,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Arboles y obstaculos despues de lluvias",
+  "description": "Bajada realizada con Luis, Ivan y Sergi hecho a primera vista en solitario sin guias",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Deza",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w2307-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6693242",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-deza-galicia-tramo-train-section-viaductos-de-tren-kayak-204455393",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
+    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
+  }
+}

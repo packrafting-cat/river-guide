@@ -1,0 +1,47 @@
+{
+  "id": "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+  "river": "Saja",
+  "section": "T2 Canón del Saja de Saja al puente hacia los Tojos",
+  "country": "España",
+  "region": "Cantabria",
+  "area": "Valle del Saja",
+  "basin": "Cantábrico",
+  "putIn": "Puente de Saja",
+  "takeOut": "Puente a los Tojos",
+  "start": [
+    43.144542,
+    -4.286519
+  ],
+  "end": [
+    43.167019,
+    -4.2754
+  ],
+  "km": 3.5,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "1247 Fresneda",
+    "gaugeUrl": "https://visor.saichcantabrico.es/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1XgkxnsW_sjajhCjktQP3DwStflpEvyw"
+  }
+}

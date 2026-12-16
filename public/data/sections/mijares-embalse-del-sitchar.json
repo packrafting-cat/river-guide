@@ -1,0 +1,46 @@
+{
+  "id": "mijares-embalse-del-sitchar",
+  "river": "Mijares",
+  "section": "Embalse del Sitchar",
+  "country": "España",
+  "region": "Castellón de la Plana",
+  "area": "Onda",
+  "basin": "Mijares",
+  "putIn": "Embarcadero Club Espadà Millars",
+  "takeOut": "Embarcadero Club Espadà Millars",
+  "start": [
+    40.011459,
+    -0.234035
+  ],
+  "end": null,
+  "km": 3.72,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Aguas tranquilas, aplicar criterios de seguridad en aguas planas cpn cuidado con el viento y separación entre remero y embarcación",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Nivel agua embalse del Sitjar",
+    "gaugeUrl": "https://www.embalses.net/pantano-661-sichar.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/244851258?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

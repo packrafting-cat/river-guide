@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+  "river": "Colorado",
+  "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Marble Canyon",
+  "basin": "Colorado",
+  "putIn": "President Harding Camp",
+  "takeOut": "Nankoweap Camp",
+  "start": [
+    36.39266,
+    -111.84677
+  ],
+  "end": [
+    36.296308,
+    -111.86021
+  ],
+  "km": 15.2,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Día tranquilo con solo dos rápidos el más fuerte 4",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242800217?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1649G9lqa9K4Wr6mbz1h-yUvDyd32Efg"
+  }
+}

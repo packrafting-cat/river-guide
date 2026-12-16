@@ -1,0 +1,42 @@
+{
+  "id": "ebro-desfiladero-de-los-hocinos",
+  "river": "Ebro",
+  "section": "Desfiladero de los Hocinos",
+  "country": "España",
+  "region": "Las Merindades",
+  "area": "Valdenoceda",
+  "basin": "Ebro",
+  "putIn": "Embarque",
+  "takeOut": "Puente del Aire",
+  "start": [
+    42.88323,
+    -3.598403
+  ],
+  "end": [
+    42.859327,
+    -3.592055
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "En principio nada destacable",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNFhJUF3lDg9Cq76XpgZPlYJ52TanAv7QHD6NIZBND0cr5TKW4mY65dJIHh27zPH-htDdueRVVUn3LpnzXv6WFU2CQU_S8aGkXz4pCB_moswuXZ1LrYnGCjgUjtd1F1aehWOyTCjcZb06l2Xwd191mf=w484-h1073-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ebro-desfiladero-de-los-hocinos",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1RMxkN4nMxBXfH6TW7D8hk2pu1sCbSl0",
+    "photos": "https://photos.app.goo.gl/QCWpdGnxKmSCg5EB9"
+  }
+}

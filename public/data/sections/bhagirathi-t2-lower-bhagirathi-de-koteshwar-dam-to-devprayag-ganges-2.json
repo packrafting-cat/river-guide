@@ -1,0 +1,43 @@
+{
+  "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2",
+  "river": "Bhagirathi",
+  "section": "T2 Lower Bhagirathi de Koteshwar Dam to Devprayag (Ganges)",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": "Devprayag",
+  "basin": "Ganges",
+  "putIn": "Bhagirathi river raft starting Point",
+  "takeOut": "Suspension Bridge Devprayag",
+  "start": [
+    30.266242,
+    78.504935
+  ],
+  "end": [
+    30.146961,
+    78.597669
+  ],
+  "km": 21.7,
+  "duration": "5h",
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w2213-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-rio-bhagirathi-india",
+    "wikiloc": "https://loc.wiki/t/297961019?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "photos": "https://photos.app.goo.gl/xC21EyjTN8ni1iX58"
+  }
+}

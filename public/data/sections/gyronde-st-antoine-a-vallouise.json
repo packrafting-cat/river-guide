@@ -1,0 +1,40 @@
+{
+  "id": "gyronde-st-antoine-a-vallouise",
+  "river": "Gyronde",
+  "section": "St. Antoine a Vallouise",
+  "country": "Francia",
+  "region": "Ecrins - Alpes Franceses",
+  "area": "Vallouise",
+  "basin": "Ródano",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.871,
+    6.4848
+  ],
+  "end": [
+    44.846,
+    6.4892
+  ],
+  "km": 3,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Muy continuo, sin eddies, con bajo volumen más eddies pero muchas piedras. Un paso de V largo haciia el final",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde"
+  }
+}

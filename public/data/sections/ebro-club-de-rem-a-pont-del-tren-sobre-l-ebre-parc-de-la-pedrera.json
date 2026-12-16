@@ -1,0 +1,48 @@
+{
+  "id": "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+  "river": "Ebro",
+  "section": "Club de Rem a pont del tren sobre l'Ebre ( Parc de la pedrera)",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Club de Rem Tortosa",
+  "takeOut": "Parque de la Pedrera",
+  "start": [
+    40.774863,
+    0.534106
+  ],
+  "end": [
+    40.733773,
+    0.574257
+  ],
+  "km": 6.3,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Medidor Tortosa",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/244855942?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

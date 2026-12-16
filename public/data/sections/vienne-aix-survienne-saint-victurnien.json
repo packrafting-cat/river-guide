@@ -1,0 +1,39 @@
+{
+  "id": "vienne-aix-survienne-saint-victurnien",
+  "river": "Vienne",
+  "section": "Aix-SurVienne - Saint Victurnien",
+  "country": "Francia",
+  "region": "Nueva Aquitania",
+  "area": "Haute Vienne",
+  "basin": "Vienne",
+  "putIn": "Parking Estación Tren Aix Sur Vienne",
+  "takeOut": "CKC Canoë Kayak Club",
+  "start": [
+    45.796208,
+    1.133355
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": "Al final hay un mini campo de eslalon",
+  "description": "Combinacio de packraft i tren ideal",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-trainrafting-riu-viena-aixe-sur-vienne-lemotges-saint-victurnien-no-name-121634673",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne"
+  }
+}

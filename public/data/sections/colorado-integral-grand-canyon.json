@@ -1,0 +1,45 @@
+{
+  "id": "colorado-integral-grand-canyon",
+  "river": "Colorado",
+  "section": "Integral Grand Canyon",
+  "country": "Estados Unidos",
+  "region": null,
+  "area": null,
+  "basin": "Colorado",
+  "putIn": "Lee's Ferry",
+  "takeOut": "Diamond Creek",
+  "start": [
+    36.865845,
+    -111.586794
+  ],
+  "end": null,
+  "km": 370.44,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/160739941?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GRJzyfhLzwVJWMPyBba8ogq8BQuAM5o"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "cabe-t1-alto-cabe",
+  "river": "Cabe",
+  "section": "T1 Alto Cabe",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo, Terra de Lemos",
+  "basin": "Miño-Sil",
+  "putIn": "Puente N-120 en Canaval",
+  "takeOut": "Playa orilla izquierda puente Areas",
+  "start": [
+    42.483183,
+    -7.593948
+  ],
+  "end": [
+    42.464273,
+    -7.628059
+  ],
+  "km": 4.3,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Rápido del encadenado",
+  "description": "Sector inicial del Cabe con pasos técnicos encadenados y bloques, hasta Ponte de Areas; descripción basada en la variante corta de la guía de 2013.",
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "A022 Cabe Montforte de Lemos",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/257963925?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Vzt_74tEXp1ipmVP3NGz8DL39sc8BfQ",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabe",
+    "video": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f"
+  }
+}

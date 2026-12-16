@@ -1,0 +1,50 @@
+{
+  "id": "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-",
+  "river": "Verdon",
+  "section": "T6a Verdon Grand Canyon de Point Sublime a Puente peatonal Passarelle de l'Estellier y salida por Blanc Martel",
+  "country": "Francia",
+  "region": "Var Department",
+  "area": "Gorges Verdon",
+  "basin": "Verdon",
+  "putIn": "Point Sublime - Couloir Samson",
+  "takeOut": "Passerelle de l’Estellier",
+  "start": [
+    43.789391,
+    6.396276
+  ],
+  "end": [
+    43.743023,
+    6.341202
+  ],
+  "km": 10.2,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Múltiples sifones",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "40",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259525618?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "rivermap": "https://rivermap.org/map/?inf=399#qKv---XphMTo6Ywx4tbv-P6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907"
+  }
+}

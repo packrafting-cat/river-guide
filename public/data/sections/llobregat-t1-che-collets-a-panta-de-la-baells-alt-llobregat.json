@@ -1,0 +1,50 @@
+{
+  "id": "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
+  "river": "Llobregat",
+  "section": "T1 CHE Collets a Pantà de la Baells. Alt Llobregat",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Berga",
+  "basin": "Cuencas internas de Cataluña",
+  "putIn": "Central Guardiola de Berguedà - Hidrodata",
+  "takeOut": "Pont BV-4022. Pantà de la Baells",
+  "start": [
+    42.214892,
+    1.869583
+  ],
+  "end": [
+    42.160816,
+    1.863036
+  ],
+  "km": 5.2,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Rápidos con potentes agujeros",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Conques Internet",
+    "gaugeUrl": "https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-riu-llobregat",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ceQijhhFamwChvclcsMhYuQOUgTQqyE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Llobregat/parcours:2823",
+    "photos": "https://photos.app.goo.gl/S62WjtFdjbwo9tqG6"
+  }
+}

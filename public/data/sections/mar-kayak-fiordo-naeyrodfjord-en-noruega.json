@@ -1,0 +1,40 @@
+{
+  "id": "mar-kayak-fiordo-naeyrodfjord-en-noruega",
+  "river": "Mar",
+  "section": "Kayak Fiordo NaeyrodFjord en Noruega",
+  "country": "Noruega",
+  "region": "Bakka",
+  "area": "Fjord",
+  "basin": null,
+  "putIn": "Nærøyfjorden Camping",
+  "takeOut": "Odnesfossen",
+  "start": [
+    60.918092,
+    6.869472
+  ],
+  "end": [
+    60.936029,
+    6.902195
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "sea",
+  "craft": "packraft-at",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Realizado muy tarde y no tuve tiempo de ir muy lejos, buen sitio para pasar unos dias de kayak",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-inflable-camping-bakka-naeyrodfjord-fiordo-179343941"
+  }
+}

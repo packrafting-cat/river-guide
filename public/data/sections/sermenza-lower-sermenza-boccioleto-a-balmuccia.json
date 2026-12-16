@@ -1,0 +1,39 @@
+{
+  "id": "sermenza-lower-sermenza-boccioleto-a-balmuccia",
+  "river": "Sermenza",
+  "section": "Lower Sermenza – Boccioleto a Balmuccia",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Boccioleto",
+  "takeOut": "Embarque empresas rafting tramo clásico Sesia (Balmuccia)",
+  "start": [
+    45.828724,
+    8.112899
+  ],
+  "end": null,
+  "km": 4.4,
+  "duration": null,
+  "grade": "IV (5)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/sermenza-valsesia-kayak-packraft-tour-2025",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GGwZTQFyWdx_l59rYiReIC20K67LiZ8",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sermenza/parcours:1745"
+  }
+}

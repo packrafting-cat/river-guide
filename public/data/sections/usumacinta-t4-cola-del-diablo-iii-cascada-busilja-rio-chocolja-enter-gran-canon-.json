@@ -1,0 +1,41 @@
+{
+  "id": "usumacinta-t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-",
+  "river": "Usumacinta",
+  "section": "T4 Cola del Diablo (III); Cascada Busiljá; Río Chocoljá; enter Gran Cañon; La Linea (III+); Whirlpool (III); 38 km",
+  "country": "México",
+  "region": "Chiapas",
+  "area": "Grand Canyon Maya",
+  "basin": "Usumacinta",
+  "putIn": "Piedras Negras (Sitio Arqueológico)",
+  "takeOut": "Francisco I. Madero Ríos",
+  "start": [
+    17.170017,
+    -91.264533
+  ],
+  "end": [
+    17.298869,
+    -91.392467
+  ],
+  "km": 38,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-usumacinta-chiapas-mexico",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
+  }
+}

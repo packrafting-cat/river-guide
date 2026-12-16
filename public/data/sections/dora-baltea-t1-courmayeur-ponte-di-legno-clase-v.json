@@ -1,0 +1,42 @@
+{
+  "id": "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v",
+  "river": "Dora Baltea",
+  "section": "T1 Courmayeur - Ponte di legno Clase V",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Montblanc",
+  "basin": "Dora Baltea",
+  "putIn": "Puente de Courmayeour",
+  "takeOut": "Ponte di Legno",
+  "start": [
+    45.782121,
+    6.968289
+  ],
+  "end": [
+    45.773109,
+    6.975816
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
+    "rivermap": "https://rivermap.org/map/?inf=792#qKw---XxgdwUNoel0tfoF19X3bBv",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:946"
+  }
+}

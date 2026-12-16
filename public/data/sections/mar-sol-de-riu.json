@@ -1,0 +1,38 @@
+{
+  "id": "mar-sol-de-riu",
+  "river": "Mar",
+  "section": "Sol de Riu",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Sol de riu",
+  "basin": "Júcar",
+  "putIn": "Sól de Riu",
+  "takeOut": "Sól de Riu",
+  "start": [
+    40.525281,
+    0.507381
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft Surf",
+  "kind": "sea",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Tiene que llover mucho para que sea navegable!",
+  "description": "Entorno único en la frontera catalana-valenciana",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-platja-del-riu-de-la-senia-des-de-alcanar-178009728",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

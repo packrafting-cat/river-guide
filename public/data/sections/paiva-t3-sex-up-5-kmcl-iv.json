@@ -1,0 +1,41 @@
+{
+  "id": "paiva-t3-sex-up-5-kmcl-iv",
+  "river": "Paiva",
+  "section": "T3- Sex Up 5 kmCl IV",
+  "country": "Portugal",
+  "region": "Aveiro",
+  "area": "Outeiro",
+  "basin": "Administração da Região Hidrográfica (ARH)",
+  "putIn": "Praia Fluvial do Outeiro",
+  "takeOut": "Praya Heino",
+  "start": [
+    40.899084,
+    -7.943049
+  ],
+  "end": [
+    40.920278,
+    -7.977023
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ht-DFUDMQteKurE3ZbV6pbvxF1R2PAw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2474"
+  }
+}

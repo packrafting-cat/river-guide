@@ -1,0 +1,41 @@
+{
+  "id": "nilo-vuelta-a-la-isla-del-templo-de-philae",
+  "river": "Nilo",
+  "section": "Vuelta a la isla del templo de Philae",
+  "country": "Egipto",
+  "region": "Aswan",
+  "area": "Templo de Philae",
+  "basin": "Nilo",
+  "putIn": "kayak club GN",
+  "takeOut": "kayak club GN",
+  "start": [
+    24.036608,
+    32.882955
+  ],
+  "end": [
+    24.01266,
+    32.87754
+  ],
+  "km": 3.5,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Navegación entre Felucas y embarcaciones a motor que van a Philae. Evitar las horas punta.",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/199350936?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1e0hjxB1-RIA8yw_N1NVInjZrfOCe4tM"
+  }
+}

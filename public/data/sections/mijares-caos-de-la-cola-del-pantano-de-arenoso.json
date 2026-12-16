@@ -1,0 +1,39 @@
+{
+  "id": "mijares-caos-de-la-cola-del-pantano-de-arenoso",
+  "river": "Mijares",
+  "section": "Caos de la cola del pantano de Arenoso",
+  "country": "España",
+  "region": "Castellón",
+  "area": "Pantano de Arenoso",
+  "basin": "Júcar",
+  "putIn": "Poza de la Palomas",
+  "takeOut": "Salida Embalse de Arenoso",
+  "start": [
+    40.121728,
+    -0.612543
+  ],
+  "end": null,
+  "km": 3,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Meeting organizado por Carlos Izquierdo",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-tramo-caos-cola-pantano-pobla-arenoso-121566826",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

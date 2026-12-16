@@ -1,0 +1,41 @@
+{
+  "id": "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari",
+  "river": "Juutuanjoki",
+  "section": "Ultimo tramo - Janikoski Rapids -Ivaloki Lake - Inari",
+  "country": "Finlandia",
+  "region": "Laponia",
+  "area": "Ivalo",
+  "basin": "Juutuanjoki",
+  "putIn": "Hut de salida",
+  "takeOut": "Playa de Inari en el lago Ivalo",
+  "start": [
+    68.860295,
+    26.833847
+  ],
+  "end": [
+    68.898501,
+    26.965917
+  ],
+  "km": 20,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Janikoski rapids!",
+  "description": "Espectacular tramo de rio, paisaje laponia total con casetas medio abuiertas de pescadores donde se puede dormir o refugiar con fuego. EL pueblo final Inari tiene un lago precioso con una playa espectacular",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-bici-juutuanjoki-river-janikoski-rapids-145718222",
+    "video": "https://youtu.be/JmYgjGVgN-g"
+  }
+}

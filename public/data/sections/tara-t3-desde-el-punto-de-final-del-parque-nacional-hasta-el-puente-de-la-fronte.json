@@ -1,0 +1,39 @@
+{
+  "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
+  "river": "Tara",
+  "section": "T3. Desde el punto de final del Parque Nacional hasta el puente de la frontera de Bosnia con Montenegro.",
+  "country": "Montenegro",
+  "region": "Parque Nacional Durmitor",
+  "area": "Tara",
+  "basin": "Tara",
+  "putIn": "Fin parque nacional Durmitor",
+  "takeOut": "Confluencia con el río Piva",
+  "start": [
+    43.211703,
+    19.116995
+  ],
+  "end": null,
+  "km": 30,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "https://sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-river-tara-donja-dobrilovina-scepan-polje-tramos-t1-t2-y-t3-178565740",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA"
+  }
+}

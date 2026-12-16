@@ -1,0 +1,43 @@
+{
+  "id": "alaknanda-t3-lower-alaknanda",
+  "river": "Alaknanda",
+  "section": "T3 Lower Alaknanda",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": "Devprayag",
+  "basin": "Ganges",
+  "putIn": "Rampur",
+  "takeOut": "Ramkund Snan Ghat",
+  "start": [
+    30.224857,
+    78.681732
+  ],
+  "end": [
+    30.139334,
+    78.597034
+  ],
+  "km": 17,
+  "duration": "5h",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Los primeros rápidos son los mas fuertes. El primero es un cojín de unas medidas que impresionan pero con chicken line por el interioro de la curva",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMFF_Ua8bl4kQKxUegXWJMqYS0oLz49_muOw7jOa1aSU1NVCWKOZW9Au9gXtCnA6z29zezx9dqDe1uiGM-osxKLp0cVqGza7jcwGvkCKI7jH7Mi3eorHOZtRctwylnDiQX2NSuxvYRsoUvHqokpxVD8Dw=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-en-alaknanda-india",
+    "wikiloc": "https://loc.wiki/t/298060101?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "photos": "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8"
+  }
+}

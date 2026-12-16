@@ -1,0 +1,50 @@
+{
+  "id": "guil-t7-vallee-des-masques-guillestre-saint-clement",
+  "river": "Guil",
+  "section": "T7 Vallée des Masques (Guillestre - Saint Clément)",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Pont du Simoust",
+  "takeOut": "SND Kayak Shop",
+  "start": [
+    44.6716,
+    6.6452
+  ],
+  "end": [
+    44.6498,
+    6.5832
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Durance / Embrun",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
+    "min": "60",
+    "good": "95-170",
+    "max": "200",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=381#sKx---9tVPRvqREL_AVH-7Ey2OOhG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340"
+  }
+}

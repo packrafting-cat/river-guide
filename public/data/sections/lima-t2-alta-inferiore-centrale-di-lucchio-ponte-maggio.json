@@ -1,0 +1,50 @@
+{
+  "id": "lima-t2-alta-inferiore-centrale-di-lucchio-ponte-maggio",
+  "river": "Lima",
+  "section": "T2 Alta Inferiore (Centrale di Lucchio - Ponte Maggio)",
+  "country": "Italia",
+  "region": "Apenins Toscano-Emilians",
+  "area": "Luchio",
+  "basin": "Serchio",
+  "putIn": "Centrale di Lucchio",
+  "takeOut": "Ponte Maggio",
+  "start": [
+    44.039823,
+    10.725816
+  ],
+  "end": [
+    44.042768,
+    10.680448
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Un paso de III+",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Ponte di Lucchio",
+    "gaugeUrl": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004231&type=idro",
+    "min": "105",
+    "good": "120-160",
+    "max": "180",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/239216497?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
+    "rivermap": "https://rivermap.org/map/?inf=4984#qKA---XUBWA2adyXJrChJ-tZgUVMi",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/"
+  }
+}

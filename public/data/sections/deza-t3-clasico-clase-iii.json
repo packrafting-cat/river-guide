@@ -1,0 +1,52 @@
+{
+  "id": "deza-t3-clasico-clase-iii",
+  "river": "Deza",
+  "section": "T3 Clásico clase III",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Santiago de Compostela",
+  "basin": "Miño-Sil",
+  "putIn": "Ponte de Demo Monasterio de San Lourenzo de Carboeiro (s. X)",
+  "takeOut": "Praia fluvial de A Carixa",
+  "start": [
+    42.755499,
+    -8.246135
+  ],
+  "end": [
+    42.762483,
+    -8.257391
+  ],
+  "km": 2,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Paso de clase IV",
+  "description": "Bajada realizada con Luis, Ivan y Sergi hecho a primera vista en solitario sin guias",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Deza",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPdaZT3zovWIbrzsPpFgoodHPx_rUpOM_Y2Uqmk5Z6OxzdhSecDyK7_httigbhvfNJmyWJxdzSJ02pB1nTgcCnPwdX97AuX4b4QQJvjAUik1idMARvd9cLcU0zxj051iee6f86Vd0MrVNFGB2tUdUXrqw=w2123-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6697484",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-galicia-packrafting-rio-deza-tramo-clasico-de-clase-iii-del-mosteiro-de-carboeiro-a-area-r-204550986",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
+    "video": "https://youtu.be/BEWbJmfGIV0?si=kMgtqZ9yME5N5XwI",
+    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
+  }
+}

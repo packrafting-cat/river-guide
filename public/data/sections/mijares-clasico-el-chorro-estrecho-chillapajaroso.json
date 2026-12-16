@@ -1,0 +1,40 @@
+{
+  "id": "mijares-clasico-el-chorro-estrecho-chillapajaroso",
+  "river": "Mijares",
+  "section": "Clásico- El chorro - Estrecho Chillapajaroso",
+  "country": "España",
+  "region": "Castellón",
+  "area": "Montanejos",
+  "basin": "Júcar",
+  "putIn": "Parking acceso al Chorro",
+  "takeOut": "Presa de Cirat",
+  "start": [
+    40.084274,
+    -0.542714
+  ],
+  "end": null,
+  "km": 3.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "El Patriarca, y el cagarro, salto estrecho de chillapajaros",
+  "description": "Carlos nos hace un master del tramo clásico y nos explica todos los secretos y truquitos como posibles vias de salida y entrada al rio, donde hacer las mejores fotos y como no clases de packraft",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-tramo-clasico-el-chorro-al-estrecho-de-chillapajaros-180611495",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

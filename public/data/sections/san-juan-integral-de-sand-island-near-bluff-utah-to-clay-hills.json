@@ -1,0 +1,49 @@
+{
+  "id": "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills",
+  "river": "San Juan",
+  "section": "Integral de Sand Island near Bluff, Utah to Clay Hills.",
+  "country": "Estados Unidos",
+  "region": "Utah",
+  "area": "Mexican Hat",
+  "basin": "Colorado",
+  "putIn": "Sand Island Boat Lunch",
+  "takeOut": "Clay Hills Boat Ramp",
+  "start": [
+    37.26237,
+    -109.612406
+  ],
+  "end": [
+    37.294097,
+    -110.399533
+  ],
+  "km": 133,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Permisos: https://www.recreation.gov/permits/250986",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-san-juan-river-244592289",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1hMEiR0zAhsx85fSeWtRydlcZmdk0kYc",
+    "video": "https://youtu.be/ynXx30TBakw?si=VUiIsOHH_nl2UcS5"
+  }
+}

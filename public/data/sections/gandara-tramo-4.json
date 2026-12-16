@@ -1,0 +1,40 @@
+{
+  "id": "gandara-tramo-4",
+  "river": "Gándara",
+  "section": "Tramo 4",
+  "country": "España",
+  "region": "Cantabria",
+  "area": "Casatablas",
+  "basin": "Cantábrico",
+  "putIn": "Embarque Tramo 4",
+  "takeOut": "Desembarque Tramo 4",
+  "start": [
+    43.2101,
+    -3.47772
+  ],
+  "end": [
+    43.2502,
+    -3.4619
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg"
+  }
+}

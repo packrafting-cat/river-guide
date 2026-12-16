@@ -1,0 +1,361 @@
+import { CONFIG, GRADES, KINDS, gradeColor } from './config.js';
+import { loadIndex, loadSection, matches, stars, esc } from './data.js';
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+
+// ---------------------------------------------------------------- estado
+const state = {
+  q: params.get('q') || '',
+  country: params.get('pais') || '',
+  region: params.get('region') || '',
+  grades: new Set((params.get('g') || '').split(',').filter(Boolean).map(Number)),
+  kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
+  rating: Number(params.get('val') || 0),
+  blog: params.get('blog') === '1',
+  all: params.get('todos') === '1',
+  selected: params.get('t') || '',
+};
+
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (state.q) p.set('q', state.q);
+  if (state.country) p.set('pais', state.country);
+  if (state.region) p.set('region', state.region);
+  if (state.grades.size) p.set('g', [...state.grades].join(','));
+  if (state.kinds.size) p.set('tipo', [...state.kinds].join(','));
+  if (state.rating) p.set('val', state.rating);
+  if (state.blog) p.set('blog', '1');
+  if (state.all) p.set('todos', '1');
+  if (state.selected) p.set('t', state.selected);
+  const qs = p.toString();
+  history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+}
+
+// ------------------------------------------------------------------ mapa
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+});
+const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+  maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+});
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19, attribution: 'Imágenes &copy; Esri',
+});
+
+const map = L.map('map', { zoomControl: false, layers: [topo], worldCopyJump: true })
+  .setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat }, null, { position: 'topright' }).addTo(map);
+L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
+
+// Botón «mi ubicación»
+const Locate = L.Control.extend({
+  options: { position: 'bottomright' },
+  onAdd() {
+    const b = L.DomUtil.create('button', 'leaflet-bar locate-btn');
+    b.title = 'Mi ubicación'; b.setAttribute('aria-label', 'Mi ubicación');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 110 8 4 4 0 010-8zm-1-6h2v3.06A7 7 0 0118.94 11H22v2h-3.06A7 7 0 0113 18.94V22h-2v-3.06A7 7 0 015.06 13H2v-2h3.06A7 7 0 0111 5.06z"/></svg>';
+    L.DomEvent.on(b, 'click', (e) => { L.DomEvent.stop(e); map.locate({ setView: true, maxZoom: 10 }); });
+    return b;
+  },
+});
+new Locate().addTo(map);
+map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map));
+
+const cluster = L.markerClusterGroup({
+  showCoverageOnHover: false,
+  maxClusterRadius: 45,
+  disableClusteringAtZoom: 11,
+  iconCreateFunction: (c) => {
+    const n = c.getChildCount();
+    const size = n < 10 ? 32 : n < 50 ? 38 : 46;
+    return L.divIcon({ html: `<span>${n}</span>`, className: 'rg-cluster', iconSize: [size, size] });
+  },
+});
+map.addLayer(cluster);
+
+const selectionLayer = L.layerGroup().addTo(map);
+const markers = new Map();
+let all = [];
+
+function markerFor(s) {
+  const m = L.circleMarker(s.p, {
+    radius: 8, weight: 2, color: '#fff', fillColor: gradeColor(s.g1), fillOpacity: s.ok ? 0.95 : 0.55,
+    dashArray: s.ok ? null : '2 3',
+  });
+  m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}`, { direction: 'top', offset: [0, -6] });
+  m.on('click', () => select(s.id, { fly: false }));
+  return m;
+}
+
+// --------------------------------------------------------------- filtros
+function filtered() {
+  return all.filter((s) =>
+    (state.all || s.ok) &&
+    (!state.country || s.c === state.country) &&
+    (!state.region || s.rg === state.region) &&
+    (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
+    (!state.kinds.size || state.kinds.has(s.t)) &&
+    (!state.rating || (s.v || 0) >= state.rating) &&
+    (!state.blog || s.b) &&
+    matches(s, state.q));
+}
+
+function activeFilterCount() {
+  return [state.country, state.region, state.grades.size, state.kinds.size, state.rating, state.blog, state.all].filter(Boolean).length;
+}
+
+let firstRender = true;
+function render({ fit = false } = {}) {
+  const list = filtered();
+  cluster.clearLayers();
+  cluster.addLayers(list.map((s) => markers.get(s.id)));
+  $('#count').textContent = `${list.length} tramos`;
+  const n = activeFilterCount();
+  const badge = $('#filter-badge');
+  badge.hidden = !n; badge.textContent = n;
+  const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.q);
+  if (list.length && (fit || fitOnLoad)) {
+    map.fitBounds(L.latLngBounds(list.map((s) => s.p)).pad(0.15), { maxZoom: 11 });
+  }
+  firstRender = false;
+  syncUrl();
+  return list;
+}
+
+function fillSelect(sel, values, current, emptyLabel) {
+  sel.innerHTML = `<option value="">${emptyLabel}</option>` +
+    values.map(([v, n]) => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)} (${n})</option>`).join('');
+}
+
+function countBy(list, key) {
+  const m = new Map();
+  for (const s of list) if (s[key]) m.set(s[key], (m.get(s[key]) || 0) + 1);
+  return [...m].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+}
+
+function refreshSelects() {
+  const base = all.filter((s) => state.all || s.ok);
+  fillSelect($('#f-country'), countBy(base, 'c'), state.country, 'Todos');
+  fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || s.c === state.country), 'rg'), state.region, 'Todas');
+}
+
+function buildChips() {
+  $('#f-grades').innerHTML = GRADES.map((g) =>
+    `<button type="button" class="chip" data-grade="${g.id}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
+  $('#f-kinds').innerHTML = Object.entries(KINDS).map(([k, l]) =>
+    `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
+  $('#legend').innerHTML = GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('');
+}
+
+function bindFilters() {
+  $('#btn-filters').addEventListener('click', () => toggleDrawer('filters'));
+  document.querySelectorAll('[data-close]').forEach((b) =>
+    b.addEventListener('click', () => (b.dataset.close === 'detail' ? closeDetail() : toggleDrawer(b.dataset.close, false))));
+
+  $('#f-country').addEventListener('change', (e) => { state.country = e.target.value; state.region = ''; refreshSelects(); render({ fit: true }); });
+  $('#f-region').addEventListener('change', (e) => { state.region = e.target.value; render({ fit: true }); });
+  $('#f-rating').value = String(state.rating);
+  $('#f-rating').addEventListener('change', (e) => { state.rating = Number(e.target.value); render(); });
+  $('#f-blog').checked = state.blog;
+  $('#f-blog').addEventListener('change', (e) => { state.blog = e.target.checked; render(); });
+  $('#f-all').checked = state.all;
+  $('#f-all').addEventListener('change', (e) => { state.all = e.target.checked; refreshSelects(); render(); });
+
+  $('#f-grades').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-grade]'); if (!b) return;
+    const id = Number(b.dataset.grade);
+    state.grades.has(id) ? state.grades.delete(id) : state.grades.add(id);
+    b.setAttribute('aria-pressed', state.grades.has(id)); render();
+  });
+  $('#f-kinds').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-kind]'); if (!b) return;
+    const k = b.dataset.kind;
+    state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k);
+    b.setAttribute('aria-pressed', state.kinds.has(k)); render();
+  });
+  $('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, { q: '', country: '', region: '', rating: 0, blog: false, all: false });
+    state.grades.clear(); state.kinds.clear();
+    $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false;
+    buildChips(); refreshSelects(); render();
+    map.setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
+  });
+}
+
+function toggleDrawer(id, force) {
+  const el = document.getElementById(id);
+  const open = force ?? el.hidden;
+  el.hidden = !open;
+  if (id === 'filters') $('#btn-filters').setAttribute('aria-expanded', open);
+  if (open && id === 'filters' && window.innerWidth < 720) closeDetail();
+}
+
+// -------------------------------------------------------------- buscador
+function bindSearch() {
+  const input = $('#q'); const results = $('#results');
+  input.value = state.q;
+  let active = -1; let current = [];
+
+  const show = () => {
+    const q = input.value.trim();
+    if (q.length < 2) { results.hidden = true; return; }
+    current = all.filter((s) => (state.all || s.ok) && matches(s, q)).slice(0, 8);
+    active = -1;
+    results.innerHTML = current.length
+      ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${gradeColor(s.g1)}"></i><span><b>${esc(s.r)}</b> · ${esc(s.s)}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
+      : '<li class="empty">Sin resultados</li>';
+    results.hidden = false;
+  };
+  const pick = (i) => { const s = current[i]; if (!s) return; results.hidden = true; select(s.id, { fly: true }); };
+
+  let t;
+  input.addEventListener('input', () => {
+    show();
+    clearTimeout(t);
+    t = setTimeout(() => { state.q = input.value.trim(); render(); }, 250);
+  });
+  input.addEventListener('focus', show);
+  input.addEventListener('keydown', (e) => {
+    const items = results.querySelectorAll('[data-i]');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items.forEach((li, i) => li.classList.toggle('active', i === active));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (active >= 0) pick(active);
+      else { results.hidden = true; state.q = input.value.trim(); render({ fit: true }); }
+    } else if (e.key === 'Escape') results.hidden = true;
+  });
+  results.addEventListener('mousedown', (e) => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); pick(Number(li.dataset.i)); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.searchbox')) results.hidden = true; });
+}
+
+// ----------------------------------------------------------------- ficha
+const LINKS = [
+  ['blog', 'Artículo en el blog', 'primary'],
+  ['wikiloc', 'Track en Wikiloc'],
+  ['rivermap', 'Rivermap'],
+  ['eauxVives', 'Eaux-Vives'],
+  ['kayakingSpain', 'Kayaking Spain'],
+  ['topoDirk', 'Topo Dirk©'],
+  ['myMaps', 'Google My Maps'],
+  ['video', 'Vídeo'],
+  ['photos', 'Fotos'],
+];
+const KIND_LABEL = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
+
+function detailHtml(d) {
+  const nav = `https://www.google.com/maps/dir/?api=1&destination=${d.start[0]},${d.start[1]}`;
+  const navEnd = d.end ? `https://www.google.com/maps/dir/?api=1&destination=${d.end[0]},${d.end[1]}` : null;
+  const facts = [
+    d.grade && ['Dificultad', `<span class="grade" style="background:${gradeColor(d.gmax)}">${esc(d.grade)}</span>`],
+    d.km && ['Distancia', `${String(d.km).replace('.', ',')} km`],
+    d.duration && ['Duración', esc(d.duration)],
+    ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · packraft travesía' : '')],
+    d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
+    d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
+    d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
+    d.basin && ['Cuenca', esc(d.basin)],
+  ].filter(Boolean);
+  const f = d.flow;
+  const flow = f && (f.min || f.good || f.max || f.gauge) ? `
+    <section class="block"><h3>Caudal orientativo</h3>
+      <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
+      ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
+    </section>` : '';
+  const links = LINKS.filter(([k]) => d.links?.[k]).map(([k, label, cls]) =>
+    `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+
+  return `
+    ${d.image ? `<img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="hero hero-empty"></div>'}
+    <div class="detail-pad">
+      <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
+      <h2>${esc(d.river)}</h2>
+      <p class="subtitle">${esc(d.section)}</p>
+      ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
+      <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <section class="block"><h3>Embarque y desembarque</h3>
+        <p><b>Inicio:</b> ${esc(d.putIn || '—')} <a href="${nav}" target="_blank" rel="noopener" class="mini">Cómo llegar ↗</a></p>
+        <p><b>Fin:</b> ${esc(d.takeOut || '—')} ${navEnd ? `<a href="${navEnd}" target="_blank" rel="noopener" class="mini">Cómo llegar ↗</a>` : ''}</p>
+      </section>
+      ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
+      ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
+      ${flow}
+      ${links ? `<div class="links">${links}</div>` : ''}
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
+      <button class="btn-link share" data-share>Copiar enlace a este tramo</button>
+    </div>`;
+}
+
+async function select(id, { fly = true } = {}) {
+  const s = all.find((x) => x.id === id);
+  if (!s) return;
+  state.selected = id; syncUrl();
+  selectionLayer.clearLayers();
+  L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
+  if (s.e) {
+    L.polyline([s.p, s.e], { color: '#ffd400', weight: 3, dashArray: '6 6' }).addTo(selectionLayer);
+    L.circleMarker(s.e, { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
+      .bindTooltip('Fin del tramo').addTo(selectionLayer);
+  }
+  const panel = $('#detail'); const body = $('#detail-body');
+  panel.hidden = false;
+  document.body.classList.add('detail-open');
+  if (fly) {
+    // Deja libre la zona que ocupa la ficha (derecha en escritorio, abajo en móvil).
+    const mobile = window.innerWidth < 720;
+    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
+                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
+    const bounds = L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]);
+    map.flyToBounds(bounds, { ...pad, maxZoom: s.e ? 13 : 12, duration: 0.8 });
+  }
+  if (window.innerWidth < 720) toggleDrawer('filters', false);
+  body.innerHTML = '<p class="loading">Cargando…</p>';
+  try {
+    const d = await loadSection(id);
+    if (state.selected !== id) return;
+    body.innerHTML = detailHtml(d);
+    body.querySelector('[data-share]')?.addEventListener('click', async (e) => {
+      await navigator.clipboard?.writeText(location.href);
+      e.target.textContent = 'Enlace copiado ✓';
+    });
+    panel.scrollTop = 0;
+    document.title = `${d.river} · ${d.section} · The River Guide`;
+  } catch (err) {
+    body.innerHTML = `<p class="loading">No se pudo cargar la ficha (${esc(err.message)}).</p>`;
+  }
+}
+
+function closeDetail() {
+  $('#detail').hidden = true;
+  document.body.classList.remove('detail-open');
+  selectionLayer.clearLayers();
+  state.selected = ''; syncUrl();
+  document.title = 'Mapa · The River Guide by Packrafting.cat';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) closeDetail(); });
+
+// ------------------------------------------------------------------ init
+(async function init() {
+  try {
+    all = await loadIndex();
+  } catch (e) {
+    $('#count').textContent = 'Error cargando datos';
+    console.error(e);
+    return;
+  }
+  for (const s of all) markers.set(s.id, markerFor(s));
+  buildChips();
+  refreshSelects();
+  bindFilters();
+  bindSearch();
+  render();
+  if (state.selected) {
+    const s = all.find((x) => x.id === state.selected);
+    if (s && !s.ok) { state.all = true; $('#f-all').checked = true; render(); }
+    select(state.selected, { fly: true });
+  }
+})();

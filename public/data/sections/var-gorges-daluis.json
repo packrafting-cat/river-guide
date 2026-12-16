@@ -1,0 +1,43 @@
+{
+  "id": "var-gorges-daluis",
+  "river": "Var",
+  "section": "Gorges Daluis",
+  "country": "Francia",
+  "region": "Alpes Marítimos",
+  "area": "Daluis",
+  "basin": "Var",
+  "putIn": "Embarque Gorges de Daluis",
+  "takeOut": "Desembarque antes de Daluis",
+  "start": [
+    44.040243,
+    6.83763
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Zona de caos con sifones",
+  "description": "Vuelta en bici",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPyU8d3Rx1dmqoS8hLOBJxVV6_AbmMzLIsNRky0MCg_aTTCx5R6U2eiDnRBSOJ6sY8Rec6nyuBc8QQWEvB2Vv8MiuwWxxDwAjZq9rhmfJ2nzGZvs6tvHyUSNtNKHmBdN-MlIJugzfKVTAUk5uETJjpydA=w584-h1298-s-no-gm?authuser=2",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-garganta-de-daluis-var-river-packrafting-gorgas",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-var-gorges-de-daluis-178497582",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WuNtaLP9mnb9TRzSkRCcOewn0f5OLGE",
+    "rivermap": "https://rivermap.org/map/?inf=404#mKv---XpkgTp2d9x7nEW-Q6JGxdK",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/var/parcours:1030",
+    "video": "https://youtu.be/bPu31Kjof9Q?si=DPOntpfnPtDlfGWE",
+    "photos": "https://photos.app.goo.gl/gdsMhWM7B6pL4zr47"
+  }
+}

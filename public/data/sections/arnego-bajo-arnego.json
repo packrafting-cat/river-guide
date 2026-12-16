@@ -1,0 +1,52 @@
+{
+  "id": "arnego-bajo-arnego",
+  "river": "Arnego",
+  "section": "Bajo Arnego",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Galicia Costa",
+  "putIn": "Area Recreativa do río Arnego",
+  "takeOut": "Area Recreativa do río Arnego",
+  "start": [
+    42.772148,
+    -8.103845
+  ],
+  "end": [
+    42.784587,
+    -8.095643
+  ],
+  "km": 6.1,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Rápido antes del puente sifonado",
+  "description": "Bajada realizada durante el Packraft Kayak Tour Galicia 2025 con Luis, Ivan y David guiados por Fredy de Govin Kayak Galicia",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Arnego_Ulla",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM2La3yF8AMiXKzmamkv7GJb64bKEDPMAfBumLDMBrwJYg9Eui47TdqVx-Vvw5TbGOr_DMobEyNVhlB_bcngGQiB8-raA-HCNBl8UaPv1-K2mZXiZQAh6ml3MGcdINffmrlP_rbwxklkhjMRbcsP7nQlA=w1773-h997-s-no-gm?authuser=2",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-arnego-galicia#section-6702107",
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-bajo-arnego-galicia-packrafting-kayak-tour-2025-205245211",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arnego/parcours:3159",
+    "video": "https://youtu.be/O5YyTCuYktM?si=2gDYW_cWIN3H5mTa",
+    "photos": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
+  }
+}

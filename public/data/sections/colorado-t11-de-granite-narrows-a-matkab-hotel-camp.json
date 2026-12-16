@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+  "river": "Colorado",
+  "section": "T11 de Granite narrows a Matkab Hotel Camp",
+  "country": "Estados Unidos",
+  "region": "Yavapai County",
+  "area": "Middle Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "Oc's Camp",
+  "takeOut": "Matkat Hotel Camp",
+  "start": [
+    36.38853,
+    -112.513082
+  ],
+  "end": [
+    36.341393,
+    -112.681588
+  ],
+  "km": 19.14,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Granite Narrows, Deubendorff rapid (8), bedrock rapid(7)",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242883490?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1KrqCxtJKC6e3cbpdDZWBQK5Vh8RZs-8"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia-2",
+  "river": "Oulankajoki",
+  "section": "T3 Lower Part- Centro visitantes - Rusia",
+  "country": "Finlandia",
+  "region": "Oulanka NP",
+  "area": "Oulankajoki",
+  "basin": "Oulankajoki",
+  "putIn": "Oulanka Visitor Center",
+  "takeOut": "Última salida antes frontera rusa",
+  "start": [
+    66.368379,
+    29.315017
+  ],
+  "end": [
+    66.367782,
+    29.327823
+  ],
+  "km": 26,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Espectacular",
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-oulankajoki-lower-part-oulanka-np-visitors-center-isokuusikko-kiutakongas-paljakka-russ-179147140",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
+    "video": "https://hutkai.kuvat.fi/blog/110/the-river-oulankajoki-lower-part/"
+  }
+}

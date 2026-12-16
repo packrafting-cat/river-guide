@@ -1,0 +1,43 @@
+{
+  "id": "esera-integral-de-campo-a-perarrua-2",
+  "river": "Ésera",
+  "section": "Integral de Campo a Perarrua",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Valle del Ésera",
+  "basin": "Ebro",
+  "putIn": "Playa de campo",
+  "takeOut": "Puente medieval de Perarrúa",
+  "start": [
+    42.411676,
+    0.393375
+  ],
+  "end": [
+    42.382842,
+    0.412002
+  ],
+  "km": 23,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Sifones en la zona de piramides",
+  "description": null,
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-esera-integral-campo-puente-romanico-de-besians-perarvua-178021720",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "rivermap": "https://rivermap.org/map/?inf=1563",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+  }
+}

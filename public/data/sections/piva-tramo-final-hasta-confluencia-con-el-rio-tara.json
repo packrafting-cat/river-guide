@@ -1,0 +1,53 @@
+{
+  "id": "piva-tramo-final-hasta-confluencia-con-el-rio-tara",
+  "river": "Piva",
+  "section": "Tramo final hasta confluencia con el río Tara",
+  "country": "Montenegro",
+  "region": "Parque Nacional Durmitor",
+  "area": "Scepan Polje",
+  "basin": "Danubio",
+  "putIn": "Embarque",
+  "takeOut": "Confluencia con el Tara",
+  "start": [
+    43.277034,
+    18.848806
+  ],
+  "end": [
+    43.348517,
+    18.839552
+  ],
+  "km": 9.1,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Precioso cañón con un volumen sorprendete de agua cuando la presa suelta el agua suficiente. El color verde turquesa y la calidad del agua es TOP, pocos sitios en Europa se parecen al agua del Cañón del río Piva.",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Preguntar en las empresas de rafting en la confluencia con el Tara",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPqPpuY312zzKEdffohv1qoic--5pyF98-nnMOo3Ry6vDrfwtEoFf-GURzVWE3BV74_zy5v79ObX3vIv1UTVz6xIQewudNj6FNu2bpk-koQLtjspLTbLRbzHfXT5VeN6T4oQus0yiI9PZN8goq--Qov-Q=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-piva-afluente-del-tara-en-montenegro",
+    "wikiloc": "https://loc.wiki/t/265453865?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=12-c5tVPDQzl2090R5trTkZGyoPA0kjE",
+    "rivermap": "https://rivermap.org/map/?inf=1123#sKB---9xJgA1PWJzNh13U-P6JFYvE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Piva/parcours:3269",
+    "video": "https://youtu.be/3Zf_ZM7MaRg?si=0hnM2dFLswxRWCpT",
+    "photos": "https://photos.app.goo.gl/oBnsoJmUxJNDT2mWA"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "isabena-extension-del-tramo-medio",
+  "river": "Isábena",
+  "section": "Extensión del tramo medio",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Roda Isábena",
+  "basin": "Ebro",
+  "putIn": "Puente de Serraduy",
+  "takeOut": "Puente doble desvio a Guel",
+  "start": [
+    42.319455,
+    0.572808
+  ],
+  "end": [
+    42.256051,
+    0.516602
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "tara-embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto",
+  "river": "Tara",
+  "section": "Embarque rafting y compra de tiquets Durmitor NP a Radovan Luka (Hotel Porto Tara)",
+  "country": "Montenegro",
+  "region": "Parque Nacional Durmitor",
+  "area": "Tara Canyon",
+  "basin": "Tara",
+  "putIn": "Start point for Rafting",
+  "takeOut": "Hotel Porto Tara",
+  "start": [
+    43.128493,
+    19.310311
+  ],
+  "end": [
+    43.150228,
+    19.294974
+  ],
+  "km": 26,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Ningún peligro destacable",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230172264?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
+    "rivermap": "https://rivermap.org/map/?inf=1121#qKz---XEmjRsW5-gCIsiV_NMmzHDy",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642"
+  }
+}

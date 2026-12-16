@@ -1,0 +1,43 @@
+{
+  "id": "egua-ferrate-a-salto-del-cilindro",
+  "river": "Egua",
+  "section": "Ferrate a salto del Cilindro",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Puente aguas arriba de Ferrate",
+  "takeOut": "Puente del tobogán final",
+  "start": [
+    45.890921,
+    8.065169
+  ],
+  "end": [
+    45.888274,
+    8.067159
+  ],
+  "km": 1.5,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Hay que poner seguridad y hacer scouting en todos los rápidos",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-packraft-en-el-rio-egua-govin-kayak-val-sesia-tour-218227139",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1iH-tX1aQJEATQ63uYxHsO6a5TQwpIu0",
+    "rivermap": "https://rivermap.org/map/?inf=240#qKu---XhWnA9jNiV0Gt--tZhEfEK",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Egua/parcours:2053"
+  }
+}

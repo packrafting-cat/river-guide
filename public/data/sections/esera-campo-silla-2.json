@@ -1,0 +1,48 @@
+{
+  "id": "esera-campo-silla-2",
+  "river": "Ésera",
+  "section": "Campo-Silla",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Campo",
+  "basin": "Ebro",
+  "putIn": "Playa de Campo",
+  "takeOut": "Parking de la Silla",
+  "start": [
+    42.411676,
+    0.393375
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Recomendable un packraft aguas bravas o andar vacaiando el kayak después de cada ola",
+  "year": 2025,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15-35",
+    "max": "50",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-playa-de-campo-la-silla-121576342",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra"
+  }
+}

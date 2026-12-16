@@ -1,0 +1,50 @@
+{
+  "id": "neretva-t1-upper-neretva-glavaticevo",
+  "river": "Neretva",
+  "section": "T1 Upper Neretva Glavatičevo",
+  "country": "Bosnia y Herzegovina",
+  "region": "Herzegovina",
+  "area": "Glavatičevo",
+  "basin": "Neretva",
+  "putIn": "Embarque White water Bosnia",
+  "takeOut": "Embarque raftings",
+  "start": [
+    43.481486,
+    18.300711
+  ],
+  "end": [
+    43.534429,
+    18.068191
+  ],
+  "km": 27,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Posibles strainers como arboles en los rápidos",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Hidrološka postaja Mostar",
+    "gaugeUrl": "https://avpjm.jadran.ba/vodomjerne_stanice/1/Mostar",
+    "min": "150",
+    "good": "200-450",
+    "max": "600",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/236297176?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
+    "rivermap": "https://rivermap.org/map/?inf=5175#qKB---XUHUA1X9NHNeRRv-P6JAnbK",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651"
+  }
+}

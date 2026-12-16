@@ -1,0 +1,43 @@
+{
+  "id": "gudbrandsdalslagen-hunderfossen-section-lillehammer",
+  "river": "Gudbrandsdalslågen",
+  "section": "Hunderfossen section. Lillehammer",
+  "country": "Noruega",
+  "region": "Cerca parque atracciones",
+  "area": "Lillehammer",
+  "basin": "Gudbrandsdalslågen",
+  "putIn": "Punto embarque tras cruzar des del parking por una via de tren con paso de viandantes",
+  "takeOut": "Punto de salida después puente",
+  "start": [
+    61.215391,
+    10.438072
+  ],
+  "end": [
+    61.219684,
+    10.439708
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Algunos rápidos con mucho volument me recuerdan a la Rabioux",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-noruega-lillehammer-river-losna-seccion-hunderfossen",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-noruega-rio-losna-hunderfossen-section-near-lilehammer-180781263",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1iqWVHlUDmdTk4P_2ZwpGYLLxup3fKIo",
+    "photos": "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8"
+  }
+}

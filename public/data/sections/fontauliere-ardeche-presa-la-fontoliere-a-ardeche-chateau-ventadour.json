@@ -1,0 +1,48 @@
+{
+  "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+  "river": "Fontaulière + Ardèche",
+  "section": "Presa La Fontolière a Ardeche Chateau Ventadour",
+  "country": "Francia",
+  "region": "Afluente Ardecheº",
+  "area": "Fontosliere",
+  "basin": "Fontoseliere-Ardeche Fontaulière",
+  "putIn": "Salida después de la Presa",
+  "takeOut": "Pont de Labeaume sur l'Ardèche",
+  "start": [
+    44.689783,
+    4.272757
+  ],
+  "end": null,
+  "km": 5,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 5,
+  "ratingScenery": 2,
+  "highlights": "Parque aquatico natural de saltos",
+  "description": "Creo que solo se puede realizar este dia del meeting",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "18-25",
+    "max": "30",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-a-la-fontolire-afluente-del-ardeche-encuentro-de-kayak-la-fontosliere-ackra-canoe-kayak-club",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-fontoliere-kayak-meeting-meyras-pont-de-labeaume-177949773",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1qxj7lAeW2k10AlV5DOCl3u264hqKhbg",
+    "rivermap": "https://rivermap.org/map/?inf=1008#lat=44.67865&lng=4.28308&styled=1&zoom=15.26854&topic=water",
+    "photos": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
+  }
+}

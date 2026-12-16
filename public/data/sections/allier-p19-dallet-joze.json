@@ -1,0 +1,50 @@
+{
+  "id": "allier-p19-dallet-joze",
+  "river": "Allier",
+  "section": "P19 – Dallet – Joze",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Puy-de-Dôme",
+  "basin": "Loire",
+  "putIn": "Vieux pont de Dallet – referencia; acceso pendiente",
+  "takeOut": "Pont de Joze – referencia; salida pendiente",
+  "start": [
+    45.772881,
+    3.237809
+  ],
+  "end": [
+    45.862636,
+    3.306245
+  ],
+  "km": 15,
+  "duration": "2–3 h (EVO)",
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Umbral Les Madeleines, olas de Pont-du-Château y Joze; riesgo de árboles y recirculaciones.",
+  "description": "Umbral Les Madeleines, olas de Pont-du-Château y Joze; riesgo de árboles y recirculaciones.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Pont-du-Château (solo altura)",
+    "gaugeUrl": "https://www.riverapp.net/fr/station/52a0ca02e4b03f58295e736e",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p19-dallet-joze-mapa-de-referencia-299648592",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "photos": "https://photos.app.goo.gl/gD8KSMbLwRXgURTP9"
+  }
+}

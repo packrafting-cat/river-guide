@@ -1,0 +1,49 @@
+{
+  "id": "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey",
+  "river": "Aveyron",
+  "section": "Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Sant Antonin",
+  "basin": "Aveyron",
+  "putIn": "Parque de San Antonin",
+  "takeOut": "Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
+  "start": [
+    44.151538,
+    1.749464
+  ],
+  "end": null,
+  "km": 16,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Hay toboganes en las presas",
+  "description": "Bikerafting",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "30-60",
+    "max": "80",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMThXWhrerndAW_Yhm5cvkjp5ZpjcI0B7c0mBEwbpTkR_gOhl2p4YlzKPJbjcMJVbw2YlKKdTuPf6UglWDRoTG0aEhsMlV2d0le2NBdRsjFYzorCxdkDPHgeg3sZr_8jYAyTCHQMyzf067JfLzWUMRrmg=w2560-h1180-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-aveyron-de-sant-antonin-a-penne-por-las-gorges-de-laveyron",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-packrafting-riu-aveyron-saint-antonin-brouzes-no-name-121633528",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
+    "rivermap": "https://rivermap.org/map/?inf=1370#mKv---XERrRuhEhfEsBa-R6JFGW5",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1",
+    "photos": "https://photos.app.goo.gl/Lfz2PgWqYdn1ot1B8"
+  }
+}

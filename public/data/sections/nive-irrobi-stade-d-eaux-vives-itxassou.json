@@ -1,0 +1,51 @@
+{
+  "id": "nive-irrobi-stade-d-eaux-vives-itxassou",
+  "river": "Nive/Irrobi",
+  "section": "Stade d'Eaux Vives Itxassou",
+  "country": "Francia",
+  "region": "Pais Vasco Frances",
+  "area": "Nive",
+  "basin": "Nive/Irrobi",
+  "putIn": "Estade Eaux Vives Itxassou",
+  "takeOut": "Estade Eaux Vives Itxassou",
+  "start": [
+    43.329845,
+    -1.406347
+  ],
+  "end": [
+    43.323603,
+    -1.400124
+  ],
+  "km": 0.3,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": "Campo Eslálom",
+  "description": "Corto carto slalom",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "50-150",
+    "max": "150",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-campo-slalom-ditxassou-itsasu-180823403",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",
+    "rivermap": "https://rivermap.org/map/?inf=5041#mKx---XUDIA1OUWHvsT-p7_y6r3ma",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
+    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw"
+  }
+}

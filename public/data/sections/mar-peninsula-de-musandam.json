@@ -1,0 +1,37 @@
+{
+  "id": "mar-peninsula-de-musandam",
+  "river": "Mar",
+  "section": "Península de Musandam",
+  "country": "Omán",
+  "region": "Musandam",
+  "area": "Khasab",
+  "basin": null,
+  "putIn": "Puerto de Khasab",
+  "takeOut": "Two Seas View",
+  "start": [
+    26.183936,
+    56.247007
+  ],
+  "end": null,
+  "km": 57,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 5,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Los fiordos de Arabia",
+  "description": "Aguas muy tranquilas perfectas para hacer kayak",
+  "year": 2019,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-oman-2019-57246211"
+  }
+}

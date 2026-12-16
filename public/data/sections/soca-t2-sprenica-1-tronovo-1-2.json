@@ -1,0 +1,50 @@
+{
+  "id": "soca-t2-sprenica-1-tronovo-1-2",
+  "river": "Soča",
+  "section": "T2 Sprenica 1 - Tronovo 1",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Sprenica",
+  "basin": "Soča",
+  "putIn": "Parking Sprenica 1",
+  "takeOut": "Tronovo 1",
+  "start": [
+    46.291327,
+    13.4994
+  ],
+  "end": [
+    46.285249,
+    13.548133
+  ],
+  "km": 6,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": {
+    "gauge": "Log Čezsoški",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+    "min": "7",
+    "good": "20-70",
+    "max": "150",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-sprenica-1-tronovo1-180206198",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWM6YmC5EMV7Ey8mC7a",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499"
+  }
+}

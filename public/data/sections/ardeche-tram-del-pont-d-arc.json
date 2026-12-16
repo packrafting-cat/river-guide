@@ -1,0 +1,48 @@
+{
+  "id": "ardeche-tram-del-pont-d-arc",
+  "river": "Ardèche",
+  "section": "Tram del Pont d'Arc",
+  "country": "Francia",
+  "region": "Ardeche",
+  "area": "Gorgas Ardeche",
+  "basin": "Ardèche",
+  "putIn": "Embarcadere Public Vallon",
+  "takeOut": "Playa de Sauze",
+  "start": [
+    44.397074,
+    4.387427
+  ],
+  "end": null,
+  "km": 6,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 5,
+  "highlights": "Gorges de l'Ardeche,a parece el nombre de todos los rápidos en Google Maps",
+  "description": "Combinació 2 cotxes",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "33-105",
+    "max": "150",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-ardeche-integral-vallon-pont-darc-aigueze-177910642",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10cu-K1CKUx1nu9Dwvd8vgPuwhM9Bkz8",
+    "rivermap": "https://rivermap.org/map/?inf=795#mKw---XxgZwPjJEl5J_uF19XZmUY",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse",
+    "video": "https://youtube.com/shorts/DXgQcDbyJOg?si=iWCPvYuWjD39WSXE"
+  }
+}

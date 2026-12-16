@@ -1,0 +1,42 @@
+{
+  "id": "vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje",
+  "river": "Vjosa",
+  "section": "T5 Campamento de Maserak a campamento cerca del Delta en Dellinje",
+  "country": "Albania",
+  "region": "Sud de Albania",
+  "area": "Delta de Vjosa",
+  "basin": "Vjosa",
+  "putIn": "Campamento T4",
+  "takeOut": "Campamento T5",
+  "start": [
+    40.559335,
+    19.577146
+  ],
+  "end": [
+    40.656764,
+    19.378419
+  ],
+  "km": 35,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/t5-vjosa-packraft-tour-2025-mesaraku-dellinje-237206297",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

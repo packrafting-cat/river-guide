@@ -1,0 +1,45 @@
+{
+  "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
+  "river": "Sava",
+  "section": "Camp Eslalom de Lbjiana. Tacen Whitewater Course",
+  "country": "Eslovenia",
+  "region": "Alpes Julianos",
+  "area": "Valle del Soča",
+  "basin": "Soča",
+  "putIn": "Tacen Whitewater Course",
+  "takeOut": "Tacen Whitewater Course",
+  "start": [
+    46.115746,
+    14.456349
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 2,
+  "ratingWW": 5,
+  "ratingScenery": 2,
+  "highlights": "Solo funciona en horas programadas, con diferentes niveles de agua según quin entrene si los mayores o los más pequeños",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "50-95",
+    "max": "120",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230215652?wa=sc",
+    "rivermap": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
+  }
+}

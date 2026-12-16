@@ -1,0 +1,51 @@
+{
+  "id": "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+  "river": "Nive/Irrobi",
+  "section": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
+  "country": "Francia",
+  "region": "Pais Vasco Frances",
+  "area": "Nive",
+  "basin": "Nive/Irrobi",
+  "putIn": "Saint-Jean-Pied-De-Port",
+  "takeOut": "Packrafting Rio Nive (Errobi) - Ascarat - Paso de Roland - Campo Slalom",
+  "start": [
+    43.163141,
+    -1.23811
+  ],
+  "end": [
+    43.314177,
+    -1.400383
+  ],
+  "km": 13,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": "Paso de Roland",
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "50-150",
+    "max": "450",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-ascarat-paso-de-roland-campo-slalom-178909867",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",
+    "rivermap": "https://rivermap.org/map/?inf=5037#mKx---XUDAA1OUWHvsT-p7_y6r3ma",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
+    "video": "https://www.youtube.com/watch?v=gKp2osaTzfw"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+  "river": "Colorado",
+  "section": "T10 Grand Canyon de Blacktail camp a Deer Creek",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Middle Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "Blacktail Camp",
+  "takeOut": "Oc's Camp",
+  "start": [
+    36.24012,
+    -112.47158
+  ],
+  "end": [
+    36.38853,
+    -112.513082
+  ],
+  "km": 26.7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Deer Creek Falls, Deubendorff rapid (8), Bedrock rapid(7)",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242878123?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1US26HERlBDt3vKuxWKN_FbDKHvVSbxc"
+  }
+}

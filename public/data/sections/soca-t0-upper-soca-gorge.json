@@ -1,0 +1,53 @@
+{
+  "id": "soca-t0-upper-soca-gorge",
+  "river": "Soča",
+  "section": "T0 Upper Soca Gorge",
+  "country": "Eslovenia",
+  "region": "Alpes Julianos",
+  "area": "Triglav National Park",
+  "basin": "Soča",
+  "putIn": "Parking inicio Upper Soca",
+  "takeOut": "Camping Liza",
+  "start": [
+    46.334412,
+    13.645188
+  ],
+  "end": [
+    46.333117,
+    13.592458
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Entrada Gorga del Soca y primeros rápidos del puente",
+  "description": "De Lepena (cerca Velika Korita) a la confluencia con el río Koritnica (camping Liza). Clase III-IV",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Kršovec",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+    "min": "10",
+    "good": "14-24",
+    "max": "30",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w574-h1021-s-no?authuser=2",
+  "imageAlt": "Sergi luchando en la entrada al Soca Forge",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-soca-eslovenia-upper-soca-lepena-velika-korita-a-confluencia-koritnica-camping-liza",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-europe-meetup-2023-upper-soca-tramo-camping-y-ramo-senzilla-hasta-tienda-kayak-178502986",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584",
+    "video": "https://www.youtube.com/watch?v=iznrWS8YsVY",
+    "photos": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
+  }
+}

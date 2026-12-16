@@ -1,0 +1,37 @@
+{
+  "id": "sor-t0-rego-de-santar",
+  "river": "Sor",
+  "section": "T0 Rego de Santar",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Coruña/Lugo",
+  "basin": "Cantábrico",
+  "putIn": null,
+  "takeOut": "Vado empedrado de Rodas",
+  "start": [
+    43.53,
+    -7.702
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY"
+  }
+}

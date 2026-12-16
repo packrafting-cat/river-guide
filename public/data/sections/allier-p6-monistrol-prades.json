@@ -1,0 +1,50 @@
+{
+  "id": "allier-p6-monistrol-prades",
+  "river": "Allier",
+  "section": "P6 – Monistrol – Prades",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire",
+  "basin": "Loire",
+  "putIn": "Monistrol-d’Allier",
+  "takeOut": "Prades – playa izquierda antes puente D48 (guía)",
+  "start": [
+    44.9691,
+    3.6441
+  ],
+  "end": [
+    45.029086,
+    3.595445
+  ],
+  "km": 12,
+  "duration": "3 h (EVO)",
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
+  "description": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Prades [Pont amont Seuges]",
+    "gaugeUrl": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
+    "min": "6",
+    "good": "10–30",
+    "max": "100",
+    "units": "m³/s"
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p6-monistrol-prades-mapa-de-referencia-299648384",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "rivermap": "https://rivermap.org/map/?inf=706",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

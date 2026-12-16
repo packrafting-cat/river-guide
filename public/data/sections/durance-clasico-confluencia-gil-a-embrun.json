@@ -1,0 +1,50 @@
+{
+  "id": "durance-clasico-confluencia-gil-a-embrun",
+  "river": "Durance",
+  "section": "Clásico Confluencia Gil a Embrun",
+  "country": "Francia",
+  "region": "Hautes-Alpes",
+  "area": "Embrun",
+  "basin": "Durance",
+  "putIn": "Confluencia Durance y río Guil",
+  "takeOut": "Embrun - Pont de la Route de Saint-André",
+  "start": [
+    44.670429,
+    6.604572
+  ],
+  "end": null,
+  "km": 39,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Rápido de la Rabioux",
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Embrun [La Clapière] (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
+    "min": "22",
+    "good": "70-210",
+    "max": "300",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w584-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-durance-riviere-gil-a-embrun-rabioux",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-durance-river-combinacion-un-coche-y-tren-tramo-de-afluente-del-gil-a-puente-mas-cercano-e-178393214",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=371#mKv---Xo6MTuRvCx5Yji-Q6JAVzi",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+    "photos": "https://photos.app.goo.gl/qscj81D6QhefgZcR8"
+  }
+}

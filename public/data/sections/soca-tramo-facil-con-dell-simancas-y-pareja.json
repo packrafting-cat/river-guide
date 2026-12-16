@@ -1,0 +1,50 @@
+{
+  "id": "soca-tramo-facil-con-dell-simancas-y-pareja",
+  "river": "Soča",
+  "section": "Tramo facil con Dell Simancas y pareja",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Soča",
+  "basin": "Soča",
+  "putIn": "Cezsoca Bridge",
+  "takeOut": "Parking Sprenica 1",
+  "start": [
+    46.332454,
+    13.575099
+  ],
+  "end": [
+    46.323741,
+    13.552943
+  ],
+  "km": 12,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Gorgas del Koritnica y rápidos del camping Liza",
+  "description": "Tramo muy tranquilo, aguas cristalinas, paisaje precioso",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Kršovec",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+    "min": "5",
+    "good": "18-65",
+    "max": "100",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-soca-camping-liza-kal-koritnica-srpenica-1-179977599",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWOBCmC8sqp7_y3xGga",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496"
+  }
+}

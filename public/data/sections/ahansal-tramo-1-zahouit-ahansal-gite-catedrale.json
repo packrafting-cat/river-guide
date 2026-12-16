@@ -1,0 +1,38 @@
+{
+  "id": "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
+  "river": "Ahansal",
+  "section": "Tramo 1 - Zahouit Ahansal - Gite Catedrale",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": null,
+  "basin": "Ahansal",
+  "putIn": "Parking inicio Gorgas",
+  "takeOut": "Gîte D'étape La Cathédrale",
+  "start": [
+    31.923647,
+    -6.096811
+  ],
+  "end": null,
+  "km": 13,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Taxi de Abdhoo al principi de las gorgas Ahansal",
+  "year": 2024,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-entrada-gorges-ahansal-tramo-0-hasta-la-catedral-178622432",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal"
+  }
+}

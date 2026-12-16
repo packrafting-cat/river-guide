@@ -1,0 +1,42 @@
+{
+  "id": "mreznica-lower-mrzenica",
+  "river": "Mrežnica",
+  "section": "Lower Mrzenica",
+  "country": "Croacia",
+  "region": "Mrežnica",
+  "area": "Mrežnica",
+  "basin": "Mrežnica",
+  "putIn": "Puente embarque inicial. Zona de festivales de verano",
+  "takeOut": "Playa cerca del Puente del desembarque en Keići",
+  "start": [
+    45.195515,
+    15.431171
+  ],
+  "end": [
+    45.260237,
+    15.414839
+  ],
+  "km": 22,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Dificultad pongo IV por que hay cascadas de este nivel de dificultad. Pero el río a parte de las cascadas no tiene ni un solo rápido ni de clase I, aguasta tranquilas 100x100",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/lower-mrzenica-standard-section-packraft-en-croacia-de-roknici-a-keici-clase-i-multiples-cascada-de-229990248",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1i2zpESyHZMczGxa9LTfdxFf7jHrjBg4",
+    "rivermap": "https://rivermap.org/map/?inf=1499"
+  }
+}

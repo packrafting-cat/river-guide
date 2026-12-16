@@ -1,0 +1,43 @@
+{
+  "id": "khobistskali-t2-lower-2",
+  "river": "Khobistskali",
+  "section": "T2 Lower",
+  "country": "Georgia",
+  "region": "Mukhuri / Chkhorotsqu",
+  "area": "Samegrelo-Zemo Svaneti",
+  "basin": "Khobistskali",
+  "putIn": "Embarque Gvalashara Canyon",
+  "takeOut": "Puente Mukhuri",
+  "start": [
+    42.654589,
+    42.233425
+  ],
+  "end": [
+    42.636698,
+    42.1758
+  ],
+  "km": 7.2,
+  "duration": "2h",
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-khobistskali-georgia-packraft-tour-2026-packraftariada",
+    "wikiloc": "https://loc.wiki/t/294656910?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1TGbkj9J4lS3Eu4EfVNXRycmS7MWWQLI",
+    "photos": "https://photos.app.goo.gl/15mtXvkfu1bcn5nM6"
+  }
+}

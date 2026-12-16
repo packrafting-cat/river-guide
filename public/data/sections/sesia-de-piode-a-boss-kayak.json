@@ -1,0 +1,47 @@
+{
+  "id": "sesia-de-piode-a-boss-kayak",
+  "river": "Sesia",
+  "section": "De Piode a Boss Kayak",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Piode",
+  "takeOut": "Puente de Scopa",
+  "start": [
+    45.771068,
+    8.050951
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Rápido de XXX",
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "Campertogno",
+    "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "min": "35cm",
+    "good": "65-90cm",
+    "max": "110cm",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230235687?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
+    "rivermap": "https://rivermap.org/map/?inf=3305#qKy---XNoK2RQl7I-2PI-0pmDtgpG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848"
+  }
+}

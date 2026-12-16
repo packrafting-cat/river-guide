@@ -1,0 +1,47 @@
+{
+  "id": "etive-t1-upper",
+  "river": "Etive",
+  "section": "T1 Upper",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Glencoe",
+  "basin": "Etive",
+  "putIn": "Puente KingHouse Hotel",
+  "takeOut": "Take out",
+  "start": [
+    56.651519,
+    -4.840502
+  ],
+  "end": null,
+  "km": 5.5,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Hay un rápido de clase V+ que hay que portear",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Linne nam Beathach at Victoria Bridge",
+    "gaugeUrl": "https://waterlevels.sepa.org.uk/Station/133131",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11K8Qz2qfKERUYYAEvt3hbKXgu9McmUY",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/etive",
+    "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
+  }
+}

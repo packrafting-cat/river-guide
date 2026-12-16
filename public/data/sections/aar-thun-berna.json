@@ -1,0 +1,45 @@
+{
+  "id": "aar-thun-berna",
+  "river": "Aar",
+  "section": "Thun - Berna",
+  "country": "Suiza",
+  "region": "Berna",
+  "area": "Thun",
+  "basin": "Aar",
+  "putIn": "Thun",
+  "takeOut": "Berna",
+  "start": [
+    46.757987,
+    7.627988
+  ],
+  "end": null,
+  "km": 58,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Los suizos son la ostia",
+  "description": "Bikerafting. El complemento perfecto es visitar despues las gorgas dee Aar",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": "130-240",
+    "max": "280",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/bikerafting-amb-packraft-thun-bern-i-tornada-per-la-via-verda-121122437",
+    "rivermap": "https://rivermap.org/map/?inf=20#mKr---WUHRzcpBf_414V7EyZypEa"
+  }
+}

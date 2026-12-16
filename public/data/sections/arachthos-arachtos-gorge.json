@@ -1,0 +1,50 @@
+{
+  "id": "arachthos-arachtos-gorge",
+  "river": "Arachthos",
+  "section": "Arachtos Gorge",
+  "country": "Grecia",
+  "region": "Tzourmerka NP",
+  "area": "Plaka",
+  "basin": "Arachthos",
+  "putIn": "Politsa ancient stone bridge",
+  "takeOut": "Via Natura Rafting Kayak Camping",
+  "start": [
+    39.511978,
+    21.006879
+  ],
+  "end": null,
+  "km": 9,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Precioso cañon, con muchos saltos de agua y xorros de agua saliendo directamente de agujeros en la roca",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "Gef_Politsas Station - Arachthos river",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/politsa/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w2065-h928-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-arachtos-potamos-grecia-epirus",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-arachthos-river-and-gorges-politsa-katarraktes-kliphkes-plaka-bridge-frasta-178583653",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
+    "rivermap": "https://rivermap.org/map/?inf=607#mKw---XwxZww9uEm7eygx09XM0nE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos/description",
+    "video": "https://www.youtube.com/watch?v=qCN3RJWxfDc",
+    "photos": "https://photos.app.goo.gl/CY9crMMRBeLahvzf7"
+  }
+}

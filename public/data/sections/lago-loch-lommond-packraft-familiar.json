@@ -1,0 +1,37 @@
+{
+  "id": "lago-loch-lommond-packraft-familiar",
+  "river": "Lago",
+  "section": "Loch Lommond packraft familiar",
+  "country": "Escocia",
+  "region": "Glasgow",
+  "area": "Ben Lomond",
+  "basin": null,
+  "putIn": "Rowardennan",
+  "takeOut": "Rowardennan",
+  "start": [
+    56.157413,
+    -4.643865
+  ],
+  "end": null,
+  "km": 3,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "lake",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Pacraft En familia con los niños",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-aigues-tranquiles-loch-lomond-en-familia-rowardennan-179281983"
+  }
+}

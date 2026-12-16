@@ -1,0 +1,44 @@
+{
+  "id": "koritnica-t1-fort-kluze-to-soca-2",
+  "river": "Koritnica",
+  "section": "T1 Fort Kluze to Soca",
+  "country": "Eslovenia",
+  "region": "Alpes Julianos",
+  "area": "Triglav National Park",
+  "basin": "Soča",
+  "putIn": "Parking Koritnica",
+  "takeOut": "Camping Liza",
+  "start": [
+    46.164619,
+    13.873943
+  ],
+  "end": [
+    46.332454,
+    13.575099
+  ],
+  "km": 5.25,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Gorga del Koritnica y tramo final al lado del camping",
+  "description": "No hay medidor ni Gauge y suele ser el primer tramo en quedar-se seco. Lo bueno és que con el packraft és más possible poder disfrutrar de este rio",
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-koritnica-afluente-del-soca-178505718",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=561#mKx---XwmtwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
+    "video": "https://www.youtube.com/@Packraftexplorers/search?query=soca"
+  }
+}

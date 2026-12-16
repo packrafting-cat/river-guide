@@ -1,0 +1,39 @@
+{
+  "id": "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas",
+  "river": "Cinqueta",
+  "section": "T1 Gargantas de Chisten las 3 Gorgas rojas",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "putIn": "Puente de Vicien",
+  "takeOut": null,
+  "start": [
+    42.639235,
+    0.344319
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
+    "rivermap": "https://rivermap.org/map/?inf=5047",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:861"
+  }
+}

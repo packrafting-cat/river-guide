@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+  "river": "Colorado",
+  "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "Bass Camp",
+  "takeOut": "Blacktail Camp",
+  "start": [
+    36.237982,
+    -112.345636
+  ],
+  "end": [
+    36.24012,
+    -112.47158
+  ],
+  "km": 18.65,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Elves Chasm, Waltenberh rapid (6)",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242871894?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1O4lhZxcLusgiMEM8C4mGlDwtiCE9tjc"
+  }
+}

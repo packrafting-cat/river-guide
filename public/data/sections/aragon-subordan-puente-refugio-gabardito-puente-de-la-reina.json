@@ -1,0 +1,51 @@
+{
+  "id": "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina",
+  "river": "Aragón Subordán",
+  "section": "Puente refugio Gabardito - Puente de la Reina",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Hecho",
+  "basin": "Ebro",
+  "putIn": "Puente de Santa Ana hacia el refugio de Gabarito",
+  "takeOut": "Puente de la Reina",
+  "start": [
+    42.793114,
+    -0.73436
+  ],
+  "end": [
+    42.558684,
+    -0.78716
+  ],
+  "km": 34,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "A061 Javierregay",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A061-javierregay",
+    "min": "15",
+    "good": "30-60",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-rio-subordan-de-puente-de-gabarito-a-puente-la-reina-de-jaca-202316631",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VZR8lgP3WyuMuJwY4XCHEqiRt1eqK8I",
+    "rivermap": "https://rivermap.org/map/?inf=1565#qKu---XFdPRruDhLgpRl-tZgOUBm",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Aragon_Subordan/parcours:3176",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "soca-t6-kobarid-tolmin",
+  "river": "Soča",
+  "section": "T6 Kobarid - Tolmin",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Kobarid",
+  "basin": "Soča",
+  "putIn": "Parking",
+  "takeOut": "Parking bar Vanja",
+  "start": [
+    46.243794,
+    13.591012
+  ],
+  "end": [
+    46.182613,
+    13.720278
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Níngún peligro destacable. Disfruta del paisaje.",
+  "description": "Zona de aguia tranquilas diria que no hay ni rápidos de clase II",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-soca-packraft-calma-chicha-de-kobarid-a-tolmin",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-kobarid-tolmin-180821724",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=571",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca"
+  }
+}

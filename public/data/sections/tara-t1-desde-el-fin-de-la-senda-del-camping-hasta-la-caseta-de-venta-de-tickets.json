@@ -1,0 +1,42 @@
+{
+  "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
+  "river": "Tara",
+  "section": "T1. Desde el fin de la senda del camping hasta la caseta de venta de tickets del Parque Nacional.",
+  "country": "Montenegro",
+  "region": "Parque Nacional Durmitor",
+  "area": "Tara",
+  "basin": "Tara",
+  "putIn": "Guesthouse Kapija Kanjona",
+  "takeOut": "Casa tiquets Parque nacional",
+  "start": [
+    43.051835,
+    19.385913
+  ],
+  "end": [
+    43.12868,
+    19.31036
+  ],
+  "km": 20,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "https://lavidaessilbar.blogspot.com/2024/07/packraft-en-el-rio-tara-montenegro.html",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-river-tara-donja-dobrilovina-scepan-polje-tramos-t1-t2-y-t3-178565740",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA"
+  }
+}

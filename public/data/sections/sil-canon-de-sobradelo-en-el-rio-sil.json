@@ -1,0 +1,48 @@
+{
+  "id": "sil-canon-de-sobradelo-en-el-rio-sil",
+  "river": "Sil",
+  "section": "Cañón de Sobradelo en el río Sil",
+  "country": "España",
+  "region": "Galicia",
+  "area": "O Barco de Valdeorras. Sobradelo",
+  "basin": "Miño-Sil",
+  "putIn": "Pie presa Encoro Pumares",
+  "takeOut": "Piscinas fluviales del río Sil en Sobradelo",
+  "start": [
+    42.403734,
+    -6.860904
+  ],
+  "end": [
+    42.414569,
+    -6.908997
+  ],
+  "km": 4.9,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Canón de Sobradelo (III+)",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "A030 Sil en O Barco de Valdeorras",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259370597?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zoy2XUzwOVvMSePQRhKmFC3Dgrn-6gw"
+  }
+}

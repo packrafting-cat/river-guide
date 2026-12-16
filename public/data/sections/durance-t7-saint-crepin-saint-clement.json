@@ -1,0 +1,50 @@
+{
+  "id": "durance-t7-saint-crepin-saint-clement",
+  "river": "Durance",
+  "section": "T7 Saint Crépin - Saint Clément",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Saint Clément",
+  "basin": "Ródano",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.705048,
+    6.600868
+  ],
+  "end": [
+    44.652409,
+    6.586032
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Embrun [La Clapière] (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=781#sKy---9vW12QR0NI-iSSF0FmAyE1W",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316"
+  }
+}

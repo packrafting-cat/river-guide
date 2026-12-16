@@ -1,0 +1,37 @@
+{
+  "id": "mar-ampolla-far-del-fangar-mejilloneras-badia",
+  "river": "Mar",
+  "section": "Ampolla - Far del fangar - Mejilloneras badia",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "L'Ampolla",
+  "basin": null,
+  "putIn": "Lo Goleró",
+  "takeOut": "Far del fangar",
+  "start": [
+    40.792047,
+    0.703401
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Musceleres, restaurante flotante y faro y dunas punta del Fangar",
+  "description": "Hicimos un descanso y comimos en el xiringuito situado en una mejillonera enmedio de ka badia del FAngar",
+  "year": 2021,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayaking-a-la-bahia-del-angar-far-del-fangar-des-de-lampolla-182484614"
+  }
+}

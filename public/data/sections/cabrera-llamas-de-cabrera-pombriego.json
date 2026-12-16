@@ -1,0 +1,51 @@
+{
+  "id": "cabrera-llamas-de-cabrera-pombriego",
+  "river": "Cabrera",
+  "section": "Llamas de Cabrera-Pombriego",
+  "country": "España",
+  "region": "León",
+  "area": "Cabrera",
+  "basin": "Miño-Sil",
+  "putIn": "Parking inicio Cabrera",
+  "takeOut": "Salida río Cabrera",
+  "start": [
+    42.40172,
+    -6.639864
+  ],
+  "end": [
+    42.416628,
+    -6.694933
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Los pro hichieron tramo superior luego de nosotros",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A029/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-cabrera",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraf-galicia-rio-cabrera-llamas-de-cabrera-pombriego-163975303",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/8aBUR887hQz2zbjz5"
+  }
+}

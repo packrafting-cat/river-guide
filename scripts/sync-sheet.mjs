@@ -1,0 +1,343 @@
+#!/usr/bin/env node
+/**
+ * The River Guide by Packrafting.cat — sincronización hoja de cálculo → JSON estático.
+ *
+ * Lee la pestaña «Rutas» de la hoja central y genera, dentro de public/data/:
+ *   - index.json            → datos ligeros de TODOS los tramos (mapa, filtros, buscador)
+ *   - sections/<id>.json    → ficha completa de cada tramo (se carga al abrirlo)
+ *   - meta.json             → fecha de generación, recuentos y huella de cada ficha
+ *
+ * Solo se reescriben los ficheros cuyo contenido ha cambiado, y se borran las fichas
+ * de tramos que ya no existen. Así cada commit contiene únicamente lo nuevo o modificado.
+ *
+ * IMPORTANTE (privacidad): solo pasan a la web los campos de la lista blanca de
+ * buildSection(). Columnas como Persona, Compañeros, Notas, contactos, etc. nunca
+ * salen de la hoja.
+ *
+ * Uso:
+ *   node scripts/sync-sheet.mjs                       # lee la hoja con la API de Google
+ *   node scripts/sync-sheet.mjs --csv ruta/Rutas.csv  # lee un CSV exportado (desarrollo)
+ *   node scripts/sync-sheet.mjs --force               # ignora la comprobación de cambios
+ *
+ * Variables de entorno (modo API):
+ *   GOOGLE_SERVICE_ACCOUNT_JSON  JSON de la clave de la cuenta de servicio (con acceso de lectura a la hoja)
+ *   SHEET_ID                     ID de la hoja (por defecto, la hoja de rutas de Packrafting.cat)
+ *   SHEET_RANGE                  Rango a leer (por defecto «Rutas»)
+ */
+import { createSign, createHash } from 'node:crypto';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'public', 'data');
+const SECTIONS = path.join(OUT, 'sections');
+
+const SHEET_ID = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
+const SHEET_RANGE = process.env.SHEET_RANGE || 'Rutas';
+
+const args = process.argv.slice(2);
+const csvPath = args.includes('--csv') ? args[args.indexOf('--csv') + 1] : null;
+const force = args.includes('--force');
+
+// ---------------------------------------------------------------- utilidades
+
+const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+const clean = (v) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim());
+
+function slugify(s) {
+  return clean(s)
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+/** Número con coma o punto decimal («43,388» o «43.388»). */
+function num(v) {
+  const s = clean(v).replace(/\s/g, '');
+  if (!s) return null;
+  // Con coma → formato español («1.234,5»); sin coma → punto decimal («43.388»).
+  const n = Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s);
+  return Number.isFinite(n) ? n : null;
+}
+
+const stars = (v) => {
+  const s = clean(v);
+  const c = (s.match(/⭐/g) || []).length;
+  if (c) return c;
+  const n = num(s);
+  return n != null && n >= 0 && n <= 5 ? Math.round(n) : null;
+};
+
+const url = (v) => {
+  const s = clean(v);
+  if (!s) return null;
+  const u = /^https?:\/\//i.test(s) ? s : (/^[\w-]+\.[\w.-]+\//.test(s) ? 'https://' + s : null);
+  try { return u ? new URL(u).toString() : null; } catch { return null; }
+};
+
+const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 };
+/** Extrae el rango de dificultad principal: «III-IV (V)» → {min:3,max:4,label:'III-IV'} */
+function grade(...candidates) {
+  for (const c of candidates) {
+    const s = clean(c).toUpperCase();
+    if (!s) continue;
+    const main = s.replace(/\(.*?\)/g, ' ');
+    const found = [...main.matchAll(/\b(VI|IV|V|I{1,3})\+?/g)].map((m) => ROMAN[m[1]]);
+    if (found.length) {
+      const min = Math.min(...found);
+      const max = Math.max(...found);
+      const label = min === max ? toRoman(min) : `${toRoman(min)}-${toRoman(max)}`;
+      const extra = (s.match(/\((.*?)\)/) || [])[1];
+      return { min, max, label: extra ? `${label} (${extra.trim()})` : label };
+    }
+  }
+  return null;
+}
+const toRoman = (n) => Object.keys(ROMAN).find((k) => ROMAN[k] === n);
+
+function haversineKm(a, b) {
+  const R = 6371, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function point(lat, lng) {
+  const a = num(lat), b = num(lng);
+  if (a == null || b == null) return null;
+  if (Math.abs(a) > 90 || Math.abs(b) > 180 || (a === 0 && b === 0)) return null;
+  return [Number(a.toFixed(6)), Number(b.toFixed(6))];
+}
+
+/** Convierte un enlace de edición de Google My Maps en enlace de visualización. */
+const myMapsViewer = (v) => {
+  const u = url(v);
+  if (!u) return null;
+  const mid = (u.match(/[?&]mid=([\w-]+)/) || [])[1];
+  return mid ? `https://www.google.com/maps/d/viewer?mid=${mid}` : u;
+};
+
+// ------------------------------------------------------------- lectura datos
+
+function parseCSV(text) {
+  const rows = []; let row = []; let field = ''; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+async function googleToken() {
+  const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+  if (!raw) throw new Error('Falta GOOGLE_SERVICE_ACCOUNT_JSON (o usa --csv para desarrollo).');
+  const key = JSON.parse(raw);
+  const now = Math.floor(Date.now() / 1000);
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
+    iss: key.client_email,
+    scope: 'https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/drive.metadata.readonly',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: now, exp: now + 3600,
+  })}`;
+  const sig = createSign('RSA-SHA256').update(unsigned).sign(key.private_key, 'base64url');
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${sig}` }),
+  });
+  if (!res.ok) throw new Error(`Token de Google: ${res.status} ${await res.text()}`);
+  return (await res.json()).access_token;
+}
+
+async function sheetModifiedTime(token) {
+  try {
+    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${SHEET_ID}?fields=modifiedTime&supportsAllDrives=true`,
+      { headers: { authorization: `Bearer ${token}` } });
+    return r.ok ? (await r.json()).modifiedTime : null;
+  } catch { return null; }
+}
+
+async function readSheet(token) {
+  const r = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(SHEET_RANGE)}?valueRenderOption=FORMATTED_VALUE`,
+    { headers: { authorization: `Bearer ${token}` } });
+  if (!r.ok) throw new Error(`Sheets API: ${r.status} ${await r.text()}`);
+  return (await r.json()).values;
+}
+
+// ------------------------------------------------------ transformación datos
+
+/** Lista blanca: lo único que se publica de cada fila. */
+function buildSection(get, id) {
+  const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
+  if (!start) return null;
+  let end = point(get('LatitudFin'), get('LongitudFin'));
+  // La hoja tiene filas donde LatitudFin repite la longitud: se descartan finales imposibles.
+  if (end && (end[0] === end[1] || haversineKm(start, end) > 80 || haversineKm(start, end) < 0.05)) end = null;
+
+  const river = clean(get('Río')) || clean(get('River'));
+  const section = clean(get('Tramo')) || clean(get('Section'));
+  if (!river && !section) return null;
+
+  const g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'));
+  const cat = clean(get('Categoría'));
+  const kind = get('Mar') === 's' ? 'sea' : get('Lake') === 's' ? 'lake' : 'river';
+  const published = clean(get('Publish')).toLowerCase() === 's';
+  const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
+
+  const rmUnits = clean(get('Rivermap Units')) || null;
+  const flow = {
+    gauge: clean(get('Medidor')) || null,
+    gaugeUrl: url(get('medidorUrl')),
+    min: clean(get('Rivermap Min')) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
+    good: clean(get('Good')) || null,
+    max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
+    units: rmUnits,
+  };
+
+  return {
+    id,
+    river,
+    section,
+    country: clean(get('País')) || null,
+    region: clean(get('Región 1')) || null,
+    area: clean(get('Región 2')) || null,
+    basin: clean(get('Cuenca Hidrográfica')) || null,
+    putIn: clean(get('Inicio')) || null,
+    takeOut: clean(get('Fin')) || null,
+    start, end,
+    km: num(get('km')) ?? num(get('Km1')),
+    duration: clean(get('Duración')) || null,
+    grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
+    category: cat || null,
+    kind,
+    craft: /kayak/i.test(cat) ? 'kayak' : /sail/i.test(cat) ? 'sailraft' : /\bAT\b/.test(cat) ? 'packraft-at' : 'packraft',
+    rating: stars(get('VAL')) ?? num(get('stars')),
+    ratingWW: num(get('stars_whitewater')) ?? stars(get('WW')),
+    ratingScenery: num(get('stars_paisaje')) ?? stars(get('Paisaje')),
+    highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')) || null,
+    description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
+    year: year ? Number(year) : null,
+    verified: clean(get('Map')) === '1',
+    flow: Object.values(flow).some(Boolean) ? flow : null,
+    image: published ? (url(get('featureImageUrl')) || url(get('feature_image'))) : null,
+    imageAlt: clean(get('feature_image_alt')) || null,
+    links: Object.fromEntries(Object.entries({
+      blog: published ? url(get('blogURL')) : null,
+      wikiloc: url(get('wikilocUrl')),
+      myMaps: myMapsViewer(get('googleMapUrl')),
+      rivermap: url(get('riverMapUrl')),
+      eauxVives: url(get('eauxVivesUrl')),
+      kayakingSpain: url(get('riverGuruUrl')),
+      video: url(get('videoUrl')),
+      photos: published ? url(get('photosUrl')) : null,
+      topoDirk: url(get('Topo Dirk URL')),
+    }).filter(([, v]) => v)),
+  };
+}
+
+/** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
+const toIndex = (s) => ({
+  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
+  p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
+  t: s.kind, cr: s.craft, v: s.rating, b: s.links.blog ? 1 : 0, ok: s.verified ? 1 : 0,
+  pi: s.putIn, to: s.takeOut,
+});
+
+// ----------------------------------------------------------------- escritura
+
+async function writeIfChanged(file, data) {
+  const json = JSON.stringify(data, null, file.endsWith('index.json') ? 0 : 2) + '\n';
+  const prev = existsSync(file) ? await readFile(file, 'utf8') : null;
+  if (prev === json) return false;
+  await writeFile(file, json);
+  return true;
+}
+
+async function main() {
+  await mkdir(SECTIONS, { recursive: true });
+  const metaFile = path.join(OUT, 'meta.json');
+  const prevMeta = existsSync(metaFile) ? JSON.parse(await readFile(metaFile, 'utf8')) : {};
+
+  let rows, sourceModified = null;
+  if (csvPath) {
+    rows = parseCSV(await readFile(csvPath, 'utf8'));
+  } else {
+    const token = await googleToken();
+    sourceModified = await sheetModifiedTime(token);
+    if (!force && sourceModified && sourceModified === prevMeta.sourceModified) {
+      console.log(`Sin cambios en la hoja desde ${sourceModified}. Nada que hacer.`);
+      return;
+    }
+    rows = await readSheet(token);
+  }
+
+  const header = rows[0].map((h) => String(h));
+  const col = new Map();
+  header.forEach((h, i) => {
+    if (!col.has(h)) col.set(h, i);
+    const flat = h.replace(/\s+/g, ' ').trim();
+    if (!col.has(flat)) col.set(flat, i);
+  });
+
+  const used = new Map();
+  const sections = [];
+  for (const r of rows.slice(1)) {
+    const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
+    // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
+    let base = slugify(get('id') || get('ID')) || slugify(`${get('Río')} ${get('Tramo')}`);
+    if (!base) continue;
+    const n = (used.get(base) || 0) + 1; used.set(base, n);
+    const id = n === 1 ? base : `${base}-${n}`;
+    const s = buildSection(get, id);
+    if (s) sections.push(s);
+  }
+
+  const hashes = {};
+  let created = 0, updated = 0;
+  for (const s of sections) {
+    const file = path.join(SECTIONS, `${s.id}.json`);
+    const existed = existsSync(file);
+    if (await writeIfChanged(file, s)) existed ? updated++ : created++;
+    hashes[s.id] = sha(JSON.stringify(s));
+  }
+
+  let removed = 0;
+  for (const f of await readdir(SECTIONS)) {
+    if (f.endsWith('.json') && !hashes[f.slice(0, -5)]) { await unlink(path.join(SECTIONS, f)); removed++; }
+  }
+
+  const index = sections.map(toIndex);
+  const indexChanged = await writeIfChanged(path.join(OUT, 'index.json'), index);
+
+  const changed = created + updated + removed > 0 || indexChanged;
+  const meta = {
+    generatedAt: changed || !prevMeta.generatedAt ? new Date().toISOString() : prevMeta.generatedAt,
+    sourceModified: sourceModified || prevMeta.sourceModified || null,
+    version: sha(JSON.stringify(index)),
+    counts: {
+      sections: sections.length,
+      rivers: new Set(sections.map((s) => `${s.country}|${s.river}`)).size,
+      countries: new Set(sections.map((s) => s.country).filter(Boolean)).size,
+      km: Math.round(sections.filter((s) => s.verified).reduce((a, s) => a + (s.km || 0), 0)),
+    },
+    hashes,
+  };
+  await writeIfChanged(metaFile, meta);
+
+  console.log(`Tramos: ${sections.length} (nuevos ${created}, modificados ${updated}, eliminados ${removed}); index ${indexChanged ? 'actualizado' : 'sin cambios'}.`);
+}
+
+main().catch((e) => { console.error(e.message || e); process.exit(1); });

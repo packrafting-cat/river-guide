@@ -1,0 +1,53 @@
+{
+  "id": "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+  "river": "Gállego",
+  "section": "Integral Entrada en el rápido de la tirolina - Puente metálico Santa Eulalia de Gállego",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Murillo de Gállego",
+  "basin": "Ebro",
+  "putIn": "Parking Entrada Chorros presa Río Gállego",
+  "takeOut": "Playa Murillo de Gállego",
+  "start": [
+    42.382677,
+    -0.741271
+  ],
+  "end": [
+    42.383333,
+    -0.716667
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Sifón en el embudo",
+  "description": "Tramo integral del río Gállego",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "A059 Gállego Santa Eulalia",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+    "min": "13",
+    "good": "35-120",
+    "max": "200",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w1920-h1080-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-de-aguas-bravas-en-el-tramo-clasico-del-rio-gallego",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/santa-maria-pasarela-sobre-rio-gallego-murillo-de-gallego-179267247",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
+    "rivermap": "https://rivermap.org/map/?inf=5013#mKw---XUCQA1kLwbrjUMF19XSNSS",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/Z3JKQggeb4LqZCHRA"
+  }
+}

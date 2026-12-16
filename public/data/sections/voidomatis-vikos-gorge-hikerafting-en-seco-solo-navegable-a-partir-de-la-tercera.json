@@ -1,0 +1,42 @@
+{
+  "id": "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
+  "river": "Voidomatis",
+  "section": "Vikos Gorge. Hikerafting en seco. Solo navegable a partir de la tercera spring",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Parque Nacional Vikos Gorge",
+  "basin": "Aaos",
+  "putIn": "Vikos",
+  "takeOut": "Aristis Bridge (Papigo Bridge)",
+  "start": [
+    39.952127,
+    20.707559
+  ],
+  "end": [
+    39.945696,
+    20.715401
+  ],
+  "km": 6.3,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Seco sin agua pierde la gran majoria de su encanto",
+  "description": "Realizado con las dos primeras fuentes/springs secas, una pena",
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230127095?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18VdLt_0z8GTO1wPxRq77_btqEwhOmpw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voidomatis"
+  }
+}

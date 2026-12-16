@@ -1,0 +1,45 @@
+{
+  "id": "ebro-garcia-benifallet-otonal",
+  "river": "Ebro",
+  "section": "Garcia - Benifallet Otoñal",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Embarcador de Garcia",
+  "takeOut": "Antiguo paso de barca",
+  "start": [
+    41.135034,
+    0.646953
+  ],
+  "end": null,
+  "km": 30,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "A163 Ebro Asco",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A163-ebro-asco",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-remo/kayak-otonal-2024-club-espada-millars-garcia-pont-de-mora-debre-platja-de-miravet-pont-del-llaguter-192135007",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "irati-foz-de-lumbier-2",
+  "river": "Irati",
+  "section": "Foz de Lumbier",
+  "country": "España",
+  "region": "Navarra",
+  "area": "Lumbier",
+  "basin": "Ebro",
+  "putIn": "Area de descanso Puente Lumbier",
+  "takeOut": "Liedena",
+  "start": [
+    42.655592,
+    -1.304153
+  ],
+  "end": [
+    42.655592,
+    -1.307648
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Foz de Lumbier",
+  "description": "Se trata de un interesante cañón excavado por el río Irati en la roca caliza de las proximidades de la Sierra de Leyre. Tiene algo más de 1 km de longitud, transcurriendo entre paredes casi verticales de 150 a 400 m de altura.",
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "9-30",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/pacrafting-rio-irati-lumbier-foz-de-lumbier-puente-del-diablo-liedena-179439878",
+    "rivermap": "https://rivermap.org/map/?inf=1572#mKx---XFeHRxZPQgmsQih0pl7AFYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/iraty/parcours:2855",
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
+    "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou"
+  }
+}

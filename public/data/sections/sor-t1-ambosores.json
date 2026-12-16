@@ -1,0 +1,40 @@
+{
+  "id": "sor-t1-ambosores",
+  "river": "Sor",
+  "section": "T1 Ambosores",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Coruña/Lugo",
+  "basin": "Cantábrico",
+  "putIn": "Vado empedrado de Rodas",
+  "takeOut": "Área de lecer de Ponte Segade",
+  "start": [
+    43.556319,
+    -7.748202
+  ],
+  "end": [
+    43.622057,
+    -7.736929
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY"
+  }
+}

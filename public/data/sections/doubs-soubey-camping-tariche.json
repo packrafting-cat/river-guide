@@ -1,0 +1,47 @@
+{
+  "id": "doubs-soubey-camping-tariche",
+  "river": "Doubs",
+  "section": "Soubey- Camping Tariche",
+  "country": "Suiza-Francia",
+  "region": "Suiza",
+  "area": "Doubs",
+  "basin": "Doubs",
+  "putIn": "Flot Soubey",
+  "takeOut": "Camping Tariche",
+  "start": [
+    47.307755,
+    7.048745
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Ir en bici i packraft hast precioso pueblo de Sourney",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "24-95",
+    "max": "150",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://fr.wikiloc.com/itineraires-rafting/bikerafting-packrafting-doubs-river-soubey-a-camping-177801176",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WoqJ5CpUdQbNa86FtLy9-h-TVZ7xry8",
+    "rivermap": "https://rivermap.org/map/?inf=22#mKr---WUXRAv4Sf_Qx1p7Ey2Cl3a",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs"
+  }
+}

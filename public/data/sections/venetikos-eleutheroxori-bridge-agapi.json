@@ -1,0 +1,42 @@
+{
+  "id": "venetikos-eleutheroxori-bridge-agapi",
+  "river": "Venetikos",
+  "section": "Eleutheroxori bridge - Agapi",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": null,
+  "basin": "Venetikos",
+  "putIn": "Eleutheroxori bridge",
+  "takeOut": "Area de picnic Agapi",
+  "start": [
+    40.051456,
+    21.480616
+  ],
+  "end": [
+    40.052103,
+    21.558316
+  ],
+  "km": 9.2,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/233844006?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C07klxSUMaE0dlws0tsQKaE5FGdBLHg",
+    "rivermap": "https://rivermap.org/map/?inf=634#qKw---XwEJwyX4Qm7qwHN09XX8zV"
+  }
+}

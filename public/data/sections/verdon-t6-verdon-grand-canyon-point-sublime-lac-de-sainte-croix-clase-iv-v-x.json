@@ -1,0 +1,50 @@
+{
+  "id": "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+  "river": "Verdon",
+  "section": "T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
+  "country": "Francia",
+  "region": "Var Department",
+  "area": "Gorges Verdon",
+  "basin": "Verdon",
+  "putIn": "Point Sublime - Couloir Samson",
+  "takeOut": "Playa Puente de Galetas",
+  "start": [
+    43.789391,
+    6.396276
+  ],
+  "end": [
+    43.801198,
+    6.24683
+  ],
+  "km": 22.7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Múltiples sifones",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "40",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/213189313?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "rivermap": "https://rivermap.org/map/?inf=399#qKv---XphMTo6Ywx4tbv-P6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907"
+  }
+}

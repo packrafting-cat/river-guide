@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+  "river": "Colorado",
+  "section": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Grand Canyon",
+  "basin": "Colorado",
+  "putIn": "Tanner Wash Camp",
+  "takeOut": "Clear Creek Camp",
+  "start": [
+    36.10318,
+    -111.82978
+  ],
+  "end": [
+    36.081875,
+    -112.034088
+  ],
+  "km": 25.1,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "primer clase 8 Hance Rapid (8), Sockdolager(7),Grapevine rapid (7), Tanner Rapid (6), Basalt rapid(6), Nevills Rapid (6)",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242803769?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1doHkon-rcwM0Fwsm6abezFJ1jLL5CVE"
+  }
+}

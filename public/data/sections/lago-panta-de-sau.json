@@ -1,0 +1,48 @@
+{
+  "id": "lago-panta-de-sau",
+  "river": "Lago",
+  "section": "Panta de Sau",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Embalse de Sau",
+  "basin": "Cuencas internas de Cataluña",
+  "putIn": "Parking mirador campanario de Sant Romà de Sau",
+  "takeOut": "Salt d'en Nara",
+  "start": [
+    41.972825,
+    2.393229
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "lake",
+  "craft": "kayak",
+  "rating": 5,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Meandre del Ter, esglesia de Sau, SAlt del Cabrit i de Mara",
+  "description": "Ruta larga pero que permite llegar des de la iglesia de Sau y su parking a ver los saltos de agua del miradors del Ter",
+  "year": 2021,
+  "verified": true,
+  "flow": {
+    "gauge": "Pantano de Sau",
+    "gaugeUrl": "https://www.embalses.net/pantano-1230-sau.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-panta-de-sau-serra-de-les-guilleries-riu-ter",
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kakak-panta-de-sau-salt-del-cabrit-i-salt-den-nara-des-de-mirador-del-campanar-181210760",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=14F0ixqQGV8GWaxSOGqUUjDqZmcUqKrs",
+    "video": "https://youtu.be/hjWRk9k6Wfc?si=e6C7ckPv0gcG2LzP",
+    "photos": "https://photos.app.goo.gl/5yD87hbH5bQPtbCBA"
+  }
+}

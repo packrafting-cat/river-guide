@@ -1,0 +1,42 @@
+{
+  "id": "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v",
+  "river": "Dora Baltea",
+  "section": "T2 Ponte di legno - Champex. Clase IV-V",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Montblanc",
+  "basin": "Dora Baltea",
+  "putIn": "Ponte di Legno",
+  "takeOut": "Ponte di Champex",
+  "start": [
+    45.773109,
+    6.975816
+  ],
+  "end": [
+    46.0297,
+    7.11726
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
+    "rivermap": "https://rivermap.org/map/?inf=427#qKv---XpvMTDoCix7MkC-P6JSc3Q",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:947"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "cardener-t2-presa-de-san-ponc-a-presa",
+  "river": "Cardener",
+  "section": "T2 Presa de San Ponç a presa",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Panta de Sant Ponç",
+  "basin": "Llobregat",
+  "putIn": "Camping la Ribera",
+  "takeOut": "Presa",
+  "start": [
+    41.958876,
+    1.605101
+  ],
+  "end": [
+    41.936303,
+    1.655418
+  ],
+  "km": 7.5,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-al-riu-cardener",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
+  }
+}

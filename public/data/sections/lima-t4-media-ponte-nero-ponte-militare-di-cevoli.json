@@ -1,0 +1,50 @@
+{
+  "id": "lima-t4-media-ponte-nero-ponte-militare-di-cevoli",
+  "river": "Lima",
+  "section": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
+  "country": "Italia",
+  "region": "Apenins Toscano-Emilians",
+  "area": "Casoli",
+  "basin": "Serchio",
+  "putIn": "Ponte Nero",
+  "takeOut": "Ponte militare di Cevoli",
+  "start": [
+    44.037848,
+    10.662805
+  ],
+  "end": [
+    44.025466,
+    10.640873
+  ],
+  "km": 3.7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Hay un paso de clase IV",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Ponte di Lucchio",
+    "gaugeUrl": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004231&type=idro",
+    "min": "125",
+    "good": "140-180",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/239307161?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
+    "rivermap": "https://rivermap.org/map/?inf=3102#qKz---XNb52QagXJgI5ph_NMnDFmq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/parcours:3257"
+  }
+}

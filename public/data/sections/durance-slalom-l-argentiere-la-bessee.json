@@ -1,0 +1,50 @@
+{
+  "id": "durance-slalom-l-argentiere-la-bessee",
+  "river": "Durance",
+  "section": "Slalom L'Argentière la Bessée",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Argentière la Bessée",
+  "basin": "Ródano",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.782623,
+    6.558878
+  ],
+  "end": [
+    44.779514,
+    6.560143
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Estació d'Argentière-la-Bessee (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X013001001",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=367#sKx---9tT6RvH79L_r7LV7_y1W0PG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance"
+  }
+}

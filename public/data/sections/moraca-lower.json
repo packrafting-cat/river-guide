@@ -1,0 +1,52 @@
+{
+  "id": "moraca-lower",
+  "river": "Morača",
+  "section": "Lower",
+  "country": "Montenegro",
+  "region": "Podgorica",
+  "area": "Cañón del río Moraca",
+  "basin": "Morača",
+  "putIn": "Elvedelta",
+  "takeOut": "Auto kamp Titograd",
+  "start": [
+    42.601227,
+    19.379574
+  ],
+  "end": [
+    42.488691,
+    19.309343
+  ],
+  "km": 12.3,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Pernica Moraca",
+    "gaugeUrl": "https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&d=14d&name=Pernica+Mora%C4%8Da",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNfI_5rmBOsqXcseEqTTHFonT_j0sK-iG6z1qKKQUbatD661Ei9zoA6UtboBAasC1Ld8HW2mcWiYkhsPbMq4_52duN2HhRSPG3Ia_FrmrZCySbpzQbEtgSdfwC_ZmL-VhyxtElVpnjp36h8S729hXqtxg=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-moraca-packraft-montenegro",
+    "wikiloc": "https://loc.wiki/t/267418933?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA",
+    "rivermap": "https://rivermap.org/map/?inf=1128#sKB---9xJqA1vD9zNiUo9-R6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Moraca",
+    "photos": "https://photos.app.goo.gl/vqFfmBSPpsGjTCAb7"
+  }
+}

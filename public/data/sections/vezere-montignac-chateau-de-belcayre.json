@@ -1,0 +1,39 @@
+{
+  "id": "vezere-montignac-chateau-de-belcayre",
+  "river": "Vézère",
+  "section": "Montignac- Chateau de Belcayre",
+  "country": "Francia",
+  "region": "Vezere",
+  "area": "Montinhac",
+  "basin": "Vézère",
+  "putIn": "Montignac",
+  "takeOut": "Chateau de Belcayre",
+  "start": [
+    45.065816,
+    1.160976
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Packraft",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/bikerafting-packrafting-riu-vezere-montignac-chateau-de-belcayre-no-name-121634094",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vezere-correzienne"
+  }
+}

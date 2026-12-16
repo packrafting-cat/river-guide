@@ -1,0 +1,52 @@
+{
+  "id": "noguera-pallaresa-clasico-llavorsi-rialp-sort",
+  "river": "Noguera Pallaresa",
+  "section": "Clasico - Llavorsi - Rialp - Sort",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Sort",
+  "basin": "Ebro",
+  "putIn": "Parking exterior del camping Llavorsi",
+  "takeOut": "Sort Camp de regates l'Aigüerola",
+  "start": [
+    42.495564,
+    1.214548
+  ],
+  "end": [
+    42.410292,
+    1.128736
+  ],
+  "km": 15,
+  "duration": null,
+  "grade": "III-IV (IV)",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "La lavadora, Totem, 4 español el 800 el tobogan de Rialp...",
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-llavorsi-pont-de-gulleri-pont-de-santa-caterina-pont-de-les-vernedes-sort-179386736",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=1569#mKt---XFejRrtbde-eqB_NMmO2XG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_"
+  }
+}

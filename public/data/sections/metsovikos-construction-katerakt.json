@@ -1,0 +1,40 @@
+{
+  "id": "metsovikos-construction-katerakt",
+  "river": "Metsovikos",
+  "section": "Construction Katerakt",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Metsovo",
+  "basin": "Arachthos",
+  "putIn": "Puente Egnatia",
+  "takeOut": "Puente a Sioutsos",
+  "start": [
+    39.734324,
+    21.049989
+  ],
+  "end": [
+    39.72124,
+    21.039232
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY"
+  }
+}

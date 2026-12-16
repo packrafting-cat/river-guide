@@ -1,0 +1,39 @@
+{
+  "id": "segre-aiguabarreig-cinca-segre-a-mequinensa",
+  "river": "Segre",
+  "section": "Aiguabarreig Cinca-Segre a Mequinensa",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Aiguabarreig Cinca-Segre",
+  "basin": "Ebro",
+  "putIn": "Aiguabarreig Segre-Cinca",
+  "takeOut": "Capri Club Mequinenza",
+  "start": [
+    41.42861,
+    0.349874
+  ],
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Tramo de cola de pantano plano",
+  "description": "Cinca y Segre",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-segre-aiguabarreig-segre-cinca-la-granja-descarp-passera-bosc-sant-jaume-mequinensa-178038383",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

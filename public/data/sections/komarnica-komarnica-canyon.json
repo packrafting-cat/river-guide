@@ -1,0 +1,46 @@
+{
+  "id": "komarnica-komarnica-canyon",
+  "river": "Komarnica",
+  "section": "Komarnica Canyon",
+  "country": "Montenegro",
+  "region": "Savnik",
+  "area": "Komarnica",
+  "basin": "Danubio",
+  "putIn": "Embarque",
+  "takeOut": "Gagović Brothers Bridge",
+  "start": [
+    42.974928,
+    19.018445
+  ],
+  "end": [
+    43.058802,
+    18.883343
+  ],
+  "km": 12.8,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Una joya poco conocida con una logística complicada pero con diversas opciones",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPlaPQOXEWGNtC5QneDCXrDAQ_xmSyPzYgDswTENH49olK7T1LZxwnU9yWBmZrAjWK7o5iHIN04-b5YuEn1FHp8zSJHKH4Ciy5rVtTEfh54hfLwsbDf77GNp-zblcnBDMLmpbbdNvGpvkMkVEgBghXMVA=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-canon-de-komarnica-en-montenegro",
+    "wikiloc": "https://loc.wiki/t/268988919?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1uLaDXk1XQK6yQfYrAVE_BNjcTebD3Tk",
+    "rivermap": "https://rivermap.org/map/?inf=5193#sKD---9BOKMTilMCzYdIAV7Ey4H4da",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Komarnica",
+    "video": "https://youtu.be/X2AiytxQmbM?si=uHmyA0WJ3WulPE6G",
+    "photos": "https://photos.app.goo.gl/xrRorsqzUSWaztwX8"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "segre-eslalon-de-ponts-2",
+  "river": "Segre",
+  "section": "Eslalon de Ponts",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Ponts",
+  "basin": "Ebro",
+  "putIn": "Parc de la Roca del Call",
+  "takeOut": "Parc de la Roca del Call",
+  "start": [
+    41.921877,
+    1.18331
+  ],
+  "end": [
+    41.922576,
+    1.181821
+  ],
+  "km": 1,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 2,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": "Campo Eslálom",
+  "description": "Práctiques, curs informal Packraft aigues braves",
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/camp-eslalom-regates-club-nautic-mig-segre-178709145",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

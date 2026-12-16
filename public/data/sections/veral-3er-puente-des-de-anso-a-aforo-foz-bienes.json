@@ -1,0 +1,53 @@
+{
+  "id": "veral-3er-puente-des-de-anso-a-aforo-foz-bienes",
+  "river": "Veral",
+  "section": "3er Puente des de Ansó a Aforo Foz Bienés",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Ansó",
+  "basin": "Ebro",
+  "putIn": "3r puente des de Ansó",
+  "takeOut": "Sálida antes del aforo",
+  "start": [
+    42.754855,
+    -0.828787
+  ],
+  "end": [
+    42.62123,
+    -0.858022
+  ],
+  "km": 11,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Canón de la Foz Verde y la ratonera",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "A062 - Veral Bienés",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062-veral-binies",
+    "min": "4",
+    "good": "5-7",
+    "max": "8",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMq3oFqs0nFmnO6txC4OA8-eWLmgbkHXmb3KEGRAEgAVBd1MnGDExauaMXb8Y1lDIuLgfUg1zWMOOuB7uqHUjtuJJatytApH4hyHELLyxZ0D5ccYf8_F1MXgdFxo-1u_zLtVIAZc63gCUdM8RDpgtKL6A=w2560-h1150-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-la-foz-verde-del-rio-veral",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-veral-foz-verde-de-anso-a-binies-201145704",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=114UGpYOzTsNXTPUuvA0q6cRZri_7eUQ",
+    "rivermap": "https://rivermap.org/map/?inf=1490#mKv---XE7rRryogfu4iG-P6JkB6S",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/veral-rio/parcours:1653",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "photos": "https://photos.app.goo.gl/PDaEK1xRkicND4c19"
+  }
+}

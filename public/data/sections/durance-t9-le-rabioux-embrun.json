@@ -1,0 +1,50 @@
+{
+  "id": "durance-t9-le-rabioux-embrun",
+  "river": "Durance",
+  "section": "T9 Le Rabioux - Embrun",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Embrun",
+  "basin": "Ródano",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.621738,
+    6.547068
+  ],
+  "end": [
+    44.551453,
+    6.485221
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Embrun [La Clapière] (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=783#sKy---9vW92QJB9s-hU0N0pmCdbgq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance"
+  }
+}

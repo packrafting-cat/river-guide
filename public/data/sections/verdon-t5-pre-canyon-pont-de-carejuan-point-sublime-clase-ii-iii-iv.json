@@ -1,0 +1,50 @@
+{
+  "id": "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+  "river": "Verdon",
+  "section": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
+  "country": "Francia",
+  "region": "Var Department",
+  "area": "Gorges Verdon",
+  "basin": "Verdon",
+  "putIn": "Pont de Carejuan",
+  "takeOut": "Point Sublime - Couloir Samson",
+  "start": [
+    43.79187,
+    6.43212
+  ],
+  "end": [
+    43.789391,
+    6.396276
+  ],
+  "km": 3.7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "40",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259522646?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "rivermap": "https://maps.app.goo.gl/TWEiHuPzwEGAdQ1s7",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1450"
+  }
+}

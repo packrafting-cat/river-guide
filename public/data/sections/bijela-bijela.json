@@ -1,0 +1,42 @@
+{
+  "id": "bijela-bijela",
+  "river": "Bijela",
+  "section": "Bijela",
+  "country": "Montenegro",
+  "region": "Savnik",
+  "area": "Komarnica",
+  "basin": "Danubio",
+  "putIn": "Vodopad Crnjak",
+  "takeOut": "Savnik",
+  "start": [
+    42.903864,
+    19.151688
+  ],
+  "end": [
+    42.95341,
+    19.096712
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Aún no lo hemos realizado, hicimos el scouting pero habia muchas dudas sobre su dificultad real y estado del río. En la poza de entrada hay un medidor.",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMO-NdU4VNYFPGhpt8KUTPWn6c41jzzEyQkqch5aD9oSok1yVrL0PMb4KqOJ9j8QEf9juWgGWvMKlQOO39eXIdfChDI2OmKFYUuC7qACgYxAY4jajeO6zk1kk4Mp7UYSY2vOIGi5_-8Blt9huFD4Tmd3A=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-bijela-montenegro",
+    "rivermap": "https://rivermap.org/map/?inf=1122#sKB---9xJeA1yA3jNjv6C-R6JjCr3",
+    "photos": "https://photos.app.goo.gl/8AnfZie5qjLUaPVy6"
+  }
+}

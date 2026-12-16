@@ -1,0 +1,40 @@
+{
+  "id": "noguera-pallaresa-sort-agost-2024",
+  "river": "Noguera Pallaresa",
+  "section": "Sort Agost 2024",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Sort",
+  "basin": "Ebro",
+  "putIn": "Camp de regates l'Aigüerola",
+  "takeOut": "Camp de regates l'Aigüerola",
+  "start": [
+    42.411566,
+    1.131736
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-campo-de-regatas-aiguerola-sort-178705392",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

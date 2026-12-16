@@ -1,0 +1,50 @@
+{
+  "id": "soca-t5-otona-section-otona-puente-napoleon",
+  "river": "Soča",
+  "section": "T5 Otona Section - Otona - Puente napoleon",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Otona",
+  "basin": "Soča",
+  "putIn": "Otona",
+  "takeOut": "Puente de Napoleon",
+  "start": [
+    46.248622,
+    13.586198
+  ],
+  "end": null,
+  "km": 5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Sección muy navegable con muchos stops y un tramo de grandes bloques con sifones",
+  "description": "Combinación perfecta de rápidos continuos de clase III al inicio con un final en un espectacular cañon y el puente de Napoleón.",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "20-70",
+    "max": "150",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOm35A0g_tjUXIU-o4O4mX0eRU8H9SgjnS9V2ij8HnFExkkivSW7HWIPtFtUu5H9SUWtKzdotVMvT9tSn6SuBIUrHpbPGG7AQirmRu4w0SD7hRdTLsUJFEodvYnzHpwatqsYk09mZET97XyJ47gR6pcyg=w1731-h1298-s-no-gm?authuser=2",
+  "imageAlt": "El grupo en el puente de Napoleón",
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-soca-packraft-en-la-seccion-otona-kobarid",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-soca-otono-section-otona-a-puente-napoleon-parking-posterior-en-el-lado-izquiedo-180216257",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=558#mKx---XwlJwWI6omC87-V7Ey89Ksa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
+    "video": "https://youtu.be/FTK6jDWQmJ8?si=2WOxGMP7gL06nAQT",
+    "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
+  }
+}

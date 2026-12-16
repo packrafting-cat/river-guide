@@ -1,0 +1,39 @@
+{
+  "id": "oum-er-ribia-tramo-1-desde-despues-sources-a-puente",
+  "river": "Oum Er Ribia",
+  "section": "Tramo 1 desde despues Sources a Puente",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": "Beni Mellal",
+  "basin": "Oum Er Ribia",
+  "putIn": "Parking Confluencia rios",
+  "takeOut": "Puente con pista de salida a la carretera",
+  "start": [
+    33.055737,
+    -5.418568
+  ],
+  "end": null,
+  "km": 4,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-tramo-1-sources-oum-er-ribia-des-de-tramo-clase-iv-v-sources-confluencia-rio-a-puente-178652668",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia",
+    "video": "https://youtu.be/cuR4DhWFEYk?si=5vxGt10t44Ttpsej"
+  }
+}

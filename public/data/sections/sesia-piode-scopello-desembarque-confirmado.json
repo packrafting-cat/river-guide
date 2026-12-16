@@ -1,0 +1,47 @@
+{
+  "id": "sesia-piode-scopello-desembarque-confirmado",
+  "river": "Sesia",
+  "section": "Piode – Scopello (desembarque confirmado)",
+  "country": "Italia",
+  "region": "Valsesia",
+  "area": null,
+  "basin": "Sesia",
+  "putIn": "Justo debajo del salto de Piode",
+  "takeOut": "Desembarque confirmado 45.792487, 8.117066",
+  "start": [
+    45.770556,
+    8.050324
+  ],
+  "end": [
+    45.792487,
+    8.117066
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Aviso histórico EauxVives: azud con recirculación potencialmente mortal aproximadamente 1 km aguas abajo de Piode. Verificar estado actual y reconocer. Rápido bajo puente de Scopello.",
+  "description": "EauxVives P4: 4,5 km hasta puente de Scopello, III-IV E2, 1-2 h, niveles orientativos 40-120 cm. El desembarque personal puede estar más abajo; no confundir distancia de guía con distancia personal.",
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Campertogno",
+    "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848"
+  }
+}

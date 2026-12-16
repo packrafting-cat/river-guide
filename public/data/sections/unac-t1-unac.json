@@ -1,0 +1,42 @@
+{
+  "id": "unac-t1-unac",
+  "river": "Unac",
+  "section": "T1 Unac",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": "Parque Nacional Una",
+  "basin": "Una",
+  "putIn": "Posible puente embarque",
+  "takeOut": "Camping & picnic place Lucica",
+  "start": [
+    44.414548,
+    16.308038
+  ],
+  "end": [
+    44.494109,
+    16.137506
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
+    "video": "https://vimeo.com/178814877?fl=pl&fe=sh"
+  }
+}

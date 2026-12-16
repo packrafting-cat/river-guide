@@ -1,0 +1,51 @@
+{
+  "id": "sil-sobradelo-o-barco-de-valdeorras",
+  "river": "Sil",
+  "section": "Sobradelo - O Barco de Valdeorras",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Sil",
+  "basin": "Miño-Sil",
+  "putIn": "Piscinas fluviales",
+  "takeOut": "Parking paseo fluvial el Barco de Valdeorras",
+  "start": [
+    42.415305,
+    -6.908188
+  ],
+  "end": [
+    42.414901,
+    -6.989926
+  ],
+  "km": 8,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": "Estrecho cañón que a partir de cierto nivel de agua se vuelve peligroso",
+  "description": "Tramo de adaptación y prueba primera mañana",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "RÍO SIL EN BARCO DE VALDEORRAS A030 (1739)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sil-canon-del-rio-sil",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-sil-sobradelo-o-barco-de-valdeorras-163968238",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/meBRDp3fPSaacSn5A"
+  }
+}

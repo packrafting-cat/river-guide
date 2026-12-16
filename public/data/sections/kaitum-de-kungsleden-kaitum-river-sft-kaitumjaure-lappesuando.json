@@ -1,0 +1,38 @@
+{
+  "id": "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando",
+  "river": "Kaitum",
+  "section": "De kungsleden Kaitum River - SFT Kaitumjaure - Lappesuando",
+  "country": "Suecia",
+  "region": "Abisko National Park",
+  "area": "Kungsleden",
+  "basin": "Kaitum",
+  "putIn": "STF Kaitumjaure",
+  "takeOut": "Lappesuando Lodge",
+  "start": [
+    67.746517,
+    18.295671
+  ],
+  "end": null,
+  "km": 151,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "NO hecho plan inicial para subr a Laponia con Cesar Pasadas que se cancelo",
+  "description": "La idea era llegar andando por el Kunglseden a l'inicio del rio i seguir la gui PDF adunta",
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/kaitum-river-sft-kaitumjaure-lappesuando-124768430",
+    "video": "https://drive.google.com/file/d/1goaYO5r-m1Pm-qGAdwu7tzYKa0FVrBfu/view?usp=sharing"
+  }
+}

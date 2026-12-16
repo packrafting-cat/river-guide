@@ -1,0 +1,45 @@
+{
+  "id": "tajo-tramo-fte-berro-al-puente-penalen",
+  "river": "Tajo",
+  "section": "Tramo Fte Berro al Puente Peñalen",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "putIn": "Campamento de fuente del Berro",
+  "takeOut": "Puente de Peñalén",
+  "start": [
+    40.663785,
+    -2.009568
+  ],
+  "end": null,
+  "km": 6.7,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": "Tramo Fte Berro al Puente Peñalen",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "AR03TAJO EN AZUD DE C.N. TRILLO",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-fte-berro-al-puente-penalen-14324937?showFollow=1",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+  }
+}

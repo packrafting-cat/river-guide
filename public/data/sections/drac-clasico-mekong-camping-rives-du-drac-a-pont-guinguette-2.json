@@ -1,0 +1,43 @@
+{
+  "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+  "river": "Drac",
+  "section": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+  "country": "Francia",
+  "region": "Hautes-Alpes",
+  "area": "Gap",
+  "basin": "Drac",
+  "putIn": "Camping Les Rives du Drac",
+  "takeOut": "Puente de Salida",
+  "start": [
+    44.668871,
+    6.085916
+  ],
+  "end": null,
+  "km": 20,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMG6aMvHdfgHRK9Pj8c91BDAHr4sHfpTpgEnltQ49lNc0BNf97-I9DvBJcLzT8QDkkFnRKVWcMSA85CdB0iT0u-5wYWh-tDsvmqaomVU-CtHe8DXG1HP1-7yTx7O1-oDeIZkLWEyJnQLpsSxnrkusvA=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": "Porris dormint la mona",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-le-drac-packraft-en-el-mekong-packraft-festival",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/mekong-packraft-festival-camping-rivieres-le-drac-lac-du-sautet-168910380",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
+    "rivermap": "https://rivermap.org/map/?inf=359#mKv---XoZMTvxgSx3Xle-P6JHpAi",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drac/parcours:871",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+    "photos": "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8"
+  }
+}

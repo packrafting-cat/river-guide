@@ -1,0 +1,39 @@
+{
+  "id": "segre-congost-de-camarasa",
+  "river": "Segre",
+  "section": "Congost de camarasa",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Camarasa",
+  "basin": "Ebro",
+  "putIn": "Central hidroeléctrica de Alós",
+  "takeOut": "Central hidroeléctrica de Alós",
+  "start": [
+    41.906446,
+    0.893032
+  ],
+  "end": null,
+  "km": 4.2,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/178494799?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+  "river": "Colorado",
+  "section": "T3. Grand Canyon Shinumo a a Eminence Camp",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Marble Canyon",
+  "basin": "Colorado",
+  "putIn": "Shinumo Wash Camp",
+  "takeOut": "President Harding Camp",
+  "start": [
+    36.53034,
+    -111.83453
+  ],
+  "end": [
+    36.39266,
+    -111.84677
+  ],
+  "km": 23.68,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Fence Fault Rapid (5), RedWall Cavern. Tierras Navajo",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242346377?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17QsakTqiHodwg5ACj3eDVZZ3Qaohbv4"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ebro-xerta-tortosa",
+  "river": "Ebro",
+  "section": "Xerta-Tortosa",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Tortosa",
+  "basin": "Ebro",
+  "putIn": "Embarcador de Xerta",
+  "takeOut": "Moixonet Feixista",
+  "start": [
+    40.904024,
+    0.492354
+  ],
+  "end": null,
+  "km": 25,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 2,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Tram amb més corrent de l'Ebre",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/pacrafting-bikeraft-xerta-tortosa-rio-ebro-178012287",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

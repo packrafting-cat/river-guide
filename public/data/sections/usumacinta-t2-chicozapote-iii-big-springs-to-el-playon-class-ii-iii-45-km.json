@@ -1,0 +1,41 @@
+{
+  "id": "usumacinta-t2-chicozapote-iii-big-springs-to-el-playon-class-ii-iii-45-km",
+  "river": "Usumacinta",
+  "section": "T2 Chicozapote (III-); Big Springs; to El Playón ; class II-III; ~45 km",
+  "country": "México",
+  "region": "Chiapas",
+  "area": "Usumacinta",
+  "basin": "Usumacinta",
+  "putIn": "Zona Arqueológica de Yaxchilán",
+  "takeOut": "Desempeño",
+  "start": [
+    16.902354,
+    -90.968243
+  ],
+  "end": [
+    17.053349,
+    -91.214895
+  ],
+  "km": 45,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-usumacinta-chiapas-mexico",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
+  }
+}

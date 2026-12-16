@@ -1,0 +1,50 @@
+{
+  "id": "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
+  "river": "Allier",
+  "section": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire",
+  "basin": "Loire",
+  "putIn": "Pont d’Alleyras – margen derecha (guía)",
+  "takeOut": "Monistrol – base aguas bravas, derecha antes puente (guía)",
+  "start": [
+    44.918902,
+    3.671888
+  ],
+  "end": [
+    44.968379,
+    3.649196
+  ],
+  "km": 13,
+  "duration": "3–4 h (estimación; porteo)",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
+  "description": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Alleyras [Pont D33]",
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
+    "min": "15",
+    "good": "20–50",
+    "max": null,
+    "units": "m³/s"
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p5-vieil-allier-pont-dalleyras-monistrol-mapa-de-referencia-299648358",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "rivermap": "https://rivermap.org/map/?inf=5200",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

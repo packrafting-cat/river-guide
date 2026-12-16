@@ -1,0 +1,51 @@
+{
+  "id": "sesia-alpine-sprint",
+  "river": "Sesia",
+  "section": "Alpine Sprint",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Ponte di Otra Sesia",
+  "takeOut": "Alpin Rider Center - Valsesia Outdoor",
+  "start": [
+    45.819038,
+    8.000713
+  ],
+  "end": [
+    45.813585,
+    8.031459
+  ],
+  "km": 2.8,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Rápido del doble boof",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Campertogno",
+    "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "min": "40",
+    "good": "50-90",
+    "max": "100",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237930088?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
+    "rivermap": "https://rivermap.org/map/?inf=225#qKu---XhHnA8gjeV0hJX-xZhAOhS",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:846",
+    "video": "https://youtu.be/Q_FpuyjjCuI?si=BzmjA3tCYqdSAwk2"
+  }
+}

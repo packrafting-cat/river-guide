@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+  "river": "Colorado",
+  "section": "T1 Lees Ferry a Soap Creek camp. Day 1 - Marble Canyon",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Marble Canyon",
+  "basin": "Colorado",
+  "putIn": "Lee's Ferry",
+  "takeOut": "Soak Creek Camp",
+  "start": [
+    36.865845,
+    -111.586794
+  ],
+  "end": [
+    36.740344,
+    -111.694201
+  ],
+  "km": 18.3,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Badger rapid (5). Tierras Navajo",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/240315413?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1b4lg5dLZOF6HOOfpn7Af0EV5nx4v2yY"
+  }
+}

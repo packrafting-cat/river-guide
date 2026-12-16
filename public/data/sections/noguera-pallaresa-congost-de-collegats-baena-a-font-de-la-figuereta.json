@@ -1,0 +1,51 @@
+{
+  "id": "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+  "river": "Noguera Pallaresa",
+  "section": "Congost de Collegats.Baena a Font de la Figuereta",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Congost de Collegats",
+  "basin": "Ebro",
+  "putIn": "Pont de Baena",
+  "takeOut": "Font de la Figuereta",
+  "start": [
+    42.313128,
+    1.060977
+  ],
+  "end": [
+    42.418547,
+    1.133218
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Rápido de la Víbora y congost de collegats",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "A252 Escaló",
+    "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_"
+  }
+}

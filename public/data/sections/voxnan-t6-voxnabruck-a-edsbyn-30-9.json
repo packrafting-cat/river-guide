@@ -1,0 +1,49 @@
+{
+  "id": "voxnan-t6-voxnabruck-a-edsbyn-30-9",
+  "river": "Voxnan",
+  "section": "T6 Voxnabruck a Edsbyn 30.9",
+  "country": "Suecia",
+  "region": "Hälsingland",
+  "area": "Voxnabruck",
+  "basin": "Voxnan",
+  "putIn": "Voxnabruk",
+  "takeOut": "Puente de Edsbyn",
+  "start": [
+    61.362951,
+    15.526104
+  ],
+  "end": [
+    61.377979,
+    15.814178
+  ],
+  "km": 30.7,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Sin dificultades destacables",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Nybro SMHI's station",
+    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/238651672?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan"
+  }
+}

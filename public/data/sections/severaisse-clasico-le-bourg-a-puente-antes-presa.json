@@ -1,0 +1,43 @@
+{
+  "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
+  "river": "Séveraisse",
+  "section": "Clásico Le Bourg a puente antes presa",
+  "country": "Francia",
+  "region": "Hautes-Alpes",
+  "area": "Valgaudemar Valley",
+  "basin": "Séveraisse",
+  "putIn": "Playa de piedra salida en puente Le Bourg",
+  "takeOut": "Salida Severaisse",
+  "start": [
+    44.824473,
+    6.233335
+  ],
+  "end": [
+    44.824351,
+    6.231964
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Rápido clase IV del puente. Con volumen és un rio muy rápido con pocos stops y puede tener arboles bloqueando el paso",
+  "description": "Blog de mekong",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-severaisse-ruta-rio-caminata-mekong-packraft-festival-2023-y-2024-178388070",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/severaisse/parcours:1149",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9"
+  }
+}

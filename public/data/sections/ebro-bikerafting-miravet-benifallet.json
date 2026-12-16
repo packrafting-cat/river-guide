@@ -1,0 +1,40 @@
+{
+  "id": "ebro-bikerafting-miravet-benifallet",
+  "river": "Ebro",
+  "section": "Bikerafting Miravet -Benifallet",
+  "country": "España",
+  "region": "Ebro",
+  "area": "Miravet",
+  "basin": "Ebro",
+  "putIn": "Antiguo paso de barca Benifallet",
+  "takeOut": "Embarcadero de Miravet",
+  "start": [
+    41.036773,
+    0.599297
+  ],
+  "end": [
+    41.00806,
+    0.565588
+  ],
+  "km": 25,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Pas de Barrufemes, Castell de MIravet",
+  "description": "Uno de los tramos más bonitos del rio Ebro",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-benifallet-pas-de-barrufemes-miravet-benifallet-180615931"
+  }
+}

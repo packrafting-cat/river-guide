@@ -1,0 +1,42 @@
+{
+  "id": "supsa-t1-classic",
+  "river": "Supsa",
+  "section": "T1 Classic",
+  "country": "Georgia",
+  "region": "Bukistsikhe / Chokhatauri",
+  "area": "Guria",
+  "basin": "Supsa",
+  "putIn": "Embarque",
+  "takeOut": "Desembarque zona de baño y puente",
+  "start": [
+    41.9867,
+    42.3412
+  ],
+  "end": [
+    41.9975,
+    42.2959
+  ],
+  "km": 6,
+  "duration": "1h30",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNwlanA2k4F4Bd1HOxh7PCXtPCKgSE1zTqzVxYJ9L2mYzMm2WOiEO6fG1RvrjIkwsLtCZq9AMcZr3BATjdt_bjev8FdA9XoUJBMayDPT3UegyJO1D28sa7_hgGljdnnsNjAmrSp4g9hFUbjhzGkv2PCgQ=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-supsa-georgia-packraft-tour-2026",
+    "wikiloc": "https://loc.wiki/t/294662488?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18IpICEtBJd_N4XwNQrgA1hdfrC1Gx_Y"
+  }
+}

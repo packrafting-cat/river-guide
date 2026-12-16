@@ -1,0 +1,42 @@
+{
+  "id": "drac-blanc-tramo-clasico",
+  "river": "Drac Blanc",
+  "section": "Tramo clásico",
+  "country": "Francia",
+  "region": "Alpes",
+  "area": "Gap",
+  "basin": "Drac Blanc",
+  "putIn": "Puente de inicio",
+  "takeOut": "Pont de Corbières",
+  "start": [
+    44.729491,
+    6.251456
+  ],
+  "end": null,
+  "km": 5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOuUEqfKWtUgdwk_wHrrHVatyWmXvaGrccedEYaEyslrArqEC0Le4lRFSQ6zJdfgtIoWC6CMyZpiIx9lk1O0edi-Y7Hb4rDJ9xkvJhqGX8z3ksV9sq8vBC5k9iW4SuODvOoy_ymQjwH7d17v01FlIb2=w1730-h1298-s-no-gm?authuser=0",
+  "imageAlt": "El equipo en el embarque",
+  "links": {
+    "blog": "https://blog.packrafting.cat/le-drac-blanc-mekong-packraft-festival",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-le-drac-blanc-river-les-borels-la-coche-169909274",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
+    "rivermap": "https://rivermap.org/map/?inf=1305#nKx---XEJjRvnCJf01WZp7Ey3r3oa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Drac_Blanc/parcours:2008",
+    "photos": "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6"
+  }
+}

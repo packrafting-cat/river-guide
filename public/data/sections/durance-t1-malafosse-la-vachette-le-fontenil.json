@@ -1,0 +1,50 @@
+{
+  "id": "durance-t1-malafosse-la-vachette-le-fontenil",
+  "river": "Durance",
+  "section": "T1 Malafosse (La Vachette - Le Fontenil)",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Briançon",
+  "basin": "Ródano",
+  "putIn": "Embarque puente N94",
+  "takeOut": "Pont du Fontenil",
+  "start": [
+    44.9141,
+    6.673943
+  ],
+  "end": [
+    44.903087,
+    6.657501
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Val-des-Prés (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X001001002",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOX5w7V_bNRSp8aGQtlfGxM7C7mToxIFdF6FsdqwJ5RMXlSitMK_dJQf6pOrJe1mn-M1Ygd-5Gu-vvjISkov0w-haHi8NRh7h3sMmrKnlK9KBY5A3oBXRmVkpW7wNmuIag18594oZpCBbER4Z6NevrwRw=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=365#sKx---9tTPRvD_4L_pTlV7_yZFAMa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384"
+  }
+}

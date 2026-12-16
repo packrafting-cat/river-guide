@@ -1,0 +1,49 @@
+{
+  "id": "allier-p12-chanteuges-langeac",
+  "river": "Allier",
+  "section": "P12 – Chanteuges – Langeac",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire",
+  "basin": "Loire",
+  "putIn": "Camping La Gravière",
+  "takeOut": "Langeac – área picnic antes puente, alternativa EVO",
+  "start": [
+    45.073111,
+    3.541083
+  ],
+  "end": [
+    45.100222,
+    3.499417
+  ],
+  "km": 6,
+  "duration": "45 min–1 h (EVO)",
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Île d’Amour: solo paso acondicionado derecho según orden 2024-409; reconocimiento y porteo si no es seguro.",
+  "description": "Île d’Amour: solo paso acondicionado derecho según orden 2024-409; reconocimiento y porteo si no es seguro.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Langeac",
+    "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p12-chanteuges-langeac-mapa-de-referencia-299648560",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

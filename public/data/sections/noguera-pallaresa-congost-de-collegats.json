@@ -1,0 +1,48 @@
+{
+  "id": "noguera-pallaresa-congost-de-collegats",
+  "river": "Noguera Pallaresa",
+  "section": "Congost de Collegats",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Pirineos",
+  "basin": "Ebro",
+  "putIn": "Parking Pont de Baena",
+  "takeOut": "Font de la Figuereta",
+  "start": [
+    42.495564,
+    1.214548
+  ],
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-noguera-pallaresa-pont-de-baena-congost-de-collegats-font-de-la-figuereta-121577575",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=5017#mKx---XUCYA1j8HXxiIcp7oy1_HAa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

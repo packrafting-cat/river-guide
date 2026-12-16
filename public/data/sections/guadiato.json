@@ -1,0 +1,40 @@
+{
+  "id": "guadiato",
+  "river": "Guadiato",
+  "section": "",
+  "country": "España",
+  "region": "Córdoba",
+  "area": "Sierra Morena",
+  "basin": "Guadalquivir",
+  "putIn": "Puente de los Arenales",
+  "takeOut": "Puente de los Boquerones",
+  "start": [
+    37.970362,
+    -4.868213
+  ],
+  "end": [
+    37.951213,
+    -4.96396
+  ],
+  "km": null,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w2213-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://go.packrafting.cat/packraft-en-el-rio-guadiato"
+  }
+}

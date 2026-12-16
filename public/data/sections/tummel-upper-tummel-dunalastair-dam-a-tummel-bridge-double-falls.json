@@ -1,0 +1,42 @@
+{
+  "id": "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
+  "river": "Tummel",
+  "section": "Upper Tummel – Dunalastair Dam a Tummel Bridge (Double Falls)",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Tummel Bridge / Perthshire",
+  "basin": "Tummel",
+  "putIn": "Dunalastair Dam — aguas abajo de la presa",
+  "takeOut": "Tummel Bridge",
+  "start": [
+    56.70659,
+    -4.08572
+  ],
+  "end": [
+    56.70677,
+    -4.02128
+  ],
+  "km": 4.5,
+  "duration": "2–3 h (referencia)",
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Falls of Tummel (IV); Big Slide (III+). Río regulado por presa; consultar desembalses.",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-river-tummel-scotland",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VJKwWFDocmNR9eW7-CItoCOna9eTVAM",
+    "photos": "https://photos.app.goo.gl/9Mv8Zk1a41W6dG4aA"
+  }
+}

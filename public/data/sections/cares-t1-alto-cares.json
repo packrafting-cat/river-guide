@@ -1,0 +1,40 @@
+{
+  "id": "cares-t1-alto-cares",
+  "river": "Cares",
+  "section": "T1 Alto Cares",
+  "country": "España",
+  "region": "Asturias",
+  "area": "Picos de Europa",
+  "basin": "Cantábrico",
+  "putIn": "Embarque Alto Cares",
+  "takeOut": "Las Arenas de Cabrales",
+  "start": [
+    43.266402,
+    -4.832089
+  ],
+  "end": [
+    43.300223,
+    -4.817566
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oV2WXLcYkWexADed339At9Y97unaHVo"
+  }
+}

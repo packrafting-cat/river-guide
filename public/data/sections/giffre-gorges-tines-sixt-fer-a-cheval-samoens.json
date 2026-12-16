@@ -1,0 +1,50 @@
+{
+  "id": "giffre-gorges-tines-sixt-fer-a-cheval-samoens",
+  "river": "Giffre",
+  "section": "Gorges Tines - Sixt Fer a cheval - Samoens",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Cerca Chamonix",
+  "basin": "Giffre",
+  "putIn": "Area Caravanas Sixt Fer a Cheval",
+  "takeOut": "Parking de Salida",
+  "start": [
+    46.054719,
+    6.776114
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Ojo a la entrada a la Gorga de Tines",
+  "description": "Entorno idilico alpino, hacer scouting de la Gorga des del puente colgante y por un camino un poco complicado acercarse al rapido de la entrada de la Gorga, este rapido con alto nivel agua puede ser peligroso",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Samoëns [DREAL] (Giffre)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V012000202",
+    "min": "38",
+    "good": "47-35",
+    "max": "75",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-a-les-gorges-tines-rio-le-giffre-de-sixt-fer-a-cheval-a-samoens",
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-le-guifre-an-gorges-de-tignes-september-2022-121121607",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1mJNZrvJQViXZX1D4_b3ajjHZSKHpbhM",
+    "rivermap": "https://rivermap.org/map/?inf=313#mKv---XoCMTFC0yx6Yk9-P6JUs-O",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/giffre/parcours:994",
+    "video": "https://youtu.be/eoe3efBf90s?si=CGLpk85Dd2Kvhz0e",
+    "photos": "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5"
+  }
+}

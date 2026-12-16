@@ -1,0 +1,38 @@
+{
+  "id": "ebro-tortosa-amposta",
+  "river": "Ebro",
+  "section": "Tortosa-Amposta",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Moixonet Feixista",
+  "takeOut": "Embarcadero d'Amposta",
+  "start": [
+    40.813965,
+    0.520352
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "SailRafting",
+  "kind": "river",
+  "craft": "sailraft",
+  "rating": 2,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Navegación a Vela amb vent de dalt",
+  "description": "Packraft a vela aprovechando el \"vent de dalt\"",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/tortosa-amposta-1113024",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

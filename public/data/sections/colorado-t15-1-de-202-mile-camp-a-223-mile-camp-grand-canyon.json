@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+  "river": "Colorado",
+  "section": "T15 +1 de 202 Mile camp a 223 Mile Camp Grand Canyon",
+  "country": "Estados Unidos",
+  "region": "Yavapai County",
+  "area": "Lower Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "202 Mile Camp",
+  "takeOut": "232 Mile Camp",
+  "start": [
+    36.052195,
+    -113.350473
+  ],
+  "end": [
+    35.775519,
+    -113.359391
+  ],
+  "km": 36.5,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "205 i 209 mile rapid(5)",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242906185?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo"
+  }
+}

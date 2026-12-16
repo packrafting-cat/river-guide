@@ -1,0 +1,43 @@
+{
+  "id": "garona-luis-audio-niveles",
+  "river": "Garona",
+  "section": "Luis, audio niveles",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Vall Aran",
+  "basin": "Garona",
+  "putIn": "Pont des Bordes",
+  "takeOut": "Parking Rotonda de Bossost",
+  "start": [
+    42.738555,
+    0.723318
+  ],
+  "end": [
+    42.781109,
+    0.690676
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-garona-bordes-bossost-182714964",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1FBVhPTn3YsSg96rQK22PpTcOSu8AqZA",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/garona/parcours:1073",
+    "video": "https://youtu.be/7EoZs0eF3MY?si=JzS2ZtdfwYmk_ECb"
+  }
+}

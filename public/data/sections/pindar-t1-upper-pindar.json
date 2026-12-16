@@ -1,0 +1,43 @@
+{
+  "id": "pindar-t1-upper-pindar",
+  "river": "Pindar",
+  "section": "T1 Upper Pindar",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": null,
+  "basin": "Ganges",
+  "putIn": "Aguas arriba Puente Tharali",
+  "takeOut": "Raghav Home Stay",
+  "start": [
+    30.07124,
+    79.502948
+  ],
+  "end": [
+    30.134495,
+    79.382437
+  ],
+  "km": 16.7,
+  "duration": "3h",
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Rápidos, rápidos y más rápidos",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOUHtheVOj4PQ6dWTtnKdNvmh-VDHFQahlx7No8NSlgzMbCyi1zKF-rRMY01wEuL5pUD-_3VT9iLuEO2OBcenfqjKhJzki2quxVyEcYoijzpge3Pg6YrPHWKJQNpvx1aJtDuguV4822W-iwb-0zMa69Ig=w706-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-pindar-india",
+    "wikiloc": "https://loc.wiki/t/298079691?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1cPooDQrO6tb6h8mPP-tpp9cIVkjlIz4",
+    "photos": "https://photos.app.goo.gl/jsNihhUdYmUq3aS26"
+  }
+}

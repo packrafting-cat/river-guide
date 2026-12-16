@@ -1,0 +1,51 @@
+{
+  "id": "porma-leon-2",
+  "river": "Porma",
+  "section": "León",
+  "country": "España",
+  "region": "León",
+  "area": "Valle del Porma",
+  "basin": "Duero",
+  "putIn": "Casa de la CH Duero",
+  "takeOut": "Puente Viejo S XVII",
+  "start": [
+    42.923242,
+    -5.297764
+  ],
+  "end": [
+    42.877678,
+    -5.320606
+  ],
+  "km": 6,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": "2 Presas con posible rebufo, la primera se corre por la derecha con un buen salto boof y la segunda por el rápido de la izquierda. Un rápido de clase III, el rápido de Remellán.",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Porma en la salida embalse de Porma",
+    "gaugeUrl": "https://www.saihduero.es/risr/EA011",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczN9Z0enVv2-Pq-l_8lRbBzryEPfa4SAZXe3q4MMlZA4xwBLRE3TQZqK8JOcTzAyJjwrzdGdphqeWgn1m4mtvzKe8Zb7PfqaQy4OZ-hzm_hhtro_Q2PpAo60mp-SZN1E-HxmeaV9ZchZ-VekzPmRhj1Asg=w543-h966-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-porma-leon",
+    "wikiloc": "https://loc.wiki/t/272779949?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ZLEm4rmjiGH2osje_337yqwjYZOt_FM",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Porma/parcours:3248",
+    "photos": "https://photos.app.goo.gl/9PKu9pMyUGT89Fro9"
+  }
+}

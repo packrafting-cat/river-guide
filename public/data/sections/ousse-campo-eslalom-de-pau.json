@@ -1,0 +1,41 @@
+{
+  "id": "ousse-campo-eslalom-de-pau",
+  "river": "Ousse",
+  "section": "Campo eslálom de Pau",
+  "country": "Francia",
+  "region": "Pirineos Franceses",
+  "area": "Pau",
+  "basin": "Ousse",
+  "putIn": "Inicio",
+  "takeOut": "Fin",
+  "start": [
+    43.294502,
+    -0.3853
+  ],
+  "end": [
+    43.293736,
+    -0.388229
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 2,
+  "ratingWW": 4,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPqvtaKSzbCcXqBAP0Z-UUNF0comdvG50pyKBn4aCiBiUiDFxCeDWf2sy_DLz7j6-rrqdphagYgjSA0DdOYUvzkt9HAFCgqaEE5REAR2_uBiIV2v5r4yuz1-iF-EVcg3mep6e3Ls66pQ0cbx0QaTaxw=w2560-h1150-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-campo-eslalom-pau-rio-ousse",
+    "photos": "https://photos.app.goo.gl/VeuBFnvMmPE4QH4g6"
+  }
+}

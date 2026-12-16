@@ -1,0 +1,49 @@
+{
+  "id": "allier-p7-prades-langeac",
+  "river": "Allier",
+  "section": "P7 – Prades – Langeac",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire",
+  "basin": "Loire",
+  "putIn": "Prades – playa izquierda antes puente D48 (guía)",
+  "takeOut": "Langeac",
+  "start": [
+    45.029086,
+    3.595445
+  ],
+  "end": [
+    45.100222,
+    3.499417
+  ],
+  "km": 13.5,
+  "duration": "1 h 30–2 h (EVO)",
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
+  "description": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Langeac",
+    "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p7-prades-langeac-mapa-de-referencia-299648449",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

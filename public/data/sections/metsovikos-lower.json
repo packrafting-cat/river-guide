@@ -1,0 +1,40 @@
+{
+  "id": "metsovikos-lower",
+  "river": "Metsovikos",
+  "section": "Lower",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Metsovo",
+  "basin": "Arachthos",
+  "putIn": "Puente a Sioutsos",
+  "takeOut": "Puente Mpatza cerca de Arachtos Potamos",
+  "start": [
+    39.72124,
+    21.039232
+  ],
+  "end": [
+    39.692291,
+    21.0085
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY"
+  }
+}

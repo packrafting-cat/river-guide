@@ -1,0 +1,41 @@
+{
+  "id": "langarica-langarica-canyon",
+  "river": "Langarica",
+  "section": "Langarica Canyon",
+  "country": "Albania",
+  "region": "Vjosa",
+  "area": "Permet",
+  "basin": "Vjosa",
+  "putIn": "Hidrocentrali i Lengaricës",
+  "takeOut": "Parking Langarica Canyon",
+  "start": [
+    40.26063,
+    20.468142
+  ],
+  "end": [
+    40.24599,
+    20.438317
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Cañón muy estrecho, con gran volumen de agua puede ser muy complicado, aunque des de que hay la presa lo complicado es cogerlo con agua suficiente para palear. Con bajos volumenes es un cañón que se camina y muy frecuentado por turistas.",
+  "description": null,
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230125016?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1BD6jujzmiNUsKPKKS8UwwQbUkuzZpls"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "cares-t2-bajo-cares",
+  "river": "Cares",
+  "section": "T2 Bajo Cares",
+  "country": "España",
+  "region": "Asturias",
+  "area": "Picos de Europa",
+  "basin": "Cantábrico",
+  "putIn": "Gasolinera E.S.C Petroleos",
+  "takeOut": "Puente la Vidre",
+  "start": [
+    43.298265,
+    -4.795982
+  ],
+  "end": [
+    43.315412,
+    -4.716843
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Pasos sifonados de la Pared del agua",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oV2WXLcYkWexADed339At9Y97unaHVo"
+  }
+}

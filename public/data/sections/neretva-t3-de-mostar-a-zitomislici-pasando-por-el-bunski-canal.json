@@ -1,0 +1,50 @@
+{
+  "id": "neretva-t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal",
+  "river": "Neretva",
+  "section": "T3 de Mostar a Žitomislići pasando por el Bunski Canal",
+  "country": "Bosnia y Herzegovina",
+  "region": "Herzegovina",
+  "area": "Mostar",
+  "basin": "Neretva",
+  "putIn": "Plaža Pijesak Carina",
+  "takeOut": "Konoba Narenta bar en Žitomislići",
+  "start": [
+    43.349871,
+    17.811075
+  ],
+  "end": [
+    43.204265,
+    17.787422
+  ],
+  "km": 20,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Ojo con el primer rápido (porteable) porque tiene un nivel de dificultad muy superior al resto de rápidos.",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Hidrološka postaja Mostar",
+    "gaugeUrl": "https://avpjm.jadran.ba/vodomjerne_stanice/1/Mostar",
+    "min": "150",
+    "good": "200-450",
+    "max": "600",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/236648822?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
+    "rivermap": "https://rivermap.org/map/?inf=5174#qKB---XUHSA1X9NHNeRRv-P6JAnbK",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA"
+  }
+}

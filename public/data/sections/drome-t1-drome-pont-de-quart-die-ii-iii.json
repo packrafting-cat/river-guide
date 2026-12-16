@@ -1,0 +1,43 @@
+{
+  "id": "drome-t1-drome-pont-de-quart-die-ii-iii",
+  "river": "Drôme",
+  "section": "T1 Drôme Pont de Quart - Die II (III)",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Drôme",
+  "basin": "Ródano",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.708,
+    5.4007
+  ],
+  "end": [
+    44.748299,
+    5.376
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
+    "rivermap": "https://rivermap.org/map/?inf=856",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+  "river": "Ter",
+  "section": "Gorges del Ter de Susqueda al panta de Pasteral",
+  "country": "España",
+  "region": "Girona",
+  "area": "Cellera del Ter",
+  "basin": "Cuencas internas de Cataluña",
+  "putIn": "Embarque base presa Susqueda",
+  "takeOut": "Inicio de la presa del Pasteral",
+  "start": [
+    41.9839,
+    2.529
+  ],
+  "end": [
+    41.9845,
+    2.5807
+  ],
+  "km": 6.2,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Múltiples rápidos potentes con HW",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/241090427?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter/parcours:2341"
+  }
+}

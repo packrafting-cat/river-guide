@@ -1,0 +1,49 @@
+{
+  "id": "arnego-tramo-clasico",
+  "river": "Arnego",
+  "section": "Tramo clásico",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Galicia Costa",
+  "putIn": "Ponte Vilariño",
+  "takeOut": "Area Recreativa do río Arnego",
+  "start": [
+    42.747228,
+    -8.050701
+  ],
+  "end": null,
+  "km": 9.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Rápido de clase IV con mucho desnivel y un rebufo",
+  "description": "Bajada realizada durante el Packraft Kayak Tour Galicia 2025 con Luis, Ivan y David guiados por Fredy de Govin Kayak Galicia",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Arnego_Ulla",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w1717-h966-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-arnego-galicia#section-6702108",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-galicia-tramo-clasico-del-arnego-packrafting-galicia-2025-204851780",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arnego/parcours:3158",
+    "video": "https://youtu.be/1NGsFUMUfhU?si=91jQ7upJpYNXS8bL",
+    "photos": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
+  }
+}

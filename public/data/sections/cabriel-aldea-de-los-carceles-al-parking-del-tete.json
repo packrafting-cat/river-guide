@@ -1,0 +1,43 @@
+{
+  "id": "cabriel-aldea-de-los-carceles-al-parking-del-tete",
+  "river": "Cabriel",
+  "section": "Aldea de los carceles al parking del Tete",
+  "country": "España",
+  "region": "Valencia",
+  "area": "Hoces del Cabriel",
+  "basin": "Júcar",
+  "putIn": "Aldea de Los Carceles",
+  "takeOut": "Área Recreativa Río Cabriel - Hoz del Tete",
+  "start": [
+    39.415857,
+    -1.500593
+  ],
+  "end": [
+    39.378473,
+    -1.42536
+  ],
+  "km": 30,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Entorno menos espectacular però esta lleno de asuds con olas ideales para aprender a surfear",
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-cabriel-merendero-de-los-carceles-tamayo-el-retorno-area-recreativa-del-tete-180460272",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1H61_Xs8hq5OmiJtqsoA4g_24mmMTvKo",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabriel-2/parcours%3A3234",
+    "video": "https://www.youtube.com/user/carlosizquie"
+  }
+}

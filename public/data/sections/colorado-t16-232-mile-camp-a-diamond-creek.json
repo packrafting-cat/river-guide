@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t16-232-mile-camp-a-diamond-creek",
+  "river": "Colorado",
+  "section": "T16 232 Mile Camp a Diamond Creek",
+  "country": "Estados Unidos",
+  "region": "Yavapai County",
+  "area": "Lower Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "232 Mile Camp",
+  "takeOut": "Diamond Creek",
+  "start": [
+    35.775519,
+    -113.359391
+  ],
+  "end": [
+    35.765567,
+    -113.373178
+  ],
+  "km": 1.75,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Diamond Creek",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242908058?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo"
+  }
+}

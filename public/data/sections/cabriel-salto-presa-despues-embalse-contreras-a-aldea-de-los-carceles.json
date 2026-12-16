@@ -1,0 +1,43 @@
+{
+  "id": "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles",
+  "river": "Cabriel",
+  "section": "Salto presa despues embalse contreras a Aldea de los Carceles",
+  "country": "España",
+  "region": "Valencia",
+  "area": "Hoces del Cabriel",
+  "basin": "Júcar",
+  "putIn": "Presa de Mirasol",
+  "takeOut": "Aldea de Los Carceles",
+  "start": [
+    39.534825,
+    -1.501251
+  ],
+  "end": [
+    39.487181,
+    -1.503858
+  ],
+  "km": 26,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Salto de la presa, los 3 rapidos de las hoces (caos, pugatorio, muro) y los posibles tapones en el rio por los barrancos que aportan agua al cabriel",
+  "description": "Un rio y un entorno top, uno de los mejores cañones de España y segurament unas de las agua de mas calidad de ESpaña y Europa",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-cabriel-contreras-puente-de-hierro-puente-fonseca-puente-vadocanas-santa-barbara-180436769",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1H61_Xs8hq5OmiJtqsoA4g_24mmMTvKo",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabriel-2/parcours:3234",
+    "video": "https://www.youtube.com/user/carlosizquie"
+  }
+}

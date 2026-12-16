@@ -1,0 +1,39 @@
+{
+  "id": "melloul-puente-hierro-ahansal-dunachale-tilouguite",
+  "river": "Melloul",
+  "section": "Puente HIerro- Ahansal | Dunachale - Tilouguite",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": "Melloul-Dunachale",
+  "basin": "Melloul-Dunachale",
+  "putIn": "Puente de Hierro Melloul",
+  "takeOut": "Puente de Tilouguite",
+  "start": [
+    32.036531,
+    -6.133893
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-marruecos-2024-melloul-river-y-dunachale-ahansal-hasta-tilouguite-178619511",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW"
+  }
+}

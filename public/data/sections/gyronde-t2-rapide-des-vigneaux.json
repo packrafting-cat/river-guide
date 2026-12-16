@@ -1,0 +1,44 @@
+{
+  "id": "gyronde-t2-rapide-des-vigneaux",
+  "river": "Gyronde",
+  "section": "T2 Rapide des Vigneaux",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Durance",
+  "basin": "Ródano",
+  "putIn": "Embarque",
+  "takeOut": "Desembarque en puente",
+  "start": [
+    44.8223,
+    6.534279
+  ],
+  "end": [
+    44.819629,
+    6.547479
+  ],
+  "km": 1.2,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Mucho peligro! Solo expertos y con el nivel de agua adecuado",
+  "description": "Atenció clase V-V+ o infranqueable",
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNq4j3gPyaqSxfJEHS7iMig5IZLcR0qQ8Vg8g0nURzTy4vA1rRDadHq5Pp7Xy6xnl5RWqJUP45GIordArsroNSPqmex-j4WKiBVj72U0Smvlw4f2us3nEDxGxexT62N9Z5PmK7Zpfu1XZ_CeWVD0diwHQ=w1920-h1080-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-gyr-gyronde-durance-valley",
+    "wikiloc": "https://loc.wiki/t/263882653?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11tqLv7CeGx6S6W0VhD_bFMi2-RBNQMY",
+    "rivermap": "https://rivermap.org/map/?inf=790#sKw---9vXy2QVOwc-hI-x09X9emM",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "herault-t4-canon-del-diable",
+  "river": "Hérault",
+  "section": "T4 Cañón del Diable",
+  "country": "Francia",
+  "region": "Departamento Herault",
+  "area": "Saint-Guilhem-le-Désert",
+  "basin": "Hérault",
+  "putIn": "Embarque des del barranco afluente",
+  "takeOut": "Plage du Pont du Diable",
+  "start": [
+    43.744381,
+    3.563066
+  ],
+  "end": [
+    43.706058,
+    3.558253
+  ],
+  "km": 4.8,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Bonita valle de agua oscura, con unos 6 rápidos destacados de nivel III, caudal minimos de 4 cumecs, tipod drop and pool, roca de granito, scouting y porteo fácil.",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Gignac",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Y214001002",
+    "min": "2",
+    "good": "9-23",
+    "max": "30",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/240647073?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=13GVl8AWpkgGvUa-Og01rrFbsLnEIFp0",
+    "rivermap": "https://rivermap.org/map/?inf=1100#qKw---XEjHRtzyZfUXt9F19XYC4x",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082"
+  }
+}

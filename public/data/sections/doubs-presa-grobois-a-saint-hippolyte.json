@@ -1,0 +1,39 @@
+{
+  "id": "doubs-presa-grobois-a-saint-hippolyte",
+  "river": "Doubs",
+  "section": "Presa Grobois a Saint- Hippolyte",
+  "country": "Francia",
+  "region": "Francia",
+  "area": "Doubs",
+  "basin": "Doubs",
+  "putIn": "Barrage hydroélectrique de Grosbois",
+  "takeOut": "Parking Saint Hippolyte",
+  "start": [
+    47.334672,
+    6.868394
+  ],
+  "end": null,
+  "km": 13,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/rio-doubs-bikeraft-packraft-soulce-cernay-a-puente-de-saint-hippolyte-177900379",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WoqJ5CpUdQbNa86FtLy9-h-TVZ7xry8",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs"
+  }
+}

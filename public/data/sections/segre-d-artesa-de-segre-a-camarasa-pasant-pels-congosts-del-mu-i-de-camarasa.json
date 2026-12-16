@@ -1,0 +1,42 @@
+{
+  "id": "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+  "river": "Segre",
+  "section": "D'Artesa de Segre a Camarasa pasant pels congosts del Mu i de Camarasa",
+  "country": "España",
+  "region": "Lleida",
+  "area": null,
+  "basin": "Ebro",
+  "putIn": "Zona de pícnic la Palanca",
+  "takeOut": "Riu la platgeta",
+  "start": [
+    41.901855,
+    1.041272
+  ],
+  "end": [
+    41.900245,
+    0.885814
+  ],
+  "km": 18.7,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/213470398?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

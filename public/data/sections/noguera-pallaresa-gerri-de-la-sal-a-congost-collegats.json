@@ -1,0 +1,48 @@
+{
+  "id": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+  "river": "Noguera Pallaresa",
+  "section": "Gerri de la Sal a Congost Collegats",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Congost de Collegats",
+  "basin": "Ebro",
+  "putIn": "Parking Gerri de la Sal",
+  "takeOut": "Font de la Figuereta",
+  "start": [
+    42.323403,
+    1.064322
+  ],
+  "end": null,
+  "km": 9,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Rio Noguera Pallaresa",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-kayak-llavorsi-pont-de-gulleri-santuari-darbolo-monestir-de-santa-maria-de-gerri-ortone-146116606",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "sella-descenso-internacional-del-sella",
+  "river": "Sella",
+  "section": "Descenso Internacional del Sella",
+  "country": "España",
+  "region": "Asturias",
+  "area": "Ribadesella",
+  "basin": "Cantábrico",
+  "putIn": "Puente Peatonal sobre el rio Piloña",
+  "takeOut": "Ribadesella",
+  "start": [
+    43.388375,
+    -5.185442
+  ],
+  "end": null,
+  "km": 16,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2003,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-sella-descenso-internacional-del-sella-182504233",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sella"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+  "river": "Noguera Pallaresa",
+  "section": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
+  "country": "España",
+  "region": "Pirineos Lleida",
+  "area": "Congost de Collegats",
+  "basin": "Ebro",
+  "putIn": "Aparcamiento Gerri de la Sal",
+  "takeOut": "Font de la Figuereta",
+  "start": [
+    42.324722,
+    1.065888
+  ],
+  "end": [
+    42.418547,
+    1.133218
+  ],
+  "km": 8.91,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Rápido de la Víbora y congost de collegats",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "A252 Escaló",
+    "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230736713?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_"
+  }
+}

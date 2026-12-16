@@ -1,0 +1,44 @@
+{
+  "id": "tajo-rio-tajo-todos-los-tramos-alto-tajo",
+  "river": "Tajo",
+  "section": "Río Tajo. Todos los tramos (Alto Tajo)",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": "Alto Tajo",
+  "basin": "Tajo",
+  "putIn": "Camping la serradora",
+  "takeOut": "Puente de Peñalén",
+  "start": [
+    40.594001,
+    -1.92867
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": "I-III",
+  "gmin": 1,
+  "gmax": 3,
+  "category": "Packraft WW I-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Salto de la Rata y sifón (T1); Las Gradas (T2)",
+  "description": "Río Tajo (general)",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "AR03TAJO EN AZUD DE C.N. TRILLO",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+  }
+}

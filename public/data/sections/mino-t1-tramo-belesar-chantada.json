@@ -1,0 +1,41 @@
+{
+  "id": "mino-t1-tramo-belesar-chantada",
+  "river": "Miño",
+  "section": "T1 Tramo Belesar, Chantada",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Chantada",
+  "basin": "Miño-Sil",
+  "putIn": "Presa de Belesar",
+  "takeOut": "Puente de San Fiz",
+  "start": [
+    42.626288,
+    -7.708767
+  ],
+  "end": [
+    42.607242,
+    -7.718565
+  ],
+  "km": 2.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259365587?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc"
+  }
+}

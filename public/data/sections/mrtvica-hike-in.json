@@ -1,0 +1,41 @@
+{
+  "id": "mrtvica-hike-in",
+  "river": "Mrtvica",
+  "section": "Hike-in",
+  "country": "Montenegro",
+  "region": null,
+  "area": null,
+  "basin": "Morača",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.732965,
+    19.3354
+  ],
+  "end": [
+    42.719104,
+    19.367722
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mrtvika-montenegro",
+    "rivermap": "https://rivermap.org/map/?inf=1129#sKB---9xJsA1yA3jNjv6C-O6JjCr3"
+  }
+}

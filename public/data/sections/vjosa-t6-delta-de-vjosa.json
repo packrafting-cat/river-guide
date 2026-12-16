@@ -1,0 +1,42 @@
+{
+  "id": "vjosa-t6-delta-de-vjosa",
+  "river": "Vjosa",
+  "section": "T6 Delta de Vjosa",
+  "country": "Albania",
+  "region": "Sud de Albania",
+  "area": "Delta de Vjosa",
+  "basin": "Vjosa",
+  "putIn": "Campamento T5",
+  "takeOut": "Bar Restorant Xamo",
+  "start": [
+    40.656764,
+    19.378419
+  ],
+  "end": [
+    40.566103,
+    19.377012
+  ],
+  "km": 17.7,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237207286?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

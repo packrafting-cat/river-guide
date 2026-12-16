@@ -1,0 +1,45 @@
+{
+  "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
+  "river": "Verdon",
+  "section": "Precañón + Cañón del Verdón hasta Estelliere",
+  "country": "Francia",
+  "region": "Alpes Marítimos",
+  "area": "Palud Sur Verdon",
+  "basin": "Ródano",
+  "putIn": "Embarque Puente Carajuan",
+  "takeOut": "Pasarelle de l'Estellier",
+  "start": [
+    43.79299,
+    6.434118
+  ],
+  "end": [
+    43.742963,
+    6.341221
+  ],
+  "km": 14.4,
+  "duration": "6",
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "El rápido del Solitario en la entrada del Cañón y los grande bloques de rocas y pasos estrechos del Corredor Samson. Cuidado con el volumen de agua puede cambiar mucho",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczP20jgXpF9PlDkS9lTmBF8oSSJdwuaFqwyw8Bk382LOcsRyt16WwjkHKCHTSeRuvA5zX860s8wnG6jUAhm-Z2_2cqRDTfSdmPnDlgG78-O3wBexPG1tzjV-vtT3tEQPKV_4ckghMnMcZ3rxneEN50T7Pg=w484-h1073-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-verdon-grand-canyon-europeo",
+    "wikiloc": "https://loc.wiki/t/262761491?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "rivermap": "https://rivermap.org/map/?inf=398",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon",
+    "photos": "https://photos.app.goo.gl/h2wR7beLcCudrrGX6Packraft%20en%20el%20Preca%C3%B1on%20y%2010%20km%20iniciales%20del%20Ca%C3%B1%C3%B3n%20del%20Verd%C3%B3n.%20Francia"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "pindar-t2-lower-pindar",
+  "river": "Pindar",
+  "section": "T2 Lower Pindar",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": null,
+  "basin": "Ganges",
+  "putIn": "Raghav Home Stay",
+  "takeOut": "Karnaprayag",
+  "start": [
+    30.134495,
+    79.382437
+  ],
+  "end": null,
+  "km": 28,
+  "duration": "4h30",
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNcs8sTOnBphIqk2WXRS4wWL7XN94JU67XULCbj1LWIw-H-CMtQ_sb_A7rd4lOeGO4WG315Y0p4KIvKxj9nA0VG9MSRsBGmy9M7xmo_6_lRkWvXihveVJfYELhPuJjVvE6kQfTszLfHYRgF9YRCZ54bxQ=w781-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-pindar-india",
+    "wikiloc": "https://loc.wiki/t/298087518?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1cPooDQrO6tb6h8mPP-tpp9cIVkjlIz4",
+    "photos": "https://photos.app.goo.gl/6JJMVHQfqceA1n476"
+  }
+}

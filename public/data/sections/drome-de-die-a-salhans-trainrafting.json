@@ -1,0 +1,50 @@
+{
+  "id": "drome-de-die-a-salhans-trainrafting",
+  "river": "Drôme",
+  "section": "De Die a Salhans. Trainrafting",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Drôme",
+  "basin": "Ródano",
+  "putIn": "Embarque",
+  "takeOut": "Salhans Puente",
+  "start": [
+    44.757749,
+    5.355335
+  ],
+  "end": null,
+  "km": 23.4,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Ningún rápido ni peligro destacable",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Drome",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V428701202",
+    "min": "4",
+    "good": "22-58",
+    "max": "75",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans",
+    "wikiloc": "https://loc.wiki/t/263037881?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
+    "rivermap": "https://rivermap.org/map/?inf=857#mKw---XxwtwQTk9l7jDpF19X3QAs",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+    "video": "https://www.youtube.com/watch?v=027R8vU-RA8",
+    "photos": "https://photos.app.goo.gl/8yChmmTkFzTcmzFh9"
+  }
+}

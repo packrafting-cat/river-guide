@@ -1,0 +1,39 @@
+{
+  "id": "segre-eslalom-ponts",
+  "river": "Segre",
+  "section": "Eslálom Ponts",
+  "country": "España",
+  "region": "Slalom",
+  "area": "Ponts",
+  "basin": "Ebro",
+  "putIn": "Parc de la Roca del Call",
+  "takeOut": "Parc de la Roca del Call",
+  "start": [
+    41.921877,
+    1.18331
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 2,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": "Asequible campo de Slalom",
+  "description": null,
+  "year": 2022,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-campo-de-regatas-aiguerola-sort-178705392",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

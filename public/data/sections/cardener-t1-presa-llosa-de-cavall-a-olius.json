@@ -1,0 +1,41 @@
+{
+  "id": "cardener-t1-presa-llosa-de-cavall-a-olius",
+  "river": "Cardener",
+  "section": "T1 Presa Llosa de Cavall a Olius",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Panta de la Llosa de Cavall",
+  "basin": "Llobregat",
+  "putIn": "Primer Puente despues embalse",
+  "takeOut": "Olius",
+  "start": [
+    42.089111,
+    1.578074
+  ],
+  "end": [
+    42.009356,
+    1.566161
+  ],
+  "km": 10,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Algunos rápidos con sifón, estrecho con grandes vloques de piedra, posibles taponamientos de arboles, un tramo no realizado",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-al-riu-cardener",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
+  }
+}

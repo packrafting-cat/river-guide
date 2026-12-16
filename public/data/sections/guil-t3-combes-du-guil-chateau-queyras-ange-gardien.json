@@ -1,0 +1,53 @@
+{
+  "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+  "river": "Guil",
+  "section": "T3 Combes du guil (Château Queyras + Ange Gardien)",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Quey'raft (Queyraft)",
+  "takeOut": "Les Chutes du Voile du Guil",
+  "start": [
+    44.756,
+    6.7935
+  ],
+  "end": [
+    44.7271,
+    6.7639
+  ],
+  "km": 4.4,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "El cañón de Chateau Queyras es un largo must run de clase IV con un solo rápido con stops muy complicados. Luego viene un tramo de aguas mas tranquilas hasta que se llega a los múltiples rápidos del Cañón de Ange Gardien, más de tipo drop and pool pero complejos con pasos de V. Hacia el final de este cañón hay un rápido de oblidago porteo (orilla izquierda y un poco más complicado por la derecha) toda el agua del río se sifona en una roca que ocupa todo el río y que esta situado justo despues de una curva a derecha final de un rápido donde es dificil para justo antes del sifón. Para antes a hacer el scouting, tan pronto como veais una gran avalancha de arboles bloqueando parte de la orilla izquierda del río.",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Quey'raft",
+    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "min": "30",
+    "good": "35-70",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMSQ3setfP06luDWNoYwreaC6asU0acMC2_1jxRGtBSjbpA095i7Ry02Qvy-jVhxHMkUsHLmDFAmeq_bAWaMataM7fnchTJRGoCAIsjLJjp8Rhib7xvGNCDL_t25Qvd0h0Aw_tt_wrBbyIWHan5nk2LuQ=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/t3-combes-du-guil-chateau-queyras-ange-gardien",
+    "wikiloc": "https://loc.wiki/t/269322422?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=377#sKx---9tVjRvxCmL_ETup7_y2OOhG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1075",
+    "video": "https://youtu.be/Oe7RfixqnuI?si=g-fnlp-6IO2DT-5N",
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+  }
+}

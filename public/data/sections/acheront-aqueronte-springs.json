@@ -1,0 +1,40 @@
+{
+  "id": "acheront-aqueronte-springs",
+  "river": "Acheront",
+  "section": "Aqueronte Springs",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Glyki",
+  "basin": "Acheront",
+  "putIn": "Dallas Bridge",
+  "takeOut": "Parking i Park4Night de Salida",
+  "start": [
+    39.331865,
+    20.636919
+  ],
+  "end": null,
+  "km": 5,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOHt15Is5ND0ObH0j5tH655eAm-K3kZ20Sr93Gh8nqwNvi3p3mDmB63wY2DgjdSV_5GydvnvEShPj2-to3sw36-lM3Le2WiTe5l-4ar33nJqBGEH7MH-EEndRxSAgjrjqQ_hL_7PZzNZoM3Rk45ihKcTg=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-las-fuentes-del-rio-aqueronte-grecia",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-modo-turista-acheron-springs-178585643",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Acheron",
+    "photos": "https://photos.app.goo.gl/snjQccWc62fuKygN8"
+  }
+}

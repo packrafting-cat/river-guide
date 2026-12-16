@@ -1,0 +1,50 @@
+{
+  "id": "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+  "river": "Isábena",
+  "section": "T2. Tramo medio. Puente de Pardinella - Serraduy",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Roda Isábena",
+  "basin": "Ebro",
+  "putIn": "Puente de Pardinella",
+  "takeOut": "Puente de Serraduy",
+  "start": [
+    42.360292,
+    0.577092
+  ],
+  "end": [
+    42.319455,
+    0.572808
+  ],
+  "km": 5.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": {
+    "gauge": "Capella",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella",
+    "min": "14",
+    "good": "18-26",
+    "max": "30",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
+    "wikiloc": "https://loc.wiki/t/250928898?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
+    "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO"
+  }
+}

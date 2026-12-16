@@ -1,0 +1,38 @@
+{
+  "id": "mar-cala-montgo-illes-medes",
+  "river": "Mar",
+  "section": "Cala Montgo- Illes Medes",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Escala - Estartit",
+  "basin": null,
+  "putIn": "Cala Montgo",
+  "takeOut": "Illes Medes",
+  "start": [
+    42.106387,
+    3.172345
+  ],
+  "end": null,
+  "km": 28,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "La foradada, acantilados altos, Islas Medas",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-packrafting-cala-montgo-escala-a-illes-medes-estartit-i-tornada-pel-cami-de-ronda-182858120",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw"
+  }
+}

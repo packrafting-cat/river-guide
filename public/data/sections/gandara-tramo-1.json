@@ -1,0 +1,40 @@
+{
+  "id": "gandara-tramo-1",
+  "river": "Gándara",
+  "section": "Tramo 1",
+  "country": "España",
+  "region": "Cantabria",
+  "area": "La Gandara",
+  "basin": "Cantábrico",
+  "putIn": "Las Fuentes del Gándara",
+  "takeOut": "Desembarque T1",
+  "start": [
+    43.191089,
+    -3.565454
+  ],
+  "end": [
+    43.1854,
+    -3.5547
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg"
+  }
+}

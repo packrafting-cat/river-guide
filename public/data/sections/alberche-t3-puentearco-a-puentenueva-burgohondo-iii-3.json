@@ -1,0 +1,51 @@
+{
+  "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+  "river": "Alberche",
+  "section": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "Burgohondo",
+  "basin": "Tajo",
+  "putIn": "Puente Arco",
+  "takeOut": "Puente Nueva",
+  "start": [
+    40.399059,
+    -4.796667
+  ],
+  "end": [
+    40.39859,
+    -4.769736
+  ],
+  "km": 4.15,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Rápido inicial con sifón en orilla derecha, raṕido del Cabezazo y rápido de la isla",
+  "description": "Bajada realizada con Fredy de Govin Kayak Gredos y Jose de Gecko aventuras.",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Estación AR21 Alberche en Navaluenga",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMFj9giA6Wrb82hv6PWklLQtCz2YBiaO2Rx25Fb-VAQFTZI1dTjdnsrQn07Ox3iT7jaUg2XeS22Wgqjq8ysBdzF7NhEW_PG_uXJPAZct7E80OSRIv2Se56Ck0n5SODMWphMa5NxySWZFW9hn1SDsMIKoA=w1877-h1298-s-no-gm?authuser=0",
+  "imageAlt": "Puente Arco en el río Alberche",
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719696",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-y-kayak-en-el-rio-alberche-t3-tramo-clasico-de-puentearco-a-puentenueva-burgohondo-bajondi-211859780",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche/parcours:3183",
+    "photos": "https://photos.app.goo.gl/HB7Qa8SvAjZavtL69"
+  }
+}

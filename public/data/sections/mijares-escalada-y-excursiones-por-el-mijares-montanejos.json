@@ -1,0 +1,39 @@
+{
+  "id": "mijares-escalada-y-excursiones-por-el-mijares-montanejos",
+  "river": "Mijares",
+  "section": "Escalada y excursiones por el Mijares. Montanejos",
+  "country": "España",
+  "region": "Castellón",
+  "area": "Montanejos",
+  "basin": "Júcar",
+  "putIn": "Inicio cerca Olba",
+  "takeOut": "Embalse Arenoso",
+  "start": [
+    40.13271,
+    -0.625746
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": "La Tetas (2 pasos), Ola del Aforo y el caos al final",
+  "description": "Parte del tramo final des del parking cerca antigua area acampada/campo de futbol cerca del puente al pantano ya lo realizamos en el primer meeting de Carlos en el rio Mijares dixiembre de 2022",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-millars-olba-puebla-de-arenoso-181094032",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

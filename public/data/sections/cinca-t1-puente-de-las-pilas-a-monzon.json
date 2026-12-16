@@ -1,0 +1,42 @@
+{
+  "id": "cinca-t1-puente-de-las-pilas-a-monzon",
+  "river": "Cinca",
+  "section": "T1 Puente de las Pilas a Monzón",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Somontano de Barbastro",
+  "basin": "Ebro",
+  "putIn": "Puente de las Pilas",
+  "takeOut": "Antiguo Embarcadero",
+  "start": [
+    42.066478,
+    0.217252
+  ],
+  "end": [
+    41.955422,
+    0.182461
+  ],
+  "km": 20.7,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/256163351?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+  }
+}

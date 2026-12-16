@@ -1,0 +1,42 @@
+{
+  "id": "vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak",
+  "river": "Vjosa",
+  "section": "T4 Del campamento de Kalivac al campamento de Mesarak",
+  "country": "Albania",
+  "region": "Sud de Albania",
+  "area": "Segundo cañón del Vjosa",
+  "basin": "Vjosa",
+  "putIn": "Campamento T3",
+  "takeOut": "Campamento T4",
+  "start": [
+    40.403948,
+    19.796928
+  ],
+  "end": [
+    40.559335,
+    19.577146
+  ],
+  "km": 39.7,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237204588?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

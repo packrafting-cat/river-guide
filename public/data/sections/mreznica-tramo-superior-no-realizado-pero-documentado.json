@@ -1,0 +1,42 @@
+{
+  "id": "mreznica-tramo-superior-no-realizado-pero-documentado",
+  "river": "Mrežnica",
+  "section": "Tramo superior no realizado pero documentado",
+  "country": "Croacia",
+  "region": "Mrežnica",
+  "area": "Mrežnica",
+  "basin": "Mrežnica",
+  "putIn": "Mreznica River Waterfalls",
+  "takeOut": "Puente embarque inicial. Zona de festivales de verano",
+  "start": [
+    45.17474,
+    15.450573
+  ],
+  "end": [
+    45.260237,
+    15.414839
+  ],
+  "km": 3.1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/upper-mrzenica-waterfall-section-229999930",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1i2zpESyHZMczGxa9LTfdxFf7jHrjBg4",
+    "rivermap": "https://rivermap.org/map/?inf=1498"
+  }
+}

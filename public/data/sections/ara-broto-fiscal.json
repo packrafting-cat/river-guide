@@ -1,0 +1,51 @@
+{
+  "id": "ara-broto-fiscal",
+  "river": "Ara",
+  "section": "Broto - Fiscal",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Ara",
+  "basin": "Ebro",
+  "putIn": "Parking Cascada Sorrosal",
+  "takeOut": "Puente de Fiscal",
+  "start": [
+    42.589403,
+    0.566407
+  ],
+  "end": [
+    42.604767,
+    -0.123335
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "TODO",
+  "description": "TODO",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "30-90",
+    "max": "300",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/pacrafting-rio-ara-broto-fiscal-180819522",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
+    "rivermap": "https://rivermap.org/map/?inf=1560#mKq---XFdbRrpLCehyGF19XUASe",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "mar-suecia-arixipielago-bohuslan-costa-oeste",
+  "river": "Mar",
+  "section": "Suecia Arixipielago Bohuslan costa oeste",
+  "country": "Suecia",
+  "region": "Kosterhavet NAtional Park",
+  "area": "Bohusland Kosterhavet National Park",
+  "basin": null,
+  "putIn": "Parking de Salida",
+  "takeOut": "Wild camping with fire in remote Island",
+  "start": [
+    58.923047,
+    11.197878
+  ],
+  "end": [
+    58.925394,
+    11.197752
+  ],
+  "km": 28,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "sea",
+  "craft": "packraft-at",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-roseberg-costa-oeste-suecia-arxipielago-bhusland-179346473"
+  }
+}

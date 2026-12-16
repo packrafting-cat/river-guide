@@ -1,0 +1,43 @@
+{
+  "id": "cemit-canyon-cijevna",
+  "river": "Cemit",
+  "section": "Canyon Cijevna",
+  "country": "Montenegro",
+  "region": "Podgorica",
+  "area": "Canyon Cijevna",
+  "basin": "Cemit",
+  "putIn": "Inicio en Park4Night",
+  "takeOut": "Nijagara Waterfall",
+  "start": [
+    42.400465,
+    19.311469
+  ],
+  "end": [
+    42.3837,
+    19.279346
+  ],
+  "km": 8,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Con volumen lo considero un rio peligroso, no lo recomiendo",
+  "description": "La gorga más estrecha (y potencialmente peligrosa) que he hecho",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-cemit-river-montenegro",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/cemit-river-packrafting-y-bici-177765845",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Cemit_Cijevna",
+    "photos": "https://photos.app.goo.gl/1broVxLtkUoGj85z8"
+  }
+}

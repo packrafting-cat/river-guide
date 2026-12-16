@@ -1,0 +1,41 @@
+{
+  "id": "arachthos-lower",
+  "river": "Arachthos",
+  "section": "Lower",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Tzourmerka",
+  "basin": "Arachthos",
+  "putIn": "Plaka",
+  "takeOut": "Tzarí Bridge",
+  "start": [
+    39.453133,
+    21.033632
+  ],
+  "end": [
+    39.368633,
+    21.052179
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos/description"
+  }
+}

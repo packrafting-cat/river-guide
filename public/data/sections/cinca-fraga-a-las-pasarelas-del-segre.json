@@ -1,0 +1,52 @@
+{
+  "id": "cinca-fraga-a-las-pasarelas-del-segre",
+  "river": "Cinca",
+  "section": "Fraga a las pasarelas del Segre",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Cinca",
+  "basin": "Ebro",
+  "putIn": "Paruqe del río Cinca. Fraga",
+  "takeOut": "Pasarela del Segre",
+  "start": [
+    41.519926,
+    0.347435
+  ],
+  "end": [
+    41.42861,
+    0.349874
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": "La lavadora, al inicio del tramo. Paso de clase II-III",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "SAIH Ebro Cinca - Fraga",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
+    "min": "120",
+    "good": "130-145",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM27p109ToutKRb0xDEw0TG7CVwhK_DD7QiYYgs-jHeU7Krl1Ri15NIDEvedsT3AmseKtGkU9Y4UlapZfHpAiDtKGz_uoV00C0j44yxHoVF6iR34TH2ih-dOe9yebQYpog1ZhSTaZAtU0dbt2YCrsdJMw=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-hivernal-riu-cinca-de-fraga-la-granja-d-escarp-aiguabarreig-cinca-segre",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-invernal-rio-cinca-en-familia-de-fraga-la-granja-descarp-200486315",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "rivermap": "https://rivermap.org/map/?inf=1561#mKu---XFdjRp-1MfuWno-P6F5eWy",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+    "photos": "https://photos.app.goo.gl/sUGYbcfJTy4WKnow7"
+  }
+}

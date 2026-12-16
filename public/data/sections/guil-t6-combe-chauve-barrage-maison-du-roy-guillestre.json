@@ -1,0 +1,44 @@
+{
+  "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
+  "river": "Guil",
+  "section": "T6 Combe Chauve (Barrage Maison du Roy - Guillestre)",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Embarque",
+  "takeOut": "Pont du Simoust",
+  "start": [
+    44.6743,
+    6.6864
+  ],
+  "end": [
+    44.6716,
+    6.6452
+  ],
+  "km": 3.7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=380#sKx---9tVHRvxCmL_ETup7Ey2OOhG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:2261",
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mar-bahia-fangar",
+  "river": "Mar",
+  "section": "Bahia Fangar",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Mar",
+  "basin": null,
+  "putIn": "cementiri de barques",
+  "takeOut": "Far del fangar",
+  "start": [
+    40.764142,
+    0.750028
+  ],
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft Mar",
+  "kind": "sea",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": "Packraft i Fideua",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-nocturn-lluna-plea-cementiri-de-barques-far-del-fangar-178490807"
+  }
+}

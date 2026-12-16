@@ -1,0 +1,49 @@
+{
+  "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+  "river": "Lor",
+  "section": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lor",
+  "basin": "Miño-Sil",
+  "putIn": "Pensión Paquita CB",
+  "takeOut": "Parking Confluencia río Sil",
+  "start": [
+    42.509466,
+    -7.344562
+  ],
+  "end": null,
+  "km": 10,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Rápidos de la Ducha y la Ruixidoira, uno de los rápidos más largos de Galicia, con volumen un clase IV",
+  "description": "Con 60 metros cúbicos es un IV continuado",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "A031 Lor Parada",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A031/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w2065-h1162-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-tramo-bajo-rio-lor-barxa-de-lor-augasmestas-164059426",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3165",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
+  }
+}

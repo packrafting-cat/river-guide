@@ -1,0 +1,50 @@
+{
+  "id": "esla-classic-comercial-eslalom",
+  "river": "Esla",
+  "section": "Classic/Comercial. Eslálom",
+  "country": "España",
+  "region": "León",
+  "area": "Valle alto Esla",
+  "basin": "Duero",
+  "putIn": "Hostal Restaurante Ventasierra",
+  "takeOut": "Playa fluvial de Sabero",
+  "start": [
+    42.875371,
+    -5.160117
+  ],
+  "end": [
+    42.837418,
+    -5.126103
+  ],
+  "km": 6,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Esla en Villalobar",
+    "gaugeUrl": "https://www.saihduero.es/risr/EA710",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczN6TPy6eGipIghFZ6QTM-0tCjAyS8oUGxZZ6kfejZP42PliWZWXdgv4dXuTDqvzStyKQhGBpEkjY64LquryUWvbdOrrCCwlqS1bJsBTgUn7tdSHtHi5kOb73MCnvaze7K-M4va2_gqWzDsk1gDB7PxH=w484-h1073-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-esla-leon",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1RMxkN4nMxBXfH6TW7D8hk2pu1sCbSl0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Esla",
+    "photos": "https://photos.app.goo.gl/SjKyCZGJYoeSyLgA9"
+  }
+}

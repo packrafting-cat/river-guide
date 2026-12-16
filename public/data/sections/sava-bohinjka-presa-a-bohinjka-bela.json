@@ -1,0 +1,43 @@
+{
+  "id": "sava-bohinjka-presa-a-bohinjka-bela",
+  "river": "Sava Bohinjka",
+  "section": "Presa a Bohinjka Bela",
+  "country": "Eslovenia",
+  "region": "Lago Bled",
+  "area": "Lago Bled",
+  "basin": "Sava",
+  "putIn": "Embarque después de Presa",
+  "takeOut": "Bohinjska Bela",
+  "start": [
+    46.314292,
+    14.062703
+  ],
+  "end": [
+    46.34063,
+    14.059505
+  ],
+  "km": 4.4,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-sava-bohinjka-230169018",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY",
+    "rivermap": "https://rivermap.org/map/?inf=573",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sava_Bohinjka"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "esera-campo-base-rafting-esera",
+  "river": "Ésera",
+  "section": "Campo- Base Rafting Esera",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Ara",
+  "basin": "Ebro",
+  "putIn": "Playa de Campo",
+  "takeOut": "SantaLiestra Rafting Esera",
+  "start": [
+    42.411676,
+    0.393375
+  ],
+  "end": null,
+  "km": 16,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Múltiples rápidos en piramides como el comehombres o las plantas carnivoras. Zona de caos de bloques con sifones",
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15-35",
+    "max": "50",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-esera-de-campo-santa-liestra-y-san-quilez-180342131",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "rivermap": "https://rivermap.org/map/?inf=1563#mKt---XFdzRqRA-e_Z7l_NMndI7G",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

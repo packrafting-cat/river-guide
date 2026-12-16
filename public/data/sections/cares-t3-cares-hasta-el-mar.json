@@ -1,0 +1,37 @@
+{
+  "id": "cares-t3-cares-hasta-el-mar",
+  "river": "Cares",
+  "section": "T3 Cares hasta el mar",
+  "country": "España",
+  "region": "Asturias",
+  "area": "Picos de Europa",
+  "basin": "Cantábrico",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.315412,
+    -4.716843
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oV2WXLcYkWexADed339At9Y97unaHVo"
+  }
+}

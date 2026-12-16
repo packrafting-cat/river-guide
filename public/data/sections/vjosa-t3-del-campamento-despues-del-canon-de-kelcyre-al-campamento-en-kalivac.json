@@ -1,0 +1,42 @@
+{
+  "id": "vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac",
+  "river": "Vjosa",
+  "section": "T3 Del campamento después del cañón de Kelcyre al campamento en Kalivac",
+  "country": "Albania",
+  "region": "Sud de Albania",
+  "area": "Tepelene",
+  "basin": "Vjosa",
+  "putIn": "Campamento T2",
+  "takeOut": "Campamento T3",
+  "start": [
+    40.298391,
+    20.132168
+  ],
+  "end": [
+    40.403948,
+    19.796928
+  ],
+  "km": 43,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237198758?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

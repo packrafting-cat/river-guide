@@ -1,0 +1,50 @@
+{
+  "id": "neretva-t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic",
+  "river": "Neretva",
+  "section": "T2 Cañón del Neretva de Glavatičevo a Polje Bijela a Konjic",
+  "country": "Bosnia y Herzegovina",
+  "region": "Herzegovina",
+  "area": "Konjic",
+  "basin": "Neretva",
+  "putIn": "Embarque raftings",
+  "takeOut": "Plaža Luke",
+  "start": [
+    43.534429,
+    18.068191
+  ],
+  "end": [
+    43.632065,
+    17.999239
+  ],
+  "km": 17,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Ninguno a destacar",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Hidrološka postaja Mostar",
+    "gaugeUrl": "https://avpjm.jadran.ba/vodomjerne_stanice/1/Mostar",
+    "min": "150",
+    "good": null,
+    "max": "600",
+    "units": "cm"
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/236299272?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
+    "rivermap": "https://rivermap.org/map/?inf=5174",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651"
+  }
+}

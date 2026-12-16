@@ -1,0 +1,37 @@
+{
+  "id": "lago-jouarres",
+  "river": "Lago",
+  "section": "Jouarres",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Homps",
+  "basin": null,
+  "putIn": "Club Nàutic de Jouarres",
+  "takeOut": "Club Nàutic de Jouarres",
+  "start": [
+    43.274987,
+    2.708149
+  ],
+  "end": null,
+  "km": 4,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Por la noche suele haver botellón",
+  "year": 2021,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-kayac/kayak-etang-de-jouarres-182848992"
+  }
+}

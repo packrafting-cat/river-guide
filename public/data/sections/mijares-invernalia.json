@@ -1,0 +1,39 @@
+{
+  "id": "mijares-invernalia",
+  "river": "Mijares",
+  "section": "Invernalia",
+  "country": "España",
+  "region": "Teruel",
+  "area": "Olbia",
+  "basin": "Júcar",
+  "putIn": "Central Hidroelectrica Albentosa",
+  "takeOut": "Puente y parking de salida",
+  "start": [
+    40.128623,
+    -0.683283
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": "Invernalia, rapido de la pasarela",
+  "description": "Conoci a Curro",
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-millars-mijares-tramo-invernalia-121567909",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+  }
+}

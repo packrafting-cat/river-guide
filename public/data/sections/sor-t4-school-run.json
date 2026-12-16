@@ -1,0 +1,40 @@
+{
+  "id": "sor-t4-school-run",
+  "river": "Sor",
+  "section": "T4 School run",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Coruña/Lugo",
+  "basin": "Cantábrico",
+  "putIn": "Refugio de Ullo",
+  "takeOut": "Puente del Sor",
+  "start": [
+    43.687732,
+    -7.713321
+  ],
+  "end": [
+    43.69622,
+    -7.710857
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY"
+  }
+}

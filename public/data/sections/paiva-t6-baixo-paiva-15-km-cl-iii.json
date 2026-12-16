@@ -1,0 +1,41 @@
+{
+  "id": "paiva-t6-baixo-paiva-15-km-cl-iii",
+  "river": "Paiva",
+  "section": "T6- Baixo Paiva 15 km Cl III",
+  "country": "Portugal",
+  "region": "Aveiro",
+  "area": "Espiunca",
+  "basin": "Administração da Região Hidrográfica (ARH)",
+  "putIn": "Praia Fluvial do Spiunca",
+  "takeOut": "Ponte da Bateira",
+  "start": [
+    40.993521,
+    -8.21315
+  ],
+  "end": [
+    41.043507,
+    -8.230889
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ht-DFUDMQteKurE3ZbV6pbvxF1R2PAw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2479"
+  }
+}

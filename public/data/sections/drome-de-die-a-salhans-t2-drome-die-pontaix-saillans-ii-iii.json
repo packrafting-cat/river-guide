@@ -1,0 +1,48 @@
+{
+  "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+  "river": "Drôme",
+  "section": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Drôme",
+  "basin": "Drôme",
+  "putIn": "Pont de la Griotte",
+  "takeOut": "Salhans Puente",
+  "start": [
+    44.748422,
+    5.375952
+  ],
+  "end": null,
+  "km": 26,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Combinació 2 cotxes",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": "Drome",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V428701202",
+    "min": "4",
+    "good": "22-58",
+    "max": "75",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/la-drome-die-a-salhans-packraft-115505674",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
+    "rivermap": "https://rivermap.org/map/?inf=857#mKw---XxwtwQTk9l7jDpF19X3QAs",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome",
+    "video": "https://www.youtube.com/watch?v=027R8vU-RA8"
+  }
+}

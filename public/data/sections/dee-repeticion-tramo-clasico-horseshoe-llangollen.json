@@ -1,0 +1,38 @@
+{
+  "id": "dee-repeticion-tramo-clasico-horseshoe-llangollen",
+  "river": "Dee",
+  "section": "Repetición Tramo clásico HorseShoe - Llangollen",
+  "country": "Reino Unido",
+  "region": "Gales",
+  "area": "Llangollen",
+  "basin": "Dee",
+  "putIn": "Horseshoe Falls",
+  "takeOut": "Langollen Town Falls",
+  "start": [
+    52.981348,
+    -3.199783
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Serpents Falls, Miles End Mill, Town Falls",
+  "description": null,
+  "year": 2022,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-kaiac/packraft-river-dee-wales-gales-horseshoe-falls-serpent-falls-town-falls-canal-123247360",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee"
+  }
+}

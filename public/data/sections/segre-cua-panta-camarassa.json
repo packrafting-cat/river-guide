@@ -1,0 +1,42 @@
+{
+  "id": "segre-cua-panta-camarassa",
+  "river": "Segre",
+  "section": "Cua Panta Camarassa",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Camarasa",
+  "basin": "Ebro",
+  "putIn": "Confluencia Noguera Pallaresa i Segre",
+  "takeOut": "Parking del Congost del Mu",
+  "start": [
+    41.906097,
+    0.890289
+  ],
+  "end": [
+    41.906446,
+    0.893032
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Buena zona para iniciarse y combinar con una visita al Congost de Collegats. En verano hay mucha afluencia de personas para bañarse",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-familiar-cova-de-larena-i-presa-dalos-des-de-camarasa-178494799",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

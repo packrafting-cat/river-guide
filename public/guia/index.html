@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The River Guide by Packrafting.cat · Guía de ríos para packraft</title>
+  <meta name="description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, recorridos y documentados por la asociación Packrafting.cat. Explora por países y regiones.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/guia.css">
+</head>
+<body class="page-guide">
+  <header class="topbar">
+    <a class="brand" href="/guia/">
+      <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="26">
+      <span class="brand-name">The River Guide</span>
+    </a>
+    <nav class="mainnav" aria-label="Principal">
+      <a href="/">Mapa</a>
+      <a href="/guia/" aria-current="page">Guía y regiones</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+    </nav>
+  </header>
+
+  <section class="hero-guide">
+    <div class="wrap">
+      <p class="eyebrow">by Packrafting.cat</p>
+      <h1>The River Guide</h1>
+      <p class="lead">Ríos y tramos para packraft y kayak de aguas bravas, bajados y documentados por los socios de la asociación Packrafting.cat. Embarques, dificultad, caudales orientativos, tracks y crónicas en un solo mapa.</p>
+      <div class="cta">
+        <a class="btn primary big" href="/">Abrir el mapa</a>
+        <a class="btn big ghost" href="#regiones">Explorar por regiones</a>
+      </div>
+      <dl class="stats" id="stats">
+        <div><dt>Tramos</dt><dd data-k="sections">–</dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+        <div><dt>Km documentados</dt><dd data-k="km">–</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="regiones" class="sect">
+      <h2>Explora por regiones</h2>
+      <p class="sub">Elige un país o una región para abrir el mapa filtrado.</p>
+      <div id="countries" class="countries"></div>
+    </section>
+
+    <section class="sect">
+      <h2>Tramos mejor valorados</h2>
+      <p class="sub">Los favoritos de los socios, con crónica en el blog.</p>
+      <ol id="top" class="toplist"></ol>
+    </section>
+
+    <section class="sect about">
+      <div>
+        <h2>Una guía hecha por la comunidad</h2>
+        <p>The River Guide es un proyecto de la <a href="https://packrafting.cat" target="_blank" rel="noopener">Asociación Packrafting.cat</a>, una entidad sin ánimo de lucro gestionada por voluntarios que promueve el packrafting, la formación, la seguridad y el conocimiento compartido.</p>
+        <p>Cada tramo enlaza, cuando existe, con su crónica en el <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">blog</a>, el track en Wikiloc y fuentes de referencia como Rivermap o Eaux-Vives.</p>
+        <div class="cta">
+          <a class="btn" href="https://blog.packrafting.cat" target="_blank" rel="noopener">Leer el blog</a>
+          <a class="btn" href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+          <a class="btn" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener">Apoya el proyecto</a>
+        </div>
+      </div>
+      <aside class="notice">
+        <h3>Aviso importante</h3>
+        <p>La información de esta guía se basa en la experiencia personal de los socios y no sustituye a una guía profesional. Los ríos cambian con cada crecida: consulta caudales y fuentes oficiales, revisa el tramo y valora tu nivel y el de tu grupo antes de embarcar.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="30">
+        <p>The River Guide by Packrafting.cat</p>
+      </div>
+      <nav aria-label="Packrafting.cat">
+        <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
+        <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+        <a href="https://go.packrafting.cat/app" target="_blank" rel="noopener">App de rutas</a>
+        <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+      </nav>
+      <nav aria-label="Redes sociales" class="social">
+        <a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@packrafting_cat" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/p/packraftingcat-61563360628362/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.wikiloc.com/" target="_blank" rel="noopener" data-todo="perfil wikiloc">Wikiloc</a>
+        <a href="https://github.com/packrafting-cat/river-guide" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="wrap small" id="updated"></p>
+  </footer>
+
+  <script type="module" src="/js/guia.js"></script>
+</body>
+</html>

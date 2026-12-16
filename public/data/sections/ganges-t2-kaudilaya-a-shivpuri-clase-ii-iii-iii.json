@@ -1,0 +1,42 @@
+{
+  "id": "ganges-t2-kaudilaya-a-shivpuri-clase-ii-iii-iii",
+  "river": "Ganges",
+  "section": "T2 Kaudilaya a Shivpuri clase II-III(III+)",
+  "country": "India",
+  "region": "Nueva Delhi",
+  "area": "Kaudilaya",
+  "basin": "Ganges",
+  "putIn": "Kaudilaya",
+  "takeOut": "Neem Beach Rishikesh",
+  "start": [
+    30.072768,
+    78.501503
+  ],
+  "end": [
+    30.135128,
+    78.390343
+  ],
+  "km": 18.9,
+  "duration": "3h30",
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "The Wall",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w2213-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ganges-india",
+    "wikiloc": "https://loc.wiki/t/294877261?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU"
+  }
+}

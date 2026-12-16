@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+  "river": "Colorado",
+  "section": "T2 Soap Creek a Shinumo Wash Camp Day 2. Roaring Tweenties Marble Canyon",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Marble Canyon",
+  "basin": "Colorado",
+  "putIn": "Soak Creek Camp",
+  "takeOut": "Shinumo Wash Camp",
+  "start": [
+    36.740241,
+    -111.694169
+  ],
+  "end": [
+    36.53034,
+    -111.83453
+  ],
+  "km": 29.35,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Roaring Twenties. House Rock Rapid (7), 3 dificultat 5: Soap Creek, 21 Mile,24.5 Mile Richards. Tierras Navajo",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242797922?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1YQRZ4T_C7x13TpTAAUBy3xqw2Hqtxus"
+  }
+}

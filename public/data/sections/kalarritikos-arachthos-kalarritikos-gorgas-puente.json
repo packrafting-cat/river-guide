@@ -1,0 +1,38 @@
+{
+  "id": "kalarritikos-arachthos-kalarritikos-gorgas-puente",
+  "river": "Kalarritikos + Arachthos",
+  "section": "Kalarritikos + Gorgas + Puente",
+  "country": "Grecia",
+  "region": "Tzourmerka NP",
+  "area": "Plaka",
+  "basin": "Kalarritikos + Arachthos",
+  "putIn": "Puente de inicio",
+  "takeOut": "Via Natura Rafting Kayak Camping",
+  "start": [
+    39.539365,
+    21.057701
+  ],
+  "end": null,
+  "km": 50,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Quedarse sin mobil y no tener acceso al GPS y tener que improvisar",
+  "description": "La ruta wikiloc es mas larga de lo necesaria porque me perdi",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/bike-i-packrafting-greece-kalarritikos-potamos-i-arachthos-173510293",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+  "river": "Ubaye",
+  "section": "Tramo clásico de Le Martinet - Le Lauzet",
+  "country": "Francia",
+  "region": "Alpes",
+  "area": "Durance Valley",
+  "basin": "Durance",
+  "putIn": "EVP Rafting Ubaye Barcelonnette",
+  "takeOut": "Antes de los dos puentes de entrada al cañón",
+  "start": [
+    44.396576,
+    6.487672
+  ],
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Por fín después de múltiples visitas anuladas por exceso de agua puedo realizar el clásico del Ubaye con la mejor compañia.",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Le Lauzet-Ubaye [Roche-Rousse] (Ubaye)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X045401001",
+    "min": "8",
+    "good": "19-45",
+    "max": "60",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230084819?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
+    "rivermap": "https://rivermap.org/map/?inf=390#qKv---XpdgTt9qKx5tLs-R6JkXPc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975"
+  }
+}

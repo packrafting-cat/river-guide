@@ -1,0 +1,50 @@
+{
+  "id": "aoos-middle-aoos-de-palioseli-a-konitsa",
+  "river": "Aoos",
+  "section": "Middle Aoos de Palioseli a Konitsa",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Palioseli",
+  "basin": "Vjosa",
+  "putIn": "Puente de Palioseli",
+  "takeOut": "Puente de Konitsa",
+  "start": [
+    40.023431,
+    20.88892
+  ],
+  "end": [
+    40.036626,
+    20.745164
+  ],
+  "km": 16.6,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Cuidado! muchos sifones y porteos obligatorios y algunos recomendables según vuestro nivel de aguas bravas",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Gef_Mpourazani Station - Aoos River",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/234019797?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1LBp06TJF6hQr5jOKmBtfIQ8Qo-GZ7MI",
+    "rivermap": "https://rivermap.org/map/?inf=605#qKy---XwxtwyErcm65hc-0FmBb6Ba",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690"
+  }
+}

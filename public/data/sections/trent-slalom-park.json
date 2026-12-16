@@ -1,0 +1,37 @@
+{
+  "id": "trent-slalom-park",
+  "river": "Trent",
+  "section": "Slalom Park",
+  "country": "Reino Unido",
+  "region": "Nottingham",
+  "area": "Holme Pierrepont",
+  "basin": "Trent",
+  "putIn": "Holme Pierrepont Canoe Club",
+  "takeOut": "Holme Pierrepont Canoe Club",
+  "start": [
+    52.945092,
+    -1.091628
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 3,
+  "highlights": "Parque aguas bravas en Nottingam",
+  "description": "No entre en el agua, hay que pagar?",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/whitewater-course-holme-pierrepont-a-nottingham-177898325"
+  }
+}

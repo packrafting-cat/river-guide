@@ -1,0 +1,44 @@
+{
+  "id": "lago-finestres-muralla-china",
+  "river": "Lago",
+  "section": "Finestres. Muralla China",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Embalse de Cañelles",
+  "basin": "Ebro",
+  "putIn": "Embarcador de Blancafort",
+  "takeOut": "Castillo de Finestras",
+  "start": [
+    41.437264,
+    1.159638
+  ],
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "lake",
+  "craft": "kayak",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "La muralla China de Finestres",
+  "description": "Hay la posibilidad de hacer bivouac detras de la muralla china",
+  "year": 2020,
+  "verified": true,
+  "flow": {
+    "gauge": "Cañelles",
+    "gaugeUrl": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayap-sit-on-top-finestres-la-muralla-china-181209683"
+  }
+}

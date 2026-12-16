@@ -1,0 +1,46 @@
+{
+  "id": "voidomatis-vikos-gorge",
+  "river": "Voidomatis",
+  "section": "Vikos Gorge",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Vikos",
+  "basin": "Voidomatis",
+  "putIn": "Vikos gorge hiking trail",
+  "takeOut": "Camping Via Natura",
+  "start": [
+    39.918341,
+    20.747911
+  ],
+  "end": null,
+  "km": 12,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "TOP RIVER!!!",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "Kleidonia Station - Voidomatis River",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/kleidon/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-greece-voidimatis-potamos-river-vikos-mone-tes-panagias-tou-bikou-pont-de-klidonia-kaly-173755373",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18VdLt_0z8GTO1wPxRq77_btqEwhOmpw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voidomatis"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "esla-t1-de-cremenes-a-sabero",
+  "river": "Esla",
+  "section": "T1 de Crémenes a Sabero",
+  "country": "España",
+  "region": "León",
+  "area": "Valle alto Esla",
+  "basin": "Duero",
+  "putIn": "Crémenes",
+  "takeOut": "Playa fluvial de Sabero",
+  "start": [
+    42.9055,
+    -5.14121
+  ],
+  "end": [
+    42.837418,
+    -5.126103
+  ],
+  "km": 12.8,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Doble meandro con rampas y trenes de olas; zona de eslalon de Alejico. Agua fría por desembalse de fondo (guía de 2013).",
+  "description": "Cauce amplio con sectores tranquilos y rampas de agua blanca, concentradas en los meandros. Recorrido de iniciación según la guía de 2013.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "EA102. Caudal en Esla en Las Salas",
+    "gaugeUrl": "https://www.saihduero.es/risr/EA102",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPy-zJGoalKMk9jk4YJYueIn0iz3Di7_odvyCZAZ0cNYLkky1pqATTWbKYHz-qQCDEKDnM__V9-mqQ-KDJS30hiRDIGwg7BWZBueh9_aaCwsVdt4797PHqMaZOqCt15ry141d88M7PCpd7uMjgIkh8jZw=w706-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-rio-esla-leon",
+    "wikiloc": "https://loc.wiki/t/273094649?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Ee2rV7PZ_coz45Nrk0q4_39fbxULQLY",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Esla/parcours:3250",
+    "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76"
+  }
+}

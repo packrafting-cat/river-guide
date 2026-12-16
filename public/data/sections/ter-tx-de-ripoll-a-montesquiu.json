@@ -1,0 +1,38 @@
+{
+  "id": "ter-tx-de-ripoll-a-montesquiu",
+  "river": "Ter",
+  "section": "TX de Ripoll a Montesquiu",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Ripoll",
+  "basin": "Ter",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.161932,
+    2.207461
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1cCt6XV5or7-GBY8OubaQaiVlgUUQwqw",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter"
+  }
+}

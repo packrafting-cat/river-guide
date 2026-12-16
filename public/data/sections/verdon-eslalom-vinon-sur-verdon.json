@@ -1,0 +1,38 @@
+{
+  "id": "verdon-eslalom-vinon-sur-verdon",
+  "river": "Verdon",
+  "section": "Eslalom Vinon-sur-Verdon",
+  "country": "Francia",
+  "region": "Departamento de Var",
+  "area": "Vinon de Verdon",
+  "basin": "Verdon",
+  "putIn": "Pont Du Verdon a Vinon Sur Verdon",
+  "takeOut": "Pont Du Verdon a Vinon Sur Verdon",
+  "start": [
+    43.728084,
+    5.812906
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-campo-eslalom-vinon-sur-verdon-178695398",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "bergantes-bajada-con-david",
+  "river": "Bergantes",
+  "section": "Bajada con David",
+  "country": "España",
+  "region": "Valencia",
+  "area": "Castelló",
+  "basin": "Ebro",
+  "putIn": "Pont del Forcall",
+  "takeOut": "Frontera Castelló - Teruel",
+  "start": [
+    40.645299,
+    -0.200437
+  ],
+  "end": null,
+  "km": 39,
+  "duration": "23",
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-bergantes-tramo-navegable-forcall-frontera-castello-teruel-186381779",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GRICxyG1bI1U0z9X3J_XV-_Z0QELlY0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Bergantes"
+  }
+}

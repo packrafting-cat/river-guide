@@ -1,0 +1,48 @@
+{
+  "id": "noguera-pallaresa-slalom-sort",
+  "river": "Noguera Pallaresa",
+  "section": "Slalom Sort",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Sort",
+  "basin": "Ebro",
+  "putIn": "Sort camp de regates",
+  "takeOut": "Sort camp de regates",
+  "start": [
+    42.411566,
+    1.131736
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 5,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": "Rio Noguera Pallaresa",
+  "year": 2023,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-campo-de-regatas-aiguerola-sort-178705392",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=5018#mKx---XUC1A1vSAXxsQfp7EyZ1lMa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

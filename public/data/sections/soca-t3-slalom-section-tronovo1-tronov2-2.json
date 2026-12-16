@@ -1,0 +1,44 @@
+{
+  "id": "soca-t3-slalom-section-tronovo1-tronov2-2",
+  "river": "Soča",
+  "section": "T3 Slalom section- Tronovo1 - Tronov2",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Tronovo",
+  "basin": "Soča",
+  "putIn": "Tronovo 1",
+  "takeOut": "Tronovo 2",
+  "start": [
+    46.285068,
+    13.548025
+  ],
+  "end": [
+    46.285146,
+    13.549024
+  ],
+  "km": 1,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Campo de Slalom natural, con muchos stops y pasos",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-soca-packrafting-de-tronovo1-a-tronovo2-el-campo-de-eslalom",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-soca-eslalom-section-tronovo-1-a-tronovo-2-180181743",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1497",
+    "photos": "https://photos.app.goo.gl/oNHh81zvmya8dyK98"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "tekhuri-t3-nakalaveki-gorge",
+  "river": "Tekhuri",
+  "section": "T3 Nakalaveki Gorge",
+  "country": "Georgia",
+  "region": "Nokalakevi / Senaki",
+  "area": "Samegrelo-Zemo Svaneti",
+  "basin": "Rioni",
+  "putIn": "Embarque",
+  "takeOut": "Puente Nokalakevi",
+  "start": [
+    42.387278,
+    42.218196
+  ],
+  "end": [
+    42.355991,
+    42.193942
+  ],
+  "km": 7.8,
+  "duration": "2h",
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "El cambio de dificultad es abrupto al entrar en la gorga justo despues de la zona termal",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOYrySjSIvbFFmCxe8ngcM1vh37QSCVrfoE8DPGUAJL_4Uqrpl5aB1lNNNYDNnEZ3BImM0zMyvadTkj6IIyEnEQxAUBE2cAgZTmixBjudApCE1A7VFGH2Bfxl5Z5GFOueqYWkSt-2ZBtJ5Gp3EouKEXvg=w706-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-tekhuri-georgia-packraft-tour-packraftariada",
+    "wikiloc": "https://loc.wiki/t/294574183?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1vQkE5LkvHltM7UBTC9fp6ZyC7xomD0A",
+    "photos": "https://photos.app.goo.gl/KhEZRkHz3rBtxFfs7"
+  }
+}

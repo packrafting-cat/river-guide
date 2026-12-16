@@ -1,0 +1,44 @@
+{
+  "id": "koritnica-t1-koritnica",
+  "river": "Koritnica",
+  "section": "T1 Koritnica",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Soča",
+  "basin": "Soča",
+  "putIn": "Parking Koritnica",
+  "takeOut": "Camping Liza",
+  "start": [
+    46.164619,
+    13.873943
+  ],
+  "end": [
+    46.361595,
+    13.588836
+  ],
+  "km": 5.25,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Gorgas del Koritnica y rápidos del camping Liza",
+  "description": null,
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-koritnica-afluente-del-soca-178505718",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
+    "rivermap": "https://rivermap.org/map/?inf=561#mKx---XwmtwWROMmDafpV7Ey3owYa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
+    "video": "https://youtu.be/DgSUWgFRWZ0?si=BtBhppGq1iq30meo"
+  }
+}

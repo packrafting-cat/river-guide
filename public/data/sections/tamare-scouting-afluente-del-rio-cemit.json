@@ -1,0 +1,42 @@
+{
+  "id": "tamare-scouting-afluente-del-rio-cemit",
+  "river": "Tamare",
+  "section": "Scouting. Afluente del río Cemit",
+  "country": "Albania",
+  "region": "Valle del Cem i Selcës",
+  "area": "Tamare",
+  "basin": "Cemit",
+  "putIn": "Puente Trout Fish farm",
+  "takeOut": "Ura e Tamarës",
+  "start": [
+    42.481679,
+    19.584424
+  ],
+  "end": [
+    42.463844,
+    19.561272
+  ],
+  "km": 4.1,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230212985?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VMIXisng0EaOeP99OSf81LkGCEC6yIA",
+    "rivermap": "https://rivermap.org/map/?inf=1132#qKz---XEnHRq1WEgCUYk4_NMmxURi"
+  }
+}

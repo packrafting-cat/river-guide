@@ -1,0 +1,43 @@
+{
+  "id": "alaknanda-ganges-dia-1-wet-ganges-expedition-india",
+  "river": "Alaknanda + Ganges",
+  "section": "Dia 1. WET Ganges expedition India",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": "Devprayag",
+  "basin": "Ganges",
+  "putIn": "Rampur",
+  "takeOut": "Campamento noche 1 delante confluencia río Nayar",
+  "start": [
+    30.236262,
+    78.700117
+  ],
+  "end": [
+    30.065793,
+    78.599552
+  ],
+  "km": 29.8,
+  "duration": "8h",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Básicamente consiste en la bajada del Lower Alaknanda más el primer tramo de aguas tranquilas del río Ganges",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPLk922pJ9sbNVZZDyuOY79Rchunyw1T2Gv1WeBVnYqv35-X66FPlAn9YV9_tJXsDXzeWa1IiiSaRKIxfm2fDHgNIfYvpSiW7kJ95lrDN6moyFspBiRa3SmIFhg3L7AvYOlUSBHE2Iw0XVXEmdbhKRYgQ=w706-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/namasteji-river-trips-expediciones-kayak-packraft-india-rio-ganges-withewater-expedition-travel-wet",
+    "wikiloc": "https://loc.wiki/t/298064629?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "photos": "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
+  }
+}

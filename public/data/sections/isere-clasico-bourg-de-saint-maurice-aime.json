@@ -1,0 +1,48 @@
+{
+  "id": "isere-clasico-bourg-de-saint-maurice-aime",
+  "river": "Isère",
+  "section": "Clàsico - Bourg de Saint Maurice - Aime",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Val Isere",
+  "basin": "Isère",
+  "putIn": "Bourg de Sant Maurice Parque",
+  "takeOut": "Aime",
+  "start": [
+    45.601101,
+    6.762372
+  ],
+  "end": null,
+  "km": 21,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Aguas bravas con bastantes pasos de nivel IV",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "23-45",
+    "max": "60",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-val-isere-tramo-clasico-177913996",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1evVMrysd3B1A955oK_LqG1ddcZrp1QM",
+    "rivermap": "https://rivermap.org/map/?inf=326#mKv---XoJgTBPv1x6Jty-P6JX3Vq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
+    "video": "https://youtu.be/gWedgbxqKvM?si=3kpiKx4xlfOGXxqj"
+  }
+}

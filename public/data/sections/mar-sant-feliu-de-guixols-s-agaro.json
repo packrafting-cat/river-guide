@@ -1,0 +1,38 @@
+{
+  "id": "mar-sant-feliu-de-guixols-s-agaro",
+  "river": "Mar",
+  "section": "Sant Feliu de Guixols - S'Agaró",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Costa Brava",
+  "basin": null,
+  "putIn": "Playa de Sant Pol",
+  "takeOut": "Playa de Sant Pol",
+  "start": [
+    41.790449,
+    3.048398
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Piedra Rojiza",
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-remo/kayak-sant-feliu-de-guixols-sagaro-182864773",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw"
+  }
+}

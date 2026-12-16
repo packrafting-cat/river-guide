@@ -1,0 +1,52 @@
+name: Sincronizar datos de la hoja
+
+on:
+  # Revisión periódica: si la hoja no ha cambiado, termina en segundos sin hacer nada.
+  schedule:
+    - cron: '17 * * * *'
+  # Lanzado al instante desde Google Apps Script cuando se edita la hoja (ver docs/apps-script.gs).
+  repository_dispatch:
+    types: [sheet-updated]
+  # Botón manual en la pestaña Actions.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Regenerar aunque la hoja no haya cambiado'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Leer hoja y regenerar JSON (solo lo que cambia)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ vars.SHEET_ID }}
+        run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain public/data)" ]; then
+            git config user.name "river-guide-bot"
+            git config user.email "river-guide-bot@users.noreply.github.com"
+            git add public/data
+            CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
+            git commit -m "data: sincronización con la hoja (${CHANGED} fichas)"
+            git push
+          else
+            echo "Sin cambios en los datos."
+          fi

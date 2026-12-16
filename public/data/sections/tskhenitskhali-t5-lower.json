@@ -1,0 +1,43 @@
+{
+  "id": "tskhenitskhali-t5-lower",
+  "river": "Tskhenitskhali",
+  "section": "T5 Lower",
+  "country": "Georgia",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
+  "area": "Tsageri",
+  "basin": "Rioni",
+  "putIn": "Embarque",
+  "takeOut": "Puente Lepilie",
+  "start": [
+    42.53126,
+    42.647019
+  ],
+  "end": [
+    42.412462,
+    42.470534
+  ],
+  "km": 26,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Hay un paso de clase IV",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-en-georgia-rio-tskhenitskhali",
+    "wikiloc": "https://loc.wiki/t/291477330?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yEFVHBUBD46OeFcCuC7Xg8reBu5lQ5M",
+    "photos": "https://photos.app.goo.gl/tWPW8NVFGePUg9Kp9"
+  }
+}

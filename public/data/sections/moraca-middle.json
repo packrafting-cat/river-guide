@@ -1,0 +1,52 @@
+{
+  "id": "moraca-middle",
+  "river": "Morača",
+  "section": "Middle",
+  "country": "Montenegro",
+  "region": "Podgorica",
+  "area": "Cañón del río Moraca",
+  "basin": "Morača",
+  "putIn": "Radunov Most",
+  "takeOut": "Playa antes puente E65",
+  "start": [
+    42.759609,
+    19.390195
+  ],
+  "end": [
+    42.719152,
+    19.367631
+  ],
+  "km": 9.4,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Muy continuo y entretenicdo con paisaje muy bonito",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Pernica Moraca",
+    "gaugeUrl": "https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&d=14d&name=Pernica+Mora%C4%8Da",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w543-h966-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-moraca-packraft-montenegro",
+    "wikiloc": "https://loc.wiki/t/267408974?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA",
+    "rivermap": "https://rivermap.org/map/?inf=1125#sKB---9xJkA1vD9zNiUo9-R6Jlvj1",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Moraca/parcours:3241",
+    "photos": "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA"
+  }
+}

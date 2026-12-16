@@ -1,0 +1,38 @@
+{
+  "id": "siwa-siwa-oasis",
+  "river": "Siwa",
+  "section": "Siwa Oasis",
+  "country": "Egipto",
+  "region": "Siwa",
+  "area": "Lago de Siwa",
+  "basin": "Lago",
+  "putIn": "Mbiama Hostel",
+  "takeOut": "Mbiama Hostel",
+  "start": [
+    29.236023,
+    25.488507
+  ],
+  "end": [
+    29.203171,
+    25.519545
+  ],
+  "km": 1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Lago salado, limpiar bien con agua el Packraft al salir. Cuidado con lo ojos si buceais",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {}
+}

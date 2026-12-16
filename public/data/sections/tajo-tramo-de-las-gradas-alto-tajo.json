@@ -1,0 +1,48 @@
+{
+  "id": "tajo-tramo-de-las-gradas-alto-tajo",
+  "river": "Tajo",
+  "section": "Tramo de las Gradas Alto Tajo",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": "Poveda de la Sierra",
+  "basin": "Tajo",
+  "putIn": "Inicio después Salto de Poveda",
+  "takeOut": "Campamento de fuente del Berro",
+  "start": [
+    40.650057,
+    -1.978817
+  ],
+  "end": [
+    40.663785,
+    -2.009568
+  ],
+  "km": 4,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": "Tramo de las Gradas Alto Tajo",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "AR03TAJO EN AZUD DE C.N. TRILLO",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-de-las-gradas-alto-tajo-14162927",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+  }
+}

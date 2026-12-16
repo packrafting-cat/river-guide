@@ -1,0 +1,43 @@
+{
+  "id": "mileapotamos-bridge-between-monastiri-mikrolivado-spileo",
+  "river": "Mileapotamos",
+  "section": "Bridge between Monastiri & Mikrolivado - Spileo",
+  "country": "Grecia",
+  "region": "Epirus",
+  "area": "Spileo",
+  "basin": "Venetikos",
+  "putIn": "Bridge between Monastiri & Mikrolivado",
+  "takeOut": "Portitsa ancient stone bridge",
+  "start": [
+    39.94907,
+    21.247806
+  ],
+  "end": [
+    39.996181,
+    21.28538
+  ],
+  "km": 13.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Achillesferse, rápido de clase V en algunos videos, y el rapido de Blaupilz ( la seta)",
+  "description": "Un gran río con corriente continua.Los primeros dos kilometros son muy tranquilos y sirven para calentar. El cañón es amplio lo que significa que siempre se puede portear por las orillas. Casi todo puede ser valorado des del agua con excepción de dos puntos. Al final hay 4km de aguas otra vez tranquilas de clase II. Peligros: Arboles y ramas.",
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/233839832?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C07klxSUMaE0dlws0tsQKaE5FGdBLHg",
+    "rivermap": "https://rivermap.org/map/?inf=619#qKy---XwAZwyEFKm7iLnh0pmCtgRG",
+    "video": "https://youtu.be/rjnU5Uv-UbQ?si=H0nPIiDWhG3y4cDo"
+  }
+}

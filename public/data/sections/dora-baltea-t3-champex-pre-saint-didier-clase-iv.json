@@ -1,0 +1,42 @@
+{
+  "id": "dora-baltea-t3-champex-pre-saint-didier-clase-iv",
+  "river": "Dora Baltea",
+  "section": "T3 Champex - Pré-Saint-Didier. Clase IV+",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Montblanc",
+  "basin": "Dora Baltea",
+  "putIn": "Ponte di Champex",
+  "takeOut": "Puente autopista cerca de Pre-Sint-Didier",
+  "start": [
+    45.768422,
+    6.981705
+  ],
+  "end": [
+    46.0297,
+    7.11726
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
+    "rivermap": "https://rivermap.org/map/?inf=622#qKw---XwBJwULz2l0uOFF19X3bBv",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:948"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv",
+  "river": "Dora Baltea",
+  "section": "T4 Pré-Saint-Didier - Morgex. Clase III (IV)",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Montblanc",
+  "basin": "Dora Baltea",
+  "putIn": "Puente autopista cerca de Pre-Sint-Didier",
+  "takeOut": "Salida en el pantano despues de Morgex",
+  "start": [
+    45.761234,
+    7.009161
+  ],
+  "end": [
+    45.75779,
+    7.036511
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
+    "rivermap": "https://rivermap.org/map/?inf=622#qKu---XwBJwUIFol0xSa-4ZhyfTu",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:949"
+  }
+}

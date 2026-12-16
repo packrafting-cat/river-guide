@@ -1,0 +1,40 @@
+{
+  "id": "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab",
+  "river": "Tara",
+  "section": "De Hotel Porto Tara ( Radovan Luka ) a camping Grab",
+  "country": "Montenegro",
+  "region": "Parque Nacional Durmitor",
+  "area": "Tara Canyon",
+  "basin": "Tara",
+  "putIn": "Hotel Porto Tara",
+  "takeOut": "Camping Grab",
+  "start": [
+    43.214994,
+    19.108087
+  ],
+  "end": null,
+  "km": 24.5,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230160500?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
+    "rivermap": "https://rivermap.org/map/?inf=1121#qKz---XEmjRsW5-gCIsiV_NMmzHDy",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642"
+  }
+}

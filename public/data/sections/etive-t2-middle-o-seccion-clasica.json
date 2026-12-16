@@ -1,0 +1,52 @@
+{
+  "id": "etive-t2-middle-o-seccion-clasica",
+  "river": "Etive",
+  "section": "T2 Middle o sección clásica",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Glencoe",
+  "basin": "Etive",
+  "putIn": "Put In",
+  "takeOut": "Take out",
+  "start": [
+    56.625483,
+    -4.905022
+  ],
+  "end": [
+    56.616929,
+    -4.942815
+  ],
+  "km": 2.8,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Linne nam Beathach at Victoria Bridge",
+    "gaugeUrl": "https://waterlevels.sepa.org.uk/Station/133131",
+    "min": "30",
+    "good": "40-65",
+    "max": "75",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM18xO9u7S8JwkuZ7CVhlzDyF9NDCtJkp0kiaUT8LsAuC1oecPKVJFUSF9GW3mOx5OJAmXSrcl1XrWiHJu-cAUe3iUqCMH8n3-3KQZBSyAVd2IHnBolaxut6yg_IrCzIKO3ZcA1Ip-eFXeNx_EC1Rcfhg=w2514-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11K8Qz2qfKERUYYAEvt3hbKXgu9McmUY",
+    "rivermap": "https://rivermap.org/map/?inf=5122#sKC--Z_n1aJxxfTmlO6sn-29XGlOW",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2039",
+    "video": "https://youtu.be/hh_aS5RhmUc?si=G-Ge9mmIQaGT9p9C",
+    "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
+  }
+}

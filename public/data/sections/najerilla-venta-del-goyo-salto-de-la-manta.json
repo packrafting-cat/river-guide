@@ -1,0 +1,49 @@
+{
+  "id": "najerilla-venta-del-goyo-salto-de-la-manta",
+  "river": "Najerilla",
+  "section": "Venta del Goyo - Salto de la Manta",
+  "country": "España",
+  "region": "La Rioja",
+  "area": "Las Cuevas",
+  "basin": "Ebro",
+  "putIn": "Restaurante Venta del Goyo",
+  "takeOut": "Puente de Hiedra",
+  "start": [
+    42.173668,
+    -2.88578
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Paso de las Cañas y salto de la mata",
+  "description": "Bonito valle muy boscoso. HAcer scouting en la zona de las cañas",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "7-18",
+    "max": "20",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNy0dQiGKhMSCtfwwPA_cuaPmQFKsubzx1yB6Yi0mabUQDcpLa1wJDVU9pyJbzWYy2o7dGA1PjiFDBbzYqo9nlGiUH-RfpQyeqg4waftH7AYC9aUIfge5rVzp3w02edRVfOGM56cPis9kY_mtcV_dEFGQ=w2560-h1150-s-no-gm?authuser=2",
+  "imageAlt": "El salto de la Cañas",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-la-rioja-rio-najerilla",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-najerilla-tramo-clasico-venta-de-goyo-paso-de-los-troncos-salto-de-la-manta-154027678",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zEMv8cilka523KClCC2iSgzoSCXds0U",
+    "rivermap": "https://rivermap.org/map/?inf=1568#mKw---XFebRqCTmfLEU5F29X95p3",
+    "video": "https://wwsup06.regepe.com/es/node/73",
+    "photos": "https://photos.app.goo.gl/jtaEii7mbQxDynbEA"
+  }
+}

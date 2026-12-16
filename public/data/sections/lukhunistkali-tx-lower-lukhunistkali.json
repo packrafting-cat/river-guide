@@ -1,0 +1,41 @@
+{
+  "id": "lukhunistkali-tx-lower-lukhunistkali",
+  "river": "Lukhunistkali",
+  "section": "TX Lower Lukhunistkali",
+  "country": "Georgia",
+  "region": "Racha National Park",
+  "area": "Abari",
+  "basin": "Rioni",
+  "putIn": "Embarque Aguas arriba Abari",
+  "takeOut": "Desembarque. Posible campamento Picnic",
+  "start": [
+    42.624709,
+    43.269707
+  ],
+  "end": [
+    42.56257,
+    43.234949
+  ],
+  "km": 9,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-georgia-rio-lukhunistkali",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=143_n_0xIQRSvw5GkyVCdaaAKvFny6YQ"
+  }
+}

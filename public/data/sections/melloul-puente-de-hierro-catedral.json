@@ -1,0 +1,39 @@
+{
+  "id": "melloul-puente-de-hierro-catedral",
+  "river": "Melloul",
+  "section": "Puente de Hierro- Catedral",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": "Melloul",
+  "basin": "Melloul",
+  "putIn": "Puente de Hierro Melloul",
+  "takeOut": "Gîte D'étape La Cathédrale",
+  "start": [
+    32.036527,
+    -6.134091
+  ],
+  "end": null,
+  "km": 7,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Transporte en moto Sergi Tu",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/tramo-1-puente-de-hierro-catedral-imsfrane-packrafting-marruecos-151606303",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW"
+  }
+}

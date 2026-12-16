@@ -1,0 +1,38 @@
+{
+  "id": "gardon-pont-du-gard",
+  "river": "Gardon",
+  "section": "Pont Du Gard",
+  "country": "Francia",
+  "region": "Gard",
+  "area": "Pont Du Gard",
+  "basin": "Gard",
+  "putIn": "Canoe Collias",
+  "takeOut": "Pont Du Gard",
+  "start": [
+    43.954458,
+    4.484867
+  ],
+  "end": null,
+  "km": 6,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 5,
+  "highlights": "Pont du Gard",
+  "description": "Vistas del imponente puente romana y acueducto del Pnt Du Gard des del río Gardon",
+  "year": 2021,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-pont-du-gard-collias-pont-du-gard-lafoux-182869709",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon"
+  }
+}

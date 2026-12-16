@@ -1,0 +1,38 @@
+{
+  "id": "mar-bahia-del-fangar",
+  "river": "Mar",
+  "section": "Bahia del Fangar",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "cementiri de barques",
+  "takeOut": "Far del fangar",
+  "start": [
+    40.764142,
+    0.750028
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft Mar",
+  "kind": "sea",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Visita a las majilloneras y el faro de Buda",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-nocturn-lluna-plea-cementiri-de-barques-far-del-fangar-178490807",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

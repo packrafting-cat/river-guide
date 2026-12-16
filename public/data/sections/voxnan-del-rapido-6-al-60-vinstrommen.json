@@ -1,0 +1,50 @@
+{
+  "id": "voxnan-del-rapido-6-al-60-vinstrommen",
+  "river": "Voxnan",
+  "section": "Del rapido 6 al 60 Vinstrommen",
+  "country": "Suecia",
+  "region": "Hälsingland",
+  "area": "Härjedalen y Dalarna",
+  "basin": "Voxnan",
+  "putIn": "Parking Inicio Voxnan",
+  "takeOut": "Vinströmmen",
+  "start": [
+    61.789278,
+    14.832859
+  ],
+  "end": [
+    61.506731,
+    15.299998
+  ],
+  "km": 118,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "55 raṕidos combinado de zonas tranquilas. Los rápidos con nombre com el peligroso Hylstrommen tienen nombre por alguna razón",
+  "description": "Wikiloc Voxnan 2",
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Nybro SMHI's station",
+    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-bike-rafting-voxnan-river-de-rullbo-a-camp-vinstrommen-180375448",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
+    "video": "https://www.google.com/maps/d/u/0/viewer?mid=14wnonos74M9eI0_ClyOfVe7_BT8&hl=sv&ll=61.58949160847136%2C15.148902000000007&z=10"
+  }
+}

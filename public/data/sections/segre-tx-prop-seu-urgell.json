@@ -1,0 +1,38 @@
+{
+  "id": "segre-tx-prop-seu-urgell",
+  "river": "Segre",
+  "section": "TX prop Seu Urgell",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "La Seu d’Urgell",
+  "basin": "Ebro",
+  "putIn": "Pont de la Palanca",
+  "takeOut": null,
+  "start": [
+    42.352149,
+    1.459648
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles",
+  "river": "Noguera Ribagorzana",
+  "section": "T1 Sopeira a Panta de Cañelles",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Sopeira",
+  "basin": "Ebro",
+  "putIn": "Presa de Sopeira",
+  "takeOut": "Central hidroeléctrica de Montañana",
+  "start": [
+    42.312215,
+    0.7419
+  ],
+  "end": [
+    42.119353,
+    0.702277
+  ],
+  "km": null,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana"
+  }
+}

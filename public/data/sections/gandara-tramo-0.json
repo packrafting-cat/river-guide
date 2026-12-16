@@ -1,0 +1,40 @@
+{
+  "id": "gandara-tramo-0",
+  "river": "Gándara",
+  "section": "Tramo 0",
+  "country": "España",
+  "region": "Cantabria",
+  "area": "La Gandara",
+  "basin": "Cantábrico",
+  "putIn": "Puente de la Gandara",
+  "takeOut": "Las Fuentes del Gándara",
+  "start": [
+    43.195946,
+    -3.570012
+  ],
+  "end": [
+    43.191089,
+    -3.565454
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg"
+  }
+}

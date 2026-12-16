@@ -1,0 +1,50 @@
+{
+  "id": "esera-integral-campo-a-perrarua-6",
+  "river": "Ésera",
+  "section": "Integral- Campo a Perrarua",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Pirineos",
+  "basin": "Ebro",
+  "putIn": "Playa de Campo",
+  "takeOut": "Puente Medieval de Perrarua",
+  "start": [
+    42.411676,
+    0.393375
+  ],
+  "end": null,
+  "km": 23,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15-35",
+    "max": "50",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/el-esera-en-packraft",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-esera-integral-campo-puente-romanico-de-besians-perarvua-178021720",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra",
+    "photos": "https://photos.app.goo.gl/NQcuzb5X3TZGxctX7"
+  }
+}

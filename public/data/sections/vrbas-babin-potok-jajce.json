@@ -1,0 +1,43 @@
+{
+  "id": "vrbas-babin-potok-jajce",
+  "river": "Vrbas",
+  "section": "Babin Potok - Jajce",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Vrbas",
+  "putIn": "Krivace",
+  "takeOut": "Jajce",
+  "start": [
+    44.194839,
+    17.339759
+  ],
+  "end": [
+    44.337274,
+    17.270478
+  ],
+  "km": 27.58,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-vrbas-bosnia-herzegovina",
+    "wikiloc": "https://loc.wiki/t/270143431?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Z6P90AR6GOm3psbkMOO8AVsodu_b3us",
+    "rivermap": "https://rivermap.org/map/?inf=5179"
+  }
+}

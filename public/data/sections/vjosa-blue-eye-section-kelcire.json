@@ -1,0 +1,40 @@
+{
+  "id": "vjosa-blue-eye-section-kelcire",
+  "river": "Vjosa",
+  "section": "Blue Eye Section Këlcïre",
+  "country": "Albania",
+  "region": "Vjosa",
+  "area": "Këlcïre",
+  "basin": "Vjosa",
+  "putIn": "Parking y playa de inicio",
+  "takeOut": "Dragoti beach",
+  "start": [
+    40.2918,
+    20.232731
+  ],
+  "end": null,
+  "km": 33,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Blue Eye 😍",
+  "description": "Tramo más bonito del Vjosa",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-i-bicicleta-albania-rio-vjosa-blue-eye-section-173910647",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1noyfTxgvDGhxTE6yR7Dltujvf_iZBkY",
+    "rivermap": "https://rivermap.org/map/?inf=628#qKy---XwDdwzsBIm6UB-h0pmBztSq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

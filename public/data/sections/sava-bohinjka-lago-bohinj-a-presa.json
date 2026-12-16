@@ -1,0 +1,39 @@
+{
+  "id": "sava-bohinjka-lago-bohinj-a-presa",
+  "river": "Sava Bohinjka",
+  "section": "Lago Bohinj a presa",
+  "country": "Eslovenia",
+  "region": "Lago Bled",
+  "area": "Lago Bohinj",
+  "basin": "Sava",
+  "putIn": "Lago Bohinj puente inicio Río Sava",
+  "takeOut": "Desembarque antes de la presa",
+  "start": [
+    46.28401,
+    13.859414
+  ],
+  "end": null,
+  "km": 18.7,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230166013?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sava_Bohinjka"
+  }
+}

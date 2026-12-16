@@ -1,0 +1,50 @@
+{
+  "id": "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+  "river": "Isábena",
+  "section": "T1. Tramo alto. Monasterio de Obarra - Puente de Pardinella",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Vall del riu Isábena",
+  "basin": "Ebro",
+  "putIn": "Area de pícnic Puente San pablo / Ferrara Obarra",
+  "takeOut": "Puente de Pardinella",
+  "start": [
+    42.394623,
+    0.596703
+  ],
+  "end": [
+    42.360292,
+    0.577092
+  ],
+  "km": 5.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": {
+    "gauge": "Capella",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella",
+    "min": "14",
+    "good": "18-26",
+    "max": "30",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
+    "wikiloc": "https://loc.wiki/t/250928098?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
+    "rivermap": "https://rivermap.org/map/?inf=5115#sKw---9BN0MTcZrms0nP-29XL3OO"
+  }
+}

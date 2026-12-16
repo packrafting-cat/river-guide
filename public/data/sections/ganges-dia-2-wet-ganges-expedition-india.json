@@ -1,0 +1,43 @@
+{
+  "id": "ganges-dia-2-wet-ganges-expedition-india",
+  "river": "Ganges",
+  "section": "Dia 2. WET Ganges expedition India",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": "Kaudilaya",
+  "basin": "Ganges",
+  "putIn": "Campamento noche 1 delante confluencia río Nayar",
+  "takeOut": "Campamento noche 2 cerca Kaudilaya",
+  "start": [
+    30.065975,
+    78.599436
+  ],
+  "end": [
+    30.063241,
+    78.49958
+  ],
+  "km": 15,
+  "duration": "4h",
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": "Continuación del tramo de aguas tranquilas del río Ganges",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNvpXuDoZ15O3-VbTXIu0rqL1Ot9dIOdbtJnh3EfORHX58LrtE5lK-HUlsvA957zlwgXw6p6CJF-w_olLcxdiEbaEQW0Z6ZiaU_Pn26qqqpjpSULJ8gnb8aWipYkQaCJLZaap-N8QlSxEoKXzkx7AF-rA=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/namasteji-river-trips-expediciones-kayak-packraft-india-rio-ganges-withewater-expedition-travel-wet",
+    "wikiloc": "https://loc.wiki/t/298068579?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
+    "photos": "https://photos.app.goo.gl/p2QczRdpuNApcE7j9"
+  }
+}

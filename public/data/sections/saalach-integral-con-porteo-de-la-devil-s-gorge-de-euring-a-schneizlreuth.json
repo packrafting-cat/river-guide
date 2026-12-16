@@ -1,0 +1,39 @@
+{
+  "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
+  "river": "Saalach",
+  "section": "Integral con porteo de la Devil's Gorge. De Euring a Schneizlreuth",
+  "country": "Austria",
+  "region": "Tirol Austriaco",
+  "area": "Salzbourg",
+  "basin": "Saalach",
+  "putIn": "Puente de Euring",
+  "takeOut": "Schneizlreuth (Alemania)",
+  "start": [
+    47.452371,
+    12.823485
+  ],
+  "end": null,
+  "km": 38,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "La gorga del diablo es un tramo muy técnico con sifones muy peligrosos. El eslalom de Lofen tiene su chicha",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/223540716?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1CyBxNfte8_IBKwDvF1DFRPpjjMwGhrQ",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Saalach"
+  }
+}

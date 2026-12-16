@@ -1,0 +1,49 @@
+{
+  "id": "esera-congosto-de-olvena",
+  "river": "Ésera",
+  "section": "Congosto de Olvena",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Valle del Ésera",
+  "basin": "Ebro",
+  "putIn": "Puente de los escaladores",
+  "takeOut": "Medidor SAIH Ebro Congosto Olvena",
+  "start": [
+    42.117123,
+    0.295621
+  ],
+  "end": [
+    42.10165,
+    0.24408
+  ],
+  "km": 6,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "Atención el tramo de después de la presa con el paso de peces es un tramo con grandes bloques de piedras, sifones y con agua un tramo infranqueable y peligroso que hay que portear.",
+  "description": "Randonee acuatico, puro postureo rapelando con packrafts porque el cañón no tenia suficiente agua",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "A381 Esera Congosto Olvena",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A381-esera-congosto-olvena",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": "Congosto de Olvena",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-esera-t7-congosto-de-olvena-la-puebla-de-castro-puente-de-la-sierra-cueva-del-moro-ena-185556587",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+  }
+}

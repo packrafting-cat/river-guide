@@ -1,0 +1,42 @@
+{
+  "id": "ahansal-gite-catedral-tilloguite",
+  "river": "Ahansal",
+  "section": "Gite Catedral - Tilloguite",
+  "country": "Marruecos",
+  "region": "Atlas Medio",
+  "area": "Dunachale",
+  "basin": "Ahansal",
+  "putIn": "Gîte D'étape La Cathédrale",
+  "takeOut": "Puente de Tilouguite",
+  "start": [
+    31.995854,
+    -6.150306
+  ],
+  "end": [
+    32.026212,
+    -6.205018
+  ],
+  "km": 10,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": "Nos recogen el el puente de Tiloguite",
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-ahansal-i-dunachale-gite-etape-la-cathedral-afluente-melloul-dunachale-tilouguite-178605838",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW"
+  }
+}

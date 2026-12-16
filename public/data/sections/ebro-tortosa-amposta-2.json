@@ -1,0 +1,41 @@
+{
+  "id": "ebro-tortosa-amposta-2",
+  "river": "Ebro",
+  "section": "Tortosa- Amposta",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Embarcador Tortosa",
+  "takeOut": "Embarcadero d'Amposta",
+  "start": [
+    40.808087,
+    0.517429
+  ],
+  "end": [
+    40.812578,
+    0.521442
+  ],
+  "km": 15,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "SailRafting",
+  "kind": "river",
+  "craft": "sailraft",
+  "rating": 2,
+  "ratingWW": 1,
+  "ratingScenery": 2,
+  "highlights": "Navegación a Vela amb vent de dalt",
+  "description": "Rio Ebro. Visitar la Illa dels Bous, donde hay una dozena de Toros/Bous",
+  "year": 2023,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-amb-vela-anfibio-airsail-121120805",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

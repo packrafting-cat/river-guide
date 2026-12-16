@@ -1,0 +1,40 @@
+{
+  "id": "segre-tramo-final-segre-hasta-aiguabarreig",
+  "river": "Segre",
+  "section": "Tramo final Segre hasta aiguabarreig",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Aiguabarreig Cinca-Segre",
+  "basin": "Ebro",
+  "putIn": "Observatorio ornitológico de la Presa de Torrres",
+  "takeOut": "Aiguabarreig Segre-Cinca",
+  "start": [
+    41.53698,
+    0.514519
+  ],
+  "end": null,
+  "km": 42,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Aiguabarreig Cinca Segre",
+  "description": "Tram amb nomes un raìf clase I/II. Molta fauna i ocells",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikepacking-segre-torres-de-segre-aiguabarreig-101057610",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
+    "video": "https://youtube.com/shorts/L3-wyIAxseg"
+  }
+}

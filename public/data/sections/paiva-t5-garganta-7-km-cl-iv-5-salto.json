@@ -1,0 +1,41 @@
+{
+  "id": "paiva-t5-garganta-7-km-cl-iv-5-salto",
+  "river": "Paiva",
+  "section": "T5- Garganta 7 km Cl IV, 5 (salto)",
+  "country": "Portugal",
+  "region": "Aveiro",
+  "area": "Arouca",
+  "basin": "Administração da Região Hidrográfica (ARH)",
+  "putIn": "Praia Fluvial do Areinho",
+  "takeOut": "Praia Fluvial do Spiunca",
+  "start": [
+    40.95286,
+    -8.177015
+  ],
+  "end": [
+    40.993521,
+    -8.21315
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ht-DFUDMQteKurE3ZbV6pbvxF1R2PAw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2477"
+  }
+}

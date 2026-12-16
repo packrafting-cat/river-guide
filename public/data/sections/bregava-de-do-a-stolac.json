@@ -1,0 +1,48 @@
+{
+  "id": "bregava-de-do-a-stolac",
+  "river": "Bregava",
+  "section": "De Do a Stolac.",
+  "country": "Bosnia y Herzegovina",
+  "region": "Herzegovina-Neretva",
+  "area": "Stolac",
+  "basin": "Neretva",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.078927,
+    18.015487
+  ],
+  "end": [
+    43.090347,
+    17.96259
+  ],
+  "km": 5.8,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": null,
+    "max": "90",
+    "units": "cm"
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/263698106?wa=sc",
+    "rivermap": "https://rivermap.org/map/?inf=5170"
+  }
+}

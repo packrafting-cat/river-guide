@@ -1,0 +1,50 @@
+{
+  "id": "allier-p2-saint-etienne-du-vigan-joncheres",
+  "river": "Allier",
+  "section": "P2 – Saint-Étienne-du-Vigan – Jonchères",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire / Lozère (límite)",
+  "basin": "Loire",
+  "putIn": "Saint-Étienne-du-Vigan",
+  "takeOut": "Pont de Jonchères",
+  "start": [
+    44.7735,
+    3.8215
+  ],
+  "end": [
+    44.7932,
+    3.7876
+  ],
+  "km": 7,
+  "duration": "1 h 30 (EVO)",
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
+  "description": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Naussac [La Valette]",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
+    "min": "7",
+    "good": "20",
+    "max": "40",
+    "units": "m³/s"
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p2-saint-etienne-du-vigan-joncheres-mapa-de-referencia-299648067",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "rivermap": "https://rivermap.org/map/?inf=710",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

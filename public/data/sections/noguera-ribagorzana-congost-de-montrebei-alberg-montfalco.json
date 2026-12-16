@@ -1,0 +1,40 @@
+{
+  "id": "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+  "river": "Noguera Ribagorzana",
+  "section": "Congost de Montrebei - Alberg Montfalco",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Pont De Montañana",
+  "basin": "Ebro",
+  "putIn": "Punto de salida después del chorro",
+  "takeOut": "Albergue de Montfalcó",
+  "start": [
+    42.119446,
+    0.702467
+  ],
+  "end": null,
+  "km": 26,
+  "duration": "7-9 horas",
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 5,
+  "highlights": "Congost de Monterebei, Pasarelas de Montfalcó",
+  "description": "Bajada en Kayak del congost de Montrebei des del parking de la Masieta al embarcadero del Albergue de Montfalcó",
+  "year": 2016,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rowing-trails/kayak-packraft-congost-de-montrebei-embarcador-albergue-y-pasarelas-de-montfalco-183337278",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1HWCWgKzwHY9gLbvakJZ0upD88zwaDS0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana",
+    "video": "https://youtu.be/XrlI6oIaE8I?si=NWSsabbg9xERYQl8"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "cinca-t3-albalate-a-fraga",
+  "river": "Cinca",
+  "section": "T3 Albalate a Fraga",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Bajo Cinca",
+  "basin": "Ebro",
+  "putIn": "Puente Albalate A-1235",
+  "takeOut": "Parque del río Cinca",
+  "start": [
+    41.725798,
+    0.136734
+  ],
+  "end": [
+    41.521177,
+    0.347045
+  ],
+  "km": 33.5,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A017 Cinca en Fraga",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/213455308?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+  }
+}

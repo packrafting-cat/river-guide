@@ -1,0 +1,50 @@
+{
+  "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
+  "river": "Souloise",
+  "section": "De les Gorges de l'Infernet al pantano de Sautet",
+  "country": "Francia",
+  "region": "Alpes",
+  "area": "Lac du Sautet",
+  "basin": "Souloise",
+  "putIn": "Parking source de Gillardes",
+  "takeOut": "Pont du Mas",
+  "start": [
+    44.757089,
+    5.887277
+  ],
+  "end": null,
+  "km": 10,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Infranqueable de les Gorges de l'Infernet. Rápidos de clase IV despues del infran",
+  "description": "Se puede realizar con guias contratados en el Mekong Packraft Festival",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "Pasarela del Infran",
+    "gaugeUrl": "https://visual.rivermap.org/?lang=fr&uuid=c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
+    "min": "100cm",
+    "good": "115-150cm",
+    "max": "160cm",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": "Gorga de l'Infernet. Río Souloise",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-souloise",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/mekong-packraft-festival-souloise-167409745",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
+    "rivermap": "https://rivermap.org/map/?inf=360#mKv---Xo1gTv7hOx3yLu-P6JCxzy",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/souloise/parcours:939",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+    "photos": "https://photos.app.goo.gl/5psECnVg6NSfwsiG9"
+  }
+}

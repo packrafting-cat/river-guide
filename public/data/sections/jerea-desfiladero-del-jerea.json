@@ -1,0 +1,44 @@
+{
+  "id": "jerea-desfiladero-del-jerea",
+  "river": "Jerea",
+  "section": "Desfiladero del Jerea",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "Burgos",
+  "basin": "Ebro",
+  "putIn": "Desfiladero del Jerea",
+  "takeOut": "Desfiladero del Jerea",
+  "start": [
+    42.892655,
+    -3.318355
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A166 jerea Virues",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166-jerea-virues",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S6irL4MV_swKaWcYr12vD1Nk6X_tRw8"
+  }
+}

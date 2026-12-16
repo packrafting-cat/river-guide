@@ -1,0 +1,40 @@
+{
+  "id": "sor-t2-clasic",
+  "river": "Sor",
+  "section": "T2 Clasic",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Coruña/Lugo",
+  "basin": "Cantábrico",
+  "putIn": "Área de lecer de Ponte Segade",
+  "takeOut": "Ponte de pedra sobre o rio Sor",
+  "start": [
+    43.622057,
+    -7.736929
+  ],
+  "end": [
+    43.659945,
+    -7.692374
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY"
+  }
+}

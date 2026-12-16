@@ -1,0 +1,44 @@
+{
+  "id": "tarn-p1-les-sources-du-tarn",
+  "river": "Tarn",
+  "section": "P1 – Les Sources du Tarn",
+  "country": "Francia",
+  "region": "Occitanie",
+  "area": "Lozère",
+  "basin": "Tarn",
+  "putIn": "Pont du Tarn — puente romano",
+  "takeOut": "Bajo Villeneuve — Les Frangines",
+  "start": [
+    44.3737,
+    3.8228
+  ],
+  "end": null,
+  "km": 4.6,
+  "duration": null,
+  "grade": "IV-VI",
+  "gmin": 4,
+  "gmax": 6,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": false,
+  "flow": {
+    "gauge": "Pont-de-Montvert [Fontchalettes]",
+    "gaugeUrl": "https://www.riverapp.net/fr/station/66a366b390f4352e4061b25a",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn"
+  }
+}

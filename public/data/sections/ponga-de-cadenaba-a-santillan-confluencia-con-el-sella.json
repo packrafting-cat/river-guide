@@ -1,0 +1,41 @@
+{
+  "id": "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella",
+  "river": "Ponga",
+  "section": "De Cadenaba a Santillan confluencia con el Sella",
+  "country": "España",
+  "region": "Norte",
+  "area": "León",
+  "basin": "Duero",
+  "putIn": "Embarque",
+  "takeOut": "Santillán",
+  "start": [
+    43.20257,
+    -5.186991
+  ],
+  "end": [
+    43.274459,
+    -5.142972
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-en-el-rio-ponga",
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-ponga-cadenaba-santillan"
+  }
+}

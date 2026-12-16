@@ -1,0 +1,42 @@
+{
+  "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
+  "river": "Drac",
+  "section": "Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac",
+  "country": "Francia",
+  "region": "Alpes",
+  "area": "Gap",
+  "basin": "Drac",
+  "putIn": "Saint Jean Sain Nicolas",
+  "takeOut": "Camping Les rives du drac",
+  "start": [
+    44.671676,
+    6.226976
+  ],
+  "end": [
+    44.668871,
+    6.085916
+  ],
+  "km": 14.4,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230268411?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drac"
+  }
+}

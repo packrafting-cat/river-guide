@@ -1,0 +1,48 @@
+{
+  "id": "urederra-lower",
+  "river": "Urederra",
+  "section": "Lower",
+  "country": "España",
+  "region": "Navarra",
+  "area": "Artavia",
+  "basin": "Ebro",
+  "putIn": "Puente a Eulz",
+  "takeOut": "Pasarela de curtidores",
+  "start": [
+    42.702153,
+    -2.067752
+  ],
+  "end": [
+    42.670175,
+    -2.024629
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "A070 Urederra Eraul",
+    "gaugeUrl": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758"
+  }
+}

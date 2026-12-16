@@ -1,0 +1,44 @@
+{
+  "id": "sermenza-tramo-boccioleto-entrada-del-canyon",
+  "river": "Sermenza",
+  "section": "Tramo Boccioleto - Entrada del Canyon",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Boccioleto",
+  "takeOut": "Cerva",
+  "start": [
+    45.828724,
+    8.112899
+  ],
+  "end": [
+    45.819272,
+    8.139221
+  ],
+  "km": 2.2,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Rápido de XXX",
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/221326175?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1GGwZTQFyWdx_l59rYiReIC20K67LiZ8",
+    "rivermap": "https://rivermap.org/map/?inf=238#qKu---XhUnA8tGSV_isx-tZhfG-5",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sermenza/parcours:1745",
+    "video": "https://youtu.be/mo3kC_oo1g0?si=v-RUESukxXcbRczw"
+  }
+}

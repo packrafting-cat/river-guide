@@ -1,0 +1,46 @@
+{
+  "id": "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+  "river": "Ter",
+  "section": "Parc Aigües braves la Pilastra.Slalom SaltTer",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Girona",
+  "basin": "Ter",
+  "putIn": "Parc aigues braves la Pilastra",
+  "takeOut": "Parc aigues braves la Pilastra",
+  "start": [
+    41.970086,
+    2.752545
+  ],
+  "end": null,
+  "km": 0.5,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Packraft aigues braves",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": "https://aplicacions.aca.gencat.cat/aetr/vishid//?lang=es#riverChartModal",
+    "gaugeUrl": "https://aplicacions.aca.gencat.cat/aetr/vishid//?lang=es#riverChartModal",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/178706622?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Ter/parcours:2342"
+  }
+}

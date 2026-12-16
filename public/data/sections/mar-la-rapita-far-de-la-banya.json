@@ -1,0 +1,41 @@
+{
+  "id": "mar-la-rapita-far-de-la-banya",
+  "river": "Mar",
+  "section": "La Rápita - Far de la Banya",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Delta del Ebro",
+  "basin": null,
+  "putIn": "Montsià Mar",
+  "takeOut": "Far de la Banya",
+  "start": [
+    40.591435,
+    0.560908
+  ],
+  "end": [
+    40.561119,
+    0.660945
+  ],
+  "km": 22,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Far de la Banya",
+  "description": "Excursión que permite conocer el faro de la Banya. Antes habia una época en que se permitia caminar por la playa, ahora navegar es la única opción para llegar al faro",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-far-de-la-punta-de-la-banya-102639063",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

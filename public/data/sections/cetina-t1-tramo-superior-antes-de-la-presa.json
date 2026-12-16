@@ -1,0 +1,49 @@
+{
+  "id": "cetina-t1-tramo-superior-antes-de-la-presa",
+  "river": "Cetina",
+  "section": "T1 tramo superior antes de la presa",
+  "country": "Croacia",
+  "region": "Split",
+  "area": "Omiš",
+  "basin": "Cetina",
+  "putIn": "Puente Čikotina Lađa",
+  "takeOut": "Caffe bar RESTAURANT \"Zlatna dolina\"",
+  "start": [
+    43.534332,
+    16.744602
+  ],
+  "end": [
+    43.482654,
+    16.84695
+  ],
+  "km": 10.5,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Cetina - Čikotina lađa",
+    "gaugeUrl": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=28&postajaID=577",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237304457?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WUB1PElq7BWWZ9bBJ-TIve8dqEmcVsE",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245"
+  }
+}

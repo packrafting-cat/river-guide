@@ -1,0 +1,42 @@
+{
+  "id": "machakhela-t3-lower",
+  "river": "Machakhela",
+  "section": "T3 Lower",
+  "country": "Georgia",
+  "region": "Acharisaghmarti",
+  "area": "República Autónoma de Adjara (Ajara)",
+  "basin": "Chorokhi",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.5174,
+    41.7945
+  ],
+  "end": [
+    41.5182,
+    41.7193
+  ],
+  "km": 7,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/ro-machakhela-georgia-packraft-tour-2026",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1iwxGe1JfZy_fIakBm7fzB1mp4L2VYtc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Machakhlistskali"
+  }
+}

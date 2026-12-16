@@ -1,0 +1,43 @@
+{
+  "id": "una-t3-de-camping-kostela-en-ostrozac-a-bosanska-krupa",
+  "river": "Una",
+  "section": "T3 De camping Kostela en Ostrozac a Bosanska Krupa.",
+  "country": "Bosnia y Herzegovina",
+  "region": "Parque nacional río Una",
+  "area": "Bosanska Krupa",
+  "basin": "Una",
+  "putIn": "Odmaraliste ,,Plandiste\"",
+  "takeOut": "Drenova Glavica",
+  "start": [
+    44.883693,
+    15.903408
+  ],
+  "end": [
+    44.88331,
+    16.154172
+  ],
+  "km": 28.8,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/232302766?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
+    "rivermap": "https://rivermap.org/map/?inf=5178",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207"
+  }
+}

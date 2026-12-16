@@ -1,0 +1,43 @@
+{
+  "id": "alaknanda-t2-middle-alaknanda",
+  "river": "Alaknanda",
+  "section": "T2 Middle Alaknanda",
+  "country": "India",
+  "region": "Uttarakhand",
+  "area": null,
+  "basin": "Ganges",
+  "putIn": "Alaknanda Adventure Resort and Rafting Camp",
+  "takeOut": "Puente Narsu Lagasari",
+  "start": [
+    30.297766,
+    79.296951
+  ],
+  "end": [
+    30.286258,
+    79.168255
+  ],
+  "km": 17.3,
+  "duration": "3h30m",
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMTdRvM_gKKLMCMwokunNUpa5Uv15W2Zozp6rn9d7JFpJ49BfKv3JLYEadxEKBuWzVio8Cs88DryQCrR5IAE_DPi-gRqbldTg9oWLu7tddr5ScfftuT7yQF2MQbTSL1uWptErn7EuXHGca-UfuzYIwmSw=w566-h1255-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-en-alaknanda-india",
+    "wikiloc": "https://loc.wiki/t/298091934?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Zn5OydB0ChUnwHJLpcSGSPfBbcxShls",
+    "photos": "https://photos.app.goo.gl/g2QCiZoqo4xQoSUL6"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "senia-tramo-final-puente-nacional-a-sol-de-riu",
+  "river": "Senia",
+  "section": "Tramo final puente nacional a Sol de Riu",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Sol de riu",
+  "basin": "Júcar",
+  "putIn": "Sol de Riu a la altura puente nacional",
+  "takeOut": "Sól de Riu",
+  "start": [
+    40.525396,
+    0.507435
+  ],
+  "end": [
+    40.52361,
+    0.514473
+  ],
+  "km": 1,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 2,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Sól de riu",
+  "description": "Tram curts, molt pocs cops porta aigua",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-platja-del-riu-de-la-senia-des-de-alcanar-178009728",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}

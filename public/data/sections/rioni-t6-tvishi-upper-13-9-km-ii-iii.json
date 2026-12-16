@@ -1,0 +1,43 @@
+{
+  "id": "rioni-t6-tvishi-upper-13-9-km-ii-iii",
+  "river": "Rioni",
+  "section": "T6 – Tvishi Upper: 13,9 km · II–III ⭐⭐⭐⭐",
+  "country": "Georgia",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
+  "area": "Alpana",
+  "basin": "Rioni",
+  "putIn": "Confluencia río Sharaula .Puente entraga Gorga",
+  "takeOut": "Embarque T7",
+  "start": [
+    42.541092,
+    42.893357
+  ],
+  "end": [
+    42.53033,
+    42.796803
+  ],
+  "km": 14,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-rioni-georgia",
+    "wikiloc": "https://loc.wiki/t/291402047?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1wqF1D3Se45IVHlVw6GcxrAJeSCk1ZZI",
+    "photos": "https://photos.app.goo.gl/2y6G55PrVaEfriGx8"
+  }
+}

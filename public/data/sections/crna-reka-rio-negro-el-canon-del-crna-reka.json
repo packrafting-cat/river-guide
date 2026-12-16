@@ -1,0 +1,38 @@
+{
+  "id": "crna-reka-rio-negro-el-canon-del-crna-reka",
+  "river": "Crna Reka - Río Negro",
+  "section": "El canón del Crna Reka",
+  "country": "Macedonia del Norte",
+  "region": "Bitola",
+  "area": null,
+  "basin": "Crna Reka",
+  "putIn": "Puente de inicio",
+  "takeOut": "Puente fin",
+  "start": [
+    40.972113,
+    21.638479
+  ],
+  "end": null,
+  "km": 16.1,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/232431409?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs"
+  }
+}

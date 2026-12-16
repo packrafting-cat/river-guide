@@ -1,0 +1,47 @@
+{
+  "id": "gallego-murillo-puente-santa-eulalia-gallego",
+  "river": "Gállego",
+  "section": "Murillo - Puente Santa Eulalia Gallego",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Murillo de Gállego",
+  "basin": "Ebro",
+  "putIn": "Playa de Murillo de Gállego",
+  "takeOut": "Playa del Descenso de navatas del Gállego",
+  "start": [
+    42.331144,
+    -0.743684
+  ],
+  "end": null,
+  "km": 19,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "final despues del puente de metal. Playa de piedras. SAlida en Murillot",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": "A059 Gállego Santa Eulalia",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-rio-gallego-murillo-de-gallego-puente-de-santa-eulalia-de-gallego-121608965",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

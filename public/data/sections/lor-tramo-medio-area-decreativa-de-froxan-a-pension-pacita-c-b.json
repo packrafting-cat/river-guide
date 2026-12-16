@@ -1,0 +1,52 @@
+{
+  "id": "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
+  "river": "Lor",
+  "section": "Tramo Medio: Area decreativa de Froxan a Pensión Pacita C.B.",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lor",
+  "basin": "Miño-Sil",
+  "putIn": "Área recreativa de Froxan",
+  "takeOut": "Pensión Paquita CB",
+  "start": [
+    42.543129,
+    -7.255177
+  ],
+  "end": [
+    42.509466,
+    -7.344562
+  ],
+  "km": 12,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "No se conoce ningún peligro destacable",
+  "description": "El último rio que hicimos pero como no, otro mas que no tiene desperdicio",
+  "year": 2024,
+  "verified": true,
+  "flow": {
+    "gauge": "A031 Lor Parada",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A031/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNHbydQ0V8jgCpz_QMuMrfyr5jx01eMFYt_VxhhKnr7eHFmm9kQ3XuhHh868Brdb3gPo8yGTDnBechnJjOjXvv3X26iXIRAPSs2t37XRS1_05KbjAYLmmgHZydOz35rvCYjcTiwDi-UUINtrNPUID0yNQ=w1484-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-lor-frojan-ponte-de-barxa-barxa-de-lor-164086649",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3166",
+    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+    "photos": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
+  }
+}

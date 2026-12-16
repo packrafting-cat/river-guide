@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t8-crystal-camp-a-bass-camp",
+  "river": "Colorado",
+  "section": "T8 Crystal Camp a Bass Camp",
+  "country": "Estados Unidos",
+  "region": "Coconino County, Arizona",
+  "area": "Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "Boucher Camp",
+  "takeOut": "Bass Camp",
+  "start": [
+    36.116794,
+    -112.230702
+  ],
+  "end": [
+    36.237982,
+    -112.345636
+  ],
+  "km": 19.06,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Shinumo Falls. The Jewels, una serie de rápidos con nombres de joyas Crystal Rapid (8), Serpentine Rapid (7), Shapire Rapid (6), Emerald Rapid (5), Ruby Rapid (5), etc.",
+  "description": null,
+  "year": 2026,
+  "verified": false,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242864323?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1T0RBGN40UIJgGYl7DNIhw_yK7uG55aI"
+  }
+}

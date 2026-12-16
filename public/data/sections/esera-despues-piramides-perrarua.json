@@ -1,0 +1,48 @@
+{
+  "id": "esera-despues-piramides-perrarua",
+  "river": "Ésera",
+  "section": "Despues Piramides - Perrarua",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Santaliestra",
+  "basin": "Ebro",
+  "putIn": "Playa de Campo",
+  "takeOut": "Puente Medieval de Perrarua",
+  "start": [
+    42.335863,
+    0.374389
+  ],
+  "end": null,
+  "km": 20,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": "Sin fotos. Estava por encima de mi nivel en aquel momento. Superado sin problemas però con exxesiva tensión para ir sólo",
+  "year": 2022,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15-35",
+    "max": "50",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-esera-integral-campo-puente-romanico-de-besians-perarvua-178021720",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

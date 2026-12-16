@@ -1,0 +1,49 @@
+{
+  "id": "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao",
+  "river": "Ulla",
+  "section": "T3 Tramo Bajo Ulla. Tramo Comercial des del área del Xirimbao",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Padrón",
+  "basin": "Galicia Costa",
+  "putIn": "Xirimbao",
+  "takeOut": "Convento y Fuente de San Antonio de Herbón",
+  "start": [
+    42.747571,
+    -8.554548
+  ],
+  "end": [
+    42.732164,
+    -8.630675
+  ],
+  "km": 7.9,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "El rápido más destacable hacía el final es un clase III, el rápido de Lapido",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Ulla Teo",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/consultar.action",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/259131555?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oe4CnQ2lBbw6MSYejNXStHX7UKATB18",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Ulla/parcours:3143"
+  }
+}

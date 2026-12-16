@@ -1,0 +1,50 @@
+{
+  "id": "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau",
+  "river": "Neste du Louron",
+  "section": "T2 - Centrale d'Avajan - Centrale d'Arreau",
+  "country": "Francia",
+  "region": null,
+  "area": "Avajan",
+  "basin": "Neste",
+  "putIn": "Embarque",
+  "takeOut": "Desembarque",
+  "start": [
+    42.85054,
+    0.40801
+  ],
+  "end": [
+    42.90975,
+    0.36011
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "80",
+    "good": "90-130",
+    "max": "150",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-neste-du-louron",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1H7fzZ8iIMInbXBwfxalZ7kzMPWs1h0Y",
+    "rivermap": "https://rivermap.org/map/?inf=1447#sKv---9xToA1Dv3zpuMX-P6Jv2uM",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/neste-du-louron/parcours:1507"
+  }
+}

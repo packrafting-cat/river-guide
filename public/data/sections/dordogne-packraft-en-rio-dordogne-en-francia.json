@@ -1,0 +1,37 @@
+{
+  "id": "dordogne-packraft-en-rio-dordogne-en-francia",
+  "river": "Dordogne",
+  "section": "Packraft en río Dordogne en Francia",
+  "country": "Francia",
+  "region": "Dordogne",
+  "area": "Rocher de Caudon",
+  "basin": "Dordogne",
+  "putIn": "Rocher de Caudon",
+  "takeOut": "Rocher de Caudon",
+  "start": [
+    44.822404,
+    1.254385
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 2,
+  "ratingWW": 2,
+  "ratingScenery": 2,
+  "highlights": null,
+  "description": "Packraft",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU"
+  }
+}

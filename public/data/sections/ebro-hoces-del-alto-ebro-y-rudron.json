@@ -1,0 +1,42 @@
+{
+  "id": "ebro-hoces-del-alto-ebro-y-rudron",
+  "river": "Ebro",
+  "section": "Hoces del Alto Ebro y Rudrón",
+  "country": "España",
+  "region": "Las Merindades",
+  "area": "Valdelateja",
+  "basin": "Ebro",
+  "putIn": "Área recreativa de Quintanilla Escalada",
+  "takeOut": "Puente de Pesquera del Ebro",
+  "start": [
+    42.800791,
+    -3.767867
+  ],
+  "end": [
+    42.802071,
+    -3.722029
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPf7xqBHiCuJqbk6r0ZgzsM6X13-SxeU_k32zUgRW0wLlvR5CX8HZ2iqmptgtzLghyQO8xA8vQk4yLuS0I3FZzaf31j_Xt_Z_Qn00r1b73dAwTl-CHEhD1i64AnboUbzzkbpHELLnhdlX1dhutKUQ1guA=w1769-h966-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ebro-hoces-del-alto-ebro-y-rudron/",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15PiNYbn561KRxUeCvbpU0ioxK4Q92X0",
+    "photos": "https://photos.app.goo.gl/YUYrPko8obHL8Jwe7"
+  }
+}

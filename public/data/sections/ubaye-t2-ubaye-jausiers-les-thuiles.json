@@ -1,0 +1,50 @@
+{
+  "id": "ubaye-t2-ubaye-jausiers-les-thuiles",
+  "river": "Ubaye",
+  "section": "T2 Ubaye Jausiers - Les Thuiles",
+  "country": "Francia",
+  "region": "Alpes Franceses",
+  "area": "Jausiers-Barcelonette",
+  "basin": "Ródano",
+  "putIn": "Embarque T2 en Jausiers",
+  "takeOut": "Puente las Thullies",
+  "start": [
+    44.42056,
+    6.738768
+  ],
+  "end": [
+    44.391778,
+    6.571179
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": "m³/s"
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-ubaye",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
+    "rivermap": "https://rivermap.org/map/?inf=387",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
+  }
+}

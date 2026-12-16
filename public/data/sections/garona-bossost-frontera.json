@@ -1,0 +1,39 @@
+{
+  "id": "garona-bossost-frontera",
+  "river": "Garona",
+  "section": "Bossost-Frontera",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Lles",
+  "basin": "Garona",
+  "putIn": "Parking Rotonda de Bossost",
+  "takeOut": "Pont del Rei",
+  "start": [
+    42.781109,
+    0.690676
+  ],
+  "end": null,
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-garina-bossost-frontera-pont-de-rei-182722460",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1FBVhPTn3YsSg96rQK22PpTcOSu8AqZA",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/garona/parcours:1180"
+  }
+}

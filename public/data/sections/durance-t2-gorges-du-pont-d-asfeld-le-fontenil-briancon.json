@@ -1,0 +1,52 @@
+{
+  "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+  "river": "Durance",
+  "section": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",
+  "country": "Francia",
+  "region": "Ecrins. Alps Franceses",
+  "area": "Briançon",
+  "basin": "Ródano",
+  "putIn": "Pont du Fontenil",
+  "takeOut": "Desembarque en Briançon",
+  "start": [
+    44.903087,
+    6.657501
+  ],
+  "end": [
+    44.887199,
+    6.625911
+  ],
+  "km": 3,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Divertido tobogán de madera con salto final que permite superar la presa a pocos metros del embarque",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Station Val-des-Prés (Durance)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X001001002",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMM5AliGuMhBxTOZItwUVVBZUkO4ZHwHkhQLoKVsVZMPbSm8vxAijKGn-yYA9qJlqKO39f2heYfaagTP7QowkZR3UaPTH7gU_yo_6uN1NLMWteuJEiV3mLEhLDH9_4hawUtoPbhHbyXLQfyySENvlWPDw=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/gorgas-de-asfeld-packraft-rio-durance-francia",
+    "wikiloc": "https://loc.wiki/t/268961464?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
+    "rivermap": "https://rivermap.org/map/?inf=778#sKy---9vWO2QW0Es-i0s40FmAyE1W",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+    "photos": "https://photos.app.goo.gl/pnawgyoCqajpopeHA"
+  }
+}

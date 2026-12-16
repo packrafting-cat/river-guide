@@ -1,0 +1,51 @@
+{
+  "id": "gardon-gorges-del-gardon",
+  "river": "Gardon",
+  "section": "Gorges del Gardon.",
+  "country": "Francia",
+  "region": "Cevennes",
+  "area": "Gard",
+  "basin": "Gard",
+  "putIn": "Pont de russan",
+  "takeOut": "Plage de Collias",
+  "start": [
+    43.931516,
+    4.320217
+  ],
+  "end": [
+    43.933462,
+    4.405545
+  ],
+  "km": 22,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": "El último salto es porteable y tiene más dificultad, clase III",
+  "description": "Gorges del Gardon",
+  "year": 2025,
+  "verified": true,
+  "flow": {
+    "gauge": "Estation Russan Gard en Vigicrues",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/V718401501",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Embarque en el pont de Russan",
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-gorges-du-gardon",
+    "wikiloc": "https://loc.wiki/t/230130981?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=12a2QM6PMj0CKztlTeZjmn75wJWd7XrA",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon/parcours:3199",
+    "photos": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8"
+  }
+}

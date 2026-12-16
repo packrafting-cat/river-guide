@@ -1,0 +1,37 @@
+{
+  "id": "mar-tossa-de-mar",
+  "river": "Mar",
+  "section": "Tossa de Mar",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Tossa de Mar",
+  "basin": null,
+  "putIn": "Tossa de Mar",
+  "takeOut": "Tossa de Mar",
+  "start": [
+    41.721998,
+    2.938198
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw"
+  }
+}

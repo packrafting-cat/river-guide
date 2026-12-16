@@ -1,0 +1,52 @@
+{
+  "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+  "river": "Guil",
+  "section": "T2 Aiguilles a Ville Vieille (Château Queyras)",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Espace Ludique d'Aiguilles",
+  "takeOut": "Quey'raft (Queyraft)",
+  "start": [
+    44.7779,
+    6.8655
+  ],
+  "end": [
+    44.756,
+    6.7935
+  ],
+  "km": 6.5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Quey'raft",
+    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "min": "35",
+    "good": "50-80",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMKZHa1J6BBFUk0tUjAdq7xK_G1ZsN_c0UuHTWaYX8LN8KgEFBa4tWPEq4j_t2udknUPXifoTDri79JZNO2LlESCXsGYsnnDtzMIQMTo4vlI0EK_o2dVIwJeCzyVAxVOU2DfOed10d6GLn0ouo6DgNTZw=w730-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
+    "wikiloc": "https://loc.wiki/t/269319644?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=376#sKx---9tVbRvwPGf_imw-7_yWi5RG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1689",
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+  }
+}

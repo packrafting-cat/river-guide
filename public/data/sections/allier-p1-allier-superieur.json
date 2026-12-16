@@ -1,0 +1,50 @@
+{
+  "id": "allier-p1-allier-superieur",
+  "river": "Allier",
+  "section": "P1 – Allier Supérieur",
+  "country": "Francia",
+  "region": "Auvergne-Rhône-Alpes",
+  "area": "Haute-Loire / Lozère (límite)",
+  "basin": "Loire",
+  "putIn": "Naussac – confluencia Donazau, margen izquierda (guía)",
+  "takeOut": "Saint-Étienne-du-Vigan",
+  "start": [
+    44.753612,
+    3.829998
+  ],
+  "end": [
+    44.7735,
+    3.8215
+  ],
+  "km": 4,
+  "duration": "1 h (EVO)",
+  "grade": "II-III (IV+)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
+  "description": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Naussac [La Valette]",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
+    "min": "7",
+    "good": "20",
+    "max": "40",
+    "units": "m³/s"
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": "Logo Packrafting.cat — imagen provisional",
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p1-allier-superieur-mapa-de-referencia-299648030",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+    "rivermap": "https://rivermap.org/map/?inf=716",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+  }
+}

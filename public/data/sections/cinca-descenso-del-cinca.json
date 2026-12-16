@@ -1,0 +1,45 @@
+{
+  "id": "cinca-descenso-del-cinca",
+  "river": "Cinca",
+  "section": "Descenso del Cinca",
+  "country": "España",
+  "region": "Zaragoza",
+  "area": "Fraga",
+  "basin": "Ebro",
+  "putIn": "Parque del Rio Cinca - Fraga",
+  "takeOut": "Capri Club Mequinenza",
+  "start": [
+    41.519926,
+    0.347435
+  ],
+  "end": null,
+  "km": 19,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "river",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "El clásico y veraniego descenso internacional del Cinca",
+  "year": 2014,
+  "verified": true,
+  "flow": {
+    "gauge": "Fraga",
+    "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/descens-del-cinca-1113156",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+  }
+}

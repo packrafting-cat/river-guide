@@ -1,0 +1,42 @@
+{
+  "id": "cinca-fraga-aiguabarreig",
+  "river": "Cinca",
+  "section": "Fraga - Aiguabarreig",
+  "country": "España",
+  "region": "La Franja",
+  "area": "Fraga",
+  "basin": "Ebro",
+  "putIn": "Parque del Rio Cinca - Fraga",
+  "takeOut": "Aiguabarreig Segre-Cinca",
+  "start": [
+    41.519926,
+    0.347435
+  ],
+  "end": [
+    41.523488,
+    0.340434
+  ],
+  "km": 27,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Cinca y Segre",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/bikerafting-cinca-aiguabarreigmonestir-de-santa-maria-descarp-i-esglesia-de-sant-bartomeu-des-de-la-178489089",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+  }
+}

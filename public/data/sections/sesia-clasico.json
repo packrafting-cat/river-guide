@@ -1,0 +1,50 @@
+{
+  "id": "sesia-clasico",
+  "river": "Sesia",
+  "section": "Clásico",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Embarque confirmado aguas arriba de Balmuccia",
+  "takeOut": "Puente de desembarque confirmado",
+  "start": [
+    45.817318,
+    8.143287
+  ],
+  "end": [
+    45.818727,
+    8.242184
+  ],
+  "km": 9.1,
+  "duration": null,
+  "grade": "III (IV)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Campertogno",
+    "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "min": "35",
+    "good": "50-100",
+    "max": "130",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
+    "rivermap": "https://rivermap.org/map/?inf=230",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:1296",
+    "photos": "https://photos.app.goo.gl/F6Y551w3JAGmfEy29"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ter-bescano-girona",
+  "river": "Ter",
+  "section": "Bescano-Girona",
+  "country": "Catalunya",
+  "region": "Girona",
+  "area": "Ter",
+  "basin": "ACA, conques internes",
+  "putIn": "Embarcador de la barca de Bescanó",
+  "takeOut": "Pasera de Fontajau",
+  "start": [
+    41.969705,
+    2.740459
+  ],
+  "end": [
+    41.990142,
+    2.816206
+  ],
+  "km": 8,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": "Grup de packrafters",
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/el-ter-de-bescano-a-girona-1121750",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ter",
+    "video": "https://youtu.be/pzDfcI2tSM8?si=_VsMGTd4facSWon_"
+  }
+}

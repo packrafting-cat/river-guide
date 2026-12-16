@@ -1,0 +1,50 @@
+{
+  "id": "cabe-t2-bajo-cabe",
+  "river": "Cabe",
+  "section": "T2 Bajo Cabe",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo, Terra de Lemos",
+  "basin": "Miño-Sil",
+  "putIn": "Playa orilla izquierda puente Areas",
+  "takeOut": "Aguas Mestas Sil Cabe. Puente peatonal Santo Estevo Do Sil",
+  "start": [
+    42.464273,
+    -7.628059
+  ],
+  "end": [
+    42.424216,
+    -7.662247
+  ],
+  "km": 7.3,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 4,
+  "ratingScenery": 5,
+  "highlights": "Rápidos de clase IV de la segunda sección despues del puente de ferrocarril y especialmente después de la presa low head dam",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "A022 Cabe Montforte de Lemos",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/257976980?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Vzt_74tEXp1ipmVP3NGz8DL39sc8BfQ",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabe",
+    "video": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f"
+  }
+}

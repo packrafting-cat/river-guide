@@ -1,0 +1,47 @@
+{
+  "id": "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx",
+  "river": "Sesia",
+  "section": "Tramo clásico de después del rápido de Balmuccia a XXX",
+  "country": "Italia",
+  "region": "Alpes Italianos",
+  "area": "Valsesia",
+  "basin": "Sesia",
+  "putIn": "Embarque empresas rafting tramo clásico Sesia",
+  "takeOut": "Presa de Varallo",
+  "start": [
+    45.820742,
+    8.155327
+  ],
+  "end": null,
+  "km": 5.5,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 4,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Campertogno",
+    "gaugeUrl": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "min": "35",
+    "good": "50-100",
+    "max": "130",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/237935778?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
+    "rivermap": "https://rivermap.org/map/?inf=230#qKu---XhMnA7-c5V_BVP-tZhfG-5",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:1296"
+  }
+}

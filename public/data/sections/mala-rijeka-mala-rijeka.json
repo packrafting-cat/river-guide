@@ -1,0 +1,41 @@
+{
+  "id": "mala-rijeka-mala-rijeka",
+  "river": "Mala Rijeka",
+  "section": "Mala Rijeka",
+  "country": "Montenegro",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.538227,
+    19.368468
+  ],
+  "end": [
+    42.514119,
+    19.346579
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mala-rijeka-montenegro",
+    "rivermap": "https://rivermap.org/map/?inf=5195"
+  }
+}

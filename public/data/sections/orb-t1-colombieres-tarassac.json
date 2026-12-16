@@ -1,0 +1,53 @@
+{
+  "id": "orb-t1-colombieres-tarassac",
+  "river": "Orb",
+  "section": "T1 - Colombières-Tarassac",
+  "country": "Francia",
+  "region": "Sud de Francia",
+  "area": "Orb",
+  "basin": "Orb",
+  "putIn": "Barrage de Colombiers",
+  "takeOut": "Tarassac Confluencia orb - Jaurhttps://maps.app.goo.gl/F6imrW8fkVNDTsg17",
+  "start": [
+    43.572521,
+    3.003606
+  ],
+  "end": [
+    43.558296,
+    2.974997
+  ],
+  "km": 35.17,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "Rápido del Molino",
+  "description": "Kayak Packraft en el río Orb 32km de Packrafting en un río con diferentes ambientes.",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Vieussan",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Y255001002",
+    "min": "5",
+    "good": "13-28",
+    "max": "35",
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOJFMdiLX1sW2FSzgEvXdgV9g-MvS9y5bTVwANTO01-WR218Aya33UPY2rEW5Epl9M5bt3Of90a2JtB0mb4k0N6prX7EavQkqGhPeJCMNPl2JYxtqgDGcdnqGbookzVVow5kfA0J9ZNlWwPG7ApqOLt1w=w1638-h739-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-orb",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-rio-orb-colombieres-sur-orb-reals-193710496",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1OvOb9qFz12l-Ft_5ywykDUoO4h912IU",
+    "rivermap": "https://rivermap.org/map/?inf=1217#mKw---XEyjRtgBSfTS0cF19X0G7_",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
+    "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
+    "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093"
+  }
+}

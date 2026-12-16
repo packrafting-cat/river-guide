@@ -1,0 +1,48 @@
+{
+  "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+  "river": "Colorado",
+  "section": "T14 Grand Canyon packraft de Whitmore a 202 Canyon camp",
+  "country": "Estados Unidos",
+  "region": "Yavapai County",
+  "area": "Lower Granite Gorge",
+  "basin": "Colorado",
+  "putIn": "Whitmore Wash Camp",
+  "takeOut": "202 Mile Camp",
+  "start": [
+    36.145221,
+    -113.20103
+  ],
+  "end": [
+    36.052195,
+    -113.350473
+  ],
+  "km": 27.25,
+  "duration": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Kolb Rapid(6)",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Lees Ferry",
+    "gaugeUrl": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/242901415?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1ztEWkERdrCNPY1sTtNOg95NmSli46Fo"
+  }
+}

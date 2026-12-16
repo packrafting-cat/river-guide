@@ -1,0 +1,45 @@
+{
+  "id": "tajo-tramo-del-camping-al-salto-de-la-rata",
+  "river": "Tajo",
+  "section": "Tramo del Camping al Salto de la Rata",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": "Peralejos de las Truchas",
+  "basin": "Tajo",
+  "putIn": "Camping la serradora",
+  "takeOut": "Salida",
+  "start": [
+    40.594001,
+    -1.92867
+  ],
+  "end": null,
+  "km": 3,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Salto de la Rata y un sifón",
+  "description": "Tramo del Camping al Salto de la Rata",
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "AR03TAJO EN AZUD DE C.N. TRILLO",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-del-camping-al-salto-de-la-rata-14209876",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+  }
+}

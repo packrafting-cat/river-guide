@@ -1,0 +1,40 @@
+{
+  "id": "abiskojakka-abisko-canyon",
+  "river": "Abiskojåkka",
+  "section": "Abisko Canyon",
+  "country": "Suecia",
+  "region": "Abisko National Park",
+  "area": "Abisko Canyon",
+  "basin": "Abiskojåkka",
+  "putIn": "Cañon de Abisko",
+  "takeOut": "Cañon de Abisko",
+  "start": [
+    68.349541,
+    18.831241
+  ],
+  "end": [
+    68.358155,
+    18.772702
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "NO HECHO, pura fantasia",
+  "description": "No se ni si se puede realizar, és parque nacional pero que sitio más bonito para hacer packraft",
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996"
+  }
+}

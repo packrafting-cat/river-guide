@@ -1,0 +1,45 @@
+{
+  "id": "lumi-i-shales-t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder",
+  "river": "Lumi i Shales",
+  "section": "T1 + T2 más vuelta en ferry y bus a Teth via Skhroder",
+  "country": "Albania",
+  "region": "Parque Nacional de Theth",
+  "area": "Valle de Lumi i Shales",
+  "basin": "Río Drin",
+  "putIn": "Nderlysaj",
+  "takeOut": "Lumi i Shales",
+  "start": [
+    42.355318,
+    19.778027
+  ],
+  "end": [
+    42.27784,
+    19.794886
+  ],
+  "km": 22.2,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": "Dependiendo del volumen, nosotros lo hicimos con caudal de volumen y es asequible porteando varios sifones y tramos impasables",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/lumi-i-shales-kayak-packraft-en-los-remotos-alpes-albaneses",
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/lumi-i-shales-albania-nderlysaj-moll-e-shoshit-226226742",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1-HIiCUjhmUFS2Hd0GZRi2OktckZHCnQ",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lumi_i_Shales",
+    "video": "https://vimeo.com/319483561?fl=pl&fe=sh",
+    "photos": "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2",
+  "river": "Lima",
+  "section": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
+  "country": "Italia",
+  "region": "Apenins Toscano-Emilians",
+  "area": "Cevoli",
+  "basin": "Lima",
+  "putIn": "Ponte militare di Cevoli",
+  "takeOut": "Ponte delle Catene",
+  "start": [
+    44.025475,
+    10.640895
+  ],
+  "end": [
+    44.005602,
+    10.562377
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Casabasciana",
+    "gaugeUrl": "https://io.adafruit.com/sebi1967/dashboards/idrometro-lima",
+    "min": "45",
+    "good": "65-30",
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
+    "rivermap": "https://rivermap.org/map/?inf=3082#qKz---XNaO2QagXJgI5ph_NMnDFmq",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/"
+  }
+}

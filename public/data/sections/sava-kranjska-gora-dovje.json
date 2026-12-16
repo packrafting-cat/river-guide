@@ -1,0 +1,41 @@
+{
+  "id": "sava-kranjska-gora-dovje",
+  "river": "Sava",
+  "section": "Kranjska Gora - Dovje",
+  "country": "Eslovenia",
+  "region": "Triglav",
+  "area": "Sava",
+  "basin": "Sava",
+  "putIn": "Kranjska Gora. Puente de Log",
+  "takeOut": "Pantano de Jesenice",
+  "start": [
+    46.488865,
+    13.813882
+  ],
+  "end": [
+    46.487131,
+    13.822315
+  ],
+  "km": 22,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": null,
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-sava-dolinkariver-slovenia-kranjska-gora-dovje-179307734",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=19enw0dutT5VGwi5cC3wvi-H9LQxtco8"
+  }
+}

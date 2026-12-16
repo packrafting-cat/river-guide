@@ -1,0 +1,39 @@
+{
+  "id": "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club",
+  "river": "Vienne",
+  "section": "Saint Victurnien Campo Eslalom CKC Canoë Kayak Club",
+  "country": "Francia",
+  "region": "Nueva Aquitania",
+  "area": "Haute Vienne",
+  "basin": "Vienne",
+  "putIn": "CKC Canoë Kayak Club",
+  "takeOut": "CKC Canoë Kayak Club",
+  "start": [
+    45.875751,
+    1.018531
+  ],
+  "end": null,
+  "km": 1,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Mini campo eslálom",
+  "description": null,
+  "year": 2022,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/campo-eslalom-rio-vienne-ckc-canoe-kayak-club-sain-victurien-179283620",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne"
+  }
+}

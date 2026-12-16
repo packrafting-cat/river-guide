@@ -1,0 +1,50 @@
+{
+  "id": "tech-t1-alto-tech",
+  "river": "Tech",
+  "section": "T1 Alto Tech",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Pirineos Orientales",
+  "basin": "Tech",
+  "putIn": "Pont de la Vierge",
+  "takeOut": "Pont del Pas del Llop",
+  "start": [
+    42.412696,
+    2.557533
+  ],
+  "end": [
+    42.438194,
+    2.593982
+  ],
+  "km": 6.7,
+  "duration": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 5,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": {
+    "gauge": "Estació de Pas-du-Loup (Tech)",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Y023401001Estaci%C3%B3%20de%20Pas-du-Loup%20(Tecnologia)",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w300-h282-s-no-gm?authuser=06",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-tech",
+    "wikiloc": "https://loc.wiki/t/259636860?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17vu3HT_myQztWvABLnT1wHDecZ2RM28",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1780"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre",
+  "river": "Vjosa",
+  "section": "T2 De Permet al campamento después del cañón de Kelcyre",
+  "country": "Albania",
+  "region": "Sud de Albania",
+  "area": "Permet",
+  "basin": "Vjosa",
+  "putIn": "Permet Bridge",
+  "takeOut": "Campamento T2",
+  "start": [
+    40.233737,
+    20.356434
+  ],
+  "end": [
+    40.298391,
+    20.132168
+  ],
+  "km": 26.25,
+  "duration": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 2,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/236321672?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310",
+  "river": "Voxnan",
+  "section": "T2 Rullbo a Rastplats Voxbron (carretera 310)",
+  "country": "Suecia",
+  "region": "Hälsingland",
+  "area": "Rullbo",
+  "basin": "Voxnan",
+  "putIn": "Embarque T2",
+  "takeOut": "Embarque T3 - Carretera 310",
+  "start": [
+    61.789482,
+    14.832287
+  ],
+  "end": [
+    61.674061,
+    15.0555
+  ],
+  "km": 19.8,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "Valorar los rápidos de clase IV HOGFORSEN 16 y el 25 Rápido Storlugnstrommen",
+  "description": null,
+  "year": 2023,
+  "verified": true,
+  "flow": {
+    "gauge": "Nybro SMHI's station",
+    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/238422479?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sorgue-t2-de-isle-a-entraigues",
+  "river": "Sorgue",
+  "section": "T2 de Isle a Entraigues",
+  "country": "Francia",
+  "region": "Avignon",
+  "area": null,
+  "basin": "Sorgue",
+  "putIn": "Isle sur la Sorgue",
+  "takeOut": "Entraigues",
+  "start": [
+    43.919653,
+    5.055875
+  ],
+  "end": [
+    44.003599,
+    4.938108
+  ],
+  "km": 0,
+  "duration": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11T_gaGnE21okZG3arhI3RyN5l47lcqg",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sorgues_d_Entraigues"
+  }
+}

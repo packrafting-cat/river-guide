@@ -1,0 +1,43 @@
+{
+  "id": "tara-del-camping-grab-a-scepan-polje",
+  "river": "Tara",
+  "section": "Del camping Grab a Scepan Polje",
+  "country": "Montenegro",
+  "region": "Scepan Polje",
+  "area": "Frontera Bosnia / Montenegro",
+  "basin": "Tara",
+  "putIn": "Camping Grab",
+  "takeOut": "Puente Montenegro a Bosnia Scepan Polje",
+  "start": [
+    43.3513,
+    18.923964
+  ],
+  "end": [
+    43.348905,
+    18.845322
+  ],
+  "km": 7.6,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 4,
+  "highlights": "En volúmen de verano ningú rápido supera la clase III e incluso no llegan",
+  "description": null,
+  "year": 2025,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://loc.wiki/t/230151742?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1C63drl0rn6PRXFp6QgJb8BASV2dw8vc",
+    "rivermap": "https://rivermap.org/map/?inf=1121#qKz---XEmjRsW5-gCIsiV_NMmzHDy",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642"
+  }
+}

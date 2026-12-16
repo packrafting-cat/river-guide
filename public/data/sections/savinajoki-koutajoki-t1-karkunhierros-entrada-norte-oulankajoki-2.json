@@ -1,0 +1,39 @@
+{
+  "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki-2",
+  "river": "Savinajoki/Koutajoki",
+  "section": "T1 Karkunhierros entrada norte - Oulankajoki",
+  "country": "Finlandia",
+  "region": "Oulanka NP",
+  "area": "Oulankajoki",
+  "basin": "Savinajoki/Koutajoki",
+  "putIn": "Parking inicio Koutajoki",
+  "takeOut": "Kanjonin Kurkkaus",
+  "start": [
+    62.850974,
+    30.438961
+  ],
+  "end": null,
+  "km": 18,
+  "duration": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 3,
+  "ratingScenery": 3,
+  "highlights": "Ningún peligro destacable",
+  "description": "El Savinajoki un rio con rápidos bastante continuados y un paisaje extraordinario. El Kutkajoki nos ofrece un ambiente diferente al resto de secciones en Oulanka con unos humedales muy interesantes.",
+  "year": 2025,
+  "verified": false,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-koutajoki-savinajoki-river-afluente-oulankajoki-des-de-la-entrada-norte-de-karkunhierro-179150838",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
+    "video": "https://youtu.be/5_yzmg1G7nk"
+  }
+}

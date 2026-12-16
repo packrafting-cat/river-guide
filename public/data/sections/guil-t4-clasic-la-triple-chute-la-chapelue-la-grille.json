@@ -1,0 +1,52 @@
+{
+  "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+  "river": "Guil",
+  "section": "T4 Clasic La Triple Chute (La Chapelue) - La Grille",
+  "country": "Francia",
+  "region": "Ecrins",
+  "area": "Parque Natural Regional de Queyras",
+  "basin": "Ródano",
+  "putIn": "Les Chutes du Voile du Guil",
+  "takeOut": "Desembarque",
+  "start": [
+    44.7271,
+    6.7639
+  ],
+  "end": [
+    44.7047,
+    6.7234
+  ],
+  "km": 5,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Justo antes del triple chute, despues de un puente (hay un cartel en el puente avisando) cuando el riu gira a la izquierda esta el rápido del Millenium, algunos kayakers lo corren pero es un mal sitio para nadar por la existencia de un sifón en una piedra que bloquea gran parte de la corriente principal.",
+  "description": null,
+  "year": 2026,
+  "verified": true,
+  "flow": {
+    "gauge": "Quey'raft",
+    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "min": "30",
+    "good": "35-80",
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPyrVGAzyghUIljhHbpru8x9I49HKEJaTaX86JSO59WXZVJcCsakqpDgr0EeD63SgQTOpZLsr945cEv0o2SWqSvTWrOlRiDI4KfJwn7HWzfFzemUgF7hdmJy9e1n7kypE0BOW2Kq72lEYHIeXCwam-Kxw=w585-h1298-s-no-gm?authuser=0",
+  "imageAlt": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil-ecrins-t4-clasic-la-triple-chute-la-chapelue-al-rapido-de-la-grille",
+    "wikiloc": "https://loc.wiki/t/269451250?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
+    "rivermap": "https://rivermap.org/map/?inf=378#sKx---9tVrRvxCmL_ETup7Ey2OOhG",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1093",
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+  }
+}

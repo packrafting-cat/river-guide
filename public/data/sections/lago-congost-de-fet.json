@@ -1,0 +1,37 @@
+{
+  "id": "lago-congost-de-fet",
+  "river": "Lago",
+  "section": "Congost de Fet",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Embalse de Cañelles",
+  "basin": "Ebro",
+  "putIn": "Embarcador de Corça",
+  "takeOut": "Pareds abans finestres",
+  "start": [
+    42.029462,
+    0.665235
+  ],
+  "end": null,
+  "km": 20,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "lake",
+  "craft": "kayak",
+  "rating": 4,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Congost de Fet",
+  "description": "El hermano menor del congost de Montrebei, muy tranquilo y con conmovedores reflejos en el agua.",
+  "year": 2020,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-confost-del-fet-embasament-de-cabyelles-embarcador-de-corca-182519726"
+  }
+}

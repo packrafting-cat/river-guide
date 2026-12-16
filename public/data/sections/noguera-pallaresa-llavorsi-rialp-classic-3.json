@@ -1,0 +1,48 @@
+{
+  "id": "noguera-pallaresa-llavorsi-rialp-classic-3",
+  "river": "Noguera Pallaresa",
+  "section": "Llavorsi - Rialp (classic)",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Pirineos",
+  "basin": "Ebro",
+  "putIn": "Parking exterior del camping Llavorsi",
+  "takeOut": "Sort Camp de regates l'Aigüerola",
+  "start": [
+    42.495564,
+    1.214548
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 5,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2024,
+  "verified": false,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20-70",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-llavorsi-pont-de-gulleri-pont-de-santa-caterina-pont-de-les-vernedes-sort-179386736",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
+    "rivermap": "https://rivermap.org/map/?inf=1569#mKv---XFejRrhJIfD4b5-P6Jonv5",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

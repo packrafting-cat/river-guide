@@ -1,0 +1,37 @@
+{
+  "id": "mar-la-rapita-badia-dels-alfacs",
+  "river": "Mar",
+  "section": "La rápita - Badia dels Alfacs",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Sant Carles de la Rápita",
+  "basin": null,
+  "putIn": "Montsià Mar",
+  "takeOut": "Far de la Punta Corballera",
+  "start": [
+    40.591435,
+    0.560908
+  ],
+  "end": null,
+  "km": 10,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Kayak",
+  "kind": "sea",
+  "craft": "kayak",
+  "rating": 3,
+  "ratingWW": 1,
+  "ratingScenery": 4,
+  "highlights": "Costa de Fora",
+  "description": "Antes habia un restaurante flotante pero lo han desmantelaco. Es una pena porque era muy interesante",
+  "year": 2021,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-sant-carles-de-la-rapita-bahia-dels-alfacs-punta-de-la-banya-182495557"
+  }
+}

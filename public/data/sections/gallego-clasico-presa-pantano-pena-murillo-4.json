@@ -1,0 +1,48 @@
+{
+  "id": "gallego-clasico-presa-pantano-pena-murillo-4",
+  "river": "Gállego",
+  "section": "Clásico -Presa Pantano Peña - Murillo",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Murillo de Gállego",
+  "basin": "Ebro",
+  "putIn": "Parking Entrada Chorros presa Río Gállego",
+  "takeOut": "Playa Murillo de Gállego",
+  "start": [
+    -51.623049,
+    -69.216829
+  ],
+  "end": null,
+  "km": 9,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Sifón en el embudo",
+  "description": null,
+  "year": 2025,
+  "verified": false,
+  "flow": {
+    "gauge": "A059 Gállego Santa Eulalia",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+    "min": "13",
+    "good": "35-120",
+    "max": "200",
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/santa-maria-pasarela-sobre-rio-gallego-murillo-de-gallego-179267247",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
+    "rivermap": "https://rivermap.org/map/?inf=5013#mKw---XUCQA1kLwbrjUMF19XSNSS",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+  }
+}

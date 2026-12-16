@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa · The River Guide by Packrafting.cat</title>
+  <meta name="description" content="Mapa de ríos y tramos para packraft y kayak recorridos y documentados por la asociación Packrafting.cat.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page-map">
+  <header class="topbar">
+    <a class="brand" href="/guia/" title="Qué es The River Guide">
+      <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="26">
+      <span class="brand-name">The River Guide</span>
+    </a>
+    <nav class="mainnav" aria-label="Principal">
+      <a href="/" aria-current="page">Mapa</a>
+      <a href="/guia/">Guía y regiones</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+    </nav>
+  </header>
+
+  <main id="map" aria-label="Mapa de ríos y tramos"></main>
+
+  <!-- Buscador y botón de filtros -->
+  <div class="searchbox" role="search">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 015.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></svg>
+    <input id="q" type="search" placeholder="Buscar río, tramo, región…" autocomplete="off" aria-label="Buscar">
+    <button id="btn-filters" class="btn-filters" aria-expanded="false" aria-controls="filters">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm4 6h10v2H7zm3 6h4v2h-4z"/></svg>
+      <span>Filtros</span><b id="filter-badge" hidden></b>
+    </button>
+    <ul id="results" class="results" role="listbox" hidden></ul>
+  </div>
+
+  <!-- Panel de filtros -->
+  <aside id="filters" class="drawer drawer-left" hidden aria-label="Filtros">
+    <div class="drawer-head">
+      <h2>Filtros</h2>
+      <button class="close" data-close="filters" aria-label="Cerrar">×</button>
+    </div>
+    <div class="drawer-body">
+      <label class="field">País
+        <select id="f-country"><option value="">Todos</option></select>
+      </label>
+      <label class="field">Región
+        <select id="f-region"><option value="">Todas</option></select>
+      </label>
+      <fieldset class="field">
+        <legend>Dificultad</legend>
+        <div id="f-grades" class="chips"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Tipo</legend>
+        <div id="f-kinds" class="chips"></div>
+      </fieldset>
+      <label class="field">Valoración mínima
+        <select id="f-rating">
+          <option value="0">Cualquiera</option>
+          <option value="3">★★★ o más</option>
+          <option value="4">★★★★ o más</option>
+          <option value="5">★★★★★</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="f-blog"> Solo con artículo en el blog</label>
+      <label class="check"><input type="checkbox" id="f-all"> Incluir tramos pendientes de revisar</label>
+    </div>
+    <div class="drawer-foot">
+      <span id="count">–</span>
+      <button id="btn-reset" class="btn-link">Limpiar filtros</button>
+    </div>
+  </aside>
+
+  <!-- Ficha del tramo -->
+  <aside id="detail" class="drawer drawer-right" hidden aria-label="Ficha del tramo">
+    <button class="close floating" data-close="detail" aria-label="Cerrar">×</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <div class="legend" aria-hidden="true" id="legend"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/markercluster/leaflet.markercluster.js"></script>
+  <script type="module" src="/js/map.js"></script>
+</body>
+</html>

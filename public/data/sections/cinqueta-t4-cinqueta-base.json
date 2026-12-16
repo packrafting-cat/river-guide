@@ -1,0 +1,38 @@
+{
+  "id": "cinqueta-t4-cinqueta-base",
+  "river": "Cinqueta",
+  "section": "T4 Cinqueta base",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "putIn": "Embarque",
+  "takeOut": null,
+  "start": [
+    42.561099,
+    0.257212
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "verified": true,
+  "flow": null,
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:1408"
+  }
+}

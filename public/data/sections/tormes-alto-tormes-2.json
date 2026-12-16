@@ -1,0 +1,51 @@
+{
+  "id": "tormes-alto-tormes-2",
+  "river": "Tormes",
+  "section": "Alto Tormes",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "Sierra de Gredos",
+  "basin": "Duero",
+  "putIn": "Charco de los Molinos",
+  "takeOut": "Base Govin Kayak Gredos",
+  "start": [
+    40.342766,
+    -5.324487
+  ],
+  "end": [
+    40.803865,
+    -5.812881
+  ],
+  "km": 14.2,
+  "duration": null,
+  "grade": "III (IV)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Paso de los toboganes y gran hueco en paso posterior.",
+  "description": "Bajada realizada con Fredy de Govin Kayak Gredos.",
+  "year": 2025,
+  "verified": false,
+  "flow": {
+    "gauge": "https://www.saihduero.es/risr/EA085",
+    "gaugeUrl": "https://www.saihduero.es/risr/EA085",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w2307-h1298-s-no-gm?authuser=0",
+  "imageAlt": "Fredy volando en la ola del puente de Aliseda. Río Tormes",
+  "links": {
+    "blog": "https://blog.packrafting.cat/rio-tormes-packrafting-en-la-sierra-de-gredos",
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-hinchable-rio-tormes-castilla-y-leon-sierra-de-gredos-packrafting-tour-2025-205563311",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=10XtMw4uBwL1TMv5l6197XnPg_GtCaOU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Tormes",
+    "photos": "https://photos.app.goo.gl/uYPsmemvtJbcKv227"
+  }
+}
