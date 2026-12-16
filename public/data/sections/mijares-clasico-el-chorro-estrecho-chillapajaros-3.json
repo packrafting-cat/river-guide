@@ -64,6 +64,9 @@
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
   },
-  "track": null,
+  "track": {
+    "km": 1.43,
+    "matched": true
+  },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros-3/"
 }

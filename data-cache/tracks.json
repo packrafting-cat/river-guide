@@ -34,6 +34,13 @@
   "matched": true,
   "at": "2026-12-16T09:48:37.148Z"
  },
+ "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
+  "key": "c3d18199eb19",
+  "status": "ok",
+  "km": 4.99,
+  "matched": true,
+  "at": "2026-12-16T18:45:17.383Z"
+ },
  "ebro-bikerafting-miravet-benifallet": {
   "key": "bc9a08598408",
   "status": "ok",
@@ -145,6 +152,13 @@
   "km": 0.43,
   "matched": true,
   "at": "2026-12-16T13:35:06.249Z"
+ },
+ "mijares-clasico-el-chorro-estrecho-chillapajaros-3": {
+  "key": "26ea056305a7",
+  "status": "ok",
+  "km": 1.43,
+  "matched": true,
+  "at": "2026-12-16T18:41:04.079Z"
  },
  "nive-irrobi-stade-d-eaux-vives-itxassou": {
   "key": "344c5724d3ae",
@@ -360,8 +374,8 @@
   "key": "e40b523f2f7f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T12:32:15.675Z"
+  "tries": 2,
+  "at": "2026-12-16T18:36:43.432Z"
  },
  "voxnan-t4-hylstrommen-a-vinstrommen-10-3": {
   "key": "2f113d7b6698",
