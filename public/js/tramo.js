@@ -111,7 +111,10 @@ async function profile() {
     const { elevation } = await res.json();
     if (!elevation?.length) throw new Error('sin datos');
     // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
-    const ele = straight ? elevation : elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 2), i + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
+    // El modelo del terreno (~90 m) mezcla el cauce con las laderas: mediana móvil y, como el
+    // agua siempre baja, cada punto no puede estar más alto que los anteriores.
+    const med = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 3), i + 4).sort((a, b) => a - b); return w[w.length >> 1]; });
+    const ele = straight ? elevation : med.map((e, i, a) => Math.min(...a.slice(0, i + 1)));
     const km = pts[pts.length - 1].d;
     const max = Math.max(...ele), min = Math.min(...ele);
     const drop = ele[0] - ele[ele.length - 1];
@@ -141,7 +144,7 @@ async function profile() {
         <circle cx="${x(0)}" cy="${y(ele[0])}" r="5" class="pin"/><circle cx="${x(km)}" cy="${y(ele[ele.length - 1])}" r="5" class="pout"/>
         <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(km, 1)} km</text>
       </svg>
-      <p class="note">Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, suavizadas.</p>`;
+      <p class="note">Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.</p>`;
   } catch {
     box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
   }
