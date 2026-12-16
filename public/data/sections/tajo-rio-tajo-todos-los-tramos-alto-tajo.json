@@ -27,6 +27,8 @@
   "highlights": "Salto de la Rata y sifón (T1); Las Gradas (T2)",
   "description": "Río Tajo (general)",
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

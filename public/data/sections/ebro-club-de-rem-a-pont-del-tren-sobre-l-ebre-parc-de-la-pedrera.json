@@ -18,7 +18,7 @@
   ],
   "km": 6.3,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": null,
   "description": null,
   "year": 2025,
+  "date": "2025-12-19",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

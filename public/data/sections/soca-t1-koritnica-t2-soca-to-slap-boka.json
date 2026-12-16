@@ -30,6 +30,8 @@
   "highlights": "Tramo sín rápidos destacables. A disfrutar del paisaje!",
   "description": null,
   "year": 2023,
+  "date": "2023-06-07",
+  "flatwater": false,
   "verified": true,
   "blogState": "published",
   "source": {
@@ -57,5 +59,8 @@
     "video": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",
     "photos": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
   },
-  "track": null
+  "track": {
+    "km": 12.91,
+    "matched": false
+  }
 }

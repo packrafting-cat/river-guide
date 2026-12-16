@@ -30,6 +30,8 @@
   "highlights": "El mejor tobogan de Europa!",
   "description": "Tramo fàcil que realizan algunas empresas de rafting, con buenas olas y un tobogán único en toda europa",
   "year": 2025,
+  "date": "2025-01-03",
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

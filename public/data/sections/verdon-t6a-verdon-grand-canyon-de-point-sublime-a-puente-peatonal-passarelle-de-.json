@@ -30,6 +30,8 @@
   "highlights": "Múltiples sifones",
   "description": null,
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

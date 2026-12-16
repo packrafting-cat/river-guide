@@ -30,6 +30,8 @@
   "highlights": null,
   "description": "Permisos: https://www.recreation.gov/permits/250986",
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

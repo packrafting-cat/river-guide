@@ -118,12 +118,33 @@
   "matched": true,
   "at": "2026-12-16T10:22:31.780Z"
  },
+ "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort": {
+  "key": "d563a27de32f",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:50:38.621Z"
+ },
+ "noguera-ribagorzana-congost-montrebei": {
+  "key": "0f54d2640903",
+  "status": "ok",
+  "km": 5.47,
+  "matched": false,
+  "at": "2026-12-16T12:41:18.434Z"
+ },
  "oulankajoki-oulanka-integral": {
   "key": "2d466ff177c6",
   "status": "ok",
   "km": 1.15,
   "matched": true,
   "at": "2026-12-16T12:28:43.774Z"
+ },
+ "oulankajoki-t2-upper-part-oulanka-centro-visitantes": {
+  "key": "e4771b5eafcd",
+  "status": "ok",
+  "km": 11.75,
+  "matched": true,
+  "at": "2026-12-16T12:44:34.540Z"
  },
  "oulankajoki-t3-lower-part-centro-visitantes-rusia": {
   "key": "8c18d1a83fef",
@@ -138,6 +159,13 @@
   "km": 0.77,
   "matched": true,
   "at": "2026-12-16T10:23:17.906Z"
+ },
+ "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki": {
+  "key": "9ad239d484ba",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:45:18.968Z"
  },
  "segre-cua-panta-camarassa": {
   "key": "b218a0d5acab",
@@ -195,6 +223,13 @@
   "matched": true,
   "at": "2026-12-16T10:29:50.137Z"
  },
+ "soca-t1-koritnica-t2-soca-to-slap-boka": {
+  "key": "f89ba4f1bf13",
+  "status": "ok",
+  "km": 12.91,
+  "matched": false,
+  "at": "2026-12-16T12:42:00.242Z"
+ },
  "soca-t2-sprenica-1-tronovo-1": {
   "key": "0cebd61d3487",
   "status": "ok",
@@ -244,6 +279,13 @@
   "matched": true,
   "at": "2026-12-16T10:13:26.778Z"
  },
+ "voxnan-del-rapido-6-al-60-vinstrommen": {
+  "key": "e84c18071af3",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-16T12:46:45.381Z"
+ },
  "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
   "key": "ca834462e83f",
   "status": "ok",
@@ -264,5 +306,12 @@
   "km": 10.25,
   "matched": true,
   "at": "2026-12-16T12:32:26.659Z"
+ },
+ "voxnan-t6-voxnabruck-a-edsbyn-30-9": {
+  "key": "03578b5ee255",
+  "status": "ok",
+  "km": 30.44,
+  "matched": true,
+  "at": "2026-12-16T12:49:43.529Z"
  }
 }

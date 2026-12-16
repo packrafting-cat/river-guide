@@ -30,6 +30,8 @@
   "highlights": "Mucho peligro! Solo expertos y con el nivel de agua adecuado",
   "description": "Atenció clase V-V+ o infranqueable",
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

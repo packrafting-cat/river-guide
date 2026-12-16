@@ -18,7 +18,7 @@
   ],
   "km": 3.5,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": "Navegación entre Felucas y embarcaciones a motor que van a Philae. Evitar las horas punta.",
   "description": null,
   "year": 2025,
+  "date": "2025-01-23",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

@@ -18,7 +18,7 @@
   ],
   "km": 9,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": "Según el nivel de agua del río Nilo puede ser que la ruta se deba modificar y no sea tan fácil remar aguas arriba.",
   "description": null,
   "year": 2025,
+  "date": "2025-01-24",
+  "flatwater": true,
   "verified": true,
   "blogState": "published",
   "source": {

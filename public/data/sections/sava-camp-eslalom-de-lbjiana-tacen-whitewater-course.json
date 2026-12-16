@@ -27,6 +27,8 @@
   "highlights": "Solo funciona en horas programadas, con diferentes niveles de agua según quin entrene si los mayores o los más pequeños",
   "description": null,
   "year": 2025,
+  "date": "2025-06-26",
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

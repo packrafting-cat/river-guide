@@ -30,6 +30,8 @@
   "highlights": "Pasos sifonados de la Pared del agua",
   "description": null,
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

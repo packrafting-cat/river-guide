@@ -15,7 +15,7 @@
   "end": null,
   "km": 20,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -27,6 +27,8 @@
   "highlights": "Aiguabarreig Cinca Segre",
   "description": "Tram amb nomes un raìf clase I/II. Molta fauna i ocells",
   "year": 2026,
+  "date": "2026-12-13",
+  "flatwater": true,
   "verified": false,
   "blogState": "draft",
   "source": {

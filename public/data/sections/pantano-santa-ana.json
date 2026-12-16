@@ -18,7 +18,7 @@
   ],
   "km": 9,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": null,
   "description": "Visitar el pueblo abandonado. Soledad total",
   "year": 2023,
+  "date": "2023-04-24",
+  "flatwater": true,
   "verified": true,
   "blogState": null,
   "source": {

@@ -27,6 +27,8 @@
   "highlights": "Salto de la Rata y un sifón",
   "description": "Tramo del Camping al Salto de la Rata",
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {

@@ -15,7 +15,7 @@
   "end": null,
   "km": 5,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -27,6 +27,8 @@
   "highlights": null,
   "description": "Solo factible con el nivel de la cola de pantano alto ya que se hace en sentido contrario a la corriente",
   "year": 2022,
+  "date": "2022-06-20",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

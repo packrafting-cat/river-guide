@@ -15,7 +15,7 @@
   "end": null,
   "km": 25,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -27,6 +27,8 @@
   "highlights": null,
   "description": "Tram amb més corrent de l'Ebre",
   "year": 2022,
+  "date": "2022-03-27",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

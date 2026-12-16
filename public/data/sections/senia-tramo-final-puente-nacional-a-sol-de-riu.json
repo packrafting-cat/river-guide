@@ -18,7 +18,7 @@
   ],
   "km": 1,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": "Sól de riu",
   "description": "Tram curts, molt pocs cops porta aigua",
   "year": 2022,
+  "date": "2022-04-22",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

@@ -18,7 +18,7 @@
   ],
   "km": 25,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -30,6 +30,8 @@
   "highlights": "Pas de Barrufemes, Castell de MIravet",
   "description": "Uno de los tramos más bonitos del rio Ebro",
   "year": 2024,
+  "date": "2024-10-04",
+  "flatwater": true,
   "verified": true,
   "blogState": "draft",
   "source": {

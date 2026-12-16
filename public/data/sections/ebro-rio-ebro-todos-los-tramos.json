@@ -15,7 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
-  "grade": "I",
+  "grade": "AT",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
@@ -27,6 +27,8 @@
   "highlights": "Moixonet y Pont Penjat d'Amposta (Tortosa – Amposta)",
   "description": "Río Ebro (general)",
   "year": null,
+  "date": null,
+  "flatwater": true,
   "verified": false,
   "blogState": "draft",
   "source": {

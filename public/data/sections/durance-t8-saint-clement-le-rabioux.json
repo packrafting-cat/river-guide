@@ -30,6 +30,8 @@
   "highlights": "Le Rabioux segun la linea y el volument puede ser un III+ o IV",
   "description": null,
   "year": null,
+  "date": null,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
