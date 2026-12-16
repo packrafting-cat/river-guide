@@ -28,7 +28,7 @@ const hasImg = (s) => !!s.image && !PLACEHOLDER_IMG.test(s.image);
 // Miniatura de la imagen destacada (o un hueco con icono si no tiene).
 const thumbUrl = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w160-h120-c' : u);
 const thumb = (s) => (hasImg(s)
-  ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48">`
+  ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48" onerror="this.style.visibility='hidden'">`
   : '<span class="th th-empty" aria-hidden="true">🛶</span>');
 const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
