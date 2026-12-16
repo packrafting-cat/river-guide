@@ -1,32 +1,142 @@
-// Filtro en vivo de los índices de ríos y tramos (páginas estáticas /rios/ y /tramos/).
+// Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo y, en tramos, ordenar y agrupar.
+// La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
+// este script solo reorganiza los mismos elementos en el navegador.
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const input = document.getElementById('idx-q');
-const out = document.getElementById('idx-n');
-const items = [...document.querySelectorAll('[data-q]')];
-const groups = [...document.querySelectorAll('[data-group]')];
-const empty = document.querySelector('.idx-empty');
-const isRivers = !!document.querySelector('details.river');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+const input = $('#idx-q');
+const out = $('#idx-n');
+const empty = $('.idx-empty');
+const isRivers = !!$('details.river');
 const total = out ? out.textContent : '';
+const params = new URLSearchParams(location.search);
+
+// ------------------------------------------------------------- ordenar y agrupar (tramos)
+const sortSel = $('#idx-sort');
+const groupSel = $('#idx-group');
+const listBox = $('#idx-list');
+const rows = listBox ? $$('li[data-q]', listBox) : [];
+
+const num = (el, k) => (el.dataset[k] === '' || el.dataset[k] == null ? null : Number(el.dataset[k]));
+const byRiver = (a, b) => coll.compare(a.dataset.r, b.dataset.r);
+// Los que no tienen dato van siempre al final, sea cual sea el sentido.
+const byNum = (k, dir) => (a, b) => {
+  const x = num(a, k), y = num(b, k);
+  if (x == null && y == null) return byRiver(a, b);
+  if (x == null) return 1;
+  if (y == null) return -1;
+  return (x - y) * dir || byRiver(a, b);
+};
+const SORTS = {
+  rio: byRiver,
+  'dif-asc': (a, b) => byNum('gx', 1)(a, b) || byNum('gn', 1)(a, b),
+  'dif-desc': (a, b) => byNum('gx', -1)(a, b) || byNum('gn', -1)(a, b),
+  'km-desc': byNum('km', -1),
+  'km-asc': byNum('km', 1),
+  val: byNum('v', -1),
+};
+
+const gradeGroup = (el) => {
+  const g = num(el, 'gx');
+  if (!g) return [9, 'Sin grado'];
+  if (g <= 2) return [1, 'Grado I–II'];
+  if (g === 3) return [3, 'Grado III'];
+  if (g === 4) return [4, 'Grado IV'];
+  return [5, 'Grado V o más'];
+};
+const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'] };
+const letter = (el) => { const l = el.dataset.r.charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
+const GROUPS = {
+  letra: (el) => { const l = letter(el); return [l, l]; },
+  dif: gradeGroup,
+  pais: (el) => [el.dataset.c || '~', el.dataset.c || 'Sin país'],
+  region: (el) => { const k = [el.dataset.c, el.dataset.rg].filter(Boolean).join(' · ') || 'Sin país'; return [k, k]; },
+  blog: (el) => BLOG[el.dataset.b] || BLOG[0],
+  no: () => ['', ''],
+};
+// Al ordenar por dificultad, los grupos de dificultad siguen el mismo sentido.
+const groupOrder = (g, s) => (g === 'dif' && s === 'dif-desc' ? -1 : 1);
+
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
+
+function regroup() {
+  const s = sortSel.value, g = groupSel.value;
+  const sorted = [...rows].sort(SORTS[s] || byRiver);
+  const groups = new Map();
+  for (const el of sorted) {
+    const [key, label] = GROUPS[g](el);
+    if (!groups.has(key)) groups.set(key, { key, label, items: [] });
+    groups.get(key).items.push(el);
+  }
+  const dir = groupOrder(g, s);
+  const list = [...groups.values()].sort((a, b) =>
+    typeof a.key === 'number' ? (a.key - b.key) * dir : coll.compare(String(a.key), String(b.key)));
+
+  const frag = document.createDocumentFragment();
+  if (g !== 'no' && list.length > 1) {
+    const nav = document.createElement('nav');
+    nav.className = 'az' + (g === 'letra' ? '' : ' az-wide');
+    nav.setAttribute('aria-label', 'Grupos');
+    nav.innerHTML = list.map((x) => `<a href="#g-${slug(x.label)}">${esc(x.label)}</a>`).join('');
+    frag.appendChild(nav);
+  }
+  for (const x of list) {
+    const sec = document.createElement('section');
+    sec.className = 'az-group';
+    sec.dataset.group = '';
+    if (g !== 'no') {
+      sec.id = `g-${slug(x.label)}`;
+      const h = document.createElement('h2');
+      h.innerHTML = `${esc(x.label)} <small>${x.items.length}</small>`;
+      sec.appendChild(h);
+    }
+    const ol = document.createElement('ol');
+    ol.className = 'sections';
+    ol.append(...x.items);
+    sec.appendChild(ol);
+    frag.appendChild(sec);
+  }
+  listBox.replaceChildren(frag);
+  setParam('orden', s === 'rio' ? '' : s);
+  setParam('grupo', g === 'letra' ? '' : g);
+  if (input) apply();
+}
+
+// ------------------------------------------------------------------------- filtro
+function setParam(k, v) {
+  const url = new URL(location.href);
+  if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+  history.replaceState(null, '', url);
+}
 
 function apply() {
   const words = norm(input.value).split(/\s+/).filter(Boolean);
   let n = 0;
-  for (const el of items) {
+  for (const el of $$('[data-q]')) {
     const ok = words.every((w) => el.dataset.q.includes(w));
     el.hidden = !ok;
     if (ok) n++;
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
-  for (const g of groups) g.hidden = !g.querySelector('[data-q]:not([hidden])');
+  for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
   if (empty) empty.hidden = n > 0;
   if (out) out.textContent = words.length ? `${n} de ${total}` : total;
-  const url = new URL(location.href);
-  if (words.length) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
-  history.replaceState(null, '', url);
+  setParam('q', words.length ? input.value : '');
+}
+
+if (sortSel && groupSel && rows.length) {
+  if (SORTS[params.get('orden')]) sortSel.value = params.get('orden');
+  if (GROUPS[params.get('grupo')]) groupSel.value = params.get('grupo');
+  sortSel.addEventListener('change', regroup);
+  groupSel.addEventListener('change', regroup);
+  if (sortSel.value !== 'rio' || groupSel.value !== 'letra') regroup();
 }
 
 if (input) {
-  const q = new URLSearchParams(location.search).get('q');
+  const q = params.get('q');
   if (q) { input.value = q; apply(); }
   input.addEventListener('input', apply);
 }

@@ -63,6 +63,29 @@ function hero(h1, lead, n, placeholder) {
   </section>`;
 }
 
+const SORT_BAR = `<div class="idx-tools" id="idx-tools">
+      <label>Ordenar por
+        <select id="idx-sort">
+          <option value="rio">Río (A–Z)</option>
+          <option value="dif-asc">Dificultad: de fácil a difícil</option>
+          <option value="dif-desc">Dificultad: de difícil a fácil</option>
+          <option value="km-desc">Distancia: más largos primero</option>
+          <option value="km-asc">Distancia: más cortos primero</option>
+          <option value="val">Mejor valorados</option>
+        </select>
+      </label>
+      <label>Agrupar por
+        <select id="idx-group">
+          <option value="letra">Inicial del río</option>
+          <option value="dif">Dificultad</option>
+          <option value="pais">País</option>
+          <option value="region">País y región</option>
+          <option value="blog">Artículo en el blog</option>
+          <option value="no">Sin agrupar</option>
+        </select>
+      </label>
+    </div>`;
+
 const letterNav = (letters) => `<nav class="az" aria-label="Índice alfabético">${letters.map((l) => `<a href="#l-${l}">${l}</a>`).join('')}</nav>`;
 
 function riversPage(rivers, total, t, site) {
@@ -90,15 +113,15 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
+        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}"><a href="${tLink(s)}">${badge(s)}<span><b>${esc(s.river)}</b> · ${esc(s.section)}<small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small></span>${blogMark(s)}</a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos, ordenados por río. Pulsa un tramo para abrir su ficha en el mapa.`, `${list.length} tramos`, 'Filtra por río, tramo, región, grado…')
-    + `\n  <main class="wrap idx">\n    ${letterNav(letters)}\n    ${body}\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${list.length} tramos`, 'Filtra por río, tramo, región, grado…')
+    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
