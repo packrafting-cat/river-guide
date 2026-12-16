@@ -238,7 +238,7 @@ function bindSearch() {
 /** Fotos del tramo para el visor. Hoy solo la destacada; preparado para d.gallery = [{src, alt, caption}]. */
 function galleryItems(d) {
   const alt = d.imageAlt || `${d.river} – ${d.section}`;
-  const list = d.image ? [{ src: d.imageFull || d.image, alt, caption: d.imageCaption || alt }] : [];
+  const list = d.image ? [{ src: d.imageFull || d.image, thumb: d.image, alt, caption: d.imageCaption || alt }] : [];
   for (const g of d.gallery || []) if (g?.src && g.src !== list[0]?.src) list.push(g);
   return list;
 }

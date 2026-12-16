@@ -1,7 +1,7 @@
 /**
  * Visor de fotos a pantalla completa (lightbox), preparado para galerías.
  *
- *   openGallery([{ src, alt, caption, credit }], index)
+ *   openGallery([{ src, thumb, alt, caption, credit }], index)
  *
  * Hoy se usa con una sola foto (la imagen destacada del tramo); cuando haya galería por tramo
  * basta con pasar más elementos: aparecen flechas, contador, teclado (← → Esc) y deslizar.
@@ -55,7 +55,14 @@ function show(i) {
   if (!items.length) return;
   at = (i + items.length) % items.length;
   const it = items[at];
-  img.src = it.src;
+  // Muestra al instante la versión pequeña (ya en caché) y cambia a la grande cuando llega.
+  img.src = it.thumb || it.src;
+  if (it.thumb && it.thumb !== it.src) {
+    const big = new Image();
+    big.referrerPolicy = 'no-referrer';
+    big.onload = () => { if (items[at] === it) img.src = it.src; };
+    big.src = it.src;
+  }
   img.alt = it.alt || '';
   cap.innerHTML = [it.caption && esc(it.caption), it.credit && `<small>${esc(it.credit)}</small>`].filter(Boolean).join(' ');
   cap.hidden = !it.caption && !it.credit;
