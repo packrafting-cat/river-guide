@@ -102,14 +102,16 @@ async function profile() {
   const straight = !line;
   if (!line && data.start && data.end) line = [data.start, data.end];
   if (!line) { box.innerHTML = '<p class="note">Sin coordenadas de desembarque: no se puede calcular el perfil.</p>'; return; }
-  const pts = resample(line, 80);
+  // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
+  // embarque y desembarque y la pendiente media con los km de la hoja.
+  const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
   try {
     const q = new URLSearchParams({ latitude: pts.map((x) => x.p[0].toFixed(5)).join(','), longitude: pts.map((x) => x.p[1].toFixed(5)).join(',') });
     const res = await fetch(`https://api.open-meteo.com/v1/elevation?${q}`);
     const { elevation } = await res.json();
     if (!elevation?.length) throw new Error('sin datos');
     // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
-    const ele = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 2), i + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
+    const ele = straight ? elevation : elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 2), i + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
     const km = pts[pts.length - 1].d;
     const max = Math.max(...ele), min = Math.min(...ele);
     const drop = ele[0] - ele[ele.length - 1];
@@ -121,20 +123,25 @@ async function profile() {
     const path = ele.map((e, i) => `${i ? 'L' : 'M'}${x(pts[i].d).toFixed(1)},${y(e).toFixed(1)}`).join('');
     const area = `${path}L${x(km).toFixed(1)},${H - P.b}L${x(0).toFixed(1)},${H - P.b}Z`;
     const ticks = [lo + (hi - lo) * 0.15, (lo + hi) / 2, hi - (hi - lo) * 0.15];
-    box.innerHTML = `
+    const stats = `
       <dl class="tr-pstats">
         <div><dt>Embarque</dt><dd>${fmt(ele[0])} m</dd></div>
         <div><dt>Desembarque</dt><dd>${fmt(ele[ele.length - 1])} m</dd></div>
         <div><dt>Desnivel</dt><dd>${fmt(drop)} m</dd></div>
         <div><dt>Pendiente media</dt><dd>${fmt(drop / (km || 1), 1)} m/km · ${fmt((drop / ((km || 1) * 1000)) * 100, 2)} %</dd></div>
-      </dl>
+      </dl>`;
+    if (straight) {
+      box.innerHTML = `${stats}<p class="note">El perfil completo aparecerá cuando el tramo tenga trazado por el cauce. Pendiente calculada con ${fmt(km, 1)} km de recorrido. Altitudes vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>`;
+      return;
+    }
+    box.innerHTML = `${stats}
       <svg class="tr-psvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil altimétrico: de ${fmt(ele[0])} m a ${fmt(ele[ele.length - 1])} m en ${fmt(km, 1)} km">
         ${ticks.map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)} m</text>`).join('')}
         <path d="${area}" class="area"/><path d="${path}" class="line"/>
         <circle cx="${x(0)}" cy="${y(ele[0])}" r="5" class="pin"/><circle cx="${x(km)}" cy="${y(ele[ele.length - 1])}" r="5" class="pout"/>
         <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(km, 1)} km</text>
       </svg>
-      <p class="note">${straight ? 'Calculado en línea recta entre embarque y desembarque (todavía no hay trazado por el cauce): muy orientativo. ' : 'Calculado sobre el trazado por el cauce. '}Altitudes del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, suavizadas.</p>`;
+      <p class="note">Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, suavizadas.</p>`;
   } catch {
     box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
   }
