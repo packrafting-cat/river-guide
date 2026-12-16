@@ -43,5 +43,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1tLhZGxlLCFzbiYY7g-S7MGd4TzxbXcw",
     "rivermap": "https://rivermap.org/map/?inf=232#qKu---XhOnA7x8CV0jK8-tZhfG-5",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sorba/parcours:1076"
-  }
+  },
+  "track": null
 }

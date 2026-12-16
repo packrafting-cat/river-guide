@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=779#sKy---9vWS2QW0Es-i0s40FmAyE1W",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890"
-  }
+  },
+  "track": null
 }

@@ -43,5 +43,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
     "rivermap": "https://rivermap.org/map/?inf=397#qKv---XpgMTo6Ywx4tbv-O6Jlvj1",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1449"
-  }
+  },
+  "track": null
 }

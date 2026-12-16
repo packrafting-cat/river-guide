@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=381#sKx---9tVPRvqREL_AVH-7Ey2OOhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340"
-  }
+  },
+  "track": null
 }

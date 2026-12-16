@@ -43,5 +43,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
-  }
+  },
+  "track": null
 }

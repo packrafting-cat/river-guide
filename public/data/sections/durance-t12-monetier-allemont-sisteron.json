@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=786#sKy---9vXi2Qv7BY_4eCF0pmBJQ5a",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance"
-  }
+  },
+  "track": null
 }

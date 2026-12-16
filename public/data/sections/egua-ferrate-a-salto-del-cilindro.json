@@ -43,5 +43,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1iH-tX1aQJEATQ63uYxHsO6a5TQwpIu0",
     "rivermap": "https://rivermap.org/map/?inf=240#qKu---XhWnA9jNiV0Gt--tZhEfEK",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Egua/parcours:2053"
-  }
+  },
+  "track": null
 }

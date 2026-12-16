@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1LBp06TJF6hQr5jOKmBtfIQ8Qo-GZ7MI",
     "rivermap": "https://rivermap.org/map/?inf=605#qKy---XwxtwyErcm65hc-0FmBb6Ba",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690"
-  }
+  },
+  "track": null
 }

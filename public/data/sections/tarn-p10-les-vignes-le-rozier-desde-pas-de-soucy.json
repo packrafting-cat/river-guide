@@ -51,5 +51,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=1332",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:2403"
-  }
+  },
+  "track": null
 }

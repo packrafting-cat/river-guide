@@ -51,5 +51,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=791#sKy---9vXC2QRuWc-eglF0pmyeCvW",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil"
-  }
+  },
+  "track": null
 }

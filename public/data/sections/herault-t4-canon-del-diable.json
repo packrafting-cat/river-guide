@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13GVl8AWpkgGvUa-Og01rrFbsLnEIFp0",
     "rivermap": "https://rivermap.org/map/?inf=1100#qKw---XEjHRtzyZfUXt9F19XYC4x",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082"
-  }
+  },
+  "track": null
 }

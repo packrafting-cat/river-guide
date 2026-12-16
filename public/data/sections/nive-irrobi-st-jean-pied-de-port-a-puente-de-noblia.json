@@ -48,5 +48,6 @@
     "rivermap": "https://rivermap.org/map/?inf=5040#lat=43.27770&lng=-1.35526&styled=1&zoom=13.25340&topic=geo",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
     "video": "https://www.youtube.com/watch?v=gKp2osaTzfw"
-  }
+  },
+  "track": null
 }

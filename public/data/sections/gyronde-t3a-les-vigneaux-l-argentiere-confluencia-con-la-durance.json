@@ -51,5 +51,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11tqLv7CeGx6S6W0VhD_bFMi2-RBNQMY",
     "rivermap": "https://rivermap.org/map/?inf=375",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1080"
-  }
+  },
+  "track": null
 }

@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWOBCmC8sqp7_y3xGga",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496"
-  }
+  },
+  "track": null
 }

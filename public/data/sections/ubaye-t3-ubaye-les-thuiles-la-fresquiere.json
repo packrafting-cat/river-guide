@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
     "rivermap": "https://rivermap.org/map/?inf=388",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
-  }
+  },
+  "track": null
 }

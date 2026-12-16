@@ -42,5 +42,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
     "rivermap": "https://rivermap.org/map/?inf=622#qKw---XwBJwULz2l0uOFF19X3bBv",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:948"
-  }
+  },
+  "track": null
 }

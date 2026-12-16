@@ -43,5 +43,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
     "rivermap": "https://rivermap.org/map/?inf=855",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome"
-  }
+  },
+  "track": null
 }

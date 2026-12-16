@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+  <title>The River Guide by Packrafting.cat · Nuevos tramos</title>
+  <subtitle>Ríos y tramos para packraft y kayak añadidos a la guía</subtitle>
+  <link href="https://river-guide.packrafting.cat/feed.xml" rel="self"/>
+  <link href="https://river-guide.packrafting.cat/"/>
+  <id>https://river-guide.packrafting.cat/</id>
+  <updated>2026-12-16T00:00:00.000Z</updated>
+  <author><name>Packrafting.cat</name><uri>https://packrafting.cat</uri></author>
+  <entry>
+    <title>Aar · Thun - Berna</title>
+    <link href="https://river-guide.packrafting.cat/t/aar-thun-berna/"/>
+    <id>https://river-guide.packrafting.cat/t/aar-thun-berna/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · 58 km · Berna, Suiza. Bikerafting. El complemento perfecto es visitar despues las gorgas dee Aar</summary>
+  </entry>
+  <entry>
+    <title>Abiskojåkka · Abisko Canyon</title>
+    <link href="https://river-guide.packrafting.cat/t/abiskojakka-abisko-canyon/"/>
+    <id>https://river-guide.packrafting.cat/t/abiskojakka-abisko-canyon/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · 5 km · Abisko National Park, Suecia. No se ni si se puede realizar, és parque nacional pero que sitio más bonito para hacer packraft</summary>
+  </entry>
+  <entry>
+    <title>Acheront · Aqueronte Springs</title>
+    <link href="https://river-guide.packrafting.cat/t/acheront-aqueronte-springs/"/>
+    <id>https://river-guide.packrafting.cat/t/acheront-aqueronte-springs/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · 5 km · Epirus, Grecia</summary>
+  </entry>
+  <entry>
+    <title>Agua Azul. Shumulja · Agua Azul Chiapas Mexico sacred kayaking river. Rio Tulija y rio Shumulja</title>
+    <link href="https://river-guide.packrafting.cat/t/agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"/>
+    <id>https://river-guide.packrafting.cat/t/agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · 7 km · Chiapas, México</summary>
+  </entry>
+  <entry>
+    <title>Ahansal · Ahansal Integral</title>
+    <link href="https://river-guide.packrafting.cat/t/ahansal-ahansal-integral/"/>
+    <id>https://river-guide.packrafting.cat/t/ahansal-ahansal-integral/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · Atlas Medio, Marruecos</summary>
+  </entry>
+  <entry>
+    <title>Ahansal · Gite Catedral - Tilloguite</title>
+    <link href="https://river-guide.packrafting.cat/t/ahansal-gite-catedral-tilloguite/"/>
+    <id>https://river-guide.packrafting.cat/t/ahansal-gite-catedral-tilloguite/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 10 km · Atlas Medio, Marruecos. Nos recogen el el puente de Tiloguite</summary>
+  </entry>
+  <entry>
+    <title>Ahansal · Gite Catedral - Tilloguite - Rapidos Ahansal. Río Dunachale</title>
+    <link href="https://river-guide.packrafting.cat/t/ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/"/>
+    <id>https://river-guide.packrafting.cat/t/ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 25 km · Atlas Medio, Marruecos. Preguntar a Abdoo, el puente no tiene la pista al lado hay que subir un poco. LA pista esta nueva y no sale en las fotos aereas de algunos mapas</summary>
+  </entry>
+  <entry>
+    <title>Ahansal · Tiloguite- Gorgas</title>
+    <link href="https://river-guide.packrafting.cat/t/ahansal-tiloguite-gorgas/"/>
+    <id>https://river-guide.packrafting.cat/t/ahansal-tiloguite-gorgas/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 32 km · Atlas Medio, Marruecos</summary>
+  </entry>
+  <entry>
+    <title>Alaknanda + Ganges · Dia 1. WET Ganges expedition India</title>
+    <link href="https://river-guide.packrafting.cat/t/alaknanda-ganges-dia-1-wet-ganges-expedition-india/"/>
+    <id>https://river-guide.packrafting.cat/t/alaknanda-ganges-dia-1-wet-ganges-expedition-india/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 29,8 km · Uttarakhand, India</summary>
+  </entry>
+  <entry>
+    <title>Alaknanda · T2 Middle Alaknanda</title>
+    <link href="https://river-guide.packrafting.cat/t/alaknanda-t2-middle-alaknanda/"/>
+    <id>https://river-guide.packrafting.cat/t/alaknanda-t2-middle-alaknanda/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 17,3 km · Uttarakhand, India</summary>
+  </entry>
+  <entry>
+    <title>Alaknanda · T3 Lower Alaknanda</title>
+    <link href="https://river-guide.packrafting.cat/t/alaknanda-t3-lower-alaknanda/"/>
+    <id>https://river-guide.packrafting.cat/t/alaknanda-t3-lower-alaknanda/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 17 km · Uttarakhand, India</summary>
+  </entry>
+  <entry>
+    <title>Alberche · T3 Puentearco a PuenteNueva (Burgohondo) III (3+)</title>
+    <link href="https://river-guide.packrafting.cat/t/alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3/"/>
+    <id>https://river-guide.packrafting.cat/t/alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 4,15 km · Castilla y León, España. Bajada realizada con Fredy de Govin Kayak Gredos y Jose de Gecko aventuras.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P1 – Allier Supérieur</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p1-allier-superieur/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p1-allier-superieur/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III (IV+) · 4 km · Auvergne-Rhône-Alpes, Francia. Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P10 – Vieille-Brioude – Auzon</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p10-vieille-brioude-auzon/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p10-vieille-brioude-auzon/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 17 km · Auvergne-Rhône-Alpes, Francia. La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P11 – Prades – Chanteuges</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p11-prades-chanteuges/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p11-prades-chanteuges/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 8 km · Auvergne-Rhône-Alpes, Francia. Subtramo P7; iglesia Saint-Julien-des-Chazes; acceso por camping.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P12 – Chanteuges – Langeac</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p12-chanteuges-langeac/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p12-chanteuges-langeac/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 6 km · Auvergne-Rhône-Alpes, Francia. Île d’Amour: solo paso acondicionado derecho según orden 2024-409; reconocimiento y porteo si no es seguro.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P19 – Dallet – Joze</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p19-dallet-joze/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p19-dallet-joze/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 15 km · Auvergne-Rhône-Alpes, Francia. Umbral Les Madeleines, olas de Pont-du-Château y Joze; riesgo de árboles y recirculaciones.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P2 – Saint-Étienne-du-Vigan – Jonchères</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p2-saint-etienne-du-vigan-joncheres/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p2-saint-etienne-du-vigan-joncheres/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 7 km · Auvergne-Rhône-Alpes, Francia. Garganta encajada; rápido del S y triple salto, reconocimiento necesario.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P3 – Jonchères – Chapeauroux</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p3-joncheres-chapeauroux/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p3-joncheres-chapeauroux/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV (V O X) · 11 km · Auvergne-Rhône-Alpes, Francia. Antiguo infranqueable de Frecenet; desprendimientos, bloques sifonantes y madera; reconocer y evaluar porteo.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P4 – Chapeauroux – Pont d’Alleyras</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p4-chapeauroux-pont-d-alleyras/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p4-chapeauroux-pont-d-alleyras/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · 16 km · Auvergne-Rhône-Alpes, Francia. Garganta aislada, playas, largos remansos; escasas salidas, ferrocarril cercano.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P5 – Vieil Allier (Pont d’Alleyras – Monistrol)</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p5-vieil-allier-pont-d-alleyras-monistrol/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p5-vieil-allier-pont-d-alleyras-monistrol/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 13 km · Auvergne-Rhône-Alpes, Francia. Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les…</summary>
+  </entry>
+  <entry>
+    <title>Allier · P6 – Monistrol – Prades</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p6-monistrol-prades/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p6-monistrol-prades/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 12 km · Auvergne-Rhône-Alpes, Francia. Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P7 – Prades – Langeac</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p7-prades-langeac/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p7-prades-langeac/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 13,5 km · Auvergne-Rhône-Alpes, Francia. Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P8 – Langeac – Lavoûte-Chilhac</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p8-langeac-lavoute-chilhac/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p8-langeac-lavoute-chilhac/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 15,5 km · Auvergne-Rhône-Alpes, Francia. Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.</summary>
+  </entry>
+  <entry>
+    <title>Allier · P9 – Lavoûte-Chilhac – Vieille-Brioude</title>
+    <link href="https://river-guide.packrafting.cat/t/allier-p9-lavoute-chilhac-vieille-brioude/"/>
+    <id>https://river-guide.packrafting.cat/t/allier-p9-lavoute-chilhac-vieille-brioude/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 18 km · Auvergne-Rhône-Alpes, Francia. Moulin de Barreyre / azud Vieille-Brioude: porteo derecho obligatorio según orden 2024-409; salida alternativa Villeneuve-d’Allier.</summary>
+  </entry>
+  <entry>
+    <title>Aoos · Middle Aoos de Palioseli a Konitsa</title>
+    <link href="https://river-guide.packrafting.cat/t/aoos-middle-aoos-de-palioseli-a-konitsa/"/>
+    <id>https://river-guide.packrafting.cat/t/aoos-middle-aoos-de-palioseli-a-konitsa/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · 16,6 km · Epirus, Grecia</summary>
+  </entry>
+  <entry>
+    <title>Aoos · Upper Aoos. De Vovousa a Palioseli</title>
+    <link href="https://river-guide.packrafting.cat/t/aoos-upper-aoos-de-vovousa-a-palioseli/"/>
+    <id>https://river-guide.packrafting.cat/t/aoos-upper-aoos-de-vovousa-a-palioseli/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 26,85 km · Epirus, Grecia</summary>
+  </entry>
+  <entry>
+    <title>Ara · Broto - Fiscal</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-broto-fiscal/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-broto-fiscal/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 14 km · Huesca, España. TODO</summary>
+  </entry>
+  <entry>
+    <title>Ara · Paso de la Chicane</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-paso-de-la-chicane/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-paso-de-la-chicane/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · T0 Rampas de Bujaruelo</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-t0-rampas-de-bujaruelo/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-t0-rampas-de-bujaruelo/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · T1 Los Navarros</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-t1-los-navarros/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-t1-los-navarros/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · T2 Broto a Fiscal</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-t2-broto-a-fiscal/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-t2-broto-a-fiscal/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 14,5 km · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · T3 Janovas</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-t3-janovas/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-t3-janovas/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · T3 Janovas empezando en el puente de Liguearre de Ara</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · 16,5 km · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ara · Torla-Broto</title>
+    <link href="https://river-guide.packrafting.cat/t/ara-torla-broto/"/>
+    <id>https://river-guide.packrafting.cat/t/ara-torla-broto/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · 5 km · Huesca, España. asddassdaasd</summary>
+  </entry>
+  <entry>
+    <title>Arachthos · Arachtos Gorge</title>
+    <link href="https://river-guide.packrafting.cat/t/arachthos-arachtos-gorge/"/>
+    <id>https://river-guide.packrafting.cat/t/arachthos-arachtos-gorge/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 9 km · Tzourmerka NP, Grecia. Precioso cañon, con muchos saltos de agua y xorros de agua saliendo directamente de agujeros en la roca</summary>
+  </entry>
+  <entry>
+    <title>Arachthos · Lower</title>
+    <link href="https://river-guide.packrafting.cat/t/arachthos-lower/"/>
+    <id>https://river-guide.packrafting.cat/t/arachthos-lower/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II · Epirus, Grecia</summary>
+  </entry>
+  <entry>
+    <title>Arachthos · Milkiway ( Upper )</title>
+    <link href="https://river-guide.packrafting.cat/t/arachthos-milkiway-upper/"/>
+    <id>https://river-guide.packrafting.cat/t/arachthos-milkiway-upper/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · Epirus, Grecia</summary>
+  </entry>
+  <entry>
+    <title>Aragón Subordán · Puente refugio Gabardito - Puente de la Reina</title>
+    <link href="https://river-guide.packrafting.cat/t/aragon-subordan-puente-refugio-gabardito-puente-de-la-reina/"/>
+    <id>https://river-guide.packrafting.cat/t/aragon-subordan-puente-refugio-gabardito-puente-de-la-reina/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III · 34 km · Huesca, España</summary>
+  </entry>
+  <entry>
+    <title>Ardèche · Clásico Gorgas Ardeche</title>
+    <link href="https://river-guide.packrafting.cat/t/ardeche-clasico-gorgas-ardeche/"/>
+    <id>https://river-guide.packrafting.cat/t/ardeche-clasico-gorgas-ardeche/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II · 28 km · Ardeche, Francia. Packrafting a través del famoso puente natural &quot;Pont d&#39;Arc&quot; y las gorgas del Ardèche.</summary>
+  </entry>
+  <entry>
+    <title>Ardèche · Tram del Pont d&#39;Arc</title>
+    <link href="https://river-guide.packrafting.cat/t/ardeche-tram-del-pont-d-arc/"/>
+    <id>https://river-guide.packrafting.cat/t/ardeche-tram-del-pont-d-arc/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 6 km · Ardeche, Francia. Combinació 2 cotxes</summary>
+  </entry>
+  <entry>
+    <title>Arnego · Bajo Arnego</title>
+    <link href="https://river-guide.packrafting.cat/t/arnego-bajo-arnego/"/>
+    <id>https://river-guide.packrafting.cat/t/arnego-bajo-arnego/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 6,1 km · Galicia, España. Bajada realizada durante el Packraft Kayak Tour Galicia 2025 con Luis, Ivan y David guiados por Fredy de Govin Kayak Galicia</summary>
+  </entry>
+  <entry>
+    <title>Arnego · Tramo clásico</title>
+    <link href="https://river-guide.packrafting.cat/t/arnego-tramo-clasico/"/>
+    <id>https://river-guide.packrafting.cat/t/arnego-tramo-clasico/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 9,5 km · Galicia, España. Bajada realizada durante el Packraft Kayak Tour Galicia 2025 con Luis, Ivan y David guiados por Fredy de Govin Kayak Galicia</summary>
+  </entry>
+  <entry>
+    <title>Aude · Puichéric - Tourozelle</title>
+    <link href="https://river-guide.packrafting.cat/t/aude-puicheric-tourozelle/"/>
+    <id>https://river-guide.packrafting.cat/t/aude-puicheric-tourozelle/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>9 km · Occitania, Francia. Río de aguas tranquilas con un tobogan de diversión en un paisaje selvático.</summary>
+  </entry>
+  <entry>
+    <title>Aude · T4 Gorges de Saint Georges</title>
+    <link href="https://river-guide.packrafting.cat/t/aude-t4-gorges-de-saint-georges/"/>
+    <id>https://river-guide.packrafting.cat/t/aude-t4-gorges-de-saint-georges/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 3,2 km · Occitania, Francia</summary>
+  </entry>
+  <entry>
+    <title>Aude · T5 L&#39;entre 2 Gorges</title>
+    <link href="https://river-guide.packrafting.cat/t/aude-t5-l-entre-2-gorges/"/>
+    <id>https://river-guide.packrafting.cat/t/aude-t5-l-entre-2-gorges/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado II-III · 7,2 km · Occitania, Francia</summary>
+  </entry>
+  <entry>
+    <title>Aude · T6 Défile de Pierre Lys</title>
+    <link href="https://river-guide.packrafting.cat/t/aude-t6-defile-de-pierre-lys/"/>
+    <id>https://river-guide.packrafting.cat/t/aude-t6-defile-de-pierre-lys/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado III-IV · 1,9 km · Occitania, Francia</summary>
+  </entry>
+  <entry>
+    <title>Aveyron · Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l&#39;Aveyron</title>
+    <link href="https://river-guide.packrafting.cat/t/aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/"/>
+    <id>https://river-guide.packrafting.cat/t/aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado I-II · 16 km · Occitania, Francia. Bikerafting</summary>
+  </entry>
+  <entry>
+    <title>Ayasse · Pontboset - Frontiere</title>
+    <link href="https://river-guide.packrafting.cat/t/ayasse-pontboset-frontiere/"/>
+    <id>https://river-guide.packrafting.cat/t/ayasse-pontboset-frontiere/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado V · Alpes Italianos, Italia</summary>
+  </entry>
+  <entry>
+    <title>Ayasse · Trambesere - La Chataigne</title>
+    <link href="https://river-guide.packrafting.cat/t/ayasse-trambesere-la-chataigne/"/>
+    <id>https://river-guide.packrafting.cat/t/ayasse-trambesere-la-chataigne/</id>
+    <updated>2026-12-16T00:00:00.000Z</updated>
+    <summary>Grado IV · Alpes Italianos, Italia</summary>
+  </entry>
+</feed>

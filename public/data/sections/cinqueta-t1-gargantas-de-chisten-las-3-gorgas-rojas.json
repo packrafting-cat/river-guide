@@ -39,5 +39,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
     "rivermap": "https://rivermap.org/map/?inf=5047",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:861"
-  }
+  },
+  "track": null
 }

@@ -50,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "rivermap": "https://rivermap.org/map/?inf=5023#sKx---9BNpMTcxF_t3EBV7EyXxsuG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1042"
-  }
+  },
+  "track": null
 }
