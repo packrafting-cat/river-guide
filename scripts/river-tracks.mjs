@@ -147,19 +147,24 @@ export function simplify(coords, tolM = 12) {
 
 async function overpass(bbox) {
   const [s, w, n, e] = bbox.map((x) => x.toFixed(5));
-  const q = `[out:json][timeout:90];way["waterway"~"^(river|stream|canal)$"](${s},${w},${n},${e});out body;>;out skel qt;`;
-  let lastErr;
+  const q = `[out:json][timeout:60];way["waterway"~"^(river|stream|canal)$"](${s},${w},${n},${e});out body;>;out skel qt;`;
+  const errs = [];
   for (const url of ENDPOINTS) {
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(45000) });
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA, accept: 'application/json' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(75000) });
       const t = await r.text();
-      if (r.ok && t.startsWith('{')) return JSON.parse(t);
-      lastErr = new Error(`${new URL(url).host} ${r.status}`);
-    } catch (e) { lastErr = e; }
-    await sleep(2000);
+      if (r.ok && t.trimStart().startsWith('{')) {
+        const j = JSON.parse(t);
+        if (j.remark && /runtime error|timed out|rate_limited/i.test(j.remark)) { errs.push(`${new URL(url).host}: ${j.remark.slice(0, 60)}`); await sleep(15000); continue; }
+        return j;
+      }
+      errs.push(`${new URL(url).host}: ${r.status} ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)}`);
+      await sleep(r.status === 429 || r.status === 504 ? 20000 : 3000);
+    } catch (err) { errs.push(`${new URL(url).host}: ${err.name === 'TimeoutError' ? 'timeout' : err.message}`); }
   }
-  lastErr.unavailable = true;
-  throw lastErr;
+  const err = new Error(errs.join(' | '));
+  err.unavailable = true;
+  throw err;
 }
 
 const keyOf = (s) => createHash('sha256').update(JSON.stringify([s.start, s.end, s.river])).digest('hex').slice(0, 12);
@@ -167,7 +172,7 @@ const keyOf = (s) => createHash('sha256').update(JSON.stringify([s.start, s.end,
 /**
  * Actualiza los trazados. Devuelve Map id -> { km, matched } de los tramos con trazado.
  */
-export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 1500, budgetMin = 12, log = console.log } = {}) {
+export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 5000, budgetMin = 12, log = console.log } = {}) {
   await mkdir(outDir, { recursive: true });
   await mkdir(path.dirname(cacheFile), { recursive: true });
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
@@ -191,7 +196,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   };
   for (const s of pending.slice(0, max)) {
     if (Date.now() - t0 > budgetMin * 60e3) { log(`Límite de tiempo (${budgetMin} min) alcanzado; el resto queda para la próxima ejecución.`); break; }
-    if (down >= 3) { log('Overpass no responde; se reintentará en la próxima ejecución.'); break; }
+    if (down >= 4) { log('Overpass no responde; se reintentará en la próxima ejecución.'); break; }
     const k = keyOf(s);
     const span = dist(s.start, s.end);
     const pad = Math.max(0.02, Math.min(0.12, (span / 111) * 0.35)); // grados
@@ -204,6 +209,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     } catch (e) {
       down++;
       log(`  ${s.id}: Overpass no disponible (${e.message || e})`);
+      await sleep(30000 * down);
       continue; // no cuenta como fallo del tramo: se reintenta tal cual
     }
     try {
