@@ -99,6 +99,11 @@ async function show() {
   $('#state').textContent = state[1];
   $('#name').textContent = `${item.r}${item.s ? ` · ${item.s}` : ''}`;
   $('#meta').innerHTML = `Fila ${item.row}${item.page ? ` · <a href="${esc(item.page)}" target="_blank" rel="noopener">ficha</a>` : ''} · ${item.albums.map((a, i) => `<a href="${esc(a)}" target="_blank" rel="noopener">álbum${item.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}`;
+  const nf = list.filter((x) => x.mode === 'feature').length;
+  $('#mtag').textContent = item.mode === 'gallery'
+    ? `Paso 2 · solo galería (${list.length} por hacer)`
+    : `Paso 1 · elegir destacada (${nf} por hacer; luego vienen ${list.length - nf} de solo galería)`;
+  $('#mtag').className = `tag mtag ${item.mode === 'gallery' ? 'm2' : 'm1'}`;
   $('#mode').hidden = item.mode !== 'gallery';
   $('#keep').hidden = item.mode !== 'gallery';
   $('#grid').innerHTML = '<p class="msg">Cargando el álbum…</p>';
@@ -212,7 +217,10 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
   if (e.key === 'Escape') $('#zoom').hidden = true;
   else if (e.key === 's' || e.key === 'S') skip();
-  else if (e.key === 'Enter' && pending()[0]?.mode === 'gallery') pick(null);
+  else if (e.key === 'Enter') {
+    if (pending()[0]?.mode === 'gallery') pick(null);
+    else toast('Este tramo aún no tiene imagen destacada: haz clic en la foto que quieras', 2600);
+  }
   else if (e.key === 'z' || e.key === 'Z') undo();
   else if (e.key === 'v' || e.key === 'V') { store.onlyPhotos = !store.onlyPhotos; save(); applyFilter(); }
   else if (e.key === 'r' || e.key === 'R') { store.onlyGood = !store.onlyGood; save(); applyFilter(); }
