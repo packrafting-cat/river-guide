@@ -13,12 +13,40 @@
   "matched": true,
   "at": "2026-12-16T09:48:37.148Z"
  },
+ "ebro-tortosa-amposta-2": {
+  "key": "792fdbcf1d64",
+  "status": "ok",
+  "km": 1.2,
+  "matched": true,
+  "at": "2026-12-16T09:58:41.263Z"
+ },
+ "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
+  "key": "1b23b47f279b",
+  "status": "ok",
+  "km": 13.91,
+  "matched": true,
+  "at": "2026-12-16T10:01:20.121Z"
+ },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "92a25708553a",
   "status": "ok",
   "km": 0.76,
   "matched": true,
   "at": "2026-12-16T09:44:10.970Z"
+ },
+ "severaisse-clasico-le-bourg-a-puente-antes-presa": {
+  "key": "2ac1b7da93bf",
+  "status": "ok",
+  "km": 0.22,
+  "matched": true,
+  "at": "2026-12-16T10:05:41.127Z"
+ },
+ "soca-t0-upper-soca-gorge": {
+  "key": "ca954b677ee5",
+  "status": "ok",
+  "km": 5.1,
+  "matched": true,
+  "at": "2026-12-16T10:06:31.697Z"
  },
  "tarn-les-vignes-le-rozier": {
   "key": "5ba15940e5d3",

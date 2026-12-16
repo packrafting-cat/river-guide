@@ -43,7 +43,7 @@
     "max": "30",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w574-h1021-s-no?authuser=2",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w1600-h900-p-no-gm",
   "imageAlt": "Sergi luchando en la entrada al Soca Forge",
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-soca-eslovenia-upper-soca-lepena-velika-korita-a-confluencia-koritnica-camping-liza",
@@ -54,5 +54,8 @@
     "video": "https://www.youtube.com/watch?v=iznrWS8YsVY",
     "photos": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
   },
-  "track": null
+  "track": {
+    "km": 5.1,
+    "matched": true
+  }
 }

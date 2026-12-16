@@ -42,5 +42,8 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-amb-vela-anfibio-airsail-121120805",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
   },
-  "track": null
+  "track": {
+    "km": 1.2,
+    "matched": true
+  }
 }

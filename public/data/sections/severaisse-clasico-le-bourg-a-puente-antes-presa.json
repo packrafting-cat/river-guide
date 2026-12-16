@@ -44,5 +44,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/severaisse/parcours:1149",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9"
   },
-  "track": null
+  "track": {
+    "km": 0.22,
+    "matched": true
+  }
 }
