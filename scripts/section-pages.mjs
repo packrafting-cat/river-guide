@@ -191,9 +191,24 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
             ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
           </section>` : ''}
+
+        </div>
+        <aside class="tr-side">
+          <section id="mapa" class="tr-block">
+            <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
+            <p class="note">${s.track ? 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+          </section>
+          <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
+            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
+            <p><a href="${riverHref}">Página del río ${esc(s.river)} →</a></p>
+          </section>
+        </aside>
+      </div>
+
+      <div class="tr-full">
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
-            ${s.wikilocId ? `<h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe>` : ''}
-            ${myMapsMid ? `<h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe>` : ''}
+            <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>` : ''}
+            ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe></div>` : ''}</div>
           </section>` : ''}
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
@@ -207,17 +222,6 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>
           </section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
-        </div>
-        <aside class="tr-side">
-          <section id="mapa" class="tr-block">
-            <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">${s.track ? 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
-          </section>
-          <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
-            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}"><i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
-            <p><a href="${riverHref}">Página del río ${esc(s.river)} →</a></p>
-          </section>
-        </aside>
       </div>
 
 

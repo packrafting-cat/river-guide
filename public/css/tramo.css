@@ -89,3 +89,10 @@
 .tr-others li small { color: var(--muted); font-weight: 400; }
 .tr-others .gb { min-width: 40px; font-size: 11px; }
 .tr-others p { font-size: 13px; margin: 8px 0 0; }
+
+/* Debajo de las dos columnas: bloques a todo el ancho; los mapas incrustados, uno al lado del otro */
+.tr-full { margin-top: 0; }
+.tr-embeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.tr-embeds h3 { margin-top: 0; }
+.tr-embeds .tr-embed { height: 480px; }
+.tr-full #tracks .links, .tr-full #enlaces .links { margin-top: 4px; }
