@@ -59,5 +59,9 @@
     "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou",
     "photos": "https://photos.app.goo.gl/e2Ybq8La5g653JT57"
   },
-  "track": null
+  "track": {
+    "km": 2.11,
+    "matched": true
+  },
+  "page": "/rios/irati/foz-de-lumbier/"
 }
