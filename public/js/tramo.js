@@ -53,12 +53,13 @@ if (el && window.L && data.start) {
 
 // ------------------------------------------------------------------ fotos
 const photos = tramoPhotos({ ...data, river: data.title, section: '' });
-document.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(photos, 0));
+const albums = data.albums || [];
+document.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(photos, 0, { albums }));
 document.querySelector('.tr-gal')?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-i]');
-  if (b) openGallery(photos, Number(b.dataset.i));
+  if (b) openGallery(photos, Number(b.dataset.i), { albums });
 });
-document.querySelectorAll('[data-mosaic]').forEach((b) => b.addEventListener('click', () => openGallery(photos, 0, { mosaic: true })));
+document.querySelectorAll('[data-mosaic]').forEach((b) => b.addEventListener('click', () => openGallery(photos, 0, { mosaic: true, albums })));
 
 // ------------------------------------------------------------------ compartir
 document.querySelector('[data-copy]')?.addEventListener('click', async (e) => {

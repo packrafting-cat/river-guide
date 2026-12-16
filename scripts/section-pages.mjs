@@ -125,7 +125,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, color: colorFor(s),
-    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null,
+    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null,
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
@@ -214,7 +214,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
         const all = [...(s.image ? [base(s.image)] : []), ...s.gallery.filter((u) => u !== base(s.image))];
         return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
           <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(u)}=w400-h300-c" alt="${esc(title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
-          <p class="note">Fotos de Packrafting.cat en Google Fotos.</p>
+          <p class="note">Fotos de Packrafting.cat en Google Fotos.${(s.albums || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver el álbum completo${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
         </section>`;
       })()}
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>

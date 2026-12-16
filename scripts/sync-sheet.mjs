@@ -297,6 +297,8 @@ function buildSection(get, id, sourceRow) {
     image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
     imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
     gallery: pick?.gallery?.length ? pick.gallery : null,
+    // Álbumes completos de Google Fotos (para el enlace desde la galería).
+    albums: pick?.gallery?.length ? [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u)) : null,
     imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     links: Object.fromEntries(Object.entries({

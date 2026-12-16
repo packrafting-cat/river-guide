@@ -26,6 +26,7 @@ function build() {
     </figure>
     <button type="button" class="lb-nav lb-next" aria-label="Foto siguiente">›</button>
     <span class="lb-count"></span>
+    <span class="lb-albums"></span>
     <button type="button" class="lb-grid-btn" aria-label="Ver en mosaico" title="Mosaico">▦ Mosaico</button>
     <div class="lb-mosaic" hidden></div>`;
   document.body.appendChild(root);
@@ -98,8 +99,9 @@ function show(i) {
   }
 }
 
-export function openGallery(list, index = 0, { mosaic = false } = {}) {
+export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {}) {
   if (!root) build();
+  root.querySelector('.lb-albums').innerHTML = (albums || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Álbum completo${albums.length > 1 ? ` ${i + 1}` : ''} en Google Fotos ↗</a>`).join('');
   items = (list || []).filter((x) => x && x.src);
   if (!items.length) return;
   lastFocus = document.activeElement;

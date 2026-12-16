@@ -363,8 +363,8 @@ async function select(id, { fly = true } = {}) {
     const d = await loadSection(id);
     if (state.selected !== id) return;
     body.innerHTML = detailHtml(d);
-    body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0));
-    body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true }));
+    body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
+    body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true, albums: d.albums || [] }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(b.dataset.copy); } catch { prompt('Copia este enlace:', b.dataset.copy); }

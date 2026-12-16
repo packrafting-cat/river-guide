@@ -221,3 +221,8 @@ body.detail-open .leaflet-right { right: 412px; }
 .to-page-row { display: flex; gap: 8px; margin: 4px 0 12px; }
 .to-page-row .btn { flex: 1 1 0; justify-content: center; padding: 6px 10px; min-height: 0; font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
 .to-page-row .btn svg { width: 14px; height: 14px; }
+
+.lb-albums { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 3; max-width: calc(100% - 260px); }
+.lb-albums a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 600; color: #fff; text-decoration: none; background: rgba(255,255,255,.14); padding: 7px 12px; border-radius: 999px; }
+.lb-albums a:hover { background: rgba(255,255,255,.28); }
+@media (max-width: 600px) { .lb-albums { top: auto; bottom: 74px; max-width: 92%; } }
