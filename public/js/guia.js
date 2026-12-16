@@ -48,7 +48,7 @@ const mapLink = (p) => '/?' + new URLSearchParams(p).toString();
     </article>`).join('');
 
   // Mejor valorados con crónica
-  const top = visible.filter((s) => s.b && s.v).sort((a, b) => b.v - a.v || (b.g1 || 0) - (a.g1 || 0)).slice(0, 12);
+  const top = visible.filter((s) => s.b === 1 && s.v).sort((a, b) => b.v - a.v || (b.g1 || 0) - (a.g1 || 0)).slice(0, 12);
   document.getElementById('top').innerHTML = top.map((s) => `
     <li><a href="${mapLink({ t: s.id })}">
       <i style="background:${gradeColor(s.g1)}">${esc(s.g || '–')}</i>

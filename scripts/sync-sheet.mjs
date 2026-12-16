@@ -207,10 +207,18 @@ function buildSection(get, id, sourceRow) {
   const section = clean(get('Tramo')) || clean(get('Section'));
   if (!river && !section) return null;
 
-  const g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'));
   const cat = clean(get('Categoría'));
+  // «Packraft AT» = aguas tranquilas: si no hay otro grado, se considera grado I.
+  const g = grade(get('river_class'), get('Categoría'), get('WW'), get('RiverApp Class'), get('Eaux Vives level'), get('Rivermap Level'))
+    || (/\bAT\b/.test(cat) || /\bAT\b/.test(clean(get('river_class'))) ? { min: 1, max: 1, label: 'I' } : null);
   const kind = get('Mar') === 's' ? 'sea' : get('Lake') === 's' ? 'lake' : 'river';
-  const published = clean(get('Publish')).toLowerCase() === 's';
+  // Estado del artículo del blog (columna Publish): s = publicado, b = borrador, n = sin artículo.
+  // Si hay enlace al blog pero Publish no es «s», se trata como borrador («en construcción»).
+  const blogLink = url(get('blogURL'));
+  const publishFlag = clean(get('Publish')).toLowerCase();
+  const blogState = blogLink && /^https:\/\/blog\.packrafting\.cat\//.test(blogLink) ? (publishFlag === 's' ? 'published' : 'draft') : null;
+  const published = blogState === 'published';
+  const hasPost = !!blogState;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -247,20 +255,21 @@ function buildSection(get, id, sourceRow) {
     description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
     year: year ? Number(year) : null,
     verified: clean(get('Map')) === '1',
+    blogState,
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
     source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
-    image: published ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 900) : null,
+    image: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 900) : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     links: Object.fromEntries(Object.entries({
-      blog: published ? url(get('blogURL')) : null,
+      blog: hasPost ? blogLink : null,
       wikiloc: url(get('wikilocUrl')),
       myMaps: myMapsViewer(get('googleMapUrl')),
       rivermap: url(get('riverMapUrl')),
       eauxVives: url(get('eauxVivesUrl')),
       kayakingSpain: url(get('riverGuruUrl')),
       video: url(get('videoUrl')),
-      photos: published ? url(get('photosUrl')) : null,
+      photos: hasPost ? url(get('photosUrl')) : null,
       topoDirk: url(get('Topo Dirk URL')),
     }).filter(([, v]) => v)),
   };
@@ -270,7 +279,7 @@ function buildSection(get, id, sourceRow) {
 const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
-  t: s.kind, cr: s.craft, v: s.rating, b: s.links.blog ? 1 : 0, ok: s.verified ? 1 : 0,
+  t: s.kind, cr: s.craft, v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
 });
 

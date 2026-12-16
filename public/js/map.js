@@ -285,7 +285,7 @@ function detailHtml(d) {
     d.grade && ['Dificultad', `<span class="grade" style="background:${gradeColor(d.gmax)}">${esc(d.grade)}</span>`],
     d.km && ['Distancia', `${String(d.km).replace('.', ',')} km`],
     d.duration && ['Duración', esc(d.duration)],
-    ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · packraft travesía' : '')],
+    ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
@@ -298,8 +298,12 @@ function detailHtml(d) {
       <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
       ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
+  const draft = d.blogState === 'draft';
   const links = LINKS.filter(([k]) => d.links?.[k]).map(([k, label, cls]) =>
-    `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+    k === 'blog' && draft
+      ? `<a class="btn draft" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
+      : `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+  const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `
     ${d.image ? `<img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="hero hero-empty"></div>'}
@@ -317,7 +321,7 @@ function detailHtml(d) {
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
       ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
       ${flow}
-      ${links ? `<div class="links">${links}</div>` : ''}
+      ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}

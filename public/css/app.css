@@ -135,6 +135,9 @@ a { color: var(--accent-ink); }
 .btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 9px 13px; border-radius: 9px; border: 1px solid var(--line); color: var(--ink); background: #fff; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.draft { background: #fff4e5; border-color: #f0b45a; color: #8a4b00; }
+.btn.draft small { font-weight: 500; }
+.draft-note { font-size: 12px; color: #8a4b00; margin: 8px 0 0; }
 .disclaimer { font-size: 12px; color: var(--muted); margin-top: 20px; line-height: 1.4; }
 .pt-links { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 4px; }
 .pt-links a { display: inline-flex; align-items: center; gap: 3px; }
