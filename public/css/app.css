@@ -197,3 +197,9 @@ body.detail-open .leaflet-right { right: 412px; }
   .legend { bottom: 8px; left: 8px; font-size: 11px; gap: 7px; }
   .leaflet-bottom.leaflet-right { margin-bottom: 40px; }
 }
+
+/* Paso de la ficha del mapa a la página completa del tramo */
+.to-page-row { margin: -4px 0 12px; }
+.btn.to-page { display: inline-flex; align-items: center; gap: 7px; background: var(--deep); border-color: var(--deep); color: #fff; }
+.btn.to-page:hover { background: var(--deep-2); }
+.btn.to-page svg { width: 16px; height: 16px; fill: currentColor; }

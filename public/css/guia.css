@@ -148,3 +148,4 @@ a.cal-item:hover b { text-decoration: underline; }
 .cal-item small { display: block; color: var(--muted); font-size: 12px; }
 .cal-items .bm { text-decoration: none; }
 @media (max-width: 720px) { .cal-legend { margin-left: 0; width: 100%; } .cal-items li { flex-wrap: wrap; } .cal-items time { width: auto; } }
+.river-links { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; }

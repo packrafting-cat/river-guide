@@ -7,6 +7,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { riverSlug } from './section-pages.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -96,7 +97,7 @@ function riversPage(rivers, total, t, site) {
         <details class="river" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}">
           <summary><b>${esc(r.name)}</b><small>${esc(r.places.join(' · '))}</small><span>${r.list.length} ${r.list.length === 1 ? 'tramo' : 'tramos'}${r.km ? ` · ${fmtKm(r.km)} km` : ''}</span></summary>
           <ul>${r.list.map((s) => `<li><a href="${tLink(s)}">${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
-          <a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Ver el río ${esc(r.name)} en el mapa →</a>
+          <p class="river-links"><a class="river-map" href="/rios/${r.slug}/">Página del río ${esc(r.name)} →</a><a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Verlo en el mapa →</a></p>
         </details>`).join('')}
       </div>
     </section>`).join('\n');
@@ -179,7 +180,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   const byRiver = new Map();
   for (const s of list) {
     const key = norm(s.river).trim();
-    if (!byRiver.has(key)) byRiver.set(key, { name: s.river, letter: letterOf(s.river), list: [], places: [], km: 0 });
+    if (!byRiver.has(key)) byRiver.set(key, { name: s.river, slug: riverSlug(s), letter: letterOf(s.river), list: [], places: [], km: 0 });
     const r = byRiver.get(key);
     r.list.push(s);
     r.km += s.km || 0;

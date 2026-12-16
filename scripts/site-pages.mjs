@@ -12,6 +12,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { buildIndexPages } from './index-pages.mjs';
+import { buildSectionPages, riverSlug } from './section-pages.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmtKm = (k) => String(k).replace('.', ',');
@@ -120,7 +121,8 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   if (existsSync(tDir)) for (const d of await readdir(tDir)) if (!ids.has(d)) await rm(path.join(tDir, d), { recursive: true, force: true });
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
   await buildIndexPages(sections, { publicDir, site, writeIfChanged });
-  const urls = [`${site}/`, `${site}/guia/`, `${site}/rios/`, `${site}/tramos/`, `${site}/calendario/`, ...sections.filter((s) => s.verified).map((s) => `${site}/t/${s.id}/`)];
+  await buildSectionPages(sections, { publicDir, site, writeIfChanged });
+  const urls = [`${site}/`, `${site}/guia/`, `${site}/rios/`, `${site}/tramos/`, `${site}/calendario/`, ...[...new Set(sections.filter((s) => s.verified).map((s) => `${site}/rios/${riverSlug(s)}/`))], ...sections.filter((s) => s.verified).map((s) => `${site}${s.page}`)];
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   return { written, fresh };
 }

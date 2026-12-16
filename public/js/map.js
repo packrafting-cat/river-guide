@@ -260,6 +260,7 @@ const KIND_LABEL = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 const gmapsPoint = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}`;
 const gmapsRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
 const ICON = {
+  expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l4.3 4.3-1.4 1.4L6 7.4V10H4zm16 0v6h-2V7.4l-4.3 4.3-1.4-1.4L16.6 6H14V4zM4 20v-6h2v2.6l4.3-4.3 1.4 1.4L7.4 18H10v2zm16 0h-6v-2h2.6l-4.3-4.3 1.4-1.4 4.3 4.3V14h2z"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 00-2.4 1.2l-6.8-3.4a3 3 0 000-1.6l6.8-3.4A3 3 0 1015 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 100 3.6l6.8 3.4A3 3 0 1018 16z"/></svg>',
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 010-1.4l3.5-3.5a1 1 0 111.4 1.4L12 13.4a1 1 0 01-1.4 0zM7 17a3 3 0 010-4.2l2-2 1.4 1.4-2 2a1 1 0 001.4 1.4l2-2 1.4 1.4-2 2A3 3 0 017 17zm10-10a3 3 0 010 4.2l-2 2-1.4-1.4 2-2a1 1 0 00-1.4-1.4l-2 2-1.4-1.4 2-2A3 3 0 0117 7z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 2.9l-7 4.5-7-4.5V17h14z"/></svg>',
@@ -321,6 +322,7 @@ function detailHtml(d) {
       <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
+      ${d.page ? `<p class="to-page-row"><a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ver la ficha completa</a></p>` : ''}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>

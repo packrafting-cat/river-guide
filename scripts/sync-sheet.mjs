@@ -31,6 +31,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks } from './river-tracks.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
+import { pagePath } from './section-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -342,7 +343,7 @@ async function main() {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
   }
-  for (const s of sections) s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
+  for (const s of sections) { s.track = tracks.has(s.id) ? tracks.get(s.id) : null; s.page = pagePath(s); }
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (rows) await writeCalendar();
@@ -362,6 +363,12 @@ async function sectionsFromDisk() {
   return out.sort((a, b) => (a.source?.row || 0) - (b.source?.row || 0));
 }
 
+/** Filas separadoras de la hoja (cabecera de año o «TOTALES»): no son tramos ni descensos. */
+const isSeparator = (get) => {
+  const a = clean(get('Río')), b = clean(get('Tramo'));
+  return /^totales?$/i.test(a) || /^totales?$/i.test(b) || /^(19|20)\d{2}$/.test(a);
+};
+
 function sectionsFromRows(rows) {
   const header = rows[0].map((h) => String(h));
   const col = new Map();
@@ -376,6 +383,7 @@ function sectionsFromRows(rows) {
   for (const [i, r] of rows.slice(1).entries()) {
     const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
+    if (isSeparator(get)) continue;
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
     const fixed = clean(get('id') || get('ID')).toLowerCase();
     // Un id fijo válido se respeta tal cual (algunos antiguos acaban en «-»); si no, se normaliza.
