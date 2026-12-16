@@ -145,6 +145,21 @@ export function simplify(coords, tolM = 12) {
   return coords.filter((_, i) => keep[i]).map(([a, b]) => [+a.toFixed(5), +b.toFixed(5)]);
 }
 
+/** Convierte una respuesta XML de Overpass al mismo formato que la JSON (nodos y vías). */
+function xmlToJson(xml) {
+  const elements = [];
+  for (const m of xml.matchAll(/<node\s+([^>]*?)\/?>/g)) {
+    const a = Object.fromEntries([...m[1].matchAll(/(\w+)="([^"]*)"/g)].map((x) => [x[1], x[2]]));
+    if (a.id && a.lat && a.lon) elements.push({ type: 'node', id: Number(a.id), lat: Number(a.lat), lon: Number(a.lon) });
+  }
+  for (const m of xml.matchAll(/<way\s+id="(\d+)"[^>]*>([\s\S]*?)<\/way>/g)) {
+    const nodes = [...m[2].matchAll(/<nd\s+ref="(\d+)"/g)].map((x) => Number(x[1]));
+    const tags = Object.fromEntries([...m[2].matchAll(/<tag\s+k="([^"]*)"\s+v="([^"]*)"/g)].map((x) => [x[1], x[2].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')]));
+    elements.push({ type: 'way', id: Number(m[1]), nodes, tags });
+  }
+  return { elements };
+}
+
 async function overpass(bbox) {
   const [s, w, n, e] = bbox.map((x) => x.toFixed(5));
   const q = `[out:json][timeout:60];way["waterway"~"^(river|stream|canal)$"](${s},${w},${n},${e});out body;>;out skel qt;`;
@@ -157,6 +172,12 @@ async function overpass(bbox) {
         const j = JSON.parse(t);
         if (j.remark && /runtime error|timed out|rate_limited/i.test(j.remark)) { errs.push(`${new URL(url).host}: ${j.remark.slice(0, 60)}`); await sleep(15000); continue; }
         return j;
+      }
+      // Algunos servidores espejo responden en XML aunque se pida JSON: se convierte.
+      if (r.ok && /<osm[\s>]/.test(t)) {
+        const remark = (t.match(/<remark>([\s\S]*?)<\/remark>/) || [])[1];
+        if (remark && /runtime error|timed out|rate_limited/i.test(remark)) { errs.push(`${new URL(url).host}: ${remark.trim().slice(0, 60)}`); await sleep(15000); continue; }
+        return xmlToJson(t);
       }
       errs.push(`${new URL(url).host}: ${r.status} ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)}`);
       await sleep(r.status === 429 || r.status === 504 ? 20000 : 3000);
