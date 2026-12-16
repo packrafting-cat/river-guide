@@ -28,6 +28,7 @@
   "description": null,
   "year": null,
   "date": null,
+  "wikilocId": null,
   "flatwater": true,
   "verified": true,
   "blogState": "draft",
