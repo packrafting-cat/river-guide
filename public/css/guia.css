@@ -149,3 +149,9 @@ a.cal-item:hover b { text-decoration: underline; }
 .cal-items .bm { text-decoration: none; }
 @media (max-width: 720px) { .cal-legend { margin-left: 0; width: 100%; } .cal-items li { flex-wrap: wrap; } .cal-items time { width: auto; } }
 .river-links { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; }
+
+/* Miniatura de la imagen destacada en las listas de tramos */
+.sections li a .th { width: 64px; height: 48px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); display: block; }
+.sections li a .th-empty { display: grid; place-items: center; font-size: 20px; opacity: .45; }
+.river li a .th { width: 48px; height: 36px; flex: none; border-radius: 5px; object-fit: cover; background: var(--bg); display: block; }
+.river li a .th-empty { display: grid; place-items: center; font-size: 16px; opacity: .45; }
