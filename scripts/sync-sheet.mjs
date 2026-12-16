@@ -121,10 +121,13 @@ function point(lat, lng) {
   return [Number(a.toFixed(6)), Number(b.toFixed(6))];
 }
 
-/** Imágenes de Google Photos (lh3): pide el tamaño indicado con recorte inteligente. */
-export function lh3(u, w, h) {
+/**
+ * Imágenes de Google Photos (lh3): pide el tamaño indicado. Con crop = true recorta al tamaño
+ * exacto (tarjetas para redes); sin recorte encaja la foto entera dentro de w × h.
+ */
+export function lh3(u, w, h, crop = true) {
   if (!u || !/^https:\/\/lh3\.googleusercontent\.com\//.test(u)) return u;
-  return u.replace(/=[^/=?]*(\?.*)?$/, `=w${w}-h${h}-p-no-gm`);
+  return u.replace(/=[^/=?]*(\?.*)?$/, `=w${w}-h${h}${crop ? '-p' : ''}-no-gm`);
 }
 
 /** Convierte un enlace de edición de Google My Maps en enlace de visualización. */
@@ -259,7 +262,10 @@ function buildSection(get, id, sourceRow) {
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
     source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
-    image: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 900) : null,
+    // Foto entera (sin recortar) para la ficha y versión grande para el visor.
+    image: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 1600, false) : null,
+    imageFull: hasPost ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 2400, 2400, false) : null,
+    imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     links: Object.fromEntries(Object.entries({
       blog: hasPost ? blogLink : null,
@@ -270,6 +276,7 @@ function buildSection(get, id, sourceRow) {
       kayakingSpain: url(get('riverGuruUrl')),
       video: url(get('videoUrl')),
       photos: hasPost ? url(get('photosUrl')) : null,
+      photos2: hasPost ? url(get('photos2Url')) : null,
       topoDirk: url(get('Topo Dirk URL')),
     }).filter(([, v]) => v)),
   };

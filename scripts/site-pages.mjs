@@ -25,7 +25,7 @@ export function summary(s) {
 function sharePage(s, site) {
   const title = `${s.river} · ${s.section}`;
   const url = `${site}/t/${s.id}/`;
-  const img = s.image ? s.image.replace(/=w\d+-h\d+-p-no-gm$/, '=w1200-h630-p-no-gm') : `${site}/img/og-default.jpg`;
+  const img = s.image ? s.image.replace(/=w\d+-h\d+(-p)?-no-gm$/, '=w1200-h630-p-no-gm') : `${site}/img/og-default.jpg`;
   const desc = summary(s) || 'Tramo de río para packraft y kayak en The River Guide by Packrafting.cat';
   const target = `/?t=${encodeURIComponent(s.id)}`;
   return `<!DOCTYPE html>

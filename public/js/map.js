@@ -1,5 +1,6 @@
 import { CONFIG, GRADES, KINDS, gradeColor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
+import { openGallery } from './gallery.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -234,6 +235,14 @@ function bindSearch() {
 }
 
 // ----------------------------------------------------------------- ficha
+/** Fotos del tramo para el visor. Hoy solo la destacada; preparado para d.gallery = [{src, alt, caption}]. */
+function galleryItems(d) {
+  const alt = d.imageAlt || `${d.river} – ${d.section}`;
+  const list = d.image ? [{ src: d.imageFull || d.image, alt, caption: d.imageCaption || alt }] : [];
+  for (const g of d.gallery || []) if (g?.src && g.src !== list[0]?.src) list.push(g);
+  return list;
+}
+
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
   ['wikiloc', 'Track en Wikiloc'],
@@ -244,6 +253,7 @@ const LINKS = [
   ['myMaps', 'Google My Maps'],
   ['video', 'Vídeo'],
   ['photos', 'Fotos'],
+  ['photos2', 'Más fotos'],
 ];
 const KIND_LABEL = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 
@@ -306,7 +316,7 @@ function detailHtml(d) {
   const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `
-    ${d.image ? `<img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="hero hero-empty"></div>'}
+    ${d.image ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="hero hero-empty"></div>'}
     <div class="detail-pad">
       <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
       <h2>${esc(d.river)}</h2>
@@ -356,6 +366,7 @@ async function select(id, { fly = true } = {}) {
     const d = await loadSection(id);
     if (state.selected !== id) return;
     body.innerHTML = detailHtml(d);
+    body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(b.dataset.copy); } catch { prompt('Copia este enlace:', b.dataset.copy); }
