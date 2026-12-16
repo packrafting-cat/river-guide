@@ -37,14 +37,17 @@
     "row": 619
   },
   "flow": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=380#sKx---9tVHRvxCmL_ETup7Ey2OOhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:2261",
-    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+    "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
+    "photos2": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
   },
   "track": null
 }

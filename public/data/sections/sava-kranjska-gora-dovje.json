@@ -37,13 +37,16 @@
     "row": 100
   },
   "flow": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sava-eslovenia",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-sava-dolinkariver-slovenia-kranjska-gora-dovje-179307734",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19enw0dutT5VGwi5cC3wvi-H9LQxtco8",
-    "photos": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8"
+    "photos": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
+    "photos2": "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8"
   },
   "track": {
     "km": 0.77,

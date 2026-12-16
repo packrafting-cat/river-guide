@@ -44,14 +44,17 @@
     "max": "145",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/rio-loisach-packrafting-en-alemania-posiblemente-el-mejor-rio-aleman-donde-practicar-kayak-o-packraft-griesenschlucht",
     "wikiloc": "https://loc.wiki/t/221693992?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1cokEGpxLTbmYugp6YCHEYZqJvxlRNfA",
     "rivermap": "https://rivermap.org/map/?inf=282#qKw---XongTQqa7y1-W7F19XZA5V",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Loisach/parcours:2185"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Loisach/parcours:2185",
+    "photos2": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
   },
   "track": null
 }

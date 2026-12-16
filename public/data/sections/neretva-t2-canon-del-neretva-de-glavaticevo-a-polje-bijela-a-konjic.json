@@ -44,7 +44,9 @@
     "max": "600",
     "units": "cm"
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-neretva-bosnia-y-herzegovina",
@@ -52,7 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
     "rivermap": "https://rivermap.org/map/?inf=5174",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651",
-    "photos": "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9"
+    "photos": "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9",
+    "photos2": "https://photos.app.goo.gl/VJhCTTGePECodEZx7"
   },
   "track": null
 }

@@ -44,14 +44,17 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczN9Z0enVv2-Pq-l_8lRbBzryEPfa4SAZXe3q4MMlZA4xwBLRE3TQZqK8JOcTzAyJjwrzdGdphqeWgn1m4mtvzKe8Zb7PfqaQy4OZ-hzm_hhtro_Q2PpAo60mp-SZN1E-HxmeaV9ZchZ-VekzPmRhj1Asg=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczN9Z0enVv2-Pq-l_8lRbBzryEPfa4SAZXe3q4MMlZA4xwBLRE3TQZqK8JOcTzAyJjwrzdGdphqeWgn1m4mtvzKe8Zb7PfqaQy4OZ-hzm_hhtro_Q2PpAo60mp-SZN1E-HxmeaV9ZchZ-VekzPmRhj1Asg=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN9Z0enVv2-Pq-l_8lRbBzryEPfa4SAZXe3q4MMlZA4xwBLRE3TQZqK8JOcTzAyJjwrzdGdphqeWgn1m4mtvzKe8Zb7PfqaQy4OZ-hzm_hhtro_Q2PpAo60mp-SZN1E-HxmeaV9ZchZ-VekzPmRhj1Asg=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-porma-leon",
     "wikiloc": "https://loc.wiki/t/272779949?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ZLEm4rmjiGH2osje_337yqwjYZOt_FM",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Porma/parcours:3248",
-    "photos": "https://photos.app.goo.gl/9PKu9pMyUGT89Fro9"
+    "photos": "https://photos.app.goo.gl/9PKu9pMyUGT89Fro9",
+    "photos2": "https://photos.app.goo.gl/uC3YLLW6dfCNcFEj6"
   },
   "track": null
 }

@@ -38,13 +38,16 @@
   },
   "flow": null,
   "image": "https://www.packrafting.cat/content/images/2025/10/IMG_20240606_205656.jpg",
+  "imageFull": "https://www.packrafting.cat/content/images/2025/10/IMG_20240606_205656.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/vikos-gorge-packraft-en-la-gorga-de-venus-rio-voidiomatis-grecia",
     "wikiloc": "https://loc.wiki/t/230127095?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18VdLt_0z8GTO1wPxRq77_btqEwhOmpw",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voidomatis",
-    "photos": "https://photos.google.com/u/1/share/AF1QipP4TMFjZ9AZO7QN57x7kWV6gSywdjiYqv-orEZuDzsBsBB-_vGFTAvmi6vcsioo7g?hl=es&key=RUJPdmxPbS1kSVZlN2E1MDREQ1ZzNFpOT1RNd0N3"
+    "photos": "https://photos.google.com/u/1/share/AF1QipP4TMFjZ9AZO7QN57x7kWV6gSywdjiYqv-orEZuDzsBsBB-_vGFTAvmi6vcsioo7g?hl=es&key=RUJPdmxPbS1kSVZlN2E1MDREQ1ZzNFpOT1RNd0N3",
+    "photos2": "https://photos.app.goo.gl/qnwJfF8r9L6koKh7A"
   },
   "track": null
 }

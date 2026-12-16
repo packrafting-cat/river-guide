@@ -44,13 +44,16 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/river-tay-scotland",
     "wikiloc": "https://loc.wiki/t/286385863?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1x9hde-Fn1T1B9A7PHZq7ZRzOHE5CsBc",
-    "photos": "https://photos.app.goo.gl/GjRYz1fhTaELxTd39"
+    "photos": "https://photos.app.goo.gl/GjRYz1fhTaELxTd39",
+    "photos2": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
   },
   "track": null
 }

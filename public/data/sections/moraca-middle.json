@@ -44,7 +44,9 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/rio-moraca-packraft-montenegro",
@@ -52,7 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=168Sx-WHCyvXwGik4_qZSp1Oi0rTzxqA",
     "rivermap": "https://rivermap.org/map/?inf=1125#sKB---9xJkA1vD9zNiUo9-R6Jlvj1",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Moraca/parcours:3241",
-    "photos": "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA"
+    "photos": "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA",
+    "photos2": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
   },
   "track": null
 }

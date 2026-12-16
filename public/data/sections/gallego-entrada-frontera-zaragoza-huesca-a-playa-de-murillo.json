@@ -41,7 +41,9 @@
     "max": "200",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-de-aguas-bravas-en-el-tramo-clasico-del-rio-gallego",
@@ -50,7 +52,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5013#mKw---XUCQA1kLwbrjUMF19XSNSS",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
-    "photos": "https://photos.app.goo.gl/xA16AtLjE2y3LWzYA"
+    "photos": "https://photos.app.goo.gl/xA16AtLjE2y3LWzYA",
+    "photos2": "https://photos.app.goo.gl/MLLyB2RvhnWAa5D98"
   },
   "track": null
 }

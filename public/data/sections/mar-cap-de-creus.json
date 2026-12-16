@@ -34,13 +34,16 @@
     "row": 10
   },
   "flow": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-costa-brava-catalunya-cap-de-creus",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/platja-de-sant-lluis-platja-guillola-i-cala-jugadora-des-de-platja-de-portlligat-182045995",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw",
-    "photos": "https://photos.app.goo.gl/YoXSykaoC78wLLWR6"
+    "photos": "https://photos.app.goo.gl/YoXSykaoC78wLLWR6",
+    "photos2": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md"
   },
   "track": null
 }

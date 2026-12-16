@@ -42,6 +42,8 @@
     "units": null
   },
   "image": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
+  "imageFull": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-eslalon-campo-de-regatas-aiguerola-en-sort-rio-noguera-pallaresa",

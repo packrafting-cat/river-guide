@@ -44,14 +44,17 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm",
+  "imageCaption": "Packrafting en las gorgas del río Gardon",
   "imageAlt": "Embarque en el pont de Russan",
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-gorges-du-gardon",
     "wikiloc": "https://loc.wiki/t/230130981?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12a2QM6PMj0CKztlTeZjmn75wJWd7XrA",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon/parcours:3199",
-    "photos": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8"
+    "photos": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8",
+    "photos2": "https://photos.app.goo.gl/5JkPgunZGguevV2k8"
   },
   "track": null
 }

@@ -45,6 +45,8 @@
     "units": null
   },
   "image": null,
+  "imageFull": null,
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",

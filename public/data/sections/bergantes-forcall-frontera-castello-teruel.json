@@ -35,13 +35,16 @@
   },
   "flow": null,
   "image": "https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg",
+  "imageFull": "https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-bergantes",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-bergantes-tramo-navegable-forcall-frontera-castello-teruel-186381779",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1GRICxyG1bI1U0z9X3J_XV-_Z0QELlY0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Bergantes",
-    "photos": "https://photos.app.goo.gl/49TYQsBtHLweH7Dj7"
+    "photos": "https://photos.app.goo.gl/49TYQsBtHLweH7Dj7",
+    "photos2": "https://photos.app.goo.gl/ipkGQo6EyNjEZhSL7"
   },
   "track": null
 }

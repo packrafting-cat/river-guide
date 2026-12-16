@@ -42,6 +42,8 @@
     "units": null
   },
   "image": null,
+  "imageFull": null,
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/237935778?wa=sc",

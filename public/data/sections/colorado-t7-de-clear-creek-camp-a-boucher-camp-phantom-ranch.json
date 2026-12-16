@@ -31,7 +31,7 @@
   "description": null,
   "year": 2026,
   "verified": true,
-  "blogState": null,
+  "blogState": "draft",
   "source": {
     "sheet": "Rutas",
     "row": 425
@@ -44,11 +44,15 @@
     "max": null,
     "units": null
   },
-  "image": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
+    "blog": "https://blog.packrafting.cat/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
     "wikiloc": "https://loc.wiki/t/242805758?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM",
+    "photos": "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7"
   },
   "track": null
 }

@@ -45,6 +45,8 @@
     "units": null
   },
   "image": null,
+  "imageFull": null,
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "rivermap": "https://rivermap.org/map/?inf=1562#sKu---9xW1A1s8hzlIkd-xZhmuZu",

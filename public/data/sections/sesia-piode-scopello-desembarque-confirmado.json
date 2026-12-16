@@ -45,6 +45,8 @@
     "units": null
   },
   "image": null,
+  "imageFull": null,
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848"

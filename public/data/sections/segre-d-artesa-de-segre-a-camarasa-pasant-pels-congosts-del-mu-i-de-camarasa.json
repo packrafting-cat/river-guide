@@ -38,6 +38,8 @@
   },
   "flow": null,
   "image": null,
+  "imageFull": null,
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "wikiloc": "https://loc.wiki/t/213470398?wa=sc",

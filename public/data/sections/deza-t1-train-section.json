@@ -44,14 +44,17 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6693242",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-deza-galicia-tramo-train-section-viaductos-de-tren-kayak-204455393",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
-    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
+    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+    "photos2": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
   },
   "track": null
 }

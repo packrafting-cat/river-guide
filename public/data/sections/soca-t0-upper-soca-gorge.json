@@ -44,7 +44,9 @@
     "max": "30",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w2400-h2400-no-gm",
+  "imageCaption": "Sergi luchando en la entrada al Soca Forge",
   "imageAlt": "Sergi luchando en la entrada al Soca Forge",
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-soca-eslovenia-upper-soca-lepena-velika-korita-a-confluencia-koritnica-camping-liza",
@@ -53,7 +55,8 @@
     "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584",
     "video": "https://www.youtube.com/watch?v=iznrWS8YsVY",
-    "photos": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
+    "photos": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
+    "photos2": "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
   },
   "track": {
     "km": 5.1,

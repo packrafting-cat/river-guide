@@ -45,6 +45,8 @@
     "units": null
   },
   "image": "https://www.packrafting.cat/content/images/2025/09/IMG_20231119_135825.jpg",
+  "imageFull": "https://www.packrafting.cat/content/images/2025/09/IMG_20231119_135825.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nive-o-errobi-pais-vasco-frances",
@@ -53,7 +55,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5037#mKx---XUDAA1OUWHvsT-p7_y6r3ma",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
     "video": "https://www.youtube.com/watch?v=gKp2osaTzfw",
-    "photos": "https://photos.app.goo.gl/3aTGCsgn5c3MxkJb7"
+    "photos": "https://photos.app.goo.gl/3aTGCsgn5c3MxkJb7",
+    "photos2": "https://photos.app.goo.gl/fxijvComYH2VY3Xf9"
   },
   "track": null
 }

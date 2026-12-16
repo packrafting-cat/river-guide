@@ -44,7 +44,9 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6697485",
@@ -52,7 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
     "video": "https://youtu.be/BEWbJmfGIV0?si=kMgtqZ9yME5N5XwI",
-    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
+    "photos": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+    "photos2": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
   },
   "track": null
 }

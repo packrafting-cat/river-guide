@@ -41,13 +41,16 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-descenso-del-cinca",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/descens-del-cinca-1113156",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
-    "photos": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md"
+    "photos": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md",
+    "photos2": "https://photos.google.com/u/2/share/AF1QipPAK0CmBZ6FmnjmumXudLcCA7dHEUmkM3EXhd8qZ_Wr55X7gBWQ0Zw7dVhauglM5g?hl=es&key=QVI0SHM0N0RTSUxob2R1VllhNzRGWFlZc3pCSkR3"
   },
   "track": null
 }

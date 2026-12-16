@@ -42,6 +42,8 @@
     "units": null
   },
   "image": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
+  "imageFull": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packaft-en-el-rio-noguera-pallaresa",
@@ -51,7 +53,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
-    "photos": "https://photos.app.goo.gl/ha5e27tKXCJg5oxX9"
+    "photos": "https://photos.app.goo.gl/ha5e27tKXCJg5oxX9",
+    "photos2": "https://photos.app.goo.gl/KfarkHZSuiGG6Lss8"
   },
   "track": null
 }

@@ -45,6 +45,8 @@
     "units": null
   },
   "image": "https://www.packrafting.cat/content/images/2025/09/Packraft-al-riu-Soca-5--1-.jpeg",
+  "imageFull": "https://www.packrafting.cat/content/images/2025/09/Packraft-al-riu-Soca-5--1-.jpeg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/rio-soca-packrafting-koritnica-camping-liza-cezsoca-slap-boka-sprenica1",
@@ -52,7 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWOBCmC8sqp7_y3xGga",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
-    "photos": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6"
+    "photos": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
+    "photos2": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
   },
   "track": null
 }

@@ -41,7 +41,9 @@
     "max": "60",
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczPcuOLT-BAwNhmEWPSvjPPiWxmTjyRM9nluhPUQ9XXxIPu1CrcIcpl2Mo__AWqX-6r9EskbRKGgA6PEjLAKtoeZZyB6UbHqM5lctdtQWJirZ5726OlBzoi2foP_815sg3kwJLrEYeH8VpfSl-rlTFxh=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPcuOLT-BAwNhmEWPSvjPPiWxmTjyRM9nluhPUQ9XXxIPu1CrcIcpl2Mo__AWqX-6r9EskbRKGgA6PEjLAKtoeZZyB6UbHqM5lctdtQWJirZ5726OlBzoi2foP_815sg3kwJLrEYeH8VpfSl-rlTFxh=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPcuOLT-BAwNhmEWPSvjPPiWxmTjyRM9nluhPUQ9XXxIPu1CrcIcpl2Mo__AWqX-6r9EskbRKGgA6PEjLAKtoeZZyB6UbHqM5lctdtQWJirZ5726OlBzoi2foP_815sg3kwJLrEYeH8VpfSl-rlTFxh=w2400-h2400-no-gm",
+  "imageCaption": "El rápido ven ven!",
   "imageAlt": "Sergi en el rápido Ven Ven!",
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-ro-ara-de-torla-a-broto",
@@ -51,7 +53,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1044",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://youtu.be/NULggPMvffI?si=6wJE12UR7gUjUq7G",
-    "photos": "https://photos.app.goo.gl/oBzNuACjHPohxEBXA"
+    "photos": "https://photos.app.goo.gl/oBzNuACjHPohxEBXA",
+    "photos2": "https://photos.app.goo.gl/KfgtcUEQTj1Eu6s38"
   },
   "track": null
 }

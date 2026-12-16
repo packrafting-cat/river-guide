@@ -44,14 +44,17 @@
     "max": null,
     "units": null
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h900-p-no-gm",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-lima-apeninos-italianos-aguas-bravas-en-la-toscana-italiana",
     "wikiloc": "https://loc.wiki/t/239308373?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
     "rivermap": "https://rivermap.org/map/?inf=3082#qKz---XNaO2QagXJgI5ph_NMnDFmq",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/parcours:3258"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/parcours:3258",
+    "photos2": "https://photos.app.goo.gl/t529YYAu8oiHqN4x5"
   },
   "track": null
 }

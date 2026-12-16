@@ -45,6 +45,8 @@
     "units": null
   },
   "image": "https://www.packrafting.cat/content/images/2025/10/IMG_20251018_140236.jpg",
+  "imageFull": "https://www.packrafting.cat/content/images/2025/10/IMG_20251018_140236.jpg",
+  "imageCaption": null,
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-neretva-de-mostar-a-a-itomislii-pasando-por-el-bunski-canal",
@@ -52,7 +54,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
     "rivermap": "https://rivermap.org/map/?inf=5174#qKB---XUHSA1X9NHNeRRv-P6JAnbK",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA",
-    "photos": "https://photos.app.goo.gl/P6qbEmk559jVxuq38"
+    "photos": "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
+    "photos2": "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8"
   },
   "track": null
 }
