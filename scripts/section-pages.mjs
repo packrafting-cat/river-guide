@@ -184,10 +184,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
-          <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            ${s.start ? `<p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>` : ''}
-          </section>
+
           ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
             <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
             ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
@@ -207,6 +204,10 @@ function sectionPage(s, siblings, t, site, descents = []) {
       </div>
 
       <div class="tr-full">
+      <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
+            ${s.start ? `<p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>` : ''}
+          </section>
       ${(() => {
         if (!s.gallery?.length) return '';
         const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
