@@ -24,7 +24,7 @@ export function summary(s) {
 function sharePage(s, site) {
   const title = `${s.river} · ${s.section}`;
   const url = `${site}/t/${s.id}/`;
-  const img = s.image || `${site}/img/og-default.jpg`;
+  const img = s.image ? s.image.replace(/=w\d+-h\d+-p-no-gm$/, '=w1200-h630-p-no-gm') : `${site}/img/og-default.jpg`;
   const desc = summary(s) || 'Tramo de río para packraft y kayak en The River Guide by Packrafting.cat';
   const target = `/?t=${encodeURIComponent(s.id)}`;
   return `<!DOCTYPE html>
@@ -43,7 +43,7 @@ function sharePage(s, site) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(img)}">
-${s.image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta property="og:image:alt" content="${esc(s.imageAlt || title)}">
+<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(s.imageAlt || title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@packrafting_cat">
 <meta name="twitter:title" content="${esc(title)}">

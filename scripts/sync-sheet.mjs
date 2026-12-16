@@ -121,6 +121,12 @@ function point(lat, lng) {
   return [Number(a.toFixed(6)), Number(b.toFixed(6))];
 }
 
+/** Imágenes de Google Photos (lh3): pide el tamaño indicado con recorte inteligente. */
+export function lh3(u, w, h) {
+  if (!u || !/^https:\/\/lh3\.googleusercontent\.com\//.test(u)) return u;
+  return u.replace(/=[^/=?]*(\?.*)?$/, `=w${w}-h${h}-p-no-gm`);
+}
+
 /** Convierte un enlace de edición de Google My Maps en enlace de visualización. */
 const myMapsViewer = (v) => {
   const u = url(v);
@@ -244,7 +250,7 @@ function buildSection(get, id, sourceRow) {
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
     source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
-    image: published ? (url(get('featureImageUrl')) || url(get('feature_image'))) : null,
+    image: published ? lh3(url(get('feature_image')) || url(get('featureImageUrl')), 1600, 900) : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     links: Object.fromEntries(Object.entries({
       blog: published ? url(get('blogURL')) : null,
