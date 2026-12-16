@@ -1,0 +1,48 @@
+{
+  "id": "ebro-rio-ebro-todos-los-tramos",
+  "river": "Ebro",
+  "section": "Río Ebro. Todos los tramos",
+  "country": "España",
+  "region": "Tarragona",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Embarcador de Tortosa",
+  "takeOut": "Embarcador d'Amposta",
+  "start": [
+    40.813965,
+    0.520352
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Moixonet y Pont Penjat d'Amposta (Tortosa – Amposta)",
+  "description": "Río Ebro (general)",
+  "year": null,
+  "verified": false,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1074
+  },
+  "flow": {
+    "gauge": "A027 Ebro en Tortosa",
+    "gaugeUrl": "https://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A027",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "image": null,
+  "imageAlt": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+  }
+}
