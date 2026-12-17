@@ -3124,8 +3124,8 @@
   "key": "11dcace551ed",
   "status": "fail",
   "error": "GPX sin puntos",
-  "tries": 3,
-  "at": "2026-12-17T07:31:02.653Z"
+  "tries": 4,
+  "at": "2026-12-17T15:37:04.244Z"
  },
  "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx": {
   "key": "422910b28bcb",
@@ -3521,8 +3521,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 3,
-  "at": "2026-12-17T07:31:05.100Z"
+  "tries": 4,
+  "at": "2026-12-17T15:37:05.703Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -3624,8 +3624,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 3,
-  "at": "2026-12-17T07:31:04.446Z"
+  "tries": 4,
+  "at": "2026-12-17T15:37:04.887Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",

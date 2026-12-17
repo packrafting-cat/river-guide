@@ -70,7 +70,8 @@
   },
   "track": {
     "km": 3.75,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros-3/",
   "durationEst": {

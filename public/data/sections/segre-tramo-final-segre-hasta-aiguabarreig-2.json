@@ -123,13 +123,14 @@
   },
   "track": {
     "km": 41.82,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig-2/",
   "durationEst": {
-    "min": 8,
-    "max": 11,
-    "text": "8–11 h (varias jornadas)",
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
     "basis": "río de aguas tranquilas"
   }
 }

@@ -54,7 +54,8 @@
   },
   "track": {
     "km": 10.02,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/tamariu/",
   "durationEst": {

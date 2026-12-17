@@ -73,9 +73,9 @@
   },
   "page": "/rios/vienne/aix-survienne-saint-victurnien/",
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
-    "basis": "pendiente media de 0,9 m/km y dificultad"
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 1,2 m/km y dificultad"
   }
 }

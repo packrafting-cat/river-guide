@@ -64,13 +64,14 @@
   },
   "track": {
     "km": 12.67,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
   "durationEst": {
-    "min": 2,
+    "min": 2.5,
     "max": 3,
-    "text": "2–3 h",
+    "text": "2,5–3 h",
     "basis": "distancia y dificultad"
   }
 }

@@ -148,13 +148,14 @@
   },
   "track": {
     "km": 4.77,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/acheront/aqueronte-springs/",
   "durationEst": {
-    "min": 1.5,
-    "max": 2.5,
-    "text": "1,5–2,5 h",
-    "basis": "pendiente media de 0,6 m/km y dificultad"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
   }
 }

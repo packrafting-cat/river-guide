@@ -75,13 +75,14 @@
   },
   "track": {
     "km": 33.02,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/vjosa/blue-eye-section-kelcire/",
   "durationEst": {
-    "min": 9,
-    "max": 12.5,
-    "text": "9–12,5 h (varias jornadas)",
-    "basis": "pendiente media de 0,6 m/km y dificultad"
+    "min": 6,
+    "max": 8,
+    "text": "6–8 h",
+    "basis": "distancia y dificultad"
   }
 }

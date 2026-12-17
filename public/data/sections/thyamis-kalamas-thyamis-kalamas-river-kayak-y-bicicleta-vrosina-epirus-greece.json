@@ -142,7 +142,8 @@
   },
   "track": {
     "km": 48.44,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/thyamis-kalamas/thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece/",
   "durationEst": {

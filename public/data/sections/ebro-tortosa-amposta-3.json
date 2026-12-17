@@ -80,8 +80,8 @@
   "page": "/rios/ebro/tortosa-amposta-3/",
   "durationEst": {
     "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
-    "basis": "distancia y dificultad"
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 0,1 m/km y dificultad"
   }
 }

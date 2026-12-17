@@ -140,13 +140,14 @@
   },
   "track": {
     "km": 5.75,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/kayak-fiordo-naeyrodfjord-en-noruega/",
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
     "basis": "aguas sin corriente"
   }
 }

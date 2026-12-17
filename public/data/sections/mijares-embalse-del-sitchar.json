@@ -71,7 +71,8 @@
   "track": {
     "km": 3.72,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/mijares/embalse-del-sitchar/",
   "durationEst": {

@@ -86,7 +86,8 @@
   },
   "track": {
     "km": 7.71,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/bahia-fangar/",
   "durationEst": {

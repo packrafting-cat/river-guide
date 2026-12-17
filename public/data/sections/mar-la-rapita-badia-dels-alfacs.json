@@ -96,7 +96,8 @@
   },
   "track": {
     "km": 9.71,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/la-rapita-badia-dels-alfacs/",
   "durationEst": {

@@ -60,7 +60,8 @@
   },
   "track": {
     "km": 14.61,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/lago/tresticklans-national-park/",
   "durationEst": {

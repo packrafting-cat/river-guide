@@ -75,7 +75,8 @@
   },
   "track": {
     "km": 34.78,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/",
   "durationEst": {

@@ -108,7 +108,8 @@
   },
   "track": {
     "km": 17.52,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/",
   "durationEst": {

@@ -75,13 +75,14 @@
   },
   "track": {
     "km": 56.3,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/aar/thun-berna/",
   "durationEst": {
-    "min": 10,
-    "max": 14,
-    "text": "10–14 h (varias jornadas)",
+    "min": 10.5,
+    "max": 14.5,
+    "text": "10,5–14,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

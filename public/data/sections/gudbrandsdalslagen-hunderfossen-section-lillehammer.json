@@ -99,7 +99,8 @@
   },
   "track": {
     "km": 14.04,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/gudbrandsdalslagen/hunderfossen-section-lillehammer/",
   "durationEst": {

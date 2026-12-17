@@ -149,7 +149,8 @@
   },
   "track": {
     "km": 3.29,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/",
   "durationEst": {

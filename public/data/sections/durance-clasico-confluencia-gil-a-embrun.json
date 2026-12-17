@@ -77,13 +77,14 @@
   },
   "track": {
     "km": 38.07,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
   "durationEst": {
-    "min": 13.5,
-    "max": 19,
-    "text": "13,5–19 h (varias jornadas)",
-    "basis": "pendiente media de 0 m/km y dificultad"
+    "min": 9,
+    "max": 13,
+    "text": "9–13 h (varias jornadas)",
+    "basis": "distancia y dificultad"
   }
 }

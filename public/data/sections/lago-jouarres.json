@@ -70,7 +70,8 @@
   },
   "track": {
     "km": 4.05,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/lago/jouarres/",
   "durationEst": {

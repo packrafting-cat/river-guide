@@ -100,13 +100,14 @@
   },
   "track": {
     "km": 23.86,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/",
   "durationEst": {
-    "min": 4,
+    "min": 4.5,
     "max": 6,
-    "text": "4–6 h",
+    "text": "4,5–6 h",
     "basis": "distancia y dificultad"
   }
 }

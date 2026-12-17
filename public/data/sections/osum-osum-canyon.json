@@ -147,7 +147,8 @@
   },
   "track": {
     "km": 17.41,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/osum/osum-canyon/",
   "durationEst": null

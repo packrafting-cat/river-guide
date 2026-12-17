@@ -70,7 +70,8 @@
   "track": {
     "km": 7.83,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/cemit/canyon-cijevna/",
   "durationEst": {

@@ -105,9 +105,9 @@
   },
   "page": "/rios/ahansal/tiloguite-gorgas/",
   "durationEst": {
-    "min": 7.5,
-    "max": 10.5,
-    "text": "7,5–10,5 h (varias jornadas)",
-    "basis": "pendiente media de 7,8 m/km y dificultad"
+    "min": 7,
+    "max": 9.5,
+    "text": "7–9,5 h (varias jornadas)",
+    "basis": "pendiente media de 8,2 m/km y dificultad"
   }
 }

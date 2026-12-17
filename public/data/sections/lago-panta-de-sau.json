@@ -126,13 +126,14 @@
   },
   "track": {
     "km": 18.47,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/lago/panta-de-sau/",
   "durationEst": {
     "min": 4.5,
-    "max": 6.5,
-    "text": "4,5–6,5 h",
+    "max": 6,
+    "text": "4,5–6 h",
     "basis": "aguas sin corriente"
   }
 }

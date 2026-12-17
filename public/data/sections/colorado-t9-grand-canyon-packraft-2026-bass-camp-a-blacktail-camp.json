@@ -149,9 +149,9 @@
   },
   "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
   "durationEst": {
-    "min": 6.5,
-    "max": 9.5,
-    "text": "6,5–9,5 h (varias jornadas)",
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
     "basis": "pendiente media de 1 m/km y dificultad"
   }
 }

@@ -66,7 +66,8 @@
   },
   "track": {
     "km": 2.64,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/lago/loch-lommond-packraft-familiar/",
   "durationEst": {

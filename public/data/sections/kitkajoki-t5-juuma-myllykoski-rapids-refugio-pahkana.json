@@ -70,13 +70,14 @@
   },
   "track": {
     "km": 24.18,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",
   "durationEst": {
-    "min": 5.5,
-    "max": 8,
-    "text": "5,5–8 h",
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
     "basis": "distancia y dificultad"
   }
 }

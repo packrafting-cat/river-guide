@@ -74,13 +74,14 @@
   },
   "track": {
     "km": 26.03,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/noguera-ribagorzana/congost-montrebei/",
   "durationEst": {
     "min": 4,
-    "max": 5.5,
-    "text": "4–5,5 h",
+    "max": 6,
+    "text": "4–6 h",
     "basis": "distancia y dificultad"
   }
 }

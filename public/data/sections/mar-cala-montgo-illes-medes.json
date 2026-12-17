@@ -54,13 +54,14 @@
   },
   "track": {
     "km": 27.41,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/cala-montgo-illes-medes/",
   "durationEst": {
-    "min": 6.5,
+    "min": 7,
     "max": 9.5,
-    "text": "6,5–9,5 h (varias jornadas)",
+    "text": "7–9,5 h (varias jornadas)",
     "basis": "aguas sin corriente"
   }
 }

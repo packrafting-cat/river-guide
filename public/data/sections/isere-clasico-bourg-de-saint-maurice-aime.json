@@ -64,13 +64,14 @@
   },
   "track": {
     "km": 21.97,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
   "durationEst": {
-    "min": 8,
-    "max": 11,
-    "text": "8–11 h (varias jornadas)",
-    "basis": "pendiente media de 0,1 m/km y dificultad"
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "distancia y dificultad"
   }
 }

@@ -67,13 +67,14 @@
   },
   "track": {
     "km": 6.69,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/dee/horseshoe-llangollen/",
   "durationEst": {
     "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
+    "max": 2.5,
+    "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

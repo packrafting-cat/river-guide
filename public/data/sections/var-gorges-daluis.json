@@ -85,7 +85,8 @@
   },
   "track": {
     "km": 14.63,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/var/gorges-daluis/",
   "durationEst": {

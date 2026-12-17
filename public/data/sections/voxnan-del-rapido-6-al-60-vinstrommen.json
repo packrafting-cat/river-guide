@@ -87,13 +87,14 @@
   },
   "track": {
     "km": 117.18,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/",
   "durationEst": {
-    "min": 27.5,
-    "max": 39,
-    "text": "27,5–39 h (varias jornadas)",
+    "min": 28,
+    "max": 39.5,
+    "text": "28–39,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

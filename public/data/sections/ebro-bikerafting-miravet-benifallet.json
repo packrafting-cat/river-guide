@@ -72,7 +72,8 @@
   },
   "track": {
     "km": 24.56,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/ebro/bikerafting-miravet-benifallet/",
   "durationEst": {

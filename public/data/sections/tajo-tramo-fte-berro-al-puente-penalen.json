@@ -61,13 +61,14 @@
   },
   "track": {
     "km": 11.39,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/tajo/tramo-fte-berro-al-puente-penalen/",
   "durationEst": {
-    "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
-    "basis": "pendiente media de 2,6 m/km y dificultad"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
   }
 }

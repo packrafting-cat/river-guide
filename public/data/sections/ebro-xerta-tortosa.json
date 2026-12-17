@@ -94,7 +94,8 @@
   },
   "track": {
     "km": 24.23,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/ebro/xerta-tortosa/",
   "durationEst": {

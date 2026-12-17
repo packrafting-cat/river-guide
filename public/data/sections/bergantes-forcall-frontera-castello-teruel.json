@@ -147,7 +147,8 @@
   },
   "track": {
     "km": 39.73,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/bergantes/forcall-frontera-castello-teruel/",
   "durationEst": null

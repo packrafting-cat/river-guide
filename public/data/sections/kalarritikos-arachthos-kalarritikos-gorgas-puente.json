@@ -67,13 +67,14 @@
   },
   "track": {
     "km": 47.63,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",
   "durationEst": {
-    "min": 17,
-    "max": 24,
-    "text": "17–24 h (varias jornadas)",
-    "basis": "pendiente media de 0,5 m/km y dificultad"
+    "min": 12,
+    "max": 16.5,
+    "text": "12–16,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
   }
 }

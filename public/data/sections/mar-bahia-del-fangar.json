@@ -87,13 +87,14 @@
   },
   "track": {
     "km": 7.71,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/bahia-del-fangar/",
   "durationEst": {
-    "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
     "basis": "aguas sin corriente"
   }
 }

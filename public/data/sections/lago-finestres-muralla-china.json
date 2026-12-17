@@ -128,13 +128,14 @@
   },
   "track": {
     "km": 8.33,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/lago/finestres-muralla-china/",
   "durationEst": {
     "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "max": 2.5,
+    "text": "2–2,5 h",
     "basis": "aguas sin corriente"
   }
 }

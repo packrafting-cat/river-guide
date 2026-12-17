@@ -67,13 +67,14 @@
   },
   "track": {
     "km": 16.53,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/mar/cap-de-creus/",
   "durationEst": {
-    "min": 4,
-    "max": 5.5,
-    "text": "4–5,5 h",
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
     "basis": "aguas sin corriente"
   }
 }

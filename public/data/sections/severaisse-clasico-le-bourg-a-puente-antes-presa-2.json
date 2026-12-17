@@ -67,13 +67,14 @@
   },
   "track": {
     "km": 15.18,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
   "durationEst": {
     "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
+    "max": 4.5,
+    "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
   }
 }

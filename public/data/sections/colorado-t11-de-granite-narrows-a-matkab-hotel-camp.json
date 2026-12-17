@@ -135,9 +135,9 @@
   },
   "page": "/rios/colorado/t11-de-granite-narrows-a-matkab-hotel-camp/",
   "durationEst": {
-    "min": 7,
-    "max": 9.5,
-    "text": "7–9,5 h (varias jornadas)",
-    "basis": "pendiente media de 0,7 m/km y dificultad"
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 1,9 m/km y dificultad"
   }
 }

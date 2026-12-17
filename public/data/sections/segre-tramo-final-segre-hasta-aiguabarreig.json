@@ -90,7 +90,8 @@
   },
   "track": {
     "km": 41.82,
-    "matched": true
+    "matched": true,
+    "loop": true
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
   "durationEst": {
