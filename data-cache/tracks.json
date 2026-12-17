@@ -3470,6 +3470,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:41.844Z"
  },
+ "sor-t1-ambosores": {
+  "key": "937aace078dc",
+  "status": "ok",
+  "km": 14.8,
+  "matched": true,
+  "at": "2026-12-17T19:45:21.374Z"
+ },
  "sor-t2-clasic": {
   "key": "61e4c65e8d0f",
   "status": "ok",

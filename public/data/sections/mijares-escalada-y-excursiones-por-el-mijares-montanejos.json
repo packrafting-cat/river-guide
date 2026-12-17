@@ -51,7 +51,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.kml",
+    "trailCode": "https://thetrailcode.com/rios/mijares/olba-a-la-pasarela-de-los-lucas"
   },
   "countries": null,
   "track": {

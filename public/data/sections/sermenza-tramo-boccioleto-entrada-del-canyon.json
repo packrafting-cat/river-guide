@@ -132,7 +132,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221326175.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221326175.kml",
     "wwGuide": "https://whitewater.guide/regions/337f5be2-4242-11e8-aa0e-3f61b7eeb291/sections/3475a402-4242-11e8-aa0e-631b31961ae9",
-    "riverApp": "https://www.riverapp.net/en/river/5e46bcd61c14b21eecabb8db"
+    "riverApp": "https://www.riverapp.net/en/river/5e46bcd61c14b21eecabb8db",
+    "trailCode": "https://thetrailcode.com/rios/sermenza/boccioleto-a-balmuccia"
   },
   "countries": null,
   "track": {

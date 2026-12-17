@@ -99,7 +99,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230169018.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230169018.kml",
     "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/5cc88ad6-c44b-11ef-af9c-c3330b4491eb",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce6"
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce6",
+    "trailCode": "https://thetrailcode.com/rios/sava-bohinjka/soteska-a-bohinjska-bela"
   },
   "countries": null,
   "track": {

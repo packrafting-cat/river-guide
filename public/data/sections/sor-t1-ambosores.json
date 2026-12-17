@@ -107,13 +107,22 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY",
     "photos": "https://photos.app.goo.gl/1gYm7UJwEbxVMYXH9",
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/85a5850a-c7fb-11ee-bb4a-83cfa09e51c0",
-    "riverApp": "https://www.riverapp.net/en/river/6b23b327f98f1e0191b9b82d"
+    "riverApp": "https://www.riverapp.net/en/river/6b23b327f98f1e0191b9b82d",
+    "trailCode": "https://thetrailcode.com/rios/sor/del-vado-de-rodas-a-ponte-segade"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 14.8,
+    "matched": true
+  },
   "page": "/rios/sor/t1-ambosores/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

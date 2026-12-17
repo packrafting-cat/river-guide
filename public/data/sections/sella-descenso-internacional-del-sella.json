@@ -67,7 +67,8 @@
     "photos": "https://photos.app.goo.gl/7NRTrMJBqZE1RcLY7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.kml",
-    "riverApp": "https://www.riverapp.net/en/river/6b228b4fb4c1f3fc579e36f8"
+    "riverApp": "https://www.riverapp.net/en/river/6b228b4fb4c1f3fc579e36f8",
+    "trailCode": "https://thetrailcode.com/rios/sella/arriondas-hasta-santianes"
   },
   "countries": null,
   "track": {

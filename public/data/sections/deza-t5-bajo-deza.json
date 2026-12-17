@@ -129,7 +129,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.kml",
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344ab8aa-4242-11e8-aa0e-db80ba0ea135",
-    "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08"
+    "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
+    "trailCode": "https://thetrailcode.com/rios/deza/la-central-de-merza-al-puente-de-la-cp-2017"
   },
   "countries": null,
   "track": {

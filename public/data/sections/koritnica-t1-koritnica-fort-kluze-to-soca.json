@@ -91,7 +91,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.kml",
     "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/9e12f276-ee18-11ec-ae22-2b9d5d9d2745",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d42"
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d42",
+    "trailCode": "https://thetrailcode.com/rios/koritnica/kluze-a-vodenca"
   },
   "countries": null,
   "track": {

@@ -87,7 +87,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d69f07e4-2925-11e9-b3c9-1345873cf10c",
-    "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550"
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550",
+    "trailCode": "https://thetrailcode.com/rios/herault/aguas-abajo-de-belbezet-al-pont-du-diable"
   },
   "countries": null,
   "track": {

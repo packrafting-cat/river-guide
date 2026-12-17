@@ -114,7 +114,8 @@
     "photos": "https://photos.app.goo.gl/HB7Qa8SvAjZavtL69",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/211859780.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/211859780.kml",
-    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a83c1f68-2e37-11f0-8e02-dbc7d7811bd9"
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a83c1f68-2e37-11f0-8e02-dbc7d7811bd9",
+    "trailCode": "https://thetrailcode.com/rios/alberche/tramo-clasico-de-puente-del-arco-a-puente-nuevo"
   },
   "countries": null,
   "track": {

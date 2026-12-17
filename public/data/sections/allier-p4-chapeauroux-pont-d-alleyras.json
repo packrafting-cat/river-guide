@@ -80,7 +80,8 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648317.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648317.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59013de-2925-11e9-b3c9-6f33fcd493a3",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324"
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+    "trailCode": "https://thetrailcode.com/rios/allier/chapeauroux-a-pont-d-alleyras"
   },
   "countries": null,
   "track": {
