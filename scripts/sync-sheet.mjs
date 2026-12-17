@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
+import { gaugeStation } from './gauges.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
@@ -219,6 +220,7 @@ async function readSheet(token) {
   const values = (await r.json()).values;
   await addLinkColumn(token, values, 'KayakingSpain PDF', '__ksPdf');
   // Sitios de Google Maps de las columnas Inicio y Fin (solo para la auditoría de /admin/trazados/).
+  await addLinkColumn(token, values, 'Eaux Vives Topo 2', '__ev2');
   await addLinkColumn(token, values, 'Inicio', '__inicioLink');
   await addLinkColumn(token, values, 'Fin', '__finLink');
   return values;
@@ -296,6 +298,9 @@ function buildSection(get, id, sourceRow) {
     max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
     units: rmUnits,
   };
+  // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
+  const station = gaugeStation(flow.gaugeUrl);
+  if (station) flow.station = { src: station.src, id: station.id, api: station.api };
 
   return {
     id,
@@ -347,6 +352,8 @@ function buildSection(get, id, sourceRow) {
       myMaps: myMapsViewer(get('googleMapUrl')),
       rivermap: url(get('riverMapUrl')),
       eauxVives: url(get('eauxVivesUrl')),
+      // «Eaux Vives Topo 2»: enlace al recorrido concreto (parcours) dentro de la página del río.
+      eauxVivesSection: url(get('__ev2')),
       kayakingSpain: url(get('riverGuruUrl')),
       kayakingSpainPdf: url(get('__ksPdf')),
       video: url(get('videoUrl')),

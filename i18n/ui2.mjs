@@ -159,4 +159,6 @@ export default [
   ['Esta página muestra lo que has hecho desde este navegador. Para verlo en otro dispositivo, copia tu código en', 'This page shows what you have done from this browser. To see it on another device, copy your code in', "Aquesta pàgina mostra el que has fet des d'aquest navegador. Per veure-ho en un altre dispositiu, copia el teu codi a", "Cette page montre ce que vous avez fait depuis ce navigateur. Pour le voir sur un autre appareil, copiez votre code dans", 'Questa pagina mostra ciò che hai fatto da questo browser. Per vederlo su un altro dispositivo, copia il tuo codice in'],
   ['Ajustes → Tus datos', 'Settings → Your data', 'Ajustos → Les teves dades', 'Réglages → Vos données', 'Impostazioni → I tuoi dati'],
   ['y pégalo allí.', 'and paste it there.', "i enganxa'l allà.", 'et collez-le là-bas.', 'e incollalo lì.'],
+  ['Eaux-Vives · recorrido', 'Eaux-Vives · run', 'Eaux-Vives · recorregut', 'Eaux-Vives · parcours', 'Eaux-Vives · percorso'],
+  ['Eaux-Vives · río', 'Eaux-Vives · river', 'Eaux-Vives · riu', 'Eaux-Vives · rivière', 'Eaux-Vives · fiume'],
 ];

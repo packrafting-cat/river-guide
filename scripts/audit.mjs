@@ -9,6 +9,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { gaugeSummary } from './gauges.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -173,7 +174,8 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   issues.sort((x, y) => order(x) - order(y) || Math.max(y.ds || 0, y.de || 0) - Math.max(x.ds || 0, x.de || 0));
   review.sort((x, y) => order(x) - order(y) || (y.fixes[0]?.conf === 'alta') - (x.fixes[0]?.conf === 'alta') || x.r.localeCompare(y.r, 'es'));
   counts.review = review.length;
-  const out = { tolKm: TOL, counts, missing, issues, review };
+  const gauges = gaugeSummary(sections);
+  const out = { tolKm: TOL, counts, missing, issues, review, gauges };
   await writeFile(path.join(dataDir, 'auditoria.json'), JSON.stringify(out) + '\n');
   return counts;
 }
