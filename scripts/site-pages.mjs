@@ -122,7 +122,7 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
   await buildIndexPages(sections, { publicDir, site, writeIfChanged });
   await buildSectionPages(sections, { publicDir, site, writeIfChanged });
-  const urls = [`${site}/`, `${site}/guia/`, `${site}/rios/`, `${site}/tramos/`, `${site}/calendario/`, ...[...new Set(sections.filter((s) => s.verified).map((s) => `${site}/rios/${riverSlug(s)}/`))], ...sections.filter((s) => s.verified).map((s) => `${site}${s.page}`)];
+  const urls = [`${site}/`, `${site}/guia/`, `${site}/rios/`, `${site}/tramos/`, `${site}/calendario/`, `${site}/expediciones/`, `${site}/borradores/`, ...[...new Set(sections.filter((s) => s.verified).map((s) => `${site}/rios/${riverSlug(s)}/`))], ...sections.filter((s) => s.verified).map((s) => `${site}${s.page}`)];
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   return { written, fresh };
 }

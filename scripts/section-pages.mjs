@@ -116,6 +116,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
     s.transport && ['Transporte', transportHtml(s.transport)],
+    s.track?.loop && ['Track', '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
     ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
@@ -163,12 +164,16 @@ function sectionPage(s, siblings, t, site, descents = []) {
       <header class="tr-head">
         <div>
           <h1>${esc(s.river)} <span>· ${esc(s.section)}</span></h1>
-          ${place ? `<p class="tr-place">${esc(place)}</p>` : ''}
+          ${place ? `<p class="tr-place">${[
+            s.area && `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`,
+            s.region && `<a href="/?${new URLSearchParams(s.country ? { pais: s.country, region: s.region } : { region: s.region })}" title="Ver en el mapa los tramos de ${esc(s.region)}">${esc(s.region)}</a>`,
+            s.country && `<a href="/?${new URLSearchParams({ pais: s.country })}" title="Ver en el mapa los tramos de ${esc(s.country)}">${esc(s.country)}</a>`,
+          ].filter(Boolean).join(', ')}</p>` : ''}
         </div>
         <div class="tr-actions">
           <a class="btn primary" href="${mapHref}" data-to-map>Ver en el mapa</a>
           ${s.gallery?.length ? `<button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${s.gallery.length + (s.image && !s.gallery.includes(String(s.image).replace(/=[^/=]*$/, '')) ? 1 : 0)})</button>` : ''}
-          ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">Artículo${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
+          ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
           <a class="btn" href="#compartir">Compartir</a>
           ${s.highlights ? `<button type="button" class="btn hz-btn" data-hazard aria-expanded="false">⚠️ Rápidos y peligros</button>` : ''}
         </div>
