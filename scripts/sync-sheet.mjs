@@ -54,7 +54,7 @@ const EXT_WW = readExt('wwguide.json');
 const EXT_RA = readExt('riverapp.json');
 const RA_RIVER = new Map((EXT_RA?.matches || []).filter((m) => m.conf === 'alta').flatMap((m) => m.ids.map((id) => [id, m.url])));
 const EXT_TC = readExt('trailcode.json');
-const TC_HIGH = new Map((EXT_TC?.v >= 2 ? EXT_TC.proposals : []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
+const TC_HIGH = new Map((EXT_TC?.v >= 3 ? EXT_TC.proposals : []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const WW_HIGH = new Map((EXT_WW?.proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const SITE = (process.env.SITE_URL || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 

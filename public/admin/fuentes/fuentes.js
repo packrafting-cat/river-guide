@@ -78,8 +78,8 @@ const TABS = {
     if (!t) return '<p class="muted">Sin datos.</p>';
     const [f, list] = confFilter(t.proposals, 'tc');
     return `<div class="kpis"><div class="kpi"><b>${t.total}</b><small>tramos en The Trail Code</small></div><div class="kpi"><b>${t.proposals.length}</b><small>tramos nuestros en ríos que tiene</small></div></div>
-      <h2>Tramos de The Trail Code (tarea 4)</h2><div class="box"><p class="muted">Emparejados por el río y los nombres del tramo (de su dirección). Los de confianza alta ya salen como botón en la ficha; para otro, columna nueva <code>trailCodeUrl</code>.</p>${f}
-      <table><tr><th>Tramo</th><th>The Trail Code</th><th>Confianza</th><th></th></tr>${list.map((p) => `<tr><td>${tramo(p)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>${p.alt?.length ? `<br><span class="muted">Otros: ${p.alt.map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(' · ')}</span>` : ''}</td><td>${conf(p.conf)}</td><td>${copy(p.url)}</td></tr>`).join('')}</table></div>`;
+      <h2>Tramos de The Trail Code (tarea 4)</h2><div class="box"><p class="muted">Emparejados por la distancia entre embarques y desembarques (coordenadas de sus fichas) dentro del mismo río. Los de confianza alta ya salen como botón en la ficha; para otro, columna nueva <code>trailCodeUrl</code>.</p>${f}
+      <table><tr><th>Tramo</th><th>The Trail Code</th><th class="n">Embarque</th><th class="n">Desembarque</th><th>Confianza</th><th></th></tr>${list.map((p) => `<tr><td>${tramo(p)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>${p.alt?.length ? `<br><span class="muted">Otros: ${p.alt.map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a> (${a.da} km)`).join(' · ')}</span>` : ''}</td><td class="n">${p.da ?? '—'} km</td><td class="n">${p.db == null ? '—' : `${p.db} km`}</td><td>${conf(p.conf)}</td><td>${copy(p.url)}</td></tr>`).join('')}</table></div>`;
   }],
 };
 

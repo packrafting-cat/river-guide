@@ -1,7 +1,8 @@
 // The Trail Code (tareas 4 y 32): guía en castellano de tramos para kayak y packraft (2000+ tramos, 38 países).
 // Empareja sus tramos con los nuestros por el río y los nombres del tramo (sacados de la dirección,
 // /rios/<río>/<tramo>). Contenido con todos los derechos reservados: solo enlazamos, no copiamos datos.
-import { get, text, tokens, riverKey } from './common.mjs';
+import path from 'node:path';
+import { get, text, tokens, riverKey, km, readJson, writeJson, CACHE } from './common.mjs';
 
 const BASE = 'https://thetrailcode.com';
 const RE = /https?:\/\/(?:www\.)?thetrailcode\.com\/rios\/([a-z0-9-]+)\/([a-z0-9-]+)\/?/gi;
@@ -33,37 +34,60 @@ async function allSections(log) {
   return [...urls.values()];
 }
 
+const TTL = 60 * 864e5;
+/** Embarque y desembarque de una página de tramo (enlaces de Google Maps con ?q=lat,lng: Inicio y Fin). */
+function coordsOf(html) {
+  const pts = [];
+  for (const m of html.matchAll(/[?&]q=(-?\d{1,2}\.\d+)(?:%2C|,)(?:%20|\+|\s)*(-?\d{1,3}\.\d+)/gi)) {
+    const p = [Number(m[1]), Number(m[2])];
+    if (!pts.some((q) => q[0] === p[0] && q[1] === p[1])) pts.push(p);
+    if (pts.length === 2) break;
+  }
+  return pts;
+}
+
 export async function auditTrailCode(sections, log = console.log) {
   const all = await allSections(log);
+  const rk = (t) => riverKey(t.river.replace(/-/g, ' '));
   const byRiver = new Map();
-  for (const t of all) (byRiver.get(riverKey(t.river.replace(/-/g, ' '))) || byRiver.set(riverKey(t.river.replace(/-/g, ' ')), []).get(riverKey(t.river.replace(/-/g, ' ')))).push(t);
+  for (const t of all) (byRiver.get(rk(t)) || byRiver.set(rk(t), []).get(rk(t))).push(t);
+  const cacheFile = path.join(CACHE, 'trailcode-pages.json');
+  const cache = await readJson(cacheFile, {});
+  const coords = async (t) => {
+    const k = `${t.river}/${t.slug}`;
+    const c = cache[k];
+    if (c && Date.now() - c.t < TTL) return c.p;
+    try { const p = coordsOf(await get(`${BASE}/rios/${k}`, { gap: 1300 })); cache[k] = { t: Date.now(), p }; return p; } catch (e) { log(`  ${k}: ${e.message}`); return c?.p || []; }
+  };
   const proposals = [];
+  let n = 0;
   for (const s of sections) {
-    if (s.kind !== 'river') continue;
+    if (s.kind !== 'river' || !s.start) continue;
     const cands = byRiver.get(riverKey(s.river)) || [];
     if (!cands.length) continue;
-    const ours = `${s.section} ${s.putIn || ''} ${s.takeOut || ''}`;
-    // Parecido estricto: palabras del tramo de Trail Code que están en el nuestro (embarque y desembarque
-    // incluidos) y al revés, sobre el total de palabras de cada lado. «alta» solo si coinciden al menos dos
-    // palabras y las dos direcciones pasan de la mitad.
-    const ourT = new Set(tokens(ours));
-    const sc = cands.map((t) => {
-      const T = [...new Set(tokens(t.slug.replace(/-/g, ' ')))];
-      const shared = T.filter((w) => ourT.has(w) || [...ourT].some((v) => v.length > 4 && w.length > 4 && v.slice(0, 5) === w.slice(0, 5))).length;
-      const a = T.length ? shared / T.length : 0;
-      const bb = ourT.size ? shared / Math.min(ourT.size, Math.max(T.length, 2)) : 0;
-      return { t, shared, sc: Math.round(Math.min(a, bb) * 100) / 100 };
-    }).sort((x, y) => y.sc - x.sc || y.shared - x.shared);
-    const b = sc[0];
-    const conf = b.shared >= 2 && b.sc >= 0.6 ? 'alta' : b.shared >= 1 && b.sc >= 0.34 ? 'media' : 'baja';
+    // Coordenadas de todos los tramos de Trail Code del mismo río (con caché): el emparejado va por distancia.
+    const scored = [];
+    for (const t of cands) {
+      const p = await coords(t);
+      if (++n % 50 === 0) { await writeJson(cacheFile, cache); log(`  páginas leídas: ${n}`); }
+      const da = p[0] ? km(s.start, p[0]) : null;
+      const db = p[1] && s.end ? km(s.end, p[1]) : null;
+      scored.push({ t, da, db });
+    }
+    scored.sort((x, y) => (x.da ?? 99) + (x.db ?? 1) - ((y.da ?? 99) + (y.db ?? 1)));
+    const b = scored[0];
+    if (!b || b.da == null || b.da > 5) continue;
+    const conf = b.da < 1.5 && (b.db == null ? !s.end : b.db < 1.5) ? 'alta' : b.da < 2.5 && (b.db == null || b.db < 3) ? 'media' : 'baja';
+    const u = (t) => `${BASE}/rios/${t.river}/${t.slug}`;
     proposals.push({
-      id: s.id, r: s.river, s: s.section, row: s.source?.row || null, conf, sc: b.sc,
-      url: `${BASE}/rios/${b.t.river}/${b.t.slug}`, name: b.t.slug.replace(/-/g, ' '),
-      alt: sc.slice(1, 3).map((x) => ({ url: `${BASE}/rios/${x.t.river}/${x.t.slug}`, name: x.t.slug.replace(/-/g, ' '), sc: x.sc })),
+      id: s.id, r: s.river, s: s.section, row: s.source?.row || null, conf, url: u(b.t), name: b.t.slug.replace(/-/g, ' '),
+      da: Math.round(b.da * 10) / 10, db: b.db == null ? null : Math.round(b.db * 10) / 10,
+      alt: scored.slice(1, 3).filter((x) => x.da != null && x.da < 10).map((x) => ({ url: u(x.t), name: x.t.slug.replace(/-/g, ' '), da: Math.round(x.da * 10) / 10 })),
     });
   }
+  await writeJson(cacheFile, cache);
   proposals.sort((a, b) => ({ alta: 0, media: 1, baja: 2 }[a.conf] - { alta: 0, media: 1, baja: 2 }[b.conf]) || a.r.localeCompare(b.r, 'es'));
-  log(`Trail Code: ${proposals.length} tramos nuestros en ríos que tiene (${proposals.filter((p) => p.conf === 'alta').length} con confianza alta)`);
-  return { v: 2, at: new Date().toISOString(), total: all.length, rivers: byRiver.size, proposals };
+  log(`Trail Code: ${proposals.length} tramos nuestros con uno suyo cerca (${proposals.filter((p) => p.conf === 'alta').length} con confianza alta)`);
+  return { v: 3, at: new Date().toISOString(), total: all.length, rivers: byRiver.size, proposals };
 }
-export const _t = { text };
+export const _t = { text, coordsOf };
