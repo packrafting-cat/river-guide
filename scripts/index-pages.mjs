@@ -197,7 +197,7 @@ function calendarPage(t, site) {
     </section>
   </main>
 
-  ` + t.foot.replace('/js/indice.js', '/js/calendario.js');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/calendario.js?v=4');
 }
 
 function draftsPage(list, t, site) {

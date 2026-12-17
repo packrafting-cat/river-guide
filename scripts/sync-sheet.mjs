@@ -707,7 +707,10 @@ function calendarRow(get, s, row) {
     s: clean(get('Tramo')) || clean(get('Section')) || null,
     c: clean(get('País')) || null,
     rg: clean(get('Región 1')) || null,
-    ...(s?.countries ? { cs: s.countries } : {}),
+    ...(() => {
+      const cs = countriesOf({ country: clean(get('País')), region: clean(get('Región 1')), area: clean(get('Región 2')) });
+      return cs.length > 1 ? { cs } : {};
+    })(),
     k: s ? s.km : num(get('km')),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),

@@ -27,10 +27,10 @@ export function countriesOf(s, known = new Set()) {
   if (PARENT[n]) add(PARENT[n]);
   if (n === 'espana' && (CAT_REGIONS.has(norm(s.region)) || CAT_AREAS.has(norm(s.area)))) add('Catalunya');
   if (n === 'reino unido' && SCO_REGIONS.has(norm(s.region))) add('Escocia');
-  // Río frontera: «Suiza-Francia» → Suiza y Francia (solo si los dos son países que ya existen en la guía).
+  // Río frontera: «Suiza-Francia» → Suiza y Francia (si se pasa la lista de países, solo si los dos existen).
   if (/[-–\/]/.test(c)) {
     const parts = c.split(/\s*[-–\/]\s*/).filter(Boolean);
-    if (parts.length > 1 && parts.every((p) => known.has(p))) parts.forEach(add);
+    if (parts.length > 1 && (!known.size || parts.every((p) => known.has(p)))) parts.forEach(add);
   }
   return out;
 }
