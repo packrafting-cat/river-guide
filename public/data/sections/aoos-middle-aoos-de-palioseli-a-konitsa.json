@@ -52,7 +52,17 @@
       "src": "hcmr",
       "id": "mpourazani",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "mpourazani",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+        "label": "Gef_Mpourazani Station - Aoos River"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w1600-h1600-no-gm",

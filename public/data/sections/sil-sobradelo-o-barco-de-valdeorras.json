@@ -52,7 +52,17 @@
       "src": "saih-minosil",
       "id": "A030",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A030",
+        "api": false,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",
+        "label": "RÍO SIL EN BARCO DE VALDEORRAS A030 (1739)"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",

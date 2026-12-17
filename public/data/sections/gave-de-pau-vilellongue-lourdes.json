@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "Q470101001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "Q470101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
+        "label": "Station Argelès-Gazost (Gave de Pau)"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPCavHMKT4VaCxZEJDtQCtBcNALEZxGPa3TyEQSjur8WwNsq53UTWHkp9z7-rfBBLh4uc39DhRHjMEOPdYjnhIlYX1Yu5g--0klS4Ub9fZBQnILPo0iHgJlfIappUt0U4hZZoNSgDZr0zQRQrPvBoL_7A=w1600-h1600-no-gm",

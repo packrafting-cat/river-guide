@@ -49,7 +49,17 @@
       "src": "voda-ba",
       "id": null,
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "voda-ba",
+        "id": null,
+        "api": false,
+        "name": "Vodostaji (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2020",
+        "label": "HS Kulen Vakuf"
+      }
+    ]
   },
   "profileRef": {
     "drop": 48,

@@ -52,7 +52,17 @@
       "src": "saih-duero",
       "id": "EA085",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-duero",
+        "id": "EA085",
+        "api": false,
+        "name": "SAIH Duero",
+        "url": "https://www.saihduero.es/risr/EA085",
+        "label": null
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w1600-h1600-no-gm",

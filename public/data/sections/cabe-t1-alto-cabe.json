@@ -52,7 +52,17 @@
       "src": "saih-minosil",
       "id": "A033",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A033",
+        "api": false,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
+        "label": "A022 Cabe Montforte de Lemos"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPDrbmGJbnzBzWDpCaRxRWAdeC0gleui_7SJkJWpoVy8xqmU_5ZqHuktLUMKf66-moU123QSmFc7XtTPXZ7kAOrnzsnXD-0660VLkaqAkaSIwGlOm2hU4ZpUz7zGUpPAQm3aHF-NdcIOUmChHV0kZDF6g=w1600-h1600-no-gm",

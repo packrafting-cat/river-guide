@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "X045401001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X045401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X045401001",
+        "label": "Station Le Lauzet-Ubaye [Roche-Rousse] (Ubaye)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 115,

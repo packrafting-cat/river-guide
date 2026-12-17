@@ -52,7 +52,17 @@
       "src": "riverlevels-uk",
       "id": "dee-corwen-community-corwen-dee",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverlevels-uk",
+        "id": "dee-corwen-community-corwen-dee",
+        "api": false,
+        "name": "riverlevels.uk",
+        "url": "https://riverlevels.uk/dee-corwen-community-corwen-dee",
+        "label": "Dee at Corwen"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",

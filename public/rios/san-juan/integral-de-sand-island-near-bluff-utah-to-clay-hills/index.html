@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
             <p>Medidor: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&amp;period=P7D&amp;showMedian=false" target="_blank" rel="noopener">https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&amp;period=P7D&amp;showMedian=false ↗</a></p>
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -148,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills","start":[37.26237,-109.612406],"end":[37.294097,-110.399533],"track":true,"loop":true,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"San Juan · Integral de Sand Island near Bluff, Utah to Clay Hills.","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/san-juan-river","draft":true,"blogState":"draft","river":"San Juan","section":"Integral de Sand Island near Bluff, Utah to Clay Hills.","title":"San Juan · Integral de Sand Island near Bluff, Utah to Clay Hills.","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/","km":285.87}</script>
+  <script type="application/json" id="tramo-data">{"id":"san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills","start":[37.26237,-109.612406],"end":[37.294097,-110.399533],"track":true,"loop":true,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false","gaugeUrl":"https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false","stations":[{"src":"usgs","id":"09379500","api":true,"name":"USGS (EE. UU.)","url":"https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false","label":null}],"station":{"src":"usgs","id":"09379500","api":true}},"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"San Juan · Integral de Sand Island near Bluff, Utah to Clay Hills.","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/san-juan-river","draft":true,"blogState":"draft","river":"San Juan","section":"Integral de Sand Island near Bluff, Utah to Clay Hills.","title":"San Juan · Integral de Sand Island near Bluff, Utah to Clay Hills.","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/","km":285.87}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -174,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

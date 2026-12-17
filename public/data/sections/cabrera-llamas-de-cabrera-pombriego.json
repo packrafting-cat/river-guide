@@ -52,7 +52,17 @@
       "src": "saih-minosil",
       "id": "A029",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A029",
+        "api": false,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A029/area:HID",
+        "label": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPGMbyCh0nuh19eZEeuSoH6D-mME7Em2H6oTjca50M0WRlA_HgN48QJeWlCy_zQNt7mNv_ELAUgnelvFWqtdR4hmyBPIwx48THQDKnrpPmOCnk54HS_",

@@ -52,7 +52,17 @@
       "src": "sepa",
       "id": "14937",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "sepa",
+        "id": "14937",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14937",
+        "label": "Tay at Ballathie"
+      }
+    ]
   },
   "profileRef": {
     "drop": 13,

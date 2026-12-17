@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A027",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A027",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
+        "label": "Medidor Tortosa"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOvGMxfKhMuovun05wAeyo6Fv38YVJifG09jLK1a4JxcTbcrIkVo5EJeMar3exNDkIaMghx8I-fK7b8uGLAzQq-Xvo5E9IXDwD0jvb9ePpCkckn4KAj",

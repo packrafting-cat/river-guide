@@ -52,7 +52,17 @@
       "src": "augas-galicia",
       "id": "30546",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30546",
+        "api": false,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+        "label": "Arnego_Ulla"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w1600-h1600-no-gm",

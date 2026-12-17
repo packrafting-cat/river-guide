@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "X001561301",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X001561301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/X001561301/fiche",
+        "label": "X001 5613 01 : La Durance à Briançon [aval - EDF]"
+      }
+    ]
   },
   "profileRef": {
     "drop": 39,

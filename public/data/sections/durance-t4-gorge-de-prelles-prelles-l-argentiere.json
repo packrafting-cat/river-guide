@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "X013001001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X013001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X013001001",
+        "label": "Estació d'Argentière-la-Bessee (Durance)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 188,

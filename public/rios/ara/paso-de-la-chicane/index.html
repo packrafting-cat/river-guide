@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"><span><small>Mín.</small>10</span><span class="good"><small>Óptimo</small>15-35</span><span><small>Máx.</small>60</span></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            <div class="flow"><span><small>Mín.</small>10</span><span class="good"><small>Óptimo</small>15-35</span><span><small>Máx.</small>60</span></div><p class="note">Rango orientativo de Packrafting.cat.</p>
             
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -148,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"ara-paso-de-la-chicane","start":[42.63935,-0.105972],"end":null,"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":208,"grad":12,"top":35,"src":"RiverApp"},"color":"#e0671f","image":null,"imageFull":null,"imageAlt":"Ara · Paso de la Chicane","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-ara","draft":true,"blogState":"draft","river":"Ara","section":"Paso de la Chicane","title":"Ara · Paso de la Chicane","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ara/paso-de-la-chicane/","km":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"ara-paso-de-la-chicane","start":[42.63935,-0.105972],"end":null,"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":208,"grad":12,"top":35,"src":"RiverApp"},"color":"#e0671f","flow":{"min":"10","good":"15-35","max":"60","units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null},"links":{"rivermap":"https://rivermap.org/map/?inf=5025#sKt---9BNqMTe7BOpylV_NMnxvsy"},"image":null,"imageFull":null,"imageAlt":"Ara · Paso de la Chicane","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-ara","draft":true,"blogState":"draft","river":"Ara","section":"Paso de la Chicane","title":"Ara · Paso de la Chicane","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/ara/paso-de-la-chicane/","km":null}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -174,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

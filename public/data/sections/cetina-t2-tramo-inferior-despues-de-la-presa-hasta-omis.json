@@ -52,7 +52,17 @@
       "src": "voda-hr",
       "id": "584",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "voda-hr",
+        "id": "584",
+        "api": false,
+        "name": "Hrvatske vode (Croacia)",
+        "url": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=0&postajaID=584",
+        "label": "Cetina - Pavića most"
+      }
+    ]
   },
   "profileRef": {
     "drop": 42.7,

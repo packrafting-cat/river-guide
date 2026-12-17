@@ -52,7 +52,17 @@
       "src": "saih-tajo",
       "id": null,
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": null,
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php#nav",
+        "label": "AR-42 Jerte en el torno"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO_cwpww4OAsBQK5zVEzhn-hW6gmpV5YlCFgwh2b4996WTxPFDpyWxayKyP4WZP68IvAkcXU05a4pEeFqPh_lvt0KqRpgI2qwDsGkKT9j5NtQVANSnOwv4fbmQfCcQ3_ZczNScBLTHwbF6TkSgS5jLXUg=w1600-h1600-no-gm",

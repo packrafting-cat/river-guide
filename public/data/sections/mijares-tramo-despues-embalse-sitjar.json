@@ -52,7 +52,17 @@
       "src": "saih-jucar",
       "id": "16687",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-jucar",
+        "id": "16687",
+        "api": false,
+        "name": "SAIH Júcar",
+        "url": "https://saih.chj.es/aforos/16687/chart",
+        "label": "EMBALSE DE SICHAR - CAUDAL SALIDA RÍO MIJARES Seleccionar fechas: 18/09/2026 - 19/09/2026"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMdltTjiS2KwJ4y0wOlhh-FBWoIvpzEnjDY392eDXgS542eTlo69YRFYrlQjDhlIt1pnFpVUUr6bMm8adjVgCMN7vI3OsXG4rtZPV76z5NmLhAVNnu-W659BazbajXj6YEx7AwXEBHh8Imp-MOg3nQ6Vw=w1600-h1600-no-gm",

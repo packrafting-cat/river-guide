@@ -49,7 +49,17 @@
       "src": "sepa",
       "id": "133131",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "sepa",
+        "id": "133131",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/133131",
+        "label": "Linne nam Beathach at Victoria Bridge"
+      }
+    ]
   },
   "profileRef": {
     "drop": 67,

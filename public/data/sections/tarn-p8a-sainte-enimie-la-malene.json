@@ -52,7 +52,17 @@
       "src": "riverapp",
       "id": "52a0c9e6e4b03f58295e715a",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "52a0c9e6e4b03f58295e715a",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/fr/station/52a0c9e6e4b03f58295e715a",
+        "label": "Montbrun [Pont de Montbrun]"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPRS9Xx3O-0kugXUPUwbHnJrPGrBUyBg_XvRU4QTzVy4N0jxBQedGfGVmK6KvzWDFyd6SG5a2GV5ibwlXVg4b0rIA5pIZQlYkqE4XSVo4ccK7qKsxn4",

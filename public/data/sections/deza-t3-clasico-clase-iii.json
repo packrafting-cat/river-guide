@@ -52,7 +52,17 @@
       "src": "augas-galicia",
       "id": "30552",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30552",
+        "api": false,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+        "label": "Deza"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPdaZT3zovWIbrzsPpFgoodHPx_rUpOM_Y2Uqmk5Z6OxzdhSecDyK7_httigbhvfNJmyWJxdzSJ02pB1nTgcCnPwdX97AuX4b4QQJvjAUik1idMARvd9cLcU0zxj051iee6f86Vd0MrVNFGB2tUdUXrqw=w1600-h1600-no-gm",

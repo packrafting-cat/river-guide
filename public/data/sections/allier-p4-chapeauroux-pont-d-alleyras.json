@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "K221084301",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "K221084301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
+        "label": "Alleyras [Pont D33]"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

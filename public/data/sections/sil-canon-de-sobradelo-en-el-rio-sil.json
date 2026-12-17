@@ -52,7 +52,17 @@
       "src": "saih-minosil",
       "id": "A030",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A030",
+        "api": false,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",
+        "label": "A030 Sil en O Barco de Valdeorras"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOF8n5UbYi6T3V7qCxlo94EzuK8tjb0_1opXQNurVW2jR3mRedF5TSibGyoNKx2xQr88ZY1tt25Y8xBOlrW10a8oTL7u3dnoLRSgO68dmCS6THgKNl4iPNnKjMhUQE_pFWZZm2RLzJh1GnqDrYz5OAQ8w=w1600-h1600-no-gm",

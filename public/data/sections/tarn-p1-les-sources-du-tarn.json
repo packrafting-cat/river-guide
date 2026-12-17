@@ -49,7 +49,17 @@
       "src": "riverapp",
       "id": "66a366b390f4352e4061b25a",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "66a366b390f4352e4061b25a",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/fr/station/66a366b390f4352e4061b25a",
+        "label": "Pont-de-Montvert [Fontchalettes]"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

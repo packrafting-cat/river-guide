@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "V718401501",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "V718401501",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V718401501",
+        "label": "Estation Russan Gard en Vigicrues"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",

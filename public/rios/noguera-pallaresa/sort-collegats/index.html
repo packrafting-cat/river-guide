@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"><span><small>Mín.</small>10</span><span class="good"><small>Óptimo</small>20-70</span><span><small>Máx.</small>200</span></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            <div class="flow"><span><small>Mín.</small>10</span><span class="good"><small>Óptimo</small>20-70</span><span><small>Máx.</small>200</span></div><p class="note">Rango orientativo de Packrafting.cat.</p>
             
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -150,7 +152,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"noguera-pallaresa-sort-collegats","start":[41.921877,1.18331],"end":[42.27127,1.027899],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":72.1,"grad":6,"top":14,"src":"RiverApp"},"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Noguera Pallaresa · Sort- Collegats","imageCaption":null,"gallery":null,"albums":null,"highlights":"Rápido del Pastís, Congost de Collegats","blog":"https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort","draft":false,"blogState":"published","river":"Noguera Pallaresa","section":"Sort- Collegats","title":"Noguera Pallaresa · Sort- Collegats","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-pallaresa/sort-collegats/","km":22.6}</script>
+  <script type="application/json" id="tramo-data">{"id":"noguera-pallaresa-sort-collegats","start":[41.921877,1.18331],"end":[42.27127,1.027899],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":72.1,"grad":6,"top":14,"src":"RiverApp"},"color":"#e0671f","flow":{"min":"10","good":"20-70","max":"200","units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null},"links":{"rivermap":"https://rivermap.org/map/?inf=5017#mKx---XUCYA1noVrxh4jp7Ey1_HAa"},"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Noguera Pallaresa · Sort- Collegats","imageCaption":null,"gallery":null,"albums":null,"highlights":"Rápido del Pastís, Congost de Collegats","blog":"https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort","draft":false,"blogState":"published","river":"Noguera Pallaresa","section":"Sort- Collegats","title":"Noguera Pallaresa · Sort- Collegats","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-pallaresa/sort-collegats/","km":22.6}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -176,7 +178,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

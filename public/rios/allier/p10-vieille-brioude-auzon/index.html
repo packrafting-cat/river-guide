@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
             <p>Medidor: <a href="https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e" target="_blank" rel="noopener">Vieille-Brioude ↗</a></p>
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -148,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"allier-p10-vieille-brioude-auzon","start":[45.260613,3.40825],"end":[45.385662,3.356459],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":1,"gmax":2,"grade":"I-II","profileRef":null,"color":"#2f9e5b","image":null,"imageFull":null,"imageAlt":"Logo Packrafting.cat — imagen provisional","imageCaption":null,"gallery":null,"albums":null,"highlights":"La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.","blog":null,"draft":false,"blogState":null,"river":"Allier","section":"P10 – Vieille-Brioude – Auzon","title":"Allier · P10 – Vieille-Brioude – Auzon","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/allier/p10-vieille-brioude-auzon/","km":18.87}</script>
+  <script type="application/json" id="tramo-data">{"id":"allier-p10-vieille-brioude-auzon","start":[45.260613,3.40825],"end":[45.385662,3.356459],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":1,"gmax":2,"grade":"I-II","profileRef":null,"color":"#2f9e5b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Vieille-Brioude","gaugeUrl":"https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e","stations":[{"src":"riverapp","id":"52a0ca00e4b03f58295e734e","api":false,"name":"RiverApp","url":"https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e","label":"Vieille-Brioude"}],"station":{"src":"riverapp","id":"52a0ca00e4b03f58295e734e","api":false}},"links":null,"image":null,"imageFull":null,"imageAlt":"Logo Packrafting.cat — imagen provisional","imageCaption":null,"gallery":null,"albums":null,"highlights":"La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.","blog":null,"draft":false,"blogState":null,"river":"Allier","section":"P10 – Vieille-Brioude – Auzon","title":"Allier · P10 – Vieille-Brioude – Auzon","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/allier/p10-vieille-brioude-auzon/","km":18.87}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -174,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

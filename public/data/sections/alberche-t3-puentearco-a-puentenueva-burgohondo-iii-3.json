@@ -52,7 +52,17 @@
       "src": "saih-tajo",
       "id": "AR21",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR21",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+        "label": "Estación AR21 Alberche en Navaluenga"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMFj9giA6Wrb82hv6PWklLQtCz2YBiaO2Rx25Fb-VAQFTZI1dTjdnsrQn07Ox3iT7jaUg2XeS22Wgqjq8ysBdzF7NhEW_PG_uXJPAZct7E80OSRIv2Se56Ck0n5SODMWphMa5NxySWZFW9hn1SDsMIKoA=w1600-h1600-no-gm",

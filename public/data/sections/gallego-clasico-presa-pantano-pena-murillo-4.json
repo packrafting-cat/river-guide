@@ -49,7 +49,17 @@
       "src": "saih-ebro",
       "id": "A059",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A059",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+        "label": "A059 Gállego Santa Eulalia"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMH1vHx5nJ3Ik3Iq5GPTPbdaQM5INeGh39-JquWTptJjoKeSIuohmCWG9d3OJg1JYKkJr4gALJ2phtktgLgyy4f4LN1gEeb-8zsR0tOYTZSOd5juUD6",

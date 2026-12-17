@@ -52,7 +52,17 @@
       "src": "jadran-ba",
       "id": "Mostar",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "jadran-ba",
+        "id": "Mostar",
+        "api": false,
+        "name": "AVP Jadransko more (Bosnia)",
+        "url": "https://avpjm.jadran.ba/vodomjerne_stanice/1/Mostar",
+        "label": "Hidrološka postaja Mostar"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNLpQfdcP4Cz5LFvtzdSdYw8exVJIAeyON4QtAiDESWL_C7EnfU6x5u5yOcuQonCeH9kMMaHik2XMFCeghOU8i2pjh45SDFlIf4BtbXENyzX6WladLg",

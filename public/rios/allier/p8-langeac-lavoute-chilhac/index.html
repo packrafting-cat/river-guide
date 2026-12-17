@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
             <p>Medidor: <a href="https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a" target="_blank" rel="noopener">Langeac ↗</a></p>
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -148,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"allier-p8-langeac-lavoute-chilhac","start":[45.09305,3.50387],"end":[45.14977,3.40482],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":1,"gmax":2,"grade":"I-II","profileRef":{"drop":20,"grad":1.29,"top":null,"src":"RiverApp"},"color":"#2f9e5b","image":null,"imageFull":null,"imageAlt":"Logo Packrafting.cat — imagen provisional","imageCaption":null,"gallery":null,"albums":null,"highlights":"Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.","blog":null,"draft":false,"blogState":null,"river":"Allier","section":"P8 – Langeac – Lavoûte-Chilhac","title":"Allier · P8 – Langeac – Lavoûte-Chilhac","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/allier/p8-langeac-lavoute-chilhac/","km":17.51}</script>
+  <script type="application/json" id="tramo-data">{"id":"allier-p8-langeac-lavoute-chilhac","start":[45.09305,3.50387],"end":[45.14977,3.40482],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":1,"gmax":2,"grade":"I-II","profileRef":{"drop":20,"grad":1.29,"top":null,"src":"RiverApp"},"color":"#2f9e5b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Langeac","gaugeUrl":"https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a","stations":[{"src":"riverapp","id":"52a0ca00e4b03f58295e734a","api":false,"name":"RiverApp","url":"https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a","label":"Langeac"}],"station":{"src":"riverapp","id":"52a0ca00e4b03f58295e734a","api":false}},"links":null,"image":null,"imageFull":null,"imageAlt":"Logo Packrafting.cat — imagen provisional","imageCaption":null,"gallery":null,"albums":null,"highlights":"Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.","blog":null,"draft":false,"blogState":null,"river":"Allier","section":"P8 – Langeac – Lavoûte-Chilhac","title":"Allier · P8 – Langeac – Lavoûte-Chilhac","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/allier/p8-langeac-lavoute-chilhac/","km":17.51}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -174,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

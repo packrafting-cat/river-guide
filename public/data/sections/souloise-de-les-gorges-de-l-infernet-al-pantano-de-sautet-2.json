@@ -52,7 +52,17 @@
       "src": "rivermap",
       "id": "c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
+        "api": false,
+        "name": "Rivermap",
+        "url": "https://visual.rivermap.org/?lang=fr&uuid=c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
+        "label": "Pasarela del Infran"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w1600-h1600-no-gm",

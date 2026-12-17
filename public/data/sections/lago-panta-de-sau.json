@@ -49,7 +49,17 @@
       "src": "embalses",
       "id": "1230",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "embalses",
+        "id": "1230",
+        "api": false,
+        "name": "embalses.net (embalse)",
+        "url": "https://www.embalses.net/pantano-1230-sau.html",
+        "label": "Pantano de Sau"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPG5WuMwO9RHAhDfsMZ6VlSKttm6Ik1n6DE4a8ww22kEcyEKfosJ_920LhT6P5VLAX1V57qrMdgNXM3FIBgx5Mb-JJtJgjk-TzC7BTPuYn6hXhgsNFz",

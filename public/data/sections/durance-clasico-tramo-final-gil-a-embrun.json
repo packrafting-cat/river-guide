@@ -49,7 +49,17 @@
       "src": "hubeau",
       "id": "X031001001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X031001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X031001001",
+        "label": "Station Embrun [La Clapière] (Durance)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 87.8,

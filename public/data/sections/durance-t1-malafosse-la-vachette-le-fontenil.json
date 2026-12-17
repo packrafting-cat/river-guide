@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "X001001002",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X001001002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X001001002",
+        "label": "Station Val-des-Prés (Durance)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 90,

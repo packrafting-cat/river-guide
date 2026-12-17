@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A047",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A047",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella",
+        "label": "Capella"
+      }
+    ]
   },
   "profileRef": {
     "drop": 223,

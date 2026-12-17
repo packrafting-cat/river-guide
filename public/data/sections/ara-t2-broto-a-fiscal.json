@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A383",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A383",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/grafica-senal-A383K17NRIO1-nivel-ara-en-broto-r",
+        "label": "A383 Ara Broto"
+      }
+    ]
   },
   "profileRef": {
     "drop": 208,

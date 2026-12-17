@@ -52,7 +52,17 @@
       "src": "4-paddlers",
       "id": "millau",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "4-paddlers",
+        "id": "millau",
+        "api": false,
+        "name": "4-paddlers",
+        "url": "https://4-paddlers.com/en/flussfuehrer/gewaesser/tarn/pegel/online/millau/",
+        "label": "Millau · Tarn (SCHAPI / Vigicrues)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 22.5,

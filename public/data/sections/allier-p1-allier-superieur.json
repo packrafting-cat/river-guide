@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "K208082001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "K208082001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K208082001",
+        "label": "Naussac [La Valette]"
+      }
+    ]
   },
   "profileRef": {
     "drop": 20,

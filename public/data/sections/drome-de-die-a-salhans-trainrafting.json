@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "V428701202",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "V428701202",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V428701202",
+        "label": "Drome"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w1600-h1600-no-gm",

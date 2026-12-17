@@ -52,7 +52,17 @@
       "src": "arso",
       "id": "H8031",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H8031",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+        "label": "Kršovec"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOjaMgXpOxB0jdKaESZ4931CF1SSAmmNY5p2gV7VZYvrsbI71ttxNARR2Dw1XAcVeETPcaI8JcioPq7i51_dvjVoVuQn78JO-H9PhY4lfimfQzUriDI",

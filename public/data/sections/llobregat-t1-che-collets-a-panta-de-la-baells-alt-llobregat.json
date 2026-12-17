@@ -52,7 +52,17 @@
       "src": "aca",
       "id": null,
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "aca",
+        "id": null,
+        "api": false,
+        "name": "ACA (Catalunya)",
+        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal",
+        "label": "Conques Internet"
+      }
+    ]
   },
   "profileRef": {
     "drop": 59,

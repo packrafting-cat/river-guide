@@ -5,13 +5,13 @@
     "name": "Kršovec",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
     "tramos": [
-      "soca-t0-upper-soca-bunkerji-koritnica-2",
-      "soca-t0-upper-soca-bunkerji-koritnica",
-      "soca-t0-upper-soca-gorge-2",
       "soca-t0-upper-soca-gorge",
-      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
-      "soca-t1-camping-liza-koritnica-sprenica-1",
       "soca-t1-koritnica-t2-soca-to-slap-boka",
+      "soca-t0-upper-soca-gorge-2",
+      "soca-t1-camping-liza-koritnica-sprenica-1",
+      "soca-t0-upper-soca-bunkerji-koritnica",
+      "soca-t0-upper-soca-bunkerji-koritnica-2",
+      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
       "soca-tramo-facil-con-dell-simancas-y-pareja"
     ]
   },
@@ -21,9 +21,9 @@
     "name": "Log Čezsoški",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
     "tramos": [
-      "soca-t2-sprenica-1-tronovo-1-2",
+      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
       "soca-t2-sprenica-1-tronovo-1",
-      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom"
+      "soca-t2-sprenica-1-tronovo-1-2"
     ]
   },
   {
@@ -145,8 +145,8 @@
     "name": "Estació d'Argentière-la-Bessee (Durance)",
     "url": "https://www.vigicrues.gouv.fr/station/X013001001",
     "tramos": [
-      "durance-slalom-l-argentiere-la-bessee",
-      "durance-t4-gorge-de-prelles-prelles-l-argentiere"
+      "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+      "durance-slalom-l-argentiere-la-bessee"
     ]
   },
   {
@@ -157,10 +157,10 @@
     "tramos": [
       "durance-clasico-confluencia-gil-a-embrun",
       "durance-clasico-tramo-final-gil-a-embrun",
-      "durance-slalom-st-clement",
       "durance-t5-l-argentiere-la-roche-de-rame",
       "durance-t6-la-roche-de-rame-saint-crepin",
       "durance-t7-saint-crepin-saint-clement",
+      "durance-slalom-st-clement",
       "durance-t8-saint-clement-le-rabioux",
       "durance-t9-le-rabioux-embrun",
       "guil-t7-vallee-des-masques-guillestre-saint-clement"
@@ -199,11 +199,11 @@
     "name": "Vieussan",
     "url": "https://www.vigicrues.gouv.fr/station/Y255001002",
     "tramos": [
+      "orb-tobogan-de-colombiers-aire-de-reals",
       "orb-t1-colombieres-tarassac",
       "orb-t2-tarassac-ceps",
       "orb-t3-ceps-cessenon",
-      "orb-t4-campo-eslalon-aire-de-reals",
-      "orb-tobogan-de-colombiers-aire-de-reals"
+      "orb-t4-campo-eslalon-aire-de-reals"
     ]
   },
   {
@@ -268,40 +268,40 @@
     "name": "Lees Ferry",
     "url": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
     "tramos": [
-      "colorado-integral-grand-canyon-2",
-      "colorado-integral-grand-canyon",
-      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
       "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
-      "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
-      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
-      "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
-      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
-      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
-      "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
-      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
-      "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
-      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
-      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
-      "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
-      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
-      "colorado-t16-223-mile-camp-a-diamond-creek",
-      "colorado-t16-232-mile-camp-a-diamond-creek",
-      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
       "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
-      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
       "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
-      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
       "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
-      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
       "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
-      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
       "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
       "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
-      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
       "colorado-t8-boucher-camp-a-bass-camp",
+      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+      "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+      "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+      "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+      "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+      "colorado-t16-232-mile-camp-a-diamond-creek",
+      "colorado-integral-grand-canyon",
+      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
       "colorado-t8-crystal-camp-a-bass-camp",
       "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
-      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp"
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+      "colorado-t16-223-mile-camp-a-diamond-creek",
+      "colorado-integral-grand-canyon-2"
     ]
   }
 ]

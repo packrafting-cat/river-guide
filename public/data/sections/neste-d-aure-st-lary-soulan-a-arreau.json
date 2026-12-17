@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "O014402001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "O014402001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O014402001",
+        "label": "VigiCrues - Station Arreau-Aure (Neste)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 112,

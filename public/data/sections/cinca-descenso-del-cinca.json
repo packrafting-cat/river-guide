@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A017",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A017",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
+        "label": "Fraga"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN7k0J1na2GgSLoML78TH3VZNskfpwwXHxubYdzDe5HDQeYk8kZPsTGh2gYTdyUBgNBpcWSh4iJyWcvLuGYBy9PnNHpMCgowPymw80slSQ7ctOxFliE",

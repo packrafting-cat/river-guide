@@ -52,7 +52,17 @@
       "src": "meteo-me",
       "id": "10PERN10",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "meteo-me",
+        "id": "10PERN10",
+        "api": false,
+        "name": "Meteo Montenegro",
+        "url": "https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&d=14d&name=Pernica+Mora%C4%8Da",
+        "label": "Pernica Moraca"
+      }
+    ]
   },
   "profileRef": {
     "drop": 395,

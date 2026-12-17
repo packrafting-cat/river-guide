@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -96,9 +97,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
             <p>Medidor: <a href="https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal" target="_blank" rel="noopener">Conques Internet ↗</a></p>
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -148,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"llobregat-t2-sector-pont-de-pedret","start":[42.117046,1.880708],"end":[42.084944,1.878746],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Llobregat · T2 Sector Pont de Pedret","imageCaption":null,"gallery":null,"albums":null,"highlights":"Algún paso infranqueable y puente sifón que hay que portear","blog":"https://blog.packrafting.cat/packraft-riu-llobregat","draft":true,"blogState":"draft","river":"Llobregat","section":"T2 Sector Pont de Pedret","title":"Llobregat · T2 Sector Pont de Pedret","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/llobregat/t2-sector-pont-de-pedret/","km":5}</script>
+  <script type="application/json" id="tramo-data">{"id":"llobregat-t2-sector-pont-de-pedret","start":[42.117046,1.880708],"end":[42.084944,1.878746],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Conques Internet","gaugeUrl":"https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal","stations":[{"src":"aca","id":null,"api":false,"name":"ACA (Catalunya)","url":"https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal","label":"Conques Internet"}],"station":{"src":"aca","id":null,"api":false}},"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Llobregat · T2 Sector Pont de Pedret","imageCaption":null,"gallery":null,"albums":null,"highlights":"Algún paso infranqueable y puente sifón que hay que portear","blog":"https://blog.packrafting.cat/packraft-riu-llobregat","draft":true,"blogState":"draft","river":"Llobregat","section":"T2 Sector Pont de Pedret","title":"Llobregat · T2 Sector Pont de Pedret","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/llobregat/t2-sector-pont-de-pedret/","km":5}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -174,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

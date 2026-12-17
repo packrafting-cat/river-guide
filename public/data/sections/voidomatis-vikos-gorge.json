@@ -52,7 +52,17 @@
       "src": "hcmr",
       "id": "kleidon",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "kleidon",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/kleidon/realtime/",
+        "label": "Kleidonia Station - Voidomatis River"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",

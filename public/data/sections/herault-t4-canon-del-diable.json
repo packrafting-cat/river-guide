@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "Y214001002",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "Y214001002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y214001002",
+        "label": "Gignac"
+      }
+    ]
   },
   "profileRef": {
     "drop": 14,

@@ -49,7 +49,17 @@
       "src": "saih-ebro",
       "id": "E051",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "E051",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
+        "label": "Cañelles"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPoWB2pJfOLHARnRQXy8vYPv3xv2z0ROeI9ZD6I-5Ox2_7uowMyoodR_UlxLUcThsCmkj9abccXDbmfmUDdt9mOXM8UxugpIvb-P1dE0GGHFfmYwB0Q",

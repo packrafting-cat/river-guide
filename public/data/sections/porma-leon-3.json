@@ -52,7 +52,17 @@
       "src": "saih-duero",
       "id": "EA011",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-duero",
+        "id": "EA011",
+        "api": false,
+        "name": "SAIH Duero",
+        "url": "https://www.saihduero.es/risr/EA011",
+        "label": "Porma en la salida embalse de Porma"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOIIx-ckR5cfL6jIt4XW1km1vqSEv0Y3qAhqB91CMvrK-QLD-iQR5sDX8aP2U6oYoK-F6RspOij9bonRR_Ct-rGb2SZIdDhPEvX1eiIR2Mjcnb_FZ1h",

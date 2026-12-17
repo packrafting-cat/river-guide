@@ -52,7 +52,17 @@
       "src": "riverapp",
       "id": "64904a99b122625fe12a8b48",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "64904a99b122625fe12a8b48",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/64904a99b122625fe12a8b48",
+        "label": "Seuil de St Georges - Axat"
+      }
+    ]
   },
   "profileRef": {
     "drop": 18,

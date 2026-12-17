@@ -52,7 +52,17 @@
       "src": "augas-galicia",
       "id": null,
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": null,
+        "api": false,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/consultar.action",
+        "label": "Ulla Teo"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ=w1600-h1600-no-gm",

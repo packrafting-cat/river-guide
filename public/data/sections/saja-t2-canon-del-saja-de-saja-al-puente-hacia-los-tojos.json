@@ -52,7 +52,17 @@
       "src": "saih-cantabrico",
       "id": null,
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": null,
+        "api": false,
+        "name": "SAIH Cantábrico",
+        "url": "https://visor.saichcantabrico.es/",
+        "label": "1247 Fresneda"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOvnbJBD6-IkNWeGyZwHBHlF8Yvtb1UBt4ucQHfl4xy8xwA-g8CT0V9R8aHJlQa6WgQIgeN1EhyRbVqjM_TEqh84EO74g4m2lAktFJqWI3xpDwruhhA",

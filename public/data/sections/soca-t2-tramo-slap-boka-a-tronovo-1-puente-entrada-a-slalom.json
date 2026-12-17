@@ -52,7 +52,17 @@
       "src": "arso",
       "id": "H8060",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H8060",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+        "label": "Log Čezsoški"
+      }
+    ]
   },
   "profileRef": {
     "drop": null,

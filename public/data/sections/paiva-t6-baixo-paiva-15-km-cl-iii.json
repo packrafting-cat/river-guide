@@ -63,10 +63,5 @@
   "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/",
   "profile": null,
   "split": null,
-  "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
-    "basis": "distancia y dificultad"
-  }
+  "durationEst": null
 }

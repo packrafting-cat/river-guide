@@ -52,7 +52,17 @@
       "src": "sepa",
       "id": "14935",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "sepa",
+        "id": "14935",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14935",
+        "label": "Tay at Pitnacree"
+      }
+    ]
   },
   "profileRef": {
     "drop": 11.5,

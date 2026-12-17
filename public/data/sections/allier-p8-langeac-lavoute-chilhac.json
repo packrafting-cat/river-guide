@@ -52,7 +52,17 @@
       "src": "riverapp",
       "id": "52a0ca00e4b03f58295e734a",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "52a0ca00e4b03f58295e734a",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+        "label": "Langeac"
+      }
+    ]
   },
   "profileRef": {
     "drop": 20,

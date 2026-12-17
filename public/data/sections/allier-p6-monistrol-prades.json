@@ -52,7 +52,17 @@
       "src": "riverapp",
       "id": "52a0c9ffe4b03f58295e7342",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "52a0c9ffe4b03f58295e7342",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
+        "label": "Prades [Pont amont Seuges]"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

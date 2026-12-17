@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,7 +76,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -96,7 +97,11 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
+            
+            <div data-flow-live></div>
+          </section>
 
         </div>
         <aside class="tr-side">
@@ -150,7 +155,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"tamare-scouting-afluente-del-rio-cemit","start":[42.481679,19.584424],"end":[42.463844,19.561272],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":null,"color":"#e0671f","image":"https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","imageAlt":"Tamare · Scouting. Afluente del río Cemit","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","https://lh3.googleusercontent.com/pw/AP1GczP5VbglUoWErlBeIhhXOwW5i_omtho1kGkp_rNBJ9i9U6jDfOx3u4NsYwou5xK5-_I03H4YCgi3NINDyauPgNQr4eTMaG9WopLL3JQ-P0vq5rP3RWIk","https://lh3.googleusercontent.com/pw/AP1GczMEEzxGvJLOOkJCOUbop20MPfOMWuTscY8A7hfOQ-Zf-5M7LHz1qOmwC33SB9I2mLyWF1wyHbSrGzFoF5fXOY47rprSZKZEhcP15kCeKSMUkXRrXN72","https://lh3.googleusercontent.com/pw/AP1GczNP5XroBHstvViOWOTfNP2TOvjo75OfH5ixpEq43qi0BenvjKnOopCAd1FHCZxzLKPLHNgxAH-1uq8y7yDm57Ob5APNojc5IsKNQV8m5RrDsgxy7Emb","https://lh3.googleusercontent.com/pw/AP1GczMx9K8JZSYYHxOJ9T1qpl3mKffEWHsb5pGTWSG_fZViRCZ9WRVKgz3wwXxSvZGL6ojdoO2X9cmcwDqTJbZcEiJvVSaW-WcmMPUWeNupw48d8o2joNs4","https://lh3.googleusercontent.com/pw/AP1GczPyktCeI3Vcp9izlfSktH60EuSvv0W0nDURNl5dtOuZbMMlyrBu6jM4iCM0-qGSbfarZfvLlovA0WYe4PrGlh6P3MDNc3WPENAii1nBr8Ntt1whIgGe","https://lh3.googleusercontent.com/pw/AP1GczNby0QP8ymlnShB458x_vB5y99VfpYHY4zs_jAEFDu99AMvGE9JavetpWFXfxZ-Pt8EX_sw2pguuwnbd_OqeENhKCr9-yIEDIywTP3h3Mhr0KtyRcgJ","https://lh3.googleusercontent.com/pw/AP1GczPqeIsadaMrdTGFLGj_CMep0T4jE3Otzeq0yChbZGPRpRcLfYkIlY9Bi6kZWpACeOCi1tjTfnYjhszAB9MVAVZXYj_Tm0gpjHOWx0D46bHAasL9qGCl","https://lh3.googleusercontent.com/pw/AP1GczOmjJQgmCyQYrpLqB_grO4OJ6mXWGCgTJN7T2sHVpMiC8fN9Of7c2WJ6FM5efsanlEo5MMHPi3ZzO7bDl-C5UJNd8f2Cfq94amjWztmi9uMDs-t7SC7","https://lh3.googleusercontent.com/pw/AP1GczOEcvmdaQnkHkE31f7JIZ2Jk7L1TQt9dB5yCZyTQnP0Md2L41a4q0JGZEnDeGQZpEMZO12Tx7mbRreuAB8bZuLiiJPo2fQj-_TUowQkwAHRXvcVmXD7","https://lh3.googleusercontent.com/pw/AP1GczOFpPNZxRb74LpFmSL07dWcUOImyLvOGV7xeLJf3ygV4vRnFQtxDwrhG9ZjQ9IDJtsPMuWdxD9ntiTDWcHtdktjmGcdOXdRgvbPP_Qyc94-sO5esPpP","https://lh3.googleusercontent.com/pw/AP1GczNVhLEXHU-ilvXtMT4nLfbwD-S91GtWZwZZ-q6rE1m5_93sXwR5htxYTUbQb0O8vX_bUT38g2H092qjphnlR7w73CUu9UM9q7SLDStOoJ400BIxQYUe","https://lh3.googleusercontent.com/pw/AP1GczP9oYNLo941GUnHT1n2lATvmQR6EKDidI8bkNxt8dOcasXq35QFAz_skVzcCnAjthKUvvjoSVsJpyPPUkqlRV7xPeomxXQyZ2urpeP0NXzSGC3nkR89"],"albums":["https://photos.app.goo.gl/ofZHp9uwkGyFRseB9"],"highlights":null,"blog":"https://blog.packrafting.cat/packrafting-cemit-river-y-tamare-albania-montenegro","draft":true,"blogState":"draft","river":"Tamare","section":"Scouting. Afluente del río Cemit","title":"Tamare · Scouting. Afluente del río Cemit","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/tamare/scouting-afluente-del-rio-cemit/","km":4.16}</script>
+  <script type="application/json" id="tramo-data">{"id":"tamare-scouting-afluente-del-rio-cemit","start":[42.481679,19.584424],"end":[42.463844,19.561272],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":null,"color":"#e0671f","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null},"links":{"rivermap":"https://rivermap.org/map/?inf=1132#qKz---XEnHRq1WEgCUYk4_NMmxURi"},"image":"https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","imageAlt":"Tamare · Scouting. Afluente del río Cemit","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO","https://lh3.googleusercontent.com/pw/AP1GczP5VbglUoWErlBeIhhXOwW5i_omtho1kGkp_rNBJ9i9U6jDfOx3u4NsYwou5xK5-_I03H4YCgi3NINDyauPgNQr4eTMaG9WopLL3JQ-P0vq5rP3RWIk","https://lh3.googleusercontent.com/pw/AP1GczMEEzxGvJLOOkJCOUbop20MPfOMWuTscY8A7hfOQ-Zf-5M7LHz1qOmwC33SB9I2mLyWF1wyHbSrGzFoF5fXOY47rprSZKZEhcP15kCeKSMUkXRrXN72","https://lh3.googleusercontent.com/pw/AP1GczNP5XroBHstvViOWOTfNP2TOvjo75OfH5ixpEq43qi0BenvjKnOopCAd1FHCZxzLKPLHNgxAH-1uq8y7yDm57Ob5APNojc5IsKNQV8m5RrDsgxy7Emb","https://lh3.googleusercontent.com/pw/AP1GczMx9K8JZSYYHxOJ9T1qpl3mKffEWHsb5pGTWSG_fZViRCZ9WRVKgz3wwXxSvZGL6ojdoO2X9cmcwDqTJbZcEiJvVSaW-WcmMPUWeNupw48d8o2joNs4","https://lh3.googleusercontent.com/pw/AP1GczPyktCeI3Vcp9izlfSktH60EuSvv0W0nDURNl5dtOuZbMMlyrBu6jM4iCM0-qGSbfarZfvLlovA0WYe4PrGlh6P3MDNc3WPENAii1nBr8Ntt1whIgGe","https://lh3.googleusercontent.com/pw/AP1GczNby0QP8ymlnShB458x_vB5y99VfpYHY4zs_jAEFDu99AMvGE9JavetpWFXfxZ-Pt8EX_sw2pguuwnbd_OqeENhKCr9-yIEDIywTP3h3Mhr0KtyRcgJ","https://lh3.googleusercontent.com/pw/AP1GczPqeIsadaMrdTGFLGj_CMep0T4jE3Otzeq0yChbZGPRpRcLfYkIlY9Bi6kZWpACeOCi1tjTfnYjhszAB9MVAVZXYj_Tm0gpjHOWx0D46bHAasL9qGCl","https://lh3.googleusercontent.com/pw/AP1GczOmjJQgmCyQYrpLqB_grO4OJ6mXWGCgTJN7T2sHVpMiC8fN9Of7c2WJ6FM5efsanlEo5MMHPi3ZzO7bDl-C5UJNd8f2Cfq94amjWztmi9uMDs-t7SC7","https://lh3.googleusercontent.com/pw/AP1GczOEcvmdaQnkHkE31f7JIZ2Jk7L1TQt9dB5yCZyTQnP0Md2L41a4q0JGZEnDeGQZpEMZO12Tx7mbRreuAB8bZuLiiJPo2fQj-_TUowQkwAHRXvcVmXD7","https://lh3.googleusercontent.com/pw/AP1GczOFpPNZxRb74LpFmSL07dWcUOImyLvOGV7xeLJf3ygV4vRnFQtxDwrhG9ZjQ9IDJtsPMuWdxD9ntiTDWcHtdktjmGcdOXdRgvbPP_Qyc94-sO5esPpP","https://lh3.googleusercontent.com/pw/AP1GczNVhLEXHU-ilvXtMT4nLfbwD-S91GtWZwZZ-q6rE1m5_93sXwR5htxYTUbQb0O8vX_bUT38g2H092qjphnlR7w73CUu9UM9q7SLDStOoJ400BIxQYUe","https://lh3.googleusercontent.com/pw/AP1GczP9oYNLo941GUnHT1n2lATvmQR6EKDidI8bkNxt8dOcasXq35QFAz_skVzcCnAjthKUvvjoSVsJpyPPUkqlRV7xPeomxXQyZ2urpeP0NXzSGC3nkR89"],"albums":["https://photos.app.goo.gl/ofZHp9uwkGyFRseB9"],"highlights":null,"blog":"https://blog.packrafting.cat/packrafting-cemit-river-y-tamare-albania-montenegro","draft":true,"blogState":"draft","river":"Tamare","section":"Scouting. Afluente del río Cemit","title":"Tamare · Scouting. Afluente del río Cemit","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/tamare/scouting-afluente-del-rio-cemit/","km":4.16}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -176,7 +181,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
   <meta name="robots" content="noindex">
 </head>
 <body class="page-guide page-tramo">
@@ -97,9 +98,10 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal orientativo</h2>
-            <div class="flow"></div>
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
             <p>Medidor: <a href="https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella" target="_blank" rel="noopener">Capella ↗</a></p>
+            <div data-flow-live></div>
           </section>
 
         </div>
@@ -149,7 +151,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"isabena-extension-del-tramo-bajo-capella-graus","start":[42.202749,0.422981],"end":[42.186794,0.337727],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Isábena · Extensión del tramo bajo. Capella - Graus","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-isabena","draft":true,"blogState":"draft","river":"Isábena","section":"Extensión del tramo bajo. Capella - Graus","title":"Isábena · Extensión del tramo bajo. Capella - Graus","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/isabena/extension-del-tramo-bajo-capella-graus/","km":8.16}</script>
+  <script type="application/json" id="tramo-data">{"id":"isabena-extension-del-tramo-bajo-capella-graus","start":[42.202749,0.422981],"end":[42.186794,0.337727],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Capella","gaugeUrl":"https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella","stations":[{"src":"saih-ebro","id":"A047","api":false,"name":"SAIH Ebro","url":"https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella","label":"Capella"}],"station":{"src":"saih-ebro","id":"A047","api":false}},"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Isábena · Extensión del tramo bajo. Capella - Graus","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-isabena","draft":true,"blogState":"draft","river":"Isábena","section":"Extensión del tramo bajo. Capella - Graus","title":"Isábena · Extensión del tramo bajo. Capella - Graus","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/isabena/extension-del-tramo-bajo-capella-graus/","km":8.16}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -175,7 +177,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

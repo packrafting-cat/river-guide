@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "Y023401001",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "Y023401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y023401001Estaci%C3%B3%20de%20Pas-du-Loup%20(Tecnologia)",
+        "label": "Estació de Pas-du-Loup (Tech)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 140.3,

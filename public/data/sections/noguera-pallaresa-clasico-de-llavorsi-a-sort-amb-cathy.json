@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A252",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A252",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+        "label": "A252 Escaló"
+      }
+    ]
   },
   "profileRef": {
     "drop": 107,

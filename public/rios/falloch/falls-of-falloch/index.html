@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,7 +76,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -96,7 +97,11 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          
+          <section id="caudal" class="tr-block"><h2>Caudal</h2>
+            
+            
+            <div data-flow-live></div>
+          </section>
 
         </div>
         <aside class="tr-side">
@@ -145,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"falloch-falls-of-falloch","start":[56.350518,-4.691346],"end":[56.342531,-4.718179],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":5,"gmax":5,"grade":"V","profileRef":null,"color":"#1b1b1b","image":"https://lh3.googleusercontent.com/pw/AP1GczNrufOztntdeg9wGbfSrbOVHW_Cbj6R6aFDx8DOwYqNL2sa_Z6xtFCmgGBg8pXM8PDofPJLVKhlZuKBe1I11Q9_wk7VwxbE_GrH8g01A3OzQ_6V6woxBBDdN9VXVWxkg7YoihKQuyrSpk6n4-WsfxMr7w=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczNrufOztntdeg9wGbfSrbOVHW_Cbj6R6aFDx8DOwYqNL2sa_Z6xtFCmgGBg8pXM8PDofPJLVKhlZuKBe1I11Q9_wk7VwxbE_GrH8g01A3OzQ_6V6woxBBDdN9VXVWxkg7YoihKQuyrSpk6n4-WsfxMr7w=w2400-h2400-no-gm","imageAlt":"Falloch · Falls of Falloch","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczM87VaSBG1Q1jUGAOcaTum6lC-38r1UjJdobhK8pVjIvUBRLABfH9x73MzRzBzgBdoeiEMf4-YUclVzug4KQtaFvpSPoRgV2uRjNsHIXzGc3OneqMy3","https://lh3.googleusercontent.com/pw/AP1GczNiCm3ZJdjeSDcUHvD50sxlb6u5rQ5dp94Y0rC33nRQxVrpCd9FADRjAuT9exKwT_ZuExi3XNIDnCEKAjIviuUkWGXvOPjLdM8YKLsQYAKjx4u9auDM","https://lh3.googleusercontent.com/pw/AP1GczMeMf_CcKnVxI4N2CboJhxRDq3ee2sDA4yDbrbY-o8j-NAugb0GF0quQisT_ovXZVu-ydnRH1ZYr6UCOX4xkfcRYhoE8hX-CjxZcl2Qu5oo0R-JDs2y","https://lh3.googleusercontent.com/pw/AP1GczNWYpsFMzXqF8966SC4NmvqkJvM-bwtMisK3PTMfGL7EntMT_9qGWbEP0iLgmGZRCoBmlAKUWzYTaBdlLi2rhpNSIEXxgo2LPadx2X6Duk0D29r32Ug","https://lh3.googleusercontent.com/pw/AP1GczN0l7fj0alYAOXpYo5Uz5f5YBOfgNPG7kZN-77MVN84JpMRjv1-WlmkJJO-ZZGQPWYKhD4M4Fc-9aJnk7FnQEu4Ti9qnDuKsSLzwQ35_er7htTxWxqM"],"albums":["https://photos.app.goo.gl/Lrd1kwjntmCr6y4x5"],"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-falloch","draft":true,"blogState":"draft","river":"Falloch","section":"Falls of Falloch","title":"Falloch · Falls of Falloch","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/falloch/falls-of-falloch/","km":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"falloch-falls-of-falloch","start":[56.350518,-4.691346],"end":[56.342531,-4.718179],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":5,"gmax":5,"grade":"V","profileRef":null,"color":"#1b1b1b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null},"links":{"rivermap":"https://rivermap.org/map/?inf=4828#sKE---9BLUgUT5DGxr9UoI-FmDT2eG"},"image":"https://lh3.googleusercontent.com/pw/AP1GczNrufOztntdeg9wGbfSrbOVHW_Cbj6R6aFDx8DOwYqNL2sa_Z6xtFCmgGBg8pXM8PDofPJLVKhlZuKBe1I11Q9_wk7VwxbE_GrH8g01A3OzQ_6V6woxBBDdN9VXVWxkg7YoihKQuyrSpk6n4-WsfxMr7w=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczNrufOztntdeg9wGbfSrbOVHW_Cbj6R6aFDx8DOwYqNL2sa_Z6xtFCmgGBg8pXM8PDofPJLVKhlZuKBe1I11Q9_wk7VwxbE_GrH8g01A3OzQ_6V6woxBBDdN9VXVWxkg7YoihKQuyrSpk6n4-WsfxMr7w=w2400-h2400-no-gm","imageAlt":"Falloch · Falls of Falloch","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczM87VaSBG1Q1jUGAOcaTum6lC-38r1UjJdobhK8pVjIvUBRLABfH9x73MzRzBzgBdoeiEMf4-YUclVzug4KQtaFvpSPoRgV2uRjNsHIXzGc3OneqMy3","https://lh3.googleusercontent.com/pw/AP1GczNiCm3ZJdjeSDcUHvD50sxlb6u5rQ5dp94Y0rC33nRQxVrpCd9FADRjAuT9exKwT_ZuExi3XNIDnCEKAjIviuUkWGXvOPjLdM8YKLsQYAKjx4u9auDM","https://lh3.googleusercontent.com/pw/AP1GczMeMf_CcKnVxI4N2CboJhxRDq3ee2sDA4yDbrbY-o8j-NAugb0GF0quQisT_ovXZVu-ydnRH1ZYr6UCOX4xkfcRYhoE8hX-CjxZcl2Qu5oo0R-JDs2y","https://lh3.googleusercontent.com/pw/AP1GczNWYpsFMzXqF8966SC4NmvqkJvM-bwtMisK3PTMfGL7EntMT_9qGWbEP0iLgmGZRCoBmlAKUWzYTaBdlLi2rhpNSIEXxgo2LPadx2X6Duk0D29r32Ug","https://lh3.googleusercontent.com/pw/AP1GczN0l7fj0alYAOXpYo5Uz5f5YBOfgNPG7kZN-77MVN84JpMRjv1-WlmkJJO-ZZGQPWYKhD4M4Fc-9aJnk7FnQEu4Ti9qnDuKsSLzwQ35_er7htTxWxqM"],"albums":["https://photos.app.goo.gl/Lrd1kwjntmCr6y4x5"],"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-falloch","draft":true,"blogState":"draft","river":"Falloch","section":"Falls of Falloch","title":"Falloch · Falls of Falloch","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/falloch/falls-of-falloch/","km":null}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -171,7 +176,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=8"></script>
+  <script type="module" src="/js/tramo.js?v=9"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=1"></script>
 </body>

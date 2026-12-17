@@ -52,7 +52,17 @@
       "src": "queyraft",
       "id": "guil",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "queyraft",
+        "id": "guil",
+        "api": false,
+        "name": "Queyraft (nivel del Guil)",
+        "url": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+        "label": "Quey'raft"
+      }
+    ]
   },
   "profileRef": {
     "drop": 80,

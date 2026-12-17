@@ -52,7 +52,17 @@
       "src": "saih-ebro",
       "id": "A381",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A381",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A381-esera-congosto-olvena",
+        "label": "A381 Esera Congosto Olvena"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMXTEglLhu7NM2GundOAAHIX8QgKwdDtbZ8QtWZpKpeg0ldPjXwxtPwEInZ58aq9jRtaIrzUeioEKTCEBp0lVa77B-QgV9XYZDki2bu0cd3sKsJ2C6Y",

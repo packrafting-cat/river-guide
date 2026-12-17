@@ -52,7 +52,17 @@
       "src": "adafruit",
       "id": "idrometro-lima",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "adafruit",
+        "id": "idrometro-lima",
+        "api": false,
+        "name": "Adafruit IO (medidor particular)",
+        "url": "https://io.adafruit.com/sebi1967/dashboards/idrometro-lima",
+        "label": "Casabasciana"
+      }
+    ]
   },
   "profileRef": {
     "drop": 85,

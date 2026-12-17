@@ -52,7 +52,17 @@
       "src": "hubeau",
       "id": "V012000202",
       "api": true
-    }
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "V012000202",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V012000202",
+        "label": "Station Samoëns [DREAL] (Giffre)"
+      }
+    ]
   },
   "profileRef": {
     "drop": 72,

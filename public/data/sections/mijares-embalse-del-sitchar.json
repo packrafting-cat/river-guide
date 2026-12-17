@@ -49,7 +49,17 @@
       "src": "embalses",
       "id": "661",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "embalses",
+        "id": "661",
+        "api": false,
+        "name": "embalses.net (embalse)",
+        "url": "https://www.embalses.net/pantano-661-sichar.html",
+        "label": "Nivel agua embalse del Sitjar"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6ttvyQ7od2bTBTHZJmJHl8x8LDBCEhLldl8rFjdPcr4GBcbIRoWC1D6cVEz38Eyh3Ll5Q3vIvejTnSwrCJxEseG8AGfFjNRjUvaI7VLe46uixhsKv",

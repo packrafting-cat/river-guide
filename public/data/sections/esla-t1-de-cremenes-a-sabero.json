@@ -52,7 +52,17 @@
       "src": "saih-duero",
       "id": "EA102",
       "api": false
-    }
+    },
+    "stations": [
+      {
+        "src": "saih-duero",
+        "id": "EA102",
+        "api": false,
+        "name": "SAIH Duero",
+        "url": "https://www.saihduero.es/risr/EA102",
+        "label": "EA102. Caudal en Esla en Las Salas"
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPy-zJGoalKMk9jk4YJYueIn0iz3Di7_odvyCZAZ0cNYLkky1pqATTWbKYHz-qQCDEKDnM__V9-mqQ-KDJS30hiRDIGwg7BWZBueh9_aaCwsVdt4797PHqMaZOqCt15ry141d88M7PCpd7uMjgIkh8jZw=w1600-h1600-no-gm",
