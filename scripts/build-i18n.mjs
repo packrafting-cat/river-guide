@@ -1,4 +1,4 @@
-// Junta i18n/ui.mjs, i18n/places.mjs e i18n/content/*.mjs en public/i18n/<idioma>.json.
+// Junta i18n/ui.mjs, i18n/places.mjs, i18n/content/*.mjs y data-cache/translations.json (DeepL) en public/i18n/<idioma>.json.
 // Contenido: i18n/content-src.json (id → texto en castellano de la hoja) + traducciones por id.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,6 +14,10 @@ const src = JSON.parse(await readFile(path.join(root, 'i18n/content-src.json'), 
 const content = {};
 for (const f of (await readdir(path.join(root, 'i18n/content'))).filter((x) => x.endsWith('.mjs')).sort()) Object.assign(content, await load(`i18n/content/${f}`));
 
+// Traducciones automáticas (scripts/translate-auto.mjs, DeepL): solo para textos sin traducción a mano.
+let auto = {};
+try { auto = JSON.parse(await readFile(path.join(root, 'data-cache/translations.json'), 'utf8')); } catch { /* sin caché */ }
+
 await mkdir(path.join(root, 'public/i18n'), { recursive: true });
 for (const [i, lang] of LANGS.entries()) {
   const d = {};
@@ -22,6 +26,11 @@ for (const [i, lang] of LANGS.entries()) {
     const es = src[id];
     if (es && tr[i] && tr[i] !== es) d[es.replace(/\s+/g, ' ').trim()] = tr[i];
   }
+  let nAuto = 0;
+  for (const t of Object.values(auto)) {
+    const es = String(t.es || '').replace(/\s+/g, ' ').trim();
+    if (es && t[lang] && t[lang] !== es && !(es in d)) { d[es] = t[lang]; nAuto++; }
+  }
   await writeFile(path.join(root, `public/i18n/${lang}.json`), JSON.stringify(d));
-  console.log(lang, Object.keys(d).length, 'textos');
+  console.log(lang, Object.keys(d).length, 'textos', `(${nAuto} automáticos)`);
 }

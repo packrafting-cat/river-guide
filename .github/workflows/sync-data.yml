@@ -64,12 +64,18 @@ jobs:
           ANNOUNCE_FILE: ${{ runner.temp }}/announce.json
         run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
 
+      - name: Traducir textos nuevos (DeepL)
+        continue-on-error: true
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: node scripts/translate-auto.mjs && node scripts/build-i18n.mjs
+
       - name: Commit si hay cambios
         run: |
-          if [ -n "$(git status --porcelain public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/feed.xml public/sitemap.xml data-cache)" ]; then
+          if [ -n "$(git status --porcelain public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/feed.xml public/sitemap.xml data-cache
+            git add public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache
             CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
             TRACKS=$(git diff --cached --name-only -- public/data/tracks | wc -l)
             git commit -m "data: sincronización con la hoja (${CHANGED} fichas, ${TRACKS} trazados)"

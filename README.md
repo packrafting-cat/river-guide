@@ -46,6 +46,14 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Prueba**: [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml) con «Enviar un aviso de prueba».
 - **Configuración (una vez)**: en Cloudflare crea una base de datos D1 (p. ej. `river-guide-push`) y añádela al proyecto de Pages en *Settings → Bindings → D1 database* con el nombre `DB` (Production y Preview). Opcional: variable de repositorio `PUSH_BASE` con el dominio definitivo (por defecto `https://kayak-whitewater-river-guide.packrafting.cat`).
 
+## Traducción automática de los textos de la hoja (DeepL)
+
+`scripts/translate-auto.mjs` (en la Action, después de la sincronización) traduce al inglés, catalán, francés e italiano los textos de la hoja que no tienen traducción a mano en `i18n/content/`: descripción, rápidos y peligros, pie y texto alternativo de la foto, y nombre y descripción de las expediciones. Cada texto se traduce **una sola vez**: la caché `data-cache/translations.json` guarda las traducciones por huella del texto en castellano, y en cada sincronización solo se envían los nuevos o modificados. Después `scripts/build-i18n.mjs` los junta en `public/i18n/<idioma>.json`; las traducciones a mano mandan.
+
+- Clave: secreto de repositorio `DEEPL_API_KEY` (plan DeepL API Free, 500.000 caracteres al mes; las claves Free acaban en `:fx`). Sin clave no se traduce nada y esos textos salen en castellano.
+- Para corregir una traducción automática: añadir la buena en `i18n/content/` (manda sobre la caché).
+- Prueba sin gastar: `node scripts/translate-auto.mjs --dry`.
+
 ## Estadísticas de visitas (/admin/estadisticas/)
 
 - **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, filtra por el dominio).
