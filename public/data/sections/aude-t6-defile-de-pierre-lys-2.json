@@ -47,7 +47,12 @@
     "min": "4",
     "good": "6",
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "64904a99b122625fe12a8b48",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczORBMkpLPv-cYcuwK-9y4dQpGqtoO7XVpvqQBpY75j6FIDvW9vQKOVqpssfbC-ahQmI2wH7VSdjGYmrmob2vxhfzU4--_J5Iqpx5uUEoWhuliVKzSk9",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczORBMkpLPv-cYcuwK-9y4dQpGqtoO7XVpvqQBpY75j6FIDvW9vQKOVqpssfbC-ahQmI2wH7VSdjGYmrmob2vxhfzU4--_J5Iqpx5uUEoWhuliVKzSk9",
@@ -141,6 +146,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1QC2kW_3AR9lY6lD-kylQfZkUuj20Hyc",
     "rivermap": "https://rivermap.org/map/?inf=5201#sKA---9BOOMTgVQMwW58p-tZhp8BO",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:854",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:854",
     "photos": "https://photos.app.goo.gl/tTB4Usvppca58gKA8",
     "photos2": "https://photos.app.goo.gl/zjqnAjE5gr1fPCuA8",
     "gpx": "https://drive.google.com/uc?export=download&id=1I2FDLjZ9DZ-WuE_wlq5h3-DU2FwWK_u6",

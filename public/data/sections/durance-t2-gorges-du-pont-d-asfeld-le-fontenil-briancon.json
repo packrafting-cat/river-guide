@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "X001001002",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMM5AliGuMhBxTOZItwUVVBZUkO4ZHwHkhQLoKVsVZMPbSm8vxAijKGn-yYA9qJlqKO39f2heYfaagTP7QowkZR3UaPTH7gU_yo_6uN1NLMWteuJEiV3mLEhLDH9_4hawUtoPbhHbyXLQfyySENvlWPDw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMM5AliGuMhBxTOZItwUVVBZUkO4ZHwHkhQLoKVsVZMPbSm8vxAijKGn-yYA9qJlqKO39f2heYfaagTP7QowkZR3UaPTH7gU_yo_6uN1NLMWteuJEiV3mLEhLDH9_4hawUtoPbhHbyXLQfyySENvlWPDw=w2400-h2400-no-gm",
@@ -74,6 +79,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=778#sKy---9vWO2QW0Es-i0s40FmAyE1W",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
     "photos": "https://photos.app.goo.gl/pnawgyoCqajpopeHA",
     "gpx": "https://drive.google.com/uc?export=download&id=19YLdqgctM-BRCsDjKlw5Gj2gkd6n2jAz",
     "kml": "https://drive.google.com/uc?export=download&id=1XHMk3LtEyAXB1_iGCpsOMG3Ng2vzwpnw"

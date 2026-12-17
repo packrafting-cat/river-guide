@@ -44,7 +44,12 @@
     "min": "8",
     "good": "19-45",
     "max": "60",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "X045401001",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNw_isjcwBEkyXKcTiQ4Cq7XR12vvs4z6ppGx5m4MQ7UxopB_aFd22B_MuSL4SLdn2XjuTSs5Ot75MjXjj-e1V0xiiABgr5plo1dbfRHVFFJlUJZ3hm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNw_isjcwBEkyXKcTiQ4Cq7XR12vvs4z6ppGx5m4MQ7UxopB_aFd22B_MuSL4SLdn2XjuTSs5Ot75MjXjj-e1V0xiiABgr5plo1dbfRHVFFJlUJZ3hm",
@@ -151,6 +156,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
     "rivermap": "https://rivermap.org/map/?inf=390#qKv---XpdgTt9qKx5tLs-R6JkXPc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
     "photos": "https://photos.app.goo.gl/Fg8Y7uYcpLdxiGgD6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230084819.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230084819.kml"

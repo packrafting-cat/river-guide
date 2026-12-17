@@ -47,7 +47,12 @@
     "min": "13",
     "good": "35-120",
     "max": "200",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A059",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w2400-h2400-no-gm",
@@ -145,6 +150,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
     "rivermap": "https://rivermap.org/map/?inf=5013#mKw---XUCQA1kLwbrjUMF19XSNSS",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "photos": "https://photos.app.goo.gl/Z3JKQggeb4LqZCHRA",
     "photos2": "https://photos.app.goo.gl/xA16AtLjE2y3LWzYA",

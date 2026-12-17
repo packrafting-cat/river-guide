@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "meteo-me",
+      "id": "10PERN10",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNfI_5rmBOsqXcseEqTTHFonT_j0sK-iG6z1qKKQUbatD661Ei9zoA6UtboBAasC1Ld8HW2mcWiYkhsPbMq4_52duN2HhRSPG3Ia_FrmrZCySbpzQbEtgSdfwC_ZmL-VhyxtElVpnjp36h8S729hXqtxg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNfI_5rmBOsqXcseEqTTHFonT_j0sK-iG6z1qKKQUbatD661Ei9zoA6UtboBAasC1Ld8HW2mcWiYkhsPbMq4_52duN2HhRSPG3Ia_FrmrZCySbpzQbEtgSdfwC_ZmL-VhyxtElVpnjp36h8S729hXqtxg=w2400-h2400-no-gm",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "Y255001002",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOJFMdiLX1sW2FSzgEvXdgV9g-MvS9y5bTVwANTO01-WR218Aya33UPY2rEW5Epl9M5bt3Of90a2JtB0mb4k0N6prX7EavQkqGhPeJCMNPl2JYxtqgDGcdnqGbookzVVow5kfA0J9ZNlWwPG7ApqOLt1w=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOJFMdiLX1sW2FSzgEvXdgV9g-MvS9y5bTVwANTO01-WR218Aya33UPY2rEW5Epl9M5bt3Of90a2JtB0mb4k0N6prX7EavQkqGhPeJCMNPl2JYxtqgDGcdnqGbookzVVow5kfA0J9ZNlWwPG7ApqOLt1w=w2400-h2400-no-gm",
@@ -198,6 +203,7 @@
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-orb",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OvOb9qFz12l-Ft_5ywykDUoO4h912IU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
     "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
     "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093"
   },

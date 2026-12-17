@@ -47,7 +47,12 @@
     "min": "110",
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "cfr-toscana",
+      "id": "TOS02004231",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMJ0OnNFgtZ2OD2wysWVFEM3TvvbMf_QLDjZNkJDQXiHQRtHXbe0LCZjeIqbHaYjwqZIAHvnXh4ok98tk_upcjSxy23Dj2JuckEDqRAEoIHHfpRPRLk",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMJ0OnNFgtZ2OD2wysWVFEM3TvvbMf_QLDjZNkJDQXiHQRtHXbe0LCZjeIqbHaYjwqZIAHvnXh4ok98tk_upcjSxy23Dj2JuckEDqRAEoIHHfpRPRLk",

@@ -47,7 +47,12 @@
     "min": "5",
     "good": "18-65",
     "max": "100",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H8031",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
@@ -69,6 +74,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWOBCmC8sqp7_y3xGga",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
     "photos": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
     "photos2": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.gpx",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "52a0c9e6e4b03f58295e715a",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPWvE4ySqHFbQ9hQOeVFt3Vrs789UIFO0o6RKNbGPoX7zYqIUHRvVYqSjYg2Xi9_qn0qV0AO8kQrsTBhDRa7MI-g-LF4bPVJnQ9uQoyYJ08CSM029rH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPWvE4ySqHFbQ9hQOeVFt3Vrs789UIFO0o6RKNbGPoX7zYqIUHRvVYqSjYg2Xi9_qn0qV0AO8kQrsTBhDRa7MI-g-LF4bPVJnQ9uQoyYJ08CSM029rH",
@@ -263,6 +268,7 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-tarn-p8b-la-malene-pas-de-soucy-299439648",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:2400",
     "photos2": "https://photos.app.goo.gl/kofnm5z4GJGBy1rT8",
     "gpx": "https://drive.google.com/uc?export=download&id=17puLR_PwAH-eLayqaWK0yGhsx129n4eH",
     "kml": "https://drive.google.com/uc?export=download&id=1CnlAQiT2_F2aXxqZSfa7voB7W_nIIFRr"

@@ -44,7 +44,12 @@
     "min": "22",
     "good": "70-210",
     "max": "300",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "X031001001",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNfV-Y0fxzutyM_Niw39dp2PWSZZaOZgTI5eSRA2orwsS0QojO1spZ4Gp6Aufytjfo21osDfGhG7nFN3a6zX0cY3-bp2FTnHtv9Nq92Li2cfmKIKvyK",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNfV-Y0fxzutyM_Niw39dp2PWSZZaOZgTI5eSRA2orwsS0QojO1spZ4Gp6Aufytjfo21osDfGhG7nFN3a6zX0cY3-bp2FTnHtv9Nq92Li2cfmKIKvyK",
@@ -67,6 +72,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11T49aQiSeZJk7BzTz8QR9xHYbHIJbg0",
     "rivermap": "https://rivermap.org/map/?inf=371#mKv---Xo6MTuRvCx5Yji-Q6JAVzi",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
     "photos2": "https://photos.app.goo.gl/H3a5h4XAjVgtuj3g7",

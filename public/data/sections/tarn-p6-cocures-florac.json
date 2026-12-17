@@ -47,7 +47,12 @@
     "min": "190",
     "good": "230",
     "max": null,
-    "units": "cm"
+    "units": "cm",
+    "station": {
+      "src": "riverapp",
+      "id": "52a0c9ebe4b03f58295e7166",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
@@ -61,6 +66,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=715",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:942",
     "gpx": "https://drive.google.com/uc?export=download&id=1qSzN6PY5PlShNqQQJemHVCZYrkudKeKu",
     "kml": "https://drive.google.com/uc?export=download&id=1IUPGCIknhLP9CBHnID-mpTcYxBTEjFGW"
   },

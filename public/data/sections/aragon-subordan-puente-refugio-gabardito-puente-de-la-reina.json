@@ -47,7 +47,12 @@
     "min": "15",
     "good": "30-60",
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A061",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczONT9duOmxB2OlakATkTFSWqcHETUj21HFOCrbxxerec3CjSqj2rRg8QGMXN7js4Vwde1AZjadema6AMZsneGAwDiVi1_szb4BztIc86JPoZIaFMnoI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczONT9duOmxB2OlakATkTFSWqcHETUj21HFOCrbxxerec3CjSqj2rRg8QGMXN7js4Vwde1AZjadema6AMZsneGAwDiVi1_szb4BztIc86JPoZIaFMnoI",
@@ -100,6 +105,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VZR8lgP3WyuMuJwY4XCHEqiRt1eqK8I",
     "rivermap": "https://rivermap.org/map/?inf=1565#qKu---XFdPRruDhLgpRl-tZgOUBm",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Aragon_Subordan/parcours:3176",
+    "eauxVivesSection": "https://www.eauxvives.org/en/rivieres/voir/Aragon_Subordan/parcours:3176",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "kayakingSpainPdf": "https://www.riverguru.es/noticias/aragon-subordan-guia-de-kayak",
     "photos": "https://photos.app.goo.gl/syiCx8dvfUHZgMdg6",

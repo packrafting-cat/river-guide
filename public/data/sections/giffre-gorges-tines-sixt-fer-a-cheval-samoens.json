@@ -44,7 +44,12 @@
     "min": "38",
     "good": "47-35",
     "max": "75",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "V012000202",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOyS8aoT2M0bk416y_g2JX1TVb_swmF6bz084KGs8M_nCZZOD5mPtt_QqGweGIavvoK3vglCZRxyYD9XxVuA1RMSCB6lS_RTQeHPPnXtRv_MQv9ShSp",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOyS8aoT2M0bk416y_g2JX1TVb_swmF6bz084KGs8M_nCZZOD5mPtt_QqGweGIavvoK3vglCZRxyYD9XxVuA1RMSCB6lS_RTQeHPPnXtRv_MQv9ShSp",
@@ -71,6 +76,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1mJNZrvJQViXZX1D4_b3ajjHZSKHpbhM",
     "rivermap": "https://rivermap.org/map/?inf=313#mKv---XoCMTFC0yx6Yk9-P6JUs-O",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/giffre/parcours:994",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/giffre/parcours:994",
     "video": "https://youtu.be/eoe3efBf90s?si=CGLpk85Dd2Kvhz0e",
     "photos": "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121121607.gpx",

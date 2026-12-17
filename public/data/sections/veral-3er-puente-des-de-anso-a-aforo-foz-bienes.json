@@ -47,7 +47,12 @@
     "min": "4",
     "good": "5-7",
     "max": "8",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A062",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMq3oFqs0nFmnO6txC4OA8-eWLmgbkHXmb3KEGRAEgAVBd1MnGDExauaMXb8Y1lDIuLgfUg1zWMOOuB7uqHUjtuJJatytApH4hyHELLyxZ0D5ccYf8_F1MXgdFxo-1u_zLtVIAZc63gCUdM8RDpgtKL6A=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMq3oFqs0nFmnO6txC4OA8-eWLmgbkHXmb3KEGRAEgAVBd1MnGDExauaMXb8Y1lDIuLgfUg1zWMOOuB7uqHUjtuJJatytApH4hyHELLyxZ0D5ccYf8_F1MXgdFxo-1u_zLtVIAZc63gCUdM8RDpgtKL6A=w2400-h2400-no-gm",
@@ -76,6 +81,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=114UGpYOzTsNXTPUuvA0q6cRZri_7eUQ",
     "rivermap": "https://rivermap.org/map/?inf=1490#mKv---XE7rRryogfu4iG-P6JkB6S",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/veral-rio/parcours:1653",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/veral-rio/parcours:1653",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "kayakingSpainPdf": "https://www.kayakingspain.com/noticias/rio-veral-foz-verde",
     "photos": "https://photos.app.goo.gl/PDaEK1xRkicND4c19",

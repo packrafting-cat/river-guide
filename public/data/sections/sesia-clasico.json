@@ -47,7 +47,12 @@
     "min": "35",
     "good": "50-100",
     "max": "130",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "arpa-piemonte",
+      "id": "002025900",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMqrVpyW-BuDyGEptYngtRqcdV35w3_IuGirX_hvC7ne_lN85O5TuzUOZshFv2RK1Ra3MgoCx6mBiS_695NdJaOEWmxIb6-DyxtSWvxc0y3e7Dh60B1",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMqrVpyW-BuDyGEptYngtRqcdV35w3_IuGirX_hvC7ne_lN85O5TuzUOZshFv2RK1Ra3MgoCx6mBiS_695NdJaOEWmxIb6-DyxtSWvxc0y3e7Dh60B1",
@@ -67,6 +72,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UVLY5Yhbbb8kG7bcEZe2F5SR-Oa_XNA",
     "rivermap": "https://rivermap.org/map/?inf=230",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:1296",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:1296",
     "gpx": "https://drive.google.com/uc?export=download&id=1goQcCXhHR3qXpHctNZj2A23mDTMnEVoY",
     "kml": "https://drive.google.com/uc?export=download&id=1BjZRslj6BnNEz1kDfYuJgGOuKTvC3fmL"
   },

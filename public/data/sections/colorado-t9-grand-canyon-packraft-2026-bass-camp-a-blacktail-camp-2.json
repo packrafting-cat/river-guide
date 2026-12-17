@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "usgs",
+      "id": "09380000",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMT5lENO7_VfCMfmkZYSXA1fxgDTMETvaaYBpBxxTgKjQ0Ujl3HpxY2-HXR7iv3Uo22J4tm1SRdK_n2EeAVLTVgF1SIxTQtVEK2ilIykHbRmlKfZQBm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMT5lENO7_VfCMfmkZYSXA1fxgDTMETvaaYBpBxxTgKjQ0Ujl3HpxY2-HXR7iv3Uo22J4tm1SRdK_n2EeAVLTVgF1SIxTQtVEK2ilIykHbRmlKfZQBm",

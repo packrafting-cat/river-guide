@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "voda-hr",
+      "id": "577",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm",
@@ -60,6 +65,7 @@
     "wikiloc": "https://loc.wiki/t/237304457?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WUB1PElq7BWWZ9bBJ-TIve8dqEmcVsE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.kml"
   },

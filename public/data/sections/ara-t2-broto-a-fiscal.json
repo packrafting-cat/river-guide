@@ -47,7 +47,12 @@
     "min": "20",
     "good": "30-90",
     "max": "300",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A383",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPQrHllHXWVj8PzRjNC8HPYbn9KpvvJskl40W47TrCPKDTf1Y-8MUkZYPfBBp7wN_B2Als_Uydsdlmexx0Y9RT4jCrXjN8AJJvcqgeL-60g4D8Ros6D-tathlhOB7WQ0Tdil3to8_T3mDBILH9oViHfDg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPQrHllHXWVj8PzRjNC8HPYbn9KpvvJskl40W47TrCPKDTf1Y-8MUkZYPfBBp7wN_B2Als_Uydsdlmexx0Y9RT4jCrXjN8AJJvcqgeL-60g4D8Ros6D-tathlhOB7WQ0Tdil3to8_T3mDBILH9oViHfDg=w2400-h2400-no-gm",
@@ -73,6 +78,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "rivermap": "https://rivermap.org/map/?inf=1560#sKt---9xWWA1r3OPfn04_NMm6YIq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
     "video": "https://youtu.be/qoxwVrpBpvE?si=eq-hWqJDfKYYP9Ir",
     "photos": "https://photos.app.goo.gl/EgnGKLj4LrgoYvaz5",
     "gpx": "https://drive.google.com/uc?export=download&id=1dRnAgbi_ooBO9Mj4LX8lRS2pDItE5k6U",

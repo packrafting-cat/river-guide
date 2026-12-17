@@ -44,7 +44,12 @@
     "min": "10",
     "good": "14-24",
     "max": "30",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H8031",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPGpPFsgx8tcr1RDMvYHN4llNU425cfZuyEUpR1weQsfYwwt1wiFVjLOoY6WRa7wwwT3JufuVQm528YuExsLhsnKlcDkJPqCV1XmFJbKBUrQHPaMZRD",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPGpPFsgx8tcr1RDMvYHN4llNU425cfZuyEUpR1weQsfYwwt1wiFVjLOoY6WRa7wwwT3JufuVQm528YuExsLhsnKlcDkJPqCV1XmFJbKBUrQHPaMZRD",
@@ -87,6 +92,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=555#mKx---XwkZwWROMmDafpV7Ey3owYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1584",
     "video": "https://www.youtube.com/watch?v=iznrWS8YsVY",
     "photos": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
     "photos2": "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6",

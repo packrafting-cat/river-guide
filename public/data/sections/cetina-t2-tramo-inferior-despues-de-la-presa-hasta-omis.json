@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "voda-hr",
+      "id": "584",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w2400-h2400-no-gm",
@@ -125,6 +130,7 @@
     "wikiloc": "https://loc.wiki/t/237176903?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WUB1PElq7BWWZ9bBJ-TIve8dqEmcVsE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3246",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3246",
     "video": "https://youtu.be/bwWfyvgGjc0?si=vmexytUr-SVBYK7l",
     "photos": "https://photos.app.goo.gl/xkejfA8EV9kP7PUX9",
     "photos2": "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8",

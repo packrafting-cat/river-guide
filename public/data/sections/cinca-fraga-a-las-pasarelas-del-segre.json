@@ -47,7 +47,12 @@
     "min": "120",
     "good": "130-145",
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A017",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM27p109ToutKRb0xDEw0TG7CVwhK_DD7QiYYgs-jHeU7Krl1Ri15NIDEvedsT3AmseKtGkU9Y4UlapZfHpAiDtKGz_uoV00C0j44yxHoVF6iR34TH2ih-dOe9yebQYpog1ZhSTaZAtU0dbt2YCrsdJMw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM27p109ToutKRb0xDEw0TG7CVwhK_DD7QiYYgs-jHeU7Krl1Ri15NIDEvedsT3AmseKtGkU9Y4UlapZfHpAiDtKGz_uoV00C0j44yxHoVF6iR34TH2ih-dOe9yebQYpog1ZhSTaZAtU0dbt2YCrsdJMw=w2400-h2400-no-gm",
@@ -125,6 +130,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "rivermap": "https://rivermap.org/map/?inf=1561#mKu---XFdjRp-1MfuWno-P6F5eWy",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
     "photos": "https://photos.app.goo.gl/sUGYbcfJTy4WKnow7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.kml"

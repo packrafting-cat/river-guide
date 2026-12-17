@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "sepa",
+      "id": "133131",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNAanXiAY5d6hzlWAJgbqn_LVuS_IdFAxhUQky88ddw2ktd9W-KR3bqOBJkqChR7jRgXaYeO2hzxfbZtzxaF--nKALwM1a7QSJGYWzsrHXwU8CYxmXq",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNAanXiAY5d6hzlWAJgbqn_LVuS_IdFAxhUQky88ddw2ktd9W-KR3bqOBJkqChR7jRgXaYeO2hzxfbZtzxaF--nKALwM1a7QSJGYWzsrHXwU8CYxmXq",
@@ -109,6 +114,7 @@
     "blog": "https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11K8Qz2qfKERUYYAEvt3hbKXgu9McmUY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/etive",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/etive",
     "video": "https://youtu.be/hh_aS5RhmUc?si=G-Ge9mmIQaGT9p9C",
     "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
   },

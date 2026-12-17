@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "Y023401001",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV",
@@ -134,6 +139,7 @@
     "wikiloc": "https://loc.wiki/t/259636860?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17vu3HT_myQztWvABLnT1wHDecZ2RM28",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1780",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1780",
     "photos2": "https://photos.app.goo.gl/nifGrM4BpevCnMfB9",
     "gpx": "https://drive.google.com/uc?export=download&id=1n9t2iQmMFGvdpH7DlLoaR0AUj--gLUNw",
     "kml": "https://drive.google.com/uc?export=download&id=1reUASJLDBtXUHlL0UTxzH_yD21WJeBoA"

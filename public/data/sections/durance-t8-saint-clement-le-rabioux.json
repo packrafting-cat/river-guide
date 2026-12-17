@@ -47,7 +47,12 @@
     "min": "22",
     "good": "120",
     "max": "300",
-    "units": "m³/s"
+    "units": "m³/s",
+    "station": {
+      "src": "hubeau",
+      "id": "X031001001",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNRDUsYTS6XxGt7FqDGDrn1PGRREfOVpdAbEGFwBnQfm54vmMvWK-aNeoRpgu-iHUxH7v5YHInxTZaOL40Ue56IsB-cGoU8OC1ktnXdst_wir4-vlNj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNRDUsYTS6XxGt7FqDGDrn1PGRREfOVpdAbEGFwBnQfm54vmMvWK-aNeoRpgu-iHUxH7v5YHInxTZaOL40Ue56IsB-cGoU8OC1ktnXdst_wir4-vlNj",

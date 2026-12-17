@@ -47,7 +47,12 @@
     "min": "?",
     "good": "0-150",
     "max": "200",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "sepa",
+      "id": "14935",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczML9Glyu_7hIJzaaaBNuB2bneyMy981VR0PTXqPeBMiBgPLqksJC7YgBsGIwWyJ0T1fMflJXjelIgr-BF787A602vfcbQnOgkKUBMWLI91UfGrrmI33",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczML9Glyu_7hIJzaaaBNuB2bneyMy981VR0PTXqPeBMiBgPLqksJC7YgBsGIwWyJ0T1fMflJXjelIgr-BF787A602vfcbQnOgkKUBMWLI91UfGrrmI33",

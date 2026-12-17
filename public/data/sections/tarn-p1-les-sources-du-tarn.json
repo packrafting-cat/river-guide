@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "66a366b390f4352e4061b25a",
+      "api": false
+    }
   },
   "image": null,
   "imageFull": null,
@@ -53,7 +58,8 @@
   "imageCaption": null,
   "imageAlt": null,
   "links": {
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:1512"
   },
   "track": null,
   "page": "/rios/tarn/p1-les-sources-du-tarn/",

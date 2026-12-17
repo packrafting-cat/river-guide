@@ -47,7 +47,12 @@
     "min": "7",
     "good": "20",
     "max": "40",
-    "units": "m³/s"
+    "units": "m³/s",
+    "station": {
+      "src": "hubeau",
+      "id": "K208082001",
+      "api": true
+    }
   },
   "image": null,
   "imageFull": null,
@@ -60,6 +65,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "rivermap": "https://rivermap.org/map/?inf=707",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1016",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648243.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648243.kml"
   },

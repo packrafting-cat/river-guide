@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-duero",
+      "id": "EA085",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w2400-h2400-no-gm",

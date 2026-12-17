@@ -47,7 +47,12 @@
     "min": "10",
     "good": "20-70",
     "max": "200",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A252",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPb-44WbpSjKtPJPpYCPwZy697biGbWeFZeg_KiGww48VU5yrCzBh3FI_apn_RwhdowiSw-m_P-klNAr_QGOLhF5V95vHdI7FoR9toRO5fitt7ROucw",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPb-44WbpSjKtPJPpYCPwZy697biGbWeFZeg_KiGww48VU5yrCzBh3FI_apn_RwhdowiSw-m_P-klNAr_QGOLhF5V95vHdI7FoR9toRO5fitt7ROucw",
@@ -75,6 +80,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
     "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA",

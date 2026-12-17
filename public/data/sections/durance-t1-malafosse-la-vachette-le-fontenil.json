@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "X001001002",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOX5w7V_bNRSp8aGQtlfGxM7C7mToxIFdF6FsdqwJ5RMXlSitMK_dJQf6pOrJe1mn-M1Ygd-5Gu-vvjISkov0w-haHi8NRh7h3sMmrKnlK9KBY5A3oBXRmVkpW7wNmuIag18594oZpCBbER4Z6NevrwRw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOX5w7V_bNRSp8aGQtlfGxM7C7mToxIFdF6FsdqwJ5RMXlSitMK_dJQf6pOrJe1mn-M1Ygd-5Gu-vvjISkov0w-haHi8NRh7h3sMmrKnlK9KBY5A3oBXRmVkpW7wNmuIag18594oZpCBbER4Z6NevrwRw=w2400-h2400-no-gm",
@@ -59,7 +64,8 @@
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=365#sKx---9tTPRvD_4L_pTlV7_yZFAMa",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384"
   },
   "track": null,
   "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",

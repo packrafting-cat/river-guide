@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-minosil",
+      "id": "A030",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",

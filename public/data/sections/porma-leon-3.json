@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-duero",
+      "id": "EA011",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOIIx-ckR5cfL6jIt4XW1km1vqSEv0Y3qAhqB91CMvrK-QLD-iQR5sDX8aP2U6oYoK-F6RspOij9bonRR_Ct-rGb2SZIdDhPEvX1eiIR2Mjcnb_FZ1h",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOIIx-ckR5cfL6jIt4XW1km1vqSEv0Y3qAhqB91CMvrK-QLD-iQR5sDX8aP2U6oYoK-F6RspOij9bonRR_Ct-rGb2SZIdDhPEvX1eiIR2Mjcnb_FZ1h",
@@ -77,6 +82,7 @@
     "wikiloc": "https://loc.wiki/t/272779949?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ZLEm4rmjiGH2osje_337yqwjYZOt_FM",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Porma/parcours:3248",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Porma/parcours:3248",
     "photos": "https://photos.app.goo.gl/9PKu9pMyUGT89Fro9",
     "photos2": "https://photos.app.goo.gl/uC3YLLW6dfCNcFEj6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/272779949.gpx",

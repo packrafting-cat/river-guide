@@ -44,7 +44,12 @@
     "min": "4",
     "good": "22-58",
     "max": "75",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "V428701202",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w2400-h2400-no-gm",
@@ -73,6 +78,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
     "rivermap": "https://rivermap.org/map/?inf=857#mKw---XxwtwQTk9l7jDpF19X3QAs",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
     "video": "https://www.youtube.com/watch?v=027R8vU-RA8",
     "photos": "https://photos.app.goo.gl/8yChmmTkFzTcmzFh9",
     "gpx": "https://drive.google.com/uc?export=download&id=1jArxICwdnXvJ9KNQnBztIYM4p1ZJk6NA",

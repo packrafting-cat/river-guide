@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "52a0ca00e4b03f58295e734e",
+      "api": false
+    }
   },
   "image": null,
   "imageFull": null,
@@ -59,6 +64,7 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p9-lavoute-chilhac-vieille-brioude-mapa-de-referencia-299648516",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2171",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648516.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648516.kml"
   },

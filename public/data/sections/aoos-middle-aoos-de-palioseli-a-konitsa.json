@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "mpourazani",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w2400-h2400-no-gm",
@@ -129,6 +134,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1LBp06TJF6hQr5jOKmBtfIQ8Qo-GZ7MI",
     "rivermap": "https://rivermap.org/map/?inf=605#qKy---XwxtwyErcm65hc-0FmBb6Ba",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690",
     "photos": "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/234019797.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/234019797.kml"

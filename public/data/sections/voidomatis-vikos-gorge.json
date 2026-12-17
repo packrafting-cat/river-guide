@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "kleidon",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",

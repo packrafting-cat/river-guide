@@ -47,7 +47,12 @@
     "min": "90",
     "good": "125",
     "max": "180",
-    "units": "cm"
+    "units": "cm",
+    "station": {
+      "src": "saih-ebro",
+      "id": "A070",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPcYbPJif1fU5_ZLrMsw74wflY9Bu15J9EEhpGzrqiMbPkZqcQRTe2NpKghd_D38pCR2z8feQ_u9kn5UtOJSp-HnPtNeg8O-YQhoKU0l_TZ2afH52NT",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPcYbPJif1fU5_ZLrMsw74wflY9Bu15J9EEhpGzrqiMbPkZqcQRTe2NpKghd_D38pCR2z8feQ_u9kn5UtOJSp-HnPtNeg8O-YQhoKU0l_TZ2afH52NT",
@@ -100,6 +105,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
     "rivermap": "https://rivermap.org/map/?inf=1496",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2754",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2754",
     "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8"
   },
   "track": null,

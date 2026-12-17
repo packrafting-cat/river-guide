@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "smhi",
+      "id": "740",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "augas-galicia",
+      "id": "30552",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w2400-h2400-no-gm",
@@ -107,6 +112,7 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/merza-pasarela-do-deza-pazos-de-borden-164085405",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza/parcours:3153",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Deza/parcours:3153",
     "video": "https://youtu.be/tuvgGaQZrVo?si=oiDL0XuH5oS157y8",
     "photos": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164085405.gpx",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "52a0ca02e4b03f58295e736e",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
@@ -66,6 +71,7 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p19-dallet-joze-mapa-de-referencia-299648592",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:3224",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648592.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648592.kml"
   },

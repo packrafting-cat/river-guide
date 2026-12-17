@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "V718401501",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",
@@ -120,6 +125,7 @@
     "wikiloc": "https://loc.wiki/t/230130981?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12a2QM6PMj0CKztlTeZjmn75wJWd7XrA",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Gardon/parcours:3199",
+    "eauxVivesSection": "https://www.eauxvives.org/en/rivieres/voir/Gardon/parcours:3199",
     "photos": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8",
     "photos2": "https://photos.app.goo.gl/5JkPgunZGguevV2k8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230130981.gpx",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A047",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNkTmQMXAHw8wtYMdm5Aj6fmXusnvNmozqx0XYuyedEJnjR0opbjw7DKFO4Cy4vudUypKoRxRbT_Km-3JdBmGHb9sH42BjCsXXPkBCsem9Xbo9DG8v0",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNkTmQMXAHw8wtYMdm5Aj6fmXusnvNmozqx0XYuyedEJnjR0opbjw7DKFO4Cy4vudUypKoRxRbT_Km-3JdBmGHb9sH42BjCsXXPkBCsem9Xbo9DG8v0",

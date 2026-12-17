@@ -47,7 +47,12 @@
     "min": "2",
     "good": "9-23",
     "max": "30",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "Y214001002",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm",
@@ -61,6 +66,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13GVl8AWpkgGvUa-Og01rrFbsLnEIFp0",
     "rivermap": "https://rivermap.org/map/?inf=1100#qKw---XEjHRtzyZfUXt9F19XYC4x",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082",
     "photos2": "https://photos.google.com/u/1/album/AF1QipOzIBhF0cgWjCFKSoQoriPFn8tnnO7PwATG7LHX",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.kml"

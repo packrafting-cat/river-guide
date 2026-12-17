@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "augas-galicia",
+      "id": "30552",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w2400-h2400-no-gm",

@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-duero",
+      "id": "EA102",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPy-zJGoalKMk9jk4YJYueIn0iz3Di7_odvyCZAZ0cNYLkky1pqATTWbKYHz-qQCDEKDnM__V9-mqQ-KDJS30hiRDIGwg7BWZBueh9_aaCwsVdt4797PHqMaZOqCt15ry141d88M7PCpd7uMjgIkh8jZw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPy-zJGoalKMk9jk4YJYueIn0iz3Di7_odvyCZAZ0cNYLkky1pqATTWbKYHz-qQCDEKDnM__V9-mqQ-KDJS30hiRDIGwg7BWZBueh9_aaCwsVdt4797PHqMaZOqCt15ry141d88M7PCpd7uMjgIkh8jZw=w2400-h2400-no-gm",
@@ -127,6 +132,7 @@
     "wikiloc": "https://loc.wiki/t/273094649?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Ee2rV7PZ_coz45Nrk0q4_39fbxULQLY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Esla/parcours:3250",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Esla/parcours:3250",
     "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76",
     "gpx": "https://drive.google.com/uc?export=download&id=1CYlgEANBFBqP-NvP5gL7iKmB_ssoMNbG",
     "kml": "https://drive.google.com/uc?export=download&id=1I-ae4xeMvAon36wg5_d9aJtLSEHO3uVu"

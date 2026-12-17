@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-minosil",
+      "id": "A031",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w2400-h2400-no-gm",
@@ -104,6 +109,7 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-hinchable-aguas-bravas-packraft-en-el-alto-lor-y-altisimo-lor-galicia-packrafting-tour-2025-206979591",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3167",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3167",
     "photos": "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
     "photos2": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.gpx",

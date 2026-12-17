@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "politsa",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w2400-h2400-no-gm",

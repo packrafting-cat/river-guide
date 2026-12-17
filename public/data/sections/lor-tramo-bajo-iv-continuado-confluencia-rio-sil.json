@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-minosil",
+      "id": "A031",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w2400-h2400-no-gm",
@@ -62,6 +67,7 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-tramo-bajo-rio-lor-barxa-de-lor-augasmestas-164059426",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3165",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3165",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.gpx",

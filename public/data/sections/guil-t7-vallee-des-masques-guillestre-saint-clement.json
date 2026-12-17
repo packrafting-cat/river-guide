@@ -47,7 +47,12 @@
     "min": "60",
     "good": "95-170",
     "max": "200",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "X031001001",
+      "api": true
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
@@ -59,7 +64,8 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=381#sKx---9tVPRvqREL_AVH-7Ey2OOhG",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340"
   },
   "track": null,
   "page": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",

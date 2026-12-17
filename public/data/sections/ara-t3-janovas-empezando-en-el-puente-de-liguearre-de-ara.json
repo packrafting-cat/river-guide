@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A040",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOAfEw55Gi1xc9gPhYTlt6Itk5bLxB8LvnjlE1WN2pbFW0SHuItKjKJeH5M7vtDSu6GvQNkHOyqCslNO4AR1YJOOyaUfuTluAkw_OtgnVv9Y8at8kXL8y52JgJftEAfAUDCxe3IU420-rwYEoQ8VRokLA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOAfEw55Gi1xc9gPhYTlt6Itk5bLxB8LvnjlE1WN2pbFW0SHuItKjKJeH5M7vtDSu6GvQNkHOyqCslNO4AR1YJOOyaUfuTluAkw_OtgnVv9Y8at8kXL8y52JgJftEAfAUDCxe3IU420-rwYEoQ8VRokLA=w2400-h2400-no-gm",
@@ -60,6 +65,7 @@
     "wikiloc": "https://loc.wiki/t/262986330?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
     "gpx": "https://drive.google.com/uc?export=download&id=1dwEX9F4tnGhRyE7EA7v1c5KAG72FfMJH",
     "kml": "https://drive.google.com/uc?export=download&id=1ziZ6Si-7mhwL6IWhJi3Jym1bghKQ_zzD"
   },

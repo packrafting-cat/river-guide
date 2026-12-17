@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "augas-galicia",
+      "id": "30546",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w2400-h2400-no-gm",
@@ -117,6 +122,7 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-galicia-tramo-clasico-del-arnego-packrafting-galicia-2025-204851780",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arnego/parcours:3158",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Arnego/parcours:3158",
     "video": "https://youtu.be/1NGsFUMUfhU?si=91jQ7upJpYNXS8bL",
     "photos": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204851780.gpx",

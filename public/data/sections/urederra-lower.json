@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-ebro",
+      "id": "A070",
+      "api": false
+    }
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOpa_KWXktD3yx8Aqessrfy-rO0kFB_U4_U8zlLp0zqfUCJjvsgSJmikzCCEeRS9PX2ufCGJ0W8x0NoAsUF0RuH_qu-sxEjWmLJjY-ecgARuVgRkyN8",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOpa_KWXktD3yx8Aqessrfy-rO0kFB_U4_U8zlLp0zqfUCJjvsgSJmikzCCEeRS9PX2ufCGJ0W8x0NoAsUF0RuH_qu-sxEjWmLJjY-ecgARuVgRkyN8",
@@ -99,6 +104,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-urederra-navarra",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758",
     "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8"
   },
   "track": {
