@@ -15381,9 +15381,9 @@
    }
   ]
  },
- "at": "2026-12-17T18:41:43.166Z",
+ "at": "2026-12-17T18:44:12.358Z",
  "riverapp": {
-  "at": "2026-12-17T18:41:43.164Z",
+  "at": "2026-12-17T18:44:07.425Z",
   "matches": [
    {
     "cc": "ch",
@@ -17150,7 +17150,920 @@
     "conf": "alta"
    }
   ],
-  "ideas": [],
+  "ideas": [
+   {
+    "cc": "at",
+    "name": "Rhein / Rhin",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9d1b2",
+    "gauges": 59
+   },
+   {
+    "cc": "at",
+    "name": "Donau",
+    "url": "https://www.riverapp.net/en/river/5214f5a8e4b05cb5738c399d",
+    "gauges": 52
+   },
+   {
+    "cc": "at",
+    "name": "Isar",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a473703c",
+    "gauges": 18
+   },
+   {
+    "cc": "at",
+    "name": "Lech",
+    "url": "https://www.riverapp.net/en/river/51b60957e4b082f2a473700c",
+    "gauges": 13
+   },
+   {
+    "cc": "at",
+    "name": "Loisach",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a473704c",
+    "gauges": 9
+   },
+   {
+    "cc": "at",
+    "name": "Isel",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a47371a0",
+    "gauges": 6
+   },
+   {
+    "cc": "at",
+    "name": "Ötztaler Ache",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a47370a8",
+    "gauges": 4
+   },
+   {
+    "cc": "at",
+    "name": "Steyr",
+    "url": "https://www.riverapp.net/en/river/5593e17f84821f74e26faeac",
+    "gauges": 3
+   },
+   {
+    "cc": "at",
+    "name": "Salza",
+    "url": "https://www.riverapp.net/en/river/52fa6d8ee4b032fb90dac06f",
+    "gauges": 2
+   },
+   {
+    "cc": "at",
+    "name": "Brandenberger Ache",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737120",
+    "gauges": 1
+   },
+   {
+    "cc": "at",
+    "name": "Koppentraun",
+    "url": "https://www.riverapp.net/en/river/570c06493dadf924887875ae",
+    "gauges": 1
+   },
+   {
+    "cc": "ch",
+    "name": "Rhein / Rhin",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9d1b2",
+    "gauges": 59
+   },
+   {
+    "cc": "ch",
+    "name": "Inn",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737058",
+    "gauges": 35
+   },
+   {
+    "cc": "ch",
+    "name": "Rhône",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d7765",
+    "gauges": 32
+   },
+   {
+    "cc": "ch",
+    "name": "Aare",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d75a1",
+    "gauges": 14
+   },
+   {
+    "cc": "ch",
+    "name": "Arve",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d75e1",
+    "gauges": 8
+   },
+   {
+    "cc": "ch",
+    "name": "Reuss",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d7739",
+    "gauges": 7
+   },
+   {
+    "cc": "ch",
+    "name": "Simme",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d77d5",
+    "gauges": 5
+   },
+   {
+    "cc": "ch",
+    "name": "Saane / Sarine",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d7795",
+    "gauges": 4
+   },
+   {
+    "cc": "ch",
+    "name": "Thur",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d7801",
+    "gauges": 3
+   },
+   {
+    "cc": "ch",
+    "name": "Vorderrhein",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d783d",
+    "gauges": 2
+   },
+   {
+    "cc": "ch",
+    "name": "Landquart",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d769d",
+    "gauges": 2
+   },
+   {
+    "cc": "ch",
+    "name": "Verzasca",
+    "url": "https://www.riverapp.net/en/river/51e0360ee4b0de39d23d7831",
+    "gauges": 1
+   },
+   {
+    "cc": "ch",
+    "name": "Moesa",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d76f1",
+    "gauges": 1
+   },
+   {
+    "cc": "de",
+    "name": "Rhein / Rhin",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9d1b2",
+    "gauges": 59
+   },
+   {
+    "cc": "de",
+    "name": "Donau",
+    "url": "https://www.riverapp.net/en/river/5214f5a8e4b05cb5738c399d",
+    "gauges": 52
+   },
+   {
+    "cc": "de",
+    "name": "Inn",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737058",
+    "gauges": 35
+   },
+   {
+    "cc": "de",
+    "name": "Isar",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a473703c",
+    "gauges": 18
+   },
+   {
+    "cc": "de",
+    "name": "Lech",
+    "url": "https://www.riverapp.net/en/river/51b60957e4b082f2a473700c",
+    "gauges": 13
+   },
+   {
+    "cc": "de",
+    "name": "Rur",
+    "url": "https://www.riverapp.net/en/river/52cc8d42e4b061d9ef694f8e",
+    "gauges": 8
+   },
+   {
+    "cc": "de",
+    "name": "Sieg",
+    "url": "https://www.riverapp.net/en/river/52cc8d42e4b061d9ef694fc2",
+    "gauges": 8
+   },
+   {
+    "cc": "de",
+    "name": "Iller",
+    "url": "https://www.riverapp.net/en/river/5214f5a8e4b05cb5738c3a11",
+    "gauges": 8
+   },
+   {
+    "cc": "de",
+    "name": "Tiroler Achen / Grossache",
+    "url": "https://www.riverapp.net/en/river/566f3105326459dce861f0a1",
+    "gauges": 6
+   },
+   {
+    "cc": "de",
+    "name": "Saalach",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9cfaa",
+    "gauges": 5
+   },
+   {
+    "cc": "de",
+    "name": "Murg (Nordschwarzwald)",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d76fd",
+    "gauges": 5
+   },
+   {
+    "cc": "de",
+    "name": "Mangfall",
+    "url": "https://www.riverapp.net/en/river/51b60b14e4b047688ee9ce9a",
+    "gauges": 5
+   },
+   {
+    "cc": "de",
+    "name": "Ammer",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9d11a",
+    "gauges": 3
+   },
+   {
+    "cc": "es",
+    "name": "Aragón",
+    "url": "https://www.riverapp.net/en/river/5c54374b5782af3c9c9aa89e",
+    "gauges": 5
+   },
+   {
+    "cc": "es",
+    "name": "Valira",
+    "url": "https://www.riverapp.net/en/river/5c5439825782af3c9c9aa9b4",
+    "gauges": 2
+   },
+   {
+    "cc": "es",
+    "name": "Noguera de Cardós",
+    "url": "https://www.riverapp.net/en/river/5c5438aa5782af3c9c9aa955",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Tornionjoki",
+    "url": "https://www.riverapp.net/en/river/5c7c345e5782af48fe852ba5",
+    "gauges": 3
+   },
+   {
+    "cc": "fi",
+    "name": "Aurajoki",
+    "url": "https://www.riverapp.net/en/river/5c7c35375782af48fe852bb0",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Tornionjoen",
+    "url": "https://www.riverapp.net/en/river/5c7a94765782af40c82faab5",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Iijoki",
+    "url": "https://www.riverapp.net/en/river/5ed168a962d14e73ded055df",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Kymijoki",
+    "url": "https://www.riverapp.net/en/river/5c7c34e15782af48fe852bac",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Kiiminkijoki",
+    "url": "https://www.riverapp.net/en/river/5c7c34825782af48fe852ba8",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Vantaanjoki",
+    "url": "https://www.riverapp.net/en/river/5c7c35215782af48fe852bae",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Konnekoski",
+    "url": "https://www.riverapp.net/en/river/5d1e568346e0fb000164f757",
+    "gauges": 1
+   },
+   {
+    "cc": "fi",
+    "name": "Kermajärvi",
+    "url": "https://www.riverapp.net/en/river/5d1e57db46e0fb000164f759",
+    "gauges": 1
+   },
+   {
+    "cc": "fr",
+    "name": "Seine",
+    "url": "https://www.riverapp.net/en/river/52a0ca14e4b03f58295e7560",
+    "gauges": 66
+   },
+   {
+    "cc": "fr",
+    "name": "Loire",
+    "url": "https://www.riverapp.net/en/river/52a0c9f6e4b03f58295e7268",
+    "gauges": 48
+   },
+   {
+    "cc": "fr",
+    "name": "Garonne",
+    "url": "https://www.riverapp.net/en/river/52a0c9dfe4b03f58295e7088",
+    "gauges": 21
+   },
+   {
+    "cc": "fr",
+    "name": "Sioule",
+    "url": "https://www.riverapp.net/en/river/52a0ca03e4b03f58295e738c",
+    "gauges": 5
+   },
+   {
+    "cc": "fr",
+    "name": "Ain",
+    "url": "https://www.riverapp.net/en/river/52a0ca1ce4b03f58295e7664",
+    "gauges": 4
+   },
+   {
+    "cc": "fr",
+    "name": "Dranse",
+    "url": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5dd",
+    "gauges": 1
+   },
+   {
+    "cc": "gb",
+    "name": "Severn",
+    "url": "https://www.riverapp.net/en/river/535d5d8d3004a240b9b19ec8",
+    "gauges": 28
+   },
+   {
+    "cc": "gb",
+    "name": "Wye",
+    "url": "https://www.riverapp.net/en/river/54aaf0aae4b01337250b2282",
+    "gauges": 15
+   },
+   {
+    "cc": "gb",
+    "name": "Wharfe",
+    "url": "https://www.riverapp.net/en/river/535d5db93004a240b9b19f23",
+    "gauges": 14
+   },
+   {
+    "cc": "gb",
+    "name": "Ribble",
+    "url": "https://www.riverapp.net/en/river/535d5c263004a240b9b19b43",
+    "gauges": 12
+   },
+   {
+    "cc": "gb",
+    "name": "Usk",
+    "url": "https://www.riverapp.net/en/river/535d5c553004a240b9b19bc7",
+    "gauges": 9
+   },
+   {
+    "cc": "gb",
+    "name": "Eden (Lakes)",
+    "url": "https://www.riverapp.net/en/river/54aaf0aee4b01337250b29cd",
+    "gauges": 8
+   },
+   {
+    "cc": "gb",
+    "name": "Tees",
+    "url": "https://www.riverapp.net/en/river/535d5da93004a240b9b19ef5",
+    "gauges": 8
+   },
+   {
+    "cc": "gb",
+    "name": "Swale",
+    "url": "https://www.riverapp.net/en/river/535d5d9a3004a240b9b19edc",
+    "gauges": 8
+   },
+   {
+    "cc": "gb",
+    "name": "Ure",
+    "url": "https://www.riverapp.net/en/river/535d5db03004a240b9b19f09",
+    "gauges": 6
+   },
+   {
+    "cc": "gb",
+    "name": "Conwy",
+    "url": "https://www.riverapp.net/en/river/535d5d433004a240b9b19df7",
+    "gauges": 3
+   },
+   {
+    "cc": "gb",
+    "name": "Dart",
+    "url": "https://www.riverapp.net/en/river/535d5b953004a240b9b199bf",
+    "gauges": 2
+   },
+   {
+    "cc": "gr",
+    "name": "Vjosa / Aoos / Αώος",
+    "url": "https://www.riverapp.net/en/river/68396b8f4ee7d325bf99bc7a",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Alfeios / Αλφειός",
+    "url": "https://www.riverapp.net/en/river/68396c264ee7d325bf99bc7c",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Lousios",
+    "url": "https://www.riverapp.net/en/river/624af7d6cff47e00017c3239",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Acheloos / Αχελώος",
+    "url": "https://www.riverapp.net/en/river/68396e7e4ee7d325bf99bc84",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Aliakmon / Αλιάκμωνας",
+    "url": "https://www.riverapp.net/en/river/68396a9c4ee7d325bf99bc78",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Spercheios / Σπερχειός",
+    "url": "https://www.riverapp.net/en/river/68395e6a4ee7d325bf99bc76",
+    "gauges": 1
+   },
+   {
+    "cc": "gr",
+    "name": "Erymanthos / Ερύμανθος",
+    "url": "https://www.riverapp.net/en/river/68396cff4ee7d325bf99bc7e",
+    "gauges": 1
+   },
+   {
+    "cc": "hr",
+    "name": "Drau / Drava",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737188",
+    "gauges": 31
+   },
+   {
+    "cc": "hr",
+    "name": "Sava",
+    "url": "https://www.riverapp.net/en/river/59e4ceb95782af5bfb6ebcd0",
+    "gauges": 31
+   },
+   {
+    "cc": "hr",
+    "name": "Dunav",
+    "url": "https://www.riverapp.net/en/river/59e4cd5a5782af5bfb6eab2c",
+    "gauges": 15
+   },
+   {
+    "cc": "hr",
+    "name": "Kupa",
+    "url": "https://www.riverapp.net/en/river/59e4ce655782af5bfb6eb830",
+    "gauges": 14
+   },
+   {
+    "cc": "hr",
+    "name": "Rječina",
+    "url": "https://www.riverapp.net/en/river/59e4cf8b5782af5bfb6ec5cc",
+    "gauges": 8
+   },
+   {
+    "cc": "hr",
+    "name": "Korana",
+    "url": "https://www.riverapp.net/en/river/59e4d2385782af5bfb6ee6ff",
+    "gauges": 6
+   },
+   {
+    "cc": "hr",
+    "name": "Una",
+    "url": "https://www.riverapp.net/en/river/59e4cd4e5782af5bfb6eaaa6",
+    "gauges": 5
+   },
+   {
+    "cc": "hr",
+    "name": "Kupica",
+    "url": "https://www.riverapp.net/en/river/59e4ce2e5782af5bfb6eb5a3",
+    "gauges": 3
+   },
+   {
+    "cc": "hr",
+    "name": "Gacka",
+    "url": "https://www.riverapp.net/en/river/59e4d7715782af5bfb6f268d",
+    "gauges": 3
+   },
+   {
+    "cc": "hr",
+    "name": "Kolpa",
+    "url": "https://www.riverapp.net/en/river/6324939794a187dfcb2763ae",
+    "gauges": 1
+   },
+   {
+    "cc": "hr",
+    "name": "Krupa",
+    "url": "https://www.riverapp.net/en/river/59e4d1a15782af5bfb6edfda",
+    "gauges": 1
+   },
+   {
+    "cc": "it",
+    "name": "Po",
+    "url": "https://www.riverapp.net/en/river/5817a867ca509c7d1e3d8bc2",
+    "gauges": 32
+   },
+   {
+    "cc": "it",
+    "name": "Drau / Drava",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737188",
+    "gauges": 31
+   },
+   {
+    "cc": "it",
+    "name": "Adige / Etsch",
+    "url": "https://www.riverapp.net/en/river/537fb92b30040a6eae0010f9",
+    "gauges": 20
+   },
+   {
+    "cc": "it",
+    "name": "Secchia",
+    "url": "https://www.riverapp.net/en/river/5817a875ca509c7d1e3d8c43",
+    "gauges": 15
+   },
+   {
+    "cc": "it",
+    "name": "Brenta",
+    "url": "https://www.riverapp.net/en/river/5ade00285782af873509d991",
+    "gauges": 14
+   },
+   {
+    "cc": "it",
+    "name": "Adda",
+    "url": "https://www.riverapp.net/en/river/5b1c37cf5782af51b1c31903",
+    "gauges": 12
+   },
+   {
+    "cc": "it",
+    "name": "Santerno",
+    "url": "https://www.riverapp.net/en/river/5817a86bca509c7d1e3d8be4",
+    "gauges": 7
+   },
+   {
+    "cc": "it",
+    "name": "Chiese",
+    "url": "https://www.riverapp.net/en/river/5af04d6f5782af087a0462be",
+    "gauges": 7
+   },
+   {
+    "cc": "it",
+    "name": "Oglio",
+    "url": "https://www.riverapp.net/en/river/5af04d6f5782af087a0462c4",
+    "gauges": 7
+   },
+   {
+    "cc": "it",
+    "name": "Noce",
+    "url": "https://www.riverapp.net/en/river/5ad797525782af4176e1e873",
+    "gauges": 6
+   },
+   {
+    "cc": "it",
+    "name": "Serio",
+    "url": "https://www.riverapp.net/en/river/5af04d705782af087a0462c6",
+    "gauges": 6
+   },
+   {
+    "cc": "it",
+    "name": "Brembo",
+    "url": "https://www.riverapp.net/en/river/5af04d6e5782af087a0462ba",
+    "gauges": 1
+   },
+   {
+    "cc": "me",
+    "name": "Cijevna",
+    "url": "https://www.riverapp.net/en/river/647f504a0c31075056bc77f3",
+    "gauges": 1
+   },
+   {
+    "cc": "me",
+    "name": "Lim",
+    "url": "https://www.riverapp.net/en/river/68a77614c721ca3f26c5bdb1",
+    "gauges": 1
+   },
+   {
+    "cc": "me",
+    "name": "Ćehotina",
+    "url": "https://www.riverapp.net/en/river/687e55e882d07f574b506573",
+    "gauges": 1
+   },
+   {
+    "cc": "no",
+    "name": "Numedalslågen / Lågen",
+    "url": "https://www.riverapp.net/en/river/556a22b4d4c605ea96d10d70",
+    "gauges": 8
+   },
+   {
+    "cc": "no",
+    "name": "Orkla",
+    "url": "https://www.riverapp.net/en/river/556a22d2d4c605ea96d10e1c",
+    "gauges": 5
+   },
+   {
+    "cc": "no",
+    "name": "Namsen",
+    "url": "https://www.riverapp.net/en/river/556a2257d4c605ea96d10b68",
+    "gauges": 4
+   },
+   {
+    "cc": "no",
+    "name": "Driva",
+    "url": "https://www.riverapp.net/en/river/556a2263d4c605ea96d10ba8",
+    "gauges": 4
+   },
+   {
+    "cc": "no",
+    "name": "Drammenselva",
+    "url": "https://www.riverapp.net/en/river/556a27bdd4c627ce6ac72c73",
+    "gauges": 4
+   },
+   {
+    "cc": "no",
+    "name": "Surna",
+    "url": "https://www.riverapp.net/en/river/556a22cfd4c605ea96d10e0c",
+    "gauges": 3
+   },
+   {
+    "cc": "no",
+    "name": "Vefsna",
+    "url": "https://www.riverapp.net/en/river/556a228ad4c605ea96d10c88",
+    "gauges": 3
+   },
+   {
+    "cc": "no",
+    "name": "Raundalselvi",
+    "url": "https://www.riverapp.net/en/river/556a228fd4c605ea96d10ca0",
+    "gauges": 2
+   },
+   {
+    "cc": "no",
+    "name": "Gaula (Trøndelag)",
+    "url": "https://www.riverapp.net/en/river/556a2265d4c605ea96d10bb0",
+    "gauges": 2
+   },
+   {
+    "cc": "no",
+    "name": "Sjoa",
+    "url": "https://www.riverapp.net/en/river/556a226cd4c605ea96d10be0",
+    "gauges": 2
+   },
+   {
+    "cc": "no",
+    "name": "Målselvvassdraget",
+    "url": "https://www.riverapp.net/en/river/556a22a4d4c605ea96d10d10",
+    "gauges": 2
+   },
+   {
+    "cc": "no",
+    "name": "Stjørdalselva",
+    "url": "https://www.riverapp.net/en/river/556a2281d4c605ea96d10c54",
+    "gauges": 1
+   },
+   {
+    "cc": "no",
+    "name": "Reisaelva",
+    "url": "https://www.riverapp.net/en/river/556a22d1d4c605ea96d10e14",
+    "gauges": 1
+   },
+   {
+    "cc": "pt",
+    "name": "Limia",
+    "url": "https://www.riverapp.net/en/river/6b0de1a0a1e241bce1d7fded",
+    "gauges": 4
+   },
+   {
+    "cc": "pt",
+    "name": "Águeda",
+    "url": "https://www.riverapp.net/en/river/6b1e8b06a7bc9baa828d0dc0",
+    "gauges": 4
+   },
+   {
+    "cc": "pt",
+    "name": "Castro",
+    "url": "https://www.riverapp.net/en/river/6b1eb5aea7bc9baa828d0df7",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Kalixälven",
+    "url": "https://www.riverapp.net/en/river/5e2ca47a473f4b7bee591602",
+    "gauges": 4
+   },
+   {
+    "cc": "se",
+    "name": "Femundelva / Trysilelva / Klarälven",
+    "url": "https://www.riverapp.net/en/river/5532c07fe4b066d3c5b1f842",
+    "gauges": 4
+   },
+   {
+    "cc": "se",
+    "name": "Torneälven",
+    "url": "https://www.riverapp.net/en/river/5e2ca479473f4b7bee5915fa",
+    "gauges": 3
+   },
+   {
+    "cc": "se",
+    "name": "Byskeälven",
+    "url": "https://www.riverapp.net/en/river/5e2ca485473f4b7bee591671",
+    "gauges": 2
+   },
+   {
+    "cc": "se",
+    "name": "Tidan",
+    "url": "https://www.riverapp.net/en/river/5e2ca48f473f4b7bee5916d2",
+    "gauges": 2
+   },
+   {
+    "cc": "se",
+    "name": "Emån",
+    "url": "https://www.riverapp.net/en/river/5e2ca48c473f4b7bee5916ac",
+    "gauges": 2
+   },
+   {
+    "cc": "se",
+    "name": "Viskan",
+    "url": "https://www.riverapp.net/en/river/5e2ca47e473f4b7bee59162d",
+    "gauges": 2
+   },
+   {
+    "cc": "se",
+    "name": "Örekilsälven",
+    "url": "https://www.riverapp.net/en/river/5e2ca487473f4b7bee591681",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Åbyälven",
+    "url": "https://www.riverapp.net/en/river/5e2ca485473f4b7bee59166f",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Ätran",
+    "url": "https://www.riverapp.net/en/river/5e2ca48e473f4b7bee5916c7",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Fylleån",
+    "url": "https://www.riverapp.net/en/river/5e2ca496473f4b7bee59170c",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Högvadsån",
+    "url": "https://www.riverapp.net/en/river/5e2ca48a473f4b7bee59169d",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Rolfsån",
+    "url": "https://www.riverapp.net/en/river/5e2ca48a473f4b7bee59169f",
+    "gauges": 1
+   },
+   {
+    "cc": "se",
+    "name": "Mörrumsån",
+    "url": "https://www.riverapp.net/en/river/5e2ca482473f4b7bee59164c",
+    "gauges": 1
+   },
+   {
+    "cc": "si",
+    "name": "Drau / Drava",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737188",
+    "gauges": 31
+   },
+   {
+    "cc": "si",
+    "name": "Savinja",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d1a",
+    "gauges": 7
+   },
+   {
+    "cc": "si",
+    "name": "Sava Dolinka",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce2",
+    "gauges": 4
+   },
+   {
+    "cc": "si",
+    "name": "Krka",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d36",
+    "gauges": 4
+   },
+   {
+    "cc": "si",
+    "name": "Kolpa",
+    "url": "https://www.riverapp.net/en/river/533c84c3783075778c42e8d3",
+    "gauges": 3
+   },
+   {
+    "cc": "si",
+    "name": "Idrijca",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d4e",
+    "gauges": 2
+   },
+   {
+    "cc": "si",
+    "name": "Unica",
+    "url": "https://www.riverapp.net/en/river/5706c1433dadf927e6941250",
+    "gauges": 1
+   },
+   {
+    "cc": "si",
+    "name": "Učja",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d4a",
+    "gauges": 1
+   },
+   {
+    "cc": "si",
+    "name": "Nadiža",
+    "url": "https://www.riverapp.net/en/river/533c84cb783075778c42e93f",
+    "gauges": 1
+   },
+   {
+    "cc": "si",
+    "name": "Bača",
+    "url": "https://www.riverapp.net/en/river/5706c14d3dadf927e694129a",
+    "gauges": 1
+   },
+   {
+    "cc": "us",
+    "name": "Arkansas River (Co)",
+    "url": "https://www.riverapp.net/en/river/53b33514e4b04f2959d11f7a",
+    "gauges": 26
+   },
+   {
+    "cc": "us",
+    "name": "French Broad River (Nc)",
+    "url": "https://www.riverapp.net/en/river/53de9a5ae4b0f8356d232253",
+    "gauges": 10
+   },
+   {
+    "cc": "us",
+    "name": "Ocmulgee River",
+    "url": "https://www.riverapp.net/en/river/5452a9f7e4b07179033c5b1f",
+    "gauges": 8
+   },
+   {
+    "cc": "us",
+    "name": "Lehigh River",
+    "url": "https://www.riverapp.net/en/river/5452aa07e4b07179033c8bd5",
+    "gauges": 7
+   },
+   {
+    "cc": "us",
+    "name": "Buffalo River (Ar)",
+    "url": "https://www.riverapp.net/en/river/561598f6abcbf51b8578eb7a",
+    "gauges": 6
+   },
+   {
+    "cc": "us",
+    "name": "Animas River (Co)",
+    "url": "https://www.riverapp.net/en/river/53b33517e4b04f2959d122c2",
+    "gauges": 6
+   },
+   {
+    "cc": "us",
+    "name": "Youghiogheny River (Pa)",
+    "url": "https://www.riverapp.net/en/river/5452aa09e4b07179033c903d",
+    "gauges": 6
+   },
+   {
+    "cc": "us",
+    "name": "Salt River (Az)",
+    "url": "https://www.riverapp.net/en/river/56159212abcbf51b8578e9cd",
+    "gauges": 4
+   },
+   {
+    "cc": "us",
+    "name": "New River (Wv)",
+    "url": "https://www.riverapp.net/en/river/56158e62abcbf51b8578e8e9",
+    "gauges": 3
+   },
+   {
+    "cc": "us",
+    "name": "Chattooga River (Ga)",
+    "url": "https://www.riverapp.net/en/river/5452a9f6e4b07179033c59b3",
+    "gauges": 2
+   },
+   {
+    "cc": "us",
+    "name": "Grand River (Oh)",
+    "url": "https://www.riverapp.net/en/river/5452aa00e4b07179033c728b",
+    "gauges": 1
+   },
+   {
+    "cc": "us",
+    "name": "Chagrin River",
+    "url": "https://www.riverapp.net/en/river/5452aa00e4b07179033c7287",
+    "gauges": 1
+   },
+   {
+    "cc": "us",
+    "name": "Conneaut Creek",
+    "url": "https://www.riverapp.net/en/river/5452aa00e4b07179033c728f",
+    "gauges": 1
+   }
+  ],
   "skipped": [
    "mx: HTTP 404",
    "ma: HTTP 404",
@@ -17160,6 +18073,23 @@
    "ge: HTTP 404",
    "al: HTTP 404",
    "eg: HTTP 404"
+  ]
+ },
+ "logos": {
+  "at": "2026-12-17T18:44:12.357Z",
+  "logos": [
+   "whitewater-guide",
+   "riverapp",
+   "trailcode",
+   "wikiloc",
+   "google-my-maps",
+   "saih",
+   "hubeau",
+   "openstreetmap",
+   "open-meteo",
+   "windy",
+   "kayaking-spain",
+   "youtube"
   ]
  }
 }
