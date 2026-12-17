@@ -9,6 +9,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
 const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días']];
 const cache = new Map();
+const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', 'saih-ebro': 'SAIH Ebro', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 
 const cfs = () => getSettings().units.flow === 'cfs';
 const nf = (n, d) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -58,7 +59,7 @@ function status(v, r) {
 function optionsFor(d) {
   const f = d.flow || {};
   // Fichas generadas antes de la lista de fuentes: se usa el medidor principal (flow.station).
-  const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
+  const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: SRC_NAME[f.station.src] || f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
   const list = stations.map((s) => ({
     key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url,
     label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.api ? '' : ' (solo enlace)'}`,
