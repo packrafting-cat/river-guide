@@ -15381,5 +15381,1785 @@
    }
   ]
  },
- "at": "2026-12-17T18:40:11.926Z"
+ "at": "2026-12-17T18:41:43.166Z",
+ "riverapp": {
+  "at": "2026-12-17T18:41:43.164Z",
+  "matches": [
+   {
+    "cc": "ch",
+    "river": "Doubs",
+    "ids": [
+     "doubs-soubey-camping-tariche"
+    ],
+    "name": "Doubs",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d7625",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gr",
+    "river": "Acheront",
+    "ids": [
+     "acheront-aqueronte-springs"
+    ],
+    "name": "Acheron",
+    "url": "https://www.riverapp.net/en/river/6a81d2ebb29c0f3cc3cb52d5",
+    "gauges": null,
+    "conf": "media"
+   },
+   {
+    "cc": "gr",
+    "river": "Arachthos",
+    "ids": [
+     "arachthos-arachtos-gorge",
+     "arachthos-lower",
+     "arachthos-milkiway-upper"
+    ],
+    "name": "Arachthos / Άραχθος",
+    "url": "https://www.riverapp.net/en/river/68396d684ee7d325bf99bc80",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gr",
+    "river": "Venetikos",
+    "ids": [
+     "venetikos-eleutheroxori-bridge-agapi"
+    ],
+    "name": "Venetikos / Mileapotamos",
+    "url": "https://www.riverapp.net/en/river/6a81d98fb29c0f3cc3cb52dd",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gr",
+    "river": "Voidomatis",
+    "ids": [
+     "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
+     "voidomatis-vikos-gorge"
+    ],
+    "name": "Voidomatis / Βοϊδομάτης",
+    "url": "https://www.riverapp.net/en/river/68396e1b4ee7d325bf99bc82",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ara",
+    "ids": [
+     "ara-broto-fiscal",
+     "ara-paso-de-la-chicane",
+     "ara-t0-rampas-de-bujaruelo",
+     "ara-t1-los-navarros",
+     "ara-t2-broto-a-fiscal",
+     "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara",
+     "ara-t3-janovas",
+     "ara-torla-broto"
+    ],
+    "name": "Ara",
+    "url": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Arnego",
+    "ids": [
+     "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
+     "arnego-bajo-arnego",
+     "arnego-tramo-clasico"
+    ],
+    "name": "Arnego",
+    "url": "https://www.riverapp.net/en/river/6b1e91b2a7bc9baa828d0dcc",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Bergantes",
+    "ids": [
+     "bergantes-bajada-con-carlos",
+     "bergantes-bajada-con-david",
+     "bergantes-bajada-con-luis",
+     "bergantes-forcall-frontera-castello-teruel"
+    ],
+    "name": "Bergantes",
+    "url": "https://www.riverapp.net/en/river/5c5437745782af3c9c9aa8c3",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Burbia",
+    "ids": [
+     "burbia-paradaseca-villafranca-del-bierzo"
+    ],
+    "name": "Burbia",
+    "url": "https://www.riverapp.net/en/river/6b0de250a1e241bce1d7fe22",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cabe",
+    "ids": [
+     "cabe-t1-alto-cabe",
+     "cabe-t2-bajo-cabe"
+    ],
+    "name": "Cabe",
+    "url": "https://www.riverapp.net/en/river/6b0de1f0a1e241bce1d7fe0c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cabrera",
+    "ids": [
+     "cabrera-llamas-de-cabrera-pombriego"
+    ],
+    "name": "Cabrera",
+    "url": "https://www.riverapp.net/en/river/6b0de199a1e241bce1d7fde9",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cardener",
+    "ids": [
+     "cardener-t1-presa-llosa-de-cavall-a-olius",
+     "cardener-t1-presa-llosa-de-cavall-a-olius",
+     "cardener-t1-presa-llosa-de-cavall-a-olius",
+     "cardener-t2-presa-de-san-ponc-a-presa",
+     "cardener-t2-presa-de-san-ponc-a-presa",
+     "cardener-t2-presa-de-san-ponc-a-presa"
+    ],
+    "name": "Cardener",
+    "url": "https://www.riverapp.net/en/river/6331f445863a079423bcde03",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cares",
+    "ids": [
+     "cares-t1-alto-cares",
+     "cares-t2-bajo-cares",
+     "cares-t3-cares-hasta-el-mar"
+    ],
+    "name": "Cares",
+    "url": "https://www.riverapp.net/en/river/6b1eb446a7bc9baa828d0df4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cinca",
+    "ids": [
+     "cinca-congost-entremon",
+     "cinca-congosto-de-las-devotas",
+     "cinca-descenso-del-cinca",
+     "cinca-fraga-a-las-pasarelas-del-segre",
+     "cinca-fraga-a-las-pasarelas-del-segre",
+     "cinca-fraga-a-las-pasarelas-del-segre",
+     "cinca-fraga-aiguabarreig",
+     "cinca-osso-de-cinca-a-fraga",
+     "cinca-t0-de-hospital-a-ainsa",
+     "cinca-t1-puente-de-las-pilas-a-monzon",
+     "cinca-t2-de-monzon-a-albalate",
+     "cinca-t3-albalate-a-fraga"
+    ],
+    "name": "Cinca",
+    "url": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Cinqueta",
+    "ids": [
+     "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas",
+     "cinqueta-t2-el-clasico",
+     "cinqueta-t3-las-dos-ultimas-gorgas",
+     "cinqueta-t4-cinqueta-base"
+    ],
+    "name": "Cinqueta",
+    "url": "https://www.riverapp.net/en/river/5c54378f5782af3c9c9aa8d4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Deza",
+    "ids": [
+     "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
+     "deza-t1-train-section",
+     "deza-t2-alto-deza",
+     "deza-t3-clasico-clase-iii",
+     "deza-t4-canon-del-deza-clasico-clase-iv",
+     "deza-t5-bajo-deza",
+     "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-"
+    ],
+    "name": "Deza",
+    "url": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ebro",
+    "ids": [
+     "ebro-alto-ebro",
+     "ebro-bikerafting-miravet-benifallet",
+     "ebro-bikerafting-miravet-benifallet",
+     "ebro-bikerafting-miravet-benifallet",
+     "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+     "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+     "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+     "ebro-desfiladero-de-los-hocinos",
+     "ebro-garcia-benifallet-otonal",
+     "ebro-garcia-benifallet-otonal",
+     "ebro-garcia-benifallet-otonal",
+     "ebro-hoces-del-alto-ebro-y-rudron",
+     "ebro-primaveral-del-ebre-2026-kayak-espada-millars",
+     "ebro-primaveral-del-ebre-2026-kayak-espada-millars",
+     "ebro-primaveral-del-ebre-2026-kayak-espada-millars",
+     "ebro-rio-ebro-todos-los-tramos",
+     "ebro-rio-ebro-todos-los-tramos",
+     "ebro-rio-ebro-todos-los-tramos",
+     "ebro-tortosa-amposta-2",
+     "ebro-tortosa-amposta-2",
+     "ebro-tortosa-amposta-2",
+     "ebro-tortosa-amposta-3",
+     "ebro-tortosa-amposta-3",
+     "ebro-tortosa-amposta-3",
+     "ebro-tortosa-amposta",
+     "ebro-tortosa-amposta",
+     "ebro-tortosa-amposta",
+     "ebro-tortosa-illa-dels-bous-campredo",
+     "ebro-tortosa-illa-dels-bous-campredo",
+     "ebro-tortosa-illa-dels-bous-campredo",
+     "ebro-xerta-tortosa",
+     "ebro-xerta-tortosa",
+     "ebro-xerta-tortosa"
+    ],
+    "name": "Ebro",
+    "url": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ésera",
+    "ids": [
+     "esera-campo-base-rafting-esera",
+     "esera-campo-silla-2",
+     "esera-campo-silla-3",
+     "esera-campo-silla",
+     "esera-congosto-de-olvena",
+     "esera-despues-piramides-perrarua",
+     "esera-integral-campo-a-perrarua-2",
+     "esera-integral-campo-a-perrarua-3",
+     "esera-integral-campo-a-perrarua-4",
+     "esera-integral-campo-a-perrarua-5",
+     "esera-integral-campo-a-perrarua-6",
+     "esera-integral-campo-a-perrarua",
+     "esera-integral-de-campo-a-perarrua-2",
+     "esera-integral-de-campo-a-perarrua-3",
+     "esera-integral-de-campo-a-perarrua"
+    ],
+    "name": "Esera",
+    "url": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Esla",
+    "ids": [
+     "esla-classic-comercial-eslalom",
+     "esla-t1-de-cremenes-a-sabero-2",
+     "esla-t1-de-cremenes-a-sabero"
+    ],
+    "name": "Esla",
+    "url": "https://www.riverapp.net/en/river/6b1ebec4a7bc9baa828d0e0c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Gállego",
+    "ids": [
+     "gallego-campo-eslalom-murillo",
+     "gallego-clasico-presa-pantano-pena-murillo-2",
+     "gallego-clasico-presa-pantano-pena-murillo-3",
+     "gallego-clasico-presa-pantano-pena-murillo-4",
+     "gallego-clasico-presa-pantano-pena-murillo",
+     "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2",
+     "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo",
+     "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+     "gallego-murillo-puente-santa-eulalia-gallego"
+    ],
+    "name": "Gallégo",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Gándara",
+    "ids": [
+     "gandara-tramo-0",
+     "gandara-tramo-1",
+     "gandara-tramo-3",
+     "gandara-tramo-4"
+    ],
+    "name": "Gándara",
+    "url": "https://www.riverapp.net/en/river/6b1ec3fda7bc9baa828d0e16",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Garona",
+    "ids": [
+     "garona-bossost-frontera",
+     "garona-bossost-frontera",
+     "garona-bossost-frontera",
+     "garona-luis-audio-niveles",
+     "garona-luis-audio-niveles",
+     "garona-luis-audio-niveles"
+    ],
+    "name": "Garona",
+    "url": "https://www.riverapp.net/en/river/5c5438105782af3c9c9aa90e",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Irati",
+    "ids": [
+     "irati-foz-de-lumbier-2",
+     "irati-foz-de-lumbier"
+    ],
+    "name": "Irati",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d4633f5",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Iregua",
+    "ids": [
+     "iregua-t1-clasico-del-iregua-el-sifon"
+    ],
+    "name": "Iregua",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d46340e",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Isábena",
+    "ids": [
+     "isabena-extension-del-tramo-bajo-capella-graus",
+     "isabena-extension-del-tramo-medio",
+     "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+     "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+     "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
+    ],
+    "name": "Isábena",
+    "url": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Isoba",
+    "ids": [
+     "isoba-de-isoba-al-porma"
+    ],
+    "name": "Isoba",
+    "url": "https://www.riverapp.net/en/river/6b1ec9d1a7bc9baa828d0e1e",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Jerea",
+    "ids": [
+     "jerea-cascada-del-penon-de-tobalina",
+     "jerea-desfiladero-del-jerea"
+    ],
+    "name": "Jerea",
+    "url": "https://www.riverapp.net/en/river/5c54386b5782af3c9c9aa935",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Llobregat",
+    "ids": [
+     "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
+     "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
+     "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
+     "llobregat-t2-sector-pont-de-pedret",
+     "llobregat-t2-sector-pont-de-pedret",
+     "llobregat-t2-sector-pont-de-pedret"
+    ],
+    "name": "Llobregat",
+    "url": "https://www.riverapp.net/en/river/5c5743315782af55f776508b",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Lor",
+    "ids": [
+     "lor-tramo-alto",
+     "lor-tramo-bajo-del-lor-2-veces",
+     "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+     "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b"
+    ],
+    "name": "Lor",
+    "url": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Miño",
+    "ids": [
+     "mino-t1-tramo-belesar-chantada",
+     "mino-t2-de-melgacao-a-arbo-frontera-con-portugal"
+    ],
+    "name": "Miño",
+    "url": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Najerilla",
+    "ids": [
+     "najerilla-venta-del-goyo-salto-de-la-manta"
+    ],
+    "name": "Najerilla",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d463412",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Nela",
+    "ids": [
+     "nela-tramo-final-hasta-el-rio-ebro-en-trespaderne"
+    ],
+    "name": "Nela",
+    "url": "https://www.riverapp.net/en/river/5c5438b25782af3c9c9aa959",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Noguera Pallaresa",
+    "ids": [
+     "noguera-pallaresa-baro-collegats",
+     "noguera-pallaresa-baro-collegats",
+     "noguera-pallaresa-baro-collegats",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+     "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort-2",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort-2",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort-2",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort",
+     "noguera-pallaresa-clasico-llavorsi-rialp-sort",
+     "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+     "noguera-pallaresa-congost-de-collegats",
+     "noguera-pallaresa-congost-de-collegats",
+     "noguera-pallaresa-congost-de-collegats",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+     "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+     "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
+     "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
+     "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
+     "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+     "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+     "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+     "noguera-pallaresa-llavorsi-a-rialp",
+     "noguera-pallaresa-llavorsi-a-rialp",
+     "noguera-pallaresa-llavorsi-a-rialp",
+     "noguera-pallaresa-llavorsi-a-sort",
+     "noguera-pallaresa-llavorsi-a-sort",
+     "noguera-pallaresa-llavorsi-a-sort",
+     "noguera-pallaresa-llavorsi-collegats",
+     "noguera-pallaresa-llavorsi-collegats",
+     "noguera-pallaresa-llavorsi-collegats",
+     "noguera-pallaresa-llavorsi-rialp-classic-2",
+     "noguera-pallaresa-llavorsi-rialp-classic-2",
+     "noguera-pallaresa-llavorsi-rialp-classic-2",
+     "noguera-pallaresa-llavorsi-rialp-classic-3",
+     "noguera-pallaresa-llavorsi-rialp-classic-3",
+     "noguera-pallaresa-llavorsi-rialp-classic-3",
+     "noguera-pallaresa-llavorsi-rialp-classic",
+     "noguera-pallaresa-llavorsi-rialp-classic",
+     "noguera-pallaresa-llavorsi-rialp-classic",
+     "noguera-pallaresa-rialp-sort",
+     "noguera-pallaresa-rialp-sort",
+     "noguera-pallaresa-rialp-sort",
+     "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort",
+     "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort",
+     "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort",
+     "noguera-pallaresa-slalom-sort",
+     "noguera-pallaresa-slalom-sort",
+     "noguera-pallaresa-slalom-sort",
+     "noguera-pallaresa-sort-agost-2024",
+     "noguera-pallaresa-sort-agost-2024",
+     "noguera-pallaresa-sort-agost-2024",
+     "noguera-pallaresa-sort-collegats",
+     "noguera-pallaresa-sort-collegats",
+     "noguera-pallaresa-sort-collegats",
+     "noguera-pallaresa-sort-gerri-de-la-sal",
+     "noguera-pallaresa-sort-gerri-de-la-sal",
+     "noguera-pallaresa-sort-gerri-de-la-sal"
+    ],
+    "name": "Noguera Pallaresa",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Noguera Ribagorzana",
+    "ids": [
+     "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+     "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+     "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+     "noguera-ribagorzana-congost-montrebei",
+     "noguera-ribagorzana-congost-montrebei",
+     "noguera-ribagorzana-congost-montrebei",
+     "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles",
+     "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles",
+     "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles"
+    ],
+    "name": "Noguera Ribagorzana",
+    "url": "https://www.riverapp.net/en/river/5c5438c25782af3c9c9aa95d",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Oca + Ebro",
+    "ids": [
+     "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la"
+    ],
+    "name": "Oca",
+    "url": "https://www.riverapp.net/en/river/5c5438cb5782af3c9c9aa961",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ponga",
+    "ids": [
+     "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+    ],
+    "name": "Ponga",
+    "url": "https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Saja",
+    "ids": [
+     "saja-t1-de-pozo-del-amo-a-saja",
+     "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+     "saja-t3-de-correpoco-a-renedo"
+    ],
+    "name": "Saja",
+    "url": "https://www.riverapp.net/en/river/6b2286ceb4c1f3fc579e36be",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Segre",
+    "ids": [
+     "segre-aiguabarreig-cinca-segre-a-mequinensa",
+     "segre-aiguabarreig-cinca-segre-a-mequinensa",
+     "segre-aiguabarreig-cinca-segre-a-mequinensa",
+     "segre-camp-eslalom-seu-urgell",
+     "segre-camp-eslalom-seu-urgell",
+     "segre-camp-eslalom-seu-urgell",
+     "segre-congost-de-camarasa",
+     "segre-congost-de-camarasa",
+     "segre-congost-de-camarasa",
+     "segre-congostmu-rapids-fins-panta-camarassa",
+     "segre-congostmu-rapids-fins-panta-camarassa",
+     "segre-congostmu-rapids-fins-panta-camarassa",
+     "segre-cua-panta-camarassa",
+     "segre-cua-panta-camarassa",
+     "segre-cua-panta-camarassa",
+     "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+     "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+     "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+     "segre-eslalom-ponts",
+     "segre-eslalom-ponts",
+     "segre-eslalom-ponts",
+     "segre-eslalon-de-ponts-2",
+     "segre-eslalon-de-ponts-2",
+     "segre-eslalon-de-ponts-2",
+     "segre-eslalon-de-ponts",
+     "segre-eslalon-de-ponts",
+     "segre-eslalon-de-ponts",
+     "segre-slalom-ponts-2",
+     "segre-slalom-ponts-2",
+     "segre-slalom-ponts-2",
+     "segre-slalom-ponts",
+     "segre-slalom-ponts",
+     "segre-slalom-ponts",
+     "segre-tramo-final-segre-hasta-aiguabarreig-2",
+     "segre-tramo-final-segre-hasta-aiguabarreig-2",
+     "segre-tramo-final-segre-hasta-aiguabarreig-2",
+     "segre-tramo-final-segre-hasta-aiguabarreig",
+     "segre-tramo-final-segre-hasta-aiguabarreig",
+     "segre-tramo-final-segre-hasta-aiguabarreig",
+     "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+     "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+     "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+     "segre-tx-de-martinet-a-arseguel",
+     "segre-tx-de-martinet-a-arseguel",
+     "segre-tx-de-martinet-a-arseguel",
+     "segre-tx-prop-seu-urgell",
+     "segre-tx-prop-seu-urgell",
+     "segre-tx-prop-seu-urgell",
+     "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet",
+     "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet",
+     "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet"
+    ],
+    "name": "Segre",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Sella",
+    "ids": [
+     "sella-descenso-internacional-del-sella"
+    ],
+    "name": "Sella",
+    "url": "https://www.riverapp.net/en/river/6b228b4fb4c1f3fc579e36f8",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Sil",
+    "ids": [
+     "sil-canon-de-sobradelo-en-el-rio-sil",
+     "sil-sobradelo-o-barco-de-valdeorras"
+    ],
+    "name": "Sil",
+    "url": "https://www.riverapp.net/en/river/6b0de17ca1e241bce1d7fdde",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Sor",
+    "ids": [
+     "sor-t0-rego-de-santar",
+     "sor-t1-ambosores",
+     "sor-t2-clasic",
+     "sor-t3-clasic-lower",
+     "sor-t4-school-run"
+    ],
+    "name": "Sor",
+    "url": "https://www.riverapp.net/en/river/6b23b327f98f1e0191b9b82d",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ter",
+    "ids": [
+     "ter-bescano-girona",
+     "ter-bescano-girona",
+     "ter-bescano-girona",
+     "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+     "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+     "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+     "ter-kab-sprint-giant-slalom",
+     "ter-kab-sprint-giant-slalom",
+     "ter-kab-sprint-giant-slalom",
+     "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
+     "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
+     "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
+     "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+     "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+     "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+     "ter-tx-de-ripoll-a-montesquiu",
+     "ter-tx-de-ripoll-a-montesquiu",
+     "ter-tx-de-ripoll-a-montesquiu"
+    ],
+    "name": "Ter",
+    "url": "https://www.riverapp.net/en/river/5c5743355782af55f776509e",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Ulla",
+    "ids": [
+     "ulla-mitico",
+     "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao"
+    ],
+    "name": "Ulla",
+    "url": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Urederra",
+    "ids": [
+     "urederra-lower",
+     "urederra-upper"
+    ],
+    "name": "Urederra",
+    "url": "https://www.riverapp.net/en/river/5c54396d5782af3c9c9aa9a7",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "es",
+    "river": "Veral",
+    "ids": [
+     "veral-3er-puente-des-de-anso-a-aforo-foz-bienes"
+    ],
+    "name": "Veral (rio)",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d4633fd",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Allier",
+    "ids": [
+     "allier-p1-allier-superieur",
+     "allier-p10-vieille-brioude-auzon",
+     "allier-p11-prades-chanteuges",
+     "allier-p12-chanteuges-langeac",
+     "allier-p19-dallet-joze",
+     "allier-p2-saint-etienne-du-vigan-joncheres",
+     "allier-p3-joncheres-chapeauroux",
+     "allier-p4-chapeauroux-pont-d-alleyras",
+     "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
+     "allier-p6-monistrol-prades",
+     "allier-p7-prades-langeac",
+     "allier-p8-langeac-lavoute-chilhac",
+     "allier-p9-lavoute-chilhac-vieille-brioude"
+    ],
+    "name": "Allier",
+    "url": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Ardèche",
+    "ids": [
+     "ardeche-clasico-gorgas-ardeche-2",
+     "ardeche-clasico-gorgas-ardeche",
+     "ardeche-tram-del-pont-d-arc"
+    ],
+    "name": "Ardèche",
+    "url": "https://www.riverapp.net/en/river/52a0c9dbe4b03f58295e7054",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Aude",
+    "ids": [
+     "aude-puicheric-tourozelle",
+     "aude-t4-gorges-de-saint-georges-2",
+     "aude-t4-gorges-de-saint-georges",
+     "aude-t5-l-entre-2-gorges-2",
+     "aude-t5-l-entre-2-gorges-amb-xiquets",
+     "aude-t5-l-entre-2-gorges",
+     "aude-t6-defile-de-pierre-lys-2",
+     "aude-t6-defile-de-pierre-lys"
+    ],
+    "name": "Aude",
+    "url": "https://www.riverapp.net/en/river/52a0c9bee4b03f58295e6ec0",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Aveyron",
+    "ids": [
+     "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey"
+    ],
+    "name": "Aveyron (Loiret)",
+    "url": "https://www.riverapp.net/en/river/5e64a4df62d14e73ded05506",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Bachelard",
+    "ids": [
+     "bachelard-t1-bajo-bachelard"
+    ],
+    "name": "Bachelard",
+    "url": "https://www.riverapp.net/en/river/587a880e0229c8c529b6d9d0",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Dordogne",
+    "ids": [
+     "dordogne-packraft-en-rio-dordogne-en-francia"
+    ],
+    "name": "Dordogne",
+    "url": "https://www.riverapp.net/en/river/52a0c9f2e4b03f58295e71e8",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Doubs",
+    "ids": [
+     "doubs-presa-grobois-a-saint-hippolyte",
+     "doubs-soubey-camping-tariche"
+    ],
+    "name": "Doubs",
+    "url": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d7625",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Drac Blanc",
+    "ids": [
+     "drac-blanc-tramo-clasico"
+    ],
+    "name": "Drac Blanc",
+    "url": "https://www.riverapp.net/en/river/624db8a4cff47e000105ed97",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Drac",
+    "ids": [
+     "drac-clasico-mekong-camping-a-puente",
+     "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+     "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
+     "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac"
+    ],
+    "name": "Drac",
+    "url": "https://www.riverapp.net/en/river/52a0e6a5e4b09e9f7f03a5b5",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Drôme",
+    "ids": [
+     "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+     "drome-de-die-a-salhans-trainrafting",
+     "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii",
+     "drome-t1-drome-pont-de-quart-die-ii-iii",
+     "drome-t3-drome-saillans-aouste-sur-sye-clase-ii"
+    ],
+    "name": "Drôme (Vire)",
+    "url": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Durance",
+    "ids": [
+     "durance-clasico-confluencia-gil-a-embrun",
+     "durance-clasico-tramo-final-gil-a-embrun",
+     "durance-slalom-l-argentiere-la-bessee",
+     "durance-slalom-st-clement",
+     "durance-t1-malafosse-la-vachette-le-fontenil",
+     "durance-t10-pont-de-rochebrune-tallard",
+     "durance-t11-la-saulce-monetier-allemont",
+     "durance-t12-monetier-allemont-sisteron",
+     "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+     "durance-t3-briancon-prelles-pont-du-villaret",
+     "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+     "durance-t5-l-argentiere-la-roche-de-rame",
+     "durance-t6-la-roche-de-rame-saint-crepin",
+     "durance-t7-saint-crepin-saint-clement",
+     "durance-t8-saint-clement-le-rabioux",
+     "durance-t9-le-rabioux-embrun"
+    ],
+    "name": "Durance",
+    "url": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Fier",
+    "ids": [
+     "fier-p3-dingy-a-naus-naves",
+     "fier-p4-naus-a-brogny",
+     "fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy",
+     "fier-p6-lovagny-moye"
+    ],
+    "name": "Fier",
+    "url": "https://www.riverapp.net/en/river/52a0ca21e4b03f58295e7730",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Fontaulière + Ardèche",
+    "ids": [
+     "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+     "fontauliere-ardeche-todo-ruta-domingo"
+    ],
+    "name": "Fontaulière",
+    "url": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Gardon",
+    "ids": [
+     "gardon-gorges-del-gardon",
+     "gardon-pont-du-gard"
+    ],
+    "name": "Gardon",
+    "url": "https://www.riverapp.net/en/river/52a0c9c4e4b03f58295e6f04",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Gave de Pau",
+    "ids": [
+     "gave-de-pau-vilellongue-lourdes"
+    ],
+    "name": "Gave de Pau",
+    "url": "https://www.riverapp.net/en/river/52a0ca2de4b03f58295e787c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Giffre",
+    "ids": [
+     "giffre-gorges-tines-sixt-fer-a-cheval-samoens"
+    ],
+    "name": "Giffre",
+    "url": "https://www.riverapp.net/en/river/52a4e0253004ca83dc447da8",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Guil",
+    "ids": [
+     "guil-t1-de-abries-a-aiguilles",
+     "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+     "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+     "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+     "guil-t5-la-grille-lac-de-la-maison-du-roy",
+     "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
+     "guil-t7-vallee-des-masques-guillestre-saint-clement"
+    ],
+    "name": "Guil",
+    "url": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Gyronde + Durance",
+    "ids": [
+     "gyronde-durance-ruta-completa-porteando-el-infranqueable",
+     "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+     "gyronde-st-antoine-a-vallouise",
+     "gyronde-t1-vallouise-les-vigneaux",
+     "gyronde-t2-rapide-des-vigneaux",
+     "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance"
+    ],
+    "name": "Gyronde",
+    "url": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Hérault",
+    "ids": [
+     "herault-t4-canon-del-diable",
+     "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac"
+    ],
+    "name": "Hérault",
+    "url": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Isère",
+    "ids": [
+     "isere-campo-slalom-bourg-de-sant-maurice",
+     "isere-clasico-bourg-de-saint-maurice-aime"
+    ],
+    "name": "Isère",
+    "url": "https://www.riverapp.net/en/river/52a0ca1de4b03f58295e767c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Lot",
+    "ids": [
+     "lot-t1-de-st-laurent-a-st-genies"
+    ],
+    "name": "Lot",
+    "url": "https://www.riverapp.net/en/river/52a0c9ece4b03f58295e716c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Neste du Louron",
+    "ids": [
+     "neste-du-louron-t1-adervielle-centrale-d-avajan",
+     "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau"
+    ],
+    "name": "Neste du Louron",
+    "url": "https://www.riverapp.net/en/river/52a0c9e0e4b03f58295e70a4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Nive/Irrobi",
+    "ids": [
+     "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+     "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+     "nive-irrobi-stade-d-eaux-vives-itxassou"
+    ],
+    "name": "Nive",
+    "url": "https://www.riverapp.net/en/river/52a0ca2de4b03f58295e7894",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Orb",
+    "ids": [
+     "orb-t1-colombieres-tarassac",
+     "orb-t2-tarassac-ceps",
+     "orb-t3-ceps-cessenon",
+     "orb-t4-campo-eslalon-aire-de-reals",
+     "orb-tobogan-de-colombiers-aire-de-reals"
+    ],
+    "name": "Orb",
+    "url": "https://www.riverapp.net/en/river/52a0c9c9e4b03f58295e6f4c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Séveraisse",
+    "ids": [
+     "severaisse-clasico-le-bourg-a-puente-antes-presa-2",
+     "severaisse-clasico-le-bourg-a-puente-antes-presa"
+    ],
+    "name": "Séveraisse",
+    "url": "https://www.riverapp.net/en/river/6a52a4792c28a8a96df38989",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Sorgue",
+    "ids": [
+     "sorgue-t1-sorgue-superior",
+     "sorgue-t2-de-isle-a-entraigues"
+    ],
+    "name": "Sorgue",
+    "url": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7558",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Souloise",
+    "ids": [
+     "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet-2",
+     "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet"
+    ],
+    "name": "Souloise",
+    "url": "https://www.riverapp.net/en/river/64904c30b122625fe12a8b49",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Tarn",
+    "ids": [
+     "tarn-les-vignes-le-rozier",
+     "tarn-p1-les-sources-du-tarn",
+     "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy",
+     "tarn-p4-haut-tarn",
+     "tarn-p5-moyen-tarn-classique",
+     "tarn-p6-cocures-florac",
+     "tarn-p7-florac-sainte-enimie",
+     "tarn-p8a-sainte-enimie-la-malene",
+     "tarn-p8b-la-malene-pas-de-soucy"
+    ],
+    "name": "Tarn",
+    "url": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Tech",
+    "ids": [
+     "tech-t1-alto-tech",
+     "tech-t2-arles-amelie-pont-bernardo-tech-midle-1",
+     "tech-t3-centre-pont-bernardo-amelie-tech-midle-2",
+     "tech-t5-les-embulsades-tech-lower"
+    ],
+    "name": "Tech",
+    "url": "https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Ubaye",
+    "ids": [
+     "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+     "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+     "ubaye-t0-gorges-de-st-paul",
+     "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+     "ubaye-t2-ubaye-jausiers-les-thuiles",
+     "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+     "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+     "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
+     "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+     "ubaye-tramo-clasico-de-le-martinet-le-lauzet"
+    ],
+    "name": "Ubaye",
+    "url": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Var",
+    "ids": [
+     "var-gorges-daluis-2",
+     "var-gorges-daluis"
+    ],
+    "name": "Var",
+    "url": "https://www.riverapp.net/en/river/52a0ca3be4b03f58295e7a7c",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Verdon",
+    "ids": [
+     "verdon-eslalom-vinon-sur-verdon",
+     "verdon-precanon-canon-del-verdon-hasta-estelliere",
+     "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
+     "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+     "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+     "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-"
+    ],
+    "name": "Verdon",
+    "url": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Vézère",
+    "ids": [
+     "vezere-montignac-chateau-de-belcayre"
+    ],
+    "name": "Vézère",
+    "url": "https://www.riverapp.net/en/river/52a0c9f2e4b03f58295e71e0",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "fr",
+    "river": "Vienne",
+    "ids": [
+     "vienne-aix-survienne-saint-victurnien",
+     "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club"
+    ],
+    "name": "Vienne (Hermanville)",
+    "url": "https://www.riverapp.net/en/river/66a3650b90f4352e4061b216",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Ayasse",
+    "ids": [
+     "ayasse-pontboset-frontiere",
+     "ayasse-trambesere-la-chataigne"
+    ],
+    "name": "Ayasse",
+    "url": "https://www.riverapp.net/en/river/566d7e033264590d562f0978",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Dora Baltea",
+    "ids": [
+     "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v",
+     "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v",
+     "dora-baltea-t3-champex-pre-saint-didier-clase-iv",
+     "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv",
+     "dora-baltea-t5-morgex-le-champs-clase-iv",
+     "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v",
+     "dora-baltea-t7-leverogne-chavonne-clase-iii-iv-iv"
+    ],
+    "name": "Dora Baltea",
+    "url": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Egua",
+    "ids": [
+     "egua-ferrate-a-salto-del-cilindro"
+    ],
+    "name": "Egua",
+    "url": "https://www.riverapp.net/en/river/55132b1ef13b2b4422ea8a44",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Lima",
+    "ids": [
+     "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio",
+     "lima-t2-alta-inferiore-centrale-di-lucchio-ponte-maggio",
+     "lima-t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero",
+     "lima-t4-media-ponte-nero-ponte-militare-di-cevoli",
+     "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2",
+     "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene"
+    ],
+    "name": "Lima",
+    "url": "https://www.riverapp.net/en/river/5ab109445782af191847d4e8",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Serchio",
+    "ids": [
+     "serchio-t1-castenuovo-campia",
+     "serchio-t2-campia-borgo-a-mozzano"
+    ],
+    "name": "Serchio",
+    "url": "https://www.riverapp.net/en/river/5ab109405782af191847d4d6",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Sermenza",
+    "ids": [
+     "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
+     "sermenza-lower-sermenza-boccioleto-a-balmuccia",
+     "sermenza-tramo-boccioleto-entrada-del-canyon"
+    ],
+    "name": "Sermenza",
+    "url": "https://www.riverapp.net/en/river/5e46bcd61c14b21eecabb8db",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "it",
+    "river": "Sesia",
+    "ids": [
+     "sesia-alpine-sprint",
+     "sesia-clasico",
+     "sesia-de-piode-a-boss-kayak-2",
+     "sesia-de-piode-a-boss-kayak",
+     "sesia-piode-scopello-desembarque-confirmado",
+     "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx"
+    ],
+    "name": "Sesia",
+    "url": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "me",
+    "river": "Bijela",
+    "ids": [
+     "bijela-bijela"
+    ],
+    "name": "Bijela",
+    "url": "https://www.riverapp.net/en/river/647f504b0c31075056bc77f5",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "me",
+    "river": "Bukovica",
+    "ids": [
+     "bukovica-lower",
+     "bukovica-upper"
+    ],
+    "name": "Bukovica",
+    "url": "https://www.riverapp.net/en/river/68a77611c721ca3f26c5bdaf",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "me",
+    "river": "Morača",
+    "ids": [
+     "moraca-lower",
+     "moraca-middle",
+     "moraca-platje-canyon",
+     "moraca-upper"
+    ],
+    "name": "Morača",
+    "url": "https://www.riverapp.net/en/river/647f50490c31075056bc77f1",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "me",
+    "river": "Mrtvica",
+    "ids": [
+     "mrtvica-hike-in"
+    ],
+    "name": "Mrtvica",
+    "url": "https://www.riverapp.net/en/river/647f50490c31075056bc77ed",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "me",
+    "river": "Tara",
+    "ids": [
+     "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab",
+     "tara-del-camping-grab-a-scepan-polje",
+     "tara-embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto",
+     "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
+     "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
+     "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
+     "tara-tara-integral"
+    ],
+    "name": "Tara",
+    "url": "https://www.riverapp.net/en/river/647f4faf0c31075056bc77e3",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "hr",
+    "river": "Cetina",
+    "ids": [
+     "cetina-t1-tramo-superior-antes-de-la-presa",
+     "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis"
+    ],
+    "name": "Cetina",
+    "url": "https://www.riverapp.net/en/river/59e4cda55782af5bfb6eaf06",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "hr",
+    "river": "Mrežnica",
+    "ids": [
+     "mreznica-lower-mrzenica",
+     "mreznica-tramo-superior-no-realizado-pero-documentado"
+    ],
+    "name": "Mrežnica",
+    "url": "https://www.riverapp.net/en/river/59e4d15d5782af5bfb6edcda",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "hr",
+    "river": "Zrmanja",
+    "ids": [
+     "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski",
+     "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci"
+    ],
+    "name": "Zrmanja",
+    "url": "https://www.riverapp.net/en/river/59e4cd7f5782af5bfb6ead3d",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "us",
+    "river": "Colorado",
+    "ids": [
+     "colorado-integral-grand-canyon-2",
+     "colorado-integral-grand-canyon",
+     "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+     "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+     "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+     "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+     "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+     "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+     "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+     "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+     "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+     "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+     "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+     "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+     "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+     "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+     "colorado-t16-223-mile-camp-a-diamond-creek",
+     "colorado-t16-232-mile-camp-a-diamond-creek",
+     "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+     "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+     "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+     "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
+     "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+     "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
+     "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+     "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
+     "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+     "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+     "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
+     "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
+     "colorado-t8-boucher-camp-a-bass-camp",
+     "colorado-t8-crystal-camp-a-bass-camp",
+     "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
+     "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp"
+    ],
+    "name": "Colorado River (Texas)",
+    "url": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "us",
+    "river": "San Juan",
+    "ids": [
+     "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills"
+    ],
+    "name": "San Juan River (Ut)",
+    "url": "https://www.riverapp.net/en/river/56158fafabcbf51b8578e939",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Dee",
+    "ids": [
+     "dee-horseshoe-llangollen",
+     "dee-repeticion-tramo-clasico-horseshoe-llangollen",
+     "dee-tramo-superior-de-corwen-a-horseshoe-falls"
+    ],
+    "name": "Dee (Solway)",
+    "url": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Dochart",
+    "ids": [
+     "dochart-falls-of-dochart",
+     "dochart-falls-of-dochart",
+     "dochart-falls-of-dochart"
+    ],
+    "name": "Dochart",
+    "url": "https://www.riverapp.net/en/river/559ba5d584821f077403c581",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Etive",
+    "ids": [
+     "etive-t0-upper-upper-etive",
+     "etive-t0-upper-upper-etive",
+     "etive-t0-upper-upper-etive",
+     "etive-t1-upper",
+     "etive-t1-upper",
+     "etive-t1-upper",
+     "etive-t2-middle-o-seccion-clasica",
+     "etive-t2-middle-o-seccion-clasica",
+     "etive-t2-middle-o-seccion-clasica",
+     "etive-t3-dalness-falls",
+     "etive-t3-dalness-falls",
+     "etive-t3-dalness-falls",
+     "etive-t4-lower-entero-hasta-el-mar",
+     "etive-t4-lower-entero-hasta-el-mar",
+     "etive-t4-lower-entero-hasta-el-mar"
+    ],
+    "name": "Etive",
+    "url": "https://www.riverapp.net/en/river/6a7dcaa30fab2e84ba6f1ac1",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Falloch",
+    "ids": [
+     "falloch-falls-of-falloch",
+     "falloch-falls-of-falloch",
+     "falloch-falls-of-falloch"
+    ],
+    "name": "Falloch",
+    "url": "https://www.riverapp.net/en/river/559ba5df84821f077403c6b4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Tay",
+    "ids": [
+     "tay-campo-slalom-grandtully",
+     "tay-campo-slalom-grandtully",
+     "tay-campo-slalom-grandtully",
+     "tay-grandtully-to-dunkeld",
+     "tay-grandtully-to-dunkeld",
+     "tay-grandtully-to-dunkeld",
+     "tay-stanley",
+     "tay-stanley",
+     "tay-stanley"
+    ],
+    "name": "Tay",
+    "url": "https://www.riverapp.net/en/river/559ba5d284821f077403c51a",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Trent",
+    "ids": [
+     "trent-slalom-park"
+    ],
+    "name": "Trent",
+    "url": "https://www.riverapp.net/en/river/535d5dcf3004a240b9b19f62",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Tryweryn",
+    "ids": [
+     "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
+     "tryweryn-national-whitewater-center-slalom"
+    ],
+    "name": "Tryweryn",
+    "url": "https://www.riverapp.net/en/river/54aaf0b0e4b01337250b2e59",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "gb",
+    "river": "Tummel",
+    "ids": [
+     "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
+     "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
+     "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls"
+    ],
+    "name": "Tummel",
+    "url": "https://www.riverapp.net/en/river/559ba5e184821f077403c6f4",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "no",
+    "river": "Gudbrandsdalslågen",
+    "ids": [
+     "gudbrandsdalslagen-hunderfossen-section-lillehammer"
+    ],
+    "name": "Gudbrandsdalslågen",
+    "url": "https://www.riverapp.net/en/river/67d7e0b99e1ceb1a5b931d59",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "at",
+    "river": "Inn",
+    "ids": [
+     "inn-immsterslucht"
+    ],
+    "name": "Inn",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737058",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "at",
+    "river": "Saalach",
+    "ids": [
+     "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth"
+    ],
+    "name": "Saalach",
+    "url": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9cfaa",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "at",
+    "river": "Sanna",
+    "ids": [
+     "sanna-unterhalb-zusammenfluss-landeck"
+    ],
+    "name": "Sanna",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737080",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "si",
+    "river": "Koritnica",
+    "ids": [
+     "koritnica-t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr",
+     "koritnica-t1-fort-kluze-to-soca-2",
+     "koritnica-t1-fort-kluze-to-soca-3",
+     "koritnica-t1-fort-kluze-to-soca",
+     "koritnica-t1-koritnica-fort-kluze-to-soca",
+     "koritnica-t1-koritnica"
+    ],
+    "name": "Koritnica",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d42",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "si",
+    "river": "Sava Bohinjka",
+    "ids": [
+     "sava-bohinjka-lago-bohinj-a-presa",
+     "sava-bohinjka-presa-a-bohinjka-bela"
+    ],
+    "name": "Sava Bohinjka",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce6",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "si",
+    "river": "Sava",
+    "ids": [
+     "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
+     "sava-kranjska-gora-dovje"
+    ],
+    "name": "Sava",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "si",
+    "river": "Soča",
+    "ids": [
+     "soca-t0-upper-soca-bunkerji-koritnica-2",
+     "soca-t0-upper-soca-bunkerji-koritnica",
+     "soca-t0-upper-soca-gorge-2",
+     "soca-t0-upper-soca-gorge",
+     "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
+     "soca-t1-camping-liza-koritnica-sprenica-1",
+     "soca-t1-koritnica-t2-soca-to-slap-boka",
+     "soca-t2-sprenica-1-tronovo-1-2",
+     "soca-t2-sprenica-1-tronovo-1",
+     "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+     "soca-t3-slalom-section-tronovo1-tronov2-2",
+     "soca-t3-slalom-section-tronovo1-tronov2",
+     "soca-t5-otona-section-otona-puente-napoleon",
+     "soca-t6-kobarid-tolmin",
+     "soca-tramo-facil-con-dell-simancas-y-pareja"
+    ],
+    "name": "Soča",
+    "url": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
+    "gauges": null,
+    "conf": "alta"
+   },
+   {
+    "cc": "de",
+    "river": "Loisach",
+    "ids": [
+     "loisach-griesenschlucht"
+    ],
+    "name": "Loisach",
+    "url": "https://www.riverapp.net/en/river/51b60958e4b082f2a473704c",
+    "gauges": null,
+    "conf": "alta"
+   }
+  ],
+  "ideas": [],
+  "skipped": [
+   "mx: HTTP 404",
+   "ma: HTTP 404",
+   "in: HTTP 404",
+   "ba: HTTP 404",
+   "mk: HTTP 404",
+   "ge: HTTP 404",
+   "al: HTTP 404",
+   "eg: HTTP 404"
+  ]
+ }
 }
