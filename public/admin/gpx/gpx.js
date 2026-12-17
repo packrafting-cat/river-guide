@@ -32,7 +32,7 @@ function render() {
   $('#nTotal').textContent = list.length;
   $('#nSaved').textContent = list.filter((x) => saved[x.w]).length;
   $('#nLeft').textContent = pending().length;
-  $('#todo').innerHTML = pending().map((x) => `<li${opened.has(x.w) ? ' style="opacity:.55"' : ''}><a href="https://es.wikiloc.com/wikiloc/download.do?id=${esc(x.w)}" target="_blank" rel="noopener" data-w="${esc(x.w)}">${esc(x.n)}</a>${x.ids.length > 1 ? ` <small>(${x.ids.length} tramos)</small>` : ''}</li>`).join('');
+  $('#todo').innerHTML = pending().map((x) => `<li${opened.has(x.w) ? ' style="opacity:.55"' : ''}><a href="https://es.wikiloc.com/wikiloc/download.do?id=${esc(x.w)}#download-file" target="_blank" rel="noopener" data-w="${esc(x.w)}">${esc(x.n)}</a>${x.ids.length > 1 ? ` <small>(${x.ids.length} tramos)</small>` : ''}</li>`).join('');
 }
 function row(wid, label, cls, msg) {
   const tr = document.createElement('tr');
@@ -46,7 +46,7 @@ $('#next').addEventListener('click', () => {
   const x = pending().find((p) => !opened.has(p.w));
   if (!x) { $('#nextInfo').textContent = 'No quedan rutas sin abrir.'; return; }
   opened.add(x.w);
-  window.open(`https://es.wikiloc.com/wikiloc/download.do?id=${x.w}`, '_blank', 'noopener');
+  window.open(`https://es.wikiloc.com/wikiloc/download.do?id=${x.w}#download-file`, '_blank', 'noopener');
   $('#nextInfo').textContent = `Abierta: ${x.n}`;
   render();
 });
