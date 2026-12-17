@@ -29,7 +29,7 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { updateTracks } from './river-tracks.mjs';
+import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 
@@ -213,7 +213,36 @@ async function readSheet(token) {
     `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(SHEET_RANGE)}?valueRenderOption=FORMATTED_VALUE`,
     { headers: { authorization: `Bearer ${token}` } });
   if (!r.ok) throw new Error(`Sheets API: ${r.status} ${await r.text()}`);
-  return (await r.json()).values;
+  const values = (await r.json()).values;
+  await addLinkColumn(token, values, 'KayakingSpain PDF', '__ksPdf');
+  return values;
+}
+
+const colLetter = (i) => { let s = ''; for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
+
+/** Añade una columna virtual con el enlace (hipervínculo de la celda) de una columna de la hoja. */
+async function addLinkColumn(token, values, name, as) {
+  const ci = values[0].findIndex((h) => String(h).replace(/\s+/g, ' ').trim() === name);
+  if (ci < 0) return;
+  const L = colLetter(ci);
+  try {
+    const q = new URLSearchParams({ ranges: `${SHEET_RANGE}!${L}1:${L}`, fields: 'sheets.data.rowData.values(hyperlink,textFormatRuns.format.link.uri)' });
+    const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?${q}`, { headers: { authorization: `Bearer ${token}` } });
+    if (!r.ok) throw new Error(`${r.status}`);
+    const rows = (await r.json()).sheets?.[0]?.data?.[0]?.rowData || [];
+    values[0].push(as);
+    let n = 0;
+    for (let i = 1; i < values.length; i++) {
+      const v = rows[i]?.values?.[0] || {};
+      const link = v.hyperlink || (v.textFormatRuns || []).map((t) => t.format?.link?.uri).find(Boolean) || '';
+      const plain = /^https?:\/\//.test(String(values[i][ci] || '').trim()) ? String(values[i][ci]).trim() : '';
+      const row = values[i];
+      while (row.length < values[0].length - 1) row.push('');
+      row.push(link || plain);
+      if (link || plain) n++;
+    }
+    console.log(`Enlaces de «${name}»: ${n}.`);
+  } catch (e) { console.log(`No se pudieron leer los enlaces de «${name}»:`, e.message); }
 }
 
 // ------------------------------------------------------ transformación datos
@@ -310,6 +339,7 @@ function buildSection(get, id, sourceRow) {
       rivermap: url(get('riverMapUrl')),
       eauxVives: url(get('eauxVivesUrl')),
       kayakingSpain: url(get('riverGuruUrl')),
+      kayakingSpainPdf: url(get('__ksPdf')),
       video: url(get('videoUrl')),
       photos: hasPost ? url(get('photosUrl')) : null,
       photos2: hasPost ? url(get('photos2Url')) : null,
@@ -377,6 +407,7 @@ async function main() {
     delete s.wlGpx;
   }
   await writeWikilocList(sections);
+  await writeTracksLayer(tracks);
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (rows) { await writeCalendar(); await writePhotoPicks(); }
@@ -491,6 +522,21 @@ async function loadWikilocGpx() {
     if (r.ok) WLGPX = (await r.json()).gpx || {};
     console.log(`GPX de Wikiloc guardados: ${Object.keys(WLGPX).length}.`);
   } catch (e) { console.log('No se pudieron leer los GPX de Wikiloc:', e.message); }
+}
+
+/** Capa ligera con todos los trazados (para la capa «Trazados» del mapa): id -> [[lat, lon]…]. */
+async function writeTracksLayer(tracks) {
+  const out = {};
+  for (const id of [...tracks.keys()].sort()) {
+    const f = path.join(TRACKS, `${id}.json`);
+    if (!existsSync(f)) continue;
+    const t = JSON.parse(await readFile(f, 'utf8'));
+    out[id] = { g: t.source === 'GPX' ? 1 : 0, c: simplify(t.coords, 40).map(([la, lo]) => [+la.toFixed(4), +lo.toFixed(4)]) };
+  }
+  const json = JSON.stringify(out) + '\n';
+  const file = path.join(OUT, 'tracks-all.json');
+  if (!existsSync(file) || (await readFile(file, 'utf8')) !== json) await writeFile(file, json);
+  console.log(`Capa de trazados: ${Object.keys(out).length} tramos, ${(json.length / 1024).toFixed(0)} KB.`);
 }
 
 /** Lista para el asistente de GPX: rutas de Wikiloc de tramos sin GPX de Drive. */

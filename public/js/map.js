@@ -30,6 +30,7 @@ function syncUrl() {
   if (state.blog) p.set('blog', '1');
   if (state.all) p.set('todos', '1');
   if (state.selected) p.set('t', state.selected);
+  if (!(layersOn.size === 1 && layersOn.has('puntos'))) p.set('capa', [...layersOn].join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
@@ -48,7 +49,6 @@ const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Wo
 const map = L.map('map', { zoomControl: false, layers: [topo], worldCopyJump: true })
   .setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat }, null, { position: 'topright' }).addTo(map);
 L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
 // Botón «mi ubicación»
@@ -75,7 +75,46 @@ const cluster = L.markerClusterGroup({
     return L.divIcon({ html: `<span>${n}</span>`, className: 'rg-cluster', iconSize: [size, size] });
   },
 });
-map.addLayer(cluster);
+
+// Capa «Trazados»: todos los recorridos (track GPS o cauce de OpenStreetMap), coloreados por dificultad.
+// Se carga la primera vez que se activa. Se recuerda en el enlace (?capa=…) y en el navegador.
+const tracksLayer = L.layerGroup();
+let tracksData = null;
+const trackLines = new Map();
+function trackLine(s, t) {
+  const line = L.polyline(t.c, { color: colorFor(s), weight: 4, opacity: s.ok ? 0.9 : 0.55, dashArray: t.g ? null : '7 6' });
+  line.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)'}</small>`, { sticky: true });
+  line.on('click', () => select(s.id, { fly: false }));
+  return line;
+}
+function renderTracks(list) {
+  if (!tracksData || !map.hasLayer(tracksLayer)) return;
+  tracksLayer.clearLayers();
+  for (const s of list) {
+    const t = tracksData[s.id];
+    if (!t) continue;
+    if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, t));
+    tracksLayer.addLayer(trackLines.get(s.id));
+  }
+}
+const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || ''; } catch { return params.get('capa') || ''; } })();
+const layersOn = new Set(pref ? pref.split(',') : ['puntos']);
+function saveLayers() {
+  try { localStorage.setItem('rg-capa', [...layersOn].join(',')); } catch { /* sin almacenamiento */ }
+  syncUrl();
+}
+map.on('overlayadd overlayremove', async (e) => {
+  const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : null;
+  if (!key) return;
+  if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
+  saveLayers();
+  if (e.layer === tracksLayer && e.type === 'overlayadd') {
+    if (!tracksData) tracksData = await fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({}));
+    renderTracks(filtered());
+  }
+});
+L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
+  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer }, { position: 'topright' }).addTo(map);
 
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
@@ -113,6 +152,7 @@ function render({ fit = false } = {}) {
   const list = filtered();
   cluster.clearLayers();
   cluster.addLayers(list.map((s) => markers.get(s.id)));
+  renderTracks(list);
   $('#count').textContent = `${list.length} tramos`;
   const n = activeFilterCount();
   const badge = $('#filter-badge');
@@ -245,6 +285,7 @@ const LINKS = [
   ['rivermap', 'Rivermap'],
   ['eauxVives', 'Eaux-Vives'],
   ['kayakingSpain', 'Kayaking Spain'],
+  ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
   ['myMaps', 'Google My Maps'],
   ['video', 'Vídeo'],
@@ -420,6 +461,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#det
     return;
   }
   for (const s of all) markers.set(s.id, markerFor(s));
+  if (layersOn.has('puntos')) map.addLayer(cluster);
+  if (layersOn.has('trazados')) {
+    map.addLayer(tracksLayer);
+    fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => { tracksData = d; renderTracks(filtered()); });
+  }
   buildChips();
   refreshSelects();
   bindFilters();
