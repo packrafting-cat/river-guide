@@ -39,6 +39,7 @@ const LINKS = [
   ['eauxVivesSection', 'Eaux-Vives · recorrido'],
   ['eauxVives', 'Eaux-Vives · río'],
   ['wwGuide', 'whitewater.guide'],
+  ['riverApp', 'RiverApp · río'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],

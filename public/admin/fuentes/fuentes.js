@@ -61,6 +61,18 @@ const TABS = {
       <td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.w.name)}</a> <span class="muted">${esc(p.w.region)}${p.w.km ? ` · ${p.w.km} km` : ''}</span></td>
       <td class="n">${p.da} km</td><td class="n">${p.db == null ? '—' : `${p.db} km`}</td><td>${conf(p.conf)}</td><td>${copy(p.url)}</td></tr>`).join('')}</table></div>`;
   }],
+  ra: ['RiverApp', () => {
+    const r = x.riverapp;
+    if (!r) return '<p class="muted">Sin datos.</p>';
+    const [f, list] = confFilter(r.matches, 'ra');
+    const ideas = {};
+    r.ideas.forEach((i) => (ideas[i.cc] ||= []).push(i));
+    return `<div class="kpis"><div class="kpi"><b>${r.matches.length}</b><small>ríos nuestros con página en RiverApp</small></div><div class="kpi"><b>${r.ideas.length}</b><small>ríos suyos con estación que no tenemos</small></div></div>
+      ${r.skipped?.length ? `<div class="warn">Países que no se pudieron leer: ${esc(r.skipped.join(' · '))}</div>` : ''}
+      <h2>Página de RiverApp de nuestros ríos (tarea 90)</h2><div class="box"><p class="muted">La web de RiverApp muestra los ríos y sus estaciones, no los tramos (esos solo están en la app). Las de confianza alta (mismo nombre) ya salen como botón «RiverApp · río» en las fichas; para otra, columna nueva <code>riverAppUrl</code>.</p>${f}
+      <table><tr><th>Río</th><th>RiverApp</th><th class="n">Estaciones</th><th>Confianza</th><th></th></tr>${list.map((m) => `<tr><td><b>${esc(m.river)}</b> <span class="muted">${esc(m.cc)} · ${m.ids.length} tramos</span></td><td><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a></td><td class="n">${m.gauges ?? ''}</td><td>${conf(m.conf)}</td><td>${copy(m.url)}</td></tr>`).join('')}</table></div>
+      <h2>Ríos de RiverApp con estación que no tenemos (ideas de tramos pendientes)</h2><div class="box">${Object.entries(ideas).map(([cc, is]) => `<details><summary>${esc(cc.toUpperCase())} (${is.length})</summary><p>${is.map((i) => `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="muted">${i.gauges}</span>`).join(' · ')}</p></details>`).join('')}</div>`;
+  }],
 };
 
 let tab = location.hash.slice(1) in TABS ? location.hash.slice(1) : 'evRivers';

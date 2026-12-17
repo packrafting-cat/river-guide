@@ -223,4 +223,5 @@ export default [
   ['Rivermap · tramo (solo enlace)', 'Rivermap · section (link only)', 'Rivermap · tram (només enllaç)', 'Rivermap · tronçon (lien seulement)', 'Rivermap · tratto (solo link)'],
   ['Engagement', 'Commitment', 'Compromís', 'Engagement', 'Impegno'],
   ['Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).', 'Commitment according to Eaux-Vives, from E1 to E4: how remote and committing the section is (how easy it is to get out of the river, call for help and be rescued).', 'Compromís segons Eaux-Vives, d\'E1 a E4: com d\'aïllat i compromès és el tram (facilitat per sortir del riu, per demanar ajuda i per ser rescatat).', 'Engagement selon Eaux-Vives, de E1 à E4 : à quel point le parcours est isolé et engagé (facilité pour sortir de la rivière, appeler les secours et être secouru).', 'Impegno secondo Eaux-Vives, da E1 a E4: quanto il tratto è isolato e impegnativo (facilità di uscire dal fiume, chiedere aiuto ed essere soccorsi).'],
+  ['RiverApp · río', 'RiverApp · river', 'RiverApp · riu', 'RiverApp · rivière', 'RiverApp · fiume'],
 ];

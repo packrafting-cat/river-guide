@@ -51,6 +51,8 @@ const CACHE = path.join(ROOT, 'data-cache');
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
+const EXT_RA = readExt('riverapp.json');
+const RA_RIVER = new Map((EXT_RA?.matches || []).filter((m) => m.conf === 'alta').flatMap((m) => m.ids.map((id) => [id, m.url])));
 const WW_HIGH = new Map((EXT_WW?.proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const SITE = (process.env.SITE_URL || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 
@@ -394,6 +396,7 @@ function buildSection(get, id, sourceRow) {
       photos2: hasPost ? url(get('photos2Url')) : null,
       topoDirk: url(get('Topo Dirk URL')),
       wwGuide: url(get('wwGuideUrl')),
+      riverApp: url(get('riverAppUrl')),
     }).filter(([, v]) => v)),
   };
 }
@@ -468,6 +471,8 @@ async function main() {
     // whitewater.guide: la columna wwGuideUrl manda; si no, el emparejado de confianza alta (embarque y
     // desembarque a menos de 1,5 km y mismo río).
     if (!s.links?.wwGuide && WW_HIGH.has(s.id)) s.links = { ...s.links, wwGuide: WW_HIGH.get(s.id) };
+    // RiverApp: página del río (sus tramos solo están en la app), emparejada por nombre y país.
+    if (!s.links?.riverApp && RA_RIVER.has(s.id)) s.links = { ...s.links, riverApp: RA_RIVER.get(s.id) };
     // 27 · Engagement de Eaux-Vives (E1–E4) del recorrido enlazado.
     const ev = EXT_EV?.exposure?.[s.id];
     s.engagement = ev?.e ? { v: ev.e, src: 'Eaux-Vives' } : null;
