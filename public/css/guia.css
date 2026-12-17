@@ -6,6 +6,17 @@
     radial-gradient(1200px 400px at 80% 0%, rgba(25,167,160,.35), transparent 60%),
     linear-gradient(160deg, var(--deep) 0%, var(--deep-2) 60%, #145a63 100%);
 }
+/* Portada de la guía: foto a la derecha que se funde con el fondo y nunca queda bajo el texto. */
+.page-guide:not(.page-index) .hero-guide { position: relative; overflow: hidden; }
+.page-guide:not(.page-index) .hero-guide > .wrap { position: relative; z-index: 1; }
+.page-guide:not(.page-index) .hero-guide::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  background: url('https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-=w1400-h900-c') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 70%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 70%);
+  pointer-events: none;
+}
+@media (max-width: 1300px) { .page-guide:not(.page-index) .hero-guide::after { display: none; } }
 .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: #9fe3dd; font-weight: 700; }
 .hero-guide h1 { font-size: clamp(38px, 6vw, 64px); margin: 6px 0 10px; letter-spacing: -.02em; }
 .lead { max-width: 640px; font-size: 18px; line-height: 1.5; color: #d6e6ee; margin: 0; }

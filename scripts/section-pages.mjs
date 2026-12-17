@@ -77,7 +77,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta property="og:type" content=")[^"]*/, '$1article')
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
-    .replace('<link rel="stylesheet" href="/css/guia.css">', `<link rel="stylesheet" href="/css/guia.css">
+    .replace('<link rel="stylesheet" href="/css/guia.css?v=2">', `<link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');

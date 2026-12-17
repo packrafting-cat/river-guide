@@ -27,8 +27,15 @@ a { color: var(--accent-ink); }
   padding-top: env(safe-area-inset-top);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
-.brand img { height: 26px; width: auto; display: block; }
-.brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.3); }
+@font-face { font-family: 'Graduate'; src: url('/fonts/graduate.woff2') format('woff2'); font-display: swap; }
+/* Solo el emblema del logo (la imagen alargada se recorta por la izquierda). */
+.brand-logo { display: block; width: 44px; height: 44px; overflow: hidden; flex: none; }
+.brand-logo img { height: 44px; width: auto; max-width: none; display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.3); }
+.brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; font-size: 16px; }
+.brand-by { font-weight: 400; font-size: 12px; color: #b9d3df; letter-spacing: .03em; }
+.brand-pc { font-family: 'Graduate', 'Rockwell', 'Roboto Slab', serif; text-transform: uppercase; font-size: 12.5px; color: #fff; letter-spacing: .04em; }
+.brand-tag { font-size: 11.5px; color: #9fe3dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mainnav { display: flex; gap: 4px; }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
@@ -191,7 +198,7 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* ---------- móvil ---------- */
 @media (max-width: 720px) {
-  .hide-sm, .brand-name { display: none; }
+  .hide-sm, .brand-text { display: none; }
   .mainnav a { padding: 7px 8px; font-size: 13px; }
   .btn-filters span { display: none; }
   .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
