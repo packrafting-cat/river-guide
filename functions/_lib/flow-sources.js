@@ -96,10 +96,22 @@ export const SOURCES = {
     page: (id) => `https://waterlevels.sepa.org.uk/Station/${id}`,
     async fetch(id, since, env, meta) {
       const K = 'https://timeseries.sepa.org.uk/KiWIS/KiWIS?service=kisters&type=queryServices&datasource=0&format=json';
+      // Sin registro SEPA limita mucho las consultas (HTTP 429). Con la clave de acceso (se pide a
+      // hydrometry-requests@sepa.org.uk, asunto «API Key Request») guardada como SEPA_API_KEY en Cloudflare
+      // Pages, se cambia por un token y se usa en cada consulta.
+      let auth = {};
+      if (env.SEPA_API_KEY) {
+        const tr = await fetch('https://timeseries.sepa.org.uk/KiWebPortal/rest/auth/oidcServer/token', {
+          method: 'POST', headers: { authorization: `Basic ${env.SEPA_API_KEY}`, 'content-type': 'application/x-www-form-urlencoded', ...UA },
+          body: 'grant_type=client_credentials', signal: AbortSignal.timeout(15000),
+        });
+        if (!tr.ok) throw new Error(`SEPA: no se ha podido obtener el token (HTTP ${tr.status})`);
+        auth = { headers: { authorization: `Bearer ${(await tr.json()).access_token}` } };
+      }
       let ts = meta?.ts;
       if (!ts) {
         // Series de 15 minutos de la estación: S = nivel (m), Q = caudal (m³/s).
-        const rows = await getJson(`${K}&request=getTimeseriesList&station_no=${encodeURIComponent(id)}&returnfields=ts_id,ts_name,parametertype_name`);
+        const rows = await getJson(`${K}&request=getTimeseriesList&station_no=${encodeURIComponent(id)}&returnfields=ts_id,ts_name,parametertype_name`, auth);
         const list = Array.isArray(rows) ? rows.slice(1) : [];
         const pick = (types) => list.find((r) => types.includes(String(r[2]).toUpperCase()) && /^15\s*min/i.test(r[1]))?.[0]
           || list.find((r) => types.includes(String(r[2]).toUpperCase()))?.[0] || null;
@@ -107,7 +119,7 @@ export const SOURCES = {
         if (!ts.q && !ts.h) throw new Error('SEPA: la estación no tiene series de nivel ni de caudal');
       }
       const ids = [ts.q, ts.h].filter(Boolean).join(',');
-      const res = await getJson(`${K}&request=getTimeseriesValues&ts_id=${ids}&from=${iso(since)}&returnfields=Timestamp,Value`);
+      const res = await getJson(`${K}&request=getTimeseriesValues&ts_id=${ids}&from=${iso(since)}&returnfields=Timestamp,Value`, auth);
       const by = Object.fromEntries((Array.isArray(res) ? res : []).map((s) => [String(s.ts_id), (s.data || []).map(([t, v]) => [Date.parse(t), num(v)])]));
       return { points: merge(by[ts.q] || [], by[ts.h] || []), meta: { ts } };
     },
@@ -138,19 +150,25 @@ export const SOURCES = {
     license: 'Creative Commons Attribution 4.0 (SMHI)', credit: 'SMHI (Sveriges meteorologiska och hydrologiska institut)', home: 'https://www.smhi.se/data/hydrologi',
     page: (id) => `https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=${id},type=water`,
     async fetch(id, since) {
-      // Parámetro 2 = caudal cada 15 min; si no lo hay, el 1 = caudal diario.
+      // Caudal: parámetro 1 o 2 según la estación. No todas tienen todos los periodos (latest-hour,
+      // latest-day, latest-months): se prueban todos y se juntan los que respondan.
       const base = 'https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter';
-      const tries = Date.now() - since <= DAY ? [[2, 'latest-day'], [2, 'latest-months'], [1, 'latest-months']] : [[2, 'latest-months'], [1, 'latest-months']];
-      let last;
-      for (const [p, period] of tries) {
-        try {
-          const j = await getJson(`${base}/${p}/station/${encodeURIComponent(id)}/period/${period}/data.json`);
-          const pts = (j.value || []).map((x) => ({ t: Number(x.date), q: num(x.value), h: null })).filter((x) => x.t >= since - DAY && x.q != null);
-          if (pts.length) return { points: pts };
-        } catch (e) { last = e; }
+      const pts = new Map();
+      let last = null;
+      for (const p of [1, 2]) {
+        for (const period of ['latest-months', 'latest-day', 'latest-hour']) {
+          try {
+            const j = await getJson(`${base}/${p}/station/${encodeURIComponent(id)}/period/${period}/data.json`);
+            for (const x of j.value || []) {
+              const t = Number(x.date), q = num(x.value);
+              if (t >= since - DAY && q != null) pts.set(t, { t, q, h: null });
+            }
+          } catch (e) { last = e; }
+        }
+        if (pts.size) break;
       }
-      if (last) throw last;
-      return { points: [] };
+      if (!pts.size && last) throw new Error(`SMHI: sin datos de caudal para la estación ${id} (${last.message})`);
+      return { points: [...pts.values()].sort((a, b) => a.t - b.t) };
     },
   },
 };
