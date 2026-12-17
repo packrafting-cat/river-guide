@@ -426,7 +426,7 @@ async function main() {
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json') });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -516,6 +516,40 @@ async function writeExpeditions(sections) {
   list.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.start || '').localeCompare(a.start || '') || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'expediciones.json'), list);
   console.log(`Expediciones: ${list.length}.`);
+}
+
+// ------------------------------------------------ fuentes (pestaña «Fuentes»)
+/**
+ * Inventario de apps, webs, libros y fuentes oficiales. Cada fila puede apuntar a la columna de
+ * «Rutas» donde va el enlace del tramo («Columna en Rutas»): así se cuenta en cuántos tramos sale.
+ */
+async function writeSources(sections) {
+  if (!TOKEN) return;
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Fuentes')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${TOKEN}` } });
+  if (!r.ok) { console.log(`Fuentes: no se pudo leer la pestaña (${r.status}).`); return; }
+  const data = (await r.json()).values || [];
+  if (data.length < 2) return;
+  const H = data[0].map((h) => clean(h).toLowerCase());
+  const col = (name) => H.findIndex((h) => h.startsWith(name));
+  const C = { id: col('id'), n: col('nombre'), t: col('tipo'), cov: col('cobertura'), web: col('web'), rc: col('columna en rutas'), q: col('da caudal'), api: col('api'), lic: col('licencia'), pr: col('gratis'), logo: col('logo'), d: col('descrip'), p: col('publicar'), o: col('orden') };
+  // Columnas de «Rutas» para contar tramos con enlace a cada fuente.
+  const head = (rows?.[0] || []).map((h) => clean(h).toLowerCase());
+  const verified = sections.filter((x) => x.verified && x.source?.row);
+  const list = [];
+  for (const row of data.slice(1)) {
+    const g = (k) => (C[k] >= 0 ? clean(row[C[k]] || '') : '');
+    const name = g('n');
+    if (!name || g('p').toLowerCase() === 'n') continue;
+    const ci = g('rc') ? head.indexOf(g('rc').toLowerCase()) : -1;
+    const tramos = ci < 0 ? 0 : verified.filter((x) => clean(rows[x.source.row - 1]?.[ci] || '')).length;
+    list.push({
+      id: slugify(g('id') || name), name, type: g('t'), coverage: g('cov'), web: url(g('web')), flow: /^s/i.test(g('q')),
+      api: g('api'), license: g('lic'), price: g('pr'), logo: url(g('logo')), description: g('d'), tramos, order: Number(g('o')) || 999,
+    });
+  }
+  list.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'es'));
+  await writeIfChanged(path.join(OUT, 'fuentes.json'), list);
+  console.log(`Fuentes: ${list.length}.`);
 }
 
 /**

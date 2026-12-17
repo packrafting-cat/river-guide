@@ -276,6 +276,54 @@ function expeditionsPage(list, t, site) {
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '');
 }
 
+/** /fuentes/: inventario de apps, guías, libros y datos oficiales (pestaña «Fuentes» de la hoja). */
+const SOURCE_GROUPS = [
+  ['guias', 'Guías y apps de ríos', /app|web$|gu[ií]a|hoja/i],
+  ['oficiales', 'Datos oficiales de caudal', /oficial/i],
+  ['libros', 'Libros y topos', /libro|topo/i],
+  ['mapas', 'Mapas, tracks y meteorología', /mapa|track|meteo/i],
+];
+function sourcesPage(list, t, site) {
+  const groupOf = (x) => (SOURCE_GROUPS.find(([, , re]) => re.test(x.type)) || SOURCE_GROUPS[0])[0];
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const card = (x) => {
+    const icon = x.logo || (x.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(x.web))}&sz=64` : '');
+    const chips = [
+      x.type && `<span class="src-chip">${esc(x.type)}</span>`,
+      x.coverage && `<span class="src-chip">🌍 ${esc(x.coverage)}</span>`,
+      x.flow && '<span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span>',
+      x.api && !/^no/i.test(x.api) && `<span class="src-chip" title="Tiene API para consultar los datos">API ${esc(x.api.replace(/^s\b\s*/i, '').replace(/[()]/g, '').trim())}</span>`,
+      x.price && `<span class="src-chip">${esc(x.price)}</span>`,
+      x.license && `<span class="src-chip" title="Licencia o condiciones de uso">⚖️ ${esc(x.license)}</span>`,
+    ].filter(Boolean).join('');
+    return `<article class="src-card" id="${esc(x.id)}">
+      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(x.name)}</h3>
+      ${x.description ? `<p>${esc(x.description)}</p>` : ''}
+      ${chips ? `<p class="src-chips">${chips}</p>` : ''}
+      <p class="src-foot">${x.tramos ? `<span>Enlazada en <b>${x.tramos}</b> ${x.tramos === 1 ? 'tramo' : 'tramos'}</span>` : ''}${x.web ? `<a href="${esc(x.web)}" target="_blank" rel="noopener">${esc(host(x.web))} ↗</a>` : ''}</p>
+    </article>`;
+  };
+  const groups = SOURCE_GROUPS.map(([id, title]) => [id, title, list.filter((x) => groupOf(x) === id)]).filter(([, , l]) => l.length);
+  return meta(t.head, {
+    title: 'Fuentes · The River Guide by Packrafting.cat',
+    desc: `Las ${list.length} fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.`,
+    url: `${site}/fuentes/`,
+  }) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Fuentes</h1>
+      <p class="lead">De dónde salen los datos de la guía: además de nuestra experiencia, enlazamos y consultamos estas ${list.length} apps, guías, libros y fuentes oficiales. Gracias a todas.</p>
+      <nav class="src-jump">${groups.map(([id, title, l]) => `<a href="#${id}">${esc(title)} <small>${l.length}</small></a>`).join('')}</nav>
+    </div>
+  </section>
+  <main class="wrap idx">
+    ${groups.map(([id, title, l]) => `<section class="sect" id="${id}"><h2>${esc(title)} <small>${l.length}</small></h2><div class="src-grid">${l.map(card).join('')}</div></section>`).join('')}
+    <p class="muted">¿Falta alguna fuente o hay algún dato mal? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · fuentes')}">Escríbenos</a>.</p>
+  </main>
+
+  ` + t.foot;
+}
+
 function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
@@ -330,6 +378,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), withPic(expeditionsPage(exps, await template(publicDir, 'expediciones'), site), exps.find((e) => e.status === 'futura' && e.image)?.image || pic(6)))) n++;
+  const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (srcList?.length && await writeIfChanged(path.join(publicDir, 'fuentes', 'index.html'), withPic(sourcesPage(srcList, await template(publicDir, 'fuentes'), site), pic(8)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), withPic(draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site), pic(7)))) n++;
   return n;
 }
