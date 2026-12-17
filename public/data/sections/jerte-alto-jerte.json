@@ -112,8 +112,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1GWjnpfWF0dtQvtf31EZFJBLCGLrCmsE",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Jerte",
     "video": "https://youtu.be/vCS6zxoheVo?si=8kmnwqs5P4fCkpVa",
-    "photos": "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
+    "photos": "https://photos.app.goo.gl/3P3KzbUStQZSRJM69",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205376943.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.71,
+    "matched": true
+  },
   "page": "/rios/jerte/alto-jerte/"
 }

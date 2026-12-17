@@ -58,8 +58,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
     "wikiloc": "https://loc.wiki/t/250928898?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
-    "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO"
+    "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928898.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 5.52,
+    "matched": true
+  },
   "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/"
 }

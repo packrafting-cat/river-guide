@@ -47,8 +47,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-costa-brava-catalunya-cala-montgo-illes-medes",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-packrafting-cala-montgo-escala-a-illes-medes-estartit-i-tornada-pel-cami-de-ronda-182858120",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182858120.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 27.41,
+    "matched": true
+  },
   "page": "/rios/mar/cala-montgo-illes-medes/"
 }

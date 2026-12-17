@@ -60,10 +60,11 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-bici-juutuanjoki-river-janikoski-rapids-145718222",
     "video": "https://youtu.be/JmYgjGVgN-g",
     "photos": "https://photos.app.goo.gl/hBbxJ3dmHctk7son9",
-    "photos2": "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
+    "photos2": "https://photos.app.goo.gl/xpxhL29a9gCzxwk59",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/145718222.gpx"
   },
   "track": {
-    "km": 7.3,
+    "km": 19.93,
     "matched": true
   },
   "page": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/"

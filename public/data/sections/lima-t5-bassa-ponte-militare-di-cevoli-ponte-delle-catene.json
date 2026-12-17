@@ -97,8 +97,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13qCQ43_LP5qDwaALBBvUK2ArOj7bs6o",
     "rivermap": "https://rivermap.org/map/?inf=3082#qKz---XNaO2QagXJgI5ph_NMnDFmq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/parcours:3258",
-    "photos2": "https://photos.app.goo.gl/t529YYAu8oiHqN4x5"
+    "photos2": "https://photos.app.goo.gl/t529YYAu8oiHqN4x5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/239308373.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.75,
+    "matched": true
+  },
   "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene/"
 }

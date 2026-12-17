@@ -149,8 +149,12 @@
     "rivermap": "https://rivermap.org/map/?inf=5174",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651",
     "photos": "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9",
-    "photos2": "https://photos.app.goo.gl/VJhCTTGePECodEZx7"
+    "photos2": "https://photos.app.goo.gl/VJhCTTGePECodEZx7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236299272.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 17,
+    "matched": true
+  },
   "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/"
 }

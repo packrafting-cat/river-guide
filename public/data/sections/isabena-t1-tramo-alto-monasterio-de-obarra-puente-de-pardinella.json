@@ -58,8 +58,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
     "wikiloc": "https://loc.wiki/t/250928098?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
-    "rivermap": "https://rivermap.org/map/?inf=5115#sKw---9BN0MTcZrms0nP-29XL3OO"
+    "rivermap": "https://rivermap.org/map/?inf=5115#sKw---9BN0MTcZrms0nP-29XL3OO",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928098.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 5.54,
+    "matched": true
+  },
   "page": "/rios/isabena/t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella/"
 }

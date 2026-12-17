@@ -80,8 +80,12 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-nocturn-lluna-plea-cementiri-de-barques-far-del-fangar-178490807",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178490807.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 7.71,
+    "matched": true
+  },
   "page": "/rios/mar/bahia-del-fangar/"
 }

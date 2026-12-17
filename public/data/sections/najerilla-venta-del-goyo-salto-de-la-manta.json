@@ -76,8 +76,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zEMv8cilka523KClCC2iSgzoSCXds0U",
     "rivermap": "https://rivermap.org/map/?inf=1568#mKw---XFebRqCTmfLEU5F29X95p3",
     "video": "https://wwsup06.regepe.com/es/node/73",
-    "photos": "https://photos.app.goo.gl/jtaEii7mbQxDynbEA"
+    "photos": "https://photos.app.goo.gl/jtaEii7mbQxDynbEA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154027678.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 7.05,
+    "matched": true
+  },
   "page": "/rios/najerilla/venta-del-goyo-salto-de-la-manta/"
 }

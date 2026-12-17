@@ -187,8 +187,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-peninsula-de-musandam-oman",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-oman-2019-57246211",
-    "photos": "https://photos.app.goo.gl/bsWkfPWZMoBgpnMa8"
+    "photos": "https://photos.app.goo.gl/bsWkfPWZMoBgpnMa8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/57246211.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 57.64,
+    "matched": true
+  },
   "page": "/rios/mar/peninsula-de-musandam/"
 }

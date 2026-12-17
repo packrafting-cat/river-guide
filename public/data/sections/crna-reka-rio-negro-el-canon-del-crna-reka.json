@@ -60,8 +60,12 @@
     "blog": "https://blog.packrafting.cat/packraft-crna-reka-black-river--macedonia-del-norte-macedonia-del-norte",
     "wikiloc": "https://loc.wiki/t/232431409?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs",
-    "photos": "https://photos.app.goo.gl/32z6qoPidzyAhewv8"
+    "photos": "https://photos.app.goo.gl/32z6qoPidzyAhewv8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 16.14,
+    "matched": true
+  },
   "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/"
 }

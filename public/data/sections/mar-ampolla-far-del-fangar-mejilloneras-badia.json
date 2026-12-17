@@ -101,8 +101,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-de-lampolla-a-far-del-fangar-i-mejilloneras-de-la-bahia",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayaking-a-la-bahia-del-angar-far-del-fangar-des-de-lampolla-182484614",
-    "photos": "https://photos.app.goo.gl/x9nhuf9v3stJxoN26"
+    "photos": "https://photos.app.goo.gl/x9nhuf9v3stJxoN26",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182484614.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 17.52,
+    "matched": true
+  },
   "page": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
 }

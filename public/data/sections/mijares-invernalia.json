@@ -79,8 +79,12 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-millars-mijares-tramo-invernalia-121567909",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
-    "photos": "https://photos.app.goo.gl/zqSAPMsucDXuvZdA7"
+    "photos": "https://photos.app.goo.gl/zqSAPMsucDXuvZdA7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121567909.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.97,
+    "matched": true
+  },
   "page": "/rios/mijares/invernalia/"
 }

@@ -52,11 +52,12 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-kuusinkijoki-vuotunki-paljakka-180920633",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kuusinkijoki",
-    "video": "https://youtu.be/jX3srnzD5rw"
+    "video": "https://youtu.be/jX3srnzD5rw",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.gpx"
   },
   "track": {
-    "km": 11.93,
-    "matched": false
+    "km": 15.71,
+    "matched": true
   },
   "page": "/rios/kuusinkijoki/t6-kuusinkijoki/"
 }

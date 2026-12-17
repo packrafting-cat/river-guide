@@ -73,8 +73,12 @@
     "wikiloc": "https://loc.wiki/t/213454409?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
-    "photos": "https://photos.app.goo.gl/t5tXjU5P87aZUC8EA"
+    "photos": "https://photos.app.goo.gl/t5tXjU5P87aZUC8EA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/213454409.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 27.19,
+    "matched": true
+  },
   "page": "/rios/cinca/t2-de-monzon-a-albalate/"
 }

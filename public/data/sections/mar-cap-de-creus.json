@@ -60,8 +60,12 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/platja-de-sant-lluis-platja-guillola-i-cala-jugadora-des-de-platja-de-portlligat-182045995",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw",
     "photos": "https://photos.app.goo.gl/YoXSykaoC78wLLWR6",
-    "photos2": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md"
+    "photos2": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182045995.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 16.53,
+    "matched": true
+  },
   "page": "/rios/mar/cap-de-creus/"
 }

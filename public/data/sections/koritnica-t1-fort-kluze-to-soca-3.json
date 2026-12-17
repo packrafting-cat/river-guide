@@ -72,8 +72,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
     "video": "https://www.youtube.com/@Packraftexplorers/search?query=soca",
     "photos": "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9",
-    "photos2": "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+    "photos2": "https://photos.app.goo.gl/dyG9bFropKwLTaMU6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 5.29,
+    "matched": true
+  },
   "page": "/rios/koritnica/t1-fort-kluze-to-soca-3/"
 }

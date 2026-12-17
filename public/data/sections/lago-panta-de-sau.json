@@ -119,8 +119,12 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kakak-panta-de-sau-salt-del-cabrit-i-salt-den-nara-des-de-mirador-del-campanar-181210760",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=14F0ixqQGV8GWaxSOGqUUjDqZmcUqKrs",
     "video": "https://youtu.be/hjWRk9k6Wfc?si=e6C7ckPv0gcG2LzP",
-    "photos": "https://photos.app.goo.gl/5yD87hbH5bQPtbCBA"
+    "photos": "https://photos.app.goo.gl/5yD87hbH5bQPtbCBA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181210760.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 18.47,
+    "matched": true
+  },
   "page": "/rios/lago/panta-de-sau/"
 }

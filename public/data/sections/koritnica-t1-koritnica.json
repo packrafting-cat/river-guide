@@ -70,10 +70,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
     "video": "https://youtu.be/DgSUWgFRWZ0?si=BtBhppGq1iq30meo",
     "photos": "https://photos.app.goo.gl/y5kJhnMP5Bx4UDFf6",
-    "photos2": "https://photos.app.goo.gl/whyPzUuYTABziHvn7"
+    "photos2": "https://photos.app.goo.gl/whyPzUuYTABziHvn7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.gpx"
   },
   "track": {
-    "km": 60.59,
+    "km": 5.29,
     "matched": true
   },
   "page": "/rios/koritnica/t1-koritnica/"

@@ -73,8 +73,12 @@
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-mandakini-india",
     "wikiloc": "https://loc.wiki/t/297976417?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1s4jEttkCEkz3eD_yGLWgghDi2n00zbI",
-    "photos": "https://photos.app.goo.gl/1AP3FmAh7KsbQRTR7"
+    "photos": "https://photos.app.goo.gl/1AP3FmAh7KsbQRTR7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/297976417.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 9.67,
+    "matched": true
+  },
   "page": "/rios/mandakini/t1-lower-mandakini/"
 }
