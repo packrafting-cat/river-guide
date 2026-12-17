@@ -1,5 +1,5 @@
 // Panel de moderación: comentarios pendientes y correcciones propuestas.
-import { pushState, enable } from '/js/push.js';
+import { pushState, enable } from '/js/push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

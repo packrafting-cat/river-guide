@@ -1,6 +1,6 @@
 // Comunidad: favoritos (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
-import { setFollow, pushState, pushSupport } from './push.js';
+import { setFollow, pushState, pushSupport } from './push.js?v=3';
 
 const API = '/api/community';
 export const SUPPORT = {
