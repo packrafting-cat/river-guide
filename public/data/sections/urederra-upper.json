@@ -121,6 +121,7 @@
   },
   "page": "/rios/urederra/upper/",
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -65,6 +65,7 @@
   "page": "/rios/trent/slalom-park/",
   "slalom": true,
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

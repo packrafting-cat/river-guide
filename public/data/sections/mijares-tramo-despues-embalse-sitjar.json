@@ -16,7 +16,7 @@
     39.995225,
     -0.218659
   ],
-  "km": 0,
+  "km": 3,
   "duration": null,
   "transport": "Dos coches",
   "grade": "II-III",
@@ -107,6 +107,7 @@
     "top": 11,
     "src": "gpx"
   },
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

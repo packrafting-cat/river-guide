@@ -74,8 +74,17 @@
     "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 0.73,
+    "matched": true
+  },
   "page": "/rios/gandara/tramo-0/",
   "profile": null,
-  "durationEst": null
+  "split": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -110,6 +110,7 @@
   "page": "/rios/segre/eslalon-de-ponts/",
   "slalom": true,
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

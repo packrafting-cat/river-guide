@@ -111,6 +111,7 @@
   },
   "page": "/rios/cares/t1-alto-cares/",
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

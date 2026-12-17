@@ -122,6 +122,7 @@
     "top": 9.4,
     "src": "gpx"
   },
+  "split": null,
   "durationEst": {
     "min": 5,
     "max": 7,

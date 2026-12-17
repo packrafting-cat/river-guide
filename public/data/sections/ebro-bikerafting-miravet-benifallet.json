@@ -88,10 +88,17 @@
     "top": 8.2,
     "src": "gpx"
   },
+  "split": {
+    "river": 5.6,
+    "before": 13.1,
+    "after": 5.7,
+    "mode": "bike",
+    "src": "hoja"
+  },
   "durationEst": {
-    "min": 4.5,
-    "max": 6.5,
-    "text": "4,5–6,5 h",
-    "basis": "río de aguas tranquilas"
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "río de aguas tranquilas y 18,8 km en bici"
   }
 }

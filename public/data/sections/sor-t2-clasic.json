@@ -114,6 +114,7 @@
   },
   "page": "/rios/sor/t2-clasic/",
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

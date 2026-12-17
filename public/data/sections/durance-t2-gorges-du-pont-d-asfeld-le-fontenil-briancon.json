@@ -105,10 +105,17 @@
     "top": 16.7,
     "src": "gpx"
   },
+  "split": {
+    "river": 30.7,
+    "before": 7.3,
+    "after": 0,
+    "mode": "car",
+    "src": "auto"
+  },
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "distancia y dificultad"
+    "min": 7,
+    "max": 10,
+    "text": "7–10 h (varias jornadas)",
+    "basis": "pendiente media de 4,2 m/km y dificultad"
   }
 }

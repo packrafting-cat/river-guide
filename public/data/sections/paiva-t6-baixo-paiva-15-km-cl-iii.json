@@ -56,8 +56,17 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2479"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.88,
+    "matched": true
+  },
   "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/",
   "profile": null,
-  "durationEst": null
+  "split": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

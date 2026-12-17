@@ -98,6 +98,7 @@
   "page": "/rios/orb/t4-campo-eslalon-aire-de-reals/",
   "slalom": true,
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

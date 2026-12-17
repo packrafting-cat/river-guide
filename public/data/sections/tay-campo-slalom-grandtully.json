@@ -138,6 +138,7 @@
   "page": "/rios/tay/campo-slalom-grandtully/",
   "slalom": true,
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

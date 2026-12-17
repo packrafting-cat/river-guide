@@ -68,6 +68,7 @@
   },
   "page": "/rios/mar/sol-de-riu/",
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

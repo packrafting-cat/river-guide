@@ -84,6 +84,7 @@
     "top": 13.3,
     "src": "gpx"
   },
+  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

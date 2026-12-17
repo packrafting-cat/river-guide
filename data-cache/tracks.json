@@ -1462,6 +1462,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:14:51.173Z"
  },
+ "gandara-tramo-0": {
+  "key": "5e8096855650",
+  "status": "ok",
+  "km": 0.73,
+  "matched": true,
+  "at": "2026-12-17T18:18:07.635Z"
+ },
  "gandara-tramo-1": {
   "key": "8bfea9ab5d7d",
   "status": "ok",
@@ -2864,6 +2871,13 @@
   "matched": true,
   "at": "2026-12-17T17:39:10.836Z"
  },
+ "paiva-t6-baixo-paiva-15-km-cl-iii": {
+  "key": "80cfc93b266b",
+  "status": "ok",
+  "km": 9.88,
+  "matched": true,
+  "at": "2026-12-17T18:22:01.459Z"
+ },
  "pantano-santa-ana": {
   "key": "02b5f827b267",
   "status": "ok",
@@ -2966,6 +2980,13 @@
   "km": 4.82,
   "matched": true,
   "at": "2026-12-17T16:33:51.090Z"
+ },
+ "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos": {
+  "key": "06d6865b4617",
+  "status": "ok",
+  "km": 3.1,
+  "matched": true,
+  "at": "2026-12-17T18:18:45.604Z"
  },
  "saja-t3-de-correpoco-a-renedo": {
   "key": "895e142ae22b",
@@ -3399,6 +3420,13 @@
   "km": 6.3,
   "matched": true,
   "at": "2026-12-17T16:39:58.012Z"
+ },
+ "sor-t4-school-run": {
+  "key": "5a03531a99e8",
+  "status": "fail",
+  "error": "longitud no plausible (7.7 km)",
+  "tries": 1,
+  "at": "2026-12-17T18:20:32.596Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",

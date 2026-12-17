@@ -13,7 +13,7 @@
     -0.625746
   ],
   "end": null,
-  "km": null,
+  "km": 5.1,
   "duration": null,
   "transport": "Packraft trek",
   "grade": "II-III",
@@ -66,6 +66,7 @@
     "top": 21,
     "src": "gpx"
   },
+  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

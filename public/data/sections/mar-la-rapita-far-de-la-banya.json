@@ -96,10 +96,17 @@
     "top": 4.6,
     "src": "gpx"
   },
+  "split": {
+    "river": 10.2,
+    "before": 0,
+    "after": 11.1,
+    "mode": "walk",
+    "src": "hoja"
+  },
   "durationEst": {
-    "min": 4,
+    "min": 4.5,
     "max": 6,
-    "text": "4–6 h",
-    "basis": "río de aguas tranquilas"
+    "text": "4,5–6 h",
+    "basis": "río de aguas tranquilas y 11,1 km a pie"
   }
 }

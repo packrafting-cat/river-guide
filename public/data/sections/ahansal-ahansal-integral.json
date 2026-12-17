@@ -13,7 +13,7 @@
     -6.104334
   ],
   "end": null,
-  "km": 0,
+  "km": 80.4,
   "duration": null,
   "transport": "Packraft MultiDay",
   "grade": "IV",
@@ -67,6 +67,7 @@
     "top": 57.3,
     "src": "gpx"
   },
+  "split": null,
   "durationEst": {
     "min": 17.5,
     "max": 24.5,

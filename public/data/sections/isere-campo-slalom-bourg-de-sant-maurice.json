@@ -71,6 +71,7 @@
   "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
   "slalom": true,
   "profile": null,
+  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

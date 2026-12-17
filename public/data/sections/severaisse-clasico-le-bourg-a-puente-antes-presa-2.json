@@ -80,10 +80,17 @@
     "top": 31.3,
     "src": "gpx"
   },
+  "split": {
+    "river": 8.4,
+    "before": 6.7,
+    "after": 0,
+    "mode": "walk",
+    "src": "auto"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,
     "text": "3,5–4,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 16,4 m/km y dificultad y 6,7 km a pie"
   }
 }

@@ -16,7 +16,7 @@
     44.34487,
     3.61009
   ],
-  "km": 0,
+  "km": 5.2,
   "duration": "2–3 h (estimación)",
   "transport": "Dos coches",
   "grade": "III-IV",
@@ -79,5 +79,6 @@
   },
   "page": "/rios/tarn/p5-moyen-tarn-classique/",
   "profile": null,
+  "split": null,
   "durationEst": null
 }
