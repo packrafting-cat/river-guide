@@ -64,8 +64,12 @@
     "blog": "https://blog.packrafting.cat/kayak-packraft-rio-aude-de-puicheric-a-tourozelle",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/kayak-rio-aude-puicheric-tourouzelle-182852977",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude",
-    "photos": "https://photos.app.goo.gl/bGkZQHmu5yTVqPvw7"
+    "photos": "https://photos.app.goo.gl/bGkZQHmu5yTVqPvw7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182852977.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.45,
+    "matched": true
+  },
   "page": "/rios/aude/puicheric-tourozelle/"
 }

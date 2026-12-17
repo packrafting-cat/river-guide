@@ -201,8 +201,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse",
     "video": "https://youtube.com/shorts/DXgQcDbyJOg?si=iWCPvYuWjD39WSXE",
     "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093",
-    "photos2": "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA"
+    "photos2": "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177910642.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 27.45,
+    "matched": true
+  },
   "page": "/rios/ardeche/clasico-gorgas-ardeche-2/"
 }

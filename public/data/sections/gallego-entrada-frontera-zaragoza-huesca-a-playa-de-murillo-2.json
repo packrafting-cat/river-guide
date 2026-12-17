@@ -176,8 +176,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "photos": "https://photos.app.goo.gl/xA16AtLjE2y3LWzYA",
-    "photos2": "https://photos.app.goo.gl/MLLyB2RvhnWAa5D98"
+    "photos2": "https://photos.app.goo.gl/MLLyB2RvhnWAa5D98",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179267247.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.27,
+    "matched": true
+  },
   "page": "/rios/gallego/entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2/"
 }

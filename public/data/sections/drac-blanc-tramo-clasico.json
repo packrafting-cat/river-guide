@@ -60,8 +60,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
     "rivermap": "https://rivermap.org/map/?inf=1305#nKx---XEJjRvnCJf01WZp7Ey3r3oa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Drac_Blanc/parcours:2008",
-    "photos": "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6"
+    "photos": "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/169909274.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.46,
+    "matched": true
+  },
   "page": "/rios/drac-blanc/tramo-clasico/"
 }

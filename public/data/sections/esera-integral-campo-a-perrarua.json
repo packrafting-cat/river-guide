@@ -71,8 +71,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
-    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra"
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 22.57,
+    "matched": true
+  },
   "page": "/rios/esera/integral-campo-a-perrarua/"
 }
