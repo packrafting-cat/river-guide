@@ -48,6 +48,7 @@
       <option value="30" selected>Últimos 30 días</option>
       <option value="90">Últimos 90 días</option>
       <option value="180">Últimos 180 días</option>
+      <option value="365">Último año</option>
     </select>
     <button type="button" id="conn" class="off">○ Sin conectar</button>
   </header>
@@ -82,7 +83,7 @@
           <ol>
             <li>Cloudflare → Workers &amp; Pages → proyecto de la River Guide → <b>Metrics</b> → <b>Web Analytics</b> → <i>Enable</i>. Empieza a medir con el siguiente despliegue.</li>
             <li>Cloudflare → tu perfil → <b>API Tokens</b> → <i>Create Token</i> → <i>Custom token</i> con el permiso <code>Account · Account Analytics · Read</code> (solo esta cuenta).</li>
-            <li>En el proyecto de Pages → Settings → <b>Variables and Secrets</b> (Production): <code>CF_API_TOKEN</code> = el token (tipo <i>Secret</i>) y <code>CF_ACCOUNT_ID</code> = el id de la cuenta (sale en la URL del panel, <code>dash.cloudflare.com/&lt;id&gt;/…</code>). Opcional: <code>CF_WA_SITE_TAG</code> si hay varios sitios en Web Analytics.</li>
+            <li>En el proyecto de Pages → Settings → <b>Variables and Secrets</b> (Production): <code>CF_API_TOKEN</code> = el token (tipo <i>Secret</i>) y <code>CF_ACCOUNT_ID</code> = el id de la cuenta (sale en la URL del panel, <code>dash.cloudflare.com/&lt;id&gt;/…</code>). Opcional: <code>CF_WA_SITE_TAG</code> (si no, se filtra por el dominio de la guía).</li>
             <li>Volver a desplegar (o esperar a la siguiente sincronización) y recargar esta página.</li>
           </ol>
           <p><b>Tramos más vistos</b> sale de un contador propio en la base de datos D1 (tabla <code>tramo_views</code>): solo guarda día, tramo, vía (mapa o ficha completa) y número de aperturas. Sin IP, sin cookies y sin identificador. Funciona sin configurar nada.</p>
@@ -91,6 +92,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="/admin/estadisticas/estadisticas.js?v=1"></script>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=2"></script>
 </body>
 </html>

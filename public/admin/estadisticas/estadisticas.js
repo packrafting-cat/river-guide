@@ -78,7 +78,9 @@ function setupHtml(r) {
 function render(r) {
   const w = r.web?.error ? null : r.web;
   const t = r.tramos?.error ? null : r.tramos;
-  $('#setup').innerHTML = setupHtml(r) + (r.tramos?.error ? `<div class="warn">${esc(r.tramos.error)}</div>` : '');
+  const sk = w?.skipped || [];
+  const skipped = sk.length ? `<div class="warn">Web Analytics no da datos de ${esc(sk[0].slice(0, 10))} a ${esc(sk[sk.length - 1].slice(11, 21))}: seguramente es más antiguo de lo que guarda Cloudflare. Las cifras son solo del resto del periodo.<br><span class="muted">${esc(sk[0].slice(23))}</span></div>` : '';
+  $('#setup').innerHTML = setupHtml(r) + skipped + (r.tramos?.error ? `<div class="warn">${esc(r.tramos.error)}</div>` : '');
   const kpi = (n, label, sub = '') => `<div class="kpi"><b>${n == null ? '–' : fmt(n)}</b><small>${esc(label)}${sub ? `<br>${esc(sub)}` : ''}</small></div>`;
   const perDay = (n) => (n == null ? '' : `${fmt(Math.round(n / r.days))} al día`);
   $('#kpis').innerHTML = [

@@ -6,7 +6,7 @@
  *     Variables en Cloudflare Pages (Settings → Variables and Secrets):
  *       CF_API_TOKEN     token de API con el permiso «Account · Account Analytics · Read»
  *       CF_ACCOUNT_ID    id de la cuenta de Cloudflare
- *       CF_WA_SITE_TAG   (opcional) «site tag» del sitio de Web Analytics; si falta, se busca por el dominio
+ *       CF_WA_SITE_TAG   (opcional) «site tag» del sitio de Web Analytics; si falta, se filtra por el dominio
  *
  *  2. Contador propio de fichas de tramo en la D1 (binding DB). Web Analytics no ve qué tramo se abre
  *     en el mapa (va en ?t=…), así que el mapa y la ficha completa avisan aquí. Sin IP, sin cookies,
@@ -66,18 +66,11 @@ async function gql(env, query, variables) {
   return j.data;
 }
 
-/** Busca el site tag de Web Analytics por el dominio si no está en las variables. */
-async function siteTag(env) {
-  if (env.CF_WA_SITE_TAG) return env.CF_WA_SITE_TAG;
-  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/rum/site_info/list?per_page=50`, {
-    headers: { authorization: `Bearer ${env.CF_API_TOKEN}` },
-  });
-  const j = await r.json().catch(() => ({}));
-  const sites = j.result || [];
-  const s = sites.find((x) => x.host === HOST) || sites.find((x) => String(x.host || '').endsWith('packrafting.cat')) || (sites.length === 1 ? sites[0] : null);
-  if (!s) throw new Error('No encuentro el sitio en Web Analytics: añade la variable CF_WA_SITE_TAG (Web Analytics → el sitio → «Manage site»)');
-  return s.site_tag;
-}
+/**
+ * Filtro del sitio: por el dominio de la guía (no hace falta saber el «site tag» de Web Analytics).
+ * Si se define CF_WA_SITE_TAG, se usa ese sitio en su lugar.
+ */
+const siteFilter = (env) => (env.CF_WA_SITE_TAG ? { siteTag: env.CF_WA_SITE_TAG } : { requestHost: HOST });
 
 const GROUPS = {
   daily: 'date', pages: 'requestPath', countries: 'countryName', referers: 'refererHost',
@@ -89,7 +82,8 @@ async function web(env, sinceDate, until) {
     return { error: 'Faltan las variables CF_API_TOKEN y CF_ACCOUNT_ID en Cloudflare Pages (pasos en /admin/estadisticas/ → «Cómo funciona»)' };
   }
   try {
-    const tag = await siteTag(env);
+    const site = siteFilter(env);
+    const skipped = [];
     const out = Object.fromEntries(Object.keys(GROUPS).map((k) => [k, new Map()]));
     const totals = { views: 0, visits: 0 };
     // La API limita el intervalo de cada consulta: se pide en tramos de 30 días y se suman.
@@ -101,8 +95,16 @@ async function web(env, sinceDate, until) {
           total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: $f) { count sum { visits } }
           ${parts}
         } } }`;
-      const f = { siteTag: tag, datetime_geq: a.toISOString(), datetime_lt: b.toISOString() };
-      const acc = (await gql(env, q, { acc: env.CF_ACCOUNT_ID, f })).viewer.accounts[0];
+      const f = { ...site, datetime_geq: a.toISOString(), datetime_lt: b.toISOString() };
+      let acc;
+      try {
+        acc = (await gql(env, q, { acc: env.CF_ACCOUNT_ID, f })).viewer.accounts[0];
+      } catch (e) {
+        // Los datos antiguos pueden estar fuera de lo que guarda Web Analytics: se salta ese tramo y se avisa.
+        // Si falla también el tramo más reciente, el problema es otro (permiso, token…).
+        if (b.getTime() < until.getTime()) { skipped.push(`${day(a)}–${day(b)}: ${e.message}`); continue; }
+        throw e;
+      }
       const t = acc.total?.[0];
       if (t) { totals.views += t.count || 0; totals.visits += t.sum?.visits || 0; }
       for (const k of Object.keys(GROUPS)) {
@@ -118,7 +120,7 @@ async function web(env, sinceDate, until) {
       return sort ? arr.sort((x, y) => y.views - x.views) : arr.sort((x, y) => (x.k < y.k ? -1 : 1));
     };
     return {
-      site: tag, totals,
+      site: env.CF_WA_SITE_TAG || HOST, totals, skipped,
       daily: list(out.daily, false), pages: list(out.pages).slice(0, 60), countries: list(out.countries).slice(0, 40),
       referers: list(out.referers).slice(0, 40), devices: list(out.devices), browsers: list(out.browsers).slice(0, 15),
     };
@@ -136,7 +138,7 @@ export async function onRequest({ request, env, params }) {
   if (path !== '' || request.method !== 'GET') return json({ error: 'no encontrado' }, 404);
   if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
   if (!isAdmin(request, env)) return json({ error: 'clave incorrecta' }, 401);
-  const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days'), 10) || 30, 1), 180);
+  const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days'), 10) || 30, 1), 366);
   const until = new Date();
   const since = new Date(until.getTime() - days * 864e5);
   const [w, t] = await Promise.all([web(env, since, until), tramos(env, day(since))]);
