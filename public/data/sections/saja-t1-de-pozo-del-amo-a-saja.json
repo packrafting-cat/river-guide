@@ -74,13 +74,16 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XgkxnsW_sjajhCjktQP3DwStflpEvyw",
     "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9"
   },
-  "track": null,
+  "track": {
+    "km": 4.82,
+    "matched": true
+  },
   "page": "/rios/saja/t1-de-pozo-del-amo-a-saja/",
   "profile": null,
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
     "basis": "distancia y dificultad"
   }
 }

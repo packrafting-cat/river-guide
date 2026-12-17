@@ -63,7 +63,8 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isabena"
   },
   "track": {
     "km": 8.16,
