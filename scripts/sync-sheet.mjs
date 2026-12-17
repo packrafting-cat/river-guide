@@ -498,7 +498,7 @@ async function writeWikilocList(sections) {
   const by = new Map();
   for (const s of sections) {
     if (!s.wikilocId || s.gpxId) continue;
-    if (!by.has(s.wikilocId)) by.set(s.wikilocId, { w: s.wikilocId, ids: [], n: `${s.river} · ${s.name}` });
+    if (!by.has(s.wikilocId)) by.set(s.wikilocId, { w: s.wikilocId, ids: [], n: `${s.river} · ${s.section}` });
     by.get(s.wikilocId).ids.push(s.id);
   }
   const list = [...by.values()].sort((a, b) => a.n.localeCompare(b.n, 'es'));
