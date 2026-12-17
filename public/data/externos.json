@@ -1,9 +1,9 @@
 {
  "errors": {},
  "eauxvives": {
-  "at": "2026-12-17T18:36:59.914Z",
+  "at": "2026-12-17T18:40:11.924Z",
   "total": 897,
-  "ours": 185,
+  "ours": 182,
   "found": 108,
   "missing": [
    {
@@ -115,15 +115,6 @@
     "near": []
    },
    {
-    "river": "Alberche",
-    "country": "España",
-    "n": 1,
-    "ids": [
-     "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
-    ],
-    "near": []
-   },
-   {
     "river": "Burbia",
     "country": "España",
     "n": 1,
@@ -213,19 +204,6 @@
     "near": []
    },
    {
-    "river": "Isábena",
-    "country": "España",
-    "n": 5,
-    "ids": [
-     "isabena-extension-del-tramo-bajo-capella-graus",
-     "isabena-extension-del-tramo-medio",
-     "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
-     "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
-     "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
-    ],
-    "near": []
-   },
-   {
     "river": "Isoba",
     "country": "España",
     "n": 1,
@@ -252,28 +230,6 @@
      "jucar-tramo-dos-aguas-8km"
     ],
     "near": []
-   },
-   {
-    "river": "Mar",
-    "country": "España",
-    "n": 1,
-    "ids": [
-     "mar-la-rapita-far-de-la-banya"
-    ],
-    "near": [
-     {
-      "slug": "Mare",
-      "name": "Mare",
-      "loc": "France > Occitanie > Hérault (34)",
-      "sc": 0.75
-     },
-     {
-      "slug": "mars",
-      "name": "Mars",
-      "loc": "France > Auvergne-Rhône-Alpes > Cantal (15)",
-      "sc": 0.75
-     }
-    ]
    },
    {
     "river": "Miño",
@@ -338,15 +294,6 @@
       "sc": 0.75
      }
     ]
-   },
-   {
-    "river": "Piscina",
-    "country": "España",
-    "n": 1,
-    "ids": [
-     "piscina-practicas-de-seguridad-en-la-piscina-de-onda"
-    ],
-    "near": []
    },
    {
     "river": "Ponga",
@@ -463,15 +410,6 @@
     "n": 1,
     "ids": [
      "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari"
-    ],
-    "near": []
-   },
-   {
-    "river": "Lago",
-    "country": "Francia",
-    "n": 1,
-    "ids": [
-     "lago-jouarres"
     ],
     "near": []
    },
@@ -850,6 +788,30 @@
     "slug": "dordogne",
     "name": "Dordogne",
     "url": "https://www.eauxvives.org/fr/rivieres/voir/dordogne"
+   }
+  ],
+  "broken": [
+   {
+    "river": "Alberche",
+    "country": "España",
+    "ids": [
+     "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
+    ],
+    "url": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
+    "near": []
+   },
+   {
+    "river": "Isábena",
+    "country": "España",
+    "ids": [
+     "isabena-extension-del-tramo-bajo-capella-graus",
+     "isabena-extension-del-tramo-medio",
+     "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+     "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+     "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
+    ],
+    "url": "https://www.eauxvives.org/fr/rivieres/voir/isabena",
+    "near": []
    }
   ],
   "proposals": [
@@ -15419,5 +15381,5 @@
    }
   ]
  },
- "at": "2026-12-17T18:37:22.783Z"
+ "at": "2026-12-17T18:40:11.926Z"
 }
