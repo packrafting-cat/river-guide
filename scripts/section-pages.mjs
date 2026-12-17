@@ -38,6 +38,7 @@ const LINKS = [
   ['rivermap', 'Rivermap'],
   ['eauxVivesSection', 'Eaux-Vives · recorrido'],
   ['eauxVives', 'Eaux-Vives · río'],
+  ['wwGuide', 'whitewater.guide'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
@@ -114,6 +115,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   ].filter(Boolean);
   const facts = [
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
+    s.engagement && ['Engagement', `<span class="loop-badge" title="Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).">${esc(s.engagement.v)} · ${esc(s.engagement.src)}</span>`],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],

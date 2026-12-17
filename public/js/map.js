@@ -315,6 +315,7 @@ const LINKS = [
   ['rivermap', 'Rivermap'],
   ['eauxVivesSection', 'Eaux-Vives · recorrido'],
   ['eauxVives', 'Eaux-Vives · río'],
+  ['wwGuide', 'whitewater.guide'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
@@ -362,6 +363,7 @@ function shareHtml(d) {
 function detailHtml(d) {
   const facts = [
     d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>`],
+    d.engagement && ['Engagement', `<span class="loop-badge" title="Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).">${esc(d.engagement.v)} · ${esc(d.engagement.src)}</span>`],
     d.split ? ['Distancia', splitHtml(d.split, fmtDist)] : d.km && ['Distancia', fmtDist(d.km)],
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
     d.transport && ['Transporte', transportHtml(d.transport)],

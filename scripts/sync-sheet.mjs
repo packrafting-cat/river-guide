@@ -47,6 +47,11 @@ const OUT = path.join(ROOT, 'public', 'data');
 const SECTIONS = path.join(OUT, 'sections');
 const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
+// Resultados de las auditorías externas (scripts/external, Action «Auditorías externas»).
+const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
+const EXT_EV = readExt('eauxvives.json');
+const EXT_WW = readExt('wwguide.json');
+const WW_HIGH = new Map((EXT_WW?.proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const SITE = (process.env.SITE_URL || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 
 const SHEET_ID = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
@@ -388,6 +393,7 @@ function buildSection(get, id, sourceRow) {
       photos: hasPost ? url(get('photosUrl')) : null,
       photos2: hasPost ? url(get('photos2Url')) : null,
       topoDirk: url(get('Topo Dirk URL')),
+      wwGuide: url(get('wwGuideUrl')),
     }).filter(([, v]) => v)),
   };
 }
@@ -459,6 +465,12 @@ async function main() {
     if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
     else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocId}.kml` };
     delete s.kmlId;
+    // whitewater.guide: la columna wwGuideUrl manda; si no, el emparejado de confianza alta (embarque y
+    // desembarque a menos de 1,5 km y mismo río).
+    if (!s.links?.wwGuide && WW_HIGH.has(s.id)) s.links = { ...s.links, wwGuide: WW_HIGH.get(s.id) };
+    // 27 · Engagement de Eaux-Vives (E1–E4) del recorrido enlazado.
+    const ev = EXT_EV?.exposure?.[s.id];
+    s.engagement = ev?.e ? { v: ev.e, src: 'Eaux-Vives' } : null;
     if (s.links?.__rgGeneric) { riverGuruGeneric.push({ id: s.id, r: s.river, s: s.section, row: s.source?.row || null }); delete s.links.__rgGeneric; }
     delete s.wlGpx;
   }

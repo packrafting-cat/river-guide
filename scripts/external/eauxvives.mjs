@@ -61,6 +61,7 @@ async function riverPage(slug, cache, log) {
   } catch (e) { log(`  ${slug}: ${e.message}`); return c?.p || null; }
 }
 
+const NOT_RIVER = /^(lago|lac|mar|piscina|embalse|pantano|canal)\b/i;
 const evSlug = (u) => { const m = String(u || '').match(/\/rivieres\/voir\/([^/?#]+)/i); return m ? decodeURIComponent(m[1]) : null; };
 const evParcours = (u) => { const m = String(u || '').match(/parcours:(\d+)/i); return m ? Number(m[1]) : null; };
 
@@ -75,7 +76,7 @@ export async function auditEauxVives(sections, log = console.log) {
   // 86/89 · Ríos nuestros que no están en Eaux-Vives (lista completa, nombre a nombre).
   const ours = new Map();
   for (const s of sections) {
-    if (s.kind !== 'river') continue;
+    if (s.kind !== 'river' || NOT_RIVER.test(s.river || '')) continue;
     const k = riverKey(s.river);
     if (!k) continue;
     const o = ours.get(k) || { river: s.river, country: s.country, ids: [], linked: null };
@@ -86,18 +87,24 @@ export async function auditEauxVives(sections, log = console.log) {
   }
   const missing = [];
   let found = 0;
+  const broken = [];
   for (const [k, o] of ours) {
     if (o.linked && bySlug.has(o.linked.toLowerCase())) { found++; continue; }
-    if (byKey.has(k)) { found++; o.candidate = byKey.get(k); }
+    // Enlace en la hoja a un río que ya no está en la lista de Eaux-Vives: probablemente roto.
+    if (o.linked) broken.push({ river: o.river, country: o.country, ids: o.ids, url: `${BASE}/fr/rivieres/voir/${o.linked}`, near: list.map((r) => ({ r, sc: similar(o.river, r.name) })).filter((x) => x.sc >= 0.75).sort((a, b) => b.sc - a.sc).slice(0, 3).map((x) => ({ slug: x.r.slug, name: x.r.name, loc: x.r.loc.join(' > ') })) });
+    const alt = String(o.river).split(/\s*[+/]\s*|\s+-\s+/).map(riverKey).filter(Boolean);
+    const hit = [k, ...alt].find((x) => byKey.has(x));
+    if (hit) { found++; o.candidate = byKey.get(hit); }
     if (o.candidate) continue;
     // Parecidos (acentos, «Rio», variantes): se proponen para revisar, no cuentan como encontrados.
     const near = list.map((r) => ({ r, sc: similar(o.river, r.name) })).filter((x) => x.sc >= 0.75).sort((a, b) => b.sc - a.sc).slice(0, 3)
       .map((x) => ({ slug: x.r.slug, name: x.r.name, loc: x.r.loc.join(' > '), sc: Math.round(x.sc * 100) / 100 }));
+    if (o.linked) continue;
     missing.push({ river: o.river, country: o.country, n: o.ids.length, ids: o.ids.slice(0, 5), near });
   }
   const unlinked = [...ours.values()].filter((o) => o.candidate && !o.linked)
     .map((o) => ({ river: o.river, country: o.country, ids: o.ids, slug: o.candidate.slug, name: o.candidate.name, url: `${BASE}/fr/rivieres/voir/${o.candidate.slug}` }));
-  log(`Eaux-Vives: ${found} de nuestros ${ours.size} ríos están; ${missing.length} no; ${unlinked.length} están pero sin enlace en la hoja`);
+  log(`Eaux-Vives: ${found} de nuestros ${ours.size} ríos están; ${missing.length} no; ${unlinked.length} están pero sin enlace en la hoja; ${broken.length} enlaces que no están en la lista`);
 
   // 87 · Recorridos que faltan y 27 · engagement de los que ya tienen recorrido.
   const slugs = new Set();
@@ -144,7 +151,7 @@ export async function auditEauxVives(sections, log = console.log) {
   return {
     at: new Date().toISOString(), total: list.length, ours: ours.size, found,
     missing: missing.sort((a, b) => (a.country || '').localeCompare(b.country || '', 'es') || a.river.localeCompare(b.river, 'es')),
-    unlinked, proposals, exposure,
+    unlinked, broken, proposals, exposure,
   };
 }
 
