@@ -7,7 +7,11 @@ self.addEventListener('push', (e) => {
     let m = null;
     try { if (e.data) m = e.data.json(); } catch { /* push sin contenido */ }
     if (!m) {
-      try { m = await (await fetch('/api/push/latest', { cache: 'no-store' })).json(); } catch { /* sin conexión */ }
+      try {
+        const sub = await self.registration.pushManager.getSubscription();
+        const q = sub ? `?endpoint=${encodeURIComponent(sub.endpoint)}` : '';
+        m = await (await fetch('/api/push/latest' + q, { cache: 'no-store' })).json();
+      } catch { /* sin conexión */ }
     }
     m = m || { title: 'The River Guide', body: 'Hay novedades en la guía de ríos de Packrafting.cat', url: '/' };
     await self.registration.showNotification(m.title, {

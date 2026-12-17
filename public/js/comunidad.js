@@ -1,0 +1,218 @@
+// Comunidad: favoritos (en el navegador), valoraciones con comentario moderado, seguir un tramo
+// (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
+import { setFollow, pushState, pushSupport } from './push.js';
+
+const API = '/api/community';
+export const SUPPORT = {
+  coffee: 'https://buymeacoffee.com/packrafting',
+  member: 'https://www.packrafting.cat/hazte-socio/',
+  instagram: 'https://www.instagram.com/packrafting_cat/',
+};
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ls = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } },
+};
+
+/** Identificador aleatorio de este navegador (para votar una sola vez; no identifica a nadie). */
+export function cid() {
+  let id = ls.get('rg-cid', '');
+  if (!/^[\w-]{16,64}$/.test(id)) {
+    id = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''));
+    ls.set('rg-cid', id);
+  }
+  return id;
+}
+
+// ------------------------------------------------------------- favoritos
+export const favorites = () => new Set(ls.get('rg-favs', []));
+export function toggleFav(id) {
+  const f = favorites();
+  if (f.has(id)) f.delete(id); else f.add(id);
+  ls.set('rg-favs', [...f]);
+  document.dispatchEvent(new CustomEvent('rg:favs'));
+  return f.has(id);
+}
+
+// --------------------------------------------------------------- estadísticas
+let statsPromise = null;
+export function communityStats() {
+  if (!statsPromise) statsPromise = fetch(`${API}/stats`).then((r) => r.json()).catch(() => ({ r: {}, v: {} }));
+  return statsPromise;
+}
+
+const starsTxt = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+const published = (d) => d.blogState === 'published';
+
+// ------------------------------------------------------------------- HTML
+/** Botonera de comunidad para una ficha. */
+export function communityBar(d) {
+  const fav = favorites().has(d.id);
+  return `<div class="cm-bar" data-cm="${esc(d.id)}">
+    <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
+    <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
+    <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
+    ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
+  </div>`;
+}
+
+/** Bloque de valoraciones de la comunidad (se rellena al cargar). */
+export function communityBlock(d, { heading = 'h3' } = {}) {
+  const H = heading;
+  return `<section class="block cm-block" id="comunidad" data-cm-block="${esc(d.id)}">
+    <${H}>Valoraciones de la comunidad</${H}>
+    <p class="cm-summary">Cargando…</p>
+    <div class="cm-comments"></div>
+    <form class="cm-form" novalidate>
+      <p class="cm-label">¿Has bajado este tramo? Valóralo:</p>
+      <div class="cm-stars" role="radiogroup" aria-label="Tu valoración">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="false" data-star="${n}" title="${n} de 5">☆</button>`).join('')}</div>
+      <textarea name="text" rows="3" maxlength="1000" placeholder="Comentario opcional: nivel de agua, fecha, consejos… (se publica cuando lo revisemos)"></textarea>
+      <input name="name" maxlength="60" placeholder="Tu nombre o alias (opcional)">
+      <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn primary">Enviar valoración</button>
+      <p class="cm-msg" role="status"></p>
+    </form>
+  </section>`;
+}
+
+/** Bloque «Apoya The River Guide». */
+export function supportBlock({ heading = 'h3' } = {}) {
+  const H = heading;
+  return `<section class="block cm-support">
+    <${H}>¿Te ha sido útil?</${H}>
+    <p>The River Guide es un proyecto sin ánimo de lucro de la Asociación Packrafting.cat. Si te ayuda a planificar tus descensos, puedes apoyarlo:</p>
+    <div class="cm-support-row">
+      <a class="btn coffee" href="${SUPPORT.coffee}" target="_blank" rel="noopener">☕ Invítanos a un café</a>
+      <a class="btn" href="${SUPPORT.member}" target="_blank" rel="noopener">🛶 Hazte socio</a>
+      <a class="btn" href="/borradores/">♥ Vota los próximos artículos</a>
+      <a class="btn" href="${SUPPORT.instagram}" target="_blank" rel="noopener">✉️ Contacto</a>
+    </div>
+  </section>`;
+}
+
+// ------------------------------------------------------------------- diálogo
+function dialog(title, inner) {
+  const d = document.createElement('dialog');
+  d.className = 'cm-dialog';
+  d.innerHTML = `<form method="dialog" class="cm-close"><button aria-label="Cerrar">×</button></form><h2>${esc(title)}</h2>${inner}`;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => d.remove());
+  d.showModal();
+  return d;
+}
+
+function correctionDialog(d) {
+  const dlg = dialog(`Proponer una corrección · ${d.river}`, `
+    <p class="cm-sub">${esc(d.section)}</p>
+    <form class="cm-fix" novalidate>
+      <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; hay un árbol atravesado en el km 4 (fecha)…"></textarea></label>
+      <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cm-actions"><button type="submit" class="btn primary">Enviar</button></div>
+      <p class="cm-msg" role="status"></p>
+    </form>`);
+  const f = dlg.querySelector('form.cm-fix');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = f.querySelector('.cm-msg');
+    const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Enviando…';
+    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, web: f.web.value }) }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    if (r && r.ok) {
+      f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      f.querySelector('[data-close]').onclick = () => dlg.close();
+    } else { msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.'; btn.disabled = false; }
+  });
+}
+
+// ------------------------------------------------------------------ enlazar
+async function loadBlock(block, d) {
+  const info = await fetch(`${API}/tramo/${encodeURIComponent(d.id)}`).then((r) => r.json()).catch(() => null);
+  const sum = block.querySelector('.cm-summary');
+  if (!info || info.error) { sum.textContent = 'No se han podido cargar las valoraciones.'; return info; }
+  sum.innerHTML = info.n
+    ? `<span class="stars">${starsTxt(info.avg)}</span> <b>${String(info.avg).replace('.', ',')}</b> de 5 · ${info.n} valoración${info.n > 1 ? 'es' : ''}`
+    : 'Todavía nadie lo ha valorado. ¡Sé el primero!';
+  block.querySelector('.cm-comments').innerHTML = info.comments.map((c) => `<blockquote class="cm-comment"><p>${esc(c.text).replace(/\n/g, '<br>')}</p><footer><span class="stars">${starsTxt(c.stars)}</span> ${esc(c.name || 'Anónimo')} · ${esc(c.date.split('-').reverse().join('/'))}</footer></blockquote>`).join('');
+  return info;
+}
+
+function bindForm(block, d) {
+  const f = block.querySelector('.cm-form');
+  const mine = ls.get('rg-ratings', {})[d.id];
+  let stars = mine?.stars || 0;
+  const paint = () => f.querySelectorAll('[data-star]').forEach((b) => { const on = Number(b.dataset.star) <= stars; b.textContent = on ? '★' : '☆'; b.setAttribute('aria-checked', String(Number(b.dataset.star) === stars)); });
+  if (mine) { f.text.value = mine.text || ''; f.name.value = mine.name || ''; f.querySelector('.cm-label').textContent = 'Tu valoración (puedes cambiarla):'; }
+  paint();
+  f.querySelectorAll('[data-star]').forEach((b) => b.addEventListener('click', () => { stars = Number(b.dataset.star); paint(); }));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = f.querySelector('.cm-msg');
+    if (!stars) { msg.textContent = 'Elige de 1 a 5 estrellas.'; return; }
+    const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Enviando…';
+    const data = { sid: d.id, cid: cid(), stars, text: f.text.value, name: f.name.value, web: f.web.value };
+    const r = await fetch(`${API}/rate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    btn.disabled = false;
+    if (r && r.ok) {
+      const all = ls.get('rg-ratings', {}); all[d.id] = { stars, text: data.text.trim(), name: data.name.trim() }; ls.set('rg-ratings', all);
+      msg.textContent = j.pending ? '¡Gracias! Tu valoración ya cuenta; el comentario se publicará cuando lo revisemos.' : '¡Gracias por tu valoración!';
+      statsPromise = null;
+      loadBlock(block, d);
+    } else msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.';
+  });
+}
+
+async function bindFollow(btn, d) {
+  const support = pushSupport();
+  const paint = (on) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); btn.querySelector('span').textContent = on ? 'Siguiendo' : 'Seguir'; };
+  pushState().then((st) => paint((st.follows || []).includes(d.id))).catch(() => {});
+  btn.addEventListener('click', async () => {
+    if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return; }
+    if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return; }
+    const on = !btn.classList.contains('is-on');
+    btn.disabled = true;
+    try { await setFollow(d.id, on); paint(on); } catch (e) {
+      alert(e.message === 'denied' ? 'El navegador ha bloqueado las notificaciones de esta web.' : e.message === 'dismissed' ? 'Hace falta dar permiso para las notificaciones.' : 'No se ha podido cambiar ahora mismo. Inténtalo más tarde.');
+    }
+    btn.disabled = false;
+  });
+}
+
+async function bindWant(btn, d) {
+  const mine = new Set(ls.get('rg-votes', []));
+  const paint = (on, n) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); if (n != null) btn.querySelector('.cm-n').textContent = n ? n : ''; };
+  paint(mine.has(d.id));
+  communityStats().then((s) => paint(mine.has(d.id), s.v?.[d.id] || 0));
+  btn.addEventListener('click', async () => {
+    const on = !btn.classList.contains('is-on');
+    btn.disabled = true;
+    const r = await fetch(`${API}/vote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), on }) }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    btn.disabled = false;
+    if (!r || !r.ok) { alert(j.error || 'No se ha podido votar ahora mismo.'); return; }
+    const set = new Set(ls.get('rg-votes', [])); if (on) set.add(d.id); else set.delete(d.id); ls.set('rg-votes', [...set]);
+    statsPromise = null;
+    paint(on, j.votes);
+  });
+}
+
+/** Activa la botonera y el bloque de valoraciones dentro de root para la ficha d. */
+export function bindCommunity(root, d) {
+  const bar = root.querySelector(`.cm-bar[data-cm="${CSS.escape(d.id)}"]`);
+  if (bar) {
+    const fav = bar.querySelector('[data-fav]');
+    fav?.addEventListener('click', () => {
+      const on = toggleFav(d.id);
+      fav.classList.toggle('is-on', on); fav.setAttribute('aria-pressed', String(on));
+      fav.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'En favoritos' : 'Favorito'}</span>`;
+    });
+    const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d);
+    bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
+    const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
+  }
+  const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
+  if (block) { bindForm(block, d); loadBlock(block, d); }
+}

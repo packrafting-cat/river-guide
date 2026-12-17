@@ -18,22 +18,62 @@ async function currentSub() {
   return reg.pushManager.getSubscription();
 }
 
-async function enable() {
+const post = (route, data) => fetch(`${API}/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+
+/** Activa los avisos en este dispositivo. general = false: solo para seguir tramos concretos. */
+export async function enable(general = true) {
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error(perm === 'denied' ? 'denied' : 'dismissed');
   const reg = await registration();
-  const { publicKey } = await (await fetch(`${API}/key`)).json();
-  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(publicKey) });
-  const r = await fetch(`${API}/subscribe`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscription: sub.toJSON() }) });
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    const { publicKey } = await (await fetch(`${API}/key`)).json();
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(publicKey) });
+  }
+  const r = await post('subscribe', { subscription: sub.toJSON(), general });
   if (!r.ok) throw new Error('server');
+  stateCache = null;
+  return sub;
 }
 
 async function disable() {
   const sub = await currentSub();
   if (!sub) return;
-  await fetch(`${API}/unsubscribe`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+  const st = await pushState();
+  // Si sigue tramos, solo deja de recibir los avisos generales.
+  if (st.follows.length) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
+  await post('unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
   await sub.unsubscribe();
+  stateCache = null;
 }
+
+let stateCache = null;
+/** Estado de los avisos de este dispositivo: { subscribed, general, admin, follows[] }. */
+export async function pushState() {
+  if (stateCache) return stateCache;
+  const sub = await currentSub().catch(() => null);
+  if (!sub) return { subscribed: false, general: false, admin: false, follows: [], supported };
+  stateCache = await post('state', { endpoint: sub.endpoint }).then((r) => r.json()).catch(() => ({ subscribed: true, general: true, follows: [] }));
+  stateCache.endpoint = sub.endpoint;
+  return stateCache;
+}
+
+/** Seguir o dejar de seguir un tramo (activa los avisos del dispositivo si hace falta). */
+export async function setFollow(sid, on) {
+  if (!supported || (isIOS && !standalone)) throw new Error('unsupported');
+  let sub = await currentSub().catch(() => null);
+  if (!sub && on) sub = await enable(false);
+  if (!sub) return false;
+  const st = await pushState();
+  if (!st.subscribed) await enable(false);
+  const r = await post('follow', { endpoint: sub.endpoint, sid, on });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'server');
+  stateCache = null;
+  return on;
+}
+
+export const pushSupport = () => (isIOS && !standalone ? 'ios' : supported ? 'ok' : 'no');
 
 function dialog() {
   let d = document.getElementById('push-dialog');
@@ -45,7 +85,7 @@ function dialog() {
     <h2>Avisos de rutas nuevas</h2>
     <p class="pd-text"></p>
     <div class="pd-actions"></div>
-    <p class="pd-small">Solo enviamos un aviso cuando se añade un tramo nuevo a la guía. Guardamos únicamente la dirección técnica de avisos de tu navegador, sin nombre, email ni otros datos personales, y puedes desactivarlo cuando quieras.</p>`;
+    <p class="pd-small">Solo enviamos un aviso cuando se añade un tramo nuevo a la guía (y, si sigues un tramo, cuando cambia). Guardamos únicamente la dirección técnica de avisos de tu navegador, sin nombre, email ni otros datos personales, y puedes desactivarlo cuando quieras.</p>`;
   document.body.appendChild(d);
   return d;
 }
@@ -60,10 +100,10 @@ async function render(d) {
   }
   if (!supported) { text.textContent = 'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'; return; }
   if (Notification.permission === 'denied') { text.textContent = 'Has bloqueado las notificaciones para esta web. Puedes permitirlas en los ajustes del navegador (icono del candado junto a la dirección) y volver aquí.'; return; }
-  const sub = await currentSub().catch(() => null);
+  const st = await pushState();
   const btn = document.createElement('button');
   btn.className = 'btn primary';
-  if (sub) {
+  if (st.general) {
     text.textContent = 'Los avisos están activados en este dispositivo. Te avisaremos cuando añadamos un tramo nuevo.';
     btn.textContent = 'Desactivar avisos';
     btn.className = 'btn';
@@ -71,9 +111,10 @@ async function render(d) {
   } else {
     text.textContent = 'Recibe una notificación en este dispositivo cada vez que añadamos un río o un tramo nuevo a The River Guide.';
     btn.textContent = 'Activar avisos';
+    if (st.follows?.length) text.textContent += ` Ahora mismo sigues ${st.follows.length} tramo${st.follows.length > 1 ? 's' : ''}.`;
     btn.onclick = async () => {
       btn.disabled = true; btn.textContent = 'Activando…';
-      try { await enable(); } catch (e) {
+      try { await enable(true); } catch (e) {
         text.textContent = e.message === 'denied' ? 'No se han podido activar: el navegador ha bloqueado las notificaciones.'
           : e.message === 'dismissed' ? 'No has dado permiso para las notificaciones. Puedes intentarlo de nuevo.'
           : 'No se han podido activar los avisos ahora mismo. Inténtalo más tarde.';
@@ -85,11 +126,12 @@ async function render(d) {
 }
 
 async function updateButtons() {
-  const on = !!(await currentSub().catch(() => null));
+  const on = !!(await pushState().catch(() => ({}))).general;
   document.querySelectorAll('[data-push]').forEach((b) => b.classList.toggle('is-on', on));
 }
 
 export function initPush() {
+  if (initPush.done) return; initPush.done = true;
   const buttons = document.querySelectorAll('[data-push]');
   buttons.forEach((b) => b.addEventListener('click', async () => { const d = dialog(); await render(d); d.showModal(); }));
   if (supported) updateButtons();

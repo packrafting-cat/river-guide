@@ -1,6 +1,7 @@
 // Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo y, en tramos, ordenar y agrupar.
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
 // este script solo reorganiza los mismos elementos en el navegador.
+const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
@@ -37,6 +38,8 @@ const SORTS = {
   'km-desc': byNum('km', -1),
   'km-asc': byNum('km', 1),
   val: byNum('v', -1),
+  com: byNum('cv', -1),
+  votes: byNum('vt', -1),
 };
 
 const gradeGroup = (el) => {
@@ -118,18 +121,36 @@ function setParam(k, v) {
 function apply() {
   const words = norm(input.value).split(/\s+/).filter(Boolean);
   const img = $('#idx-img')?.value ?? '';
+  const fav = $('#idx-fav')?.value === '1';
+  const favs = fav ? favSet() : null;
   let n = 0;
   for (const el of $$('[data-q]')) {
-    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img);
+    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id));
     el.hidden = !ok;
     if (ok) n++;
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
   for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
   if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length || img !== '' ? `${n} de ${total}` : total;
+  if (out) out.textContent = words.length || img !== '' || fav ? `${n} de ${total}` : total;
+  if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : 'No hay tramos que coincidan con la búsqueda.';
   setParam('q', words.length ? input.value : '');
+  setParam('fav', fav ? '1' : '');
   setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
+}
+
+// Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
+if (rows.length) {
+  const favs = favSet();
+  for (const el of rows) if (favs.has(el.dataset.id)) $('.tags', el)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
+  fetch('/api/community/stats').then((r) => r.json()).then((st) => {
+    for (const el of rows) {
+      const r = st.r?.[el.dataset.id];
+      if (r) el.dataset.cv = r[1];
+      if (st.v?.[el.dataset.id]) el.dataset.vt = st.v[el.dataset.id];
+    }
+    if (['com', 'votes'].includes(sortSel?.value)) regroup();
+  }).catch(() => {});
 }
 
 if (sortSel && groupSel && rows.length) {
@@ -148,7 +169,9 @@ if (input) {
     imgSel.value = v === 'con' ? '1' : v === 'sin' ? '0' : '';
     imgSel.addEventListener('change', apply);
   }
+  const favSel = $('#idx-fav');
+  if (favSel) { favSel.value = params.get('fav') === '1' ? '1' : ''; favSel.addEventListener('change', apply); }
   if (q) input.value = q;
-  if (q || imgSel?.value) apply();
+  if (q || imgSel?.value || favSel?.value) apply();
   input.addEventListener('input', apply);
 }

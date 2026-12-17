@@ -2,6 +2,7 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -224,3 +225,17 @@ profile();
 weather();
 
 document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
+
+// Comunidad: favoritos, seguir, corrección, votos, valoraciones y apoyo.
+{
+  const bar = document.getElementById('cm-bar-slot');
+  const slot = document.getElementById('cm-slot');
+  const sup = document.getElementById('cm-support-slot');
+  if (data.id && (bar || slot)) {
+    const d = { ...data, river: data.river || '', section: data.section || '' };
+    if (bar) bar.outerHTML = communityBar(d);
+    if (slot) slot.outerHTML = communityBlock(d, { heading: 'h2' }).replace('class="block cm-block"', 'class="tr-block cm-block"');
+    if (sup) sup.outerHTML = supportBlock({ heading: 'h2' }).replace('class="block cm-support"', 'class="tr-block cm-support"');
+    bindCommunity(document, d);
+  }
+}

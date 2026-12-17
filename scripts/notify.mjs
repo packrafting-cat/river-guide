@@ -25,6 +25,24 @@ async function oidcToken() {
   return (await r.json()).value;
 }
 
+/** Avisos a quien sigue un tramo (solo a esos dispositivos). */
+async function sendUpdates(updates) {
+  const token = await oidcToken();
+  for (const u of updates) {
+    let body = { message: u.message, topic: u.topic };
+    let sent = 0, total = 0;
+    for (let i = 0; i < 100; i++) {
+      const r = await fetch(`${BASE}/api/push/notify`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { console.log(`Aviso de ${u.topic}: error ${r.status} ${j.error || ''}`); break; }
+      sent += j.sent; total = j.total;
+      if (!j.next) break;
+      body = { messageId: j.messageId, cursor: j.next, topic: u.topic };
+    }
+    if (total) console.log(`Aviso «${u.message.title}»: ${sent} de ${total} seguidores.`);
+  }
+}
+
 async function main() {
   let announce;
   if (sampleId) {
@@ -37,7 +55,8 @@ async function main() {
     const f = process.env.ANNOUNCE_FILE;
     if (!f || !existsSync(f)) { console.log('Sin avisos pendientes.'); return; }
     announce = JSON.parse(await readFile(f, 'utf8'));
-    if (!announce.message) { console.log('Sin avisos pendientes.'); return; }
+    if (announce.updates?.length) await sendUpdates(announce.updates);
+    if (!announce.message) { console.log('Sin avisos de tramos nuevos.'); return; }
   }
   const token = await oidcToken();
   let body = { message: announce.message };

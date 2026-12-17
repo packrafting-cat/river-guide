@@ -416,8 +416,49 @@ async function main() {
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
   const announce = await pendingAnnouncements(sections, CACHE);
   if (announce) console.log(`Avisos pendientes: ${announce.ids.join(', ')}`);
-  if (process.env.ANNOUNCE_FILE) await writeFile(process.env.ANNOUNCE_FILE, JSON.stringify(announce || { ids: [] }));
+  const updates = rows ? await followUpdates(sections) : [];
+  if (updates.length) console.log(`Avisos a quien sigue tramos: ${updates.map((u) => u.topic).join(', ')}`);
+  if (process.env.ANNOUNCE_FILE) await writeFile(process.env.ANNOUNCE_FILE, JSON.stringify({ ids: [], ...(announce || {}), updates }));
   if (process.env.GITHUB_OUTPUT && pages.fresh.length) await writeFile(process.env.GITHUB_OUTPUT, `new_sections=${pages.fresh.join(',')}\n`, { flag: 'a' });
+}
+
+/**
+ * Cambios relevantes en tramos (para avisar a quien los sigue): artículo publicado o en
+ * construcción, descripción, peligros, dificultad, distancia, embarques, caudal, descensos nuevos
+ * y fotos. Guarda la «huella» de cada tramo en data-cache/follow-fp.json.
+ */
+async function followUpdates(sections) {
+  const file = path.join(CACHE, 'follow-fp.json');
+  const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
+  const descents = new Map();
+  for (const e of calendar.entries) if (e.id) descents.set(e.id, (descents.get(e.id) || 0) + 1);
+  const next = {};
+  const updates = [];
+  for (const s of sections) {
+    if (!s.verified) continue;
+    const fp = {
+      blog: s.blogState || '', desc: sha(s.description || ''), hz: sha(s.highlights || ''), grade: s.grade || '', km: s.km || '',
+      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify(s.flow || {})), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
+    };
+    next[s.id] = fp;
+    const o = prev && prev[s.id];
+    if (!o) continue;
+    const why = [];
+    if (fp.blog !== o.blog) why.push(fp.blog === 'published' ? 'ya tiene artículo en el blog' : fp.blog === 'draft' ? 'tiene artículo en construcción' : 'ha cambiado el artículo');
+    if (fp.n > o.n) why.push(fp.n - o.n > 1 ? `${fp.n - o.n} descensos nuevos` : 'un descenso nuevo');
+    if (fp.hz !== o.hz) why.push('rápidos y peligros actualizados');
+    if (fp.desc !== o.desc) why.push('descripción actualizada');
+    if (fp.grade !== o.grade || fp.km !== o.km) why.push('datos del tramo actualizados');
+    if (fp.put !== o.put) why.push('embarque o desembarque actualizados');
+    if (fp.flow !== o.flow) why.push('caudales actualizados');
+    if (fp.ph > o.ph) why.push('fotos nuevas');
+    if (why.length) {
+      const txt = why.join(', ');
+      updates.push({ topic: s.id, message: { title: `Novedades · ${s.river} · ${s.section}`, body: txt.charAt(0).toUpperCase() + txt.slice(1) + '.', url: s.page || `/?t=${s.id}` } });
+    }
+  }
+  await writeFile(file, JSON.stringify(next) + '\n');
+  return prev ? updates.slice(0, 40) : [];
 }
 
 async function sectionsFromDisk() {

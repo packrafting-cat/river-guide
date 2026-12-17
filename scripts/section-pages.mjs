@@ -132,13 +132,13 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, color: colorFor(s),
-    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft',
+    image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
-    siblings.length > 1 && ['#otros', 'Otros tramos'], ['#compartir', 'Compartir']].filter(Boolean);
+    siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
     s.start && { pk: 0, type: 'Embarque', name: s.putIn, p: s.start },
@@ -171,6 +171,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
           ${s.highlights ? `<button type="button" class="btn hz-btn" data-hazard aria-expanded="false">⚠️ Rápidos y peligros</button>` : ''}
         </div>
       </header>
+      <div id="cm-bar-slot"></div>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <nav class="tr-jump" aria-label="En esta página">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</nav>
 
@@ -246,6 +247,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
 
 
 
+      <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row">${share}</div></section>
       ${s.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(s.source.sheet)}», fila ${s.source.row}. <a href="${SHEET}&amp;range=A${s.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>

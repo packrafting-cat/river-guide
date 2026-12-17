@@ -83,6 +83,8 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
           <option value="km-desc">Distancia: más largos primero</option>
           <option value="km-asc">Distancia: más cortos primero</option>
           <option value="val">Mejor valorados</option>
+          <option value="com">Mejor valorados por la comunidad</option>
+          <option value="votes">Más votados para artículo</option>
         </select>
       </label>
       <label>Imagen destacada
@@ -90,6 +92,12 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
           <option value="">Todas</option>
           <option value="1">Con imagen</option>
           <option value="0">Sin imagen (logo o nada)</option>
+        </select>
+      </label>
+      <label>Favoritos
+        <select id="idx-fav">
+          <option value="">Todos</option>
+          <option value="1">★ Solo mis favoritos</option>
         </select>
       </label>
       <label>Agrupar por
@@ -131,7 +139,7 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
+        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
@@ -192,6 +200,32 @@ function calendarPage(t, site) {
   ` + t.foot.replace('/js/indice.js', '/js/calendario.js');
 }
 
+function draftsPage(list, t, site) {
+  const card = (s) => `<li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, s.country].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}"><div class="card vote-card">${thumb(s)}<span class="cb"><a class="nm" href="${esc(s.page || tLink(s))}"><b>${esc(s.river)}</b> · ${esc(s.section)}</a><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.blogState === 'draft' && s.links?.blog ? `<a class="draft-link" href="${esc(s.links.blog)}" target="_blank" rel="noopener">borrador ↗</a>` : ''}</span></span><button type="button" class="cm-btn vote-btn" data-vote aria-pressed="false" title="Quiero este artículo">♥ <b class="cm-n">0</b></button></div></li>`;
+  const drafts = list.filter((s) => s.blogState === 'draft');
+  const none = list.filter((s) => !s.blogState);
+  const group = (id, title, lead, items) => `<section class="az-group vote-group" id="${id}" data-group>
+      <h2>${title} <small>${items.length}</small></h2><p class="muted">${lead}</p>
+      <ol class="sections" data-vote-list>${items.map(card).join('')}</ol>
+    </section>`;
+  return meta(t.head, {
+    title: 'Vota los próximos artículos · The River Guide by Packrafting.cat',
+    desc: '¿Qué tramo quieres que documentemos antes? Vota los artículos en construcción y los tramos sin artículo de The River Guide by Packrafting.cat.',
+    url: `${site}/borradores/`,
+  }) + hero('Vota los próximos artículos', `Tenemos ${drafts.length} artículos en construcción y ${none.length} tramos sin artículo. Pulsa ♥ en los que más te interesen: los más votados pasan delante.`, `${drafts.length + none.length} tramos`, 'Filtra por río, región, país…')
+    + `
+  <main class="wrap idx">
+    <p class="vote-note">Un voto por tramo y navegador; puedes quitarlo pulsando otra vez. No pedimos ningún dato personal.</p>
+    <div id="idx-list">
+    ${group('construccion', 'Artículos en construcción', 'Ya hay un borrador en el blog: tu voto nos ayuda a decidir cuál terminamos primero.', drafts)}
+    ${group('sin-articulo', 'Tramos sin artículo', 'Tramos documentados en la guía que todavía no tienen crónica en el blog.', none)}
+    </div>
+    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>
+  </main>
+
+  ` + t.foot.replace('/js/indice.js', '/js/borradores.js');
+}
+
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
@@ -210,5 +244,6 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), riversPage(rivers, list.length, tr, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), sectionsPage(list, rivers, ts, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), calendarPage(await template(publicDir, 'calendario'), site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site))) n++;
   return n;
 }

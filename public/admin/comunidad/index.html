@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Comunidad · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    main { max-width: 980px; margin: 0 auto; padding: 14px 20px 40px; }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; background: #e3ebef; }
+    .on { background: #2e8b57; color: #fff; } .off { background: #c0392b; color: #fff; }
+    .ok { background: #2e8b57; color: #fff; } .no { background: #c0392b; color: #fff; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stats div { background: #fff; border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 2px #0002; }
+    .stats b { display: block; font-size: 20px; }
+    h2 { margin: 22px 0 8px; font-size: 17px; }
+    .item { background: #fff; border-radius: 8px; padding: 10px 14px; margin: 8px 0; box-shadow: 0 1px 2px #0002; }
+    .item p { margin: 4px 0 8px; white-space: pre-wrap; }
+    .meta { font-size: 13px; color: #5b6b76; }
+    .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .empty { color: #5b6b76; font-style: italic; }
+    .stars { color: #e7a400; }
+    a { color: #0d6b92; }
+    .help { background: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header><h1>Comunidad · The River Guide</h1>
+    <button type="button" id="dev" title="Recibir en este dispositivo un aviso cuando llegue una corrección o un comentario">🔔 Avisos en este dispositivo</button>
+    <button type="button" id="conn" class="off">○ Sin conectar</button></header>
+  <main>
+    <div class="stats"><div><b id="tR">–</b>valoraciones</div><div><b id="tC">–</b>comentarios publicados</div><div><b id="tV">–</b>votos a artículos</div></div>
+    <h2>Comentarios pendientes de revisar</h2><div id="comments"></div>
+    <h2>Correcciones propuestas</h2><div id="corrections"></div>
+    <h2>Correcciones cerradas (últimas 30)</h2><div id="closed"></div>
+    <p class="help">Los comentarios no se publican hasta que pulsas «Publicar»; las estrellas cuentan desde el primer momento. Las correcciones no cambian nada solas: corrige la hoja y márcala como hecha. El email (si lo dejaron) solo se ve aquí.</p>
+  </main>
+  <script type="module" src="/admin/comunidad/comunidad-admin.js"></script>
+</body>
+</html>

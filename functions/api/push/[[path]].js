@@ -5,9 +5,13 @@
  *   GET  /api/push/key          → clave pública VAPID (se genera y guarda en D1 la primera vez)
  *   POST /api/push/subscribe    → guarda una suscripción { subscription }
  *   POST /api/push/unsubscribe  → borra una suscripción { endpoint }
- *   GET  /api/push/latest       → último aviso (lo lee el service worker al recibir el push)
+ *   GET  /api/push/latest       → aviso a mostrar (?endpoint=… primero los dirigidos a ese dispositivo)
+ *   POST /api/push/state        → { endpoint } → { subscribed, general, admin, follows[] }
+ *   POST /api/push/follow       → { endpoint, sid, on } seguir / dejar de seguir un tramo
+ *   POST /api/push/admin        → { endpoint } marca el dispositivo del administrador (ADMIN_TOKEN)
  *   POST /api/push/notify       → envía un aviso. Solo GitHub Actions del repo, con token OIDC.
- *                                  Cuerpo: { message: {title, body, url} } o { messageId, cursor }.
+ *                                  Cuerpo: { message: {title, body, url}, topic? } o { messageId, cursor, topic? }.
+ *                                  Con topic (id de tramo) solo llega a quien sigue ese tramo.
  *                                  Envía por lotes (límite de subpeticiones) y devuelve { next }.
  *
  * Los avisos van sin contenido cifrado: el push solo «despierta» al service worker, que pide
@@ -16,54 +20,17 @@
  * Configuración en Cloudflare Pages: un binding D1 llamado DB. Nada más (sin secretos).
  */
 
-const SUBJECT = 'https://kayak-whitewater-river-guide.packrafting.cat';
+import { enc, fromB64u, schema, vapid, saveMessage, pushTo, isAdmin } from '../../_lib/push.js';
+
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'river-guide-notify';
 const REPO = 'packrafting-cat/river-guide';
-const BATCH = 40; // subpeticiones por invocación (el plan gratuito permite 50)
+const BATCH = 20; // subpeticiones por invocación (el plan gratuito permite 50)
 
 // ------------------------------------------------------------------ utilidades
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-const enc = new TextEncoder();
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-const b64uJson = (o) => b64u(enc.encode(JSON.stringify(o)));
-
-let schemaReady = false;
-async function schema(db) {
-  if (schemaReady) return;
-  await db.batch([
-    db.prepare('CREATE TABLE IF NOT EXISTS subs (endpoint TEXT PRIMARY KEY, keys TEXT, created TEXT, ua TEXT)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, title TEXT, body TEXT, url TEXT)'),
-  ]);
-  schemaReady = true;
-}
-
-/** Claves VAPID: se crean una sola vez y quedan en D1 (la privada nunca sale de aquí). */
-async function vapid(db) {
-  const row = await db.prepare("SELECT v FROM config WHERE k = 'vapid'").first();
-  if (row) return JSON.parse(row.v);
-  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
-  const v = {
-    publicKey: b64u(await crypto.subtle.exportKey('raw', pair.publicKey)),
-    privateJwk: await crypto.subtle.exportKey('jwk', pair.privateKey),
-  };
-  await db.prepare("INSERT OR IGNORE INTO config (k, v) VALUES ('vapid', ?)").bind(JSON.stringify(v)).run();
-  // Si otra petición se adelantó, nos quedamos con la que quedó guardada.
-  return JSON.parse((await db.prepare("SELECT v FROM config WHERE k = 'vapid'").first()).v);
-}
-
-async function vapidHeader(v, endpoint) {
-  const aud = new URL(endpoint).origin;
-  const unsigned = `${b64uJson({ typ: 'JWT', alg: 'ES256' })}.${b64uJson({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SUBJECT })}`;
-  const key = await crypto.subtle.importKey('jwk', v.privateJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(unsigned));
-  return `vapid t=${unsigned}.${b64u(sig)}, k=${v.publicKey}`;
-}
-
 /** Verifica el token OIDC de GitHub Actions (firma RS256, emisor, audiencia y repositorio). */
 async function verifyGitHub(request, env) {
   const auth = request.headers.get('authorization') || '';
@@ -89,23 +56,74 @@ async function verifyGitHub(request, env) {
 
 // ------------------------------------------------------------------ rutas
 async function subscribe(request, db) {
-  const { subscription } = await request.json();
+  const { subscription, general = true } = await request.json();
   const ep = subscription && subscription.endpoint;
   if (!ep || !/^https:\/\//.test(ep) || ep.length > 1000) return json({ error: 'suscripción no válida' }, 400);
   // Solo se guarda la dirección técnica de aviso del navegador (y sus claves), sin datos personales.
-  await db.prepare('INSERT INTO subs (endpoint, keys, created) VALUES (?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET keys = excluded.keys')
-    .bind(ep, JSON.stringify(subscription.keys || {}), new Date().toISOString()).run();
+  // general = false solo al crearla (seguir un tramo sin apuntarse a los avisos de tramos nuevos);
+  // si ya existía, «general = true» la apunta también a los avisos generales.
+  await db.prepare('INSERT INTO subs (endpoint, keys, created, general) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET keys = excluded.keys, general = MAX(subs.general, excluded.general)')
+    .bind(ep, JSON.stringify(subscription.keys || {}), new Date().toISOString(), general ? 1 : 0).run();
   return json({ ok: true });
 }
 
 async function unsubscribe(request, db) {
-  const { endpoint } = await request.json();
-  if (endpoint) await db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint).run();
+  const { endpoint, generalOnly } = await request.json();
+  if (!endpoint) return json({ ok: true });
+  if (generalOnly) {
+    // Deja de recibir avisos de tramos nuevos, pero mantiene los tramos que sigue.
+    const f = await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE endpoint = ?').bind(endpoint).first();
+    if (f.n) { await db.prepare('UPDATE subs SET general = 0 WHERE endpoint = ?').bind(endpoint).run(); return json({ ok: true }); }
+  }
+  await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint)]);
   return json({ ok: true });
 }
 
-async function latest(db) {
-  const m = await db.prepare('SELECT id, title, body, url FROM messages ORDER BY id DESC LIMIT 1').first();
+async function state(request, db) {
+  const { endpoint } = await request.json();
+  const sub = endpoint ? await db.prepare('SELECT general, admin FROM subs WHERE endpoint = ?').bind(endpoint).first() : null;
+  const { results } = endpoint ? await db.prepare('SELECT sid FROM follows WHERE endpoint = ?').bind(endpoint).all() : { results: [] };
+  return json({ subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid) });
+}
+
+async function follow(request, db) {
+  const { endpoint, sid, on } = await request.json();
+  if (!endpoint || !/^[a-z0-9-]{1,140}$/.test(String(sid || ''))) return json({ error: 'datos no válidos' }, 400);
+  const sub = await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first();
+  if (!sub) return json({ error: 'primero hay que activar los avisos en este dispositivo' }, 400);
+  if (on) {
+    const n = (await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE endpoint = ?').bind(endpoint).first()).n;
+    if (n >= 200) return json({ error: 'demasiados tramos seguidos' }, 400);
+    await db.prepare('INSERT OR IGNORE INTO follows (endpoint, sid, created) VALUES (?, ?, ?)').bind(endpoint, sid, new Date().toISOString()).run();
+  } else {
+    await db.prepare('DELETE FROM follows WHERE endpoint = ? AND sid = ?').bind(endpoint, sid).run();
+  }
+  return json({ ok: true, following: !!on });
+}
+
+/** Marca este dispositivo como el del administrador (recibe avisos de correcciones y comentarios). */
+async function adminDevice(request, env, db) {
+  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const { endpoint, on = true } = await request.json();
+  const r = await db.prepare('UPDATE subs SET admin = ? WHERE endpoint = ?').bind(on ? 1 : 0, endpoint || '').run();
+  if (!r.meta.changes) return json({ error: 'activa primero los avisos en este dispositivo' }, 400);
+  return json({ ok: true, admin: !!on });
+}
+
+async function latest(request, db) {
+  const endpoint = new URL(request.url).searchParams.get('endpoint');
+  if (endpoint) {
+    // Primero los avisos dirigidos a este dispositivo (de los últimos 3 días), del más antiguo al más nuevo.
+    const since = new Date(Date.now() - 3 * 864e5).toISOString();
+    const row = await db.prepare('SELECT rowid AS rid, mid FROM inbox WHERE endpoint = ? AND created > ? ORDER BY rowid LIMIT 1').bind(endpoint, since).first();
+    if (row) {
+      await db.prepare('DELETE FROM inbox WHERE rowid = ?').bind(row.rid).run();
+      const m = await db.prepare('SELECT id, title, body, url FROM messages WHERE id = ?').bind(row.mid).first();
+      if (m) return json(m);
+    }
+  }
+  const m = await db.prepare('SELECT id, title, body, url FROM messages WHERE id = (SELECT v FROM config WHERE k = \'general\')').first().catch(() => null)
+    || await db.prepare('SELECT id, title, body, url FROM messages ORDER BY id DESC LIMIT 1').first();
   return json(m || { title: 'The River Guide', body: 'Hay novedades en la guía de ríos de Packrafting.cat', url: '/' });
 }
 
@@ -113,28 +131,23 @@ async function notify(request, env, db) {
   const err = await verifyGitHub(request, env);
   if (err) return json({ error: `no autorizado: ${err}` }, 401);
   const body = await request.json();
+  // topic: id de tramo → solo los dispositivos que lo siguen (aviso dirigido); sin topic → aviso general.
+  const topic = body.topic && /^[a-z0-9-]{1,140}$/.test(body.topic) ? body.topic : null;
   let messageId = body.messageId;
   if (body.message) {
-    const m = body.message;
-    const r = await db.prepare('INSERT INTO messages (created, title, body, url) VALUES (?, ?, ?, ?) RETURNING id')
-      .bind(new Date().toISOString(), String(m.title || '').slice(0, 120), String(m.body || '').slice(0, 300), String(m.url || '/').slice(0, 300)).first();
-    messageId = r.id;
+    messageId = await saveMessage(db, body.message);
+    if (!topic) await db.prepare("INSERT INTO config (k, v) VALUES ('general', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(String(messageId)).run();
   }
   const cursor = body.cursor || '';
-  const { results } = await db.prepare('SELECT endpoint FROM subs WHERE endpoint > ? ORDER BY endpoint LIMIT ?').bind(cursor, BATCH).all();
-  const v = await vapid(db);
-  let sent = 0, gone = 0, failed = 0;
-  await Promise.all(results.map(async ({ endpoint }) => {
-    try {
-      const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '86400', Urgency: 'normal', Authorization: await vapidHeader(v, endpoint) } });
-      if (r.status === 404 || r.status === 410) { gone++; await db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint).run(); }
-      else if (r.ok) sent++;
-      else failed++;
-    } catch { failed++; }
-  }));
+  const { results } = topic
+    ? await db.prepare('SELECT endpoint FROM follows WHERE sid = ? AND endpoint > ? ORDER BY endpoint LIMIT ?').bind(topic, cursor, BATCH).all()
+    : await db.prepare('SELECT endpoint FROM subs WHERE general = 1 AND endpoint > ? ORDER BY endpoint LIMIT ?').bind(cursor, BATCH).all();
+  const r = await pushTo(db, results.map((x) => x.endpoint), messageId, { targeted: !!topic });
   const next = results.length === BATCH ? results[results.length - 1].endpoint : null;
-  const total = (await db.prepare('SELECT COUNT(*) AS n FROM subs').first()).n;
-  return json({ messageId, sent, gone, failed, next, total });
+  const total = topic
+    ? (await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE sid = ?').bind(topic).first()).n
+    : (await db.prepare('SELECT COUNT(*) AS n FROM subs WHERE general = 1').first()).n;
+  return json({ messageId, ...r, next, total });
 }
 
 export async function onRequest(context) {
@@ -146,9 +159,12 @@ export async function onRequest(context) {
   const m = request.method;
   try {
     if (m === 'GET' && route === 'key') return json({ publicKey: (await vapid(db)).publicKey });
-    if (m === 'GET' && route === 'latest') return latest(db);
+    if (m === 'GET' && route === 'latest') return latest(request, db);
     if (m === 'POST' && route === 'subscribe') return subscribe(request, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
+    if (m === 'POST' && route === 'state') return state(request, db);
+    if (m === 'POST' && route === 'follow') return follow(request, db);
+    if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);
     if (m === 'POST' && route === 'notify') return notify(request, env, db);
     if (m === 'GET' && route === 'status') return json({ ok: true, subscribers: (await db.prepare('SELECT COUNT(*) AS n FROM subs').first()).n });
     return json({ error: 'no encontrado' }, 404);
