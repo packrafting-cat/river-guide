@@ -55,7 +55,7 @@ function saveUrl() {
 
 // Filtros de la lista que también se aplican al calendario (texto, país, dificultad, artículo).
 function matchesFilters(e) {
-  if (st.country && e.c !== st.country) return false;
+  if (st.country && e.c !== st.country && !(e.cs || []).includes(st.country)) return false;
   if (st.grade !== '' && String(gradeKey(e)) !== st.grade) return false;
   if (st.blog !== '' && String(e.b || 0) !== st.blog) return false;
   if (st.img !== '' && (e.im ? '1' : '0') !== st.img) return false;
@@ -190,7 +190,7 @@ async function init() {
   if (!st.year || !years.includes(st.year)) st.year = st.day ? Number(st.day.slice(0, 4)) : years[years.length - 1];
   if (st.year < years[0] || st.year > years[years.length - 1]) st.year = years[years.length - 1];
   $('#cal-years').innerHTML = years.slice().reverse().map((y) => `<option value="${y}">${y}</option>`).join('');
-  const countries = [...new Set(all.map((e) => e.c).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  const countries = [...new Set(all.flatMap((e) => e.cs || [e.c]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#cal-country').innerHTML += countries.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#cal-q').value = st.q; $('#cal-scope').value = st.scope; $('#cal-country').value = st.country;
   $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img;

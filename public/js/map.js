@@ -155,7 +155,7 @@ function filtered() {
   return all.filter((s) =>
     (!expIds || expIds.has(s.id)) &&
     (state.all || s.ok) &&
-    (!state.country || s.c === state.country) &&
+    (!state.country || inCountry(s, state.country)) &&
     (!state.region || s.rg === state.region) &&
     (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
     (!state.kinds.size || state.kinds.has(s.t)) &&
@@ -192,6 +192,14 @@ function fillSelect(sel, values, current, emptyLabel) {
     values.map(([v, n]) => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)} (${n})</option>`).join('');
 }
 
+/** Un tramo cuenta en su país y en los que deduce la sincronización (cs): Catalunya → España, ríos frontera… */
+const inCountry = (s, c) => s.c === c || (s.cs || []).includes(c);
+function countCountries(list) {
+  const m = new Map();
+  for (const s of list) for (const c of s.cs || (s.c ? [s.c] : [])) m.set(c, (m.get(c) || 0) + 1);
+  return [...m].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+}
+
 function countBy(list, key) {
   const m = new Map();
   for (const s of list) if (s[key]) m.set(s[key], (m.get(s[key]) || 0) + 1);
@@ -200,8 +208,8 @@ function countBy(list, key) {
 
 function refreshSelects() {
   const base = all.filter((s) => state.all || s.ok);
-  fillSelect($('#f-country'), countBy(base, 'c'), state.country, 'Todos');
-  fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || s.c === state.country), 'rg'), state.region, 'Todas');
+  fillSelect($('#f-country'), countCountries(base), state.country, 'Todos');
+  fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
 }
 
 function buildChips() {
@@ -506,7 +514,7 @@ function initialView() {
   } else if (SET.view === 'location') {
     map.locate({ setView: true, maxZoom: 9 });
   } else if (SET.view === 'place' && SET.place.pais) {
-    const pts = all.filter((x) => x.c === SET.place.pais && (!SET.place.region || x.rg === SET.place.region)).map((x) => x.p);
+    const pts = all.filter((x) => inCountry(x, SET.place.pais) && (!SET.place.region || x.rg === SET.place.region)).map((x) => x.p);
     if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 11 });
   }
 }

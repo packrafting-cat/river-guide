@@ -33,6 +33,7 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation } from './gauges.mjs';
+import { countriesOf } from './countries.mjs';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
@@ -374,7 +375,7 @@ function buildSection(get, id, sourceRow) {
 
 /** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
 const toIndex = (s) => ({
-  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area,
+  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}),
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
@@ -426,6 +427,11 @@ async function main() {
   }
   // Rutas circulares (columna «Circular» o GPX que acaba donde empieza), también cuando se acaban de calcular los trazados.
   for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
+  const knownCountries = new Set(sections.map((s) => s.country).filter(Boolean));
+  for (const s of sections) {
+    const cs = countriesOf(s, knownCountries);
+    s.countries = cs.length > 1 ? cs : null;
+  }
   for (const s of sections) {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
@@ -701,6 +707,7 @@ function calendarRow(get, s, row) {
     s: clean(get('Tramo')) || clean(get('Section')) || null,
     c: clean(get('País')) || null,
     rg: clean(get('Región 1')) || null,
+    ...(s?.countries ? { cs: s.countries } : {}),
     k: s ? s.km : num(get('km')),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),
@@ -838,7 +845,7 @@ async function writeAll(sections, prevMeta, sourceModified, metaFile) {
     counts: {
       sections: sections.length,
       rivers: new Set(sections.map((s) => `${s.country}|${s.river}`)).size,
-      countries: new Set(sections.map((s) => s.country).filter(Boolean)).size,
+      countries: new Set(sections.flatMap((s) => s.countries || [s.country]).filter(Boolean)).size,
       km: Math.round(sections.filter((s) => s.verified).reduce((a, s) => a + (s.km || 0), 0)),
     },
     hashes,

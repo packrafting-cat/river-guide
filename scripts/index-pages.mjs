@@ -391,7 +391,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
     h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales.', tabs: 'ajustes',
-    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=2',
+    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=3',
   }), pic(4)))) n++;
   const tMi = await template(publicDir, 'mi');
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {

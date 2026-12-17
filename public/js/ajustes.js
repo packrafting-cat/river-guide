@@ -13,7 +13,7 @@ const check = (name, label, on, hint = '') => `<label class="aj-opt"><input type
 function render() {
   const s = getSettings();
   const countries = [...new Set(index.map((x) => x.c).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-  const regions = [...new Set(index.filter((x) => x.c === s.place.pais).map((x) => x.rg).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  const regions = [...new Set(index.filter((x) => x.c === s.place.pais || (x.cs || []).includes(s.place.pais)).map((x) => x.rg).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   box.innerHTML = `
   <form id="aj-form">
     <section class="aj-card"><h2>🗺️ Mapa</h2>
