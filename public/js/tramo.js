@@ -4,6 +4,7 @@ import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
+import { riverProfile } from './profile-clean.js?v=1';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -119,24 +120,33 @@ function topGradient(d, ele, km) {
   return best && best.g > 0 ? best : null;
 }
 
-function drawProfile(box, pts, ele, km, kind) {
+function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
   const straight = kind === 'straight';
+    // El río va de «from» a «to»; antes puede haber una aproximación y después una vuelta (rutas
+    // circulares): se dibujan en discontinuo y no cuentan para el desnivel ni la pendiente.
+    const partial = from > 0 || to < ele.length - 1;
+    const kmAll = km;
+    const eleR = ele.slice(from, to + 1);
+    const d0 = pts[from].d;
+    km = pts[to].d - d0;
     const max = Math.max(...ele), min = Math.min(...ele);
-    const drop = ele[0] - ele[ele.length - 1];
+    const drop = eleR[0] - eleR[eleR.length - 1];
     const W = 600, H = 190, P = { l: 44, r: 10, t: 12, b: 26 };
-    const x = (d) => P.l + (d / (km || 1)) * (W - P.l - P.r);
+    const x = (d) => P.l + (d / (kmAll || 1)) * (W - P.l - P.r);
     const span = Math.max(20, max - min);
     const lo = min - span * 0.1, hi = max + span * 0.1;
     const y = (e) => P.t + (1 - (e - lo) / (hi - lo)) * (H - P.t - P.b);
-    const path = ele.map((e, i) => `${i ? 'L' : 'M'}${x(pts[i].d).toFixed(1)},${y(e).toFixed(1)}`).join('');
-    const area = `${path}L${x(km).toFixed(1)},${H - P.b}L${x(0).toFixed(1)},${H - P.b}Z`;
+    const seg = (a, b) => ele.slice(a, b + 1).map((e, i) => `${i ? 'L' : 'M'}${x(pts[a + i].d).toFixed(1)},${y(e).toFixed(1)}`).join('');
+    const path = seg(from, to);
+    const other = [from > 0 ? seg(0, from) : '', to < ele.length - 1 ? seg(to, ele.length - 1) : ''].join('');
+    const area = `${path}L${x(pts[to].d).toFixed(1)},${H - P.b}L${x(d0).toFixed(1)},${H - P.b}Z`;
     const ticks = [lo + (hi - lo) * 0.15, (lo + hi) / 2, hi - (hi - lo) * 0.15];
-    const top = straight ? null : topGradient(pts.map((p) => p.d), ele, km);
+    const top = straight ? null : topGradient(pts.slice(from, to + 1).map((p) => p.d - d0), eleR, km);
     const pct = (mkm) => fmt(mkm / 10, 1);
     const stats = `
       <dl class="tr-pstats">
-        <div><dt>Embarque</dt><dd>${fmt(ele[0])} m</dd></div>
-        <div><dt>Desembarque</dt><dd>${fmt(ele[ele.length - 1])} m</dd></div>
+        <div><dt>Embarque</dt><dd>${fmt(eleR[0])} m</dd></div>
+        <div><dt>Desembarque</dt><dd>${fmt(eleR[eleR.length - 1])} m</dd></div>
         <div><dt>Desnivel <small>(drop)</small></dt><dd>${fmt(drop)} m</dd></div>
         <div><dt>Pendiente media <small>(gradient)</small></dt><dd>${fmt(drop / (km || 1), 1)} m/km · ${pct(drop / (km || 1))} %</dd></div>
         ${top ? `<div title="Tramo de ${fmt(top.win, top.win < 1 ? 1 : 0)} km con más pendiente"><dt>Pendiente máx. <small>(top gradient)</small></dt><dd>${fmt(top.g, 1)} m/km · ${pct(top.g)} % <small>km ${fmt(top.from, 1)}–${fmt(top.from + top.win, 1)}</small></dd></div>` : ''}
@@ -148,11 +158,11 @@ function drawProfile(box, pts, ele, km, kind) {
     box.innerHTML = `${stats}
       <svg class="tr-psvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil altimétrico: de ${fmt(ele[0])} m a ${fmt(ele[ele.length - 1])} m en ${fmt(km, 1)} km">
         ${ticks.map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)} m</text>`).join('')}
-        <path d="${area}" class="area"/><path d="${path}" class="line"/>
-        <circle cx="${x(0)}" cy="${y(ele[0])}" r="5" class="pin"/><circle cx="${x(km)}" cy="${y(ele[ele.length - 1])}" r="5" class="pout"/>
-        <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(km, 1)} km</text>
+        <path d="${area}" class="area"/><path d="${path}" class="line"/>${other ? `<path d="${other}" class="line" style="stroke:#8a97a0;stroke-dasharray:4 4;stroke-width:1.5;fill:none"/>` : ''}
+        <circle cx="${x(d0)}" cy="${y(eleR[0])}" r="5" class="pin"/><circle cx="${x(pts[to].d)}" cy="${y(eleR[eleR.length - 1])}" r="5" class="pout"/>
+        <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(kmAll, 1)} km</text>
       </svg>
-      <p class="note">${kind === 'gps' ? 'Altitudes del track GPS grabado durante el descenso.' : `Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.`}</p>`;
+      <p class="note">${kind === 'gps' ? `Altitudes del track GPS grabado durante el descenso, filtradas para que el río siempre baje (se quitan los picos del GPS en los cañones).${partial ? ` El GPX incluye ${from > 0 && to < ele.length - 1 ? 'aproximación y vuelta' : from > 0 ? 'una aproximación o subida a pie' : 'la vuelta'} fuera del río (línea discontinua): el río son ${fmt(km, 1)} km, del km ${fmt(d0, 1)} al ${fmt(pts[to].d, 1)}, y solo eso cuenta para el desnivel y la pendiente.` : ''}` : `Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.`}</p>`;
 }
 
 async function profile() {
@@ -169,7 +179,8 @@ async function profile() {
   if (t?.ele?.length === t?.coords?.length && t.ele.filter((e) => e != null).length > 5) {
     let acc = 0;
     const raw = t.coords.map((p, i) => { if (i) acc += dist(t.coords[i - 1], p); return { d: acc, e: t.ele[i] }; }).filter((x) => x.e != null);
-    drawProfile(box, raw.map((x) => ({ d: x.d })), raw.map((x) => x.e), acc, 'gps');
+    const pr = riverProfile(raw.map((x) => x.d), raw.map((x) => x.e), { loop: !!data.loop, river: !data.kind || data.kind === 'river' });
+    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'gps', pr.from, pr.to);
     return;
   }
   const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
@@ -181,9 +192,9 @@ async function profile() {
     // Suaviza el ruido del modelo digital del terreno (el río siempre baja).
     // El modelo del terreno (~90 m) mezcla el cauce con las laderas: mediana móvil y, como el
     // agua siempre baja, cada punto no puede estar más alto que los anteriores.
-    const med = elevation.map((e, i) => { const w = elevation.slice(Math.max(0, i - 3), i + 4).sort((a, b) => a - b); return w[w.length >> 1]; });
-    const ele = straight ? elevation : med.map((e, i, a) => Math.min(...a.slice(0, i + 1)));
-    drawProfile(box, pts, ele, pts[pts.length - 1].d, straight ? 'straight' : 'osm');
+    if (straight) { drawProfile(box, pts, elevation, pts[pts.length - 1].d, 'straight'); return; }
+    const pr = riverProfile(pts.map((x) => x.d), elevation);
+    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'osm');
   } catch {
     box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
   }

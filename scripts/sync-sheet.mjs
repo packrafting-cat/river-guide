@@ -33,6 +33,7 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation } from './gauges.mjs';
+import { riverProfile } from '../public/js/profile-clean.js';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
@@ -414,8 +415,10 @@ async function main() {
   if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
-    for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched, ...(isLoop(id) ? { loop: true } : {}) });
+    for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
   }
+  // Rutas circulares (columna «Circular» o GPX que acaba donde empieza), también cuando se acaban de calcular los trazados.
+  for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
   for (const s of sections) {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
@@ -591,12 +594,16 @@ function gpsGradient(s) {
   if (!s.track) return null;
   try {
     const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
-    const ele = (t.ele || []).filter((e) => e != null);
-    if (t.source !== 'GPX' || ele.length < 10 || !t.km || s.track.loop) return null;
-    const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
-    const n = Math.max(3, Math.floor(ele.length / 20));
-    const drop = med(ele.slice(0, n)) - med(ele.slice(-n));
-    return drop > 0 ? drop / t.km : null;
+    if (t.source !== 'GPX' || !t.km || s.track.loop || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
+    // Mismo perfil limpio que la ficha (sin picos del GPS y siempre bajando).
+    const d = [], e = [];
+    let acc = 0;
+    t.coords.forEach((p, i) => { if (i) acc += haversineKm(t.coords[i - 1], p); if (t.ele[i] != null) { d.push(acc); e.push(t.ele[i]); } });
+    if (e.length < 10 || !(acc > 0)) return null;
+    const pr = riverProfile(d, e);
+    const km = pr.d[pr.to] - pr.d[pr.from];
+    const drop = pr.e[pr.from] - pr.e[pr.to];
+    return drop > 0 && km > 0 ? drop / km : null;
   } catch { return null; }
 }
 
