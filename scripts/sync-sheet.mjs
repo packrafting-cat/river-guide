@@ -449,7 +449,7 @@ async function main() {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
   }
-  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats });
+  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
 
@@ -637,6 +637,8 @@ function sectionsFromRows(rows) {
     const flat = h.replace(/\s+/g, ' ').trim();
     if (!col.has(flat)) col.set(flat, i);
   });
+  for (const k of Object.keys(SHEET_COLS)) delete SHEET_COLS[k];
+  for (const name of AUDIT_COLS) if (col.has(name)) SHEET_COLS[name] = colLetter(col.get(name));
 
   const used = new Map();
   const sections = [];
@@ -676,6 +678,9 @@ function sectionsFromRows(rows) {
 const calendar = { entries: [], invalid: [] };
 /** Desembarque tal cual en la hoja por id (para explicar en la auditoría por qué se descarta). */
 const rawCoords = {};
+/** Letra de columna de la hoja para cada cabecera que usa /admin/trazados/ (se rellena al leer la hoja). */
+const SHEET_COLS = {};
+const AUDIT_COLS = ['Río', 'Tramo', 'Inicio', 'Fin', 'km', 'Latitud_inicio', 'Longitud_inicio', 'LatitudFin', 'LongitudFin', 'Map', 'GPX', 'KML', 'wikiloc_id', 'wikilocUrl', 'Circular', 'id'];
 function calendarRow(get, s, row) {
   const raw = clean(get('Dia'));
   if (!raw) return;

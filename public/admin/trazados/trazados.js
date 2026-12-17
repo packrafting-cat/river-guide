@@ -31,6 +31,22 @@ const CAUSE = {
   cerca: 'en la hoja, el desembarque está a menos de 50 m del embarque',
   roto: 'en la hoja, el desembarque no es una coordenada válida',
 };
+// Columna de la hoja de la que sale cada dato. La sincronización las manda en auditoria.json (cols);
+// si no vienen, se usan las letras actuales de la pestaña «Rutas».
+const DEFAULT_COLS = { 'Río': 'A', 'Tramo': 'B', Inicio: 'J', Fin: 'K', km: 'O', wikiloc_id: 'CM', Latitud_inicio: 'DB', Longitud_inicio: 'DC', LatitudFin: 'DD', LongitudFin: 'DE', Map: 'DF', wikilocUrl: 'DH', GPX: 'DU', KML: 'DV', id: 'EO' };
+const colOf = (name) => (audit?.cols || DEFAULT_COLS)[name] || null;
+/** Etiqueta con la letra de columna (y el nombre de la cabecera al pasar el ratón). */
+const col = (...names) => {
+  const parts = names.map((n) => ({ n, l: colOf(n) }));
+  const txt = parts.map((p) => p.l || '¿?').join('·');
+  const tip = parts.map((p) => `«${p.n}»${p.l ? ` (columna ${p.l})` : ' (columna aún no creada en la hoja)'}`).join(' + ');
+  return `<sup class="col" title="Sale de la hoja, pestaña Rutas: ${esc(tip)}">${esc(txt)}</sup>`;
+};
+/** Dato que no está en la hoja sino que se calcula o viene de otra fuente. */
+const src = (txt, tip) => `<sup class="col calc" title="${esc(tip)}">${esc(txt)}</sup>`;
+const gpxSrc = (x) => (x.gpxFrom === 'drive' ? col('GPX') : x.gpxFrom === 'wikiloc' ? src(`Wikiloc ${colOf('wikiloc_id') || ''}`.trim(), `GPX de Wikiloc subido en /admin/gpx/ (se busca por la columna «wikiloc_id»${colOf('wikiloc_id') ? ` ${colOf('wikiloc_id')}` : ''} o «wikilocUrl»${colOf('wikilocUrl') ? ` ${colOf('wikilocUrl')}` : ''})`) : src('GPX', 'Track GPS del tramo (columna GPX o Wikiloc)'));
+const CALC = src('calc.', 'Calculado aquí, no está en la hoja');
+
 const ACTION_TXT = { start: 'nuevo embarque', end: 'nuevo desembarque', both: 'nuevo embarque y desembarque', invert: 'intercambiar embarque y desembarque', keep: 'la hoja está bien', loop: 'marcar ruta circular', manual: 'coordenadas a mano' };
 
 let audit = null;
@@ -185,29 +201,29 @@ function renderPanel() {
   const dE = g && x.end && !x.loop ? dist(x.end, g.b) : null;
   const raw = x.endRaw && (x.endRaw[0] != null || x.endRaw[1] != null) ? `<span class="ll">${esc(x.endRaw.map((v) => v ?? '–').join(', '))}</span>` : '<i>vacío</i>';
   const rows = [
-    `<tr><th></th><th>Hoja</th><th>GPX</th><th>Distancia</th></tr>`,
-    `<tr><th>Embarque</th><td class="ll">${ll(x.start)}${gm(x.start)}</td><td class="ll">${g ? ll(g.a) + gm(g.a) : '—'}</td><td class="${dcls(dS)}">${km(dS)}</td></tr>`,
-    `<tr><th>Desembarque</th><td>${x.end ? `<span class="ll">${ll(x.end)}</span>${gm(x.end)}` : `${raw} <small class="msg">(descartado)</small>`}</td><td class="ll">${g && !x.loop ? ll(g.b) + gm(g.b) : g ? '<small>ruta circular</small>' : '—'}</td><td class="${dcls(dE)}">${km(dE)}</td></tr>`,
+    `<tr><th></th><th>Hoja</th><th>GPX ${g ? gpxSrc(x) : ''}</th><th>Distancia ${CALC}</th></tr>`,
+    `<tr><th>Embarque ${col('Latitud_inicio', 'Longitud_inicio')}</th><td class="ll">${ll(x.start)}${gm(x.start)}</td><td class="ll">${g ? ll(g.a) + gm(g.a) : '—'}</td><td class="${dcls(dS)}">${km(dS)}</td></tr>`,
+    `<tr><th>Desembarque ${col('LatitudFin', 'LongitudFin')}</th><td>${x.end ? `<span class="ll">${ll(x.end)}</span>${gm(x.end)}` : `${raw} <small class="msg">(descartado)</small>`}</td><td class="ll">${g && !x.loop ? ll(g.b) + gm(g.b) : g ? '<small>ruta circular</small>' : '—'}</td><td class="${dcls(dE)}">${km(dE)}</td></tr>`,
   ];
-  if (g?.low) rows.push(`<tr><th>Punto más bajo</th><td></td><td class="ll">${ll(g.low.p)}${gm(g.low.p)}</td><td><small>${g.low.ele} m · al ${g.low.at} % del GPX</small></td></tr>`);
+  if (g?.low) rows.push(`<tr><th>Punto más bajo ${src('GPX', 'Calculado a partir de las altitudes del GPX')}</th><td></td><td class="ll">${ll(g.low.p)}${gm(g.low.p)}</td><td><small>${g.low.ele} m · al ${g.low.at} % del GPX</small></td></tr>`);
   const pl = x.places;
   const plc = (o, ref) => (o ? `${o.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name || 'enlace')}</a>` : esc(o.name || '')}${o.p ? ` <span class="ll">${ll(o.p)}</span>` : o.link ? ' <small class="msg">(sin coordenadas todavía)</small>' : ''}` : '—');
   if (pl) {
-    rows.push(`<tr><th>Inicio (Google Maps)</th><td colspan="2">${plc(pl.in)}</td><td class="${pl.in?.d > 3 ? 'far' : 'near'}">${pl.in?.d != null ? `${km(pl.in.d)} del embarque` : ''}</td></tr>`);
-    rows.push(`<tr><th>Fin (Google Maps)</th><td colspan="2">${pl.same ? '<small class="msg">mismo enlace que Inicio</small>' : plc(pl.out)}</td><td class="${pl.out?.d > 3 ? 'far' : 'near'}">${!pl.same && pl.out?.d != null ? `${km(pl.out.d)} del desembarque` : !pl.same && pl.out?.p && g && !x.loop ? `${km(dist(pl.out.p, g.b))} del final del GPX` : ''}</td></tr>`);
+    rows.push(`<tr><th>Inicio (Google Maps) ${col('Inicio')}</th><td colspan="2">${plc(pl.in)}</td><td class="${pl.in?.d > 3 ? 'far' : 'near'}">${pl.in?.d != null ? `${km(pl.in.d)} del embarque` : ''}</td></tr>`);
+    rows.push(`<tr><th>Fin (Google Maps) ${col('Fin')}</th><td colspan="2">${pl.same ? '<small class="msg">mismo enlace que Inicio</small>' : plc(pl.out)}</td><td class="${pl.out?.d > 3 ? 'far' : 'near'}">${!pl.same && pl.out?.d != null ? `${km(pl.out.d)} del desembarque` : !pl.same && pl.out?.p && g && !x.loop ? `${km(dist(pl.out.p, g.b))} del final del GPX` : ''}</td></tr>`);
   }
-  rows.push(`<tr><th>Longitud</th><td>${x.km ? km(x.km) : '—'}${x.start && x.end ? ` <small class="msg">(${km(dist(x.start, x.end))} en línea recta)</small>` : ''}</td><td>${g?.km ? km(g.km) : '—'}</td><td></td></tr>`);
+  rows.push(`<tr><th>Longitud</th><td>${x.km ? km(x.km) : '—'} ${col('km')}${x.start && x.end ? ` <small class="msg">(${km(dist(x.start, x.end))} en línea recta)</small>` : ''}</td><td>${g?.km ? `${km(g.km)} ${CALC}` : '—'}</td><td></td></tr>`);
 
   const fixBtns = x.fixes.map((fx, i) => `<div class="fix"><button data-fix="${i}" class="${draft?.fixKey === fx.k ? 'on' : ''}">${i + 1}. ${esc(fx.l)}</button><span class="cf ${fx.conf}">${fx.conf}</span>${fx.why ? `<small>${esc(fx.why)}</small>` : ''}</div>`).join('');
   const preview = draft && draft.action !== 'keep' ? `<div class="prev"><b>Se escribirá en la fila ${x.row}:</b> ${[
-    draft.start && `Latitud_inicio / Longitud_inicio = <span class="ll">${ll(draft.start)}</span> (a ${km(dist(x.start, draft.start))} del actual)`,
-    draft.end && `LatitudFin / LongitudFin = <span class="ll">${ll(draft.end)}</span>${x.end ? ` (a ${km(dist(x.end, draft.end))} del actual)` : ''}`,
-    (draft.loop || x.loop) && `Circular = ${draft.loop ? 's' : 'n'}`,
+    draft.start && `Latitud_inicio / Longitud_inicio ${col('Latitud_inicio', 'Longitud_inicio')} = <span class="ll">${ll(draft.start)}</span> (a ${km(dist(x.start, draft.start))} del actual)`,
+    draft.end && `LatitudFin / LongitudFin ${col('LatitudFin', 'LongitudFin')} = <span class="ll">${ll(draft.end)}</span>${x.end ? ` (a ${km(dist(x.end, draft.end))} del actual)` : ''}`,
+    (draft.loop || x.loop) && `Circular ${col('Circular')} = ${draft.loop ? 's' : 'n'}`,
   ].filter(Boolean).join(' · ') || 'nada'}</div>` : draft?.action === 'keep' ? `<div class="prev">La hoja está bien: no se cambian las coordenadas${draft.loop || x.loop ? ` (sí Circular = ${draft.loop ? 's' : 'n'})` : ''}.</div>` : '';
 
   $('#panel').innerHTML = `
-    <h2>${esc(x.r)} · ${esc(x.s)}${x.v ? '' : '<span class="nv">sin verificar</span>'}${f ? ` <span class="st ${f.status}">${esc(f.status === 'ok' ? 'hoja correcta' : f.status)}</span>` : ''}</h2>
-    <div class="links"><a href="/?t=${encodeURIComponent(x.id)}" target="_blank">mapa</a>${x.page ? `<a href="${esc(x.page)}" target="_blank">ficha</a>` : ''}${x.row ? `<a href="${SHEET}${x.row}" target="_blank">fila ${x.row} de la hoja</a>` : ''}${x.w ? `<a href="https://es.wikiloc.com/wikiloc/view.do?id=${x.w}" target="_blank">Wikiloc</a>` : ''}</div>
+    <h2>${esc(x.r)} ${col('Río')} · ${esc(x.s)} ${col('Tramo')}${x.v ? '' : `<span class="nv">sin verificar ${col('Map')}</span>`}${f ? ` <span class="st ${f.status}">${esc(f.status === 'ok' ? 'hoja correcta' : f.status)}</span>` : ''}</h2>
+    <div class="links"><a href="/?t=${encodeURIComponent(x.id)}" target="_blank">mapa</a>${x.page ? `<a href="${esc(x.page)}" target="_blank">ficha</a>` : ''}${x.row ? `<a href="${SHEET}${x.row}" target="_blank">fila ${x.row} de la hoja</a>` : ''}<span class="msg" style="margin-right:10px" title="Columna «id» de la hoja">id ${col('id')} <code>${esc(x.id)}</code></span>${x.w ? `<a href="https://es.wikiloc.com/wikiloc/view.do?id=${x.w}" target="_blank">Wikiloc</a>` : ''}</div>
     <p class="msg">${esc(KIND[x.kind] || x.kind)}${x.msg ? ` · ${esc(x.msg)}` : ''}${x.cause ? ` · ${esc(CAUSE[x.cause] || x.cause)}` : ''}${x.why && !x.gps ? ` · ${esc(x.why)}` : ''}</p>
     <table class="c">${rows.join('')}</table>
     ${x.fixes.length ? `<div class="fixes">${fixBtns}</div>` : '<p class="msg">Sin propuesta automática: coloca los puntos a mano en el mapa o marca que la hoja está bien.</p>'}
@@ -223,6 +239,7 @@ function renderPanel() {
       <button id="save" class="pri" ${draft ? '' : 'disabled'}>Guardar y siguiente ⏎</button>
       ${f ? '<button id="del">Borrar decisión</button>' : ''}
     </div>
+    <p class="help">Las etiquetas grises (DD, K…) son la columna de la hoja de la que sale cada dato; pasa el ratón por encima para ver el nombre de la cabecera. «calc.» = calculado aquí.</p>
     <p class="help">Teclas: ↑/↓ cambiar de tramo · 1–9 elegir propuesta · Enter guardar. Los puntos amarillos se pueden arrastrar. Nada se escribe en la hoja hasta aplicar los «Cambios para la hoja».</p>`;
 }
 
@@ -333,7 +350,7 @@ $('#export').addEventListener('click', async () => {
   $('#dlgInfo').textContent = n
     ? `${n} tramos · ${exp.cells.length} celdas de la pestaña «Rutas». Descarga el fichero o copia las instrucciones y pásaselas a Claude (con el conector de Google Sheets) para que las escriba. Cuando estén en la hoja, pulsa «Marcar todos como aplicados».`
     : 'No hay cambios pendientes.';
-  $('#dlgTxt').textContent = exp.cells.slice(0, 400).map((c) => `fila ${c.row} · ${c.column} = ${c.value}${c.before != null ? `   (antes ${c.before})` : ''}   [${c.id}]`).join('\n') + (exp.cells.length > 400 ? `\n… y ${exp.cells.length - 400} más` : '');
+  $('#dlgTxt').textContent = exp.cells.slice(0, 400).map((c) => `fila ${c.row} · ${c.column}${colOf(c.column) ? ` (${colOf(c.column)})` : ''} = ${c.value}${c.before != null ? `   (antes ${c.before})` : ''}   [${c.id}]`).join('\n') + (exp.cells.length > 400 ? `\n… y ${exp.cells.length - 400} más` : '');
   $('#markApplied').disabled = !n;
   $('#dlg').showModal();
 });
