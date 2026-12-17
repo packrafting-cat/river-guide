@@ -82,16 +82,18 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   const issues = [];
   /** Lista única para /admin/trazados/: cada tramo con problema, su causa y soluciones propuestas. */
   const review = [];
-  const counts = { total: sections.length, verified: 0, track: 0, gps: 0, osm: 0, missing: 0, coherent: 0, issues: 0, loops: 0, endFromGpx: 0 };
+  const counts = { total: sections.length, verified: 0, track: 0, gps: 0, osm: 0, missing: 0, coherent: 0, issues: 0, loops: 0, endFromGpx: 0, slalom: 0 };
   for (const s of sections) {
     if (s.verified) counts.verified++;
+    if (s.slalom) counts.slalom++;
     const base = { gpxFrom: s.gpxId ? 'drive' : /\/api\/gpx\//.test(s.links?.gpx || '') ? 'wikiloc' : null, id: s.id, r: s.river, s: s.section, page: s.page || null, row: s.source?.row || null, w: s.wikilocId || null, v: s.verified ? 1 : 0, start: s.start, end: s.end || null };
     const tf = path.join(dataDir, 'tracks', `${s.id}.json`);
     if (!s.track || !existsSync(tf)) {
       counts.missing++;
       const c = cache[s.id];
       let why;
-      if (s.kind !== 'river') why = 'lago o mar sin GPX';
+      if (s.slalom) why = 'campo de slalom (se rema en circuito)';
+      else if (s.kind !== 'river') why = 'lago o mar sin GPX';
       else if (!s.end) why = 'sin coordenada de fin';
       else if (c && c.status === 'fail') why = /GPX/.test(c.error || '') ? `GPX con problemas: ${c.error}` : `OpenStreetMap no encuentra el cauce: ${c.error}`;
       else if (dist(s.start, s.end) > 60) why = 'inicio y fin a más de 60 km';
@@ -106,7 +108,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
         }
       }
       fixes.unshift(...placeFixes(s, raw[s.id], null, cause));
-      if (s.kind === 'river' && (cause || why !== 'pendiente de calcular por OpenStreetMap')) {
+      if (s.kind === 'river' && !s.slalom && (cause || why !== 'pendiente de calcular por OpenStreetMap')) {
         review.push({ ...base, kind: cause ? 'sinFin' : 'sinTrazado', cause, why, km: s.km || null, endRaw: raw[s.id] ? [raw[s.id].endLat, raw[s.id].endLon] : null, gps: null, places: places(s, raw[s.id]), fixes });
       }
       continue;
@@ -142,6 +144,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     } else {
       kind = 'fin'; msg = `desembarque a ${r1(de)} km del final del GPX`;
     }
+    if (s.slalom && kind && !/inicio|ambos|invertido/.test(kind)) kind = null; // slalom: el desembarque no importa
     if (kind) { counts.issues++; issues.push({ ...base, kind, msg, ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0, ...prop }); }
 
     // Revisión con soluciones propuestas.
@@ -165,6 +168,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     for (const f of placeFixes(s, r0, { a, b, loop }, cause)) (f.conf === 'alta' ? fixes.unshift(f) : fixes.push(f));
     const pl = places(s, r0);
     const placeFar = pl && !pl.same && ((pl.in?.d ?? 0) > PLACE_FAR || (pl.out?.d ?? 0) > PLACE_FAR);
+    if (s.slalom && !kind) continue; // slalom: sin revisión de desembarque
     if (kind || fixes.length || (loop && !s.end) || placeFar) {
       review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : 'lugar', msg, cause, ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
         endRaw: r0 ? [r0.endLat, r0.endLon] : null, gps: { a: pt(a), b: pt(b), km: t.km ?? null, low: low ? { p: low.p, ele: Math.round(low.ele), at: Math.round((low.i / low.n) * 100) } : null }, places: pl, fixes });

@@ -31,6 +31,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
+import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation } from './gauges.mjs';
 import { countriesOf } from './countries.mjs';
@@ -445,6 +446,7 @@ async function main() {
   // Duración: la de la hoja manda; si falta, se estima con la distancia, la dificultad y,
   // si hay track GPS con altitud, su pendiente media (más pendiente = más corriente).
   for (const s of sections) {
+    if (isSlalom(s)) s.slalom = true; // campo de slalom (85): sin desembarque «real»
     s.profile = gpsProfile(s);
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: (!s.track?.loop && s.track?.km) || s.km }, !s.track?.loop && s.profile?.grad > 0 ? s.profile.grad : null);
   }
