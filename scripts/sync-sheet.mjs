@@ -33,7 +33,7 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { countriesOf } from './countries.mjs';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
@@ -313,7 +313,7 @@ function buildSection(get, id, sourceRow) {
   const rmUnits = clean(get('Rivermap Units')) || null;
   const flow = {
     gauge: clean(get('Medidor')) || null,
-    gaugeUrl: url(get('medidorUrl')),
+    gaugeUrl: url(String(get('medidorUrl') || '').split(/[\s|]+|,(?=\s*https?:)/).find((u) => /^https?:\/\//i.test(u))),
     min: clean(get('Rivermap Min')) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
     good: clean(get('Good')) || null,
     max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
@@ -325,6 +325,9 @@ function buildSection(get, id, sourceRow) {
   const profileRef = refGrad != null || refDrop != null ? { drop: refDrop, grad: refGrad, top: refTop, src: 'RiverApp' } : null;
   const station = gaugeStation(flow.gaugeUrl);
   if (station) flow.station = { src: station.src, id: station.id, api: station.api };
+  // Todas las fuentes del caudal en tiempo real (backlog 72): una o varias en medidorUrl.
+  const stations = gaugeStations(get('medidorUrl'), flow.gauge);
+  if (stations.length) flow.stations = stations;
 
   return {
     id,
@@ -476,6 +479,8 @@ async function main() {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
   }
+  // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
+  await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
@@ -507,7 +512,7 @@ async function followUpdates(sections) {
     if (!s.verified) continue;
     const fp = {
       blog: s.blogState || '', desc: sha(s.description || ''), hz: sha(s.highlights || ''), grade: s.grade || '', km: s.km || '',
-      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify(s.flow || {})), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
+      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify({ ...(s.flow || {}), stations: undefined })), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
     };
     next[s.id] = fp;
     const o = prev && prev[s.id];

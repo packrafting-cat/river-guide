@@ -1,0 +1,307 @@
+[
+  {
+    "src": "arso",
+    "id": "H8031",
+    "name": "Kršovec",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
+    "tramos": [
+      "soca-t0-upper-soca-bunkerji-koritnica-2",
+      "soca-t0-upper-soca-bunkerji-koritnica",
+      "soca-t0-upper-soca-gorge-2",
+      "soca-t0-upper-soca-gorge",
+      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
+      "soca-t1-camping-liza-koritnica-sprenica-1",
+      "soca-t1-koritnica-t2-soca-to-slap-boka",
+      "soca-tramo-facil-con-dell-simancas-y-pareja"
+    ]
+  },
+  {
+    "src": "arso",
+    "id": "H8060",
+    "name": "Log Čezsoški",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+    "tramos": [
+      "soca-t2-sprenica-1-tronovo-1-2",
+      "soca-t2-sprenica-1-tronovo-1",
+      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K208082001",
+    "name": "Naussac [La Valette]",
+    "url": "https://www.vigicrues.gouv.fr/station/K208082001",
+    "tramos": [
+      "allier-p1-allier-superieur",
+      "allier-p2-saint-etienne-du-vigan-joncheres",
+      "allier-p3-joncheres-chapeauroux"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K221084301",
+    "name": "Alleyras [Pont D33]",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
+    "tramos": [
+      "allier-p4-chapeauroux-pont-d-alleyras",
+      "allier-p5-vieil-allier-pont-d-alleyras-monistrol"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O014402001",
+    "name": "VigiCrues - Station Arreau-Aure (Neste)",
+    "url": "https://www.vigicrues.gouv.fr/station/O014402001",
+    "tramos": [
+      "neste-d-aure-st-lary-soulan-a-arreau"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Q470101001",
+    "name": "Station Argelès-Gazost (Gave de Pau)",
+    "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
+    "tramos": [
+      "gave-de-pau-vilellongue-lourdes"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V012000202",
+    "name": "Station Samoëns [DREAL] (Giffre)",
+    "url": "https://www.vigicrues.gouv.fr/station/V012000202",
+    "tramos": [
+      "giffre-gorges-tines-sixt-fer-a-cheval-samoens"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V428701202",
+    "name": "Drome",
+    "url": "https://www.vigicrues.gouv.fr/station/V428701202",
+    "tramos": [
+      "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+      "drome-de-die-a-salhans-trainrafting"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V718401501",
+    "name": "Estation Russan Gard en Vigicrues",
+    "url": "https://www.vigicrues.gouv.fr/station/V718401501",
+    "tramos": [
+      "gardon-gorges-del-gardon"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001001002",
+    "name": "Station Val-des-Prés (Durance)",
+    "url": "https://www.vigicrues.gouv.fr/station/X001001002",
+    "tramos": [
+      "durance-t1-malafosse-la-vachette-le-fontenil",
+      "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001001013",
+    "name": null,
+    "url": "https://www.vigicrues.gouv.fr/station/X001001013",
+    "tramos": [
+      "durance-t10-pont-de-rochebrune-tallard"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001001014",
+    "name": null,
+    "url": "https://www.vigicrues.gouv.fr/station/X001001014",
+    "tramos": [
+      "durance-t11-la-saulce-monetier-allemont"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001001015",
+    "name": null,
+    "url": "https://www.vigicrues.gouv.fr/station/X001001015",
+    "tramos": [
+      "durance-t12-monetier-allemont-sisteron"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001561301",
+    "name": "X001 5613 01 : La Durance à Briançon [aval - EDF]",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X001561301/fiche",
+    "tramos": [
+      "durance-t3-briancon-prelles-pont-du-villaret"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X013001001",
+    "name": "Estació d'Argentière-la-Bessee (Durance)",
+    "url": "https://www.vigicrues.gouv.fr/station/X013001001",
+    "tramos": [
+      "durance-slalom-l-argentiere-la-bessee",
+      "durance-t4-gorge-de-prelles-prelles-l-argentiere"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X031001001",
+    "name": "Station Embrun [La Clapière] (Durance)",
+    "url": "https://www.vigicrues.gouv.fr/station/X031001001",
+    "tramos": [
+      "durance-clasico-confluencia-gil-a-embrun",
+      "durance-clasico-tramo-final-gil-a-embrun",
+      "durance-slalom-st-clement",
+      "durance-t5-l-argentiere-la-roche-de-rame",
+      "durance-t6-la-roche-de-rame-saint-crepin",
+      "durance-t7-saint-crepin-saint-clement",
+      "durance-t8-saint-clement-le-rabioux",
+      "durance-t9-le-rabioux-embrun",
+      "guil-t7-vallee-des-masques-guillestre-saint-clement"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X045401001",
+    "name": "Station Le Lauzet-Ubaye [Roche-Rousse] (Ubaye)",
+    "url": "https://www.vigicrues.gouv.fr/station/X045401001",
+    "tramos": [
+      "ubaye-tramo-clasico-de-le-martinet-le-lauzet"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y023401001",
+    "name": "Estació de Pas-du-Loup (Tech)",
+    "url": "https://www.vigicrues.gouv.fr/station/Y023401001Estaci%C3%B3%20de%20Pas-du-Loup%20(Tecnologia)",
+    "tramos": [
+      "tech-t1-alto-tech"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y214001002",
+    "name": "Gignac",
+    "url": "https://www.vigicrues.gouv.fr/station/Y214001002",
+    "tramos": [
+      "herault-t4-canon-del-diable"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y255001002",
+    "name": "Vieussan",
+    "url": "https://www.vigicrues.gouv.fr/station/Y255001002",
+    "tramos": [
+      "orb-t1-colombieres-tarassac",
+      "orb-t2-tarassac-ceps",
+      "orb-t3-ceps-cessenon",
+      "orb-t4-campo-eslalon-aire-de-reals",
+      "orb-tobogan-de-colombiers-aire-de-reals"
+    ]
+  },
+  {
+    "src": "sepa",
+    "id": "133131",
+    "name": "Linne nam Beathach at Victoria Bridge",
+    "url": "https://waterlevels.sepa.org.uk/Station/133131",
+    "tramos": [
+      "etive-t0-upper-upper-etive",
+      "etive-t1-upper",
+      "etive-t2-middle-o-seccion-clasica",
+      "etive-t3-dalness-falls",
+      "etive-t4-lower-entero-hasta-el-mar"
+    ]
+  },
+  {
+    "src": "sepa",
+    "id": "14935",
+    "name": "Tay at Pitnacree",
+    "url": "https://waterlevels.sepa.org.uk/Station/14935",
+    "tramos": [
+      "tay-campo-slalom-grandtully",
+      "tay-grandtully-to-dunkeld"
+    ]
+  },
+  {
+    "src": "sepa",
+    "id": "14937",
+    "name": "Tay at Ballathie",
+    "url": "https://waterlevels.sepa.org.uk/Station/14937",
+    "tramos": [
+      "tay-stanley"
+    ]
+  },
+  {
+    "src": "smhi",
+    "id": "740",
+    "name": "Nybro SMHI's station",
+    "url": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",
+    "tramos": [
+      "voxnan-del-rapido-6-al-60-vinstrommen",
+      "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii",
+      "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310",
+      "voxnan-t3-rastplats-voxbron-a-hylstrommen",
+      "voxnan-t4-hylstrommen-a-vinstrommen-10-3",
+      "voxnan-t5-vinstrommen-a-voxnabruck-17-4",
+      "voxnan-t6-voxnabruck-a-edsbyn-30-9"
+    ]
+  },
+  {
+    "src": "usgs",
+    "id": "09379500",
+    "name": null,
+    "url": "https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false",
+    "tramos": [
+      "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills"
+    ]
+  },
+  {
+    "src": "usgs",
+    "id": "09380000",
+    "name": "Lees Ferry",
+    "url": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
+    "tramos": [
+      "colorado-integral-grand-canyon-2",
+      "colorado-integral-grand-canyon",
+      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+      "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+      "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+      "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+      "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+      "colorado-t16-223-mile-camp-a-diamond-creek",
+      "colorado-t16-232-mile-camp-a-diamond-creek",
+      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+      "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+      "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
+      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
+      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+      "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
+      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+      "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+      "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
+      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
+      "colorado-t8-boucher-camp-a-bass-camp",
+      "colorado-t8-crystal-camp-a-bass-camp",
+      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
+      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp"
+    ]
+  }
+]

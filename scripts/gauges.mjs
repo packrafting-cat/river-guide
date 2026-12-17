@@ -48,6 +48,42 @@ export function gaugeStation(url) {
   return null;
 }
 
+/**
+ * Todos los medidores de un tramo. La celda medidorUrl puede llevar varios enlaces (uno por línea, o
+ * separados por espacios, «|» o comas seguidas de otro enlace): cada uno es una fuente que se podrá elegir en el desplegable de la
+ * ficha. El primero es el principal y lleva el nombre de la columna «Medidor».
+ *   → [{ src, id, api, name, url, label }]
+ */
+export function gaugeStations(cell, label) {
+  const urls = String(cell || '').split(/[\s|]+|,(?=\s*https?:)/).map((u) => u.trim()).filter((u) => /^https?:\/\//i.test(u));
+  const out = [];
+  for (const [i, u] of urls.entries()) {
+    const st = gaugeStation(u);
+    if (out.some((x) => x.url === u || (st?.id && x.src === st.src && x.id === st.id))) continue;
+    out.push({
+      src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: u,
+      label: i === 0 && label && !/^https?:/i.test(label) ? label : null,
+    });
+  }
+  return out;
+}
+const hostName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
+
+/** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
+export function flowStationList(sections) {
+  const map = new Map();
+  for (const s of sections) {
+    for (const st of s.flow?.stations || []) {
+      if (!st.api) continue;
+      const k = `${st.src}:${st.id}`;
+      const e = map.get(k) || { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [] };
+      e.tramos.push(s.id);
+      map.set(k, e);
+    }
+  }
+  return [...map.values()].sort((a, b) => `${a.src}:${a.id}`.localeCompare(`${b.src}:${b.id}`));
+}
+
 /** Resumen para la auditoría: tramos por fuente, enlaces sin estación concreta y tramos sin medidor. */
 export function gaugeSummary(sections) {
   const bySource = {};
