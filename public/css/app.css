@@ -29,7 +29,7 @@ a { color: var(--accent-ink); }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
 @font-face { font-family: 'Graduate'; src: url('/fonts/graduate.woff2') format('woff2'); font-display: swap; }
 /* Solo el emblema del logo (la imagen alargada se recorta por la izquierda). */
-.brand-logo { display: block; width: 44px; height: 44px; overflow: hidden; flex: none; }
+.brand-logo { display: block; width: 50px; height: 44px; overflow: hidden; flex: none; }
 .brand-logo img { height: 44px; width: auto; max-width: none; display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.3); }
 .brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; font-size: 16px; }
