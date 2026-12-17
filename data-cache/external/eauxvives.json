@@ -1,0 +1,7492 @@
+{
+ "at": "2026-12-17T18:36:59.914Z",
+ "total": 897,
+ "ours": 185,
+ "found": 108,
+ "missing": [
+  {
+   "river": "Langarica",
+   "country": "Albania",
+   "n": 1,
+   "ids": [
+    "langarica-langarica-canyon"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tamare",
+   "country": "Albania",
+   "n": 1,
+   "ids": [
+    "tamare-scouting-afluente-del-rio-cemit"
+   ],
+   "near": []
+  },
+  {
+   "river": "Bregava",
+   "country": "Bosnia y Herzegovina",
+   "n": 1,
+   "ids": [
+    "bregava-de-do-a-stolac"
+   ],
+   "near": []
+  },
+  {
+   "river": "Unac",
+   "country": "Bosnia y Herzegovina",
+   "n": 1,
+   "ids": [
+    "unac-t1-unac"
+   ],
+   "near": [
+    {
+     "slug": "Una",
+     "name": "Una",
+     "loc": "Bosnie",
+     "sc": 0.75
+    }
+   ]
+  },
+  {
+   "river": "Vrbas",
+   "country": "Bosnia y Herzegovina",
+   "n": 1,
+   "ids": [
+    "vrbas-babin-potok-jajce"
+   ],
+   "near": [
+    {
+     "slug": "Arbas",
+     "name": "Arbas",
+     "loc": "France > Occitanie > Haute-Garonne (31)",
+     "sc": 0.8
+    }
+   ]
+  },
+  {
+   "river": "Mrežnica",
+   "country": "Croacia",
+   "n": 2,
+   "ids": [
+    "mreznica-lower-mrzenica",
+    "mreznica-tramo-superior-no-realizado-pero-documentado"
+   ],
+   "near": []
+  },
+  {
+   "river": "Zrmanja",
+   "country": "Croacia",
+   "n": 2,
+   "ids": [
+    "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski",
+    "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci"
+   ],
+   "near": []
+  },
+  {
+   "river": "Nilo",
+   "country": "Egipto",
+   "n": 2,
+   "ids": [
+    "nilo-islas-de-aswan",
+    "nilo-vuelta-a-la-isla-del-templo-de-philae"
+   ],
+   "near": []
+  },
+  {
+   "river": "Siwa",
+   "country": "Egipto",
+   "n": 1,
+   "ids": [
+    "siwa-siwa-oasis"
+   ],
+   "near": []
+  },
+  {
+   "river": "Sava",
+   "country": "Eslovenia",
+   "n": 2,
+   "ids": [
+    "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
+    "sava-kranjska-gora-dovje"
+   ],
+   "near": []
+  },
+  {
+   "river": "Alberche",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
+   ],
+   "near": []
+  },
+  {
+   "river": "Burbia",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "burbia-paradaseca-villafranca-del-bierzo"
+   ],
+   "near": []
+  },
+  {
+   "river": "Cabrera",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "cabrera-llamas-de-cabrera-pombriego"
+   ],
+   "near": []
+  },
+  {
+   "river": "Cardener",
+   "country": "España",
+   "n": 2,
+   "ids": [
+    "cardener-t1-presa-llosa-de-cavall-a-olius",
+    "cardener-t2-presa-de-san-ponc-a-presa"
+   ],
+   "near": []
+  },
+  {
+   "river": "Cares",
+   "country": "España",
+   "n": 3,
+   "ids": [
+    "cares-t1-alto-cares",
+    "cares-t2-bajo-cares",
+    "cares-t3-cares-hasta-el-mar"
+   ],
+   "near": []
+  },
+  {
+   "river": "Ebro",
+   "country": "España",
+   "n": 13,
+   "ids": [
+    "ebro-alto-ebro",
+    "ebro-bikerafting-miravet-benifallet",
+    "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+    "ebro-desfiladero-de-los-hocinos",
+    "ebro-garcia-benifallet-otonal"
+   ],
+   "near": [
+    {
+     "slug": "ebron",
+     "name": "Ebron",
+     "loc": "France > Auvergne-Rhône-Alpes > Isère (38)",
+     "sc": 0.8
+    }
+   ]
+  },
+  {
+   "river": "Gándara",
+   "country": "España",
+   "n": 4,
+   "ids": [
+    "gandara-tramo-0",
+    "gandara-tramo-1",
+    "gandara-tramo-3",
+    "gandara-tramo-4"
+   ],
+   "near": []
+  },
+  {
+   "river": "Guadiato",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "guadiato"
+   ],
+   "near": []
+  },
+  {
+   "river": "Iregua",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "iregua-t1-clasico-del-iregua-el-sifon"
+   ],
+   "near": []
+  },
+  {
+   "river": "Isábena",
+   "country": "España",
+   "n": 5,
+   "ids": [
+    "isabena-extension-del-tramo-bajo-capella-graus",
+    "isabena-extension-del-tramo-medio",
+    "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+    "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+    "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
+   ],
+   "near": []
+  },
+  {
+   "river": "Isoba",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "isoba-de-isoba-al-porma"
+   ],
+   "near": []
+  },
+  {
+   "river": "Jerea",
+   "country": "España",
+   "n": 2,
+   "ids": [
+    "jerea-cascada-del-penon-de-tobalina",
+    "jerea-desfiladero-del-jerea"
+   ],
+   "near": []
+  },
+  {
+   "river": "Júcar",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "jucar-tramo-dos-aguas-8km"
+   ],
+   "near": []
+  },
+  {
+   "river": "Mar",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "mar-la-rapita-far-de-la-banya"
+   ],
+   "near": [
+    {
+     "slug": "Mare",
+     "name": "Mare",
+     "loc": "France > Occitanie > Hérault (34)",
+     "sc": 0.75
+    },
+    {
+     "slug": "mars",
+     "name": "Mars",
+     "loc": "France > Auvergne-Rhône-Alpes > Cantal (15)",
+     "sc": 0.75
+    }
+   ]
+  },
+  {
+   "river": "Miño",
+   "country": "España",
+   "n": 2,
+   "ids": [
+    "mino-t1-tramo-belesar-chantada",
+    "mino-t2-de-melgacao-a-arbo-frontera-con-portugal"
+   ],
+   "near": [
+    {
+     "slug": "minho",
+     "name": "Minho",
+     "loc": "Portugal > Portugal",
+     "sc": 0.8
+    }
+   ]
+  },
+  {
+   "river": "Najerilla",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "najerilla-venta-del-goyo-salto-de-la-manta"
+   ],
+   "near": []
+  },
+  {
+   "river": "Nela",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "nela-tramo-final-hasta-el-rio-ebro-en-trespaderne"
+   ],
+   "near": [
+    {
+     "slug": "NEDA",
+     "name": "NEDA",
+     "loc": "Grèce",
+     "sc": 0.75
+    },
+    {
+     "slug": "nera",
+     "name": "Nera",
+     "loc": "Roumanie",
+     "sc": 0.75
+    }
+   ]
+  },
+  {
+   "river": "Oca + Ebro",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la"
+   ],
+   "near": [
+    {
+     "slug": "soca",
+     "name": "Soca",
+     "loc": "Slovenie > Slovenie",
+     "sc": 0.75
+    }
+   ]
+  },
+  {
+   "river": "Piscina",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "piscina-practicas-de-seguridad-en-la-piscina-de-onda"
+   ],
+   "near": []
+  },
+  {
+   "river": "Ponga",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+   ],
+   "near": []
+  },
+  {
+   "river": "Saja",
+   "country": "España",
+   "n": 3,
+   "ids": [
+    "saja-t1-de-pozo-del-amo-a-saja",
+    "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+    "saja-t3-de-correpoco-a-renedo"
+   ],
+   "near": []
+  },
+  {
+   "river": "Senia",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "senia-tramo-final-puente-nacional-a-sol-de-riu"
+   ],
+   "near": [
+    {
+     "slug": "sesia",
+     "name": "Sesia",
+     "loc": "Italie > Piemonte",
+     "sc": 0.8
+    }
+   ]
+  },
+  {
+   "river": "Sil",
+   "country": "España",
+   "n": 2,
+   "ids": [
+    "sil-canon-de-sobradelo-en-el-rio-sil",
+    "sil-sobradelo-o-barco-de-valdeorras"
+   ],
+   "near": [
+    {
+     "slug": "Sill",
+     "name": "Sill",
+     "loc": "Autriche > Autriche",
+     "sc": 0.75
+    }
+   ]
+  },
+  {
+   "river": "Sor",
+   "country": "España",
+   "n": 5,
+   "ids": [
+    "sor-t0-rego-de-santar",
+    "sor-t1-ambosores",
+    "sor-t2-clasic",
+    "sor-t3-clasic-lower",
+    "sor-t4-school-run"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tajo",
+   "country": "España",
+   "n": 4,
+   "ids": [
+    "tajo-rio-tajo-todos-los-tramos-alto-tajo",
+    "tajo-tramo-de-las-gradas-alto-tajo",
+    "tajo-tramo-del-camping-al-salto-de-la-rata",
+    "tajo-tramo-fte-berro-al-puente-penalen"
+   ],
+   "near": []
+  },
+  {
+   "river": "Turia",
+   "country": "España",
+   "n": 1,
+   "ids": [
+    "turia-tx-de-las-rinconadas-al-embalse-de-benageber"
+   ],
+   "near": []
+  },
+  {
+   "river": "Colorado",
+   "country": "Estados Unidos",
+   "n": 34,
+   "ids": [
+    "colorado-integral-grand-canyon-2",
+    "colorado-integral-grand-canyon",
+    "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+    "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+    "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek"
+   ],
+   "near": []
+  },
+  {
+   "river": "San Juan",
+   "country": "Estados Unidos",
+   "n": 1,
+   "ids": [
+    "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills"
+   ],
+   "near": []
+  },
+  {
+   "river": "Juutuanjoki",
+   "country": "Finlandia",
+   "n": 1,
+   "ids": [
+    "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari"
+   ],
+   "near": []
+  },
+  {
+   "river": "Lago",
+   "country": "Francia",
+   "n": 1,
+   "ids": [
+    "lago-jouarres"
+   ],
+   "near": []
+  },
+  {
+   "river": "Ousse",
+   "country": "Francia",
+   "n": 1,
+   "ids": [
+    "ousse-campo-eslalom-de-pau"
+   ],
+   "near": [
+    {
+     "slug": "Ourse",
+     "name": "Ourse",
+     "loc": "France > Occitanie > Haute-Pyrénées (65)",
+     "sc": 0.8
+    }
+   ]
+  },
+  {
+   "river": "Khobistskali",
+   "country": "Georgia",
+   "n": 1,
+   "ids": [
+    "khobistskali-t2-lower-2"
+   ],
+   "near": []
+  },
+  {
+   "river": "Kintrishi",
+   "country": "Georgia",
+   "n": 2,
+   "ids": [
+    "kintrishi-t1-upper",
+    "kintrishi-t2-lower"
+   ],
+   "near": []
+  },
+  {
+   "river": "Lukhunistkali",
+   "country": "Georgia",
+   "n": 1,
+   "ids": [
+    "lukhunistkali-tx-lower-lukhunistkali"
+   ],
+   "near": []
+  },
+  {
+   "river": "Rioni",
+   "country": "Georgia",
+   "n": 11,
+   "ids": [
+    "rioni-t1-upper-upper-3-4-km-iv-v-v",
+    "rioni-t2-utsera-9-4-km-iii-iv-iv",
+    "rioni-t3-oni-24-1-km-ii-iii",
+    "rioni-t4-mukhli-gorge-6-7-km-ii-iii",
+    "rioni-t5-scenic-run-34-8-km-ii"
+   ],
+   "near": []
+  },
+  {
+   "river": "Supsa",
+   "country": "Georgia",
+   "n": 1,
+   "ids": [
+    "supsa-t1-classic"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tekhuri",
+   "country": "Georgia",
+   "n": 1,
+   "ids": [
+    "tekhuri-t3-nakalaveki-gorge"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tskhenitskhali",
+   "country": "Georgia",
+   "n": 2,
+   "ids": [
+    "tskhenitskhali-t1-upper",
+    "tskhenitskhali-t5-lower"
+   ],
+   "near": []
+  },
+  {
+   "river": "Kalarritikos + Arachthos",
+   "country": "Grecia",
+   "n": 1,
+   "ids": [
+    "kalarritikos-arachthos-kalarritikos-gorgas-puente"
+   ],
+   "near": []
+  },
+  {
+   "river": "Metsovikos",
+   "country": "Grecia",
+   "n": 3,
+   "ids": [
+    "metsovikos-construction-katerakt",
+    "metsovikos-lower",
+    "metsovikos-upper"
+   ],
+   "near": []
+  },
+  {
+   "river": "Mileapotamos",
+   "country": "Grecia",
+   "n": 1,
+   "ids": [
+    "mileapotamos-bridge-between-monastiri-mikrolivado-spileo"
+   ],
+   "near": []
+  },
+  {
+   "river": "Thyamis/Kalamas",
+   "country": "Grecia",
+   "n": 1,
+   "ids": [
+    "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece"
+   ],
+   "near": []
+  },
+  {
+   "river": "Venetikos",
+   "country": "Grecia",
+   "n": 1,
+   "ids": [
+    "venetikos-eleutheroxori-bridge-agapi"
+   ],
+   "near": []
+  },
+  {
+   "river": "Alaknanda + Ganges",
+   "country": "India",
+   "n": 3,
+   "ids": [
+    "alaknanda-ganges-dia-1-wet-ganges-expedition-india",
+    "alaknanda-t2-middle-alaknanda",
+    "alaknanda-t3-lower-alaknanda"
+   ],
+   "near": []
+  },
+  {
+   "river": "Bhagirathi",
+   "country": "India",
+   "n": 2,
+   "ids": [
+    "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2",
+    "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges"
+   ],
+   "near": []
+  },
+  {
+   "river": "Ganges",
+   "country": "India",
+   "n": 6,
+   "ids": [
+    "ganges-dia-2-wet-ganges-expedition-india",
+    "ganges-dia-3-wet-ganges-expedition-india",
+    "ganges-t1-nacimiento-del-ganges-en-devprayag-a-kaudilaya",
+    "ganges-t2-kaudilaya-a-shivpuri-clase-ii-iii-iii",
+    "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii-2"
+   ],
+   "near": []
+  },
+  {
+   "river": "Mandakini",
+   "country": "India",
+   "n": 1,
+   "ids": [
+    "mandakini-t1-lower-mandakini"
+   ],
+   "near": []
+  },
+  {
+   "river": "Pindar",
+   "country": "India",
+   "n": 2,
+   "ids": [
+    "pindar-t1-upper-pindar",
+    "pindar-t2-lower-pindar"
+   ],
+   "near": []
+  },
+  {
+   "river": "Serchio",
+   "country": "Italia",
+   "n": 2,
+   "ids": [
+    "serchio-t1-castenuovo-campia",
+    "serchio-t2-campia-borgo-a-mozzano"
+   ],
+   "near": []
+  },
+  {
+   "river": "Crna Reka - Río Negro",
+   "country": "Macedonia del Norte",
+   "n": 1,
+   "ids": [
+    "crna-reka-rio-negro-el-canon-del-crna-reka"
+   ],
+   "near": []
+  },
+  {
+   "river": "Agua Azul. Shumulja",
+   "country": "México",
+   "n": 1,
+   "ids": [
+    "agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r"
+   ],
+   "near": []
+  },
+  {
+   "river": "La Venta",
+   "country": "México",
+   "n": 1,
+   "ids": [
+    "la-venta-integral-canon-rio-la-venta"
+   ],
+   "near": []
+  },
+  {
+   "river": "Usumacinta",
+   "country": "México",
+   "n": 5,
+   "ids": [
+    "usumacinta-t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl",
+    "usumacinta-t2-chicozapote-iii-big-springs-to-el-playon-class-ii-iii-45-km",
+    "usumacinta-t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras",
+    "usumacinta-t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-",
+    "usumacinta-t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d"
+   ],
+   "near": []
+  },
+  {
+   "river": "Bijela",
+   "country": "Montenegro",
+   "n": 1,
+   "ids": [
+    "bijela-bijela"
+   ],
+   "near": []
+  },
+  {
+   "river": "Bukovica",
+   "country": "Montenegro",
+   "n": 2,
+   "ids": [
+    "bukovica-lower",
+    "bukovica-upper"
+   ],
+   "near": []
+  },
+  {
+   "river": "Mala Rijeka",
+   "country": "Montenegro",
+   "n": 1,
+   "ids": [
+    "mala-rijeka-mala-rijeka"
+   ],
+   "near": []
+  },
+  {
+   "river": "Mrtvica",
+   "country": "Montenegro",
+   "n": 1,
+   "ids": [
+    "mrtvica-hike-in"
+   ],
+   "near": []
+  },
+  {
+   "river": "Sjevernica",
+   "country": "Montenegro",
+   "n": 1,
+   "ids": [
+    "sjevernica-classic"
+   ],
+   "near": []
+  },
+  {
+   "river": "Zeta",
+   "country": "Montenegro",
+   "n": 1,
+   "ids": [
+    "zeta-lower"
+   ],
+   "near": []
+  },
+  {
+   "river": "Gudbrandsdalslågen",
+   "country": "Noruega",
+   "n": 1,
+   "ids": [
+    "gudbrandsdalslagen-hunderfossen-section-lillehammer"
+   ],
+   "near": []
+  },
+  {
+   "river": "Dochart",
+   "country": "Reino Unido",
+   "n": 1,
+   "ids": [
+    "dochart-falls-of-dochart"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tay",
+   "country": "Reino Unido",
+   "n": 3,
+   "ids": [
+    "tay-campo-slalom-grandtully",
+    "tay-grandtully-to-dunkeld",
+    "tay-stanley"
+   ],
+   "near": []
+  },
+  {
+   "river": "Trent",
+   "country": "Reino Unido",
+   "n": 1,
+   "ids": [
+    "trent-slalom-park"
+   ],
+   "near": []
+  },
+  {
+   "river": "Tummel",
+   "country": "Reino Unido",
+   "n": 1,
+   "ids": [
+    "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls"
+   ],
+   "near": []
+  },
+  {
+   "river": "Abiskojåkka",
+   "country": "Suecia",
+   "n": 1,
+   "ids": [
+    "abiskojakka-abisko-canyon"
+   ],
+   "near": []
+  },
+  {
+   "river": "Kaitum",
+   "country": "Suecia",
+   "n": 1,
+   "ids": [
+    "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando"
+   ],
+   "near": []
+  },
+  {
+   "river": "Aar",
+   "country": "Suiza",
+   "n": 1,
+   "ids": [
+    "aar-thun-berna"
+   ],
+   "near": []
+  }
+ ],
+ "unlinked": [
+  {
+   "river": "Dordogne",
+   "country": "Francia",
+   "ids": [
+    "dordogne-packraft-en-rio-dordogne-en-francia"
+   ],
+   "slug": "dordogne",
+   "name": "Dordogne",
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dordogne"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "ahansal-gite-catedral-tilloguite",
+   "r": "Ahansal",
+   "s": "Gite Catedral - Tilloguite",
+   "row": 160,
+   "km": 10,
+   "conf": "alta",
+   "sc": 0.71,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+   "p": {
+    "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+    "km": 12,
+    "cl": "2 - 3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1381",
+     "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+     "km": 15,
+     "sc": 0.47
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1389",
+     "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+     "km": 30,
+     "sc": 0.27
+    }
+   ]
+  },
+  {
+   "id": "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
+   "r": "Ahansal",
+   "s": "Tramo 1 - Zahouit Ahansal - Gite Catedrale",
+   "row": 163,
+   "km": 13,
+   "conf": "alta",
+   "sc": 0.67,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1381",
+   "p": {
+    "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+    "km": 15,
+    "cl": "2 - 4 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+     "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+     "km": 12,
+     "sc": 0.48
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1389",
+     "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+     "km": 30,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "arachthos-arachtos-gorge",
+   "r": "Arachthos",
+   "s": "Arachtos Gorge",
+   "row": 177,
+   "km": 9,
+   "conf": "alta",
+   "sc": 0.78,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3133",
+   "p": {
+    "name": "Middle Arachtos Arachtos Gorge Politsa ancient stone bridge a Plaka",
+    "km": 8.72,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3134",
+     "name": "Lower Arachtos Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.2
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3132",
+     "name": "Upper Arachtnos Cl III (IV) Pas de référence de niveau",
+     "km": null,
+     "sc": 0.17
+    }
+   ]
+  },
+  {
+   "id": "ardeche-clasico-gorgas-ardeche-2",
+   "r": "Ardèche",
+   "s": "Clásico Gorgas Ardeche",
+   "row": 213,
+   "km": 28,
+   "conf": "alta",
+   "sc": 0.98,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:3125",
+   "p": {
+    "name": "Gorges de l'Ardeche",
+    "km": 30,
+    "cl": "I-II (III)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2259",
+     "name": "Ruoms-Vallon",
+     "km": 13,
+     "sc": 0.49
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2166",
+     "name": "Vogüé-Ruoms",
+     "km": 18,
+     "sc": 0.16
+    }
+   ]
+  },
+  {
+   "id": "ardeche-clasico-gorgas-ardeche",
+   "r": "Ardèche",
+   "s": "Clásico Gorgas Ardeche",
+   "row": 60,
+   "km": 28,
+   "conf": "alta",
+   "sc": 0.98,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:3125",
+   "p": {
+    "name": "Gorges de l'Ardeche",
+    "km": 30,
+    "cl": "I-II (III)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2259",
+     "name": "Ruoms-Vallon",
+     "km": 13,
+     "sc": 0.49
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2166",
+     "name": "Vogüé-Ruoms",
+     "km": 18,
+     "sc": 0.16
+    }
+   ]
+  },
+  {
+   "id": "ayasse-trambesere-la-chataigne",
+   "r": "Ayasse",
+   "s": "Trambesere - La Chataigne",
+   "row": 273,
+   "km": null,
+   "conf": "alta",
+   "sc": 0.83,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:2382",
+   "p": {
+    "name": "Trambesere - La Chataigne",
+    "km": 1,
+    "cl": "IV / V Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:1298",
+     "name": "Trambesere - Pont Boset",
+     "km": 1,
+     "sc": 0.45
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:1299",
+     "name": "Gorges de Hone",
+     "km": 1.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "cabe-t1-alto-cabe",
+   "r": "Cabe",
+   "s": "T1 Alto Cabe",
+   "row": 501,
+   "km": 4.3,
+   "conf": "alta",
+   "sc": 0.9,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cabe/parcours:3240",
+   "p": {
+    "name": "Basse Cabe",
+    "km": 7,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cabe/parcours:3239",
+     "name": "Haut Cabe",
+     "km": 4,
+     "sc": 0.61
+    }
+   ]
+  },
+  {
+   "id": "cabe-t2-bajo-cabe",
+   "r": "Cabe",
+   "s": "T2 Bajo Cabe",
+   "row": 502,
+   "km": 7.3,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cabe/parcours:3240",
+   "p": {
+    "name": "Basse Cabe",
+    "km": 7,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cabe/parcours:3239",
+     "name": "Haut Cabe",
+     "km": 4,
+     "sc": 0.51
+    }
+   ]
+  },
+  {
+   "id": "cemit-canyon-cijevna",
+   "r": "Cemit",
+   "s": "Canyon Cijevna",
+   "row": 188,
+   "km": 8,
+   "conf": "alta",
+   "sc": 0.88,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cemit_cijevna/parcours:3032",
+   "p": {
+    "name": "gorges de la Cijevna",
+    "km": 16,
+    "cl": "II-III(4)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cemit_cijevna/parcours:3033",
+     "name": "canyon bas",
+     "km": 8,
+     "sc": 0.63
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cemit_cijevna/parcours:3031",
+     "name": "gorges de la Cemit",
+     "km": 8,
+     "sc": 0.25
+    }
+   ]
+  },
+  {
+   "id": "dee-horseshoe-llangollen",
+   "r": "Dee",
+   "s": "HorseShoe - Llangollen",
+   "row": 45,
+   "km": 7,
+   "conf": "alta",
+   "sc": 0.73,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3117",
+   "p": {
+    "name": "classique de Horseshoe Bend Falls à Llangollen Town Falls",
+    "km": 3.6,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3126",
+     "name": "Dee Riviere de Corwen un HorseShoe Falls",
+     "km": 20,
+     "sc": 0.39
+    }
+   ]
+  },
+  {
+   "id": "dee-repeticion-tramo-clasico-horseshoe-llangollen",
+   "r": "Dee",
+   "s": "Repetición Tramo clásico HorseShoe - Llangollen",
+   "row": 47,
+   "km": 7,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3117",
+   "p": {
+    "name": "classique de Horseshoe Bend Falls à Llangollen Town Falls",
+    "km": 3.6,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3126",
+     "name": "Dee Riviere de Corwen un HorseShoe Falls",
+     "km": 20,
+     "sc": 0.39
+    }
+   ]
+  },
+  {
+   "id": "deza-t1-train-section",
+   "r": "Deza",
+   "s": "T1 Train section",
+   "row": 229,
+   "km": 9.8,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3150",
+   "p": {
+    "name": "Section des viaducs du train (Train section)",
+    "km": 10.3,
+    "cl": "II-III (VI-) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3154",
+     "name": "Bas Deza",
+     "km": 8,
+     "sc": 0.58
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3151",
+     "name": "Haut Deza",
+     "km": 4,
+     "sc": 0.48
+    }
+   ]
+  },
+  {
+   "id": "deza-t5-bajo-deza",
+   "r": "Deza",
+   "s": "T5 Bajo Deza",
+   "row": 237,
+   "km": 8,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3154",
+   "p": {
+    "name": "Bas Deza",
+    "km": 8,
+    "cl": "5 Autre entrée Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3151",
+     "name": "Haut Deza",
+     "km": 4,
+     "sc": 0.5
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3153",
+     "name": "Canon de Deza Classique de classe IV",
+     "km": 3.5,
+     "sc": 0.26
+    }
+   ]
+  },
+  {
+   "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
+   "r": "Deza",
+   "s": "Tres tramos superiores, T1, T2 y T3. Train section, upper section y el clásico III",
+   "row": 228,
+   "km": 17.3,
+   "conf": "alta",
+   "sc": 0.65,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3150",
+   "p": {
+    "name": "Section des viaducs du train (Train section)",
+    "km": 10.3,
+    "cl": "II-III (VI-) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3152",
+     "name": "Classique de classe III",
+     "km": 2,
+     "sc": 0.28
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3154",
+     "name": "Bas Deza",
+     "km": 8,
+     "sc": 0.12
+    }
+   ]
+  },
+  {
+   "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+   "r": "Drôme",
+   "s": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
+   "row": 58,
+   "km": 26,
+   "conf": "alta",
+   "sc": 0.87,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+   "p": {
+    "name": "Pontaix - Saillans",
+    "km": 12,
+    "cl": "I (II) -",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2187",
+     "name": "Boulodrome - Pontaix",
+     "km": 12,
+     "sc": 0.49
+    }
+   ]
+  },
+  {
+   "id": "etive-t0-upper-upper-etive",
+   "r": "Etive",
+   "s": "T0 Upper Upper Etive",
+   "row": 688,
+   "km": 1.8,
+   "conf": "alta",
+   "sc": 0.9,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2039",
+   "p": {
+    "name": "etive",
+    "km": 3,
+    "cl": "4 4sup Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2040",
+     "name": "dalness",
+     "km": 0.5,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "etive-t4-lower-entero-hasta-el-mar",
+   "r": "Etive",
+   "s": "T4 Lower. Entero hasta el mar",
+   "row": 692,
+   "km": 8.8,
+   "conf": "alta",
+   "sc": 0.84,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2039",
+   "p": {
+    "name": "etive",
+    "km": 3,
+    "cl": "4 4sup Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2040",
+     "name": "dalness",
+     "km": 0.5,
+     "sc": 0.01
+    }
+   ]
+  },
+  {
+   "id": "falloch-falls-of-falloch",
+   "r": "Falloch",
+   "s": "Falls of Falloch",
+   "row": 672,
+   "km": null,
+   "conf": "alta",
+   "sc": 0.83,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/falloch/parcours:2092",
+   "p": {
+    "name": "basse falloch",
+    "km": 3,
+    "cl": "4",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "gardon-pont-du-gard",
+   "r": "Gardon",
+   "s": "Pont Du Gard",
+   "row": 16,
+   "km": 6,
+   "conf": "alta",
+   "sc": 0.98,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/gardon/parcours:3200",
+   "p": {
+    "name": "Pont Du Gard",
+    "km": 5.6,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/gardon/parcours:3199",
+     "name": "Gorges du Gardon",
+     "km": 22.1,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "jerte-alto-jerte-2",
+   "r": "Jerte",
+   "s": "Alto Jerte",
+   "row": 249,
+   "km": 4.7,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3161",
+   "p": {
+    "name": "Haut Jerte",
+    "km": 4.7,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3162",
+     "name": "Bas Jerte",
+     "km": 4.7,
+     "sc": 0.63
+    }
+   ]
+  },
+  {
+   "id": "jerte-alto-jerte",
+   "r": "Jerte",
+   "s": "Alto Jerte",
+   "row": 243,
+   "km": 4.7,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3161",
+   "p": {
+    "name": "Haut Jerte",
+    "km": 4.7,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3162",
+     "name": "Bas Jerte",
+     "km": 4.7,
+     "sc": 0.63
+    }
+   ]
+  },
+  {
+   "id": "jerte-bajo-jerte-2",
+   "r": "Jerte",
+   "s": "Bajo Jerte",
+   "row": 250,
+   "km": 4.7,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3161",
+   "p": {
+    "name": "Haut Jerte",
+    "km": 4.7,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3162",
+     "name": "Bas Jerte",
+     "km": 4.7,
+     "sc": 0.63
+    }
+   ]
+  },
+  {
+   "id": "jerte-bajo-jerte",
+   "r": "Jerte",
+   "s": "Bajo Jerte",
+   "row": 244,
+   "km": 4.7,
+   "conf": "alta",
+   "sc": 0.63,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3161",
+   "p": {
+    "name": "Haut Jerte",
+    "km": 4.7,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/jerte/parcours:3162",
+     "name": "Bas Jerte",
+     "km": 4.7,
+     "sc": 0.63
+    }
+   ]
+  },
+  {
+   "id": "kuusinkijoki-t6-kuusinkijoki",
+   "r": "Kuusinkijoki",
+   "s": "T6 Kuusinkijoki",
+   "row": 120,
+   "km": 16,
+   "conf": "alta",
+   "sc": 1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/kuusinkijoki/parcours:3129",
+   "p": {
+    "name": "Kuusinkijoki",
+    "km": 15.7,
+    "cl": "II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2",
+   "r": "Lima",
+   "s": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
+   "row": 418,
+   "km": null,
+   "conf": "alta",
+   "sc": 0.83,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3258",
+   "p": {
+    "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene",
+    "km": 8.7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3257",
+     "name": "Media de Ponte Nero a Ponte militare di Cevoli",
+     "km": 3.7,
+     "sc": 0.57
+    }
+   ]
+  },
+  {
+   "id": "oulankajoki-oulanka-integral",
+   "r": "Oulankajoki",
+   "s": "Oulanka integral",
+   "row": 123,
+   "km": 239,
+   "conf": "alta",
+   "sc": 0.78,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oulankajoki/parcours:3276",
+   "p": {
+    "name": "Basse Oulankajoki",
+    "km": 25.5,
+    "cl": "I Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oulankajoki/parcours:3275",
+     "name": "Haute Oulankajoki",
+     "km": 22.3,
+     "sc": 0.77
+    }
+   ]
+  },
+  {
+   "id": "oum-er-ribia-tramo-1-desde-despues-sources-a-puente",
+   "r": "Oum Er Ribia",
+   "s": "Tramo 1 desde despues Sources a Puente",
+   "row": 166,
+   "km": 4,
+   "conf": "alta",
+   "sc": 0.82,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia/parcours:1150",
+   "p": {
+    "name": "Parcours des sources",
+    "km": 15,
+    "cl": "IV/V",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia/parcours:1390",
+     "name": "Après les sources->pont routier",
+     "km": 15,
+     "sc": 0.25
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia/parcours:1392",
+     "name": "El Borg -> Khénifra 10-",
+     "km": 12,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "sella-descenso-internacional-del-sella",
+   "r": "Sella",
+   "s": "Descenso Internacional del Sella",
+   "row": 3,
+   "km": 16,
+   "conf": "alta",
+   "sc": 0.89,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/sella/parcours:2738",
+   "p": {
+    "name": "Alto Sella",
+    "km": 9,
+    "cl": "III+ (4) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/sella/parcours:2741",
+     "name": "Sella classique",
+     "km": 20,
+     "sc": 0.57
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/sella/parcours:2737",
+     "name": "Parcours Rafting commercial",
+     "km": 10,
+     "sc": 0.16
+    }
+   ]
+  },
+  {
+   "id": "tara-tara-integral",
+   "r": "Tara",
+   "s": "Tara Integral",
+   "row": 192,
+   "km": 72,
+   "conf": "alta",
+   "sc": 0.98,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2642",
+   "p": {
+    "name": "Gorges de la Tara",
+    "km": 65,
+    "cl": "III",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2641",
+     "name": "Haute Tara",
+     "km": 22,
+     "sc": 0.83
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2643",
+     "name": "Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
+   "r": "Tryweryn",
+   "s": "Lower Tryweryn from National Whitewater Center to Bala",
+   "row": 49,
+   "km": 7,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tryweryn/parcours:3124",
+   "p": {
+    "name": "Lower Tryweryn",
+    "km": 6.6,
+    "cl": "II+-III (IV/-IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tryweryn/parcours:3122",
+     "name": "Centre national d'eaux vives",
+     "km": 1.5,
+     "sc": 0.24
+    }
+   ]
+  },
+  {
+   "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+   "r": "Ubaye",
+   "s": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
+   "row": 584,
+   "km": 28.86,
+   "conf": "alta",
+   "sc": 0.78,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+   "p": {
+    "name": "Gorge de Saint Paul",
+    "km": 4,
+    "cl": "III IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:977",
+     "name": "Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable",
+     "km": null,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "voxnan-del-rapido-6-al-60-vinstrommen",
+   "r": "Voxnan",
+   "s": "Del rapido 6 al 60 Vinstrommen",
+   "row": 124,
+   "km": 118,
+   "conf": "alta",
+   "sc": 0.78,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3220",
+   "p": {
+    "name": "Vinströmmen a Voxnabruck",
+    "km": 16.4,
+    "cl": "I (II) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3221",
+     "name": "Voxnabruck a Edsbyn",
+     "km": 30.9,
+     "sc": 0.44
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3219",
+     "name": "Hylstrommen a Vinstrommen",
+     "km": 10.3,
+     "sc": 0.4
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii",
+   "r": "Voxnan",
+   "s": "T1. Sveg a Rullbo. 21 km de aguas tranquilas con 6 Rápidos de clase I-II.",
+   "row": 125,
+   "km": 20.5,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3215",
+   "p": {
+    "name": "Sveg à Rullbo",
+    "km": 21,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3217",
+     "name": "Rullbo a Rastplats Voxbron",
+     "km": 20,
+     "sc": 0.49
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3220",
+     "name": "Vinströmmen a Voxnabruck",
+     "km": 16.4,
+     "sc": 0.2
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310",
+   "r": "Voxnan",
+   "s": "T2 Rullbo a Rastplats Voxbron (carretera 310)",
+   "row": 126,
+   "km": 19.8,
+   "conf": "alta",
+   "sc": 1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3217",
+   "p": {
+    "name": "Rullbo a Rastplats Voxbron",
+    "km": 20,
+    "cl": "II-III (IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3218",
+     "name": "Rastplats Voxbron a Hylströmmen",
+     "km": 30,
+     "sc": 0.67
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3215",
+     "name": "Sveg à Rullbo",
+     "km": 21,
+     "sc": 0.61
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t3-rastplats-voxbron-a-hylstrommen",
+   "r": "Voxnan",
+   "s": "T3 Rastplats Voxbron a Hylströmmen",
+   "row": 127,
+   "km": 28.3,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3218",
+   "p": {
+    "name": "Rastplats Voxbron a Hylströmmen",
+    "km": 30,
+    "cl": "II (III",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3217",
+     "name": "Rullbo a Rastplats Voxbron",
+     "km": 20,
+     "sc": 0.68
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3219",
+     "name": "Hylstrommen a Vinstrommen",
+     "km": 10.3,
+     "sc": 0.47
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t4-hylstrommen-a-vinstrommen-10-3",
+   "r": "Voxnan",
+   "s": "T4 Hylströmmen a Vinströmmen. 10.3",
+   "row": 128,
+   "km": 10.3,
+   "conf": "alta",
+   "sc": 1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3219",
+   "p": {
+    "name": "Hylstrommen a Vinstrommen",
+    "km": 10.3,
+    "cl": "I-II (III) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3220",
+     "name": "Vinströmmen a Voxnabruck",
+     "km": 16.4,
+     "sc": 0.53
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3218",
+     "name": "Rastplats Voxbron a Hylströmmen",
+     "km": 30,
+     "sc": 0.46
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t5-vinstrommen-a-voxnabruck-17-4",
+   "r": "Voxnan",
+   "s": "T5 Vinströmmen a Voxnabruck. 17.4",
+   "row": 129,
+   "km": 17.4,
+   "conf": "alta",
+   "sc": 0.99,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3220",
+   "p": {
+    "name": "Vinströmmen a Voxnabruck",
+    "km": 16.4,
+    "cl": "I (II) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3219",
+     "name": "Hylstrommen a Vinstrommen",
+     "km": 10.3,
+     "sc": 0.52
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3221",
+     "name": "Voxnabruck a Edsbyn",
+     "km": 30.9,
+     "sc": 0.52
+    }
+   ]
+  },
+  {
+   "id": "voxnan-t6-voxnabruck-a-edsbyn-30-9",
+   "r": "Voxnan",
+   "s": "T6 Voxnabruck a Edsbyn 30.9",
+   "row": 130,
+   "km": 30.7,
+   "conf": "alta",
+   "sc": 1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3221",
+   "p": {
+    "name": "Voxnabruck a Edsbyn",
+    "km": 30.9,
+    "cl": "I(II) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3220",
+     "name": "Vinströmmen a Voxnabruck",
+     "km": 16.4,
+     "sc": 0.51
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voxnan/parcours:3218",
+     "name": "Rastplats Voxbron a Hylströmmen",
+     "km": 30,
+     "sc": 0.24
+    }
+   ]
+  },
+  {
+   "id": "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
+   "r": "Ahansal",
+   "s": "Gite Catedral - Tilloguite - Rapidos Ahansal. Río Dunachale",
+   "row": 162,
+   "km": 25,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1381",
+   "p": {
+    "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+    "km": 15,
+    "cl": "2 - 4 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1389",
+     "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+     "km": 30,
+     "sc": 0.4
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+     "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+     "km": 12,
+     "sc": 0.37
+    }
+   ]
+  },
+  {
+   "id": "arachthos-lower",
+   "r": "Arachthos",
+   "s": "Lower",
+   "row": 344,
+   "km": null,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3133",
+   "p": {
+    "name": "Middle Arachtos Arachtos Gorge Politsa ancient stone bridge a Plaka",
+    "km": 8.72,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3134",
+     "name": "Lower Arachtos Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.26
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3132",
+     "name": "Upper Arachtnos Cl III (IV) Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "arachthos-milkiway-upper",
+   "r": "Arachthos",
+   "s": "Milkiway ( Upper )",
+   "row": 343,
+   "km": null,
+   "conf": "media",
+   "sc": 0.5,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3133",
+   "p": {
+    "name": "Middle Arachtos Arachtos Gorge Politsa ancient stone bridge a Plaka",
+    "km": 8.72,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3132",
+     "name": "Upper Arachtnos Cl III (IV) Pas de référence de niveau",
+     "km": null,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/arachtos/parcours:3134",
+     "name": "Lower Arachtos Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ardeche-tram-del-pont-d-arc",
+   "r": "Ardèche",
+   "s": "Tram del Pont d'Arc",
+   "row": 59,
+   "km": 6,
+   "conf": "media",
+   "sc": 0.49,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2259",
+   "p": {
+    "name": "Ruoms-Vallon",
+    "km": 13,
+    "cl": "I-II (III)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:1225",
+     "name": "Aubenas - Voguë",
+     "km": 12,
+     "sc": 0.13
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse/parcours:2166",
+     "name": "Vogüé-Ruoms",
+     "km": 18,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "bergantes-bajada-con-carlos",
+   "r": "Bergantes",
+   "s": "Bajada con Carlos",
+   "row": 462,
+   "km": 39,
+   "conf": "media",
+   "sc": 0.37,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3264",
+   "p": {
+    "name": "Forcall - Azud del Vilar",
+    "km": 18.78,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3265",
+     "name": "La Balma - Las Dos Rocas",
+     "km": 15,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "bergantes-bajada-con-david",
+   "r": "Bergantes",
+   "s": "Bajada con David",
+   "row": 461,
+   "km": 39,
+   "conf": "media",
+   "sc": 0.37,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3264",
+   "p": {
+    "name": "Forcall - Azud del Vilar",
+    "km": 18.78,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3265",
+     "name": "La Balma - Las Dos Rocas",
+     "km": 15,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "bergantes-bajada-con-luis",
+   "r": "Bergantes",
+   "s": "Bajada con Luis",
+   "row": 460,
+   "km": 39,
+   "conf": "media",
+   "sc": 0.37,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3264",
+   "p": {
+    "name": "Forcall - Azud del Vilar",
+    "km": 18.78,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/bergantes/parcours:3265",
+     "name": "La Balma - Las Dos Rocas",
+     "km": 15,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "dee-tramo-superior-de-corwen-a-horseshoe-falls",
+   "r": "Dee",
+   "s": "Tramo Superior de Corwen a HorseShoe falls",
+   "row": 46,
+   "km": 35,
+   "conf": "media",
+   "sc": 0.59,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3126",
+   "p": {
+    "name": "Dee Riviere de Corwen un HorseShoe Falls",
+    "km": 20,
+    "cl": null,
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/dee/parcours:3117",
+     "name": "classique de Horseshoe Bend Falls à Llangollen Town Falls",
+     "km": 3.6,
+     "sc": 0.28
+    }
+   ]
+  },
+  {
+   "id": "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
+   "r": "Deza",
+   "s": "De Cernadela al Puente de Forjados Brey S.L.. Tramo interesante del bajo Deza",
+   "row": 156,
+   "km": 5.5,
+   "conf": "media",
+   "sc": 0.56,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3151",
+   "p": {
+    "name": "Haut Deza",
+    "km": 4,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3154",
+     "name": "Bas Deza",
+     "km": 8,
+     "sc": 0.55
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3153",
+     "name": "Canon de Deza Classique de classe IV",
+     "km": 3.5,
+     "sc": 0.31
+    }
+   ]
+  },
+  {
+   "id": "deza-t2-alto-deza",
+   "r": "Deza",
+   "s": "T2 Alto Deza",
+   "row": 230,
+   "km": 5,
+   "conf": "media",
+   "sc": 0.57,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3151",
+   "p": {
+    "name": "Haut Deza",
+    "km": 4,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3154",
+     "name": "Bas Deza",
+     "km": 8,
+     "sc": 0.53
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3150",
+     "name": "Section des viaducs du train (Train section)",
+     "km": 10.3,
+     "sc": 0.37
+    }
+   ]
+  },
+  {
+   "id": "deza-t3-clasico-clase-iii",
+   "r": "Deza",
+   "s": "T3 Clásico clase III",
+   "row": 231,
+   "km": 2,
+   "conf": "media",
+   "sc": 0.5,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3152",
+   "p": {
+    "name": "Classique de classe III",
+    "km": 2,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3153",
+     "name": "Canon de Deza Classique de classe IV",
+     "km": 3.5,
+     "sc": 0.14
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/deza/parcours:3151",
+     "name": "Haut Deza",
+     "km": 4,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "drome-t3-drome-saillans-aouste-sur-sye-clase-ii",
+   "r": "Drôme",
+   "s": "T3 Drôme Saillans - Aouste sur Sye. Clase II",
+   "row": 534,
+   "km": null,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+   "p": {
+    "name": "Pontaix - Saillans",
+    "km": 12,
+    "cl": "I (II) -",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2187",
+     "name": "Boulodrome - Pontaix",
+     "km": 12,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-slalom-st-clement",
+   "r": "Durance",
+   "s": "Slalom St.Clément",
+   "row": 566,
+   "km": null,
+   "conf": "media",
+   "sc": 0.33,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1398",
+   "p": {
+    "name": "La Roche de Rame St Crépin",
+    "km": 14,
+    "cl": "II(3)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+     "name": "Malafosse",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-t10-pont-de-rochebrune-tallard",
+   "r": "Durance",
+   "s": "T10 Pont de Rochebrune - Tallard",
+   "row": 569,
+   "km": null,
+   "conf": "media",
+   "sc": 0.33,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1398",
+   "p": {
+    "name": "La Roche de Rame St Crépin",
+    "km": 14,
+    "cl": "II(3)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+     "name": "Malafosse",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "esera-congosto-de-olvena",
+   "r": "Ésera",
+   "s": "Congosto de Olvena",
+   "row": 334,
+   "km": 6,
+   "conf": "media",
+   "sc": 0.42,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+   "p": {
+    "name": "Congost de Ventamillo env.",
+    "km": 9,
+    "cl": "IV-V (1 infran d ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:1287",
+     "name": "P4",
+     "km": 3,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "guil-t1-de-abries-a-aiguilles",
+   "r": "Guil",
+   "s": "T1 De Abriés a Aiguilles",
+   "row": 614,
+   "km": 5.7,
+   "conf": "media",
+   "sc": 0.39,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1689",
+   "p": {
+    "name": "Abriès - Ville Vieille",
+    "km": 10,
+    "cl": "II/III(4) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:2261",
+     "name": "Combe Chauve",
+     "km": 5,
+     "sc": 0.22
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1075",
+     "name": "Combes du guil (Château Queyras + Ange Gardien) env.",
+     "km": 4,
+     "sc": 0.18
+    }
+   ]
+  },
+  {
+   "id": "gyronde-st-antoine-a-vallouise",
+   "r": "Gyronde",
+   "s": "St. Antoine a Vallouise",
+   "row": 582,
+   "km": 3,
+   "conf": "media",
+   "sc": 0.4,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1079",
+   "p": {
+    "name": "Vallouise avant les infrans",
+    "km": 5,
+    "cl": "III/IV EI Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1080",
+     "name": "les Vigneaux l'argentière",
+     "km": 6,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "gyronde-t2-rapide-des-vigneaux",
+   "r": "Gyronde",
+   "s": "T2 Rapide des Vigneaux",
+   "row": 554,
+   "km": 1.2,
+   "conf": "media",
+   "sc": 0.43,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1080",
+   "p": {
+    "name": "les Vigneaux l'argentière",
+    "km": 6,
+    "cl": "III/IV E II/II ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1079",
+     "name": "Vallouise avant les infrans",
+     "km": 5,
+     "sc": 0.06
+    }
+   ]
+  },
+  {
+   "id": "isere-clasico-bourg-de-saint-maurice-aime",
+   "r": "Isère",
+   "s": "Clàsico - Bourg de Saint Maurice - Aime",
+   "row": 56,
+   "km": 21,
+   "conf": "media",
+   "sc": 0.46,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:945",
+   "p": {
+    "name": "Aime Centron",
+    "km": 7,
+    "cl": "IV",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:910",
+     "name": "Bellentre-Aime",
+     "km": 5,
+     "sc": 0.43
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:1729",
+     "name": "P2",
+     "km": 8,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "koritnica-t1-fort-kluze-to-soca",
+   "r": "Koritnica",
+   "s": "T1 Fort Kluze to Soca",
+   "row": 91,
+   "km": 5.25,
+   "conf": "media",
+   "sc": 0.52,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/koritnica/parcours:1585",
+   "p": {
+    "name": "Kluze- Vodenca",
+    "km": 3,
+    "cl": "II/III (4)E1 Pas de référence de niveau",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio",
+   "r": "Lima",
+   "s": "T1 Alta Superiore (Ponte Sospeso - Centrale di Lucchio)",
+   "row": 362,
+   "km": 4.5,
+   "conf": "media",
+   "sc": 0.46,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3257",
+   "p": {
+    "name": "Media de Ponte Nero a Ponte militare di Cevoli",
+    "km": 3.7,
+    "cl": "III-IV(IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3258",
+     "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene",
+     "km": 8.7,
+     "sc": 0.34
+    }
+   ]
+  },
+  {
+   "id": "lima-t2-alta-inferiore-centrale-di-lucchio-ponte-maggio",
+   "r": "Lima",
+   "s": "T2 Alta Inferiore (Centrale di Lucchio - Ponte Maggio)",
+   "row": 363,
+   "km": 5,
+   "conf": "media",
+   "sc": 0.44,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3257",
+   "p": {
+    "name": "Media de Ponte Nero a Ponte militare di Cevoli",
+    "km": 3.7,
+    "cl": "III-IV(IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3258",
+     "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene",
+     "km": 8.7,
+     "sc": 0.36
+    }
+   ]
+  },
+  {
+   "id": "lima-t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero",
+   "r": "Lima",
+   "s": "T3 Strette di Cocciglia (Diga di Giardinetto - Ponte Nero)",
+   "row": 364,
+   "km": 1.5,
+   "conf": "media",
+   "sc": 0.48,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3257",
+   "p": {
+    "name": "Media de Ponte Nero a Ponte militare di Cevoli",
+    "km": 3.7,
+    "cl": "III-IV(IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lima/parcours:3258",
+     "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene",
+     "km": 8.7,
+     "sc": 0.26
+    }
+   ]
+  },
+  {
+   "id": "lumi-i-shales-t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder",
+   "r": "Lumi i Shales",
+   "s": "T1 + T2 más vuelta en ferry y bus a Teth via Skhroder",
+   "row": 325,
+   "km": 22.2,
+   "conf": "media",
+   "sc": 0.41,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lumi_i_shales/parcours:3210",
+   "p": {
+    "name": "De Nderlysaj a Ura e Re",
+    "km": 14,
+    "cl": "III-IV (X) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lumi_i_shales/parcours:3211",
+     "name": "De Nderlysaj a Ura e Re",
+     "km": 9.1,
+     "sc": 0.35
+    }
+   ]
+  },
+  {
+   "id": "mijares-caos-de-la-cola-del-pantano-de-arenoso",
+   "r": "Mijares",
+   "s": "Caos de la cola del pantano de Arenoso",
+   "row": 67,
+   "km": 3,
+   "conf": "media",
+   "sc": 0.36,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+   "p": {
+    "name": "De Monzona a Campos de Arenoso",
+    "km": 7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+     "name": "Estrechos de Montanejos",
+     "km": 1.6,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "mijares-clasico-el-chorro-estrecho-chillapajaros-2",
+   "r": "Mijares",
+   "s": "Clásico- El chorro - Estrecho Chillapajaros",
+   "row": 142,
+   "km": 3.5,
+   "conf": "media",
+   "sc": 0.49,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "mijares-clasico-el-chorro-estrecho-chillapajaros-3",
+   "r": "Mijares",
+   "s": "Clásico- El chorro - Estrecho Chillapajaros",
+   "row": 143,
+   "km": 3.5,
+   "conf": "media",
+   "sc": 0.49,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+   "r": "Mijares",
+   "s": "Clásico- El chorro - Estrecho Chillapajaros",
+   "row": 138,
+   "km": 2,
+   "conf": "media",
+   "sc": 0.57,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "mijares-clasico-el-chorro-estrecho-chillapajaroso",
+   "r": "Mijares",
+   "s": "Clásico- El chorro - Estrecho Chillapajaroso",
+   "row": 145,
+   "km": 3.5,
+   "conf": "media",
+   "sc": 0.49,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "mijares-escalada-y-excursiones-por-el-mijares-montanejos",
+   "r": "Mijares",
+   "s": "Escalada y excursiones por el Mijares. Montanejos",
+   "row": 132,
+   "km": 5.1,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.43
+    }
+   ]
+  },
+  {
+   "id": "moraca-platje-canyon",
+   "r": "Morača",
+   "s": "Platje Canyon",
+   "row": 599,
+   "km": 19.9,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/moraca/parcours:3028",
+   "p": {
+    "name": "upper Moraca canyon",
+    "km": 16,
+    "cl": "IV(5)",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/moraca/parcours:3241",
+     "name": "Middle Moraca",
+     "km": 9.4,
+     "sc": 0.12
+    }
+   ]
+  },
+  {
+   "id": "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+   "r": "Nive/Irrobi",
+   "s": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
+   "row": 148,
+   "km": 13,
+   "conf": "media",
+   "sc": 0.48,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3168",
+   "p": {
+    "name": "Itxassou - Cambo",
+    "km": 5.5,
+    "cl": "2-3",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3169",
+     "name": "Nive Classique - Guibelarte - Itxassou",
+     "km": 4,
+     "sc": 0.45
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:1526",
+     "name": "Ossès-Bidarray",
+     "km": 5,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "nive-irrobi-stade-d-eaux-vives-itxassou",
+   "r": "Nive/Irrobi",
+   "s": "Stade d'Eaux Vives Itxassou",
+   "row": 149,
+   "km": 0.3,
+   "conf": "media",
+   "sc": 0.39,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3168",
+   "p": {
+    "name": "Itxassou - Cambo",
+    "km": 5.5,
+    "cl": "2-3",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3169",
+     "name": "Nive Classique - Guibelarte - Itxassou",
+     "km": 4,
+     "sc": 0.21
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:1526",
+     "name": "Ossès-Bidarray",
+     "km": 5,
+     "sc": 0.01
+    }
+   ]
+  },
+  {
+   "id": "noguera-pallaresa-sort-agost-2024",
+   "r": "Noguera Pallaresa",
+   "s": "Sort Agost 2024",
+   "row": 193,
+   "km": 1,
+   "conf": "media",
+   "sc": 0.44,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
+   "p": {
+    "name": "Rialp-Sort",
+    "km": 4,
+    "cl": "II (3)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:904",
+     "name": "Sort-Gerri",
+     "km": 13,
+     "sc": 0.39
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
+     "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+   "r": "Noguera Ribagorzana",
+   "s": "Congost de Montrebei - Alberg Montfalco",
+   "row": 12,
+   "km": 26,
+   "conf": "media",
+   "sc": 0.36,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera_ribagorzana/parcours:3115",
+   "p": {
+    "name": "Congost de Mont-rebei",
+    "km": 11,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "noguera-ribagorzana-congost-montrebei",
+   "r": "Noguera Ribagorzana",
+   "s": "Congost Montrebei",
+   "row": 74,
+   "km": 27,
+   "conf": "media",
+   "sc": 0.35,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera_ribagorzana/parcours:3115",
+   "p": {
+    "name": "Congost de Mont-rebei",
+    "km": 11,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "soca-t6-kobarid-tolmin",
+   "r": "Soča",
+   "s": "T6 Kobarid - Tolmin",
+   "row": 109,
+   "km": 14,
+   "conf": "media",
+   "sc": 0.43,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1498",
+   "p": {
+    "name": "Après la gorge - Kobarid",
+    "km": 3,
+    "cl": "III (3+)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
+     "name": "Parking entre Žaga et Srpenica - Trnovo",
+     "km": 4,
+     "sc": 0.22
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1522",
+     "name": "la classique de la soca",
+     "km": 7,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "sorgue-t2-de-isle-a-entraigues",
+   "r": "Sorgue",
+   "s": "T2 de Isle a Entraigues",
+   "row": 377,
+   "km": null,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/sorgues_d_entraigues/parcours:2524",
+   "p": {
+    "name": "D'Entraigues à Bédarrides",
+    "km": 6,
+    "cl": null,
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+   "r": "Ubaye",
+   "s": "De la salida de la Gorga de St Paul a Thuiles",
+   "row": 537,
+   "km": 28.4,
+   "conf": "media",
+   "sc": 0.41,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+   "p": {
+    "name": "Gorge de Saint Paul",
+    "km": 4,
+    "cl": "III IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:977",
+     "name": "Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable",
+     "km": null,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t0-gorges-de-st-paul",
+   "r": "Ubaye",
+   "s": "T0 Gorges de St.Paul",
+   "row": 538,
+   "km": null,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+   "p": {
+    "name": "Gorge de Saint Paul",
+    "km": 4,
+    "cl": "III IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:986",
+     "name": "P5 env.",
+     "km": 6,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+   "r": "Ubaye",
+   "s": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
+   "row": 539,
+   "km": null,
+   "conf": "media",
+   "sc": 0.45,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+   "p": {
+    "name": "Gorge de Saint Paul",
+    "km": 4,
+    "cl": "III IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:986",
+     "name": "P5 env.",
+     "km": 6,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+   "r": "Ubaye",
+   "s": "T4 Ubaye Ex-infrans (La Fresquière - Le Martinet)",
+   "row": 542,
+   "km": null,
+   "conf": "media",
+   "sc": 0.57,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:976",
+   "p": {
+    "name": "Ex-infrans du Bas",
+    "km": 4,
+    "cl": "IV-V (5+)",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:974",
+     "name": "Ex-infrans du haut ? km Cl IV (4+) Non Navigable",
+     "km": null,
+     "sc": 0.26
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
+     "name": "Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable",
+     "km": null,
+     "sc": 0.17
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+   "r": "Ubaye",
+   "s": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
+   "row": 544,
+   "km": null,
+   "conf": "media",
+   "sc": 0.57,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:976",
+   "p": {
+    "name": "Ex-infrans du Bas",
+    "km": 4,
+    "cl": "IV-V (5+)",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:974",
+     "name": "Ex-infrans du haut ? km Cl IV (4+) Non Navigable",
+     "km": null,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
+     "name": "Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable",
+     "km": null,
+     "sc": 0.15
+    }
+   ]
+  },
+  {
+   "id": "acheront-aqueronte-springs",
+   "r": "Acheront",
+   "s": "Aqueronte Springs",
+   "row": 176,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/acheron/parcours:2678",
+   "p": {
+    "name": "Canyon Blanc",
+    "km": 12,
+    "cl": "III IV infran Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "ahansal-ahansal-integral",
+   "r": "Ahansal",
+   "s": "Ahansal Integral",
+   "row": 167,
+   "km": 80.4,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1381",
+   "p": {
+    "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+    "km": 15,
+    "cl": "2 - 4 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1389",
+     "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+     "km": 30,
+     "sc": 0.09
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+     "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+     "km": 12,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "ahansal-tiloguite-gorgas",
+   "r": "Ahansal",
+   "s": "Tiloguite- Gorgas",
+   "row": 165,
+   "km": 32,
+   "conf": "baja",
+   "sc": 0.42,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1389",
+   "p": {
+    "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+    "km": 30,
+    "cl": "2 avec pa ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+     "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+     "km": 12,
+     "sc": 0.34
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1381",
+     "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+     "km": 15,
+     "sc": 0.12
+    }
+   ]
+  },
+  {
+   "id": "aude-puicheric-tourozelle",
+   "r": "Aude",
+   "s": "Puichéric - Tourozelle",
+   "row": 15,
+   "km": 9,
+   "conf": "baja",
+   "sc": 0.19,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:853",
+   "p": {
+    "name": "L'entre 2 (Gorges)",
+    "km": 7,
+    "cl": "II-III",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:1787",
+     "name": "Escouloubre-Usson",
+     "km": 6,
+     "sc": 0.17
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:1407",
+     "name": "Zone commerciale carrefour - Campagne sur Aude",
+     "km": 5.5,
+     "sc": 0.15
+    }
+   ]
+  },
+  {
+   "id": "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey",
+   "r": "Aveyron",
+   "s": "Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
+   "row": 38,
+   "km": 16,
+   "conf": "baja",
+   "sc": 0.17,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1/parcours:1700",
+   "p": {
+    "name": "Najac-Laguepie",
+    "km": 11,
+    "cl": "II-III (3+)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1/parcours:1701",
+     "name": "Défilé du saut du loup",
+     "km": 9,
+     "sc": 0.14
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1/parcours:1418",
+     "name": "Monteils / Najac",
+     "km": 8,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "ayasse-pontboset-frontiere",
+   "r": "Ayasse",
+   "s": "Pontboset - Frontiere",
+   "row": 274,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:2382",
+   "p": {
+    "name": "Trambesere - La Chataigne",
+    "km": 1,
+    "cl": "IV / V Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:1298",
+     "name": "Trambesere - Pont Boset",
+     "km": 1,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ayasse/parcours:1299",
+     "name": "Gorges de Hone",
+     "km": 1.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "bachelard-t1-bajo-bachelard",
+   "r": "Bachelard",
+   "s": "T1 Bajo Bachelard",
+   "row": 545,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/bachelard/parcours:985",
+   "p": {
+    "name": "P2 env.",
+    "km": 5,
+    "cl": "IV-III",
+    "e": "E2"
+   },
+   "alt": []
+  },
+  {
+   "id": "cabriel-aldea-de-los-carceles-al-parking-del-tete",
+   "r": "Cabriel",
+   "s": "Aldea de los carceles al parking del Tete",
+   "row": 137,
+   "km": 30,
+   "conf": "baja",
+   "sc": 0.3,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cabriel-2/parcours:3234",
+   "p": {
+    "name": "Gorges du Cabriel du barrage de Contreras au pont de Vadocanas",
+    "km": 18,
+    "cl": "II+ - III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "cinca-congost-entremon",
+   "r": "Cinca",
+   "s": "Congost Entremon",
+   "row": 34,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+   "p": {
+    "name": "P2",
+    "km": 5,
+    "cl": "III-IV (par bon ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.2
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+     "name": "P5",
+     "km": 14,
+     "sc": 0.09
+    }
+   ]
+  },
+  {
+   "id": "cinca-descenso-del-cinca",
+   "r": "Cinca",
+   "s": "Descenso del Cinca",
+   "row": 11,
+   "km": 19,
+   "conf": "baja",
+   "sc": 0.18,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.07
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.05
+    }
+   ]
+  },
+  {
+   "id": "cinca-fraga-aiguabarreig",
+   "r": "Cinca",
+   "s": "Fraga - Aiguabarreig",
+   "row": 79,
+   "km": 27,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.05
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "cinca-osso-de-cinca-a-fraga",
+   "r": "Cinca",
+   "s": "Osso de Cinca a Fraga",
+   "row": 469,
+   "km": 23.2,
+   "conf": "baja",
+   "sc": 0.15,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.05
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "cinca-t0-de-hospital-a-ainsa",
+   "r": "Cinca",
+   "s": "T0 De Hospital a Ainsa",
+   "row": 805,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+   "p": {
+    "name": "P1",
+    "km": 4,
+    "cl": "IV",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+     "name": "P5",
+     "km": 14,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "cinca-t1-puente-de-las-pilas-a-monzon",
+   "r": "Cinca",
+   "s": "T1 Puente de las Pilas a Monzón",
+   "row": 466,
+   "km": 20.7,
+   "conf": "baja",
+   "sc": 0.17,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.06
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.05
+    }
+   ]
+  },
+  {
+   "id": "cinca-t2-de-monzon-a-albalate",
+   "r": "Cinca",
+   "s": "T2 De Monzón a Albalate",
+   "row": 467,
+   "km": 27.2,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.05
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "cinca-t3-albalate-a-fraga",
+   "r": "Cinca",
+   "s": "T3 Albalate a Fraga",
+   "row": 468,
+   "km": 33.5,
+   "conf": "baja",
+   "sc": 0.1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
+   "p": {
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.04
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1592",
+     "name": "P1",
+     "km": 4,
+     "sc": 0.03
+    }
+   ]
+  },
+  {
+   "id": "dora-baltea-t7-leverogne-chavonne-clase-iii-iv-iv",
+   "r": "Dora Baltea",
+   "s": "T7 Leverogne - Chavonne. Clase III-IV (IV)",
+   "row": 281,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:946",
+   "p": {
+    "name": "P1",
+    "km": 5,
+    "cl": "V avec niveau ba ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:947",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:948",
+     "name": "P3",
+     "km": 4,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "dordogne-packraft-en-rio-dordogne-en-francia",
+   "r": "Dordogne",
+   "s": "Packraft en río Dordogne en Francia",
+   "row": 39,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.02,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/dordogne/parcours:1596",
+   "p": {
+    "name": "Gorges d'Avèze",
+    "km": 10,
+    "cl": "3(4)",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "doubs-presa-grobois-a-saint-hippolyte",
+   "r": "Doubs",
+   "s": "Presa Grobois a Saint- Hippolyte",
+   "row": 52,
+   "km": 13,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:2418",
+   "p": {
+    "name": "Descente de Pontarlier",
+    "km": 4,
+    "cl": "II-III(3+);E1; 4 ...",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:1441",
+     "name": "Parcours du Refrain 53m de dé ... Cl IV (4+) E1 En Alerte",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:2419",
+     "name": "Défilé d'Entreroche",
+     "km": 3.1,
+     "sc": 0.06
+    }
+   ]
+  },
+  {
+   "id": "doubs-soubey-camping-tariche",
+   "r": "Doubs",
+   "s": "Soubey- Camping Tariche",
+   "row": 53,
+   "km": 18,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:1441",
+   "p": {
+    "name": "Parcours du Refrain 53m de dé ... Cl IV (4+) E1 En Alerte",
+    "km": null,
+    "cl": "IV (4+)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:2418",
+     "name": "Descente de Pontarlier",
+     "km": 4,
+     "sc": 0.06
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/doubs/parcours:2419",
+     "name": "Défilé d'Entreroche",
+     "km": 3.1,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
+   "r": "Drac",
+   "s": "Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac",
+   "row": 260,
+   "km": 14.4,
+   "conf": "baja",
+   "sc": 0.16,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/drac/parcours:871",
+   "p": {
+    "name": "P2",
+    "km": 9.5,
+    "cl": "II-III",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drac/parcours:872",
+     "name": "P3",
+     "km": 5,
+     "sc": 0.09
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drac/parcours:2911",
+     "name": "pont blanc-plan deau",
+     "km": 3.5,
+     "sc": 0.06
+    }
+   ]
+  },
+  {
+   "id": "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii",
+   "r": "Drôme",
+   "s": "T0 Drôme. Luc en Diois - Pont de Quart. Clase II-III",
+   "row": 532,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2187",
+   "p": {
+    "name": "Boulodrome - Pontaix",
+    "km": 12,
+    "cl": "II (III) - E ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+     "name": "Pontaix - Saillans",
+     "km": 12,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "drome-t1-drome-pont-de-quart-die-ii-iii",
+   "r": "Drôme",
+   "s": "T1 Drôme Pont de Quart - Die II (III)",
+   "row": 533,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2187",
+   "p": {
+    "name": "Boulodrome - Pontaix",
+    "km": 12,
+    "cl": "II (III) - E ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/drome/parcours:2188",
+     "name": "Pontaix - Saillans",
+     "km": 12,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-slalom-l-argentiere-la-bessee",
+   "r": "Durance",
+   "s": "Slalom L'Argentière la Bessée",
+   "row": 562,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+   "p": {
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890",
+     "name": "P3",
+     "km": 7,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-t11-la-saulce-monetier-allemont",
+   "r": "Durance",
+   "s": "T11 La Saulce - Monetier Allemont",
+   "row": 570,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+   "p": {
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890",
+     "name": "P3",
+     "km": 7,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-t12-monetier-allemont-sisteron",
+   "r": "Durance",
+   "s": "T12 Monetier Allemont - Sisteron",
+   "row": 571,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+   "p": {
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890",
+     "name": "P3",
+     "km": 7,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-t8-saint-clement-le-rabioux",
+   "r": "Durance",
+   "s": "T8 Saint Clément - Le Rabioux",
+   "row": 567,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+   "p": {
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890",
+     "name": "P3",
+     "km": 7,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "durance-t9-le-rabioux-embrun",
+   "r": "Durance",
+   "s": "T9 Le Rabioux - Embrun",
+   "row": 568,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384",
+   "p": {
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
+     "name": "P2",
+     "km": 3.5,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:890",
+     "name": "P3",
+     "km": 7,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "esera-campo-silla-3",
+   "r": "Ésera",
+   "s": "Campo-Silla",
+   "row": 654,
+   "km": 7,
+   "conf": "baja",
+   "sc": 0.19,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+   "p": {
+    "name": "Congost de Ventamillo env.",
+    "km": 9,
+    "cl": "IV-V (1 infran d ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.19
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+     "name": "Les Pyramides env.",
+     "km": 13,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "esera-despues-piramides-perrarua",
+   "r": "Ésera",
+   "s": "Despues Piramides - Perrarua",
+   "row": 36,
+   "km": 20,
+   "conf": "baja",
+   "sc": 0.16,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+   "p": {
+    "name": "Les Pyramides env.",
+    "km": 13,
+    "cl": "III (4)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+     "name": "Congost de Ventamillo env.",
+     "km": 9,
+     "sc": 0.11
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "esera-integral-de-campo-a-perarrua-2",
+   "r": "Ésera",
+   "s": "Integral de Campo a Perarrua",
+   "row": 329,
+   "km": 23,
+   "conf": "baja",
+   "sc": 0.14,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+   "p": {
+    "name": "Les Pyramides env.",
+    "km": 13,
+    "cl": "III (4)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+     "name": "Congost de Ventamillo env.",
+     "km": 9,
+     "sc": 0.1
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "esera-integral-de-campo-a-perarrua-3",
+   "r": "Ésera",
+   "s": "Integral de Campo a Perarrua",
+   "row": 333,
+   "km": 23,
+   "conf": "baja",
+   "sc": 0.14,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+   "p": {
+    "name": "Les Pyramides env.",
+    "km": 13,
+    "cl": "III (4)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+     "name": "Congost de Ventamillo env.",
+     "km": 9,
+     "sc": 0.1
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "esera-integral-de-campo-a-perarrua",
+   "r": "Ésera",
+   "s": "Integral de Campo a Perarrua",
+   "row": 328,
+   "km": 23,
+   "conf": "baja",
+   "sc": 0.14,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:883",
+   "p": {
+    "name": "Les Pyramides env.",
+    "km": 13,
+    "cl": "III (4)",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
+     "name": "Congost de Ventamillo env.",
+     "km": 9,
+     "sc": 0.1
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
+     "name": "Basses gorges de Seira env.",
+     "km": 9,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "esla-classic-comercial-eslalom",
+   "r": "Esla",
+   "s": "Classic/Comercial. Eslálom",
+   "row": 483,
+   "km": 6,
+   "conf": "baja",
+   "sc": 0.12,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esla/parcours:3250",
+   "p": {
+    "name": "Tronçon commercial",
+    "km": 12.8,
+    "cl": "II(III) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "esla-t1-de-cremenes-a-sabero-2",
+   "r": "Esla",
+   "s": "T1 de Crémenes a Sabero",
+   "row": 629,
+   "km": 12.8,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/esla/parcours:3250",
+   "p": {
+    "name": "Tronçon commercial",
+    "km": 12.8,
+    "cl": "II(III) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "etive-t1-upper",
+   "r": "Etive",
+   "s": "T1 Upper",
+   "row": 689,
+   "km": 5.5,
+   "conf": "baja",
+   "sc": 0.14,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2039",
+   "p": {
+    "name": "etive",
+    "km": 3,
+    "cl": "4 4sup Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2040",
+     "name": "dalness",
+     "km": 0.5,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+   "r": "Fontaulière + Ardèche",
+   "s": "Presa La Fontolière a Ardeche Chateau Ventadour",
+   "row": 62,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.21,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/fontauliere/parcours:1438",
+   "p": {
+    "name": "Moyenne Fontaulière",
+    "km": 6,
+    "cl": "IV (selon 700 ri ...",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/fontauliere/parcours:1182",
+     "name": "P3",
+     "km": 3,
+     "sc": 0.15
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/fontauliere/parcours:1437",
+     "name": "Haute Fontaulière",
+     "km": 2.5,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "gallego-murillo-puente-santa-eulalia-gallego",
+   "r": "Gállego",
+   "s": "Murillo - Puente Santa Eulalia Gallego",
+   "row": 33,
+   "km": 19,
+   "conf": "baja",
+   "sc": 0.09,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego/parcours:1231",
+   "p": {
+    "name": "Parcours Classique",
+    "km": 7,
+    "cl": "II III (4) /",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac",
+   "r": "Hérault",
+   "s": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
+   "row": 139,
+   "km": 30,
+   "conf": "baja",
+   "sc": 0.17,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082",
+   "p": {
+    "name": "Canyon du Diable (ou de Saint-Guilhem-le-Désert)",
+    "km": 5,
+    "cl": "III-IV",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1946",
+     "name": "Haut Hérault",
+     "km": 9,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1944",
+     "name": "Gorges de l'Hérault (Classique)",
+     "km": 9,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "isere-campo-slalom-bourg-de-sant-maurice",
+   "r": "Isère",
+   "s": "Campo Slalom Bourg de Sant Maurice",
+   "row": 57,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.06,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:3252",
+   "p": {
+    "name": "Isère",
+    "km": 4.1,
+    "cl": "II - IV Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:910",
+     "name": "Bellentre-Aime",
+     "km": 5,
+     "sc": 0.05
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/isere/parcours:945",
+     "name": "Aime Centron",
+     "km": 7,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "kitkajoki-t4-kaila-camping-juuma",
+   "r": "Kitkajoki",
+   "s": "T4 Kaïla - camping Juuma",
+   "row": 298,
+   "km": 15,
+   "conf": "baja",
+   "sc": 0.32,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3196",
+   "p": {
+    "name": "Kitkajoki Partie inférieure de Juuma à la Russie",
+    "km": 22,
+    "cl": "II-IV(X) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3194",
+     "name": "Kitkajoki supérieure",
+     "km": 14.7,
+     "sc": 0.25
+    }
+   ]
+  },
+  {
+   "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
+   "r": "Kitkajoki",
+   "s": "T4 Kaïla - Harjakoski rapids to Base camp Oulanka Beach",
+   "row": 121,
+   "km": 15,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3194",
+   "p": {
+    "name": "Kitkajoki supérieure",
+    "km": 14.7,
+    "cl": "I-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3196",
+     "name": "Kitkajoki Partie inférieure de Juuma à la Russie",
+     "km": 22,
+     "sc": 0.17
+    }
+   ]
+  },
+  {
+   "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana-2",
+   "r": "Kitkajoki",
+   "s": "T5 Juuma - Myllykoski Rapids - Refugio Pahkana",
+   "row": 301,
+   "km": 12,
+   "conf": "baja",
+   "sc": 0.29,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3196",
+   "p": {
+    "name": "Kitkajoki Partie inférieure de Juuma à la Russie",
+    "km": 22,
+    "cl": "II-IV(X) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3194",
+     "name": "Kitkajoki supérieure",
+     "km": 14.7,
+     "sc": 0.2
+    }
+   ]
+  },
+  {
+   "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
+   "r": "Kitkajoki",
+   "s": "T5 Juuma - Myllykoski Rapids - Refugio Pahkana",
+   "row": 122,
+   "km": 25,
+   "conf": "baja",
+   "sc": 0.37,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3196",
+   "p": {
+    "name": "Kitkajoki Partie inférieure de Juuma à la Russie",
+    "km": 22,
+    "cl": "II-IV(X) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/kitkajoki/parcours:3194",
+     "name": "Kitkajoki supérieure",
+     "km": 14.7,
+     "sc": 0.15
+    }
+   ]
+  },
+  {
+   "id": "llobregat-t2-sector-pont-de-pedret",
+   "r": "Llobregat",
+   "s": "T2 Sector Pont de Pedret",
+   "row": 511,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/llobregat/parcours:2823",
+   "p": {
+    "name": "Classico (Bergueda)",
+    "km": 5,
+    "cl": "III-IV",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "lot-t1-de-st-laurent-a-st-genies",
+   "r": "Lot",
+   "s": "T1 de St Laurent a St Genies",
+   "row": 621,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/lot-2/parcours:2450",
+   "p": {
+    "name": "Goli sup",
+    "km": 5,
+    "cl": "III - IV",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lot-2/parcours:2451",
+     "name": "Goli bas",
+     "km": 8,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/lot-2/parcours:2452",
+     "name": "Entraygues - Le port",
+     "km": 10,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "machakhela-t1-upper",
+   "r": "Machakhela",
+   "s": "T1 Upper",
+   "row": 744,
+   "km": 3.5,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/machakhlistskali/parcours:2800",
+   "p": {
+    "name": "Kokoleti",
+    "km": 7,
+    "cl": "IV (4+) III",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "machakhela-t2-middle",
+   "r": "Machakhela",
+   "s": "T2 Middle",
+   "row": 745,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.18,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/machakhlistskali/parcours:2800",
+   "p": {
+    "name": "Kokoleti",
+    "km": 7,
+    "cl": "IV (4+) III",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "machakhela-t3-lower",
+   "r": "Machakhela",
+   "s": "T3 Lower",
+   "row": 746,
+   "km": 7,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/machakhlistskali/parcours:2800",
+   "p": {
+    "name": "Kokoleti",
+    "km": 7,
+    "cl": "IV (4+) III",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "melloul-puente-de-hierro-catedral",
+   "r": "Melloul",
+   "s": "Puente de Hierro- Catedral",
+   "row": 161,
+   "km": 7,
+   "conf": "baja",
+   "sc": 0.22,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul/parcours:1393",
+   "p": {
+    "name": "1er pont routier -> confluence avec l'Ahansal",
+    "km": 8,
+    "cl": "2 -3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul/parcours:1464",
+     "name": "partie haute Cl II à IV(4+) Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "melloul-puente-hierro-ahansal-dunachale-tilouguite",
+   "r": "Melloul",
+   "s": "Puente HIerro- Ahansal | Dunachale - Tilouguite",
+   "row": 164,
+   "km": 15,
+   "conf": "baja",
+   "sc": 0.26,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul/parcours:1393",
+   "p": {
+    "name": "1er pont routier -> confluence avec l'Ahansal",
+    "km": 8,
+    "cl": "2 -3 Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul/parcours:1464",
+     "name": "partie haute Cl II à IV(4+) Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mijares-embalse-del-sitchar",
+   "r": "Mijares",
+   "s": "Embalse del Sitchar",
+   "row": 380,
+   "km": 3.72,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+   "p": {
+    "name": "De Monzona a Campos de Arenoso",
+    "km": 7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+     "name": "Estrechos de Montanejos",
+     "km": 1.6,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "mijares-invernalia-2",
+   "r": "Mijares",
+   "s": "Invernalia",
+   "row": 141,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.16,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mijares-invernalia",
+   "r": "Mijares",
+   "s": "Invernalia",
+   "row": 68,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.16,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mijares-packraft-en-el-rio-mijares-tramo-clasico-2",
+   "r": "Mijares",
+   "s": "Packraft en el río Mijares. Tramo clásico",
+   "row": 464,
+   "km": 2,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "mijares-packraft-en-el-rio-mijares-tramo-clasico-3",
+   "r": "Mijares",
+   "s": "Packraft en el río Mijares. Tramo clásico",
+   "row": 465,
+   "km": 2,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "mijares-packraft-en-el-rio-mijares-tramo-clasico",
+   "r": "Mijares",
+   "s": "Packraft en el río Mijares. Tramo clásico",
+   "row": 463,
+   "km": 2,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.07
+    }
+   ]
+  },
+  {
+   "id": "mijares-tramo-despues-embalse-sitjar",
+   "r": "Mijares",
+   "s": "Tramo despues embalse Sitjar",
+   "row": 663,
+   "km": 3,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3163",
+   "p": {
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/mijares-2/parcours:3127",
+     "name": "De Monzona a Campos de Arenoso",
+     "km": 7,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "moraca-lower",
+   "r": "Morača",
+   "s": "Lower",
+   "row": 600,
+   "km": 12.3,
+   "conf": "baja",
+   "sc": 0.19,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/moraca/parcours:3028",
+   "p": {
+    "name": "upper Moraca canyon",
+    "km": 16,
+    "cl": "IV(5)",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/moraca/parcours:3241",
+     "name": "Middle Moraca",
+     "km": 9.4,
+     "sc": 0.19
+    }
+   ]
+  },
+  {
+   "id": "neretva-t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal",
+   "r": "Neretva",
+   "s": "T3 de Mostar a Žitomislići pasando por el Bunski Canal",
+   "row": 353,
+   "km": 20,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/neretva/parcours:2651",
+   "p": {
+    "name": "Gorges de la Neretva",
+    "km": 25,
+    "cl": "II et 5 passages ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+   "r": "Nive/Irrobi",
+   "s": "St-Jean-Pied-de-Port a puente de Noblia",
+   "row": 147,
+   "km": 15,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3169",
+   "p": {
+    "name": "Nive Classique - Guibelarte - Itxassou",
+    "km": 4,
+    "cl": "2-3",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:3168",
+     "name": "Itxassou - Cambo",
+     "km": 5.5,
+     "sc": 0.09
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive/parcours:1526",
+     "name": "Ossès-Bidarray",
+     "km": 5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles",
+   "r": "Noguera Ribagorzana",
+   "s": "T1 Sopeira a Panta de Cañelles",
+   "row": 397,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/noguera_ribagorzana/parcours:3115",
+   "p": {
+    "name": "Congost de Mont-rebei",
+    "km": 11,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
+   "r": "Saalach",
+   "s": "Integral con porteo de la Devil's Gorge. De Euring a Schneizlreuth",
+   "row": 304,
+   "km": 38,
+   "conf": "baja",
+   "sc": 0.02,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/saalach/parcours:1878",
+   "p": {
+    "name": "Teufelsschlucht",
+    "km": 3,
+    "cl": "IV(5) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "sava-bohinjka-lago-bohinj-a-presa",
+   "r": "Sava Bohinjka",
+   "s": "Lago Bohinj a presa",
+   "row": 307,
+   "km": 18.7,
+   "conf": "baja",
+   "sc": 0.05,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/sava_bohinjka/parcours:2568",
+   "p": {
+    "name": "Section moyenne",
+    "km": 4,
+    "cl": "III - IV",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "sava-bohinjka-presa-a-bohinjka-bela",
+   "r": "Sava Bohinjka",
+   "s": "Presa a Bohinjka Bela",
+   "row": 308,
+   "km": 4.4,
+   "conf": "baja",
+   "sc": 0.23,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/sava_bohinjka/parcours:2568",
+   "p": {
+    "name": "Section moyenne",
+    "km": 4,
+    "cl": "III - IV",
+    "e": "E1"
+   },
+   "alt": []
+  },
+  {
+   "id": "segre-aiguabarreig-cinca-segre-a-mequinensa",
+   "r": "Segre",
+   "s": "Aiguabarreig Cinca-Segre a Mequinensa",
+   "row": 78,
+   "km": 8,
+   "conf": "baja",
+   "sc": 0.21,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.17
+    }
+   ]
+  },
+  {
+   "id": "segre-camp-eslalom-seu-urgell",
+   "r": "Segre",
+   "s": "Camp Eslalom Seu Urgell",
+   "row": 401,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "segre-congost-de-camarasa",
+   "r": "Segre",
+   "s": "Congost de camarasa",
+   "row": 258,
+   "km": 4.2,
+   "conf": "baja",
+   "sc": 0.11,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.09
+    }
+   ]
+  },
+  {
+   "id": "segre-congostmu-rapids-fins-panta-camarassa",
+   "r": "Segre",
+   "s": "CongostMu + ràpids fins Panta Camarassa",
+   "row": 32,
+   "km": 25,
+   "conf": "baja",
+   "sc": 0.12,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "segre-cua-panta-camarassa",
+   "r": "Segre",
+   "s": "Cua Panta Camarassa",
+   "row": 83,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.13,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+   "r": "Segre",
+   "s": "D'Artesa de Segre a Camarasa pasant pels congosts del Mu i de Camarasa",
+   "row": 255,
+   "km": 18.7,
+   "conf": "baja",
+   "sc": 0.16,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.13
+    }
+   ]
+  },
+  {
+   "id": "segre-eslalom-ponts",
+   "r": "Segre",
+   "s": "Eslálom Ponts",
+   "row": 50,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.03,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "segre-eslalon-de-ponts-2",
+   "r": "Segre",
+   "s": "Eslalon de Ponts",
+   "row": 257,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.03,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "segre-eslalon-de-ponts",
+   "r": "Segre",
+   "s": "Eslalon de Ponts",
+   "row": 256,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.03,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "segre-slalom-ponts-2",
+   "r": "Segre",
+   "s": "Slalom Ponts",
+   "row": 81,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.03,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "segre-slalom-ponts",
+   "r": "Segre",
+   "s": "Slalom Ponts",
+   "row": 31,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.03,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+   "p": {
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+     "name": "Isovol-Martinet",
+     "km": 12,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "segre-tramo-final-segre-hasta-aiguabarreig-2",
+   "r": "Segre",
+   "s": "Tramo final Segre hasta aiguabarreig",
+   "row": 799,
+   "km": 20,
+   "conf": "baja",
+   "sc": 0.15,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.12
+    }
+   ]
+  },
+  {
+   "id": "segre-tramo-final-segre-hasta-aiguabarreig",
+   "r": "Segre",
+   "s": "Tramo final Segre hasta aiguabarreig",
+   "row": 26,
+   "km": 42,
+   "conf": "baja",
+   "sc": 0.07,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.06
+    }
+   ]
+  },
+  {
+   "id": "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+   "r": "Segre",
+   "s": "TX Congost de Tres Ponts de Adrall a Panta Oliana",
+   "row": 403,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "segre-tx-prop-seu-urgell",
+   "r": "Segre",
+   "s": "TX prop Seu Urgell",
+   "row": 402,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
+   "p": {
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067",
+     "name": "Martinet - Arséguel",
+     "km": 9.5,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "soca-t5-otona-section-otona-puente-napoleon",
+   "r": "Soča",
+   "s": "T5 Otona Section - Otona - Puente napoleon",
+   "row": 106,
+   "km": 5,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
+   "p": {
+    "name": "Parking entre Žaga et Srpenica - Trnovo",
+    "km": 4,
+    "cl": "II puis III (3+) ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1522",
+     "name": "la classique de la soca",
+     "km": 7,
+     "sc": 0.18
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1523",
+     "name": "P7",
+     "km": 7,
+     "sc": 0.18
+    }
+   ]
+  },
+  {
+   "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
+   "r": "Tara",
+   "s": "T1. Desde el fin de la senda del camping hasta la caseta de venta de tickets del Parque Nacional.",
+   "row": 189,
+   "km": 20,
+   "conf": "baja",
+   "sc": 0.23,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2641",
+   "p": {
+    "name": "Haute Tara",
+    "km": 22,
+    "cl": "II puis III à I ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2643",
+     "name": "Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2642",
+     "name": "Gorges de la Tara",
+     "km": 65,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
+   "r": "Tara",
+   "s": "T2. Desde la caseta de venta de tickets del Parque Nacional hasta el fin de Parque Nacional de Durmitor.",
+   "row": 190,
+   "km": 36,
+   "conf": "baja",
+   "sc": 0.15,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2641",
+   "p": {
+    "name": "Haute Tara",
+    "km": 22,
+    "cl": "II puis III à I ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2642",
+     "name": "Gorges de la Tara",
+     "km": 65,
+     "sc": 0.14
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2643",
+     "name": "Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
+   "r": "Tara",
+   "s": "T3. Desde el punto de final del Parque Nacional hasta el puente de la frontera de Bosnia con Montenegro.",
+   "row": 191,
+   "km": 30,
+   "conf": "baja",
+   "sc": 0.18,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2641",
+   "p": {
+    "name": "Haute Tara",
+    "km": 22,
+    "cl": "II puis III à I ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2642",
+     "name": "Gorges de la Tara",
+     "km": 65,
+     "sc": 0.12
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tara/parcours:2643",
+     "name": "Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ter-bescano-girona",
+   "r": "Ter",
+   "s": "Bescano-Girona",
+   "row": 44,
+   "km": 8,
+   "conf": "baja",
+   "sc": 0.22,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2341",
+   "p": {
+    "name": "KAB section (Salt Kayak Festival)",
+    "km": 7,
+    "cl": "III-IV (V)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2338",
+     "name": "P6 Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2342",
+     "name": "La Pilastra",
+     "km": 0.35,
+     "sc": 0.01
+    }
+   ]
+  },
+  {
+   "id": "ter-kab-sprint-giant-slalom",
+   "r": "Ter",
+   "s": "KAB Sprint + Giant Slalom",
+   "row": 693,
+   "km": 8.6,
+   "conf": "baja",
+   "sc": 0.35,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2341",
+   "p": {
+    "name": "KAB section (Salt Kayak Festival)",
+    "km": 7,
+    "cl": "III-IV (V)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2338",
+     "name": "P6 Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2342",
+     "name": "La Pilastra",
+     "km": 0.35,
+     "sc": 0.01
+    }
+   ]
+  },
+  {
+   "id": "ter-tx-de-ripoll-a-montesquiu",
+   "r": "Ter",
+   "s": "TX de Ripoll a Montesquiu",
+   "row": 406,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.08,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2341",
+   "p": {
+    "name": "KAB section (Salt Kayak Festival)",
+    "km": 7,
+    "cl": "III-IV (V)",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2338",
+     "name": "P6 Cl ? Pas de référence de niveau",
+     "km": null,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ter/parcours:2342",
+     "name": "La Pilastra",
+     "km": 0.35,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "tormes-alto-tormes-2",
+   "r": "Tormes",
+   "s": "Alto Tormes",
+   "row": 252,
+   "km": 14.2,
+   "conf": "baja",
+   "sc": 0.42,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tormes/parcours:3173",
+   "p": {
+    "name": "Classique de Navalperal de Tormes a Bohoyo",
+    "km": 15,
+    "cl": "III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "tormes-alto-tormes",
+   "r": "Tormes",
+   "s": "Alto Tormes",
+   "row": 245,
+   "km": 14.2,
+   "conf": "baja",
+   "sc": 0.42,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tormes/parcours:3173",
+   "p": {
+    "name": "Classique de Navalperal de Tormes a Bohoyo",
+    "km": 15,
+    "cl": "III Pas de référence de niveau",
+    "e": null
+   },
+   "alt": []
+  },
+  {
+   "id": "tryweryn-national-whitewater-center-slalom",
+   "r": "Tryweryn",
+   "s": "National Whitewater Center Slalom",
+   "row": 48,
+   "km": 2,
+   "conf": "baja",
+   "sc": 0.38,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/tryweryn/parcours:3122",
+   "p": {
+    "name": "Centre national d'eaux vives",
+    "km": 1.5,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/tryweryn/parcours:3124",
+     "name": "Lower Tryweryn",
+     "km": 6.6,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t2-ubaye-jausiers-les-thuiles",
+   "r": "Ubaye",
+   "s": "T2 Ubaye Jausiers - Les Thuiles",
+   "row": 540,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:977",
+   "p": {
+    "name": "Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable",
+    "km": null,
+    "cl": "III",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+     "name": "Gorge de Saint Paul",
+     "km": 4,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+   "r": "Ubaye",
+   "s": "T3 Ubaye Les Thuiles - La Fresquière",
+   "row": 541,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.23,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:977",
+   "p": {
+    "name": "Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable",
+    "km": null,
+    "cl": "III",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+     "name": "Gorge de Saint Paul",
+     "km": 4,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
+   "r": "Ubaye",
+   "s": "T5 Ubaye Classique (Le Martinet - Le Lauzet)",
+   "row": 543,
+   "km": null,
+   "conf": "baja",
+   "sc": 0.29,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
+   "p": {
+    "name": "Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable",
+    "km": null,
+    "cl": "III-IV",
+    "e": "E1"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:2818",
+     "name": "Gorge de Saint Paul",
+     "km": 4,
+     "sc": 0.08
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:1191",
+     "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+     "km": null,
+     "sc": 0.08
+    }
+   ]
+  },
+  {
+   "id": "verdon-eslalom-vinon-sur-verdon",
+   "r": "Verdon",
+   "s": "Eslalom Vinon-sur-Verdon",
+   "row": 174,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.23,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1375",
+   "p": {
+    "name": "Haut Verdon : d'Allos à Colmars Environ 10 ... Cl III, IV(5) ND",
+    "km": null,
+    "cl": "III",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1450",
+     "name": "Le P'tit Canyon",
+     "km": 4,
+     "sc": 0.06
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1449",
+     "name": "P2",
+     "km": 15,
+     "sc": 0.02
+    }
+   ]
+  },
+  {
+   "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
+   "r": "Verdon",
+   "s": "Precañón + Cañón del Verdón hasta Estelliere",
+   "row": 535,
+   "km": 14.4,
+   "conf": "baja",
+   "sc": 0.24,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1449",
+   "p": {
+    "name": "P2",
+    "km": 15,
+    "cl": "II+ en majorité ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1375",
+     "name": "Haut Verdon : d'Allos à Colmars Environ 10 ... Cl III, IV(5) ND",
+     "km": null,
+     "sc": 0.16
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:907",
+     "name": "Canyon",
+     "km": 25,
+     "sc": 0.14
+    }
+   ]
+  },
+  {
+   "id": "vezere-montignac-chateau-de-belcayre",
+   "r": "Vézère",
+   "s": "Montignac- Chateau de Belcayre",
+   "row": 40,
+   "km": 18,
+   "conf": "baja",
+   "sc": 0.24,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/vezere-correzienne/parcours:859",
+   "p": {
+    "name": "La Basse - Vézère",
+    "km": 19,
+    "cl": "I-II (3: bassin ... Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vezere-correzienne/parcours:851",
+     "name": "La Haute-Vézère",
+     "km": 14,
+     "sc": 0.19
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vezere-correzienne/parcours:858",
+     "name": "Les gorges de la Moyenne-Vézère (Vigeois - Estivau",
+     "km": 12,
+     "sc": 0.17
+    }
+   ]
+  },
+  {
+   "id": "vienne-aix-survienne-saint-victurnien",
+   "r": "Vienne",
+   "s": "Aix-SurVienne - Saint Victurnien",
+   "row": 41,
+   "km": 18,
+   "conf": "baja",
+   "sc": 0.25,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1924",
+   "p": {
+    "name": "La Gare - Beaufort",
+    "km": 18,
+    "cl": "II(3) Pas de référence de niveau",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1922",
+     "name": "Pont de Rempnat - Nedde",
+     "km": 15,
+     "sc": 0.21
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1923",
+     "name": "Eymoutiers - La Gare",
+     "km": 13,
+     "sc": 0.18
+    }
+   ]
+  },
+  {
+   "id": "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club",
+   "r": "Vienne",
+   "s": "Saint Victurnien Campo Eslalom CKC Canoë Kayak Club",
+   "row": 42,
+   "km": 1,
+   "conf": "baja",
+   "sc": 0.05,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1926",
+   "p": {
+    "name": "Beaufort - Moulin du Got",
+    "km": 4.6,
+    "cl": "II(3)",
+    "e": null
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1925",
+     "name": "Moulin du Got - Les Roches",
+     "km": 5,
+     "sc": 0.05
+    },
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne/parcours:1934",
+     "name": "Le Palais - Limoges",
+     "km": 5,
+     "sc": 0.05
+    }
+   ]
+  },
+  {
+   "id": "vjosa-blue-eye-section-kelcire",
+   "r": "Vjosa",
+   "s": "Blue Eye Section Këlcïre",
+   "row": 183,
+   "km": 33,
+   "conf": "baja",
+   "sc": 0.23,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet",
+   "r": "Vjosa",
+   "s": "T1 Frontera Albana hasta campamento antes de Permet",
+   "row": 345,
+   "km": 38.52,
+   "conf": "baja",
+   "sc": 0.19,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.1
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre",
+   "r": "Vjosa",
+   "s": "T2 De Permet al campamento después del cañón de Kelcyre",
+   "row": 346,
+   "km": 26.25,
+   "conf": "baja",
+   "sc": 0.22,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.14
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac",
+   "r": "Vjosa",
+   "s": "T3 Del campamento después del cañón de Kelcyre al campamento en Kalivac",
+   "row": 347,
+   "km": 43,
+   "conf": "baja",
+   "sc": 0.17,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.09
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak",
+   "r": "Vjosa",
+   "s": "T4 Del campamento de Kalivac al campamento de Mesarak",
+   "row": 348,
+   "km": 39.7,
+   "conf": "baja",
+   "sc": 0.19,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.09
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje",
+   "r": "Vjosa",
+   "s": "T5 Campamento de Maserak a campamento cerca del Delta en Dellinje",
+   "row": 349,
+   "km": 35,
+   "conf": "baja",
+   "sc": 0.21,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+   "p": {
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+     "name": "Gorge D'Aoos",
+     "km": 15,
+     "sc": 0.11
+    }
+   ]
+  },
+  {
+   "id": "vjosa-t6-delta-de-vjosa",
+   "r": "Vjosa",
+   "s": "T6 Delta de Vjosa",
+   "row": 350,
+   "km": 17.7,
+   "conf": "baja",
+   "sc": 0.21,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2690",
+   "p": {
+    "name": "Gorge D'Aoos",
+    "km": 15,
+    "cl": "III IV V",
+    "e": "E3"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/aoos/parcours:2687",
+     "name": "Wild Aoos",
+     "km": 30,
+     "sc": 0.15
+    }
+   ]
+  },
+  {
+   "id": "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
+   "r": "Voidomatis",
+   "s": "Vikos Gorge. Hikerafting en seco. Solo navegable a partir de la tercera spring",
+   "row": 327,
+   "km": 6.3,
+   "conf": "baja",
+   "sc": 0.2,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voidomatis/parcours:2697",
+   "p": {
+    "name": "P1",
+    "km": 5,
+    "cl": "II III IV",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voidomatis/parcours:2698",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.2
+    }
+   ]
+  },
+  {
+   "id": "voidomatis-vikos-gorge",
+   "r": "Voidomatis",
+   "s": "Vikos Gorge",
+   "row": 179,
+   "km": 12,
+   "conf": "baja",
+   "sc": 0.1,
+   "url": "https://www.eauxvives.org/fr/rivieres/voir/voidomatis/parcours:2697",
+   "p": {
+    "name": "P1",
+    "km": 5,
+    "cl": "II III IV",
+    "e": "E2"
+   },
+   "alt": [
+    {
+     "url": "https://www.eauxvives.org/fr/rivieres/voir/voidomatis/parcours:2698",
+     "name": "P2",
+     "km": 5,
+     "sc": 0.1
+    }
+   ]
+  }
+ ],
+ "exposure": {
+  "allier-p1-allier-superieur": {
+   "e": "E1",
+   "cl": "II-III (4+)",
+   "status": "Navigable",
+   "km": 4,
+   "name": "Allier Sup"
+  },
+  "allier-p10-vieille-brioude-auzon": {
+   "e": null,
+   "cl": "I - II",
+   "status": "Navigable",
+   "km": 17,
+   "name": "Vielle-Brioude - Auzon"
+  },
+  "allier-p11-prades-chanteuges": {
+   "e": null,
+   "cl": "I & II (I &a ...",
+   "status": "Navigable",
+   "km": 8,
+   "name": "Prade - Chanteuges"
+  },
+  "allier-p12-chanteuges-langeac": {
+   "e": null,
+   "cl": "I & II",
+   "status": "Navigable",
+   "km": 6,
+   "name": "Chanteuges - Langeac"
+  },
+  "allier-p19-dallet-joze": {
+   "e": null,
+   "cl": "I-II (3) Madelei ...",
+   "status": "Navigable",
+   "km": 15,
+   "name": "Dallet - Joze"
+  },
+  "allier-p2-saint-etienne-du-vigan-joncheres": {
+   "e": null,
+   "cl": "III",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "St Etienne du Vigan - Jonchères"
+  },
+  "allier-p3-joncheres-chapeauroux": {
+   "e": null,
+   "cl": "III-IV (5 ou X)",
+   "status": "Navigable",
+   "km": 11,
+   "name": "Jonchères - Chapeauroux"
+  },
+  "allier-p4-chapeauroux-pont-d-alleyras": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": "Navigable",
+   "km": 16,
+   "name": "Chapeauroux - Alleyras"
+  },
+  "allier-p5-vieil-allier-pont-d-alleyras-monistrol": {
+   "e": null,
+   "cl": "II-III (III si l ...",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Vieil Allier"
+  },
+  "allier-p6-monistrol-prades": {
+   "e": "E1",
+   "cl": "III-IV",
+   "status": "Navigable",
+   "km": 12,
+   "name": "Monistrol - Prades"
+  },
+  "allier-p7-prades-langeac": {
+   "e": null,
+   "cl": "I-II (1-III) - ...",
+   "status": "Navigable",
+   "km": 13.5,
+   "name": "Prades - Langeac"
+  },
+  "allier-p8-langeac-lavoute-chilhac": {
+   "e": "E1",
+   "cl": "I-II",
+   "status": "Navigable",
+   "km": 15.5,
+   "name": "Langeac - Lavoûte-Chilhac"
+  },
+  "allier-p9-lavoute-chilhac-vieille-brioude": {
+   "e": "E1",
+   "cl": "I-II",
+   "status": "Navigable",
+   "km": 18,
+   "name": "Lavoûte-Chilhac - Vieille-Brioude"
+  },
+  "aoos-middle-aoos-de-palioseli-a-konitsa": {
+   "e": "E3",
+   "cl": "III IV V",
+   "status": null,
+   "km": 15,
+   "name": "Gorge D'Aoos"
+  },
+  "aoos-upper-aoos-de-vovousa-a-palioseli": {
+   "e": "E3",
+   "cl": "III IV V",
+   "status": null,
+   "km": 30,
+   "name": "Wild Aoos"
+  },
+  "ara-broto-fiscal": {
+   "e": null,
+   "cl": "III",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Broto - Fiscal environ 14 ... Cl III, 4 Non Navigable"
+  },
+  "ara-paso-de-la-chicane": {
+   "e": null,
+   "cl": "III-IV (5)",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "les Navarret ? km Cl III-IV (5) Non Navigable"
+  },
+  "ara-t0-rampas-de-bujaruelo": {
+   "e": null,
+   "cl": "IV-V (6 - 1X)",
+   "status": "Non Navigable",
+   "km": 3,
+   "name": "Les Dalles"
+  },
+  "ara-t1-los-navarros": {
+   "e": null,
+   "cl": "III-IV (5)",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "les Navarret ? km Cl III-IV (5) Non Navigable"
+  },
+  "ara-t2-broto-a-fiscal": {
+   "e": null,
+   "cl": "III",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Broto - Fiscal environ 14 ... Cl III, 4 Non Navigable"
+  },
+  "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara": {
+   "e": "E2",
+   "cl": "II-III",
+   "status": null,
+   "km": 7,
+   "name": "Gorges de Boltana"
+  },
+  "ara-t3-janovas": {
+   "e": "E2",
+   "cl": "II-III",
+   "status": null,
+   "km": 7,
+   "name": "Gorges de Boltana"
+  },
+  "ara-torla-broto": {
+   "e": null,
+   "cl": "IV (5)",
+   "status": "Non Navigable",
+   "km": 5,
+   "name": "P3"
+  },
+  "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": null,
+   "km": 3,
+   "name": "Parcours supérieur"
+  },
+  "arnego-2-ultimos-tramos-clasico-y-bajo-arnego": {
+   "e": null,
+   "cl": "III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 9.5,
+   "name": "Classique"
+  },
+  "arnego-bajo-arnego": {
+   "e": null,
+   "cl": "III(IV) Pas de référence de niveau",
+   "status": null,
+   "km": 6.1,
+   "name": "Bas Arnego"
+  },
+  "arnego-tramo-clasico": {
+   "e": null,
+   "cl": "III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 9.5,
+   "name": "Classique"
+  },
+  "aude-t4-gorges-de-saint-georges-2": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 3,
+   "name": "Gorges de Saint Georges"
+  },
+  "aude-t4-gorges-de-saint-georges": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 3,
+   "name": "Gorges de Saint Georges"
+  },
+  "aude-t5-l-entre-2-gorges-2": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Navigable",
+   "km": 7,
+   "name": "L'entre 2 (Gorges)"
+  },
+  "aude-t5-l-entre-2-gorges-amb-xiquets": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Navigable",
+   "km": 7,
+   "name": "L'entre 2 (Gorges)"
+  },
+  "aude-t5-l-entre-2-gorges": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Navigable",
+   "km": 7,
+   "name": "L'entre 2 (Gorges)"
+  },
+  "aude-t6-defile-de-pierre-lys-2": {
+   "e": "E1",
+   "cl": "III+ (4+)",
+   "status": "Navigable",
+   "km": 1.5,
+   "name": "Défilé de Pierre Lys"
+  },
+  "aude-t6-defile-de-pierre-lys": {
+   "e": "E1",
+   "cl": "III+ (4+)",
+   "status": "Navigable",
+   "km": 1.5,
+   "name": "Défilé de Pierre Lys"
+  },
+  "bergantes-forcall-frontera-castello-teruel": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 18.78,
+   "name": "Forcall - Azud del Vilar"
+  },
+  "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
+   "e": null,
+   "cl": "II+ - III Pas de référence de niveau",
+   "status": null,
+   "km": 18,
+   "name": "Gorges du Cabriel du barrage de Contreras au pont de Vadocanas"
+  },
+  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
+   "e": null,
+   "cl": "II+ - III Pas de référence de niveau",
+   "status": null,
+   "km": 18,
+   "name": "Gorges du Cabriel du barrage de Contreras au pont de Vadocanas"
+  },
+  "cabriel-t2-y-t3-del-embalse-de-contreras-a-aldea-de-los-carceles": {
+   "e": null,
+   "cl": "II+ - III Pas de référence de niveau",
+   "status": null,
+   "km": 18,
+   "name": "Gorges du Cabriel du barrage de Contreras au pont de Vadocanas"
+  },
+  "cetina-t1-tramo-superior-antes-de-la-presa": {
+   "e": null,
+   "cl": null,
+   "status": null,
+   "km": null,
+   "name": "Upper Cl ? Pas de référence de niveau"
+  },
+  "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis": {
+   "e": null,
+   "cl": "II-II+ (X) Pas de référence de niveau",
+   "status": null,
+   "km": 19,
+   "name": "Cetina lower"
+  },
+  "cinca-congosto-de-las-devotas": {
+   "e": null,
+   "cl": "III-IV (par bon ...",
+   "status": "Non Navigable",
+   "km": 5,
+   "name": "P2"
+  },
+  "cinca-fraga-a-las-pasarelas-del-segre": {
+   "e": null,
+   "cl": "I-II",
+   "status": "Non Navigable",
+   "km": 14,
+   "name": "P5"
+  },
+  "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas": {
+   "e": "E3",
+   "cl": "V (x",
+   "status": "Non Navigable",
+   "km": 3,
+   "name": "Gargantas de Chisten ou les 3 gorges rouges"
+  },
+  "cinqueta-t2-el-clasico": {
+   "e": "E2",
+   "cl": "IV-V (1 X)",
+   "status": null,
+   "km": 4,
+   "name": "Partie classique env"
+  },
+  "cinqueta-t3-las-dos-ultimas-gorgas": {
+   "e": null,
+   "cl": "IV-V (6 ou X)",
+   "status": null,
+   "km": 4,
+   "name": "Partie basse : les 2 dernières gorges env."
+  },
+  "cinqueta-t4-cinqueta-base": {
+   "e": null,
+   "cl": "III+ Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "Basse Cinquetta 4-"
+  },
+  "deza-t4-canon-del-deza-clasico-clase-iv": {
+   "e": null,
+   "cl": "IV (V-) Pas de référence de niveau",
+   "status": null,
+   "km": 3.5,
+   "name": "Canon de Deza Classique de classe IV"
+  },
+  "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v": {
+   "e": null,
+   "cl": "V avec niveau ba ... Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "P1"
+  },
+  "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v": {
+   "e": null,
+   "cl": "III/IV par bas n ... Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "P2"
+  },
+  "dora-baltea-t3-champex-pre-saint-didier-clase-iv": {
+   "e": null,
+   "cl": "IV-IV+ Pas de référence de niveau",
+   "status": null,
+   "km": 4,
+   "name": "P3"
+  },
+  "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
+   "e": null,
+   "cl": "IV avec niveau b ... Pas de référence de niveau",
+   "status": null,
+   "km": 1,
+   "name": "P4"
+  },
+  "dora-baltea-t5-morgex-le-champs-clase-iv": {
+   "e": null,
+   "cl": "III-IV Pas de référence de niveau",
+   "status": null,
+   "km": 6,
+   "name": "Classica"
+  },
+  "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v": {
+   "e": "E3",
+   "cl": "III-IV",
+   "status": null,
+   "km": 6,
+   "name": "Gorge de Montjovet"
+  },
+  "drac-blanc-tramo-clasico": {
+   "e": "E2",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 5,
+   "name": "Bas Drac Blanc (Classique)"
+  },
+  "drac-clasico-mekong-camping-a-puente": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Non Navigable",
+   "km": 9.5,
+   "name": "P2"
+  },
+  "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Non Navigable",
+   "km": 9.5,
+   "name": "P2"
+  },
+  "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Non Navigable",
+   "km": 9.5,
+   "name": "P2"
+  },
+  "drome-de-die-a-salhans-trainrafting": {
+   "e": "E1",
+   "cl": "I (II) -",
+   "status": "Navigable",
+   "km": 12,
+   "name": "Pontaix - Saillans"
+  },
+  "durance-clasico-confluencia-gil-a-embrun": {
+   "e": "E1",
+   "cl": "II-III (4)",
+   "status": null,
+   "km": 15,
+   "name": "P7"
+  },
+  "durance-clasico-tramo-final-gil-a-embrun": {
+   "e": "E1",
+   "cl": "II-III (4)",
+   "status": null,
+   "km": 15,
+   "name": "P7"
+  },
+  "durance-t1-malafosse-la-vachette-le-fontenil": {
+   "e": null,
+   "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+   "status": null,
+   "km": 3.5,
+   "name": "Malafosse"
+  },
+  "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon": {
+   "e": null,
+   "cl": "II-III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 3.5,
+   "name": "P2"
+  },
+  "durance-t3-briancon-prelles-pont-du-villaret": {
+   "e": "E1",
+   "cl": "II / III",
+   "status": null,
+   "km": 7,
+   "name": "P3"
+  },
+  "durance-t4-gorge-de-prelles-prelles-l-argentiere": {
+   "e": null,
+   "cl": "III-IV (5",
+   "status": null,
+   "km": 8,
+   "name": "Gorges de la Durance env."
+  },
+  "durance-t5-l-argentiere-la-roche-de-rame": {
+   "e": "E1",
+   "cl": "II(3)",
+   "status": null,
+   "km": 5,
+   "name": "P5"
+  },
+  "durance-t6-la-roche-de-rame-saint-crepin": {
+   "e": "E1",
+   "cl": "II(3)",
+   "status": null,
+   "km": 14,
+   "name": "La Roche de Rame St Crépin"
+  },
+  "durance-t7-saint-crepin-saint-clement": {
+   "e": "E1",
+   "cl": "II-III (4)",
+   "status": null,
+   "km": 15,
+   "name": "P7"
+  },
+  "egua-ferrate-a-salto-del-cilindro": {
+   "e": null,
+   "cl": "V(6)",
+   "status": "Navigable",
+   "km": 2,
+   "name": "Classique"
+  },
+  "esera-campo-base-rafting-esera": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-campo-silla-2": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-campo-silla": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua-2": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua-3": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua-4": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua-5": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua-6": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esera-integral-campo-a-perrarua": {
+   "e": "E1",
+   "cl": "III (4)",
+   "status": "Navigable",
+   "km": 13,
+   "name": "Les Pyramides env."
+  },
+  "esla-t1-de-cremenes-a-sabero": {
+   "e": null,
+   "cl": "II(III) Pas de référence de niveau",
+   "status": null,
+   "km": 12.8,
+   "name": "Tronçon commercial"
+  },
+  "etive-t2-middle-o-seccion-clasica": {
+   "e": null,
+   "cl": "4 4sup Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "etive"
+  },
+  "etive-t3-dalness-falls": {
+   "e": null,
+   "cl": "4 4sup Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "etive"
+  },
+  "fier-p3-dingy-a-naus-naves": {
+   "e": null,
+   "cl": "II-III suivant n ...",
+   "status": "Navigable",
+   "km": 4,
+   "name": "Dingy - Naves"
+  },
+  "fier-p4-naus-a-brogny": {
+   "e": null,
+   "cl": "II-III suivant n ...",
+   "status": "Navigable",
+   "km": 6,
+   "name": "Naves - Brogny"
+  },
+  "fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy": {
+   "e": null,
+   "cl": null,
+   "status": "Navigable",
+   "km": 3,
+   "name": "- Barrage de Cran-Gevrier à la centrale de Ronzy"
+  },
+  "fier-p6-lovagny-moye": {
+   "e": null,
+   "cl": "II (3)",
+   "status": "Navigable",
+   "km": 7.5,
+   "name": "Gorges inférieures du Fier de la centrale de Chavaroche au Moulinet"
+  },
+  "fontauliere-ardeche-todo-ruta-domingo": {
+   "e": "E1",
+   "cl": "II-III (IV)+",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "pont du diable - Pont de Labeaume"
+  },
+  "gallego-campo-eslalom-murillo": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-clasico-presa-pantano-pena-murillo-2": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-clasico-presa-pantano-pena-murillo-3": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-clasico-presa-pantano-pena-murillo-4": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-clasico-presa-pantano-pena-murillo": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": {
+   "e": "E1",
+   "cl": "II III (4) /",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Parcours Classique"
+  },
+  "gardon-gorges-del-gardon": {
+   "e": null,
+   "cl": "I-II Pas de référence de niveau",
+   "status": null,
+   "km": 22.1,
+   "name": "Gorges du Gardon"
+  },
+  "garona-bossost-frontera": {
+   "e": null,
+   "cl": "III/IV puis II-I ... Pas de référence de niveau",
+   "status": null,
+   "km": 7.6,
+   "name": "Le parcours des contrebandiers"
+  },
+  "garona-luis-audio-niveles": {
+   "e": null,
+   "cl": "III-IV",
+   "status": "Non Navigable",
+   "km": 7.2,
+   "name": "Val d'Aran"
+  },
+  "gave-de-pau-vilellongue-lourdes": {
+   "e": null,
+   "cl": "II à petit III ... Pas de référence de niveau",
+   "status": null,
+   "km": 12,
+   "name": "P1"
+  },
+  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
+   "e": null,
+   "cl": "II-III (5 à l'e ... Pas de référence de niveau",
+   "status": null,
+   "km": null,
+   "name": "Disons... le parcours commercial :-)) 9 (de Sixt ... Cl II-III (5 à l'e ... Pas de référence de niveau"
+  },
+  "guadalquivir-clasico-despues-embalse-del-tranco-variante": {
+   "e": null,
+   "cl": "II (III à III+ ... Pas de référence de niveau",
+   "status": null,
+   "km": 10.8,
+   "name": "Charco del Aceite - Puente Ortega"
+  },
+  "guadalquivir-clasico-despues-embalse-del-tranco": {
+   "e": null,
+   "cl": "II (III à III+ ... Pas de référence de niveau",
+   "status": null,
+   "km": 10.8,
+   "name": "Charco del Aceite - Puente Ortega"
+  },
+  "guil-t2-aiguilles-a-ville-vieille-chateau-queyras": {
+   "e": null,
+   "cl": "II/III(4) Pas de référence de niveau",
+   "status": null,
+   "km": 10,
+   "name": "Abriès - Ville Vieille"
+  },
+  "guil-t3-combes-du-guil-chateau-queyras-ange-gardien": {
+   "e": "E4",
+   "cl": "IV (5)",
+   "status": null,
+   "km": 4,
+   "name": "Combes du guil (Château Queyras + Ange Gardien) env."
+  },
+  "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille": {
+   "e": "E2",
+   "cl": "3 4 (5)",
+   "status": null,
+   "km": 8,
+   "name": "triple chute-maison du roy"
+  },
+  "guil-t5-la-grille-lac-de-la-maison-du-roy": {
+   "e": "E2",
+   "cl": "3 4 (5)",
+   "status": null,
+   "km": 8,
+   "name": "triple chute-maison du roy"
+  },
+  "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre": {
+   "e": null,
+   "cl": "III IV(+)",
+   "status": null,
+   "km": 5,
+   "name": "Combe Chauve"
+  },
+  "guil-t7-vallee-des-masques-guillestre-saint-clement": {
+   "e": "E1",
+   "cl": "II / III",
+   "status": null,
+   "km": 4,
+   "name": "P5"
+  },
+  "gyronde-durance-ruta-completa-porteando-el-infranqueable": {
+   "e": null,
+   "cl": "III/IV EI Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "Vallouise avant les infrans"
+  },
+  "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom": {
+   "e": null,
+   "cl": "III/IV EI Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "Vallouise avant les infrans"
+  },
+  "gyronde-t1-vallouise-les-vigneaux": {
+   "e": null,
+   "cl": "III/IV EI Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "Vallouise avant les infrans"
+  },
+  "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance": {
+   "e": null,
+   "cl": "III/IV E II/II ... Pas de référence de niveau",
+   "status": null,
+   "km": 6,
+   "name": "les Vigneaux l'argentière"
+  },
+  "herault-t4-canon-del-diable": {
+   "e": "E2",
+   "cl": "III-IV",
+   "status": "Navigable",
+   "km": 5,
+   "name": "Canyon du Diable (ou de Saint-Guilhem-le-Désert)"
+  },
+  "inn-immsterslucht": {
+   "e": "E1",
+   "cl": "III",
+   "status": null,
+   "km": 14,
+   "name": "Imster Schlucht (Montagnes russes)"
+  },
+  "irati-foz-de-lumbier-2": {
+   "e": null,
+   "cl": "II-III",
+   "status": "ND",
+   "km": 8,
+   "name": "Foz de Lumbier"
+  },
+  "irati-foz-de-lumbier": {
+   "e": null,
+   "cl": "II-III",
+   "status": "ND",
+   "km": 8,
+   "name": "Foz de Lumbier"
+  },
+  "komarnica-komarnica-canyon": {
+   "e": null,
+   "cl": "III Pas de référence de niveau",
+   "status": null,
+   "km": 9.2,
+   "name": "Canyon de la Komarnica"
+  },
+  "koritnica-t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr": {
+   "e": "E1",
+   "cl": "II/III (4)E1 Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Kluze- Vodenca"
+  },
+  "koritnica-t1-fort-kluze-to-soca-2": {
+   "e": "E1",
+   "cl": "II/III (4)E1 Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Kluze- Vodenca"
+  },
+  "koritnica-t1-fort-kluze-to-soca-3": {
+   "e": "E1",
+   "cl": "II/III (4)E1 Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Kluze- Vodenca"
+  },
+  "koritnica-t1-koritnica-fort-kluze-to-soca": {
+   "e": "E1",
+   "cl": "II/III (4)E1 Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Kluze- Vodenca"
+  },
+  "koritnica-t1-koritnica": {
+   "e": "E1",
+   "cl": "II/III (4)E1 Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Kluze- Vodenca"
+  },
+  "lima-t4-media-ponte-nero-ponte-militare-di-cevoli": {
+   "e": null,
+   "cl": "III-IV(IV) Pas de référence de niveau",
+   "status": null,
+   "km": 3.7,
+   "name": "Media de Ponte Nero a Ponte militare di Cevoli"
+  },
+  "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 8.7,
+   "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene"
+  },
+  "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat": {
+   "e": "E1",
+   "cl": "III-IV",
+   "status": null,
+   "km": 5,
+   "name": "Classico (Bergueda)"
+  },
+  "loisach-griesenschlucht": {
+   "e": "E2",
+   "cl": "III (IV)",
+   "status": null,
+   "km": 5,
+   "name": "Griesenschlucht"
+  },
+  "lor-tramo-alto": {
+   "e": null,
+   "cl": "II-III(3+) Pas de référence de niveau",
+   "status": null,
+   "km": 16,
+   "name": "Haut Lor"
+  },
+  "lor-tramo-bajo-del-lor-2-veces": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 10.4,
+   "name": "Bass Lor"
+  },
+  "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 10.4,
+   "name": "Bass Lor"
+  },
+  "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 11.5,
+   "name": "Milieu du Rio Lor"
+  },
+  "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re": {
+   "e": null,
+   "cl": "IV-V(X) Pas de référence de niveau",
+   "status": null,
+   "km": 9.1,
+   "name": "De Nderlysaj a Ura e Re"
+  },
+  "lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts": {
+   "e": null,
+   "cl": "III-IV (X) Pas de référence de niveau",
+   "status": null,
+   "km": 14,
+   "name": "De Nderlysaj a Ura e Re"
+  },
+  "moraca-middle": {
+   "e": null,
+   "cl": "III-IV Pas de référence de niveau",
+   "status": null,
+   "km": 9.4,
+   "name": "Middle Moraca"
+  },
+  "moraca-upper": {
+   "e": "E3",
+   "cl": "IV(5)",
+   "status": null,
+   "km": 16,
+   "name": "upper Moraca canyon"
+  },
+  "neretva-t1-upper-neretva-glavaticevo": {
+   "e": null,
+   "cl": "II et 5 passages ... Pas de référence de niveau",
+   "status": null,
+   "km": 25,
+   "name": "Gorges de la Neretva"
+  },
+  "neretva-t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic": {
+   "e": null,
+   "cl": "II et 5 passages ... Pas de référence de niveau",
+   "status": null,
+   "km": 25,
+   "name": "Gorges de la Neretva"
+  },
+  "neste-d-aure-st-lary-soulan-a-arreau": {
+   "e": null,
+   "cl": "II-III-D",
+   "status": "Navigable",
+   "km": 9,
+   "name": "St Lary - Cadeac"
+  },
+  "neste-du-louron-t1-adervielle-centrale-d-avajan": {
+   "e": null,
+   "cl": null,
+   "status": "Non Navigable",
+   "km": 3.5,
+   "name": "Genos-Avajan"
+  },
+  "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau": {
+   "e": null,
+   "cl": "II-III-IV (4 ou ...",
+   "status": "Non Navigable",
+   "km": 8,
+   "name": "Avajan - Arreau"
+  },
+  "noguera-pallaresa-baro-collegats": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-2": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-3": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-4": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-5": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-6": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-7": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-8": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-llavorsi-rialp-sort-2": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-clasico-llavorsi-rialp-sort": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-congost-de-collegats": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy": {
+   "e": null,
+   "cl": "II puis III (4+) ...",
+   "status": "Non Navigable",
+   "km": 13,
+   "name": "Sort-Gerri"
+  },
+  "noguera-pallaresa-de-camping-montardit-a-la-figuereta": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": "Non Navigable",
+   "km": 4,
+   "name": "Rialp-Sort"
+  },
+  "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-llavorsi-a-rialp": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-llavorsi-a-sort": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-llavorsi-collegats": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-llavorsi-rialp-classic-2": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-llavorsi-rialp-classic-3": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-llavorsi-rialp-classic": {
+   "e": null,
+   "cl": "III puis IV (4+) ...",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+  },
+  "noguera-pallaresa-rialp-sort": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": "Non Navigable",
+   "km": 4,
+   "name": "Rialp-Sort"
+  },
+  "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": "Non Navigable",
+   "km": 4,
+   "name": "Rialp-Sort"
+  },
+  "noguera-pallaresa-slalom-sort": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": "Non Navigable",
+   "km": 4,
+   "name": "Rialp-Sort"
+  },
+  "noguera-pallaresa-sort-collegats": {
+   "e": "E1",
+   "cl": "II-III (3+)",
+   "status": "Non Navigable",
+   "km": 7.5,
+   "name": "CONGOST de COLLEGATS"
+  },
+  "noguera-pallaresa-sort-gerri-de-la-sal": {
+   "e": null,
+   "cl": "II puis III (4+) ...",
+   "status": "Non Navigable",
+   "km": 13,
+   "name": "Sort-Gerri"
+  },
+  "orb-t1-colombieres-tarassac": {
+   "e": "E1",
+   "cl": "1-2-3",
+   "status": "Non Navigable",
+   "km": 9,
+   "name": "Tarassac-Ceps"
+  },
+  "orb-t2-tarassac-ceps": {
+   "e": "E1",
+   "cl": "1-2-3",
+   "status": "Non Navigable",
+   "km": 9,
+   "name": "Tarassac-Ceps"
+  },
+  "orb-t3-ceps-cessenon": {
+   "e": "E1",
+   "cl": "1-2-3",
+   "status": "Non Navigable",
+   "km": 9,
+   "name": "Tarassac-Ceps"
+  },
+  "orb-t4-campo-eslalon-aire-de-reals": {
+   "e": "E1",
+   "cl": "1-2-3",
+   "status": "Non Navigable",
+   "km": 9,
+   "name": "Tarassac-Ceps"
+  },
+  "orb-tobogan-de-colombiers-aire-de-reals": {
+   "e": "E1",
+   "cl": "1-2-3",
+   "status": "Non Navigable",
+   "km": 9,
+   "name": "Tarassac-Ceps"
+  },
+  "osum-osum-canyon": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 9,
+   "name": "canyon d'Osum"
+  },
+  "oulankajoki-t2-upper-part-oulanka-centro-visitantes-2": {
+   "e": null,
+   "cl": "II-III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 22.3,
+   "name": "Haute Oulankajoki"
+  },
+  "oulankajoki-t2-upper-part-oulanka-centro-visitantes": {
+   "e": null,
+   "cl": "II-III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 22.3,
+   "name": "Haute Oulankajoki"
+  },
+  "oulankajoki-t3-lower-part-centro-visitantes-rusia-2": {
+   "e": null,
+   "cl": "I Pas de référence de niveau",
+   "status": null,
+   "km": 25.5,
+   "name": "Basse Oulankajoki"
+  },
+  "oulankajoki-t3-lower-part-centro-visitantes-rusia": {
+   "e": null,
+   "cl": "I Pas de référence de niveau",
+   "status": null,
+   "km": 25.5,
+   "name": "Basse Oulankajoki"
+  },
+  "paiva-t3-sex-up-5-kmcl-iv": {
+   "e": null,
+   "cl": "IV Pas de référence de niveau",
+   "status": null,
+   "km": 5,
+   "name": "Sex Up"
+  },
+  "paiva-t5-garganta-7-km-cl-iv-5-salto": {
+   "e": null,
+   "cl": "IV",
+   "status": null,
+   "km": 7,
+   "name": "Garganta"
+  },
+  "paiva-t6-baixo-paiva-15-km-cl-iii": {
+   "e": null,
+   "cl": "III Pas de référence de niveau",
+   "status": null,
+   "km": 15,
+   "name": "Baixo Paiva"
+  },
+  "piva-tramo-final-hasta-confluencia-con-el-rio-tara": {
+   "e": null,
+   "cl": "III Pas de référence de niveau",
+   "status": null,
+   "km": 9.1,
+   "name": "canyon de la Piva - Mratinje à Scepan Polje"
+  },
+  "porma-leon-2": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 6,
+   "name": "Porma barrage to Cerecedo - Boñar"
+  },
+  "porma-leon-3": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 6,
+   "name": "Porma barrage to Cerecedo - Boñar"
+  },
+  "porma-leon": {
+   "e": null,
+   "cl": "II-III Pas de référence de niveau",
+   "status": null,
+   "km": 6,
+   "name": "Porma barrage to Cerecedo - Boñar"
+  },
+  "sanna-unterhalb-zusammenfluss-landeck": {
+   "e": null,
+   "cl": "IV+ ou V ... Pas de référence de niveau",
+   "status": null,
+   "km": null,
+   "name": "classique Cl classe IV+ ou V ... Pas de référence de niveau"
+  },
+  "segre-tx-de-martinet-a-arseguel": {
+   "e": "E2",
+   "cl": "III-IV (5)",
+   "status": null,
+   "km": 9.5,
+   "name": "Martinet - Arséguel"
+  },
+  "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet": {
+   "e": null,
+   "cl": "II/3(4)",
+   "status": "Non Navigable",
+   "km": 12,
+   "name": "Isovol-Martinet"
+  },
+  "sermenza-canon-del-sermenza-a-rapido-de-balmuccia": {
+   "e": null,
+   "cl": "IV(5)",
+   "status": "Navigable",
+   "km": 6,
+   "name": "Partie basse"
+  },
+  "sermenza-lower-sermenza-boccioleto-a-balmuccia": {
+   "e": null,
+   "cl": "IV(5)",
+   "status": "Navigable",
+   "km": 6,
+   "name": "Partie basse"
+  },
+  "sermenza-tramo-boccioleto-entrada-del-canyon": {
+   "e": null,
+   "cl": "IV(5)",
+   "status": "Navigable",
+   "km": 6,
+   "name": "Partie basse"
+  },
+  "sesia-alpine-sprint": {
+   "e": "E2",
+   "cl": "IV (5)",
+   "status": "Navigable",
+   "km": null,
+   "name": "RIVA-MOLLIA 3,5 ou 4,5 ... Cl IV (5), E2-E3 Navigable"
+  },
+  "sesia-clasico": {
+   "e": null,
+   "cl": "II-III passage I ...",
+   "status": "Navigable",
+   "km": 5,
+   "name": "P7"
+  },
+  "sesia-de-piode-a-boss-kayak-2": {
+   "e": "E2",
+   "cl": "III-IV",
+   "status": "Navigable",
+   "km": 4.5,
+   "name": "Piode-Scopello"
+  },
+  "sesia-de-piode-a-boss-kayak": {
+   "e": "E2",
+   "cl": "III-IV",
+   "status": "Navigable",
+   "km": 4.5,
+   "name": "Piode-Scopello"
+  },
+  "sesia-piode-scopello-desembarque-confirmado": {
+   "e": "E2",
+   "cl": "III-IV",
+   "status": "Navigable",
+   "km": 4.5,
+   "name": "Piode-Scopello"
+  },
+  "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx": {
+   "e": null,
+   "cl": "II-III passage I ...",
+   "status": "Navigable",
+   "km": 5,
+   "name": "P7"
+  },
+  "severaisse-clasico-le-bourg-a-puente-antes-presa-2": {
+   "e": null,
+   "cl": "III-IV Pas de référence de niveau",
+   "status": null,
+   "km": 8,
+   "name": "P1"
+  },
+  "severaisse-clasico-le-bourg-a-puente-antes-presa": {
+   "e": null,
+   "cl": "III-IV Pas de référence de niveau",
+   "status": null,
+   "km": 8,
+   "name": "P1"
+  },
+  "soca-t0-upper-soca-bunkerji-koritnica-2": {
+   "e": "E2",
+   "cl": "III(4)E2 suivant ... Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Bunkerji - Confluence avec la Koritnica"
+  },
+  "soca-t0-upper-soca-bunkerji-koritnica": {
+   "e": "E2",
+   "cl": "III(4)E2 suivant ... Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Bunkerji - Confluence avec la Koritnica"
+  },
+  "soca-t0-upper-soca-gorge-2": {
+   "e": "E2",
+   "cl": "III(4)E2 suivant ... Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Bunkerji - Confluence avec la Koritnica"
+  },
+  "soca-t0-upper-soca-gorge": {
+   "e": "E2",
+   "cl": "III(4)E2 suivant ... Pas de référence de niveau",
+   "status": null,
+   "km": 3,
+   "name": "Bunkerji - Confluence avec la Koritnica"
+  },
+  "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": null,
+   "km": 2,
+   "name": "Confluence Koritnica - pont de &#268;ezso&#269;a"
+  },
+  "soca-t1-camping-liza-koritnica-sprenica-1": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": null,
+   "km": 2,
+   "name": "Confluence Koritnica - pont de &#268;ezso&#269;a"
+  },
+  "soca-t1-koritnica-t2-soca-to-slap-boka": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": null,
+   "km": 2,
+   "name": "Confluence Koritnica - pont de &#268;ezso&#269;a"
+  },
+  "soca-t2-sprenica-1-tronovo-1-2": {
+   "e": null,
+   "cl": "II puis III (3+) ... Pas de référence de niveau",
+   "status": null,
+   "km": 4,
+   "name": "Parking entre Žaga et Srpenica - Trnovo"
+  },
+  "soca-t2-sprenica-1-tronovo-1": {
+   "e": null,
+   "cl": "II puis III (3+) ... Pas de référence de niveau",
+   "status": null,
+   "km": 4,
+   "name": "Parking entre Žaga et Srpenica - Trnovo"
+  },
+  "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
+   "e": null,
+   "cl": "II puis III (3+) ... Pas de référence de niveau",
+   "status": null,
+   "km": 4,
+   "name": "Parking entre Žaga et Srpenica - Trnovo"
+  },
+  "soca-t3-slalom-section-tronovo1-tronov2-2": {
+   "e": "E2",
+   "cl": "IV (4+)",
+   "status": null,
+   "km": 2,
+   "name": "Gorge de la So&#269;a"
+  },
+  "soca-t3-slalom-section-tronovo1-tronov2": {
+   "e": "E2",
+   "cl": "IV (4+)",
+   "status": null,
+   "km": 2,
+   "name": "Gorge de la So&#269;a"
+  },
+  "soca-tramo-facil-con-dell-simancas-y-pareja": {
+   "e": "E1",
+   "cl": "II (3)",
+   "status": null,
+   "km": 2,
+   "name": "Confluence Koritnica - pont de &#268;ezso&#269;a"
+  },
+  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
+   "e": "E3",
+   "cl": "V+",
+   "status": "Navigable",
+   "km": 2.5,
+   "name": "de Rassa au Pont Gênois"
+  },
+  "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet-2": {
+   "e": null,
+   "cl": "III-IV (V+",
+   "status": null,
+   "km": 4.5,
+   "name": "Source des Gillardes, le lac"
+  },
+  "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet": {
+   "e": null,
+   "cl": "III-IV (V+",
+   "status": null,
+   "km": 4.5,
+   "name": "Source des Gillardes, le lac"
+  },
+  "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab": {
+   "e": null,
+   "cl": "III",
+   "status": null,
+   "km": 65,
+   "name": "Gorges de la Tara"
+  },
+  "tara-del-camping-grab-a-scepan-polje": {
+   "e": null,
+   "cl": "III",
+   "status": null,
+   "km": 65,
+   "name": "Gorges de la Tara"
+  },
+  "tara-embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto": {
+   "e": null,
+   "cl": "III",
+   "status": null,
+   "km": 65,
+   "name": "Gorges de la Tara"
+  },
+  "tarn-les-vignes-le-rozier": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": null,
+   "km": 12,
+   "name": "Les Vignes - Le Rosier"
+  },
+  "tarn-p1-les-sources-du-tarn": {
+   "e": null,
+   "cl": "IV",
+   "status": "Non Navigable",
+   "km": 4.6,
+   "name": "Les sources"
+  },
+  "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": null,
+   "km": 12,
+   "name": "Les Vignes - Le Rosier"
+  },
+  "tarn-p4-haut-tarn": {
+   "e": "E2",
+   "cl": "V (6)",
+   "status": "Navigable",
+   "km": 7.5,
+   "name": "Haut Tarn"
+  },
+  "tarn-p5-moyen-tarn-classique": {
+   "e": "E1",
+   "cl": "III-IV (4+)",
+   "status": "Navigable",
+   "km": 7,
+   "name": "Moyen Tarn (Classique) 5 ou"
+  },
+  "tarn-p6-cocures-florac": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": "Navigable",
+   "km": 4,
+   "name": "Moyen Tarn (la fin)"
+  },
+  "tarn-p7-florac-sainte-enimie": {
+   "e": "E1",
+   "cl": "II-III",
+   "status": null,
+   "km": 30,
+   "name": "Florac - Ste Enimie"
+  },
+  "tarn-p8a-sainte-enimie-la-malene": {
+   "e": "E1",
+   "cl": "I-II",
+   "status": null,
+   "km": 22,
+   "name": "Les Gorges du Tarn"
+  },
+  "tarn-p8b-la-malene-pas-de-soucy": {
+   "e": "E1",
+   "cl": "I-II",
+   "status": null,
+   "km": 22,
+   "name": "Les Gorges du Tarn"
+  },
+  "tech-t1-alto-tech": {
+   "e": "E2",
+   "cl": "IV (V) -",
+   "status": "ND",
+   "km": null,
+   "name": "Haut Tech Cl IV (V) - E2 ND"
+  },
+  "tech-t2-arles-amelie-pont-bernardo-tech-midle-1": {
+   "e": "E1",
+   "cl": "II II+ (3)",
+   "status": "ND",
+   "km": 3,
+   "name": "Arles-Amèlie( pont Bernardo)"
+  },
+  "tech-t3-centre-pont-bernardo-amelie-tech-midle-2": {
+   "e": "E1",
+   "cl": "II III (3+)",
+   "status": "ND",
+   "km": 3,
+   "name": "Pont Bernardo-Amélie centre"
+  },
+  "tech-t5-les-embulsades-tech-lower": {
+   "e": null,
+   "cl": "3",
+   "status": "ND",
+   "km": 6,
+   "name": "les embulsades"
+  },
+  "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral": {
+   "e": "E2",
+   "cl": "III-IV (V)",
+   "status": null,
+   "km": 7,
+   "name": "KAB section (Salt Kayak Festival)"
+  },
+  "ter-packraft-al-riu-ter-del-pasteral-a-bonmati": {
+   "e": null,
+   "cl": null,
+   "status": null,
+   "km": null,
+   "name": "P6 Cl ? Pas de référence de niveau"
+  },
+  "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
+   "e": null,
+   "cl": "III Pas de référence de niveau",
+   "status": null,
+   "km": 0.35,
+   "name": "La Pilastra"
+  },
+  "ubaye-tramo-clasico-de-le-martinet-le-lauzet": {
+   "e": "E1",
+   "cl": "III-IV",
+   "status": "Non Navigable",
+   "km": null,
+   "name": "Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable"
+  },
+  "ulla-mitico": {
+   "e": null,
+   "cl": "III (IV) Pas de référence de niveau",
+   "status": null,
+   "km": 7.6,
+   "name": "Ulla Mítico (Ulla moyen)"
+  },
+  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
+   "e": null,
+   "cl": "II ( III) Pas de référence de niveau",
+   "status": null,
+   "km": 7.3,
+   "name": "Ulla Commercial section basse"
+  },
+  "una-kostel-to-bosanska-krupa": {
+   "e": null,
+   "cl": "II-II+ Pas de référence de niveau",
+   "status": null,
+   "km": 28.8,
+   "name": "Kostela aun Ostrozac a Bosanska Krupa"
+  },
+  "una-t1-martin-brod-a-kulen-vakuf": {
+   "e": null,
+   "cl": "III Pas de référence de niveau",
+   "status": null,
+   "km": 13,
+   "name": "Strbacki Buk a Lohovo"
+  },
+  "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo": {
+   "e": null,
+   "cl": "I-II Pas de référence de niveau",
+   "status": null,
+   "km": 9.7,
+   "name": "Martin Brod a Kulen Vakuf"
+  },
+  "una-t3-de-camping-kostela-en-ostrozac-a-bosanska-krupa": {
+   "e": null,
+   "cl": "II-II+ Pas de référence de niveau",
+   "status": null,
+   "km": 28.8,
+   "name": "Kostela aun Ostrozac a Bosanska Krupa"
+  },
+  "urederra-lower": {
+   "e": null,
+   "cl": "II-III",
+   "status": "Non Navigable",
+   "km": 7,
+   "name": "Urederra-Ega"
+  },
+  "urederra-upper": {
+   "e": null,
+   "cl": "III (4)",
+   "status": "Non Navigable",
+   "km": 1.5,
+   "name": "Alto"
+  },
+  "var-gorges-daluis-2": {
+   "e": null,
+   "cl": "III à IV suivan ...",
+   "status": "Non Navigable",
+   "km": 8,
+   "name": "Gorges de Daluis env."
+  },
+  "var-gorges-daluis": {
+   "e": null,
+   "cl": "III à IV suivan ...",
+   "status": "Non Navigable",
+   "km": 8,
+   "name": "Gorges de Daluis env."
+  },
+  "veral-3er-puente-des-de-anso-a-aforo-foz-bienes": {
+   "e": "E2",
+   "cl": "IV-III",
+   "status": "Non Navigable",
+   "km": 6,
+   "name": "Foz Verde"
+  },
+  "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv": {
+   "e": null,
+   "cl": "II+ en majorité ... Pas de référence de niveau",
+   "status": null,
+   "km": 15,
+   "name": "P2"
+  },
+  "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv": {
+   "e": null,
+   "cl": "III (le solitair ... Pas de référence de niveau",
+   "status": null,
+   "km": 4,
+   "name": "Le P'tit Canyon"
+  },
+  "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x": {
+   "e": "E4",
+   "cl": "IV (V)",
+   "status": null,
+   "km": 25,
+   "name": "Canyon"
+  },
+  "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-": {
+   "e": "E4",
+   "cl": "IV (V)",
+   "status": null,
+   "km": 25,
+   "name": "Canyon"
+  }
+ }
+}

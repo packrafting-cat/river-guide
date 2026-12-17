@@ -1,0 +1,3755 @@
+{
+ "Acheron": {
+  "t": 1797532443362,
+  "p": [
+   {
+    "id": 2678,
+    "n": 2,
+    "name": "Canyon Blanc",
+    "km": 12,
+    "cl": "III IV infran Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Canyon Blanc 12 km Cl III IV infran Pas de référence de niveau"
+   }
+  ]
+ },
+ "oued-ahansal": {
+  "t": 1797532444731,
+  "p": [
+   {
+    "id": 1381,
+    "n": 1,
+    "name": "Zait Ahansal -> le gîte du rocher de la Cathédrale 10-",
+    "km": 15,
+    "cl": "2 - 4 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Zait Ahansal -> le gîte du rocher de la Cathédrale 10-15 km Cl classe 2 - 4 Pas de référence de niveau"
+   },
+   {
+    "id": 1382,
+    "n": 2,
+    "name": "Le rocher de la Cathédrale -> Tilouguite 8-",
+    "km": 12,
+    "cl": "2 - 3 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Le rocher de la Cathédrale -> Tilouguite 8-12 km Cl classe 2 - 3 Pas de référence de niveau"
+   },
+   {
+    "id": 1389,
+    "n": 3,
+    "name": "Tilouguitte-> le lac de Bin El Ouidane 25-",
+    "km": 30,
+    "cl": "2 avec pa ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Tilouguitte-> le lac de Bin El Ouidane 25-30 km Cl classe 2 avec pa ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "allier": {
+  "t": 1797532468695,
+  "p": [
+   {
+    "id": 2706,
+    "n": 1,
+    "name": "Allier Sup",
+    "km": 4,
+    "cl": "II-III (4+)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P1- Allier Sup 4 km Cl II-III (4+) E1 Navigable"
+   },
+   {
+    "id": 1015,
+    "n": 2,
+    "name": "St Etienne du Vigan - Jonchères",
+    "km": 7,
+    "cl": "III",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- St Etienne du Vigan - Jonchères 7 km Cl III, IV Non Navigable"
+   },
+   {
+    "id": 1016,
+    "n": 3,
+    "name": "Jonchères - Chapeauroux",
+    "km": 11,
+    "cl": "III-IV (5 ou X)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P3- Jonchères - Chapeauroux 11 km Cl III-IV (5 ou X) Navigable"
+   },
+   {
+    "id": 1292,
+    "n": 4,
+    "name": "Chapeauroux - Alleyras",
+    "km": 16,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P4- Chapeauroux - Alleyras 16 km Cl II (3), E1 Navigable"
+   },
+   {
+    "id": 2747,
+    "n": 5,
+    "name": "Vieil Allier",
+    "km": 13,
+    "cl": "II-III (III si l ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P5- Vieil Allier 13 km Cl II-III (III si l ... Navigable"
+   },
+   {
+    "id": 1285,
+    "n": 6,
+    "name": "Monistrol - Prades",
+    "km": 12,
+    "cl": "III-IV",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P6- Monistrol - Prades 12 km Cl III-IV E1 Navigable"
+   },
+   {
+    "id": 2169,
+    "n": 7,
+    "name": "Prades - Langeac",
+    "km": 13.5,
+    "cl": "I-II (1-III) - ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P7- Prades - Langeac 13.5 km Cl I-II (1-III) - ... Navigable"
+   },
+   {
+    "id": 2170,
+    "n": 8,
+    "name": "Langeac - Lavoûte-Chilhac",
+    "km": 15.5,
+    "cl": "I-II",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P8- Langeac - Lavoûte-Chilhac 15.5 km Cl I-II E1 Navigable"
+   },
+   {
+    "id": 2171,
+    "n": 9,
+    "name": "Lavoûte-Chilhac - Vieille-Brioude",
+    "km": 18,
+    "cl": "I-II",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P9- Lavoûte-Chilhac - Vieille-Brioude 18 km Cl I-II (E1) Navigable"
+   },
+   {
+    "id": 2748,
+    "n": 10,
+    "name": "Vielle-Brioude - Auzon",
+    "km": 17,
+    "cl": "I - II",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P10- Vielle-Brioude - Auzon 17 km Cl I - II Navigable"
+   },
+   {
+    "id": 3081,
+    "n": 11,
+    "name": "Prade - Chanteuges",
+    "km": 8,
+    "cl": "I & II (I &a ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P11- Prade - Chanteuges 8 km Cl I & II (I &a ... Navigable"
+   },
+   {
+    "id": 3083,
+    "n": 12,
+    "name": "Chanteuges - Langeac",
+    "km": 6,
+    "cl": "I & II",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P12- Chanteuges - Langeac 6 km Cl I & II Navigable"
+   },
+   {
+    "id": 3224,
+    "n": 19,
+    "name": "Dallet - Joze",
+    "km": 15,
+    "cl": "I-II (3) Madelei ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P19- Dallet - Joze 15 km Cl I-II (3) Madelei ... Navigable"
+   }
+  ]
+ },
+ "AOOS": {
+  "t": 1797532469309,
+  "p": [
+   {
+    "id": 2687,
+    "n": 1,
+    "name": "Wild Aoos",
+    "km": 30,
+    "cl": "III IV V",
+    "e": "E3",
+    "status": null,
+    "raw": "P1- Wild Aoos 30 km Cl III IV V E3 Pas de référence de niveau"
+   },
+   {
+    "id": 2690,
+    "n": 2,
+    "name": "Gorge D'Aoos",
+    "km": 15,
+    "cl": "III IV V",
+    "e": "E3",
+    "status": null,
+    "raw": "P2- Gorge D'Aoos 15 km Cl III IV V E3 Pas de référence de niveau"
+   }
+  ]
+ },
+ "ara-rio": {
+  "t": 1797532470485,
+  "p": [
+   {
+    "id": 1042,
+    "n": 1,
+    "name": "Les Dalles",
+    "km": 3,
+    "cl": "IV-V (6 - 1X)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Les Dalles 3 km Cl IV-V (6 - 1X) Non Navigable"
+   },
+   {
+    "id": 1043,
+    "n": 2,
+    "name": "les Navarret ? km Cl III-IV (5) Non Navigable",
+    "km": null,
+    "cl": "III-IV (5)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- les Navarret ? km Cl III-IV (5) Non Navigable"
+   },
+   {
+    "id": 1044,
+    "n": null,
+    "name": "P3",
+    "km": 5,
+    "cl": "IV (5)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3 5 km Cl IV (5) Non Navigable"
+   },
+   {
+    "id": 1330,
+    "n": 4,
+    "name": "Broto - Fiscal environ 14 ... Cl III, 4 Non Navigable",
+    "km": null,
+    "cl": "III",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P4- Broto - Fiscal environ 14 ... Cl III, 4 Non Navigable"
+   },
+   {
+    "id": 1654,
+    "n": 5,
+    "name": "Gorges de Boltana",
+    "km": 7,
+    "cl": "II-III",
+    "e": "E2",
+    "status": null,
+    "raw": "P5- Gorges de Boltana 7 km Cl II-III E2 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Arachtos": {
+  "t": 1797532471833,
+  "p": [
+   {
+    "id": 3132,
+    "n": 1,
+    "name": "Upper Arachtnos Cl III (IV) Pas de référence de niveau",
+    "km": null,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Upper Arachtnos Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3133,
+    "n": 2,
+    "name": "Middle Arachtos Arachtos Gorge Politsa ancient stone bridge a Plaka",
+    "km": 8.72,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Middle Arachtos Arachtos Gorge Politsa ancient stone bridge a Plaka 8.72 km Cl II-III Pas de référence de niveau"
+   },
+   {
+    "id": 3134,
+    "n": 3,
+    "name": "Lower Arachtos Cl ? Pas de référence de niveau",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P3- Lower Arachtos Cl ? Pas de référence de niveau"
+   }
+  ]
+ },
+ "Aragon_Subordan": {
+  "t": 1797532472911,
+  "p": [
+   {
+    "id": 3176,
+    "n": 1,
+    "name": "Parcours supérieur",
+    "km": 3,
+    "cl": "III (4)",
+    "e": "E1",
+    "status": null,
+    "raw": "P1- Parcours supérieur 3 km Cl III (4), E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "ardeche-basse": {
+  "t": 1797532474209,
+  "p": [
+   {
+    "id": 1225,
+    "n": 1,
+    "name": "Aubenas - Voguë",
+    "km": 12,
+    "cl": "III IV (4+)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P1- Aubenas - Voguë 12 km Cl III IV (4+) E1 Non Navigable"
+   },
+   {
+    "id": 2166,
+    "n": 2,
+    "name": "Vogüé-Ruoms",
+    "km": 18,
+    "cl": "II",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2- Vogüé-Ruoms 18 km Cl II, E1(E2) Non Navigable"
+   },
+   {
+    "id": 2259,
+    "n": 3,
+    "name": "Ruoms-Vallon",
+    "km": 13,
+    "cl": "I-II (III)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P3- Ruoms-Vallon 13 km Cl I-II (III), E1 Non Navigable"
+   },
+   {
+    "id": 3125,
+    "n": 4,
+    "name": "Gorges de l'Ardeche",
+    "km": 30,
+    "cl": "I-II (III)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P4- Gorges de l'Ardeche 30 km Cl I-II (III) Non Navigable"
+   }
+  ]
+ },
+ "Arnego": {
+  "t": 1797532475506,
+  "p": [
+   {
+    "id": 3156,
+    "n": 1,
+    "name": "Haut haut Arnego",
+    "km": 5.6,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haut haut Arnego 5.6 km Cl III-IV Pas de référence de niveau"
+   },
+   {
+    "id": 3157,
+    "n": 2,
+    "name": "Haut Arnego",
+    "km": 5,
+    "cl": "III-IV (2 V) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Haut Arnego 5 km Cl III-IV (2 V) Pas de référence de niveau"
+   },
+   {
+    "id": 3158,
+    "n": 3,
+    "name": "Classique",
+    "km": 9.5,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Classique 9.5 km Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3159,
+    "n": 4,
+    "name": "Bas Arnego",
+    "km": 6.1,
+    "cl": "III(IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Bas Arnego 6.1 km Cl III(IV) Pas de référence de niveau"
+   }
+  ]
+ },
+ "aude": {
+  "t": 1797532476866,
+  "p": [
+   {
+    "id": 1787,
+    "n": 1,
+    "name": "Escouloubre-Usson",
+    "km": 6,
+    "cl": "III-IV",
+    "e": "E1",
+    "status": "ND",
+    "raw": "P1- Escouloubre-Usson 6 km Cl III-IV (E1) ND"
+   },
+   {
+    "id": 1777,
+    "n": 2,
+    "name": "Pont d'Escouloubre - Gesse",
+    "km": 4.6,
+    "cl": "II-III-III+",
+    "e": null,
+    "status": "ND",
+    "raw": "P2- Pont d'Escouloubre - Gesse 4.6 km Cl II-III-III+ ND"
+   },
+   {
+    "id": 1818,
+    "n": 3,
+    "name": "Gesse-Nentilla",
+    "km": 4.2,
+    "cl": "II-III-III+ (4+) ...",
+    "e": null,
+    "status": "ND",
+    "raw": "P3- Gesse-Nentilla 4.2 km Cl II-III-III+ (4+) ... ND"
+   },
+   {
+    "id": 852,
+    "n": 4,
+    "name": "Gorges de Saint Georges",
+    "km": 3,
+    "cl": "III (4)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P4- Gorges de Saint Georges 3 km Cl III (4), E1 Navigable"
+   },
+   {
+    "id": 853,
+    "n": 5,
+    "name": "L'entre 2 (Gorges)",
+    "km": 7,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P5- L'entre 2 (Gorges) 7 km Cl II-III, E1 Navigable"
+   },
+   {
+    "id": 854,
+    "n": 6,
+    "name": "Défilé de Pierre Lys",
+    "km": 1.5,
+    "cl": "III+ (4+)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P6- Défilé de Pierre Lys 1,5 km Cl III+ (4+), E1 Navigable"
+   },
+   {
+    "id": 1386,
+    "n": 7,
+    "name": "Les Marides Carrefour",
+    "km": 2,
+    "cl": "II",
+    "e": "E1",
+    "status": "ND",
+    "raw": "P7- Les Marides Carrefour 2 km Cl Classe II, E1 ND"
+   },
+   {
+    "id": 1407,
+    "n": 8,
+    "name": "Zone commerciale carrefour - Campagne sur Aude",
+    "km": 5.5,
+    "cl": "II (III)",
+    "e": "E1",
+    "status": "ND",
+    "raw": "P8- Zone commerciale carrefour - Campagne sur Aude 5,5 km Cl II (III), E1 ND"
+   }
+  ]
+ },
+ "aveyron-1": {
+  "t": 1797532477764,
+  "p": [
+   {
+    "id": 1417,
+    "n": 1,
+    "name": "Pont de Cayla / Pont de §Vézis",
+    "km": 6.5,
+    "cl": "II (III)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P1- Pont de Cayla / Pont de §Vézis 6.5 km Cl II (III) E1 Non Navigable"
+   },
+   {
+    "id": 1418,
+    "n": 2,
+    "name": "Monteils / Najac",
+    "km": 8,
+    "cl": "II",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Monteils / Najac 8 km Cl II Non Navigable"
+   },
+   {
+    "id": 1700,
+    "n": 3,
+    "name": "Najac-Laguepie",
+    "km": 11,
+    "cl": "II-III (3+)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- Najac-Laguepie 11 km Cl II-III (3+) Non Navigable"
+   },
+   {
+    "id": 1701,
+    "n": 4,
+    "name": "Défilé du saut du loup",
+    "km": 9,
+    "cl": "I-II (3+)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P4- Défilé du saut du loup 9 km Cl I-II (3+) Navigable"
+   }
+  ]
+ },
+ "ayasse": {
+  "t": 1797532478847,
+  "p": [
+   {
+    "id": 2382,
+    "n": 1,
+    "name": "Trambesere - La Chataigne",
+    "km": 1,
+    "cl": "IV / V Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Trambesere - La Chataigne 1 km Cl IV / V Pas de référence de niveau"
+   },
+   {
+    "id": 1298,
+    "n": 2,
+    "name": "Trambesere - Pont Boset",
+    "km": 1,
+    "cl": "V Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Trambesere - Pont Boset 1 km Cl V Pas de référence de niveau"
+   },
+   {
+    "id": 1299,
+    "n": 3,
+    "name": "Gorges de Hone",
+    "km": 1.5,
+    "cl": "IV-V(6) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Gorges de Hone 1.5 km Cl IV-V(6) Pas de référence de niveau"
+   }
+  ]
+ },
+ "bachelard": {
+  "t": 1797532480048,
+  "p": [
+   {
+    "id": 985,
+    "n": null,
+    "name": "P2 env.",
+    "km": 5,
+    "cl": "IV-III",
+    "e": "E2",
+    "status": null,
+    "raw": "P2 env. 5 km Cl IV-III, E2-E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Bergantes": {
+  "t": 1797532481287,
+  "p": [
+   {
+    "id": 3264,
+    "n": 1,
+    "name": "Forcall - Azud del Vilar",
+    "km": 18.78,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Forcall - Azud del Vilar 18.78 km Cl II-III Pas de référence de niveau"
+   },
+   {
+    "id": 3265,
+    "n": 2,
+    "name": "La Balma - Las Dos Rocas",
+    "km": 15,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- La Balma - Las Dos Rocas 15 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Cabe": {
+  "t": 1797532482531,
+  "p": [
+   {
+    "id": 3239,
+    "n": 1,
+    "name": "Haut Cabe",
+    "km": 4,
+    "cl": "IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haut Cabe 4 km Cl IV Pas de référence de niveau"
+   },
+   {
+    "id": 3240,
+    "n": 2,
+    "name": "Basse Cabe",
+    "km": 7,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Basse Cabe 7 km Cl III-IV Pas de référence de niveau"
+   }
+  ]
+ },
+ "Cabriel-2": {
+  "t": 1797532483696,
+  "p": [
+   {
+    "id": 3234,
+    "n": 2,
+    "name": "Gorges du Cabriel du barrage de Contreras au pont de Vadocanas",
+    "km": 18,
+    "cl": "II+ - III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Gorges du Cabriel du barrage de Contreras au pont de Vadocanas 18 km Cl II+ - III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Cemit_Cijevna": {
+  "t": 1797532484920,
+  "p": [
+   {
+    "id": 3030,
+    "n": 2,
+    "name": "Cemit classic",
+    "km": 1.5,
+    "cl": "IV(5)",
+    "e": "E1",
+    "status": null,
+    "raw": "P2- Cemit classic 1.5 km Cl IV(5) E1 Pas de référence de niveau"
+   },
+   {
+    "id": 3031,
+    "n": 3,
+    "name": "gorges de la Cemit",
+    "km": 8,
+    "cl": "III(4)",
+    "e": "E1",
+    "status": null,
+    "raw": "P3- gorges de la Cemit 8 km Cl III(4) E1 Pas de référence de niveau"
+   },
+   {
+    "id": 3032,
+    "n": 4,
+    "name": "gorges de la Cijevna",
+    "km": 16,
+    "cl": "II-III(4)",
+    "e": "E1",
+    "status": null,
+    "raw": "P4- gorges de la Cijevna 16 km Cl II-III(4) E1 Pas de référence de niveau"
+   },
+   {
+    "id": 3033,
+    "n": 5,
+    "name": "canyon bas",
+    "km": 8,
+    "cl": "III(4-5-X)",
+    "e": "E3",
+    "status": null,
+    "raw": "P5- canyon bas 8 km Cl III(4-5-X) E3 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Cetina": {
+  "t": 1797532486065,
+  "p": [
+   {
+    "id": 3245,
+    "n": 1,
+    "name": "Upper Cl ? Pas de référence de niveau",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P1- Upper Cl ? Pas de référence de niveau"
+   },
+   {
+    "id": 3246,
+    "n": 2,
+    "name": "Cetina lower",
+    "km": 19,
+    "cl": "II-II+ (X) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Cetina lower 19 km Cl II-II+ (X) Pas de référence de niveau"
+   }
+  ]
+ },
+ "cinca": {
+  "t": 1797532487295,
+  "p": [
+   {
+    "id": 1592,
+    "n": null,
+    "name": "P1",
+    "km": 4,
+    "cl": "IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1 4 km Cl IV Non Navigable"
+   },
+   {
+    "id": 1409,
+    "n": null,
+    "name": "P2",
+    "km": 5,
+    "cl": "III-IV (par bon ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2 5 km Cl III-IV (par bon ... Non Navigable"
+   },
+   {
+    "id": 3135,
+    "n": null,
+    "name": "P5",
+    "km": 14,
+    "cl": "I-II",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P5 14 km Cl I-II Non Navigable"
+   }
+  ]
+ },
+ "cinqueta": {
+  "t": 1797532488667,
+  "p": [
+   {
+    "id": 861,
+    "n": 1,
+    "name": "Gargantas de Chisten ou les 3 gorges rouges",
+    "km": 3,
+    "cl": "V (x",
+    "e": "E3",
+    "status": "Non Navigable",
+    "raw": "P1- Gargantas de Chisten ou les 3 gorges rouges 3 km Cl V (x, 5+), E3 Non Navigable"
+   },
+   {
+    "id": 953,
+    "n": 2,
+    "name": "Partie classique env",
+    "km": 4,
+    "cl": "IV-V (1 X)",
+    "e": "E2",
+    "status": null,
+    "raw": "P2- Partie classique env 4 km Cl IV-V (1 X), E2 Pas de référence de niveau"
+   },
+   {
+    "id": 954,
+    "n": 3,
+    "name": "Partie basse : les 2 dernières gorges env.",
+    "km": 4,
+    "cl": "IV-V (6 ou X)",
+    "e": null,
+    "status": null,
+    "raw": "P3- Partie basse : les 2 dernières gorges env. 4 km Cl IV-V (6 ou X), E ... Pas de référence de niveau"
+   },
+   {
+    "id": 1408,
+    "n": 4,
+    "name": "Basse Cinquetta 4-",
+    "km": 5,
+    "cl": "III+ Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Basse Cinquetta 4-5 km Cl III+ Pas de référence de niveau"
+   }
+  ]
+ },
+ "Dee": {
+  "t": 1797532489635,
+  "p": [
+   {
+    "id": 3126,
+    "n": 2,
+    "name": "Dee Riviere de Corwen un HorseShoe Falls",
+    "km": 20,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P2- Dee Riviere de Corwen un HorseShoe Falls 20 km Cl ? Pas de référence de niveau"
+   },
+   {
+    "id": 3117,
+    "n": 3,
+    "name": "classique de Horseshoe Bend Falls à Llangollen Town Falls",
+    "km": 3.6,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- classique de Horseshoe Bend Falls à Llangollen Town Falls 3.6 km Cl III (IV) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Deza": {
+  "t": 1797532490912,
+  "p": [
+   {
+    "id": 3150,
+    "n": 1,
+    "name": "Section des viaducs du train (Train section)",
+    "km": 10.3,
+    "cl": "II-III (VI-) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Section des viaducs du train (Train section) 10.3 km Cl II-III (VI-) Pas de référence de niveau"
+   },
+   {
+    "id": 3151,
+    "n": 2,
+    "name": "Haut Deza",
+    "km": 4,
+    "cl": "III (III+",
+    "e": null,
+    "status": null,
+    "raw": "P2- Haut Deza 4 km Cl III (III+,IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3152,
+    "n": 3,
+    "name": "Classique de classe III",
+    "km": 2,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Classique de classe III 2 km Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3153,
+    "n": 4,
+    "name": "Canon de Deza Classique de classe IV",
+    "km": 3.5,
+    "cl": "IV (V-) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Canon de Deza Classique de classe IV 3.5 km Cl IV (V-) Pas de référence de niveau"
+   },
+   {
+    "id": 3154,
+    "n": 5,
+    "name": "Bas Deza",
+    "km": 8,
+    "cl": "5 Autre entrée Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Bas Deza 8 km Cl 5 Autre entrée Pas de référence de niveau"
+   }
+  ]
+ },
+ "dora-baltea": {
+  "t": 1797532492124,
+  "p": [
+   {
+    "id": 946,
+    "n": null,
+    "name": "P1",
+    "km": 5,
+    "cl": "V avec niveau ba ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1 5 km Cl V avec niveau ba ... Pas de référence de niveau"
+   },
+   {
+    "id": 947,
+    "n": null,
+    "name": "P2",
+    "km": 5,
+    "cl": "III/IV par bas n ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2 5 km Cl III/IV par bas n ... Pas de référence de niveau"
+   },
+   {
+    "id": 948,
+    "n": null,
+    "name": "P3",
+    "km": 4,
+    "cl": "IV-IV+ Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3 4 km Cl IV-IV+ Pas de référence de niveau"
+   },
+   {
+    "id": 949,
+    "n": null,
+    "name": "P4",
+    "km": 1,
+    "cl": "IV avec niveau b ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4 1 km Cl IV avec niveau b ... Pas de référence de niveau"
+   },
+   {
+    "id": 950,
+    "n": 5,
+    "name": "Classica",
+    "km": 6,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Classica 6 km Cl III-IV Pas de référence de niveau"
+   },
+   {
+    "id": 1812,
+    "n": 6,
+    "name": "Gorge de Montjovet",
+    "km": 6,
+    "cl": "III-IV",
+    "e": "E3",
+    "status": null,
+    "raw": "P6- Gorge de Montjovet 6 km Cl III-IV E3 Pas de référence de niveau"
+   }
+  ]
+ },
+ "doubs": {
+  "t": 1797532493343,
+  "p": [
+   {
+    "id": 1394,
+    "n": 1,
+    "name": "Les Gorges du Fourperet",
+    "km": 1,
+    "cl": "III-IV",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P1- Les Gorges du Fourperet 1 km Cl III-IV Navigable"
+   },
+   {
+    "id": 2418,
+    "n": 2,
+    "name": "Descente de Pontarlier",
+    "km": 4,
+    "cl": "II-III(3+);E1; 4 ...",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P2- Descente de Pontarlier 4 km Cl II-III(3+);E1; 4 ... Navigable"
+   },
+   {
+    "id": 2419,
+    "n": 3,
+    "name": "Défilé d'Entreroche",
+    "km": 3.1,
+    "cl": "II-III (3+);",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P3- Défilé d'Entreroche 3.1 km Cl II-III (3+); E1 Navigable"
+   },
+   {
+    "id": 1441,
+    "n": 5,
+    "name": "Parcours du Refrain 53m de dé ... Cl IV (4+) E1 En Alerte",
+    "km": null,
+    "cl": "IV (4+)",
+    "e": "E1",
+    "status": null,
+    "raw": "P5- Parcours du Refrain 53m de dé ... Cl IV (4+) E1 En Alerte"
+   }
+  ]
+ },
+ "Drac_Blanc": {
+  "t": 1797532494488,
+  "p": [
+   {
+    "id": 2008,
+    "n": 2,
+    "name": "Bas Drac Blanc (Classique)",
+    "km": 5,
+    "cl": "III (4)",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P2- Bas Drac Blanc (Classique) 5 km Cl III (4) E2 Navigable"
+   }
+  ]
+ },
+ "drac": {
+  "t": 1797532495675,
+  "p": [
+   {
+    "id": 2911,
+    "n": 1,
+    "name": "pont blanc-plan deau",
+    "km": 3.5,
+    "cl": "II (3) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- pont blanc-plan deau 3.5 km Cl II (3) Pas de référence de niveau"
+   },
+   {
+    "id": 871,
+    "n": null,
+    "name": "P2",
+    "km": 9.5,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2 9,5 km Cl II-III, E1 Non Navigable"
+   },
+   {
+    "id": 872,
+    "n": null,
+    "name": "P3",
+    "km": 5,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P3 5 km Cl II (3), E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "drome": {
+  "t": 1797532496915,
+  "p": [
+   {
+    "id": 2187,
+    "n": 2,
+    "name": "Boulodrome - Pontaix",
+    "km": 12,
+    "cl": "II (III) - E ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P2- Boulodrome - Pontaix 12 km Cl II (III) - E ... Navigable"
+   },
+   {
+    "id": 2188,
+    "n": 3,
+    "name": "Pontaix - Saillans",
+    "km": 12,
+    "cl": "I (II) -",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P3- Pontaix - Saillans 12 km Cl I (II) - E1 Navigable"
+   }
+  ]
+ },
+ "durance": {
+  "t": 1797532498343,
+  "p": [
+   {
+    "id": 1384,
+    "n": 1,
+    "name": "Malafosse",
+    "km": 3.5,
+    "cl": "IV / V+ E 2/3 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Malafosse 3.5 km Cl IV / V+ E 2/3 Pas de référence de niveau"
+   },
+   {
+    "id": 1385,
+    "n": null,
+    "name": "P2",
+    "km": 3.5,
+    "cl": "II-III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2 3,5 km Cl II-III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 890,
+    "n": null,
+    "name": "P3",
+    "km": 7,
+    "cl": "II / III",
+    "e": "E1",
+    "status": null,
+    "raw": "P3 7 km Cl II / III, E1 Pas de référence de niveau"
+   },
+   {
+    "id": 889,
+    "n": 4,
+    "name": "Gorges de la Durance env.",
+    "km": 8,
+    "cl": "III-IV (5",
+    "e": null,
+    "status": null,
+    "raw": "P4- Gorges de la Durance env. 8 km Cl III-IV (5, 6) X, ... Pas de référence de niveau"
+   },
+   {
+    "id": 1383,
+    "n": null,
+    "name": "P5",
+    "km": 5,
+    "cl": "II(3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P5 5 km Cl II(3), E1 Pas de référence de niveau"
+   },
+   {
+    "id": 1398,
+    "n": 6,
+    "name": "La Roche de Rame St Crépin",
+    "km": 14,
+    "cl": "II(3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P6- La Roche de Rame St Crépin 14 km Cl II(3) E1 Pas de référence de niveau"
+   },
+   {
+    "id": 1316,
+    "n": null,
+    "name": "P7",
+    "km": 15,
+    "cl": "II-III (4)",
+    "e": "E1",
+    "status": null,
+    "raw": "P7 15 km Cl II-III (4), E1 ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "Egua": {
+  "t": 1797532500278,
+  "p": [
+   {
+    "id": 2053,
+    "n": 1,
+    "name": "Classique",
+    "km": 2,
+    "cl": "V(6)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P1- Classique 2 km Cl V(6) Navigable"
+   }
+  ]
+ },
+ "esera": {
+  "t": 1797532501129,
+  "p": [
+   {
+    "id": 881,
+    "n": 1,
+    "name": "Congost de Ventamillo env.",
+    "km": 9,
+    "cl": "IV-V (1 infran d ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Congost de Ventamillo env. 9 km Cl IV-V (1 infran d ... Non Navigable"
+   },
+   {
+    "id": 882,
+    "n": 2,
+    "name": "Basses gorges de Seira env.",
+    "km": 9,
+    "cl": "III-IV (5)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2- Basses gorges de Seira env. 9 km Cl III-IV (5), E1 p ... Non Navigable"
+   },
+   {
+    "id": 883,
+    "n": 3,
+    "name": "Les Pyramides env.",
+    "km": 13,
+    "cl": "III (4)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P3- Les Pyramides env. 13 km Cl III (4), E1 (raj ... Navigable"
+   },
+   {
+    "id": 1287,
+    "n": null,
+    "name": "P4",
+    "km": 3,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4 3 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Esla": {
+  "t": 1797532502037,
+  "p": [
+   {
+    "id": 3250,
+    "n": 1,
+    "name": "Tronçon commercial",
+    "km": 12.8,
+    "cl": "II(III) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Tronçon commercial 12.8 km Cl II(III) Pas de référence de niveau"
+   }
+  ]
+ },
+ "etive": {
+  "t": 1797532503274,
+  "p": [
+   {
+    "id": 2039,
+    "n": 2,
+    "name": "etive",
+    "km": 3,
+    "cl": "4 4sup Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- etive 3 km Cl 4 4sup Pas de référence de niveau"
+   },
+   {
+    "id": 2040,
+    "n": 3,
+    "name": "dalness",
+    "km": 0.5,
+    "cl": "4",
+    "e": null,
+    "status": null,
+    "raw": "P3- dalness 0.5 km Cl 4,5 Pas de référence de niveau"
+   }
+  ]
+ },
+ "falloch": {
+  "t": 1797532505734,
+  "p": [
+   {
+    "id": 2092,
+    "n": 3,
+    "name": "basse falloch",
+    "km": 3,
+    "cl": "4",
+    "e": null,
+    "status": null,
+    "raw": "P3- basse falloch 3 km Cl 4,5 Pas de référence de niveau"
+   }
+  ]
+ },
+ "fier": {
+  "t": 1797532506374,
+  "p": [
+   {
+    "id": 966,
+    "n": 3,
+    "name": "Dingy - Naves",
+    "km": 4,
+    "cl": "II-III suivant n ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P3- Dingy - Naves 4 km Cl II-III suivant n ... Navigable"
+   },
+   {
+    "id": 967,
+    "n": 4,
+    "name": "Naves - Brogny",
+    "km": 6,
+    "cl": "II-III suivant n ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P4- Naves - Brogny 6 km Cl II-III suivant n ... Navigable"
+   },
+   {
+    "id": 2832,
+    "n": 5,
+    "name": "- Barrage de Cran-Gevrier à la centrale de Ronzy",
+    "km": 3,
+    "cl": null,
+    "e": null,
+    "status": "Navigable",
+    "raw": "P5- - Barrage de Cran-Gevrier à la centrale de Ronzy 3 km Cl cl.2-3 , + 1 rap ... Navigable"
+   },
+   {
+    "id": 2833,
+    "n": 6,
+    "name": "Gorges inférieures du Fier de la centrale de Chavaroche au Moulinet",
+    "km": 7.5,
+    "cl": "II (3)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P6- Gorges inférieures du Fier de la centrale de Chavaroche au Moulinet 7.5 km Cl II (3) Navigable"
+   }
+  ]
+ },
+ "fontauliere": {
+  "t": 1797532507517,
+  "p": [
+   {
+    "id": 1437,
+    "n": 1,
+    "name": "Haute Fontaulière",
+    "km": 2.5,
+    "cl": "IV-V (1X)",
+    "e": "E3",
+    "status": "Non Navigable",
+    "raw": "P1- Haute Fontaulière 2,5 km Cl IV-V (1X) E3 Non Navigable"
+   },
+   {
+    "id": 1438,
+    "n": 2,
+    "name": "Moyenne Fontaulière",
+    "km": 6,
+    "cl": "IV (selon 700 ri ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Moyenne Fontaulière 6 km Cl IV (selon 700 ri ... Non Navigable"
+   },
+   {
+    "id": 1182,
+    "n": null,
+    "name": "P3",
+    "km": 3,
+    "cl": "IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3 3 km Cl IV, un passage c ... Non Navigable"
+   }
+  ]
+ },
+ "ardeche-haute": {
+  "t": 1797532508774,
+  "p": [
+   {
+    "id": 1092,
+    "n": 1,
+    "name": "Astet-Meyres 6 (si arre ... Cl IV V (6) Non Navigable",
+    "km": null,
+    "cl": "IV V (6)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Astet-Meyres 6 (si arre ... Cl IV V (6) Non Navigable"
+   },
+   {
+    "id": 1419,
+    "n": 2,
+    "name": "mayres -pont du diable",
+    "km": 10,
+    "cl": null,
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- mayres -pont du diable 10 km Cl cl4(5)e1jusqu'a ... Non Navigable"
+   },
+   {
+    "id": 2806,
+    "n": 3,
+    "name": "pont du diable - Pont de Labeaume",
+    "km": 7,
+    "cl": "II-III (IV)+",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P3- pont du diable - Pont de Labeaume 7 km Cl II-III (IV)+ E1( ... Non Navigable"
+   }
+  ]
+ },
+ "rio-gallego": {
+  "t": 1797532509934,
+  "p": [
+   {
+    "id": 1231,
+    "n": 2,
+    "name": "Parcours Classique",
+    "km": 7,
+    "cl": "II III (4) /",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2- Parcours Classique 7 km Cl II III (4) / E1 Non Navigable"
+   }
+  ]
+ },
+ "Gardon": {
+  "t": 1797532511146,
+  "p": [
+   {
+    "id": 3199,
+    "n": 1,
+    "name": "Gorges du Gardon",
+    "km": 22.1,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Gorges du Gardon 22.1 km Cl I-II Pas de référence de niveau"
+   },
+   {
+    "id": 3200,
+    "n": 2,
+    "name": "Pont Du Gard",
+    "km": 5.6,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Pont Du Gard 5.6 km Cl I-II Pas de référence de niveau"
+   }
+  ]
+ },
+ "garona": {
+  "t": 1797532512408,
+  "p": [
+   {
+    "id": 867,
+    "n": 1,
+    "name": "Salardu-Vielha",
+    "km": 9,
+    "cl": "IV puis IV+(x",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Salardu-Vielha 9 km Cl IV puis IV+(x,5) ... Non Navigable"
+   },
+   {
+    "id": 1992,
+    "n": 2,
+    "name": "Vielha-PontEsBordes",
+    "km": 8,
+    "cl": "III (D)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Vielha-PontEsBordes 8 km Cl III (D) Non Navigable"
+   },
+   {
+    "id": 1073,
+    "n": 3,
+    "name": "Val d'Aran",
+    "km": 7.2,
+    "cl": "III-IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- Val d'Aran 7.2 km Cl III-IV Non Navigable"
+   },
+   {
+    "id": 1180,
+    "n": 4,
+    "name": "Le parcours des contrebandiers",
+    "km": 7.6,
+    "cl": "III/IV puis II-I ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Le parcours des contrebandiers 7,6 km Cl III/IV puis II-I ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "gave-de-pau-1": {
+  "t": 1797532513534,
+  "p": [
+   {
+    "id": 1423,
+    "n": null,
+    "name": "P1",
+    "km": 12,
+    "cl": "II à petit III ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1 12 km Cl II à petit III ... Pas de référence de niveau"
+   },
+   {
+    "id": 1568,
+    "n": 2,
+    "name": "Lourdes - Rieulhès ? km Cl II passages III ... Pas de référence de niveau",
+    "km": null,
+    "cl": "II passages III ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Lourdes - Rieulhès ? km Cl II passages III ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "giffre": {
+  "t": 1797532514937,
+  "p": [
+   {
+    "id": 1486,
+    "n": 0,
+    "name": "Giffre du Fer à Cheval",
+    "km": 0.85,
+    "cl": "IV -",
+    "e": "E2",
+    "status": null,
+    "raw": "P0- Giffre du Fer à Cheval 0,850 km Cl IV - E2 Pas de référence de niveau"
+   },
+   {
+    "id": 993,
+    "n": 1,
+    "name": "Haut Giffres",
+    "km": 5,
+    "cl": "II-V",
+    "e": "E2",
+    "status": null,
+    "raw": "P1- Haut Giffres 5 km Cl II-V, E2 Pas de référence de niveau"
+   },
+   {
+    "id": 994,
+    "n": 2,
+    "name": "Disons... le parcours commercial :-)) 9 (de Sixt ... Cl II-III (5 à l'e ... Pas de référence de niveau",
+    "km": null,
+    "cl": "II-III (5 à l'e ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Disons... le parcours commercial :-)) 9 (de Sixt ... Cl II-III (5 à l'e ... Pas de référence de niveau"
+   },
+   {
+    "id": 2214,
+    "n": 3,
+    "name": "Gorges de mieussy",
+    "km": 5,
+    "cl": "II-III (4) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Gorges de mieussy 5 km Cl II-III (4) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Guadalquivir": {
+  "t": 1797532515889,
+  "p": [
+   {
+    "id": 3271,
+    "n": 1,
+    "name": "Charco del Aceite - Puente Ortega",
+    "km": 10.8,
+    "cl": "II (III à III+ ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Charco del Aceite - Puente Ortega 10.8 km Cl II (III à III+ ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "guil": {
+  "t": 1797532517402,
+  "p": [
+   {
+    "id": 1689,
+    "n": 1,
+    "name": "Abriès - Ville Vieille",
+    "km": 10,
+    "cl": "II/III(4) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Abriès - Ville Vieille 10 km Cl II/III(4) Pas de référence de niveau"
+   },
+   {
+    "id": 1075,
+    "n": 2,
+    "name": "Combes du guil (Château Queyras + Ange Gardien) env.",
+    "km": 4,
+    "cl": "IV (5)",
+    "e": "E4",
+    "status": null,
+    "raw": "P2- Combes du guil (Château Queyras + Ange Gardien) env. 4 km Cl IV (5), E4 (Chat ... Pas de référence de niveau"
+   },
+   {
+    "id": 1093,
+    "n": 3,
+    "name": "triple chute-maison du roy",
+    "km": 8,
+    "cl": "3 4 (5)",
+    "e": "E2",
+    "status": null,
+    "raw": "P3- triple chute-maison du roy 8 km Cl 3 4 (5) E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2261,
+    "n": 4,
+    "name": "Combe Chauve",
+    "km": 5,
+    "cl": "III IV(+)",
+    "e": null,
+    "status": null,
+    "raw": "P4- Combe Chauve 5 km Cl III IV(+), infra ... Pas de référence de niveau"
+   },
+   {
+    "id": 1340,
+    "n": null,
+    "name": "P5",
+    "km": 4,
+    "cl": "II / III",
+    "e": "E1",
+    "status": null,
+    "raw": "P5 4 km Cl II / III E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "gyronde": {
+  "t": 1797532518389,
+  "p": [
+   {
+    "id": 1079,
+    "n": 1,
+    "name": "Vallouise avant les infrans",
+    "km": 5,
+    "cl": "III/IV EI Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Vallouise avant les infrans 5 km Cl III/IV EI Pas de référence de niveau"
+   },
+   {
+    "id": 1080,
+    "n": 2,
+    "name": "les Vigneaux l'argentière",
+    "km": 6,
+    "cl": "III/IV E II/II ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- les Vigneaux l'argentière 6 km Cl III/IV E II/II ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "herault": {
+  "t": 1797532519776,
+  "p": [
+   {
+    "id": 1945,
+    "n": 1,
+    "name": "Les Sources",
+    "km": 5,
+    "cl": "IV (4+)",
+    "e": "E3",
+    "status": "Non Navigable",
+    "raw": "P1- Les Sources 5 km Cl IV (4+) E3 Non Navigable"
+   },
+   {
+    "id": 1946,
+    "n": 2,
+    "name": "Haut Hérault",
+    "km": 9,
+    "cl": "III (4)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2- Haut Hérault 9 km Cl III (4) E1 Non Navigable"
+   },
+   {
+    "id": 1944,
+    "n": 3,
+    "name": "Gorges de l'Hérault (Classique)",
+    "km": 9,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P3- Gorges de l'Hérault (Classique) 9 km Cl II (3) E1 Navigable"
+   },
+   {
+    "id": 1082,
+    "n": 4,
+    "name": "Canyon du Diable (ou de Saint-Guilhem-le-Désert)",
+    "km": 5,
+    "cl": "III-IV",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P4- Canyon du Diable (ou de Saint-Guilhem-le-Désert) 5 km Cl III-IV E2 Navigable"
+   }
+  ]
+ },
+ "Inn": {
+  "t": 1797532520719,
+  "p": [
+   {
+    "id": 2550,
+    "n": 3,
+    "name": "Gorge de Tösens",
+    "km": 9,
+    "cl": "III - IV",
+    "e": "E1",
+    "status": null,
+    "raw": "P3- Gorge de Tösens 9 km Cl III - IV, E1 Pas de référence de niveau"
+   },
+   {
+    "id": 2551,
+    "n": 5,
+    "name": "Gorge de Landeck",
+    "km": 6,
+    "cl": "III - IV",
+    "e": "E2",
+    "status": null,
+    "raw": "P5- Gorge de Landeck 6 km Cl III - IV, E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2193,
+    "n": 7,
+    "name": "Imster Schlucht (Montagnes russes)",
+    "km": 14,
+    "cl": "III",
+    "e": "E1",
+    "status": null,
+    "raw": "P7- Imster Schlucht (Montagnes russes) 14 km Cl III, E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "iraty": {
+  "t": 1797532521963,
+  "p": [
+   {
+    "id": 1475,
+    "n": 1,
+    "name": "Parcours supérieur 8 + 3 born ... Cl II-III-IV (5+) p ... ND",
+    "km": null,
+    "cl": "II-III-IV (5+) p ...",
+    "e": null,
+    "status": "ND",
+    "raw": "P1- Parcours supérieur 8 + 3 born ... Cl II-III-IV (5+) p ... ND"
+   },
+   {
+    "id": 1288,
+    "n": 3,
+    "name": "Olaldea-Oroz Betelu Cl ? Non Navigable",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- Olaldea-Oroz Betelu Cl ? Non Navigable"
+   },
+   {
+    "id": 2855,
+    "n": 6,
+    "name": "Foz de Lumbier",
+    "km": 8,
+    "cl": "II-III",
+    "e": null,
+    "status": "ND",
+    "raw": "P6- Foz de Lumbier 8 km Cl II-III ND"
+   }
+  ]
+ },
+ "isere": {
+  "t": 1797532546222,
+  "p": [
+   {
+    "id": 3252,
+    "n": 1,
+    "name": "Isère",
+    "km": 4.1,
+    "cl": "II - IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Isère 4.1 km Cl II - IV Pas de référence de niveau"
+   },
+   {
+    "id": 1729,
+    "n": null,
+    "name": "P2",
+    "km": 8,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P2 8 km Cl II (3), E1 Pas de référence de niveau"
+   },
+   {
+    "id": 910,
+    "n": 3,
+    "name": "Bellentre-Aime",
+    "km": 5,
+    "cl": "IV",
+    "e": "E1",
+    "status": null,
+    "raw": "P3- Bellentre-Aime 5 km Cl IV, E1 Pas de référence de niveau"
+   },
+   {
+    "id": 945,
+    "n": 4,
+    "name": "Aime Centron",
+    "km": 7,
+    "cl": "IV",
+    "e": "E2",
+    "status": null,
+    "raw": "P4- Aime Centron 7 km Cl IV, E2 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Jerte": {
+  "t": 1797532546883,
+  "p": [
+   {
+    "id": 3161,
+    "n": 1,
+    "name": "Haut Jerte",
+    "km": 4.7,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haut Jerte 4.7 km Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3162,
+    "n": 2,
+    "name": "Bas Jerte",
+    "km": 4.7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Bas Jerte 4.7 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Kitkajoki": {
+  "t": 1797532548063,
+  "p": [
+   {
+    "id": 3194,
+    "n": 1,
+    "name": "Kitkajoki supérieure",
+    "km": 14.7,
+    "cl": "I-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Kitkajoki supérieure 14.7 km Cl I-III Pas de référence de niveau"
+   },
+   {
+    "id": 3196,
+    "n": 2,
+    "name": "Kitkajoki Partie inférieure de Juuma à la Russie",
+    "km": 22,
+    "cl": "II-IV(X) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Kitkajoki Partie inférieure de Juuma à la Russie 22 km Cl II-IV(X) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Komarnica": {
+  "t": 1797532549261,
+  "p": [
+   {
+    "id": 3267,
+    "n": 1,
+    "name": "Canyon de la Komarnica",
+    "km": 9.2,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Canyon de la Komarnica 9.2 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "koritnica": {
+  "t": 1797532550466,
+  "p": [
+   {
+    "id": 1585,
+    "n": 1,
+    "name": "Kluze- Vodenca",
+    "km": 3,
+    "cl": "II/III (4)E1 Pas de référence de niveau",
+    "e": "E1",
+    "status": null,
+    "raw": "P1- Kluze- Vodenca 3 km Cl II/III (4)E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Kuusinkijoki": {
+  "t": 1797532551660,
+  "p": [
+   {
+    "id": 3129,
+    "n": 1,
+    "name": "Kuusinkijoki",
+    "km": 15.7,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Kuusinkijoki 15.7 km Cl II Pas de référence de niveau"
+   }
+  ]
+ },
+ "Lima": {
+  "t": 1797532552908,
+  "p": [
+   {
+    "id": 3257,
+    "n": 4,
+    "name": "Media de Ponte Nero a Ponte militare di Cevoli",
+    "km": 3.7,
+    "cl": "III-IV(IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Media de Ponte Nero a Ponte militare di Cevoli 3.7 km Cl III-IV(IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3258,
+    "n": 5,
+    "name": "Bassa di Ponte militare di Cevoli a Ponte delle Catene",
+    "km": 8.7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Bassa di Ponte militare di Cevoli a Ponte delle Catene 8.7 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Llobregat": {
+  "t": 1797532554085,
+  "p": [
+   {
+    "id": 2823,
+    "n": 2,
+    "name": "Classico (Bergueda)",
+    "km": 5,
+    "cl": "III-IV",
+    "e": "E1",
+    "status": null,
+    "raw": "P2- Classico (Bergueda) 5 km Cl III-IV E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Loisach": {
+  "t": 1797532555251,
+  "p": [
+   {
+    "id": 2185,
+    "n": 1,
+    "name": "Griesenschlucht",
+    "km": 5,
+    "cl": "III (IV)",
+    "e": "E2",
+    "status": null,
+    "raw": "P1- Griesenschlucht 5 km Cl III (IV), E2 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Lor": {
+  "t": 1797532556458,
+  "p": [
+   {
+    "id": 3167,
+    "n": 1,
+    "name": "Haut Lor",
+    "km": 16,
+    "cl": "II-III(3+) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haut Lor 16 km Cl II-III(3+) Pas de référence de niveau"
+   },
+   {
+    "id": 3166,
+    "n": 2,
+    "name": "Milieu du Rio Lor",
+    "km": 11.5,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Milieu du Rio Lor 11.5 km Cl II-III Pas de référence de niveau"
+   },
+   {
+    "id": 3165,
+    "n": 3,
+    "name": "Bass Lor",
+    "km": 10.4,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Bass Lor 10.4 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Lot-2": {
+  "t": 1797532557682,
+  "p": [
+   {
+    "id": 2450,
+    "n": 1,
+    "name": "Goli sup",
+    "km": 5,
+    "cl": "III - IV",
+    "e": "E2",
+    "status": null,
+    "raw": "P1- Goli sup 5 km Cl III - IV E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2451,
+    "n": 2,
+    "name": "Goli bas",
+    "km": 8,
+    "cl": "II - III",
+    "e": "E2",
+    "status": null,
+    "raw": "P2- Goli bas 8 km Cl II - III E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2452,
+    "n": 3,
+    "name": "Entraygues - Le port",
+    "km": 10,
+    "cl": "I - II (3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P3- Entraygues - Le port 10 km Cl I - II (3) E1 Pas de référence de niveau"
+   },
+   {
+    "id": 2453,
+    "n": 4,
+    "name": "Le port - Grand Vabre",
+    "km": 10,
+    "cl": "I - II",
+    "e": "E1",
+    "status": null,
+    "raw": "P4- Le port - Grand Vabre 10 km Cl I - II E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Lumi_i_Shales": {
+  "t": 1797532558860,
+  "p": [
+   {
+    "id": 3211,
+    "n": 1,
+    "name": "De Nderlysaj a Ura e Re",
+    "km": 9.1,
+    "cl": "IV-V(X) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- De Nderlysaj a Ura e Re 9.1 km Cl IV-V(X) Pas de référence de niveau"
+   },
+   {
+    "id": 3210,
+    "n": 2,
+    "name": "De Nderlysaj a Ura e Re",
+    "km": 14,
+    "cl": "III-IV (X) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- De Nderlysaj a Ura e Re 14 km Cl III-IV (X) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Machakhlistskali": {
+  "t": 1797532560022,
+  "p": [
+   {
+    "id": 2800,
+    "n": 2,
+    "name": "Kokoleti",
+    "km": 7,
+    "cl": "IV (4+) III",
+    "e": "E1",
+    "status": null,
+    "raw": "P2- Kokoleti 7 km Cl IV (4+) III E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "assif-meloul": {
+  "t": 1797532561233,
+  "p": [
+   {
+    "id": 1464,
+    "n": 0,
+    "name": "partie haute Cl II à IV(4+) Pas de référence de niveau",
+    "km": null,
+    "cl": "II à IV(4+) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P0- partie haute Cl II à IV(4+) Pas de référence de niveau"
+   },
+   {
+    "id": 1393,
+    "n": 1,
+    "name": "1er pont routier -> confluence avec l'Ahansal",
+    "km": 8,
+    "cl": "2 -3 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- 1er pont routier -> confluence avec l'Ahansal 8 km Cl classe 2 -3 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Mijares-2": {
+  "t": 1797532562492,
+  "p": [
+   {
+    "id": 3127,
+    "n": 4,
+    "name": "De Monzona a Campos de Arenoso",
+    "km": 7,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- De Monzona a Campos de Arenoso 7 km Cl II-III Pas de référence de niveau"
+   },
+   {
+    "id": 3163,
+    "n": 5,
+    "name": "Estrechos de Montanejos",
+    "km": 1.6,
+    "cl": "III (III+",
+    "e": null,
+    "status": null,
+    "raw": "P5- Estrechos de Montanejos 1.6 km Cl III (III+,IV) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Moraca": {
+  "t": 1797532563658,
+  "p": [
+   {
+    "id": 3028,
+    "n": 1,
+    "name": "upper Moraca canyon",
+    "km": 16,
+    "cl": "IV(5)",
+    "e": "E3",
+    "status": null,
+    "raw": "P1- upper Moraca canyon 16 km Cl IV(5) E3 Pas de référence de niveau"
+   },
+   {
+    "id": 3241,
+    "n": 2,
+    "name": "Middle Moraca",
+    "km": 9.4,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Middle Moraca 9.4 km Cl III-IV Pas de référence de niveau"
+   }
+  ]
+ },
+ "NERETVA": {
+  "t": 1797532564873,
+  "p": [
+   {
+    "id": 2651,
+    "n": 2,
+    "name": "Gorges de la Neretva",
+    "km": 25,
+    "cl": "II et 5 passages ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Gorges de la Neretva 25 km Cl II et 5 passages ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "neste-d-aure": {
+  "t": 1797532566264,
+  "p": [
+   {
+    "id": 1395,
+    "n": null,
+    "name": "P0 Cl III puis IV/V ve ... Navigable",
+    "km": null,
+    "cl": "III puis IV/V ve ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P0 Cl III puis IV/V ve ... Navigable"
+   },
+   {
+    "id": 970,
+    "n": 1,
+    "name": "St Lary - Cadeac",
+    "km": 9,
+    "cl": "II-III-D",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P1- St Lary - Cadeac 9 km Cl II-III-D Navigable"
+   },
+   {
+    "id": 971,
+    "n": 2,
+    "name": "Gorges de Cadeac (Cadeac - Arreau)",
+    "km": 2,
+    "cl": "III-III+ - D",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P2- Gorges de Cadeac (Cadeac - Arreau) 2 km Cl III-III+ - D Navigable"
+   },
+   {
+    "id": 1033,
+    "n": 3,
+    "name": "Arreau / Camous",
+    "km": 6,
+    "cl": "II (3)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P3- Arreau / Camous 6 km Cl II (3) Navigable"
+   }
+  ]
+ },
+ "neste-du-louron": {
+  "t": 1797532567290,
+  "p": [
+   {
+    "id": 3235,
+    "n": 2,
+    "name": "Genos-Avajan",
+    "km": 3.5,
+    "cl": null,
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Genos-Avajan 3.5 km Cl ? Non Navigable"
+   },
+   {
+    "id": 1507,
+    "n": 3,
+    "name": "Avajan - Arreau",
+    "km": 8,
+    "cl": "II-III-IV (4 ou ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- Avajan - Arreau 8 km Cl II-III-IV (4 ou ... Non Navigable"
+   }
+  ]
+ },
+ "grande-nive": {
+  "t": 1797532568503,
+  "p": [
+   {
+    "id": 1526,
+    "n": 2,
+    "name": "Ossès-Bidarray",
+    "km": 5,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P2- Ossès-Bidarray 5 km Cl II-III E1 Navigable"
+   },
+   {
+    "id": 3169,
+    "n": 3,
+    "name": "Nive Classique - Guibelarte - Itxassou",
+    "km": 4,
+    "cl": "2-3",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P3- Nive Classique - Guibelarte - Itxassou 4 km Cl 2-3 Navigable"
+   },
+   {
+    "id": 3168,
+    "n": 4,
+    "name": "Itxassou - Cambo",
+    "km": 5.5,
+    "cl": "2-3",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P4- Itxassou - Cambo 5.5 km Cl 2-3 Navigable"
+   }
+  ]
+ },
+ "noguera-pallaresa": {
+  "t": 1797532570032,
+  "p": [
+   {
+    "id": 901,
+    "n": 1,
+    "name": "Haute Palla : Gorges sous barrage de Boren",
+    "km": 5,
+    "cl": "IV-V",
+    "e": "E3",
+    "status": null,
+    "raw": "P1- Haute Palla : Gorges sous barrage de Boren 5 km Cl IV-V, E3 pour en ... Pas de référence de niveau"
+   },
+   {
+    "id": 902,
+    "n": 2,
+    "name": "Escalo-Llavorsi",
+    "km": 8,
+    "cl": "II jusqu'à la d ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Escalo-Llavorsi 8 km Cl II jusqu'à la d ... Non Navigable"
+   },
+   {
+    "id": 903,
+    "n": 3,
+    "name": "Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable",
+    "km": null,
+    "cl": "III puis IV (4+) ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- Palla classique 11 à 12 k ... Cl III puis IV (4+) ... Non Navigable"
+   },
+   {
+    "id": 905,
+    "n": 4,
+    "name": "Rialp-Sort",
+    "km": 4,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P4- Rialp-Sort 4 km Cl II (3), E1 Non Navigable"
+   },
+   {
+    "id": 904,
+    "n": 5,
+    "name": "Sort-Gerri",
+    "km": 13,
+    "cl": "II puis III (4+) ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P5- Sort-Gerri 13 km Cl II puis III (4+) ... Non Navigable"
+   },
+   {
+    "id": 906,
+    "n": 6,
+    "name": "CONGOST de COLLEGATS",
+    "km": 7.5,
+    "cl": "II-III (3+)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P6- CONGOST de COLLEGATS 7,5 km Cl II-III (3+), E1 Non Navigable"
+   }
+  ]
+ },
+ "Noguera_Ribagorzana": {
+  "t": 1797532571064,
+  "p": [
+   {
+    "id": 3115,
+    "n": 3,
+    "name": "Congost de Mont-rebei",
+    "km": 11,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Congost de Mont-rebei 11 km Cl I-II Pas de référence de niveau"
+   }
+  ]
+ },
+ "orb": {
+  "t": 1797532572095,
+  "p": [
+   {
+    "id": 1227,
+    "n": 1,
+    "name": "Colombières-Tarassac",
+    "km": 4,
+    "cl": "I II (3)",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P1- Colombières-Tarassac 4 km Cl I II (3), E1 Non Navigable"
+   },
+   {
+    "id": 1228,
+    "n": 2,
+    "name": "Tarassac-Ceps",
+    "km": 9,
+    "cl": "1-2-3",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P2- Tarassac-Ceps 9 km Cl 1-2-3, E1 Non Navigable"
+   },
+   {
+    "id": 1237,
+    "n": 3,
+    "name": "CEPS - CESSENON",
+    "km": 15,
+    "cl": "1 - 2 PAR ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3- CEPS - CESSENON 15 km Cl CLASSE 1 - 2 PAR ... Non Navigable"
+   }
+  ]
+ },
+ "Osum": {
+  "t": 1797532573251,
+  "p": [
+   {
+    "id": 3202,
+    "n": 1,
+    "name": "canyon d'Osum",
+    "km": 9,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- canyon d'Osum 9 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Oulankajoki": {
+  "t": 1797532574483,
+  "p": [
+   {
+    "id": 3275,
+    "n": 1,
+    "name": "Haute Oulankajoki",
+    "km": 22.3,
+    "cl": "II-III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haute Oulankajoki 22.3 km Cl II-III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3276,
+    "n": 2,
+    "name": "Basse Oulankajoki",
+    "km": 25.5,
+    "cl": "I Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Basse Oulankajoki 25.5 km Cl I Pas de référence de niveau"
+   }
+  ]
+ },
+ "oued-oum-erbia": {
+  "t": 1797532575694,
+  "p": [
+   {
+    "id": 1150,
+    "n": 1,
+    "name": "Parcours des sources",
+    "km": 15,
+    "cl": "IV/V",
+    "e": null,
+    "status": null,
+    "raw": "P1- Parcours des sources 15 km envi ... Cl cl IV/V, puis II ... Pas de référence de niveau"
+   },
+   {
+    "id": 1390,
+    "n": 2,
+    "name": "Après les sources->pont routier",
+    "km": 15,
+    "cl": "2-4 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Après les sources->pont routier 15 km Cl classe 2-4 Pas de référence de niveau"
+   },
+   {
+    "id": 1391,
+    "n": 3,
+    "name": "le pont de... -> El Borg",
+    "km": 15,
+    "cl": "2 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- le pont de... -> El Borg 15 km Cl classe 2 Pas de référence de niveau"
+   },
+   {
+    "id": 1392,
+    "n": 4,
+    "name": "El Borg -> Khénifra 10-",
+    "km": 12,
+    "cl": "2 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- El Borg -> Khénifra 10-12 km Cl classe 2 Pas de référence de niveau"
+   }
+  ]
+ },
+ "PAIVA": {
+  "t": 1797532577897,
+  "p": [
+   {
+    "id": 2474,
+    "n": 3,
+    "name": "Sex Up",
+    "km": 5,
+    "cl": "IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Sex Up 5 km Cl IV Pas de référence de niveau"
+   },
+   {
+    "id": 2477,
+    "n": 5,
+    "name": "Garganta",
+    "km": 7,
+    "cl": "IV",
+    "e": null,
+    "status": null,
+    "raw": "P5- Garganta 7 km Cl IV, 5 (salto) Pas de référence de niveau"
+   },
+   {
+    "id": 2479,
+    "n": 6,
+    "name": "Baixo Paiva",
+    "km": 15,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P6- Baixo Paiva 15 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Piva": {
+  "t": 1797532578489,
+  "p": [
+   {
+    "id": 3269,
+    "n": 1,
+    "name": "canyon de la Piva - Mratinje à Scepan Polje",
+    "km": 9.1,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- canyon de la Piva - Mratinje à Scepan Polje 9.1 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Porma": {
+  "t": 1797532579641,
+  "p": [
+   {
+    "id": 3248,
+    "n": 1,
+    "name": "Porma barrage to Cerecedo - Boñar",
+    "km": 6,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Porma barrage to Cerecedo - Boñar 6 km Cl II-III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Rambla_de_la_Viuda": {
+  "t": 1797532580838,
+  "p": []
+ },
+ "Saalach": {
+  "t": 1797532582053,
+  "p": [
+   {
+    "id": 1878,
+    "n": 5,
+    "name": "Teufelsschlucht",
+    "km": 3,
+    "cl": "IV(5) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Teufelsschlucht 3 km Cl IV(5) Pas de référence de niveau"
+   }
+  ]
+ },
+ "sanna": {
+  "t": 1797532583289,
+  "p": [
+   {
+    "id": 1127,
+    "n": 1,
+    "name": "classique Cl classe IV+ ou V ... Pas de référence de niveau",
+    "km": null,
+    "cl": "IV+ ou V ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- classique Cl classe IV+ ou V ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "Sava_Bohinjka": {
+  "t": 1797532585494,
+  "p": [
+   {
+    "id": 2568,
+    "n": 3,
+    "name": "Section moyenne",
+    "km": 4,
+    "cl": "III - IV",
+    "e": "E1",
+    "status": null,
+    "raw": "P3- Section moyenne 4 km Cl III - IV, E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Savinajoki": {
+  "t": 1797532586076,
+  "p": []
+ },
+ "rio-segre": {
+  "t": 1797532587275,
+  "p": [
+   {
+    "id": 2727,
+    "n": 2,
+    "name": "Isovol-Martinet",
+    "km": 12,
+    "cl": "II/3(4)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Isovol-Martinet 12 km Cl cl II/3(4) Non Navigable"
+   },
+   {
+    "id": 1067,
+    "n": 3,
+    "name": "Martinet - Arséguel",
+    "km": 9.5,
+    "cl": "III-IV (5)",
+    "e": "E2",
+    "status": null,
+    "raw": "P3- Martinet - Arséguel 9,5 km Cl III-IV (5), E2 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Sella": {
+  "t": 1797532588477,
+  "p": [
+   {
+    "id": 2739,
+    "n": null,
+    "name": "P1 Cl ? Pas de référence de niveau",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P1 Cl ? Pas de référence de niveau"
+   },
+   {
+    "id": 2738,
+    "n": 2,
+    "name": "Alto Sella",
+    "km": 9,
+    "cl": "III+ (4) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Alto Sella 9 km Cl III+ (4) Pas de référence de niveau"
+   },
+   {
+    "id": 2737,
+    "n": 3,
+    "name": "Parcours Rafting commercial",
+    "km": 10,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Parcours Rafting commercial 10 km Cl III Pas de référence de niveau"
+   },
+   {
+    "id": 2740,
+    "n": 5,
+    "name": "Cangas de Onís - Arriondas",
+    "km": 9,
+    "cl": "II-III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Cangas de Onís - Arriondas 9 km Cl II-III Pas de référence de niveau"
+   },
+   {
+    "id": 2741,
+    "n": 6,
+    "name": "Sella classique",
+    "km": 20,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P6- Sella classique 20 km Cl II Pas de référence de niveau"
+   }
+  ]
+ },
+ "Sermenza": {
+  "t": 1797532589644,
+  "p": [
+   {
+    "id": 1743,
+    "n": 1,
+    "name": "Sermenzino",
+    "km": 3,
+    "cl": "V(6-X)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P1- Sermenzino 3 km Cl V(6-X) Navigable"
+   },
+   {
+    "id": 1745,
+    "n": 3,
+    "name": "Partie basse",
+    "km": 6,
+    "cl": "IV(5)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P3- Partie basse 6 km Cl IV(5) Navigable"
+   }
+  ]
+ },
+ "sesia": {
+  "t": 1797532591145,
+  "p": [
+   {
+    "id": 846,
+    "n": 1,
+    "name": "RIVA-MOLLIA 3,5 ou 4,5 ... Cl IV (5), E2-E3 Navigable",
+    "km": null,
+    "cl": "IV (5)",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P1- RIVA-MOLLIA 3,5 ou 4,5 ... Cl IV (5), E2-E3 Navigable"
+   },
+   {
+    "id": 1304,
+    "n": 2,
+    "name": "Golette de Mollia o,",
+    "km": 8,
+    "cl": "V où + en fonct ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Golette de Mollia o,8 km Cl V où + en fonct ... Pas de référence de niveau"
+   },
+   {
+    "id": 847,
+    "n": 3,
+    "name": "Mollia-Piode 4 ou",
+    "km": 5,
+    "cl": "III-IV",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P3- Mollia-Piode 4 ou 5 km Cl III-IV, E2 Navigable"
+   },
+   {
+    "id": 848,
+    "n": 4,
+    "name": "Piode-Scopello",
+    "km": 4.5,
+    "cl": "III-IV",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P4- Piode-Scopello 4,5 km Cl III-IV, E2 Navigable"
+   },
+   {
+    "id": 1295,
+    "n": null,
+    "name": "P5",
+    "km": 3.5,
+    "cl": "II-III-IV",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P5 3.5 km Cl II-III-IV Navigable"
+   },
+   {
+    "id": 849,
+    "n": 6,
+    "name": "Les gorges - \" le gole\"",
+    "km": 2.5,
+    "cl": "IV (5",
+    "e": "E2",
+    "status": null,
+    "raw": "P6- Les gorges - \" le gole\" 2,5 km Cl IV (5, 1 X), E2- ... En Alerte"
+   },
+   {
+    "id": 1296,
+    "n": null,
+    "name": "P7",
+    "km": 5,
+    "cl": "II-III passage I ...",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P7 5 km Cl II-III passage I ... Navigable"
+   }
+  ]
+ },
+ "severaisse": {
+  "t": 1797532592045,
+  "p": [
+   {
+    "id": 1149,
+    "n": null,
+    "name": "P1",
+    "km": 8,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1 8 km Cl III-IV Pas de référence de niveau"
+   }
+  ]
+ },
+ "soca": {
+  "t": 1797532593546,
+  "p": [
+   {
+    "id": 1584,
+    "n": 0,
+    "name": "Bunkerji - Confluence avec la Koritnica",
+    "km": 3,
+    "cl": "III(4)E2 suivant ... Pas de référence de niveau",
+    "e": "E2",
+    "status": null,
+    "raw": "P0- Bunkerji - Confluence avec la Koritnica 3 km Cl III(4)E2 suivant ... Pas de référence de niveau"
+   },
+   {
+    "id": 1496,
+    "n": 1,
+    "name": "Confluence Koritnica - pont de &#268;ezso&#269;a",
+    "km": 2,
+    "cl": "II (3)",
+    "e": "E1",
+    "status": null,
+    "raw": "P1- Confluence Koritnica - pont de &#268;ezso&#269;a 2 km Cl II (3) E1 par pe ... Pas de référence de niveau"
+   },
+   {
+    "id": 1499,
+    "n": 2,
+    "name": "Parking entre Žaga et Srpenica - Trnovo",
+    "km": 4,
+    "cl": "II puis III (3+) ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Parking entre Žaga et Srpenica - Trnovo 4 km Cl II puis III (3+) ... Pas de référence de niveau"
+   },
+   {
+    "id": 1497,
+    "n": 3,
+    "name": "Gorge de la So&#269;a",
+    "km": 2,
+    "cl": "IV (4+)",
+    "e": "E2",
+    "status": null,
+    "raw": "P3- Gorge de la So&#269;a 2 km Cl IV (4+), E2 par ... Pas de référence de niveau"
+   },
+   {
+    "id": 1498,
+    "n": 5,
+    "name": "Après la gorge - Kobarid",
+    "km": 3,
+    "cl": "III (3+)",
+    "e": "E1",
+    "status": null,
+    "raw": "P5- Après la gorge - Kobarid 3 km Cl III (3+) E1 par ... Pas de référence de niveau"
+   },
+   {
+    "id": 1522,
+    "n": 6,
+    "name": "la classique de la soca",
+    "km": 7,
+    "cl": "3-4 Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P6- la classique de la soca 7 km Cl 3-4 Pas de référence de niveau"
+   },
+   {
+    "id": 1523,
+    "n": null,
+    "name": "P7",
+    "km": 7,
+    "cl": "4/5/inf par trè ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P7 7 km Cl 4/5/inf par trè ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "sorba": {
+  "t": 1797532594550,
+  "p": [
+   {
+    "id": 1076,
+    "n": 1,
+    "name": "de Rassa au Pont Gênois",
+    "km": 2.5,
+    "cl": "V+",
+    "e": "E3",
+    "status": "Navigable",
+    "raw": "P1- de Rassa au Pont Gênois 2,5 km Cl V+, E3 Navigable"
+   }
+  ]
+ },
+ "Sorgues_d_Entraigues": {
+  "t": 1797532595679,
+  "p": [
+   {
+    "id": 2524,
+    "n": 1,
+    "name": "D'Entraigues à Bédarrides",
+    "km": 6,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P1- D'Entraigues à Bédarrides 6 km Cl ? Pas de référence de niveau"
+   }
+  ]
+ },
+ "souloise": {
+  "t": 1797532596885,
+  "p": [
+   {
+    "id": 939,
+    "n": 1,
+    "name": "Source des Gillardes, le lac",
+    "km": 4.5,
+    "cl": "III-IV (V+",
+    "e": null,
+    "status": null,
+    "raw": "P1- Source des Gillardes, le lac 4.5 km Cl III-IV (V+, X), ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "TARA": {
+  "t": 1797532598116,
+  "p": [
+   {
+    "id": 2641,
+    "n": 2,
+    "name": "Haute Tara",
+    "km": 22,
+    "cl": "II puis III à I ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Haute Tara 22 km Cl II puis III à I ... Pas de référence de niveau"
+   },
+   {
+    "id": 2643,
+    "n": 3,
+    "name": "Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau",
+    "km": null,
+    "cl": "II puis III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Mojkovac-Pont de Durdevica Cl II puis III Pas de référence de niveau"
+   },
+   {
+    "id": 2642,
+    "n": 4,
+    "name": "Gorges de la Tara",
+    "km": 65,
+    "cl": "III",
+    "e": null,
+    "status": null,
+    "raw": "P4- Gorges de la Tara 65 km Cl III, II puis III ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "tarn": {
+  "t": 1797532599675,
+  "p": [
+   {
+    "id": 1512,
+    "n": 1,
+    "name": "Les sources",
+    "km": 4.6,
+    "cl": "IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Les sources 4.6 km Cl IV, V, VI - 1X - ... Non Navigable"
+   },
+   {
+    "id": 1573,
+    "n": null,
+    "name": "P2",
+    "km": 1.8,
+    "cl": "V-VI infran",
+    "e": "E2",
+    "status": "Non Navigable",
+    "raw": "P2 1.8 km Cl V-VI infran E2 Non Navigable"
+   },
+   {
+    "id": 1593,
+    "n": null,
+    "name": "P3",
+    "km": 2.3,
+    "cl": "III+",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3 2.3 km Cl III+, V+, 1V - E ... Non Navigable"
+   },
+   {
+    "id": 914,
+    "n": 4,
+    "name": "Haut Tarn",
+    "km": 7.5,
+    "cl": "V (6)",
+    "e": "E2",
+    "status": "Navigable",
+    "raw": "P4- Haut Tarn 7,5 km Cl V (6), E2 Navigable"
+   },
+   {
+    "id": 941,
+    "n": 5,
+    "name": "Moyen Tarn (Classique) 5 ou",
+    "km": 7,
+    "cl": "III-IV (4+)",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P5- Moyen Tarn (Classique) 5 ou 7 km Cl III-IV (4+) E1 Navigable"
+   },
+   {
+    "id": 942,
+    "n": 6,
+    "name": "Moyen Tarn (la fin)",
+    "km": 4,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Navigable",
+    "raw": "P6- Moyen Tarn (la fin) 4 km Cl II-III E1 Navigable"
+   },
+   {
+    "id": 2399,
+    "n": 7,
+    "name": "Florac - Ste Enimie",
+    "km": 30,
+    "cl": "II-III",
+    "e": "E1",
+    "status": null,
+    "raw": "P7- Florac - Ste Enimie 30 km Cl II-III (E1) Pas de référence de niveau"
+   },
+   {
+    "id": 2400,
+    "n": 8,
+    "name": "Les Gorges du Tarn",
+    "km": 22,
+    "cl": "I-II",
+    "e": "E1",
+    "status": null,
+    "raw": "P8- Les Gorges du Tarn 22 km Cl I-II (E1) Pas de référence de niveau"
+   },
+   {
+    "id": 2403,
+    "n": 10,
+    "name": "Les Vignes - Le Rosier",
+    "km": 12,
+    "cl": "II-III",
+    "e": "E1",
+    "status": null,
+    "raw": "P10- Les Vignes - Le Rosier 12 km Cl II-III (E1) Pas de référence de niveau"
+   }
+  ]
+ },
+ "tech": {
+  "t": 1797532600648,
+  "p": [
+   {
+    "id": 1780,
+    "n": 1,
+    "name": "Haut Tech Cl IV (V) - E2 ND",
+    "km": null,
+    "cl": "IV (V) -",
+    "e": "E2",
+    "status": "ND",
+    "raw": "P1- Haut Tech Cl IV (V) - E2 ND"
+   },
+   {
+    "id": 1266,
+    "n": 2,
+    "name": "Arles-Amèlie( pont Bernardo)",
+    "km": 3,
+    "cl": "II II+ (3)",
+    "e": "E1",
+    "status": "ND",
+    "raw": "P2- Arles-Amèlie( pont Bernardo) 3 km Cl II II+ (3) (E1) ND"
+   },
+   {
+    "id": 1263,
+    "n": 3,
+    "name": "Pont Bernardo-Amélie centre",
+    "km": 3,
+    "cl": "II III (3+)",
+    "e": "E1",
+    "status": "ND",
+    "raw": "P3- Pont Bernardo-Amélie centre 3 km Cl II III (3+) (E1) ND"
+   },
+   {
+    "id": 1264,
+    "n": 5,
+    "name": "les embulsades",
+    "km": 6,
+    "cl": "3",
+    "e": null,
+    "status": "ND",
+    "raw": "P5- les embulsades 6 km Cl 3 ND"
+   }
+  ]
+ },
+ "ter": {
+  "t": 1797532601878,
+  "p": [
+   {
+    "id": 2341,
+    "n": 3,
+    "name": "KAB section (Salt Kayak Festival)",
+    "km": 7,
+    "cl": "III-IV (V)",
+    "e": "E2",
+    "status": null,
+    "raw": "P3- KAB section (Salt Kayak Festival) 7 km Cl III-IV (V) E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2338,
+    "n": null,
+    "name": "P6 Cl ? Pas de référence de niveau",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P6 Cl ? Pas de référence de niveau"
+   },
+   {
+    "id": 2342,
+    "n": 7,
+    "name": "La Pilastra",
+    "km": 0.35,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P7- La Pilastra 0.35 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Ter": {
+  "t": 1797532603036,
+  "p": [
+   {
+    "id": 2341,
+    "n": 3,
+    "name": "KAB section (Salt Kayak Festival)",
+    "km": 7,
+    "cl": "III-IV (V)",
+    "e": "E2",
+    "status": null,
+    "raw": "P3- KAB section (Salt Kayak Festival) 7 km Cl III-IV (V) E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2338,
+    "n": null,
+    "name": "P6 Cl ? Pas de référence de niveau",
+    "km": null,
+    "cl": null,
+    "e": null,
+    "status": null,
+    "raw": "P6 Cl ? Pas de référence de niveau"
+   },
+   {
+    "id": 2342,
+    "n": 7,
+    "name": "La Pilastra",
+    "km": 0.35,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P7- La Pilastra 0.35 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Tormes": {
+  "t": 1797532604226,
+  "p": [
+   {
+    "id": 3173,
+    "n": 1,
+    "name": "Classique de Navalperal de Tormes a Bohoyo",
+    "km": 15,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Classique de Navalperal de Tormes a Bohoyo 15 km Cl III Pas de référence de niveau"
+   }
+  ]
+ },
+ "Tryweryn": {
+  "t": 1797532605429,
+  "p": [
+   {
+    "id": 3122,
+    "n": 1,
+    "name": "Centre national d'eaux vives",
+    "km": 1.5,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Centre national d'eaux vives 1.5 km Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3124,
+    "n": 2,
+    "name": "Lower Tryweryn",
+    "km": 6.6,
+    "cl": "II+-III (IV/-IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Lower Tryweryn 6.6 km Cl II+-III (IV/-IV) Pas de référence de niveau"
+   }
+  ]
+ },
+ "ubaye": {
+  "t": 1797532606866,
+  "p": [
+   {
+    "id": 2818,
+    "n": 1,
+    "name": "Gorge de Saint Paul",
+    "km": 4,
+    "cl": "III IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Gorge de Saint Paul 4 km Cl III IV Non Navigable"
+   },
+   {
+    "id": 1191,
+    "n": null,
+    "name": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable",
+    "km": null,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P4 environ 5 ... Cl II-III, E1 (E2 p ... Non Navigable"
+   },
+   {
+    "id": 986,
+    "n": null,
+    "name": "P5 env.",
+    "km": 6,
+    "cl": "II-III",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P5 env. 6 km Cl II-III, E1 Non Navigable"
+   },
+   {
+    "id": 977,
+    "n": 6,
+    "name": "Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable",
+    "km": null,
+    "cl": "III",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P6- Les Thuiles - Rioclar ? km Cl III, E1 Non Navigable"
+   },
+   {
+    "id": 974,
+    "n": 7,
+    "name": "Ex-infrans du haut ? km Cl IV (4+) Non Navigable",
+    "km": null,
+    "cl": "IV (4+)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P7- Ex-infrans du haut ? km Cl IV (4+) Non Navigable"
+   },
+   {
+    "id": 975,
+    "n": 8,
+    "name": "Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable",
+    "km": null,
+    "cl": "III-IV",
+    "e": "E1",
+    "status": "Non Navigable",
+    "raw": "P8- Martinet - Lauzet ? km Cl III-IV, E1 par B ... Non Navigable"
+   },
+   {
+    "id": 976,
+    "n": 9,
+    "name": "Ex-infrans du Bas",
+    "km": 4,
+    "cl": "IV-V (5+)",
+    "e": "E3",
+    "status": "Non Navigable",
+    "raw": "P9- Ex-infrans du Bas 4 km Cl IV-V (5+), E3 Non Navigable"
+   }
+  ]
+ },
+ "Ulla": {
+  "t": 1797532607818,
+  "p": [
+   {
+    "id": 3141,
+    "n": 1,
+    "name": "Haute Ulla",
+    "km": 4,
+    "cl": "IV-V(V+) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Haute Ulla 4 km Cl IV-V(V+) Pas de référence de niveau"
+   },
+   {
+    "id": 3142,
+    "n": 2,
+    "name": "Ulla Mítico (Ulla moyen)",
+    "km": 7.6,
+    "cl": "III (IV) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Ulla Mítico (Ulla moyen) 7.6 km Cl III (IV) Pas de référence de niveau"
+   },
+   {
+    "id": 3143,
+    "n": 3,
+    "name": "Ulla Commercial section basse",
+    "km": 7.3,
+    "cl": "II ( III) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Ulla Commercial section basse 7.3 km Cl II ( III) Pas de référence de niveau"
+   }
+  ]
+ },
+ "Una": {
+  "t": 1797532609046,
+  "p": [
+   {
+    "id": 3205,
+    "n": 1,
+    "name": "Martin Brod a Kulen Vakuf",
+    "km": 9.7,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Martin Brod a Kulen Vakuf 9.7 km Cl I-II Pas de référence de niveau"
+   },
+   {
+    "id": 3206,
+    "n": 2,
+    "name": "Strbacki Buk a Lohovo",
+    "km": 13,
+    "cl": "III Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Strbacki Buk a Lohovo 13 km Cl III Pas de référence de niveau"
+   },
+   {
+    "id": 3207,
+    "n": 3,
+    "name": "Kostela aun Ostrozac a Bosanska Krupa",
+    "km": 28.8,
+    "cl": "II-II+ Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Kostela aun Ostrozac a Bosanska Krupa 28.8 km Cl II-II+ Pas de référence de niveau"
+   }
+  ]
+ },
+ "Urederra": {
+  "t": 1797532610108,
+  "p": [
+   {
+    "id": 2754,
+    "n": 1,
+    "name": "Alto",
+    "km": 1.5,
+    "cl": "III (4)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Alto 1.5 km Cl III (4) Non Navigable"
+   },
+   {
+    "id": 2758,
+    "n": 2,
+    "name": "Urederra-Ega",
+    "km": 7,
+    "cl": "II-III",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Urederra-Ega 7 km Cl II-III Non Navigable"
+   }
+  ]
+ },
+ "var": {
+  "t": 1797532611748,
+  "p": [
+   {
+    "id": 1030,
+    "n": 2,
+    "name": "Gorges de Daluis env.",
+    "km": 8,
+    "cl": "III à IV suivan ...",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Gorges de Daluis env. 8 km Cl III à IV suivan ... Non Navigable"
+   },
+   {
+    "id": 2239,
+    "n": null,
+    "name": "P3",
+    "km": 6,
+    "cl": "II-III",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P3 6 km Cl II-III Non Navigable"
+   },
+   {
+    "id": 3061,
+    "n": 4,
+    "name": "Entrevaux-Puget",
+    "km": 7,
+    "cl": "II",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P4- Entrevaux-Puget 7 km Cl II Non Navigable"
+   },
+   {
+    "id": 3060,
+    "n": 5,
+    "name": "Puget-Touet",
+    "km": 9,
+    "cl": "II",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P5- Puget-Touet 9 km Cl II Non Navigable"
+   },
+   {
+    "id": 1158,
+    "n": 6,
+    "name": "touët sur var",
+    "km": 12,
+    "cl": "2 et 3",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P6- touët sur var 12 km Cl 2 et 3 Non Navigable"
+   },
+   {
+    "id": 1153,
+    "n": 7,
+    "name": "malaussene la carriere",
+    "km": 7,
+    "cl": "2 a 3",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P7- malaussene la carriere 7 km Cl 2 a 3 Non Navigable"
+   }
+  ]
+ },
+ "veral-rio": {
+  "t": 1797532612725,
+  "p": [
+   {
+    "id": 1476,
+    "n": null,
+    "name": "P1",
+    "km": 5,
+    "cl": "IV-V (x)",
+    "e": "E2",
+    "status": "Non Navigable",
+    "raw": "P1 5 km Cl IV-V (x) E2 Non Navigable"
+   },
+   {
+    "id": 1472,
+    "n": 2,
+    "name": "Premier pont en aval de de Zuriza à Anso 6 à",
+    "km": 7,
+    "cl": "IV",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P2- Premier pont en aval de de Zuriza à Anso 6 à 7 km Cl IV Non Navigable"
+   },
+   {
+    "id": 1653,
+    "n": 4,
+    "name": "Foz Verde",
+    "km": 6,
+    "cl": "IV-III",
+    "e": "E2",
+    "status": "Non Navigable",
+    "raw": "P4- Foz Verde 6 km Cl IV-III E2 Non Navigable"
+   }
+  ]
+ },
+ "verdon": {
+  "t": 1797532613945,
+  "p": [
+   {
+    "id": 1375,
+    "n": 1,
+    "name": "Haut Verdon : d'Allos à Colmars Environ 10 ... Cl III, IV(5) ND",
+    "km": null,
+    "cl": "III",
+    "e": null,
+    "status": "ND",
+    "raw": "P1- Haut Verdon : d'Allos à Colmars Environ 10 ... Cl III, IV(5) ND"
+   },
+   {
+    "id": 1449,
+    "n": null,
+    "name": "P2",
+    "km": 15,
+    "cl": "II+ en majorité ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2 15 km Cl II+ en majorité ... Pas de référence de niveau"
+   },
+   {
+    "id": 1450,
+    "n": 3,
+    "name": "Le P'tit Canyon",
+    "km": 4,
+    "cl": "III (le solitair ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Le P'tit Canyon 4 km Cl III (le solitair ... Pas de référence de niveau"
+   },
+   {
+    "id": 907,
+    "n": 4,
+    "name": "Canyon",
+    "km": 25,
+    "cl": "IV (V)",
+    "e": "E4",
+    "status": null,
+    "raw": "P4- Canyon 25 km Cl IV (V), E4 Pas de référence de niveau"
+   }
+  ]
+ },
+ "vezere-correzienne": {
+  "t": 1797532615034,
+  "p": [
+   {
+    "id": 844,
+    "n": 1,
+    "name": "La Vézère de Bugeat",
+    "km": 8,
+    "cl": "II (4/5)",
+    "e": null,
+    "status": null,
+    "raw": "P1- La Vézère de Bugeat 8 km Cl II (4/5), puis I ... Pas de référence de niveau"
+   },
+   {
+    "id": 845,
+    "n": 2,
+    "name": "Les Gorges de la Virolle",
+    "km": 4,
+    "cl": "V (2 X)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P2- Les Gorges de la Virolle 4 km Cl V (2 X) Navigable"
+   },
+   {
+    "id": 851,
+    "n": 3,
+    "name": "La Haute-Vézère",
+    "km": 14,
+    "cl": "III-IV Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- La Haute-Vézère 14 km Cl III-IV Pas de référence de niveau"
+   },
+   {
+    "id": 857,
+    "n": 4,
+    "name": "La Moyenne-Vézère 17 +",
+    "km": 9,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- La Moyenne-Vézère 17 + 9 km Cl II Pas de référence de niveau"
+   },
+   {
+    "id": 858,
+    "n": 5,
+    "name": "Les gorges de la Moyenne-Vézère (Vigeois - Estivau",
+    "km": 12,
+    "cl": "III",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P5- Les gorges de la Moyenne-Vézère (Vigeois - Estivau 12 km Cl III Navigable"
+   },
+   {
+    "id": 859,
+    "n": 6,
+    "name": "La Basse - Vézère",
+    "km": 19,
+    "cl": "I-II (3: bassin ... Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P6- La Basse - Vézère 19 km Cl I-II (3: bassin ... Pas de référence de niveau"
+   }
+  ]
+ },
+ "vienne-haute-et-moyenne": {
+  "t": 1797532616326,
+  "p": [
+   {
+    "id": 2784,
+    "n": null,
+    "name": "P1",
+    "km": 8,
+    "cl": "IV à IV+ Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1 8 km Cl IV à IV+ Pas de référence de niveau"
+   },
+   {
+    "id": 1922,
+    "n": 2,
+    "name": "Pont de Rempnat - Nedde",
+    "km": 15,
+    "cl": "II(3) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P2- Pont de Rempnat - Nedde 15 km Cl II(3) Pas de référence de niveau"
+   },
+   {
+    "id": 1921,
+    "n": 3,
+    "name": "Nedde - Eymoutiers",
+    "km": 10,
+    "cl": "II(3) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P3- Nedde - Eymoutiers 10 km Cl II(3) Pas de référence de niveau"
+   },
+   {
+    "id": 1923,
+    "n": 4,
+    "name": "Eymoutiers - La Gare",
+    "km": 13,
+    "cl": "III(IV)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P4- Eymoutiers - La Gare 13 km Cl III(IV) Non Navigable"
+   },
+   {
+    "id": 1924,
+    "n": 5,
+    "name": "La Gare - Beaufort",
+    "km": 18,
+    "cl": "II(3) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- La Gare - Beaufort 18 km Cl II(3) Pas de référence de niveau"
+   },
+   {
+    "id": 1926,
+    "n": 6,
+    "name": "Beaufort - Moulin du Got",
+    "km": 4.6,
+    "cl": "II(3)",
+    "e": null,
+    "status": "Navigable",
+    "raw": "P6- Beaufort - Moulin du Got 4.6 km Cl II(3) Navigable"
+   },
+   {
+    "id": 1925,
+    "n": 7,
+    "name": "Moulin du Got - Les Roches",
+    "km": 5,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P7- Moulin du Got - Les Roches 5 km Cl II Pas de référence de niveau"
+   },
+   {
+    "id": 1933,
+    "n": 8,
+    "name": "Les Roches - Le Palais",
+    "km": 7,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P8- Les Roches - Le Palais 7 km Cl II Pas de référence de niveau"
+   },
+   {
+    "id": 1934,
+    "n": 9,
+    "name": "Le Palais - Limoges",
+    "km": 5,
+    "cl": "II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P9- Le Palais - Limoges 5 km Cl II Pas de référence de niveau"
+   },
+   {
+    "id": 1065,
+    "n": 11,
+    "name": "Excideuil-Availles Limousines",
+    "km": 35,
+    "cl": "I passage II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P11- Excideuil-Availles Limousines 35 km Cl I passage II Pas de référence de niveau"
+   }
+  ]
+ },
+ "Voidomatis": {
+  "t": 1797532617558,
+  "p": [
+   {
+    "id": 2697,
+    "n": null,
+    "name": "P1",
+    "km": 5,
+    "cl": "II III IV",
+    "e": "E2",
+    "status": null,
+    "raw": "P1 5 km Cl II III IV E2 Pas de référence de niveau"
+   },
+   {
+    "id": 2698,
+    "n": null,
+    "name": "P2",
+    "km": 5,
+    "cl": "I II",
+    "e": "E1",
+    "status": null,
+    "raw": "P2 5 km Cl I II E1 Pas de référence de niveau"
+   }
+  ]
+ },
+ "Voxnan": {
+  "t": 1797532618586,
+  "p": [
+   {
+    "id": 3215,
+    "n": 1,
+    "name": "Sveg à Rullbo",
+    "km": 21,
+    "cl": "I-II Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P1- Sveg à Rullbo 21 km Cl I-II Pas de référence de niveau"
+   },
+   {
+    "id": 3217,
+    "n": 2,
+    "name": "Rullbo a Rastplats Voxbron",
+    "km": 20,
+    "cl": "II-III (IV",
+    "e": null,
+    "status": null,
+    "raw": "P2- Rullbo a Rastplats Voxbron 20 km Cl II-III (IV, IV+) Pas de référence de niveau"
+   },
+   {
+    "id": 3218,
+    "n": 3,
+    "name": "Rastplats Voxbron a Hylströmmen",
+    "km": 30,
+    "cl": "II (III",
+    "e": null,
+    "status": null,
+    "raw": "P3- Rastplats Voxbron a Hylströmmen 30 km Cl II (III,V) Pas de référence de niveau"
+   },
+   {
+    "id": 3219,
+    "n": 4,
+    "name": "Hylstrommen a Vinstrommen",
+    "km": 10.3,
+    "cl": "I-II (III) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P4- Hylstrommen a Vinstrommen 10.3 km Cl I-II (III) Pas de référence de niveau"
+   },
+   {
+    "id": 3220,
+    "n": 5,
+    "name": "Vinströmmen a Voxnabruck",
+    "km": 16.4,
+    "cl": "I (II) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P5- Vinströmmen a Voxnabruck 16.4 km Cl I (II) Pas de référence de niveau"
+   },
+   {
+    "id": 3221,
+    "n": 6,
+    "name": "Voxnabruck a Edsbyn",
+    "km": 30.9,
+    "cl": "I(II) Pas de référence de niveau",
+    "e": null,
+    "status": null,
+    "raw": "P6- Voxnabruck a Edsbyn 30.9 km Cl I(II) Pas de référence de niveau"
+   }
+  ]
+ },
+ "dordogne": {
+  "t": 1797532619790,
+  "p": [
+   {
+    "id": 1596,
+    "n": 1,
+    "name": "Gorges d'Avèze",
+    "km": 10,
+    "cl": "3(4)",
+    "e": null,
+    "status": "Non Navigable",
+    "raw": "P1- Gorges d'Avèze 10 km Cl 3(4) Non Navigable"
+   }
+  ]
+ }
+}
