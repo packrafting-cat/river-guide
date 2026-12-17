@@ -2,7 +2,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml } from './tramo-info.js?v=2';
+import { durationHtml, transportHtml, splitHtml } from './tramo-info.js?v=3';
 import { mountFlow, hasLiveFlow } from './flow-live.js?v=1';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
@@ -372,7 +372,7 @@ function detailHtml(d) {
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
     d.transport && ['Transporte', transportHtml(d.transport)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
-    !d.slalom && d.track?.loop && ['Track', '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
+    !d.slalom && d.track?.loop && ['Track', d.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],

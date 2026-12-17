@@ -125,7 +125,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
     s.transport && ['Transporte', transportHtml(s.transport)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
-    !s.slalom && s.track?.loop && ['Track', '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
+    !s.slalom && s.track?.loop && ['Track', s.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
     ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],

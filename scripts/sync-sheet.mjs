@@ -678,6 +678,10 @@ function gpsProfile(s) {
  * circulares, subida inicial en las aproximaciones). Solo para GPX circulares o con aproximación detectada:
  * en un GPX normal todo es río. El modo en tierra sale de la columna Transporte.
  */
+/** Rutas circulares en las que la vuelta también es en el agua (p. ej. el Dee: se baja el río y se vuelve
+ * remando por el canal de Llangollen). También vale poner «canal» en la columna Transporte. */
+const WATER_RETURN = new Set(['dee-horseshoe-llangollen', 'dee-repeticion-tramo-clasico-horseshoe-llangollen']);
+
 function gpsSplit(s) {
   if (!s.track || s.kind !== 'river' || s.slalom) return null;
   try {
@@ -719,7 +723,7 @@ function gpsSplit(s) {
     if (river < 0.5 || before + after < 0.5 || before + after < 0.05 * total) return null;
     const r1 = (x) => Math.round(x * 10) / 10;
     const tr = s.transport || '';
-    const mode = /bike/i.test(tr) ? 'bike' : /patinete/i.test(tr) ? 'scooter' : /coche/i.test(tr) ? 'car' : /train/i.test(tr) ? 'train' : /bus/i.test(tr) ? 'bus' : 'walk';
+    const mode = WATER_RETURN.has(s.id) || /canal/i.test(tr) ? 'canal' : /bike/i.test(tr) ? 'bike' : /patinete/i.test(tr) ? 'scooter' : /coche/i.test(tr) ? 'car' : /train/i.test(tr) ? 'train' : /bus/i.test(tr) ? 'bus' : 'walk';
     return { river: r1(river), before: r1(before), after: r1(after), mode, src: i != null && j != null ? 'hoja' : 'auto' };
   } catch { return null; }
 }

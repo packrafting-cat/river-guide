@@ -40,8 +40,8 @@ const fmtH = (h) => String(h).replace('.', ',');
  * @param {{km?:number, kind?:string, flatwater?:boolean, gmax?:number|null, gmin?:number|null}} s
  * @param {number|null} gradient  pendiente media en m/km (o null)
  */
-const LAND_SPEED = { walk: 4, bike: 12, scooter: 10 };
-export const LAND_MODE = { walk: ['🥾', 'a pie'], bike: ['🚲', 'en bici'], scooter: ['🛴', 'en patinete'], car: ['🚗', 'en coche'], train: ['🚆', 'en tren'], bus: ['🚌', 'en autobús'] };
+const LAND_SPEED = { walk: 4, bike: 12, scooter: 10, canal: 3.5 };
+export const LAND_MODE = { walk: ['🥾', 'a pie'], bike: ['🚲', 'en bici'], scooter: ['🛴', 'en patinete'], canal: ['🛶', 'por el canal'], car: ['🚗', 'en coche'], train: ['🚆', 'en tren'], bus: ['🚌', 'en autobús'] };
 
 /**
  * Distancia repartida entre el río y la parte en tierra (rutas circulares y aproximaciones, 93).
@@ -54,6 +54,7 @@ export function splitHtml(sp, fmt = (k) => `${String(k).replace('.', ',')} km`) 
   const km = (k) => `${String(k).replace('.', ',')} km`;
   const parts = [sp.before >= 0.3 && `aproximación ${km(sp.before)}`, sp.after >= 0.3 && `vuelta ${km(sp.after)}`].filter(Boolean).join(' · ');
   const tip = `Calculado con el GPX: ${sp.src === 'hoja' ? 'el río va del embarque al desembarque de la ficha' : 'la parte de río se detecta por el perfil (punto más bajo o subida inicial)'}; el resto es ${how} (${parts}). El modo sale del transporte del tramo.`;
+  if (sp.mode === 'canal') return `<span class="split" title="${esc(`Calculado con el GPX: se baja el río y se vuelve remando por el canal (${km(land)}). Todo el recorrido es en el agua.`)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">· ${icon} ${fmt(land)} de vuelta por el canal (todo en el agua)</span></span>`;
   return `<span class="split" title="${esc(tip)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">· ${icon} ${fmt(land)} ${how}</span></span>`;
 }
 
