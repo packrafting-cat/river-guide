@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    main { max-width: 1000px; margin: 0 auto; padding: 16px 20px 40px; }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; background: #e3ebef; }
+    .on { background: #2e8b57; color: #fff; } .off { background: #c0392b; color: #fff; }
+    .lock { background: #fff; border-radius: 10px; padding: 24px; text-align: center; box-shadow: 0 1px 3px #0002; margin-top: 30px; }
+    h2 { font-size: 16px; margin: 22px 0 8px; color: #0d4f6c; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card { display: block; background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; color: inherit; text-decoration: none; }
+    .card:hover { box-shadow: 0 3px 12px #0003; }
+    .card b { display: block; font-size: 15px; color: #0d6b92; }
+    .card small { color: #5b6b76; }
+    .card .n { float: right; font-weight: 700; font-size: 18px; color: #1d2b33; }
+    .card .n.alert { color: #c0392b; }
+    .ext b::after { content: ' ↗'; font-weight: 400; }
+    .meta { color: #5b6b76; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header><h1>Administración · The River Guide</h1><button type="button" id="conn" class="off">○ Sin conectar</button></header>
+  <main>
+    <div id="lock" class="lock">
+      <p>Esta página es solo para administración. Escribe la clave de administración (ADMIN_TOKEN) para continuar.</p>
+      <button type="button" id="unlock" class="on">Escribir la clave</button>
+      <p id="err" class="meta"></p>
+    </div>
+    <div id="panel" hidden></div>
+  </main>
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

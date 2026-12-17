@@ -1,0 +1,83 @@
+// Portada de administración: solo se muestra con la clave de administración (la misma de /admin/fotos/).
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KEY = 'rg-fotos-v2';
+let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
+const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
+const auth = () => ({ authorization: `Bearer ${token}` });
+const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit';
+const REPO = 'https://github.com/packrafting-cat/river-guide';
+
+const SECTIONS = [
+  ['Herramientas de la River Guide', [
+    { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos' },
+    { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
+    { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
+  ]],
+  ['Páginas públicas para revisar', [
+    { href: '/', t: 'Mapa' }, { href: '/tramos/', t: 'Índice de tramos' }, { href: '/rios/', t: 'Ríos A–Z' },
+    { href: '/calendario/', t: 'Calendario' }, { href: '/expediciones/', t: 'Expediciones' }, { href: '/borradores/', t: 'Vota los próximos artículos' },
+  ]],
+  ['Datos', [
+    { href: SHEET + '#gid=198795228', t: 'Hoja de rutas · pestaña Rutas', d: 'La base de datos de la guía', ext: 1 },
+    { href: SHEET, t: 'Hoja de rutas · pestaña Expediciones', d: 'Busca la pestaña «Expediciones»', ext: 1 },
+    { href: '/data/meta.json', t: 'Estado de la última sincronización', d: 'meta.json', k: 'meta' },
+  ]],
+  ['Sincronización y publicación', [
+    { href: `${REPO}/actions/workflows/sync-data.yml`, t: 'GitHub Actions · sincronizar hoja', d: 'Lanzar a mano con «Run workflow» (force, tracks_max…)', ext: 1 },
+    { href: REPO, t: 'Repositorio en GitHub', d: 'packrafting-cat/river-guide', ext: 1 },
+    { href: 'https://dash.cloudflare.com/', t: 'Cloudflare Pages', d: 'Despliegues, variables (ADMIN_TOKEN) y base de datos D1', ext: 1 },
+  ]],
+  ['Blog y otros', [
+    { href: 'https://packrafting.exposure.co', t: 'Exposure · administración del blog', d: 'blog.packrafting.cat', ext: 1 },
+    { href: 'https://es.wikiloc.com/wikiloc/user.do?id=82727', t: 'Wikiloc · Packrafting.cat', d: 'Perfil con las rutas', ext: 1 },
+    { href: 'https://buymeacoffee.com/packrafting', t: 'Buy Me a Coffee', d: 'buymeacoffee.com/packrafting', ext: 1 },
+  ]],
+];
+
+function render(stats) {
+  $('#panel').innerHTML = SECTIONS.map(([h, items]) => `<h2>${esc(h)}</h2><div class="grid">${items.map((it) => {
+    const s = it.k ? stats[it.k] : null;
+    return `<a class="card${it.ext ? ' ext' : ''}" href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}>${s ? `<span class="n${s.alert ? ' alert' : ''}">${esc(s.n)}</span>` : ''}<b>${esc(it.t)}</b>${it.d ? `<small>${esc(it.d)}</small>` : ''}${s?.sub ? `<br><small>${esc(s.sub)}</small>` : ''}</a>`;
+  }).join('')}</div>`).join('');
+}
+
+async function load() {
+  const ok = token && (await fetch('/api/picks/auth', { headers: auth() }).then((r) => r.ok).catch(() => false));
+  $('#conn').className = ok ? 'on' : 'off';
+  $('#conn').textContent = ok ? '● Conectado' : '○ Sin conectar';
+  $('#lock').hidden = !!ok;
+  $('#panel').hidden = !ok;
+  if (!ok) { if (token) $('#err').textContent = 'La clave no es correcta.'; return; }
+  render({});
+  const j = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [com, gpx, wl, picks, meta, fotos] = await Promise.all([
+    j('/api/community/admin', { headers: auth() }), j('/api/gpx'), j('/data/wikiloc.json', { cache: 'no-store' }),
+    j('/api/picks'), j('/data/meta.json', { cache: 'no-store' }), j('/data/fotos.json', { cache: 'no-store' }),
+  ]);
+  const stats = {};
+  if (com) {
+    const p = com.comments.length + com.corrections.length;
+    stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
+  }
+  if (gpx && wl) {
+    const saved = Object.keys(gpx.gpx || {});
+    const left = wl.filter((x) => !saved.includes(x.w)).length;
+    stats.gpx = { n: left, sub: `${saved.length} GPX guardados · ${left} rutas pendientes` };
+  }
+  if (picks) {
+    const n = Object.keys(picks.picks || {}).length;
+    const pend = Array.isArray(fotos) ? fotos.filter((f) => !picks.picks[f.id || `fila-${f.row}`]).length : null;
+    stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}` };
+  }
+  if (meta) stats.meta = { n: meta.counts?.sections ?? '', sub: `Generado: ${new Date(meta.generatedAt).toLocaleString('es-ES')} · hoja modificada: ${meta.sourceModified ? new Date(meta.sourceModified).toLocaleString('es-ES') : '–'}` };
+  render(stats);
+}
+
+$('#unlock').addEventListener('click', () => {
+  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
+  if (t == null) return;
+  token = t.trim(); saveToken(token); load();
+});
+$('#conn').addEventListener('click', () => $('#unlock').click());
+load();
