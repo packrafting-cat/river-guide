@@ -54,8 +54,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/t1-camping-la-serradora-salto-de-la-rata-packraft-rio-tajo",
     "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-del-camping-al-salto-de-la-rata-14209876",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14209876.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 3.36,
+    "matched": true
+  },
   "page": "/rios/tajo/tramo-del-camping-al-salto-de-la-rata/"
 }

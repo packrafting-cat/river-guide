@@ -68,8 +68,12 @@
     "wikiloc": "https://loc.wiki/t/230212985?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VMIXisng0EaOeP99OSf81LkGCEC6yIA",
     "rivermap": "https://rivermap.org/map/?inf=1132#qKz---XEnHRq1WEgCUYk4_NMmxURi",
-    "photos2": "https://photos.app.goo.gl/ofZHp9uwkGyFRseB9"
+    "photos2": "https://photos.app.goo.gl/ofZHp9uwkGyFRseB9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.16,
+    "matched": true
+  },
   "page": "/rios/tamare/scouting-afluente-del-rio-cemit/"
 }

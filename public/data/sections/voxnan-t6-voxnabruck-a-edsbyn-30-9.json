@@ -58,10 +58,11 @@
     "blog": "https://blog.packrafting.cat/packraft-en-suecia-rio-voxnan-packrafting-en-un-rio-de-65-rapidos",
     "wikiloc": "https://loc.wiki/t/238651672?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238651672.gpx"
   },
   "track": {
-    "km": 30.44,
+    "km": 30.72,
     "matched": true
   },
   "page": "/rios/voxnan/t6-voxnabruck-a-edsbyn-30-9/"

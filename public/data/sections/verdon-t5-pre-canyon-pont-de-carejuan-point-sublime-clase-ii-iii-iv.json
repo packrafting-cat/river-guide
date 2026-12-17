@@ -107,8 +107,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
     "rivermap": "https://maps.app.goo.gl/TWEiHuPzwEGAdQ1s7",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1450",
-    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA"
+    "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259522646.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 3.69,
+    "matched": true
+  },
   "page": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/"
 }

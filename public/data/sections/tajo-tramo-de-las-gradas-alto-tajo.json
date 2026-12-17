@@ -57,10 +57,11 @@
   "links": {
     "blog": "https://blog.packrafting.cat/t2-las-gradas-del-alto-tajo-packraft-rio-tajo",
     "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-de-las-gradas-alto-tajo-14162927",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14162927.gpx"
   },
   "track": {
-    "km": 3.99,
+    "km": 4.26,
     "matched": true
   },
   "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/"

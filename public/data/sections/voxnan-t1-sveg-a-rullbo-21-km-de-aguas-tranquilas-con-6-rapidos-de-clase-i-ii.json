@@ -58,10 +58,11 @@
     "blog": "https://blog.packrafting.cat/packraft-en-suecia-rio-voxnan-packrafting-en-un-rio-de-65-rapidos",
     "wikiloc": "https://loc.wiki/t/238635296?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.gpx"
   },
   "track": {
-    "km": 20.07,
+    "km": 20.53,
     "matched": true
   },
   "page": "/rios/voxnan/t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii/"

@@ -66,8 +66,12 @@
     "wikiloc": "https://loc.wiki/t/233844006?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1C07klxSUMaE0dlws0tsQKaE5FGdBLHg",
     "rivermap": "https://rivermap.org/map/?inf=634#qKw---XwEJwyX4Qm7qwHN09XX8zV",
-    "photos": "https://photos.app.goo.gl/66Q3yc9zL1W2sS2R9"
+    "photos": "https://photos.app.goo.gl/66Q3yc9zL1W2sS2R9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/233844006.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 9.24,
+    "matched": true
+  },
   "page": "/rios/venetikos/eleutheroxori-bridge-agapi/"
 }

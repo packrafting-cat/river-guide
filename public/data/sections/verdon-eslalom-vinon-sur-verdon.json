@@ -80,8 +80,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-eslalon-vinon-sur-verdon",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-campo-eslalom-vinon-sur-verdon-178695398",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon",
-    "photos": "https://photos.app.goo.gl/mzBie5zHrJAW57228"
+    "photos": "https://photos.app.goo.gl/mzBie5zHrJAW57228",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178695398.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 1.17,
+    "matched": true
+  },
   "page": "/rios/verdon/eslalom-vinon-sur-verdon/"
 }

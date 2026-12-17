@@ -124,6 +124,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:1812",
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9"
   },
-  "track": null,
+  "track": {
+    "km": 0.23,
+    "matched": true
+  },
   "page": "/rios/dora-baltea/t6-inferno-canyon-runaz-leverogne-clase-iv-v/"
 }

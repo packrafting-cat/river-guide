@@ -68,11 +68,12 @@
     "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWROMmDafpV7Ey3owYa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
     "video": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",
-    "photos": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
+    "photos": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179376394.gpx"
   },
   "track": {
-    "km": 12.91,
-    "matched": false
+    "km": 8.38,
+    "matched": true
   },
   "page": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/"
 }

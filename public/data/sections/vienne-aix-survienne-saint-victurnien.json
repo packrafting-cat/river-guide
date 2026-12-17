@@ -62,8 +62,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne",
     "photos": "https://photos.app.goo.gl/Sk7chGuTZgKbJqHm6",
-    "photos2": "https://photos.app.goo.gl/3krAuDKXun8akQLz8"
+    "photos2": "https://photos.app.goo.gl/3krAuDKXun8akQLz8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634673.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 18.01,
+    "matched": true
+  },
   "page": "/rios/vienne/aix-survienne-saint-victurnien/"
 }

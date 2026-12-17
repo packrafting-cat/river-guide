@@ -64,10 +64,11 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-platja-del-riu-de-la-senia-des-de-alcanar-178009728",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/phsnozUTbZwUHMdCA",
-    "photos2": "https://photos.app.goo.gl/3295g1LSVBCXDrxr7"
+    "photos2": "https://photos.app.goo.gl/3295g1LSVBCXDrxr7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.gpx"
   },
   "track": {
-    "km": 0.76,
+    "km": 1.15,
     "matched": true
   },
   "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/"

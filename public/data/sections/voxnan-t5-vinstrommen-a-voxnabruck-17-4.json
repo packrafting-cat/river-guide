@@ -264,10 +264,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
     "photos": "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8",
-    "photos2": "https://photos.app.goo.gl/ouV743DCJnGtBtBu5"
+    "photos2": "https://photos.app.goo.gl/ouV743DCJnGtBtBu5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238644526.gpx"
   },
   "track": {
-    "km": 17.57,
+    "km": 27.24,
     "matched": true
   },
   "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/"

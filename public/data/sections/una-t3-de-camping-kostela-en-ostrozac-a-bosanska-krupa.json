@@ -52,8 +52,12 @@
     "wikiloc": "https://loc.wiki/t/232302766?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
     "rivermap": "https://rivermap.org/map/?inf=5178",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 9.7,
+    "matched": true
+  },
   "page": "/rios/una/t3-de-camping-kostela-en-ostrozac-a-bosanska-krupa/"
 }

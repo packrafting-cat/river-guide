@@ -117,8 +117,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS",
     "photos": "https://photos.app.goo.gl/42tVRv9Ei4jzcznz9",
-    "photos2": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+    "photos2": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237204588.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 39.66,
+    "matched": true
+  },
   "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/"
 }

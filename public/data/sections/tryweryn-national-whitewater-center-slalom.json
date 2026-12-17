@@ -55,8 +55,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12PfQmUTnJH9VTljqWu0BM85CEWCUpEU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Tryweryn/description",
     "video": "https://youtu.be/tJ9VMzMB_oM?si=1wauB-W1hSNbv5sm",
-    "photos": "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6"
+    "photos": "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179965691.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 1.37,
+    "matched": true
+  },
   "page": "/rios/tryweryn/national-whitewater-center-slalom/"
 }

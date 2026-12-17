@@ -52,10 +52,11 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-kobarid-tolmin-180821724",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
     "rivermap": "https://rivermap.org/map/?inf=571",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180821724.gpx"
   },
   "track": {
-    "km": 13.78,
+    "km": 13.63,
     "matched": true
   },
   "page": "/rios/soca/t6-kobarid-tolmin/"

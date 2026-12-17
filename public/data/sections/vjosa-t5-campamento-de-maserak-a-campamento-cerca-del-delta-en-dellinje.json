@@ -105,8 +105,12 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/t5-vjosa-packraft-tour-2025-mesaraku-dellinje-237206297",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS",
-    "photos2": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+    "photos2": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237206297.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 34.68,
+    "matched": true
+  },
   "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/"
 }

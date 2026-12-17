@@ -67,8 +67,12 @@
     "wikiloc": "https://loc.wiki/t/263048951?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
-    "photos": "https://photos.app.goo.gl/kRZNK1uJHYATUyfT9"
+    "photos": "https://photos.app.goo.gl/kRZNK1uJHYATUyfT9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263048951.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 28.36,
+    "matched": true
+  },
   "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/"
 }

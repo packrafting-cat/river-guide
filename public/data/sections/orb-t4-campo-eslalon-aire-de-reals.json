@@ -73,8 +73,12 @@
     "rivermap": "https://rivermap.org/map/?inf=5214",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
     "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
-    "photos": "https://photos.app.goo.gl/46tGwovzaHuLwPzM6"
+    "photos": "https://photos.app.goo.gl/46tGwovzaHuLwPzM6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.46,
+    "matched": true
+  },
   "page": "/rios/orb/t4-campo-eslalon-aire-de-reals/"
 }

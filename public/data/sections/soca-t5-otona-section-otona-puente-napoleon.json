@@ -66,8 +66,12 @@
     "rivermap": "https://rivermap.org/map/?inf=558#mKx---XwlJwWI6omC87-V7Ey89Ksa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "video": "https://youtu.be/FTK6jDWQmJ8?si=2WOxGMP7gL06nAQT",
-    "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
+    "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.13,
+    "matched": true
+  },
   "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/"
 }

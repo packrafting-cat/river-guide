@@ -50,8 +50,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-usumacinta-chiapas-mexico",
     "wikiloc": "https://loc.wiki/t/259741299?wa=sc",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259741299.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 19.2,
+    "matched": true
+  },
   "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/"
 }

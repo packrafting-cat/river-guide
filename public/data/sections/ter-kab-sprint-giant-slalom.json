@@ -51,8 +51,12 @@
     "blog": "https://blog.packrafting.cat/salt-kayak-fest-kab-festival-de-kayak-daigues-braves-organitzar-pel-club-kayak-salt-ter",
     "wikiloc": "https://loc.wiki/t/244944755?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
-    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter"
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.63,
+    "matched": true
+  },
   "page": "/rios/ter/kab-sprint-giant-slalom/"
 }

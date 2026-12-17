@@ -157,10 +157,11 @@
     "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWM6YmC5EMV7Ey8mC7a",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
     "photos": "https://photos.app.goo.gl/oNHh81zvmya8dyK98",
-    "photos2": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
+    "photos2": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180206198.gpx"
   },
   "track": {
-    "km": 5.02,
+    "km": 5.46,
     "matched": true
   },
   "page": "/rios/soca/t2-sprenica-1-tronovo-1-2/"

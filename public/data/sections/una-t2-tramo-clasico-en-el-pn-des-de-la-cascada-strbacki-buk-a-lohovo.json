@@ -145,8 +145,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3205",
     "video": "https://youtube.com/shorts/OFLhDj2Tdhc?si=rR8olq7i5XjWZ8XO",
     "photos": "https://photos.app.goo.gl/8aXcWiEDeSYRSoc6A",
-    "photos2": "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5"
+    "photos2": "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/228899727.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 12.74,
+    "matched": true
+  },
   "page": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/"
 }
