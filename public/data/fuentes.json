@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 497,
+    "tramos": 251,
     "order": 2
   },
   {
@@ -41,7 +41,7 @@
     "price": "Gratis + premium",
     "logo": null,
     "description": "App de niveles y caudales con decenas de miles de estaciones y miles de tramos de aguas bravas.",
-    "tramos": 511,
+    "tramos": 168,
     "order": 3
   },
   {
@@ -101,7 +101,7 @@
     "price": "",
     "logo": null,
     "description": "Topos de tramos dibujados por Dirk Höwing.",
-    "tramos": 0,
+    "tramos": 30,
     "order": 7
   },
   {

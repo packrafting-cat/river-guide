@@ -3157,8 +3157,8 @@
   "key": "ba6d31e724d7",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-17T08:33:02.343Z"
+  "tries": 2,
+  "at": "2026-12-17T12:43:33.698Z"
  },
  "soca-t0-upper-soca-bunkerji-koritnica": {
   "key": "d7612c95685c",
@@ -3683,6 +3683,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:45.742Z"
+ },
+ "urederra-lower": {
+  "key": "c834f3d3fc0e",
+  "status": "ok",
+  "km": 7.39,
+  "matched": false,
+  "at": "2026-12-17T12:46:58.649Z"
  },
  "usumacinta-t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl": {
   "key": "22b2bf9dc44b",

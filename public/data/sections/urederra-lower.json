@@ -101,7 +101,15 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758",
     "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8"
   },
-  "track": null,
+  "track": {
+    "km": 7.39,
+    "matched": false
+  },
   "page": "/rios/urederra/lower/",
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }
