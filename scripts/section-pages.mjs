@@ -233,11 +233,12 @@ function sectionPage(s, siblings, t, site, descents = []) {
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               ${s.links?.gpx ? `<a class="btn primary" href="${esc(s.links.gpx)}" target="_blank" rel="noopener">Descargar GPX del descenso</a>` : ''}
+              ${s.links?.kml ? `<a class="btn" href="${esc(s.links.kml)}" target="_blank" rel="noopener" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">🌍 Abrir KML en Google Earth</a>` : ''}
               ${s.track && s.track.source !== 'gpx' ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
               ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
               ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}
             </div>
-            <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
+            <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
           ${descents.length ? `<section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${descents.length}</small></h2>
             <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>

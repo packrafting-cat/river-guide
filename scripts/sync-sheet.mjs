@@ -319,6 +319,7 @@ function buildSection(get, id, sourceRow) {
     wikilocId: wikilocId(get('wikiloc_id'), get('wikilocUrl')),
     // GPX propio en Google Drive (columna «GPX»): track grabado, mejor que el cauce de OpenStreetMap.
     gpxId: (clean(get('GPX')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
+    kmlId: (clean(get('KML')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
     flatwater,
     verified: clean(get('Map')) === '1',
     blogState,
@@ -406,6 +407,9 @@ async function main() {
     s.page = pagePath(s);
     if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
     else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocId}.gpx` };
+    if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
+    else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocId}.kml` };
+    delete s.kmlId;
     delete s.wlGpx;
   }
   await writeWikilocList(sections);
