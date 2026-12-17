@@ -58,6 +58,34 @@ def icon(size, maskable=False):
     return s
 
 
+def badge(size):
+    """Icono pequeño de la barra de Android: silueta blanca sobre transparente (Android solo usa el alfa)."""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    c = cairo.Context(s)
+    c.scale(size / 64, size / 64)
+    k = 58 / 52  # el dibujo ocupa x 6–58 e y 12–54: se centra y se amplía para llenar el cuadro
+    c.translate(32, 32)
+    c.scale(k, k)
+    c.translate(-32, -33)
+    c.set_source_rgb(1, 1, 1)
+    c.move_to(6, 40)
+    c.curve_to(14, 34, 20, 34, 28, 40)
+    c.curve_to(36, 46, 42, 46, 50, 40)
+    c.curve_to(54, 37, 58, 36, 58, 36)
+    c.line_to(58, 44)
+    c.curve_to(58, 44, 56, 46, 50, 48)
+    c.curve_to(42, 54, 36, 54, 28, 48)
+    c.curve_to(20, 42, 14, 42, 6, 48)
+    c.close_path()
+    c.fill()
+    c.move_to(14, 30)
+    c.curve_to(20, 18, 34, 12, 50, 16)
+    c.curve_to(40, 18, 32, 24, 28, 32)
+    c.close_path()
+    c.fill()
+    return s
+
+
 def to_png(surface, path):
     surface.write_to_png(path)
 
@@ -113,6 +141,7 @@ if __name__ == '__main__':
     to_png(icon(512), os.path.join(ROOT, 'icon-512.png'))
     to_png(icon(512, maskable=True), os.path.join(ROOT, 'icon-maskable-512.png'))
     to_png(icon(32), os.path.join(ROOT, 'favicon-32.png'))
+    to_png(badge(96), os.path.join(ROOT, 'badge-96.png'))
     big = os.path.join(ROOT, 'icon-512.png')
     Image.open(big).save(os.path.join(ROOT, '..', 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
     og_image(os.path.join(ROOT, 'og-default.jpg'))

@@ -17,9 +17,12 @@ self.addEventListener('push', (e) => {
     await self.registration.showNotification(m.title, {
       body: m.body,
       icon: '/img/icon-192.png',
-      badge: '/img/favicon-32.png',
+      // Icono pequeño de la barra de Android: silueta blanca sobre transparente (si es de color sale un cuadrado).
+      badge: '/img/badge-96.png',
       tag: 'river-guide-' + (m.id || 'aviso'),
       data: { url: m.url || '/' },
+      // Botón propio para que la acción principal vaya antes que las del navegador (p. ej. «Darse de baja»).
+      actions: [{ action: 'abrir', title: 'Ver en la guía' }],
     });
   })());
 });
