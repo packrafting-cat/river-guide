@@ -12,7 +12,10 @@
     44.757089,
     5.887277
   ],
-  "end": null,
+  "end": [
+    44.781025,
+    5.918736
+  ],
   "km": 10,
   "duration": null,
   "transport": "Packraft trek",

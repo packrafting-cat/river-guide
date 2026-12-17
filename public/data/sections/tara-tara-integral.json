@@ -12,7 +12,10 @@
     43.051835,
     19.385913
   ],
-  "end": null,
+  "end": [
+    43.348884,
+    18.838785
+  ],
   "km": 72,
   "duration": null,
   "transport": "Packraft MultiDay",

@@ -12,7 +12,10 @@
     52.947217,
     -3.650685
   ],
-  "end": null,
+  "end": [
+    52.912222,
+    -3.593333
+  ],
   "km": 7,
   "duration": null,
   "transport": "Dos coches",

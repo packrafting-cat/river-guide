@@ -12,7 +12,10 @@
     40.980741,
     0.906818
   ],
-  "end": null,
+  "end": [
+    40.815571,
+    0.721425
+  ],
   "km": 28,
   "duration": null,
   "transport": "Trainrafting",

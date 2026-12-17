@@ -12,7 +12,10 @@
     47.452371,
     12.823485
   ],
-  "end": null,
+  "end": [
+    47.688187,
+    12.802696
+  ],
   "km": 38,
   "duration": null,
   "transport": "BusRafting",
