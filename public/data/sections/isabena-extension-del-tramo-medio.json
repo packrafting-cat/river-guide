@@ -52,7 +52,15 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU"
   },
-  "track": null,
+  "track": {
+    "km": 10.76,
+    "matched": true
+  },
   "page": "/rios/isabena/extension-del-tramo-medio/",
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

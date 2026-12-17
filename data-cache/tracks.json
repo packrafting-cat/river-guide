@@ -1012,8 +1012,8 @@
   "key": "dd7753807dbe",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-17T09:24:24.825Z"
+  "tries": 2,
+  "at": "2026-12-17T12:32:43.022Z"
  },
  "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
   "key": "083c1dd3ea41",
@@ -1644,6 +1644,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:36.419Z"
  },
+ "isabena-extension-del-tramo-bajo-capella-graus": {
+  "key": "be6b96c936d1",
+  "status": "ok",
+  "km": 8.16,
+  "matched": true,
+  "at": "2026-12-17T12:34:47.860Z"
+ },
+ "isabena-extension-del-tramo-medio": {
+  "key": "39c0b5bd9741",
+  "status": "ok",
+  "km": 10.76,
+  "matched": true,
+  "at": "2026-12-17T12:34:02.465Z"
+ },
  "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella": {
   "key": "35d89ccb2b36",
   "status": "ok",
@@ -2152,6 +2166,13 @@
   "km": 2.17,
   "matched": false,
   "at": "2026-12-17T09:58:17.114Z"
+ },
+ "metsovikos-lower": {
+  "key": "603e83cbd5da",
+  "status": "ok",
+  "km": 4.58,
+  "matched": false,
+  "at": "2026-12-17T12:33:28.872Z"
  },
  "metsovikos-upper": {
   "key": "dc43c2fc8355",
