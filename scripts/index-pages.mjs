@@ -283,6 +283,29 @@ const SOURCE_GROUPS = [
   ['libros', 'Libros y topos', /libro|topo/i],
   ['mapas', 'Mapas, tracks y meteorología', /mapa|track|meteo/i],
 ];
+/** Apartado fijo de /fuentes/: de dónde sale la comparación de pendientes de las fichas. */
+const GRADIENT_REFS = [
+  ['American Whitewater · escala internacional de dificultad', 'https://www.americanwhitewater.org/content/Wiki/safety:class1benchmarkrapids', 'La escala de clases I a VI que usamos, con rápidos de referencia para cada clase. La clase depende de la pendiente, pero también del caudal, los estrechamientos, los obstáculos y lo aislado que esté el río.'],
+  ['American Whitewater · ejemplo de ficha con pendiente media', 'https://www.americanwhitewater.org/content/River/view/river-detail/4068/', 'Sus fichas dan la clase, la longitud y la pendiente media en pies por milla (1 ft/mi ≈ 0,19 m/km). Es la base de la regla orientativa de las guías norteamericanas: clase I por debajo de ~2 m/km, II hasta ~4 y III hasta ~8.'],
+  ['American Whitewater · cómo se calcula la pendiente máxima', 'https://www.americanwhitewater.org/content/River/view/river-detail/5564/reports/100630999', 'Recuerda que no hay una forma estándar de calcular la pendiente máxima: depende del tramo de distancia que se mire. Nosotros usamos 1 km (o un cuarto del tramo si es corto).'],
+  ['Wikipedia · pendiente de un río (stream gradient)', 'https://en.wikipedia.org/wiki/Stream_gradient', 'Qué es la pendiente de un río y cómo se mide: desnivel entre dos puntos dividido por la distancia, en m/km, pies por milla o %.'],
+  ['Oregon State University · pendiente del cauce y clase (río Klamath)', 'https://web.engr.oregonstate.edu/~arrast/Report/W21/Shelby_CE513_final.pdf', 'Estudio que compara la pendiente de los tramos de un río con su clase de aguas bravas: los tramos más empinados tienden a tener más clase, aunque no siempre.'],
+];
+function gradientSection() {
+  return `<section class="sect" id="pendiente-y-dificultad"><h2>Pendiente y dificultad</h2>
+    <p>En cada ficha comparamos la pendiente del tramo con la del resto de la guía y con la de los tramos de su misma clase. Así es como lo calculamos:</p>
+    <ul>
+      <li>Partimos del GPX grabado durante el descenso y limpiamos el perfil: quitamos los picos del GPS (frecuentes en los cañones), recortamos las subidas imposibles y ajustamos una curva que siempre baja, porque un río no sube.</li>
+      <li>Si el GPX incluye una aproximación a pie o la vuelta de una ruta circular, esa parte no cuenta.</li>
+      <li>Con eso calculamos el desnivel, la pendiente media (desnivel ÷ km) y la pendiente máxima en 1 km.</li>
+      <li>Para comparar usamos todos los tramos de río verificados de la guía: «lo habitual» de una clase es la mitad central de sus tramos (del percentil 25 al 75). Los datos están en <a href="/data/pendientes.json">pendientes.json</a>.</li>
+    </ul>
+    <p>La pendiente orienta pero no decide la dificultad: con mucho caudal hay rápidos fuertes con poca pendiente (en el Grand Canyon del Colorado, clase III-IV con menos de 2 m/km), y un río suave de media puede concentrar el desnivel en un solo paso difícil. La clase de la ficha manda.</p>
+    <h3>Fuentes externas</h3>
+    <div class="src-grid">${GRADIENT_REFS.map(([name, url, desc]) => `<article class="src-card"><h3>${esc(name)}</h3><p>${esc(desc)}</p><p class="src-foot"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(new URL(url).hostname.replace(/^www\./, ''))} ↗</a></p></article>`).join('')}</div>
+  </section>`;
+}
+
 function sourcesPage(list, t, site) {
   const groupOf = (x) => (SOURCE_GROUPS.find(([, , re]) => re.test(x.type)) || SOURCE_GROUPS[0])[0];
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -313,11 +336,12 @@ function sourcesPage(list, t, site) {
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Fuentes</h1>
       <p class="lead">De dónde salen los datos de la guía: además de nuestra experiencia, enlazamos y consultamos estas ${list.length} apps, guías, libros y fuentes oficiales. Gracias a todas.</p>
-      <nav class="src-jump">${groups.map(([id, title, l]) => `<a href="#${id}">${esc(title)} <small>${l.length}</small></a>`).join('')}</nav>
+      <nav class="src-jump">${groups.map(([id, title, l]) => `<a href="#${id}">${esc(title)} <small>${l.length}</small></a>`).join('')}<a href="#pendiente-y-dificultad">Pendiente y dificultad</a></nav>
     </div>
   </section>
   <main class="wrap idx">
     ${groups.map(([id, title, l]) => `<section class="sect" id="${id}"><h2>${esc(title)} <small>${l.length}</small></h2><div class="src-grid">${l.map(card).join('')}</div></section>`).join('')}
+    ${gradientSection()}
     <p class="muted">¿Falta alguna fuente o hay algún dato mal? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · fuentes')}">Escríbenos</a>.</p>
   </main>
 
