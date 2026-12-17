@@ -118,7 +118,10 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 7.87,
+    "matched": true
+  },
   "page": "/rios/llobregat/t1-che-collets-a-panta-de-la-baells-alt-llobregat/",
   "engagement": {
     "v": "E1",
@@ -127,9 +130,9 @@
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

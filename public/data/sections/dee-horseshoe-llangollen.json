@@ -66,8 +66,7 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.kml",
     "wwGuide": "https://whitewater.guide/regions/499102d2-8ac1-11e9-9aed-7b9b5525d41e/sections/72c8e524-8c6b-11e9-9835-a3224181178c",
-    "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5",
-    "trailCode": "https://thetrailcode.com/rios/dee/horseshoe-falls-a-llangollen-town-falls"
+    "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5"
   },
   "countries": null,
   "track": {
@@ -88,13 +87,13 @@
     "river": 3.4,
     "before": 0.1,
     "after": 3.2,
-    "mode": "walk",
+    "mode": "canal",
     "src": "hoja"
   },
   "durationEst": {
     "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
-    "basis": "pendiente media de 6,4 m/km y dificultad y 3,3 km a pie"
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 6,4 m/km y dificultad y 3,3 km por el canal"
   }
 }

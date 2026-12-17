@@ -81,11 +81,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
-    "trailCode": "https://thetrailcode.com/rios/ara/broto-al-puente-de-fiscal"
+    "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 20.56,
+    "matched": true
+  },
   "page": "/rios/ara/t3-janovas/",
   "engagement": {
     "v": "E2",
@@ -93,5 +95,10 @@
   },
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
 }

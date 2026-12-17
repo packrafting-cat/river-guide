@@ -52,8 +52,7 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.kml",
-    "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5",
-    "trailCode": "https://thetrailcode.com/rios/dee/horseshoe-falls-a-llangollen-town-falls"
+    "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5"
   },
   "countries": null,
   "track": {
@@ -74,13 +73,13 @@
     "river": 3.3,
     "before": 0.1,
     "after": 3.3,
-    "mode": "walk",
+    "mode": "canal",
     "src": "auto"
   },
   "durationEst": {
     "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
-    "basis": "pendiente media de 6,4 m/km y dificultad y 3,4 km a pie"
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 6,4 m/km y dificultad y 3,4 km por el canal"
   }
 }

@@ -231,6 +231,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:34.768Z"
  },
+ "ara-t1-los-navarros": {
+  "key": "be61948fdd27",
+  "status": "ok",
+  "km": 2.91,
+  "matched": true,
+  "at": "2026-12-17T19:01:58.887Z"
+ },
  "ara-t2-broto-a-fiscal": {
   "key": "af9e104a94ab",
   "status": "ok",
@@ -238,6 +245,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:52:56.503Z"
+ },
+ "ara-t3-janovas": {
+  "key": "d07c616f3c78",
+  "status": "ok",
+  "km": 20.56,
+  "matched": true,
+  "at": "2026-12-17T19:02:43.891Z"
  },
  "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara": {
   "key": "441515706db3",
@@ -1121,6 +1135,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:01.918Z"
+ },
+ "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii": {
+  "key": "05635be579e6",
+  "status": "ok",
+  "km": 12.33,
+  "matched": true,
+  "at": "2026-12-17T19:09:13.778Z"
  },
  "durance-clasico-confluencia-gil-a-embrun": {
   "key": "3d1355c4ebca",
@@ -2038,6 +2059,20 @@
   "matched": true,
   "at": "2026-12-17T12:05:40.488Z"
  },
+ "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat": {
+  "key": "e90a793fdba8",
+  "status": "ok",
+  "km": 7.87,
+  "matched": true,
+  "at": "2026-12-17T18:59:35.415Z"
+ },
+ "llobregat-t2-sector-pont-de-pedret": {
+  "key": "d02ef973232b",
+  "status": "ok",
+  "km": 5.06,
+  "matched": true,
+  "at": "2026-12-17T19:00:13.297Z"
+ },
  "loisach-griesenschlucht": {
   "key": "3bbcbe5de81d",
   "status": "ok",
@@ -2482,6 +2517,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:52.650Z"
  },
+ "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau": {
+  "key": "5af738f99289",
+  "status": "ok",
+  "km": 9.47,
+  "matched": true,
+  "at": "2026-12-17T19:06:44.120Z"
+ },
  "nilo-islas-de-aswan": {
   "key": "7c88b221a9ac",
   "status": "ok",
@@ -2792,6 +2834,20 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:59.023Z"
  },
+ "orb-t2-tarassac-ceps": {
+  "key": "7b9a42ba3a79",
+  "status": "ok",
+  "km": 24.61,
+  "matched": true,
+  "at": "2026-12-17T19:07:46.255Z"
+ },
+ "orb-t3-ceps-cessenon": {
+  "key": "982300d73190",
+  "status": "ok",
+  "km": 4.29,
+  "matched": true,
+  "at": "2026-12-17T19:08:30.274Z"
+ },
  "orb-t4-campo-eslalon-aire-de-reals": {
   "key": "3d5fc9ca7de8",
   "status": "ok",
@@ -2870,6 +2926,13 @@
   "km": 4.86,
   "matched": true,
   "at": "2026-12-17T17:39:10.836Z"
+ },
+ "paiva-t5-garganta-7-km-cl-iv-5-salto": {
+  "key": "8c164fdc1773",
+  "status": "ok",
+  "km": 8.23,
+  "matched": true,
+  "at": "2026-12-17T18:58:49.266Z"
  },
  "paiva-t6-baixo-paiva-15-km-cl-iii": {
   "key": "80cfc93b266b",
@@ -3650,6 +3713,27 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:52:57.892Z"
+ },
+ "tech-t2-arles-amelie-pont-bernardo-tech-midle-1": {
+  "key": "29d1c5d45a01",
+  "status": "ok",
+  "km": 4.8,
+  "matched": true,
+  "at": "2026-12-17T19:03:35.038Z"
+ },
+ "tech-t3-centre-pont-bernardo-amelie-tech-midle-2": {
+  "key": "7117690c6b4c",
+  "status": "ok",
+  "km": 2.63,
+  "matched": true,
+  "at": "2026-12-17T19:04:23.305Z"
+ },
+ "tech-t5-les-embulsades-tech-lower": {
+  "key": "9bfe5d68f90a",
+  "status": "ok",
+  "km": 7.65,
+  "matched": true,
+  "at": "2026-12-17T19:05:01.828Z"
  },
  "tekhuri-t3-nakalaveki-gorge": {
   "key": "496bd4553111",
