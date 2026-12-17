@@ -523,6 +523,8 @@ async function writeExpeditions(sections) {
  * Inventario de apps, webs, libros y fuentes oficiales. Cada fila puede apuntar a la columna de
  * «Rutas» donde va el enlace del tramo («Columna en Rutas»): así se cuenta en cuántos tramos sale.
  */
+// Celda con dato: descarta vacías, casillas sin marcar (FALSE) y marcas de «no hay» (-, no, n, 0).
+const hasValue = (v) => { const t = clean(v || ''); return !!t && !/^(false|falso|-+|no?|0)$/i.test(t); };
 async function writeSources(sections, rows) {
   if (!TOKEN) return;
   const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Fuentes')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${TOKEN}` } });
@@ -541,7 +543,7 @@ async function writeSources(sections, rows) {
     const name = g('n');
     if (!name || g('p').toLowerCase() === 'n') continue;
     const ci = g('rc') ? head.indexOf(g('rc').toLowerCase()) : -1;
-    const tramos = ci < 0 ? 0 : verified.filter((x) => clean(rows[x.source.row - 1]?.[ci] || '')).length;
+    const tramos = ci < 0 ? 0 : verified.filter((x) => hasValue(rows[x.source.row - 1]?.[ci])).length;
     list.push({
       id: slugify(g('id') || name), name, type: g('t'), coverage: g('cov'), web: url(g('web')), flow: /^s/i.test(g('q')),
       api: g('api'), license: g('lic'), price: g('pr'), logo: url(g('logo')), description: g('d'), tramos, order: Number(g('o')) || 999,
