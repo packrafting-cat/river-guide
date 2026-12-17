@@ -19,12 +19,12 @@ const UA = { 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-g
 const DAY = 864e5;
 
 async function getJson(url, init = {}) {
-  const r = await fetch(url, { ...init, headers: { accept: 'application/json', ...UA, ...(init.headers || {}) }, cf: { cacheTtl: 300 } });
+  const r = await fetch(url, { ...init, headers: { accept: 'application/json', ...UA, ...(init.headers || {}) }, signal: AbortSignal.timeout(20000) });
   if (!r.ok && r.status !== 206) throw new Error(`HTTP ${r.status} en ${new URL(url).hostname}`);
   return r.json();
 }
 async function getText(url) {
-  const r = await fetch(url, { headers: UA, cf: { cacheTtl: 300 } });
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status} en ${new URL(url).hostname}`);
   return r.text();
 }

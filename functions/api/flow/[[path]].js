@@ -19,7 +19,7 @@ import { SOURCES } from '../../_lib/flow-sources.js';
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 const BUCKET = 30 * 60e3;         // una lectura guardada cada 30 min
-const BACKFILL = 30 * DAY;        // la primera vez se pide el último mes (si la fuente lo tiene)
+const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
 const KEEP = 400 * DAY;           // histórico guardado
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
@@ -52,10 +52,11 @@ async function refresh(db, env, src, sid, row) {
   const now = Date.now();
   const since = row?.last_t ? Math.max(row.last_t - 2 * HOUR, now - BACKFILL) : now - BACKFILL;
   let res;
+  const t0 = Date.now();
   try {
     res = await SOURCES[src].fetch(sid, since, env, row?.meta ? JSON.parse(row.meta) : null);
   } catch (e) {
-    const msg = String(e?.message || e).slice(0, 300);
+    const msg = `${String(e?.name === 'TimeoutError' ? 'La fuente no responde (20 s)' : e?.message || e).slice(0, 280)} [${Date.now() - t0} ms]`;
     await db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
       .bind(key, src, sid, now, msg).run();
     return { ok: false, error: msg };
@@ -68,6 +69,7 @@ async function refresh(db, env, src, sid, row) {
     byBucket.set(Math.floor(p.t / BUCKET), p);
   }
   const pts = [...byBucket.values()].sort((a, b) => a.t - b.t);
+  const fetchMs = Date.now() - t0;
   const stmt = db.prepare('INSERT OR REPLACE INTO flow_readings (key, t, q, h) VALUES (?1, ?2, ?3, ?4)');
   for (let i = 0; i < pts.length; i += 100) {
     await db.batch(pts.slice(i, i + 100).map((p) => stmt.bind(key, p.t, round(p.q), round(p.h))));
@@ -80,7 +82,7 @@ async function refresh(db, env, src, sid, row) {
       last_q = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?6 ELSE last_q END,
       last_h = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?7 ELSE last_h END`)
     .bind(key, src, sid, now, last?.t ?? null, round(last?.q), round(last?.h), meta).run();
-  return { ok: true, n: pts.length };
+  return { ok: true, n: pts.length, raw: (res.points || []).length, fetchMs, dbMs: Date.now() - t0 - fetchMs };
 }
 const round = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000);
 
@@ -128,7 +130,7 @@ async function station(db, env, request, src, sid) {
   let row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   let note = null;
   if (!row || Date.now() - (row.fetched || 0) > TTL) {
-    const r = await withTimeout(refresh(db, env, src, sid, row), 9000);
+    const r = await withTimeout(refresh(db, env, src, sid, row), 25000);
     if (!r.ok) note = r.error;
     row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   }
@@ -161,10 +163,10 @@ async function refreshAll(db, env, request) {
     .slice(0, max);
   const start = Date.now();
   const done = [];
-  for (const { s, row } of todo) {
-    if (Date.now() - start > 22e3) break; // margen para no pasar del tiempo de una petición
-    const r = await withTimeout(refresh(db, env, s.src, s.id, row), 8000);
-    done.push({ station: `${s.src}:${s.id}`, ...r });
+  // De 4 en 4 en paralelo, con un tope de tiempo total para no pasar del límite de una petición.
+  for (let i = 0; i < todo.length && Date.now() - start < 60e3; i += 4) {
+    const part = await Promise.all(todo.slice(i, i + 4).map(async ({ s, row }) => ({ station: `${s.src}:${s.id}`, ...(await withTimeout(refresh(db, env, s.src, s.id, row), 25000)) })));
+    done.push(...part);
   }
   // Limpieza de lecturas viejas, una vez al día.
   const pruned = await db.prepare("SELECT v FROM flow_meta WHERE k = 'prune'").first();
