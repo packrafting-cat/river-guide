@@ -31,6 +31,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
+import { resolveMapLinks } from './maplinks.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
@@ -217,6 +218,9 @@ async function readSheet(token) {
   if (!r.ok) throw new Error(`Sheets API: ${r.status} ${await r.text()}`);
   const values = (await r.json()).values;
   await addLinkColumn(token, values, 'KayakingSpain PDF', '__ksPdf');
+  // Sitios de Google Maps de las columnas Inicio y Fin (solo para la auditoría de /admin/trazados/).
+  await addLinkColumn(token, values, 'Inicio', '__inicioLink');
+  await addLinkColumn(token, values, 'Fin', '__finLink');
   return values;
 }
 
@@ -424,7 +428,11 @@ async function main() {
   await writeTracksLayer(tracks);
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
-  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json') });
+  if (Object.keys(rawCoords).length) {
+    const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
+    for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
+  }
+  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
 
@@ -560,6 +568,10 @@ async function writeSources(sections, rows) {
  * se marca para avisarlo en la ficha y para dibujar aparte el trazado por el cauce.
  */
 function isLoop(id) {
+  // La columna «Circular» de la hoja (s/n) manda; si está vacía, se detecta por el GPX.
+  const m = rawCoords[id]?.loopSheet;
+  if (m === 's') return true;
+  if (m === 'n') return false;
   try {
     const t = JSON.parse(readFileSync(path.join(TRACKS, `${id}.json`), 'utf8'));
     const c = t.coords || [];
@@ -620,6 +632,15 @@ function sectionsFromRows(rows) {
     used.set(id, 1);
     const s = buildSection(get, id, sourceRow);
     if (s) sections.push(s);
+    // Valores tal cual de la hoja (solo para la auditoría de /admin/trazados/, no se publican en las fichas).
+    if (s) {
+      rawCoords[id] = {
+        endLat: num(get('LatitudFin')), endLon: num(get('LongitudFin')),
+        inName: clean(get('Inicio')) || null, inLink: clean(get('__inicioLink')) || null,
+        outName: clean(get('Fin')) || null, outLink: clean(get('__finLink')) || null,
+        loopSheet: clean(get('Circular')).toLowerCase().slice(0, 1) || null,
+      };
+    }
     calendarRow(get, s, sourceRow);
     photoPickRow(get, s, sourceRow);
   }
@@ -630,6 +651,8 @@ function sectionsFromRows(rows) {
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
 // nunca personas, compañeros ni notas.
 const calendar = { entries: [], invalid: [] };
+/** Desembarque tal cual en la hoja por id (para explicar en la auditoría por qué se descarta). */
+const rawCoords = {};
 function calendarRow(get, s, row) {
   const raw = clean(get('Dia'));
   if (!raw) return;

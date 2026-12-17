@@ -19,10 +19,67 @@ const TOL = 1.5; // km
 const r1 = (x) => Math.round(x * 10) / 10;
 const pt = (p) => [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6];
 
-export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json') } = {}) {
+/**
+ * Por qué no hay desembarque válido, mirando el valor tal cual de la hoja (raw):
+ *  latlon  → LatitudFin repite la longitud (fórmula antigua): la latitud se perdió, la longitud vale
+ *  copia   → el desembarque es una copia del embarque
+ *  vacio   → no hay desembarque
+ *  lejos   → a más de 80 km del embarque · cerca → a menos de 50 m · roto → no es un número
+ */
+function endCause(s, raw) {
+  if (s.end) return null;
+  const la = raw?.endLat, lo = raw?.endLon;
+  if (raw && (la == null || lo == null)) return la == null && lo == null ? 'vacio' : 'roto';
+  if (!raw) return 'vacio';
+  if (la === lo) return Math.abs(lo - s.start[1]) < 1e-6 ? 'copia' : 'latlon';
+  if (Math.abs(la) > 90 || Math.abs(lo) > 180) return 'roto';
+  const d = dist(s.start, [la, lo]);
+  return d > 80 ? 'lejos' : d < 0.05 ? 'cerca' : 'roto';
+}
+
+/** Punto más bajo del track (en una ruta circular de río suele ser el desembarque). */
+function lowest(t) {
+  if (!Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
+  let k = -1;
+  for (let i = 0; i < t.ele.length; i++) if (t.ele[i] != null && (k < 0 || t.ele[i] < t.ele[k])) k = i;
+  return k < 0 ? null : { p: pt(t.coords[k]), ele: t.ele[k], i: k, n: t.coords.length };
+}
+const swap = (p) => (p ? [p[1], p[0]] : null);
+
+/** Sitios de Google Maps de las columnas Inicio y Fin y su distancia a las coordenadas de la hoja. */
+function places(s, r) {
+  if (!r || (!r.inLink && !r.outLink)) return null;
+  const one = (name, link, p, ref) => (link || name ? { name: name || null, link: link || null, p: p || null, d: p && ref ? r1(dist(p, ref)) : null } : null);
+  return { in: one(r.inName, r.inLink, r.inPt, s.start), out: one(r.outName, r.outLink, r.outPt, s.end), same: !!r.inLink && r.inLink === r.outLink };
+}
+
+/**
+ * Propuestas a partir de los sitios de Google Maps. Confianza alta si el sitio coincide con el GPX o si su
+ * longitud es la que quedó en la hoja cuando la fórmula antigua copió la longitud en LatitudFin.
+ */
+function placeFixes(s, r, gps, cause) {
+  const out = [];
+  if (!r) return out;
+  const plausible = (p) => p && dist(s.start, p) < 80 && dist(s.start, p) > 0.05;
+  if (!s.end && r.outPt && r.inLink !== r.outLink && plausible(r.outPt)) {
+    const lonMatch = cause === 'latlon' && r.endLon != null && Math.abs(r.outPt[1] - r.endLon) < 0.002;
+    const gpxMatch = gps && !gps.loop && dist(r.outPt, gps.b) <= TOL;
+    out.push({ k: 'endPlace', l: `Desembarque = sitio de Google Maps «${r.outName || 'Fin'}»`, conf: lonMatch || gpxMatch ? 'alta' : 'media', end: pt(r.outPt),
+      why: lonMatch ? 'su longitud es la que quedó en LatitudFin/LongitudFin' : gpxMatch ? 'coincide con el final del GPX' : 'sitio cercano al desembarque: comprobar en el mapa' });
+  }
+  if (gps && dist(s.start, gps.a) > TOL && r.inPt && dist(r.inPt, gps.a) <= TOL) {
+    out.push({ k: 'startPlace', l: `Embarque = sitio de Google Maps «${r.inName || 'Inicio'}»`, conf: 'media', start: pt(r.inPt), why: 'el sitio coincide con el principio del GPX' });
+  }
+  return out;
+}
+const PLACE_FAR = 3; // km: un sitio de Inicio/Fin más lejos que esto de su coordenada merece una revisión
+
+export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {} } = {}) {
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const missing = [];
   const issues = [];
+  /** Lista única para /admin/trazados/: cada tramo con problema, su causa y soluciones propuestas. */
+  const review = [];
   const counts = { total: sections.length, verified: 0, track: 0, gps: 0, osm: 0, missing: 0, coherent: 0, issues: 0, loops: 0, endFromGpx: 0 };
   for (const s of sections) {
     if (s.verified) counts.verified++;
@@ -38,6 +95,18 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
       else if (dist(s.start, s.end) > 60) why = 'inicio y fin a más de 60 km';
       else why = 'pendiente de calcular por OpenStreetMap';
       missing.push({ ...base, why, km: s.km || null });
+      const cause = endCause(s, raw[s.id]);
+      const fixes = [];
+      if (cause === 'latlon' || cause === 'copia' || cause === 'vacio' || cause === 'lejos' || cause === 'cerca' || cause === 'roto') {
+        const r = raw[s.id];
+        if (r && r.endLat != null && r.endLon != null && Math.abs(r.endLat) <= 180 && Math.abs(r.endLon) <= 90 && Math.abs(r.endLon) > 0 && dist(s.start, [r.endLon, r.endLat]) < 80 && dist(s.start, [r.endLon, r.endLat]) > 0.05) {
+          fixes.push({ k: 'swapEnd', l: 'Intercambiar latitud y longitud del desembarque', conf: 'media', end: pt([r.endLon, r.endLat]) });
+        }
+      }
+      fixes.unshift(...placeFixes(s, raw[s.id], null, cause));
+      if (s.kind === 'river' && (cause || why !== 'pendiente de calcular por OpenStreetMap')) {
+        review.push({ ...base, kind: cause ? 'sinFin' : 'sinTrazado', cause, why, km: s.km || null, endRaw: raw[s.id] ? [raw[s.id].endLat, raw[s.id].endLon] : null, gps: null, places: places(s, raw[s.id]), fixes });
+      }
       continue;
     }
     counts.track++;
@@ -45,7 +114,8 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     if (t.source !== 'GPX') { counts.osm++; continue; }
     counts.gps++;
     const a = t.coords[0], b = t.coords[t.coords.length - 1];
-    const loop = dist(a, b) < 0.3;
+    const lm = raw[s.id]?.loopSheet; // columna «Circular» de la hoja (s/n); si está vacía, se detecta
+    const loop = lm === 's' ? true : lm === 'n' ? false : dist(a, b) < 0.3;
     if (loop) { counts.loops++; }
     const ds = dist(s.start, a);
     const de = s.end ? dist(s.end, b) : null;
@@ -71,11 +141,39 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
       kind = 'fin'; msg = `desembarque a ${r1(de)} km del final del GPX`;
     }
     if (kind) { counts.issues++; issues.push({ ...base, kind, msg, ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0, ...prop }); }
+
+    // Revisión con soluciones propuestas.
+    const cause = endCause(s, raw[s.id]);
+    const r0 = raw[s.id];
+    const low = loop ? lowest(t) : null;
+    const fixes = [];
+    const lonOk = cause === 'latlon' && r0 && Math.abs(r0.endLon - b[1]) < 0.02;
+    if (!loop) {
+      if (!s.end && ds <= TOL) fixes.push({ k: 'endGpx', l: 'Desembarque = final del GPX', conf: lonOk || cause !== 'latlon' ? 'alta' : 'media', end: pt(b), why: lonOk ? 'la longitud de la hoja coincide con el final del GPX' : null });
+      else if (!s.end) fixes.push({ k: 'endGpx', l: 'Desembarque = final del GPX', conf: 'baja', end: pt(b), why: 'el GPX tampoco empieza en el embarque' });
+      if (kind === 'invertido') fixes.push({ k: 'invert', l: 'Intercambiar embarque y desembarque', conf: 'alta', start: s.end, end: s.start });
+      if (s.end && de > TOL) fixes.push({ k: 'endGpx', l: 'Desembarque = final del GPX', conf: ds <= TOL ? 'media' : 'baja', end: pt(b) });
+      if (ds > TOL && kind !== 'invertido') fixes.push({ k: 'startGpx', l: 'Embarque = principio del GPX', conf: s.end && de <= TOL ? 'media' : 'baja', start: pt(a) });
+      if (s.end && ds > TOL && de > TOL && kind !== 'invertido') fixes.push({ k: 'bothGpx', l: 'Embarque y desembarque = los del GPX', conf: 'baja', start: pt(a), end: pt(b) });
+    } else {
+      if (ds > TOL) fixes.push({ k: 'startGpx', l: 'Embarque = principio del GPX (ruta circular)', conf: 'media', start: pt(a) });
+      if (!s.end && low) fixes.push({ k: 'endLow', l: `Desembarque = punto más bajo del GPX (${Math.round(low.ele)} m)`, conf: 'media', end: low.p, why: 'en una ruta circular el río suele acabar en el punto más bajo' });
+    }
+    if (ds > TOL && dist(swap(s.start), a) <= TOL) fixes.unshift({ k: 'swapStart', l: 'Intercambiar latitud y longitud del embarque', conf: 'alta', start: swap(s.start) });
+    for (const f of placeFixes(s, r0, { a, b, loop }, cause)) (f.conf === 'alta' ? fixes.unshift(f) : fixes.push(f));
+    const pl = places(s, r0);
+    const placeFar = pl && !pl.same && ((pl.in?.d ?? 0) > PLACE_FAR || (pl.out?.d ?? 0) > PLACE_FAR);
+    if (kind || fixes.length || (loop && !s.end) || placeFar) {
+      review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : 'lugar', msg, cause, ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
+        endRaw: r0 ? [r0.endLat, r0.endLon] : null, gps: { a: pt(a), b: pt(b), km: t.km ?? null, low: low ? { p: low.p, ele: Math.round(low.ele), at: Math.round((low.i / low.n) * 100) } : null }, places: pl, fixes });
+    }
   }
   const order = (x) => (x.v ? 0 : 1);
   missing.sort((x, y) => order(x) - order(y) || x.why.localeCompare(y.why) || x.r.localeCompare(y.r, 'es'));
   issues.sort((x, y) => order(x) - order(y) || Math.max(y.ds || 0, y.de || 0) - Math.max(x.ds || 0, x.de || 0));
-  const out = { tolKm: TOL, counts, missing, issues };
+  review.sort((x, y) => order(x) - order(y) || (y.fixes[0]?.conf === 'alta') - (x.fixes[0]?.conf === 'alta') || x.r.localeCompare(y.r, 'es'));
+  counts.review = review.length;
+  const out = { tolKm: TOL, counts, missing, issues, review };
   await writeFile(path.join(dataDir, 'auditoria.json'), JSON.stringify(out) + '\n');
   return counts;
 }
