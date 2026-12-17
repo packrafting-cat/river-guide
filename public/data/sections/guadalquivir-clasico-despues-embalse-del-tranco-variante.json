@@ -81,7 +81,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CHb7Bys-YBDWuYTTt-RNj3383OgLtew",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Guadalquivir/parcours:3271",
     "photos": "https://photos.app.goo.gl/gzxYB82nnUXhv61x8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286475822.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286475822.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286475822.kml"
   },
   "track": {
     "km": 10.8,

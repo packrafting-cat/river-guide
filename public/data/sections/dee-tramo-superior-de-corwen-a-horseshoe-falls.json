@@ -64,7 +64,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12PfQmUTnJH9VTljqWu0BM85CEWCUpEU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
     "photos": "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.kml"
   },
   "track": {
     "km": 34.78,

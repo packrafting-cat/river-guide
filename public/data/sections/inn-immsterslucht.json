@@ -80,7 +80,8 @@
     "rivermap": "https://rivermap.org/map/?inf=264#qKw---XoegTNkkOyZ-_7-19XLK36",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Inn/parcours:2193",
     "photos2": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221021139.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221021139.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221021139.kml"
   },
   "track": {
     "km": 13.15,

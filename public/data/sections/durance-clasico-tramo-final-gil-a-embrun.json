@@ -69,7 +69,8 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
     "photos2": "https://photos.app.goo.gl/H3a5h4XAjVgtuj3g7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178692510.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178692510.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178692510.kml"
   },
   "track": {
     "km": 23.2,

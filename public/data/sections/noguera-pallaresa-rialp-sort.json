@@ -96,7 +96,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "photos": "https://photos.app.goo.gl/XTTGTf1z1LbU3Ku77",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178801007.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178801007.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178801007.kml"
   },
   "track": {
     "km": 6.18,

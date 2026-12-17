@@ -48,7 +48,8 @@
     "blog": "https://blog.packrafting.cat/packraft-in-kaitum-river",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/kaitum-river-sft-kaitumjaure-lappesuando-124768430",
     "video": "https://drive.google.com/file/d/1goaYO5r-m1Pm-qGAdwu7tzYKa0FVrBfu/view?usp=sharing",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/124768430.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/124768430.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/124768430.kml"
   },
   "track": {
     "km": 151.27,

@@ -76,7 +76,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
     "photos": "https://photos.app.goo.gl/MoyzXrcVnB1gGxDD7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151606303.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151606303.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151606303.kml"
   },
   "track": {
     "km": 6.17,

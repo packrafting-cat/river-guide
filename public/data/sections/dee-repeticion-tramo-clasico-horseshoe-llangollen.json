@@ -48,7 +48,8 @@
     "blog": "https://blog.packrafting.cat/packrafting-in-wales-river-dee-langollen",
     "wikiloc": "https://ca.wikiloc.com/rutes-kaiac/packraft-river-dee-wales-gales-horseshoe-falls-serpent-falls-town-falls-canal-123247360",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.kml"
   },
   "track": {
     "km": 6.69,

@@ -49,7 +49,8 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-roseberg-costa-oeste-suecia-arxipielago-bhusland-179346473",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179346473.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179346473.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179346473.kml"
   },
   "track": {
     "km": 28.98,

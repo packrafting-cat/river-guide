@@ -71,7 +71,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos/description",
     "video": "https://www.youtube.com/watch?v=qCN3RJWxfDc",
     "photos": "https://photos.app.goo.gl/CY9crMMRBeLahvzf7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178583653.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178583653.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178583653.kml"
   },
   "track": {
     "km": 8.72,

@@ -53,7 +53,8 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-cua-panta-de-santa-anna-poble-abandonat-trago-de-noguera-133624428",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/133624428.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/133624428.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/133624428.kml"
   },
   "track": {
     "km": 10.17,

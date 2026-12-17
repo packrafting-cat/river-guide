@@ -49,7 +49,8 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-integral-riu-ahansal-zaouiat-ahansal-catedral-imsfrane-tilouguite-bin-el-ouidane-151754417",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.kml"
   },
   "track": {
     "km": 80.35,

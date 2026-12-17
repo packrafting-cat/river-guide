@@ -105,7 +105,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor/parcours:3167",
     "photos": "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
     "photos2": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.kml"
   },
   "track": {
     "km": 15.94,

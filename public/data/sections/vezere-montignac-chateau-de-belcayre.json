@@ -79,7 +79,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vezere-correzienne",
     "photos": "https://photos.app.goo.gl/GXc6pB8TDy5gkv6B9",
     "photos2": "https://photos.app.goo.gl/jjWHpKsjXkU47nJY8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.kml"
   },
   "track": {
     "km": 17.14,

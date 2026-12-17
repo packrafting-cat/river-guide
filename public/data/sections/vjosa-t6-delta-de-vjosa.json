@@ -63,7 +63,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UTsKa56vDm8vzWxZDzOcBass8eozAvU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS",
     "photos": "https://photos.app.goo.gl/Y9rBHeBZNy2GFzQv9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237207286.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237207286.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237207286.kml"
   },
   "track": {
     "km": 17.76,

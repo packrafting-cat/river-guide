@@ -74,7 +74,8 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-far-de-la-punta-de-la-banya-102639063",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/gDfQyXH3fgaPdnno6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/102639063.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/102639063.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/102639063.kml"
   },
   "track": {
     "km": 21.28,

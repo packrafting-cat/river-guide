@@ -150,7 +150,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA",
     "photos": "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
     "photos2": "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.kml"
   },
   "track": {
     "km": 19.95,

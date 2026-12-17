@@ -125,7 +125,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=13GVl8AWpkgGvUa-Og01rrFbsLnEIFp0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault",
     "photos": "https://photos.app.goo.gl/2r222kvtF9Bstt8A9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.kml"
   },
   "track": {
     "km": 30.69,

@@ -54,7 +54,8 @@
   "imageAlt": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-tresticlans-nationa-park-sweden-ravmarken-180922694",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.kml"
   },
   "track": {
     "km": 14.61,

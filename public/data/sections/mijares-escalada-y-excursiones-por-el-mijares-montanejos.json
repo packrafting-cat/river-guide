@@ -48,7 +48,8 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-millars-olba-puebla-de-arenoso-181094032",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.kml"
   },
   "track": {
     "km": 5.07,

@@ -61,7 +61,8 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/bike-i-packrafting-greece-kalarritikos-potamos-i-arachthos-173510293",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
     "photos": "https://photos.app.goo.gl/yZW4ztHZEWRUtgGN8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173510293.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173510293.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173510293.kml"
   },
   "track": {
     "km": 47.63,

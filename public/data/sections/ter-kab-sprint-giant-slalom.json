@@ -52,7 +52,8 @@
     "wikiloc": "https://loc.wiki/t/244944755?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.kml"
   },
   "track": {
     "km": 8.63,

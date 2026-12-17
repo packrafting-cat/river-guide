@@ -83,7 +83,8 @@
     "blog": "https://blog.packrafting.cat/kayak-congost-de-fet-embalse-de-canyelles-serra-del-montsec",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-confost-del-fet-embasament-de-cabyelles-embarcador-de-corca-182519726",
     "photos": "https://photos.app.goo.gl/UHzATQBpmfFH9qYj6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182519726.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182519726.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182519726.kml"
   },
   "track": {
     "km": 19.26,

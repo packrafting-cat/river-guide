@@ -81,7 +81,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18VdLt_0z8GTO1wPxRq77_btqEwhOmpw",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voidomatis",
     "photos": "https://photos.app.goo.gl/qnwJfF8r9L6koKh7A",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173755373.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173755373.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173755373.kml"
   },
   "track": {
     "km": 12.12,

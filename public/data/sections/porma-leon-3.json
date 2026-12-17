@@ -78,7 +78,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Porma/parcours:3248",
     "photos": "https://photos.app.goo.gl/9PKu9pMyUGT89Fro9",
     "photos2": "https://photos.app.goo.gl/uC3YLLW6dfCNcFEj6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/272779949.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/272779949.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/272779949.kml"
   },
   "track": {
     "km": 6.08,

@@ -51,7 +51,8 @@
     "blog": "https://blog.packrafting.cat/rio-supsa-georgia-packraft-tour-2026",
     "wikiloc": "https://loc.wiki/t/294662488?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18IpICEtBJd_N4XwNQrgA1hdfrC1Gx_Y",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.kml"
   },
   "track": {
     "km": 6.6,

@@ -108,7 +108,8 @@
     "rivermap": "https://maps.app.goo.gl/TWEiHuPzwEGAdQ1s7",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon/parcours:1450",
     "photos2": "https://photos.app.goo.gl/td8RnuYZv4n9Hu6LA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259522646.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259522646.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259522646.kml"
   },
   "track": {
     "km": 3.69,

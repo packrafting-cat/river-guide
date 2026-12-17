@@ -94,7 +94,8 @@
     "video": "https://hutkai.kuvat.fi/blog/110/the-river-oulankajoki-lower-part/",
     "photos": "https://photos.app.goo.gl/j8sY88ujdAfZVTEL8",
     "photos2": "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179147140.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179147140.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179147140.kml"
   },
   "track": {
     "km": 25.47,

@@ -101,7 +101,8 @@
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
     "photos": "https://photos.app.goo.gl/erLx8QsNXcfavHqM6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178605838.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178605838.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178605838.kml"
   },
   "track": {
     "km": 9.79,

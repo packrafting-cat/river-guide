@@ -93,7 +93,8 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-noruega-rio-losna-hunderfossen-section-near-lilehammer-180781263",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1iqWVHlUDmdTk4P_2ZwpGYLLxup3fKIo",
     "photos": "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.kml"
   },
   "track": {
     "km": 14.04,

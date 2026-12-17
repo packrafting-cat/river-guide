@@ -63,7 +63,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra",
     "photos": "https://photos.app.goo.gl/cic3xAKGauGjzxvt5",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.kml"
   },
   "track": {
     "km": 6.46,

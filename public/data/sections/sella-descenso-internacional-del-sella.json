@@ -60,7 +60,8 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-sella-descenso-internacional-del-sella-182504233",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sella",
     "photos": "https://photos.app.goo.gl/7NRTrMJBqZE1RcLY7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.kml"
   },
   "track": {
     "km": 15.97,

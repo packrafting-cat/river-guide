@@ -69,7 +69,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
     "video": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",
     "photos": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179376394.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179376394.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179376394.kml"
   },
   "track": {
     "km": 8.38,

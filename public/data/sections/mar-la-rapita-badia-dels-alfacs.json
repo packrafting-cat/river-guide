@@ -90,7 +90,8 @@
     "blog": "https://blog.packrafting.cat/kayak-la-rapita-badia-dels-alfacs",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-sant-carles-de-la-rapita-bahia-dels-alfacs-punta-de-la-banya-182495557",
     "photos": "https://photos.app.goo.gl/SPpmeFzZQG36VtZ28",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182495557.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182495557.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182495557.kml"
   },
   "track": {
     "km": 9.71,

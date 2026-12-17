@@ -69,7 +69,8 @@
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
     "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou",
     "photos": "https://photos.app.goo.gl/e2Ybq8La5g653JT57",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.kml"
   },
   "track": {
     "km": 7.14,

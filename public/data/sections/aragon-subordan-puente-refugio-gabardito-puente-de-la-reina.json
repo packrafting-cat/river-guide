@@ -102,7 +102,8 @@
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "kayakingSpainPdf": "https://www.riverguru.es/noticias/aragon-subordan-guia-de-kayak",
     "photos": "https://photos.app.goo.gl/syiCx8dvfUHZgMdg6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.kml"
   },
   "track": {
     "km": 34.16,

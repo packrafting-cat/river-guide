@@ -136,7 +136,8 @@
     "blog": "https://blog.packrafting.cat/packraft-en-thyamis-kalamas-potamus-kayak-y-bicicleta-grecia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/vrosina-epirus-greece-173117901",
     "photos": "https://photos.app.goo.gl/rMwmQHqj58i8GW5p6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173117901.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173117901.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173117901.kml"
   },
   "track": {
     "km": 48.44,

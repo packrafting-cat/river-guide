@@ -72,7 +72,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/giffre/parcours:994",
     "video": "https://youtu.be/eoe3efBf90s?si=CGLpk85Dd2Kvhz0e",
     "photos": "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121121607.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121121607.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121121607.kml"
   },
   "track": {
     "km": 6.49,

@@ -53,7 +53,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3206",
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml"
   },
   "track": {
     "km": 28.88,

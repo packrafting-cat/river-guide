@@ -90,7 +90,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sava_Bohinjka",
     "photos": "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230166013.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230166013.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230166013.kml"
   },
   "track": {
     "km": 18.74,

@@ -68,7 +68,8 @@
     "rivermap": "https://rivermap.org/map/?inf=3305#qKy---XNoK2RQl7I-2PI-0pmDtgpG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",
     "photos": "https://photos.app.goo.gl/FjynonBmZtBGB58G8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.kml"
   },
   "track": {
     "km": 6.95,

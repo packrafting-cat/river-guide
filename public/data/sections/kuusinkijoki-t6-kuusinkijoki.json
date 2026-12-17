@@ -53,7 +53,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kuusinkijoki",
     "video": "https://youtu.be/jX3srnzD5rw",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.kml"
   },
   "track": {
     "km": 15.71,

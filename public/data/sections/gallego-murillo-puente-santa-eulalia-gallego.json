@@ -79,7 +79,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-gallego",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "photos": "https://photos.app.goo.gl/8z1AKCy5NwBaiQSi6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121608965.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121608965.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121608965.kml"
   },
   "track": {
     "km": 18.18,

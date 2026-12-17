@@ -70,7 +70,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "photos": "https://photos.app.goo.gl/Hf47aYjcRiRN1CBG6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178494799.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178494799.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178494799.kml"
   },
   "track": {
     "km": 4.22,

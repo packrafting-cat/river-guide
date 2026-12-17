@@ -125,7 +125,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1",
     "photos": "https://photos.app.goo.gl/Lfz2PgWqYdn1ot1B8",
     "photos2": "https://photos.app.goo.gl/1mL3hZNEGFojbpx39",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.kml"
   },
   "track": {
     "km": 15.43,

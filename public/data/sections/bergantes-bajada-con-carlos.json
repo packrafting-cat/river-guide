@@ -140,7 +140,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Bergantes",
     "photos": "https://photos.app.goo.gl/49TYQsBtHLweH7Dj7",
     "photos2": "https://photos.app.goo.gl/ipkGQo6EyNjEZhSL7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186381779.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186381779.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186381779.kml"
   },
   "track": {
     "km": 39.73,

@@ -264,7 +264,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5018#mKx---XUC1A1vSAXxsQfp7EyZ1lMa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml"
   },
   "track": {
     "km": 0.84,

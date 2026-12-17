@@ -142,7 +142,8 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-modo-turista-acheron-springs-178585643",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Acheron",
     "photos": "https://photos.app.goo.gl/snjQccWc62fuKygN8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.kml"
   },
   "track": {
     "km": 4.77,

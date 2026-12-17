@@ -74,7 +74,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1228",
     "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
     "photos": "https://photos.app.goo.gl/46tGwovzaHuLwPzM6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.kml"
   },
   "track": {
     "km": 0.46,

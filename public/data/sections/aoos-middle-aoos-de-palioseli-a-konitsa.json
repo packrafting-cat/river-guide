@@ -129,7 +129,8 @@
     "rivermap": "https://rivermap.org/map/?inf=605#qKy---XwxtwyErcm65hc-0FmBb6Ba",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/AOOS/parcours:2690",
     "photos": "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/234019797.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/234019797.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/234019797.kml"
   },
   "track": {
     "km": 16.66,

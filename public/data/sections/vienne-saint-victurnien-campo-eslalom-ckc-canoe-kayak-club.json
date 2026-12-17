@@ -49,7 +49,8 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/campo-eslalom-rio-vienne-ckc-canoe-kayak-club-sain-victurien-179283620",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1y64oiIEr2TNAyqMkKy1fPWsXFZdBwjU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179283620.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179283620.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179283620.kml"
   },
   "track": {
     "km": 0.32,

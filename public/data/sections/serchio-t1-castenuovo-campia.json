@@ -58,6 +58,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-serchio-apeninos-toscana-italiana",
     "rivermap": "https://rivermap.org/map/?inf=3094"
   },
-  "track": null,
+  "track": {
+    "km": 6.95,
+    "matched": true
+  },
   "page": "/rios/serchio/t1-castenuovo-campia/"
 }

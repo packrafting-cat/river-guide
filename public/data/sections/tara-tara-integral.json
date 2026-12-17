@@ -205,7 +205,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA",
     "photos": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
     "photos2": "https://photos.app.goo.gl/n22UP8NMQDPum4m18",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.kml"
   },
   "track": {
     "km": 58.96,

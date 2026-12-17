@@ -134,7 +134,8 @@
     "blog": "https://blog.packrafting.cat/kayak-en-los-fiordos-noruegos-naeyrodfjord",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-inflable-camping-bakka-naeyrodfjord-fiordo-179343941",
     "photos": "https://photos.app.goo.gl/AWzrdNqgkg4XxxnE9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179343941.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179343941.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179343941.kml"
   },
   "track": {
     "km": 5.75,

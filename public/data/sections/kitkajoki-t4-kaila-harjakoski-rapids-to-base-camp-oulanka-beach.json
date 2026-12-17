@@ -50,7 +50,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kitkajoki",
     "video": "https://youtu.be/7IqpXxUcALA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.kml"
   },
   "track": {
     "km": 14.72,

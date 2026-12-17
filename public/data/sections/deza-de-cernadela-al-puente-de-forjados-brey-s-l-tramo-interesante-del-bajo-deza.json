@@ -57,7 +57,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164054023.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164054023.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164054023.kml"
   },
   "track": {
     "km": 5.47,

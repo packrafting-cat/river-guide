@@ -23,7 +23,7 @@
   },
   {
     "id": "galicia-packraft-tour-2027",
-    "name": "Galicia Packraft Tour 2027",
+    "name": "V Galicia Packrafting.cat Tour (febrero 2027)",
     "status": "futura",
     "start": "2027-02-08",
     "end": "2027-02-11",
@@ -35,9 +35,29 @@
     "days": 0,
     "descents": 0,
     "km": 0,
-    "blog": null,
-    "description": "Encuentro de packraft en Galicia organizado por Packrafting.cat y Govin Kayak.",
-    "image": null,
+    "blog": "https://blog.packrafting.cat/packrafting-cat-galicia-tours-2026-2027",
+    "description": "Cuatro días de ríos gallegos para nivel intermedio y técnico, con Packrafting.cat y Govin Kayak Galicia (guía: Fredy). Los ríos se eligen según el caudal y el grupo. 300 € los cuatro días (precio para socios), con descensos guiados, formación en el río, logística y recogida en aeropuerto o estación. Inscripción en el grupo de WhatsApp de la edición (enlace en el artículo).",
+    "image": "https://exposure.accelerator.net/production/posts/4994849/cover-photo/cover-1792057022.png;resize(1200,630,crop).jpeg?auto=webp",
+    "posts": 0,
+    "sections": []
+  },
+  {
+    "id": "galicia-packraft-tour-2026-diciembre",
+    "name": "IV Galicia Packrafting.cat Tour (diciembre 2026)",
+    "status": "futura",
+    "start": "2026-12-27",
+    "end": "2026-12-30",
+    "countries": [
+      "España"
+    ],
+    "regions": "Galicia",
+    "rivers": [],
+    "days": 0,
+    "descents": 0,
+    "km": 0,
+    "blog": "https://blog.packrafting.cat/packrafting-cat-galicia-tours-2026-2027",
+    "description": "Cuatro días de ríos gallegos para nivel iniciación e intermedio, en las vacaciones de Navidad, con Packrafting.cat y Govin Kayak Galicia (guía: Fredy). Los ríos se eligen según el caudal y el grupo. 300 € los cuatro días (precio para socios), con descensos guiados, formación en el río, logística y recogida en aeropuerto o estación. Inscripción en el grupo de WhatsApp de la edición (enlace en el artículo).",
+    "image": "https://exposure.accelerator.net/production/photos/q7n3ofh5t2rk7dd7zf1meaq9emjp3ygkkk2q/original.jpg",
     "posts": 0,
     "sections": []
   },

@@ -121,7 +121,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arnego/parcours:3159",
     "video": "https://youtu.be/O5YyTCuYktM?si=2gDYW_cWIN3H5mTa",
     "photos": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205245211.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205245211.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205245211.kml"
   },
   "track": {
     "km": 6.14,

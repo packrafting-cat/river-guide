@@ -77,7 +77,8 @@
     "rivermap": "https://rivermap.org/map/?inf=1568#mKw---XFebRqCTmfLEU5F29X95p3",
     "video": "https://wwsup06.regepe.com/es/node/73",
     "photos": "https://photos.app.goo.gl/jtaEii7mbQxDynbEA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154027678.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154027678.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154027678.kml"
   },
   "track": {
     "km": 7.05,

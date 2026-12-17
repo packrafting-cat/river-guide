@@ -131,7 +131,8 @@
     "wikiloc": "https://es.wikiloc.com/rutas-remo/kayak-otonal-2024-club-espada-millars-garcia-pont-de-mora-debre-platja-de-miravet-pont-del-llaguter-192135007",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/mpr24T18pfDmW4iGA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/192135007.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/192135007.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/192135007.kml"
   },
   "track": {
     "km": 30.52,

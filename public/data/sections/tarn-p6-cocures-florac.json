@@ -60,7 +60,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NCkHyBJFriXA3Iqwd2LL8yiQ3inJEkE",
     "rivermap": "https://rivermap.org/map/?inf=715",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
-    "gpx": "https://drive.google.com/uc?export=download&id=1qSzN6PY5PlShNqQQJemHVCZYrkudKeKu"
+    "gpx": "https://drive.google.com/uc?export=download&id=1qSzN6PY5PlShNqQQJemHVCZYrkudKeKu",
+    "kml": "https://drive.google.com/uc?export=download&id=1IUPGCIknhLP9CBHnID-mpTcYxBTEjFGW"
   },
   "track": {
     "km": 3.53,

@@ -58,7 +58,8 @@
     "rivermap": "https://rivermap.org/map/?inf=326#mKv---XoJgTBPv1x6Jty-P6JX3Vq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
     "video": "https://youtu.be/gWedgbxqKvM?si=3kpiKx4xlfOGXxqj",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.kml"
   },
   "track": {
     "km": 21.97,

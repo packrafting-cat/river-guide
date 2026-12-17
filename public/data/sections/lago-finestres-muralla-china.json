@@ -117,7 +117,8 @@
     "blog": "https://blog.packrafting.cat/kayak-packraft-finestres-la-muralla-china-serra-del-montsec",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayap-sit-on-top-finestres-la-muralla-china-181209683",
     "photos": "https://photos.app.goo.gl/biXTagpEi5v8ddbH7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181209683.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181209683.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181209683.kml"
   },
   "track": {
     "km": 8.33,

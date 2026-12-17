@@ -64,7 +64,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml"
   },
   "track": {
     "km": 3.75,

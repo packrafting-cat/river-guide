@@ -59,7 +59,8 @@
     "wikiloc": "https://loc.wiki/t/238635296?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.kml"
   },
   "track": {
     "km": 20.53,

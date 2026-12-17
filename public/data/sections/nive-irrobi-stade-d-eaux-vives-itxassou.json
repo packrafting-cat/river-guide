@@ -101,7 +101,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5041#mKx---XUDIA1OUWHvsT-p7_y6r3ma",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
     "video": "https://www.youtube.com/watch?v=gKp2osaTzfw",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180823403.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180823403.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180823403.kml"
   },
   "track": {
     "km": 0.31,

@@ -68,6 +68,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:1409",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-cinca-congosto-de-las-devotas"
   },
-  "track": null,
+  "track": {
+    "km": 7.17,
+    "matched": true
+  },
   "page": "/rios/cinca/congosto-de-las-devotas/"
 }

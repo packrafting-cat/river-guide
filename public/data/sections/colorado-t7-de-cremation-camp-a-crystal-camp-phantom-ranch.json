@@ -246,7 +246,8 @@
   "links": {
     "wikiloc": "https://loc.wiki/t/242805758?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1NfFgkNRVTuXRp7NXK1vvnnpI-UpwHUM",
-    "gpx": "https://drive.google.com/uc?export=download&id=1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy"
+    "gpx": "https://drive.google.com/uc?export=download&id=1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy",
+    "kml": "https://drive.google.com/uc?export=download&id=1w6oQlhHzcJMctYszKt6kwSb9NuT42bOw"
   },
   "track": {
     "km": 20.5,

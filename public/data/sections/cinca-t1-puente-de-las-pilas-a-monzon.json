@@ -52,7 +52,8 @@
     "wikiloc": "https://loc.wiki/t/256163351?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/256163351.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/256163351.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/256163351.kml"
   },
   "track": {
     "km": 20.7,

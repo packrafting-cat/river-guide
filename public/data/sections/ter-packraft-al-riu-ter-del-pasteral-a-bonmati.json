@@ -131,7 +131,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Ter/parcours:2338",
     "photos": "https://photos.app.goo.gl/K12Ln8wtCtKAxhLKA",
     "photos2": "https://photos.app.goo.gl/xJo2EEMfwpoPr9FS9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.kml"
   },
   "track": {
     "km": 8.63,

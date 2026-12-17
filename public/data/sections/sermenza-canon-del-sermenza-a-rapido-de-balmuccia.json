@@ -121,7 +121,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sermenza/parcours:1745",
     "video": "https://youtu.be/mo3kC_oo1g0?si=v-RUESukxXcbRczw",
     "photos": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.kml"
   },
   "track": {
     "km": 2.28,

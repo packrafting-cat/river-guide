@@ -60,7 +60,8 @@
     "blog": "https://blog.packrafting.cat/loch-lommond-packraft-familiar-en-escocia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-aigues-tranquiles-loch-lomond-en-familia-rowardennan-179281983",
     "photos": "https://photos.app.goo.gl/zRvGiLKrrW8D3Bwz9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179281983.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179281983.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179281983.kml"
   },
   "track": {
     "km": 2.64,

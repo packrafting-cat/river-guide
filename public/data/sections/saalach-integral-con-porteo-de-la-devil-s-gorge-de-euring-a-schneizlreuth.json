@@ -117,7 +117,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CyBxNfte8_IBKwDvF1DFRPpjjMwGhrQ",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Saalach",
     "photos": "https://photos.app.goo.gl/JauRJVdX8598Ydyv5",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.gpx"
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.kml"
   },
   "track": {
     "km": 37.69,
