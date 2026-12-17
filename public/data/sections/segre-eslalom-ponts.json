@@ -70,6 +70,7 @@
     "matched": true
   },
   "page": "/rios/segre/eslalom-ponts/",
+  "slalom": true,
   "profile": null,
   "durationEst": {
     "min": 0.5,

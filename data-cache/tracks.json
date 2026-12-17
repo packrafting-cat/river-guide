@@ -539,6 +539,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:21.634Z"
  },
+ "cares-t1-alto-cares": {
+  "key": "05d2e467f8af",
+  "status": "ok",
+  "km": 4.51,
+  "matched": true,
+  "at": "2026-12-17T17:35:47.067Z"
+ },
  "cares-t2-bajo-cares": {
   "key": "c751f0140ae4",
   "status": "ok",
@@ -1012,15 +1019,15 @@
   "key": "0887aba05aae",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-17T12:55:49.903Z"
+  "tries": 3,
+  "at": "2026-12-17T17:31:47.007Z"
  },
  "dora-baltea-t3-champex-pre-saint-didier-clase-iv": {
   "key": "dd7753807dbe",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-17T12:32:43.022Z"
+  "tries": 3,
+  "at": "2026-12-17T17:32:36.166Z"
  },
  "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
   "key": "083c1dd3ea41",
@@ -1207,6 +1214,14 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:17.327Z"
+ },
+ "ebro-tortosa-illa-dels-bous-campredo": {
+  "key": "6ef7f1f246e8",
+  "status": "ok",
+  "km": 10.15,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T17:31:04.513Z"
  },
  "ebro-xerta-tortosa": {
   "key": "70e495bf8366",
@@ -2842,6 +2857,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:26.029Z"
  },
+ "paiva-t3-sex-up-5-kmcl-iv": {
+  "key": "bceb3e0f8ae7",
+  "status": "ok",
+  "km": 4.86,
+  "matched": true,
+  "at": "2026-12-17T17:39:10.836Z"
+ },
  "pantano-santa-ana": {
   "key": "02b5f827b267",
   "status": "ok",
@@ -3363,6 +3385,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:41.844Z"
+ },
+ "sor-t2-clasic": {
+  "key": "61e4c65e8d0f",
+  "status": "ok",
+  "km": 9.95,
+  "matched": true,
+  "at": "2026-12-17T17:37:33.322Z"
  },
  "sor-t3-clasic-lower": {
   "key": "eceba48d7489",

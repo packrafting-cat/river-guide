@@ -108,8 +108,16 @@
     "photos": "https://photos.app.goo.gl/1gYm7UJwEbxVMYXH9"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.95,
+    "matched": true
+  },
   "page": "/rios/sor/t2-clasic/",
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

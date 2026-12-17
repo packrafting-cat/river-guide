@@ -1,0 +1,83 @@
+{
+  "id": "ebro-tortosa-illa-dels-bous-campredo",
+  "river": "Ebro",
+  "section": "Tortosa-Illa Dels Bous- Campredo",
+  "country": "España",
+  "region": "Cataluña",
+  "area": "Terres de l'Ebre",
+  "basin": "Ebro",
+  "putIn": "Embarcador Tortosa",
+  "takeOut": "Club de Rem Tortosa",
+  "start": [
+    40.808087,
+    0.517429
+  ],
+  "end": null,
+  "km": 15,
+  "duration": null,
+  "transport": "Dos coches",
+  "grade": "AT",
+  "gmin": 1,
+  "gmax": 1,
+  "category": "Packraft AT",
+  "kind": "river",
+  "craft": "packraft-at",
+  "rating": 2,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Illa del Bous on i ha una dotzena de bous braus vivint",
+  "description": "Rio Ebro. Visitar la Illa dels Bous, donde hay una dozena de Toros/Bous",
+  "year": 2022,
+  "date": "2022-12-10",
+  "wikilocId": "121120805",
+  "gpxId": null,
+  "flatwater": true,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 71
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+    "https://lh3.googleusercontent.com/pw/AP1GczOKram0OFY9ZhBSn_OGFOGypS0J2kS3x1MAp3Dt8dsi8ecjkzmZz0WGcnVgyv1TU-RoLN6uAtcZacJvujtEA-9I6gjBy1hPZf6YuEkWHj2yCfmOIe82",
+    "https://lh3.googleusercontent.com/pw/AP1GczP33PjXOWf_9FwI1Vai863ZbrfW1PbHR49OWYxG8ToPKbMV9IGiIMBVoCtr0t6bovkJmT8L0n2ggGG5YqzikQLvkWrzx35KOfwl6y4BfnyUBa_Pn-5f"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/jxxizieDAnA6VqKTA"
+  ],
+  "imageCaption": null,
+  "imageAlt": null,
+  "links": {
+    "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-amb-vela-anfibio-airsail-121120805",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.kml"
+  },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
+  "track": {
+    "km": 10.15,
+    "matched": true
+  },
+  "page": "/rios/ebro/tortosa-illa-dels-bous-campredo/",
+  "profile": {
+    "km": 10.1,
+    "drop": 1,
+    "grad": 0.1,
+    "top": 0.7,
+    "src": "gpx"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "río de aguas tranquilas"
+  }
+}

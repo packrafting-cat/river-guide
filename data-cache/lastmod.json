@@ -312,8 +312,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "cares-t1-alto-cares": {
-  "h": "f00a7c22deb438a8",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "513064e496b3b3f0",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "cares-t2-bajo-cares": {
   "h": "6e0d1d9a27182aad",
@@ -664,12 +664,12 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "durance-slalom-l-argentiere-la-bessee": {
-  "h": "b1f6db4a77b87c06",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "d730d11a8d31719e",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "durance-slalom-st-clement": {
-  "h": "3d974e206feb59de",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "214d4167bf6382e3",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "durance-t1-malafosse-la-vachette-le-fontenil": {
   "h": "f775a45f15940be1",
@@ -762,6 +762,10 @@
  "ebro-tortosa-amposta-3": {
   "h": "f000d710970abb95",
   "t": "2026-12-17T17:10:17.638Z"
+ },
+ "ebro-tortosa-illa-dels-bous-campredo": {
+  "h": "1d04335c0e08eb71",
+  "t": "2026-12-17T17:43:38.401Z"
  },
  "ebro-xerta-tortosa": {
   "h": "1429457a9b60f46c",
@@ -892,8 +896,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "gallego-campo-eslalom-murillo": {
-  "h": "b8cc3f6a34e4cff5",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "5646dcb3e1c61bc4",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "h": "d5427eb1aa369cb2",
@@ -1104,8 +1108,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "isere-campo-slalom-bourg-de-sant-maurice": {
-  "h": "7e00c1a57bd72b75",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "c5beb9a86d110415",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "isere-clasico-bourg-de-saint-maurice-aime": {
   "h": "df95a93f940959f5",
@@ -1644,8 +1648,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild": {
-  "h": "86d6ac3dffeb4016",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "81ca1ce3f18aa81f",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
   "h": "9242c3886ae14f96",
@@ -1684,8 +1688,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "noguera-pallaresa-slalom-sort": {
-  "h": "b8b4ec137384f74a",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "ce47017892b774b9",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "noguera-pallaresa-sort-agost-2024": {
   "h": "0fde669c10fc3241",
@@ -1728,8 +1732,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "orb-t4-campo-eslalon-aire-de-reals": {
-  "h": "14d5372e283ac74b",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "304dcfa923a6719e",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "orb-tobogan-de-colombiers-aire-de-reals": {
   "h": "2d0f689d7ea23686",
@@ -1764,12 +1768,12 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "ousse-campo-eslalom-de-pau": {
-  "h": "fd03ef9f2d674ccd",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "a430a260c9176db0",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
-  "h": "3cee930a64fb5c5f",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "0f3802904360c0ff",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "paiva-t5-garganta-7-km-cl-iv-5-salto": {
   "h": "bc7a894aaf327af7",
@@ -1896,8 +1900,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course": {
-  "h": "99f85e6cc7d88c7e",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "cf3122c4a5f3e474",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "sava-kranjska-gora-dovje": {
   "h": "50b1a9adde688df7",
@@ -1916,8 +1920,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "segre-camp-eslalom-seu-urgell": {
-  "h": "f6603b355f86101c",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "345a6771fa525bbc",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-congost-de-camarasa": {
   "h": "9497a40d62e527cb",
@@ -1936,24 +1940,24 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "segre-eslalom-ponts": {
-  "h": "3b9396ad387f45ed",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "b975a52c3ebf93e2",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-eslalon-de-ponts": {
-  "h": "251d1c06b338bf79",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "f18e860f417f9b94",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-eslalon-de-ponts-2": {
-  "h": "70cb77b785a5aef1",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "02182b2a2febe20a",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-slalom-ponts": {
-  "h": "0b4d96e17a044028",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "33df13cd2244ad5d",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-slalom-ponts-2": {
-  "h": "ed46667bccaab47e",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "4021d31718d7d817",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "segre-tramo-final-segre-hasta-aiguabarreig": {
   "h": "e5876c7b2490261a",
@@ -2100,12 +2104,12 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "soca-t3-slalom-section-tronovo1-tronov2": {
-  "h": "c7c5361cdecd4ebe",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "8066af757a4328e8",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "soca-t3-slalom-section-tronovo1-tronov2-2": {
-  "h": "7cfe5db059af4bad",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "f49e0b374900604e",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "soca-t5-otona-section-otona-puente-napoleon": {
   "h": "601e60f4e4570fed",
@@ -2128,8 +2132,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "sor-t2-clasic": {
-  "h": "b43c3a8226987a14",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "2b616ea543383c89",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "sor-t3-clasic-lower": {
   "h": "83cebea9d43df21a",
@@ -2248,8 +2252,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "tay-campo-slalom-grandtully": {
-  "h": "6dd2856cf36f32fb",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "d540747e0b4c7f9d",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "tay-grandtully-to-dunkeld": {
   "h": "4b869bcf1570acc5",
@@ -2296,8 +2300,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
-  "h": "fac8fb3b3cf6615a",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "70fd5505e35d7b26",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "ter-tx-de-ripoll-a-montesquiu": {
   "h": "9ab66082ac2818ab",
@@ -2316,16 +2320,16 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "trent-slalom-park": {
-  "h": "e18b35ae5924d9eb",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "f111cbff71dc13c5",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala": {
   "h": "e962c179f2c786a5",
   "t": "2026-12-17T17:10:17.638Z"
  },
  "tryweryn-national-whitewater-center-slalom": {
-  "h": "dd46ee6c00e39209",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "e1075373de5e8edc",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "tskhenitskhali-t1-upper": {
   "h": "c5075cf86bb1d8f3",
@@ -2456,8 +2460,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "verdon-eslalom-vinon-sur-verdon": {
-  "h": "c55d91e2fe8253e9",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "b334edf6f43be317",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "verdon-precanon-canon-del-verdon-hasta-estelliere": {
   "h": "5f1921f91f2c858a",
@@ -2488,8 +2492,8 @@
   "t": "2026-12-17T17:10:17.638Z"
  },
  "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club": {
-  "h": "1b1ecf1d61250762",
-  "t": "2026-12-17T17:10:17.638Z"
+  "h": "d3ff9cb9d56472b6",
+  "t": "2026-12-17T17:43:38.997Z"
  },
  "vjosa-blue-eye-section-kelcire": {
   "h": "b47946bfbe4488d5",

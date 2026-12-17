@@ -79,6 +79,7 @@
     "source": "gpx"
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
+  "slalom": true,
   "profile": {
     "km": 1,
     "drop": 18,

@@ -79,6 +79,7 @@
     "matched": true
   },
   "page": "/rios/segre/slalom-ponts-2/",
+  "slalom": true,
   "profile": null,
   "durationEst": {
     "min": 0.5,
