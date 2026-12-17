@@ -26,13 +26,14 @@
  */
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
+import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -305,6 +306,8 @@ function buildSection(get, id, sourceRow) {
     start, end,
     km: num(get('km')) ?? num(get('Km1')),
     duration: clean(get('Duración')) || null,
+    // Columna «Transporte» (V): cómo se hace la lanzadera o el acceso.
+    transport: cleanTransport(get('Transporte')),
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
     kind,
@@ -412,6 +415,11 @@ async function main() {
     delete s.kmlId;
     delete s.wlGpx;
   }
+  // Duración: la de la hoja manda; si falta, se estima con la distancia, la dificultad y,
+  // si hay track GPS con altitud, su pendiente media (más pendiente = más corriente).
+  for (const s of sections) {
+    s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.track?.km || s.km }, gpsGradient(s));
+  }
   await writeWikilocList(sections);
   await writeTracksLayer(tracks);
 
@@ -508,6 +516,20 @@ async function writeExpeditions(sections) {
   list.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.start || '').localeCompare(a.start || '') || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'expediciones.json'), list);
   console.log(`Expediciones: ${list.length}.`);
+}
+
+/** Pendiente media (m/km) del track GPS del tramo, si tiene altitudes; si no, null. */
+function gpsGradient(s) {
+  if (!s.track) return null;
+  try {
+    const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
+    const ele = (t.ele || []).filter((e) => e != null);
+    if (t.source !== 'GPX' || ele.length < 10 || !t.km) return null;
+    const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+    const n = Math.max(3, Math.floor(ele.length / 20));
+    const drop = med(ele.slice(0, n)) - med(ele.slice(-n));
+    return drop > 0 ? drop / t.km : null;
+  } catch { return null; }
 }
 
 async function sectionsFromDisk() {

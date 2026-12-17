@@ -2,7 +2,7 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { getSettings, toTemp, fmtDist } from './settings.js?v=1';
+import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
@@ -101,6 +101,24 @@ function resample(coords, n) {
   return out;
 }
 
+/**
+ * Pendiente máxima (m/km) en una ventana deslizante de 1 km (o un cuarto del tramo si es corto).
+ * Las altitudes se suavizan antes (mediana de 9) para que el ruido del GPS no invente desniveles.
+ */
+function topGradient(d, ele, km) {
+  if (!km || ele.length < 5) return null;
+  const sm = ele.map((e, i) => { const w = ele.slice(Math.max(0, i - 4), i + 5).sort((a, b) => a - b); return w[w.length >> 1]; });
+  const win = Math.min(1, km / 4);
+  let best = null;
+  for (let i = 0, j = 0; i < d.length; i++) {
+    while (j < d.length && d[j] - d[i] < win) j++;
+    if (j >= d.length) break;
+    const g = (sm[i] - sm[j]) / (d[j] - d[i]);
+    if (!best || g > best.g) best = { g, from: d[i], win: d[j] - d[i] };
+  }
+  return best && best.g > 0 ? best : null;
+}
+
 function drawProfile(box, pts, ele, km, kind) {
   const straight = kind === 'straight';
     const max = Math.max(...ele), min = Math.min(...ele);
@@ -113,12 +131,15 @@ function drawProfile(box, pts, ele, km, kind) {
     const path = ele.map((e, i) => `${i ? 'L' : 'M'}${x(pts[i].d).toFixed(1)},${y(e).toFixed(1)}`).join('');
     const area = `${path}L${x(km).toFixed(1)},${H - P.b}L${x(0).toFixed(1)},${H - P.b}Z`;
     const ticks = [lo + (hi - lo) * 0.15, (lo + hi) / 2, hi - (hi - lo) * 0.15];
+    const top = straight ? null : topGradient(pts.map((p) => p.d), ele, km);
+    const pct = (mkm) => fmt(mkm / 10, 1);
     const stats = `
       <dl class="tr-pstats">
         <div><dt>Embarque</dt><dd>${fmt(ele[0])} m</dd></div>
         <div><dt>Desembarque</dt><dd>${fmt(ele[ele.length - 1])} m</dd></div>
-        <div><dt>Desnivel</dt><dd>${fmt(drop)} m</dd></div>
-        <div><dt>Pendiente media</dt><dd>${fmt(drop / (km || 1), 1)} m/km · ${fmt((drop / ((km || 1) * 1000)) * 100, 2)} %</dd></div>
+        <div><dt>Desnivel <small>(drop)</small></dt><dd>${fmt(drop)} m</dd></div>
+        <div><dt>Pendiente media <small>(gradient)</small></dt><dd>${fmt(drop / (km || 1), 1)} m/km · ${pct(drop / (km || 1))} %</dd></div>
+        ${top ? `<div title="Tramo de ${fmt(top.win, top.win < 1 ? 1 : 0)} km con más pendiente"><dt>Pendiente máx. <small>(top gradient)</small></dt><dd>${fmt(top.g, 1)} m/km · ${pct(top.g)} % <small>km ${fmt(top.from, 1)}–${fmt(top.from + top.win, 1)}</small></dd></div>` : ''}
       </dl>`;
     if (straight) {
       box.innerHTML = `${stats}<p class="note">El perfil completo aparecerá cuando el tramo tenga trazado por el cauce. Pendiente calculada con ${fmt(km, 1)} km de recorrido. Altitudes vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>`;
@@ -223,7 +244,29 @@ document.addEventListener('click', async (e) => {
 });
 
 profile();
-weather();
+
+// Selector de la previsión: Open-Meteo (tabla de 7 días) o Windy (mapa incrustado).
+// La fuente por defecto se elige en /ajustes/; el cambio en la ficha solo vale para esta visita.
+function windy() {
+  const box = $('#tr-windy');
+  if (!box || box.dataset.ready || !data.start) return;
+  box.dataset.ready = '1';
+  const [lat, lon] = data.start.map((n) => n.toFixed(3));
+  const S = getSettings();
+  const q = new URLSearchParams({ lat, lon, detailLat: lat, detailLon: lon, width: 650, height: 450, zoom: 10, level: 'surface', overlay: 'rain', product: 'ecmwf', menu: '', message: 'true', marker: 'true', calendar: 'now', pressure: '', type: 'map', location: 'coordinates', detail: 'true',
+    metricWind: S.units.dist === 'mi' ? 'mph' : 'km/h', metricTemp: S.units.temp === 'f' ? '°F' : '°C', radarRange: '-1' });
+  box.innerHTML = `<iframe title="Previsión de Windy en el embarque" src="https://embed.windy.com/embed2.html?${q}" loading="lazy" allowfullscreen></iframe>`;
+}
+function showWeather(src) {
+  document.querySelectorAll('[data-wx]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.wx === src)));
+  document.querySelectorAll('[data-wx-pane]').forEach((p) => { p.hidden = p.dataset.wxPane !== src; });
+  const label = $('[data-wx-src]');
+  if (label) label.innerHTML = src === 'windy' ? '<a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> (modelo ECMWF)' : '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>';
+  if (src === 'windy') windy();
+  else if (!showWeather.om) { showWeather.om = true; weather(); }
+}
+document.querySelectorAll('[data-wx]').forEach((b) => b.addEventListener('click', () => showWeather(b.dataset.wx)));
+if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? 'windy' : 'openmeteo');
 
 document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
 

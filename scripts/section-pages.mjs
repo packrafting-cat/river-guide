@@ -8,6 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { durationHtml, transportHtml } from '../public/js/tramo-info.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -79,7 +80,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=2">', `<link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/tramo.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
@@ -113,7 +114,8 @@ function sectionPage(s, siblings, t, site, descents = []) {
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
     s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
-    s.duration && ['Duración', esc(s.duration)],
+    (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
+    s.transport && ['Transporte', transportHtml(s.transport)],
     ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
@@ -214,8 +216,10 @@ function sectionPage(s, siblings, t, site, descents = []) {
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            ${s.start ? `<p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>` : ''}
+            ${s.start ? `<div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>` : ''}
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            ${s.start ? `<p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>` : ''}
           </section>
       ${(() => {
         if (!s.gallery?.length) return '';
@@ -256,7 +260,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=4"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=5"></script>');
 }
 
 function riverPage(name, list, t, site) {

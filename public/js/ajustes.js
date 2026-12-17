@@ -1,5 +1,5 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
-import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=1';
+import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=2';
 import { pushState, enable, setFollow, pushSupport } from './push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -34,6 +34,7 @@ function render() {
 
     <section class="aj-card"><h2>📄 Fichas</h2>
       <h3>Al pulsar un tramo en el mapa</h3><div class="aj-row">${radio('click', '', [['panel', 'Abrir el panel lateral'], ['page', 'Ir a la ficha completa']], s.click)}</div>
+      <h3>Previsión meteorológica</h3><div class="aj-row">${radio('weather', '', [['openmeteo', 'Open-Meteo <small>(tabla de 7 días)</small>'], ['windy', 'Windy <small>(mapa de lluvia y viento)</small>']], s.weather)}</div>
       <h3>Ocultar estos bloques</h3><div class="aj-row">${check('hide-meteo', 'Meteo', s.hide.meteo)}${check('hide-perfil', 'Perfil altimétrico', s.hide.perfil)}${check('hide-galeria', 'Galería', s.hide.galeria)}${check('hide-comunidad', 'Valoraciones', s.hide.comunidad)}${check('hide-apoyo', '«¿Te ha sido útil?»', s.hide.apoyo)}</div>
     </section>
 
@@ -73,6 +74,7 @@ function read(f) {
     maxGrade: Number(fd.get('maxGrade') || 0),
     onlyAT: f.onlyAT.checked, showUnverified: f.showUnverified.checked, cluster: f.cluster.checked,
     click: fd.get('click') || 'panel',
+    weather: fd.get('weather') || 'openmeteo',
     hide: { meteo: f['hide-meteo'].checked, perfil: f['hide-perfil'].checked, galeria: f['hide-galeria'].checked, comunidad: f['hide-comunidad'].checked, apoyo: f['hide-apoyo'].checked },
     units: { dist: fd.get('dist') || 'km', temp: fd.get('temp') || 'c', flow: fd.get('flow') || 'm3' },
     theme: fd.get('theme') || 'light',

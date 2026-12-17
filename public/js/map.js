@@ -2,7 +2,8 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { getSettings, fmtDist } from './settings.js?v=1';
+import { durationHtml, transportHtml } from './tramo-info.js?v=1';
+import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 
 const $ = (s) => document.querySelector(s);
@@ -351,7 +352,8 @@ function detailHtml(d) {
   const facts = [
     d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>`],
     d.km && ['Distancia', fmtDist(d.km)],
-    d.duration && ['Duración', esc(d.duration)],
+    (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
+    d.transport && ['Transporte', transportHtml(d.transport)],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],

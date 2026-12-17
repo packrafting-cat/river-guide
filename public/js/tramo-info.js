@@ -1,0 +1,73 @@
+// Datos de tramo que se pintan igual en la ficha del mapa (navegador) y en la ficha completa
+// (generada en Node por la sincronización): transporte y duración. Sin dependencias del navegador.
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** Columna «Transporte» (V) de la hoja: cómo se hace la lanzadera o el acceso. */
+export const TRANSPORT = {
+  'Dos coches': ['🚗', 'Dos coches', 'Lanzadera con dos coches: uno en el desembarque y otro en el embarque.'],
+  'Packraft Solo': ['🎒', 'Packraft solo', 'Sin lanzadera: con el packraft a cuestas se vuelve a pie o por otros medios.'],
+  'Packraft MultiDay': ['⛺', 'Travesía de varios días', 'Descenso de varios días con el material a bordo.'],
+  'Packraft trek': ['🥾', 'Packraft + trekking', 'Se llega o se vuelve caminando con el packraft en la mochila.'],
+  'Raft+Bike': ['🚲', 'Packraft + bici', 'La bici hace la lanzadera: se deja en el desembarque (o se lleva) para volver al coche.'],
+  'Bikeraft': ['🚵', 'Bikerafting', 'Bici y packraft juntos: la bici viaja en el bote y el recorrido combina pedalear y remar.'],
+  'BusRafting': ['🚌', 'Autobús', 'Lanzadera en autobús de línea.'],
+  'Trainrafting': ['🚆', 'Tren', 'Lanzadera en tren.'],
+  'Patinete-Packraft': ['🛴', 'Patinete', 'Lanzadera en patinete.'],
+};
+
+/** Normaliza el texto de la hoja (quita anotaciones como «Planes de futuro»). */
+export function cleanTransport(v) {
+  const t = String(v ?? '').replace(/planes de futuro/i, '').replace(/\s+/g, ' ').trim();
+  return t || null;
+}
+
+export function transportHtml(t) {
+  if (!t) return '';
+  const [icon, label, help] = TRANSPORT[t] || ['🚐', t, ''];
+  return `<span class="transport"${help ? ` title="${esc(help)}"` : ''}><span aria-hidden="true">${icon}</span> ${esc(label)}</span>`;
+}
+
+// ----------------------------------------------------------------- duración
+const half = (h) => Math.max(0.5, Math.round(h * 2) / 2);
+const fmtH = (h) => String(h).replace('.', ',');
+
+/**
+ * Tiempo de río estimado (sin contar lanzadera ni preparar el material).
+ * Velocidad = (remada + corriente) × factor de dificultad (exploraciones, porteos, rescates).
+ * La corriente sale de la pendiente del track GPS si la hay; si no, de la dificultad.
+ *
+ * @param {{km?:number, kind?:string, flatwater?:boolean, gmax?:number|null, gmin?:number|null}} s
+ * @param {number|null} gradient  pendiente media en m/km (o null)
+ */
+export function estimateDuration(s, gradient = null) {
+  const km = Number(s.km);
+  if (!Number.isFinite(km) || km <= 0) return null;
+  const g = s.gmax ?? s.gmin ?? null;
+  let speed, basis;
+  if (s.kind === 'lake' || s.kind === 'sea') { speed = 3.5; basis = 'aguas sin corriente'; }
+  else if (s.flatwater) { speed = 4.5; basis = 'río de aguas tranquilas'; }
+  else {
+    let current;
+    if (Number.isFinite(gradient) && gradient > 0) {
+      current = gradient < 1 ? 1 : gradient < 3 ? 2 : gradient < 8 ? 3 : 3.5;
+      basis = `pendiente media de ${fmtH(Math.round(gradient * 10) / 10)} m/km y dificultad`;
+    } else {
+      current = g == null || g <= 1 ? 1.5 : g === 2 ? 2.5 : 3;
+      basis = 'distancia y dificultad';
+    }
+    const factor = g == null || g <= 2 ? 1 : g === 3 ? 0.8 : g === 4 ? 0.6 : 0.45;
+    speed = (3 + current) * factor;
+  }
+  const h = km / speed;
+  const min = half(h * 0.85), max = Math.max(half(h * 1.2), min + 0.5);
+  return { min, max, text: `${fmtH(min)}–${fmtH(max)} h${max > 9 ? ' (varias jornadas)' : ''}`, basis };
+}
+
+/** «Duración» para la lista de datos: la de la hoja manda; si no, la estimada. */
+export function durationHtml(s) {
+  if (s.duration) return esc(s.duration);
+  const e = s.durationEst;
+  if (!e) return '';
+  return `≈ ${esc(e.text)} <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de ${esc(e.basis)}. Depende mucho del caudal y del grupo.">estimada</small>`;
+}

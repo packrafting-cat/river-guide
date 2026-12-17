@@ -51,7 +51,7 @@
 .wp-go a { display: inline-block; margin: 0 8px 2px 0; font-size: 13px; font-weight: 600; color: var(--accent-ink, #0f6f68); white-space: nowrap; }
 
 /* Perfil altimétrico */
-.tr-pstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 0 0 10px; }
+.tr-pstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 0 10px; }
 .tr-pstats div { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
 .tr-pstats dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .tr-pstats dd { margin: 2px 0 0; font-weight: 700; }
@@ -109,3 +109,14 @@
 
 .tr-actions .hz-btn { margin: 0; padding: 8px 14px; border-radius: 10px; }
 .tr-hazard { border-left: 4px solid #f2a900; }
+
+/* Perfil: estadística con detalle pequeño (pendiente máxima: entre qué km) */
+.tr-pstats dt small { text-transform: none; letter-spacing: 0; }
+.tr-pstats dd small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+
+/* Previsión: selector Open-Meteo / Windy */
+.wx-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0 10px; background: var(--bg); }
+.wx-switch button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.wx-switch button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.tr-windy iframe { display: block; width: 100%; height: 450px; border: 0; border-radius: 10px; }
+@media (max-width: 600px) { .tr-windy iframe { height: 380px; } }

@@ -11,6 +11,7 @@ export const DEFAULTS = {
   showUnverified: false,
   cluster: true,
   click: 'panel', // panel | page
+  weather: 'openmeteo', // openmeteo | windy (fuente de la previsión en la ficha)
   hide: { meteo: false, perfil: false, galeria: false, comunidad: false, apoyo: false },
   units: { dist: 'km', temp: 'c', flow: 'm3' },
   theme: 'light', // light | dark | auto
