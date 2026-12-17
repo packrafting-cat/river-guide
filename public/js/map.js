@@ -361,7 +361,11 @@ function detailHtml(d) {
   return `
     ${d.image ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="hero hero-empty"></div>'}
     <div class="detail-pad">
-      <p class="crumbs">${esc([d.country, d.region, d.area].filter(Boolean).join(' › '))}</p>
+      <p class="crumbs">${[
+        d.country && `<a href="/?${new URLSearchParams({ pais: d.country })}" data-crumb="pais" title="Ver los tramos de ${esc(d.country)}">${esc(d.country)}</a>`,
+        d.country && d.region && `<a href="/?${new URLSearchParams({ pais: d.country, region: d.region })}" data-crumb="region" title="Ver los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
+        d.area && `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`,
+      ].filter(Boolean).join(' › ')}</p>
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
@@ -416,6 +420,19 @@ async function select(id, { fly = true } = {}) {
     body.innerHTML = detailHtml(d);
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
+    // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
+    body.querySelectorAll('[data-crumb]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const k = a.dataset.crumb;
+      state.country = d.country || '';
+      state.region = k === 'region' || k === 'area' ? d.region || '' : '';
+      state.q = k === 'area' ? d.area : '';
+      $('#q').value = state.q;
+      closeDetail();
+      refreshSelects();
+      render({ fit: true });
+    }));
     body.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: d.highlights, blog: d.links?.blog, draft: d.blogState === 'draft' }));
     body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true, albums: d.albums || [] }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
