@@ -140,7 +140,8 @@
     "wikiloc": "https://loc.wiki/t/242883490?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1KrqCxtJKC6e3cbpdDZWBQK5Vh8RZs-8",
     "gpx": "https://drive.google.com/uc?export=download&id=1lho3KEDmuPb4SYHHUbFG6ZOq9FviBCOq",
-    "kml": "https://drive.google.com/uc?export=download&id=1754Q6HsY3TJjAupo5k914EmfZYZv7Riq"
+    "kml": "https://drive.google.com/uc?export=download&id=1754Q6HsY3TJjAupo5k914EmfZYZv7Riq",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -149,6 +150,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp/",
+  "engagement": null,
   "profile": {
     "km": 19.1,
     "drop": 35,

@@ -73,7 +73,9 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168910380.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168910380.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168910380.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0e6a5e4b09e9f7f03a5b5",
+    "trailCode": "https://thetrailcode.com/rios/drac/del-camping-les-rives-du-drac-al-pont-de-la-guinguette"
   },
   "countries": null,
   "track": {
@@ -81,6 +83,10 @@
     "matched": true
   },
   "page": "/rios/drac/clasico-mekong-camping-a-puente/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 19.4,
     "drop": 220,

@@ -128,7 +128,9 @@
     "video": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f",
     "photos": "https://photos.app.goo.gl/sHjm9Y3M8to5HPvFA",
     "gpx": "https://drive.google.com/uc?export=download&id=1ELV7ujYuqkzBzd8aG7Sz_29WN_E7DaJ7",
-    "kml": "https://drive.google.com/uc?export=download&id=1SRAt8hctQE1r98DAhFp7w4Nnyn31s-fE"
+    "kml": "https://drive.google.com/uc?export=download&id=1SRAt8hctQE1r98DAhFp7w4Nnyn31s-fE",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/350eb4ee-4242-11e8-aa0e-b362e8e343dd",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de1f0a1e241bce1d7fe0c"
   },
   "countries": null,
   "track": {
@@ -137,6 +139,7 @@
     "source": "gpx"
   },
   "page": "/rios/cabe/t2-bajo-cabe/",
+  "engagement": null,
   "profile": {
     "km": 7.2,
     "drop": 82,

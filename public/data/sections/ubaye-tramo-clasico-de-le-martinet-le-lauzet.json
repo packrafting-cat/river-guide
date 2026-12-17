@@ -178,7 +178,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ubaye/parcours:975",
     "photos": "https://photos.app.goo.gl/Fg8Y7uYcpLdxiGgD6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230084819.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230084819.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230084819.kml",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d53011c8-2925-11e9-b3c9-d72fe84f644e",
+    "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
   "track": {
@@ -186,6 +188,10 @@
     "matched": true
   },
   "page": "/rios/ubaye/tramo-clasico-de-le-martinet-le-lauzet/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 8,
     "drop": 113,

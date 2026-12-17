@@ -99,11 +99,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=783#sKy---9vW92QJB9s-hU0N0pmCdbgq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
-    "photos2": "https://photos.app.goo.gl/3LMNNpHwLUMcanZW9"
+    "photos2": "https://photos.app.goo.gl/3LMNNpHwLUMcanZW9",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
   "track": null,
   "page": "/rios/durance/t9-le-rabioux-embrun/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

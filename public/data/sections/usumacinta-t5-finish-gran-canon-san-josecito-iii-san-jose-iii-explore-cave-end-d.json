@@ -51,11 +51,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-usumacinta-chiapas-mexico",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
+    "trailCode": "https://thetrailcode.com/rios/usumacinta/francisco-i-madero-al-puente-de-boca-del-cerro"
   },
   "countries": null,
   "track": null,
   "page": "/rios/usumacinta/t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

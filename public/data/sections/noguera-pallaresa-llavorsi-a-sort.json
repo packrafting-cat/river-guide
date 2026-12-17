@@ -100,7 +100,9 @@
     "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
     "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179386736.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179386736.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179386736.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
+    "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
   },
   "countries": [
     "España",
@@ -111,6 +113,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/llavorsi-a-sort/",
+  "engagement": null,
   "profile": {
     "km": 14.8,
     "drop": 118,

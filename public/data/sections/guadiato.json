@@ -49,10 +49,13 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
-  "links": {},
+  "links": {
+    "trailCode": "https://thetrailcode.com/rios/guadiato/del-puente-de-los-arenales-al-puente-de-los-boquerones"
+  },
   "countries": null,
   "track": null,
   "page": "/rios/guadiato/guadiato/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

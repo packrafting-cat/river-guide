@@ -128,7 +128,8 @@
     "photos": "https://photos.app.goo.gl/Lfz2PgWqYdn1ot1B8",
     "photos2": "https://photos.app.goo.gl/1mL3hZNEGFojbpx39",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5e64a4df62d14e73ded05506"
   },
   "countries": null,
   "track": {
@@ -137,6 +138,7 @@
     "loop": true
   },
   "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/",
+  "engagement": null,
   "profile": {
     "km": 7.3,
     "drop": 77,

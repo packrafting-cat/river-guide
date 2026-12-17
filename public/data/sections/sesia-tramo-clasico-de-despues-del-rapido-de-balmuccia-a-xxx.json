@@ -80,7 +80,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:1296",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237935778.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237935778.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237935778.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a"
   },
   "countries": null,
   "track": {
@@ -88,6 +89,7 @@
     "matched": true
   },
   "page": "/rios/sesia/tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx/",
+  "engagement": null,
   "profile": {
     "km": 5.5,
     "drop": 55,

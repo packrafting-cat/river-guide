@@ -73,7 +73,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Drac_Blanc/parcours:2008",
     "photos": "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/169909274.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/169909274.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/169909274.kml",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d6d88384-2925-11e9-b3c9-974f0c99cf7c",
+    "riverApp": "https://www.riverapp.net/en/river/624db8a4cff47e000105ed97"
   },
   "countries": null,
   "track": {
@@ -81,6 +83,10 @@
     "matched": true
   },
   "page": "/rios/drac-blanc/tramo-clasico/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 4.4,
     "drop": 100,

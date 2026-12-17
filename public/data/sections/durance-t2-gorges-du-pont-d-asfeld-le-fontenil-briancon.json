@@ -98,7 +98,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1385",
     "photos": "https://photos.app.goo.gl/pnawgyoCqajpopeHA",
     "gpx": "https://drive.google.com/uc?export=download&id=19YLdqgctM-BRCsDjKlw5Gj2gkd6n2jAz",
-    "kml": "https://drive.google.com/uc?export=download&id=1XHMk3LtEyAXB1_iGCpsOMG3Ng2vzwpnw"
+    "kml": "https://drive.google.com/uc?export=download&id=1XHMk3LtEyAXB1_iGCpsOMG3Ng2vzwpnw",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5b9fcd0-2925-11e9-b3c9-8fe1e24717fa",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
   "track": {
@@ -108,6 +110,7 @@
     "loop": true
   },
   "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+  "engagement": null,
   "profile": {
     "km": 30.7,
     "drop": 130,

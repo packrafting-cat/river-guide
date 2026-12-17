@@ -57,7 +57,8 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3206",
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml",
+    "trailCode": "https://thetrailcode.com/rios/una/martin-brod-a-kulen-vakuf"
   },
   "countries": null,
   "track": {
@@ -65,6 +66,7 @@
     "matched": true
   },
   "page": "/rios/una/t1-martin-brod-a-kulen-vakuf/",
+  "engagement": null,
   "profile": {
     "km": 28.9,
     "drop": 51,

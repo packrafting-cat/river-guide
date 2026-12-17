@@ -89,7 +89,9 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
+    "trailCode": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun"
   },
   "countries": null,
   "track": {
@@ -98,6 +100,10 @@
     "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 30.7,
     "drop": 130,

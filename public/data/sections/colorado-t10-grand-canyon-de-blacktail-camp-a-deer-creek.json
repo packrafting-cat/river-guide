@@ -156,7 +156,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1US26HERlBDt3vKuxWKN_FbDKHvVSbxc",
     "photos": "https://photos.app.goo.gl/dXZWfLYLLVBUETto6",
     "gpx": "https://drive.google.com/uc?export=download&id=1ODVTBBYWTnlxTVfKU7mPO_b-A3HGynz6",
-    "kml": "https://drive.google.com/uc?export=download&id=1UN5cSZkrCP7nZS_uN3JCyv4ORou8lYB0"
+    "kml": "https://drive.google.com/uc?export=download&id=1UN5cSZkrCP7nZS_uN3JCyv4ORou8lYB0",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -165,6 +166,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-deer-creek/",
+  "engagement": null,
   "profile": {
     "km": 26.7,
     "drop": 58,

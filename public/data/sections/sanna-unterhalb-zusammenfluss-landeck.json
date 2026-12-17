@@ -90,7 +90,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sanna/parcours:1127",
     "photos2": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221692525.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221692525.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221692525.kml",
+    "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/4f03ed9e-86ef-11ea-bd2f-9f8f44b77c0c",
+    "riverApp": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737080"
   },
   "countries": null,
   "track": {
@@ -98,6 +100,7 @@
     "matched": true
   },
   "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
+  "engagement": null,
   "profile": {
     "km": 6.6,
     "drop": 92,

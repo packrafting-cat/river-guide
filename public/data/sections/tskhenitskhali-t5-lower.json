@@ -88,7 +88,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yEFVHBUBD46OeFcCuC7Xg8reBu5lQ5M",
     "photos": "https://photos.app.goo.gl/tWPW8NVFGePUg9Kp9",
     "gpx": "https://drive.google.com/uc?export=download&id=1BO_7nlMmoBVlMol9bmeP3C9EGg_GV055",
-    "kml": "https://drive.google.com/uc?export=download&id=1ptdOG_FUtlcu2u1wu9cb9n_3MNtOLFsM"
+    "kml": "https://drive.google.com/uc?export=download&id=1ptdOG_FUtlcu2u1wu9cb9n_3MNtOLFsM",
+    "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/0ee623c2-6c8d-11e8-bd10-1b221ac10005"
   },
   "countries": null,
   "track": {
@@ -97,6 +98,7 @@
     "source": "gpx"
   },
   "page": "/rios/tskhenitskhali/t5-lower/",
+  "engagement": null,
   "profile": {
     "km": 26,
     "drop": 156,

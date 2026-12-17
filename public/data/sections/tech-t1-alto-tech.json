@@ -158,7 +158,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1780",
     "photos2": "https://photos.app.goo.gl/nifGrM4BpevCnMfB9",
     "gpx": "https://drive.google.com/uc?export=download&id=1n9t2iQmMFGvdpH7DlLoaR0AUj--gLUNw",
-    "kml": "https://drive.google.com/uc?export=download&id=1reUASJLDBtXUHlL0UTxzH_yD21WJeBoA"
+    "kml": "https://drive.google.com/uc?export=download&id=1reUASJLDBtXUHlL0UTxzH_yD21WJeBoA",
+    "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a6ff4dda-27e2-11e9-90ed-e303cea1a820",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024"
   },
   "countries": null,
   "track": {
@@ -167,6 +169,10 @@
     "source": "gpx"
   },
   "page": "/rios/tech/t1-alto-tech/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 6.7,
     "drop": 133,

@@ -266,7 +266,8 @@
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
     "photos": "https://photos.app.goo.gl/M8t8MkWKPDZqf9wR9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0"
   },
   "countries": [
     "España",
@@ -277,6 +278,10 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "slalom": true,
   "profile": null,
   "split": null,

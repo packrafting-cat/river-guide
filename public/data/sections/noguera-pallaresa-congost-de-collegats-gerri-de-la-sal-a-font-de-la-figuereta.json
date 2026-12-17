@@ -100,7 +100,9 @@
     "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
     "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
+    "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/sort-a-la-font-de-la-figuereta"
   },
   "countries": [
     "España",
@@ -111,6 +113,10 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 8.9,
     "drop": 52,

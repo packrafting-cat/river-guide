@@ -67,7 +67,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs",
     "photos": "https://photos.app.goo.gl/32z6qoPidzyAhewv8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.kml",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/b4a4a222-25c0-11f0-a556-1f7cf1718559"
   },
   "countries": null,
   "track": {
@@ -75,6 +76,7 @@
     "matched": true
   },
   "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/",
+  "engagement": null,
   "profile": {
     "km": 16.1,
     "drop": 118,

@@ -121,7 +121,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lima/",
     "photos2": "https://photos.app.goo.gl/t529YYAu8oiHqN4x5",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/239216497.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/239216497.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/239216497.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5ab109445782af191847d4e8"
   },
   "countries": null,
   "track": {
@@ -129,6 +130,7 @@
     "matched": true
   },
   "page": "/rios/lima/t2-alta-inferiore-centrale-di-lucchio-ponte-maggio/",
+  "engagement": null,
   "profile": {
     "km": 5,
     "drop": 53,

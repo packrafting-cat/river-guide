@@ -284,7 +284,8 @@
     "wikiloc": "https://loc.wiki/t/242894232?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1T96uS0eqy-ohyX-HTpL3EvTo3uRhe7k",
     "gpx": "https://drive.google.com/uc?export=download&id=1yCZGcfpv8_ccwy4skz9m1fnryWamIt1n",
-    "kml": "https://drive.google.com/uc?export=download&id=12tGc1RIXOBWwTB3eXHWOnCd8nMjaGfvS"
+    "kml": "https://drive.google.com/uc?export=download&id=12tGc1RIXOBWwTB3eXHWOnCd8nMjaGfvS",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -293,6 +294,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp/",
+  "engagement": null,
   "profile": {
     "km": 37.8,
     "drop": 63,

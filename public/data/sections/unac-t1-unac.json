@@ -52,11 +52,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
-    "video": "https://vimeo.com/178814877?fl=pl&fe=sh"
+    "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
+    "trailCode": "https://thetrailcode.com/rios/unac/del-entorno-del-puente-al-camping-de-lucica"
   },
   "countries": null,
   "track": null,
   "page": "/rios/unac/t1-unac/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

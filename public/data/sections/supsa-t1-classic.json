@@ -54,7 +54,8 @@
     "wikiloc": "https://loc.wiki/t/294662488?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18IpICEtBJd_N4XwNQrgA1hdfrC1Gx_Y",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.kml",
+    "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/34f7984a-4242-11e8-aa0e-07385506412b"
   },
   "countries": null,
   "track": {
@@ -62,6 +63,7 @@
     "matched": true
   },
   "page": "/rios/supsa/t1-classic/",
+  "engagement": null,
   "profile": {
     "km": 4.9,
     "drop": 56,

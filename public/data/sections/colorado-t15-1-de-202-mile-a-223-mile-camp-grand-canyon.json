@@ -179,7 +179,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=14TAgGsskWLsX-zq26LwxKcysVxTEsdo",
     "photos": "https://photos.app.goo.gl/5Q8LCYRjNzpVNpAU9",
     "gpx": "https://drive.google.com/uc?export=download&id=1an4G5fWJvukQ0AI04PMwQkoyiTw2zMr5",
-    "kml": "https://drive.google.com/uc?export=download&id=1FVoF5UcrdRYvfZMIrFYT00XkucTKF4w0"
+    "kml": "https://drive.google.com/uc?export=download&id=1FVoF5UcrdRYvfZMIrFYT00XkucTKF4w0",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -188,6 +189,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/",
+  "engagement": null,
   "profile": {
     "km": 36.5,
     "drop": 43,

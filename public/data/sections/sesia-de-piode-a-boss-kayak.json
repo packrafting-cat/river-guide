@@ -92,7 +92,8 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",
     "photos": "https://photos.app.goo.gl/FjynonBmZtBGB58G8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230235687.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a"
   },
   "countries": null,
   "track": {
@@ -100,6 +101,10 @@
     "matched": true
   },
   "page": "/rios/sesia/de-piode-a-boss-kayak/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 6.9,
     "drop": 115,

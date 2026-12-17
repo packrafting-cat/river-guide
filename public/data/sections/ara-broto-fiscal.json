@@ -69,7 +69,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
+    "trailCode": "https://thetrailcode.com/rios/ara/broto-al-puente-de-fiscal"
   },
   "countries": null,
   "track": {
@@ -77,6 +79,7 @@
     "matched": true
   },
   "page": "/rios/ara/broto-fiscal/",
+  "engagement": null,
   "profile": {
     "km": 14.4,
     "drop": 138,

@@ -89,7 +89,9 @@
     "photos": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
     "photos2": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.kml",
+    "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/6c8fc280-3bcf-11f0-a396-3f7a89ef536d",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
   "countries": null,
   "track": {
@@ -97,6 +99,10 @@
     "matched": true
   },
   "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 11.4,
     "drop": 66,

@@ -60,11 +60,14 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-ubaye",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
     "rivermap": "https://rivermap.org/map/?inf=388",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d52d5ae6-2925-11e9-b3c9-9b763045649b",
+    "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
   "track": null,
   "page": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

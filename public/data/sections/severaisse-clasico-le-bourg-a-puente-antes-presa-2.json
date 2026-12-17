@@ -64,7 +64,8 @@
     "photos": "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
     "photos2": "https://photos.app.goo.gl/BTdJpurCuNrZywjz8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.kml",
+    "riverApp": "https://www.riverapp.net/en/river/6a52a4792c28a8a96df38989"
   },
   "countries": null,
   "track": {
@@ -73,6 +74,7 @@
     "loop": true
   },
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
+  "engagement": null,
   "profile": {
     "km": 8.4,
     "drop": 137,

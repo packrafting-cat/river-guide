@@ -69,7 +69,8 @@
     "rivermap": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6",
     "photos": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230215652.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230215652.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230215652.kml",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
   },
   "countries": null,
   "track": {
@@ -77,6 +78,7 @@
     "matched": true
   },
   "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/",
+  "engagement": null,
   "slalom": true,
   "profile": null,
   "split": null,

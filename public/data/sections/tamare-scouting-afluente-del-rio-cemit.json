@@ -72,7 +72,8 @@
     "rivermap": "https://rivermap.org/map/?inf=1132#qKz---XEnHRq1WEgCUYk4_NMmxURi",
     "photos2": "https://photos.app.goo.gl/ofZHp9uwkGyFRseB9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.kml",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d8233856-2925-11e9-b3c9-ab18fa6fd325"
   },
   "countries": null,
   "track": {
@@ -80,6 +81,7 @@
     "matched": true
   },
   "page": "/rios/tamare/scouting-afluente-del-rio-cemit/",
+  "engagement": null,
   "profile": {
     "km": 4.1,
     "drop": 155,

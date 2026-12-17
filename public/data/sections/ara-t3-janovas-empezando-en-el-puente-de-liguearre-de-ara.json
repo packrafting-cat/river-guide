@@ -83,7 +83,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
     "gpx": "https://drive.google.com/uc?export=download&id=1dwEX9F4tnGhRyE7EA7v1c5KAG72FfMJH",
-    "kml": "https://drive.google.com/uc?export=download&id=1ziZ6Si-7mhwL6IWhJi3Jym1bghKQ_zzD"
+    "kml": "https://drive.google.com/uc?export=download&id=1ziZ6Si-7mhwL6IWhJi3Jym1bghKQ_zzD",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c"
   },
   "countries": null,
   "track": {
@@ -92,6 +93,10 @@
     "source": "gpx"
   },
   "page": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 16.1,
     "drop": 125,

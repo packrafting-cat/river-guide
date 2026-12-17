@@ -127,7 +127,9 @@
     "photos": "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
     "photos2": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.kml",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344ab8aa-4242-11e8-aa0e-db80ba0ea135",
+    "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08"
   },
   "countries": null,
   "track": {
@@ -135,6 +137,7 @@
     "matched": true
   },
   "page": "/rios/deza/t5-bajo-deza/",
+  "engagement": null,
   "profile": {
     "km": 8,
     "drop": 63,

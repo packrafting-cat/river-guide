@@ -85,7 +85,8 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-oca-y-ebro-bikerafting-y-vuelta-por-la-via-verde-santander-mediterraneo",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_1bf_iKqfPhvfDqwTYizHoBCQZm81uE",
-    "photos": "https://photos.app.goo.gl/fxA1irQUj783Upg9A"
+    "photos": "https://photos.app.goo.gl/fxA1irQUj783Upg9A",
+    "riverApp": "https://www.riverapp.net/en/river/5c5438cb5782af3c9c9aa961"
   },
   "countries": null,
   "track": {
@@ -93,6 +94,7 @@
     "matched": true
   },
   "page": "/rios/oca-ebro/rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

@@ -73,7 +73,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-arachtos-potamos-grecia-epirus",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos",
-    "photos": "https://photos.app.goo.gl/WckVx7a3Y8j9S1wt6"
+    "photos": "https://photos.app.goo.gl/WckVx7a3Y8j9S1wt6",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/889353ec-e42a-11ed-9973-3f2d6140edd1",
+    "riverApp": "https://www.riverapp.net/en/river/68396d684ee7d325bf99bc80"
   },
   "countries": null,
   "track": {
@@ -81,6 +83,7 @@
     "matched": true
   },
   "page": "/rios/arachthos/milkiway-upper/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

@@ -140,7 +140,9 @@
     "video": "https://youtu.be/tkIuDOey7q4?si=BodDO8Fxb2HlTJ6w",
     "photos": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/203703691.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/203703691.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/203703691.kml",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/7c7df570-c850-11ee-b832-a3b790f6728e",
+    "riverApp": "https://www.riverapp.net/en/river/6b1e91b2a7bc9baa828d0dcc"
   },
   "countries": null,
   "track": {
@@ -148,6 +150,7 @@
     "matched": true
   },
   "page": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/",
+  "engagement": null,
   "profile": {
     "km": 13.5,
     "drop": 107,

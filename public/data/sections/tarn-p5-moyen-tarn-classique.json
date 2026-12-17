@@ -79,7 +79,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:941",
     "gpx": "https://drive.google.com/uc?export=download&id=1UiGPAuVrZ_tQSuDFhPD8Zb35dvQqr2tY",
-    "kml": "https://drive.google.com/uc?export=download&id=1VA9ThbR9iELNfvk222Mkey_jh4LnVIYr"
+    "kml": "https://drive.google.com/uc?export=download&id=1VA9ThbR9iELNfvk222Mkey_jh4LnVIYr",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d597723c-2925-11e9-b3c9-7392738cbfa5",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
+    "trailCode": "https://thetrailcode.com/rios/tarn/la-retencion-de-la-vernede-al-puente-de-la-d998-en-cocures"
   },
   "countries": null,
   "track": {
@@ -88,6 +91,10 @@
     "source": "gpx"
   },
   "page": "/rios/tarn/p5-moyen-tarn-classique/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

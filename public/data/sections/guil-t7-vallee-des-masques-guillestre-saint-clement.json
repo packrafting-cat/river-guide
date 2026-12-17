@@ -81,11 +81,17 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
     "rivermap": "https://rivermap.org/map/?inf=381#sKx---9tVPRvqREL_AVH-7Ey2OOhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1340",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/ecbfba08-d91d-11ed-a7ce-93a1155a6dea",
+    "riverApp": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc"
   },
   "countries": null,
   "track": null,
   "page": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

@@ -77,7 +77,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1BvtEcB2C1gEPxEXbVA6aIA_SSoDmIU0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/213455308.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/213455308.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/213455308.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
+    "trailCode": "https://thetrailcode.com/rios/cinca/albalate-de-cinca-a-fraga"
   },
   "countries": null,
   "track": {
@@ -85,6 +87,7 @@
     "matched": true
   },
   "page": "/rios/cinca/t3-albalate-a-fraga/",
+  "engagement": null,
   "profile": {
     "km": 33.5,
     "drop": 76,

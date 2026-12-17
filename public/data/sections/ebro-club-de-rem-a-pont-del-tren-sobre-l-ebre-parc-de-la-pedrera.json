@@ -89,7 +89,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/AeDH25mG7beucsgF8",
     "gpx": "https://drive.google.com/uc?export=download&id=1GYHWXZOLyl_VKrt3i6w3jrFA_trezami",
-    "kml": "https://drive.google.com/uc?export=download&id=1F_JtFtDkJS3J2H_I6E0oKPJYtknFFAXN"
+    "kml": "https://drive.google.com/uc?export=download&id=1F_JtFtDkJS3J2H_I6E0oKPJYtknFFAXN",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
+    "trailCode": "https://thetrailcode.com/rios/ebro/del-club-de-rem-de-tortosa-al-parque-de-la-pedrera"
   },
   "countries": [
     "España",
@@ -101,6 +103,7 @@
     "source": "gpx"
   },
   "page": "/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/",
+  "engagement": null,
   "profile": {
     "km": 6.3,
     "drop": 0,

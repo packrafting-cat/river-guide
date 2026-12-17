@@ -52,11 +52,14 @@
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-en-el-rio-ponga",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-ponga-cadenaba-santillan",
-    "kayakingSpainPdf": "https://wwsup06.regepe.com/sites/default/files/KayakGuideSpain/KayakSpainGuide-Asturias-y-Le%C3%B3n-1.0-4-Enero-2012.pdf"
+    "kayakingSpainPdf": "https://wwsup06.regepe.com/sites/default/files/KayakGuideSpain/KayakSpainGuide-Asturias-y-Le%C3%B3n-1.0-4-Enero-2012.pdf",
+    "riverApp": "https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765",
+    "trailCode": "https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella"
   },
   "countries": null,
   "track": null,
   "page": "/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

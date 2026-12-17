@@ -183,7 +183,8 @@
     "photos": "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8",
     "photos2": "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.kml",
+    "riverApp": "https://www.riverapp.net/en/river/59e4d15d5782af5bfb6edcda"
   },
   "countries": null,
   "track": {
@@ -191,6 +192,7 @@
     "matched": true
   },
   "page": "/rios/mreznica/lower-mrzenica/",
+  "engagement": null,
   "profile": {
     "km": 22,
     "drop": 54,

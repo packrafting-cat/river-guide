@@ -120,7 +120,8 @@
     "kayakingSpain": "https://www.riverguru.es/noticias/aragon-subordan-guia-de-kayak",
     "photos": "https://photos.app.goo.gl/syiCx8dvfUHZgMdg6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.kml",
+    "trailCode": "https://thetrailcode.com/rios/aragon-subordan/del-puente-de-gabardito-a-puente-la-reina-de-jaca"
   },
   "countries": null,
   "track": {
@@ -128,6 +129,10 @@
     "matched": true
   },
   "page": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 34.1,
     "drop": 308,

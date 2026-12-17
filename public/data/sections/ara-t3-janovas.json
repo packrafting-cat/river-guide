@@ -80,11 +80,17 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ara",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1654",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
+    "trailCode": "https://thetrailcode.com/rios/ara/broto-al-puente-de-fiscal"
   },
   "countries": null,
   "track": null,
   "page": "/rios/ara/t3-janovas/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

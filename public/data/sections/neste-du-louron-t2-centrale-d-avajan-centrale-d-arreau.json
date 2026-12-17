@@ -66,11 +66,15 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1H7fzZ8iIMInbXBwfxalZ7kzMPWs1h0Y",
     "rivermap": "https://rivermap.org/map/?inf=1447#sKv---9xToA1Dv3zpuMX-P6Jv2uM",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/neste-du-louron",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/neste-du-louron/parcours:1507"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/neste-du-louron/parcours:1507",
+    "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/d9f17026-2925-11e9-b3c9-ef68b62d38b4",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9e0e4b03f58295e70a4",
+    "trailCode": "https://thetrailcode.com/rios/neste-du-louron/la-central-de-avajan-a-la-presa-de-arreau"
   },
   "countries": null,
   "track": null,
   "page": "/rios/neste-du-louron/t2-centrale-d-avajan-centrale-d-arreau/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

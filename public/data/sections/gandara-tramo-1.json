@@ -71,7 +71,10 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-rio-gandara-y-anson",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg",
-    "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427"
+    "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/55a558d0-ab85-11ef-ab58-fbac18fb9ee2",
+    "riverApp": "https://www.riverapp.net/en/river/6b1ec3fda7bc9baa828d0e16",
+    "trailCode": "https://thetrailcode.com/rios/gandara/las-fuentes-del-gandara"
   },
   "countries": null,
   "track": {
@@ -79,6 +82,7 @@
     "matched": true
   },
   "page": "/rios/gandara/tramo-1/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

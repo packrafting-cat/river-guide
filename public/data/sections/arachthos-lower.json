@@ -52,7 +52,9 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-arachtos-potamos-grecia-epirus",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d7f832f0-2925-11e9-b3c9-c7e5cb1f755e",
+    "riverApp": "https://www.riverapp.net/en/river/68396d684ee7d325bf99bc80"
   },
   "countries": null,
   "track": {
@@ -60,6 +62,7 @@
     "matched": true
   },
   "page": "/rios/arachthos/lower/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

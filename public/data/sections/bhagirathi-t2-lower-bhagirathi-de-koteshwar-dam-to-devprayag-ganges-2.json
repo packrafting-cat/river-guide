@@ -72,7 +72,9 @@
     "photos": "https://photos.app.goo.gl/xC21EyjTN8ni1iX58",
     "photos2": "https://photos.app.goo.gl/1utMnX57t6PEyN4u8",
     "gpx": "https://drive.google.com/uc?export=download&id=1sA31GSFek0PEzkGIlXbSv8ocrwT6XOnT",
-    "kml": "https://drive.google.com/uc?export=download&id=1n2-Apu72PBh1tUaQZTX0NP4zpadt__8b"
+    "kml": "https://drive.google.com/uc?export=download&id=1n2-Apu72PBh1tUaQZTX0NP4zpadt__8b",
+    "wwGuide": "https://whitewater.guide/regions/33807004-4242-11e8-aa0e-4776fb24e4a1/sections/34529570-4242-11e8-aa0e-a78c09192ce2",
+    "trailCode": "https://thetrailcode.com/rios/bhagirathi/koteshwar-a-devprayag"
   },
   "countries": null,
   "track": {
@@ -81,6 +83,7 @@
     "source": "gpx"
   },
   "page": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2/",
+  "engagement": null,
   "profile": {
     "km": 21.6,
     "drop": 100,

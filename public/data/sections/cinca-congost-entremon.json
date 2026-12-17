@@ -70,7 +70,8 @@
     "photos": "https://photos.app.goo.gl/CMojJCeeURsxiAAe9",
     "photos2": "https://photos.app.goo.gl/FFW3uJNbNQh3e5e78",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121574574.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121574574.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121574574.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf"
   },
   "countries": null,
   "track": {
@@ -79,6 +80,7 @@
     "loop": true
   },
   "page": "/rios/cinca/congost-entremon/",
+  "engagement": null,
   "profile": {
     "km": 3.4,
     "drop": 3,

@@ -81,11 +81,16 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=781#sKy---9vW12QR0NI-iSSF0FmAyE1W",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
   "track": null,
   "page": "/rios/durance/t7-saint-crepin-saint-clement/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

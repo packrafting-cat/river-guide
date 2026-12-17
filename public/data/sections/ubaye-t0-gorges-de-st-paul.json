@@ -49,11 +49,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-ubaye",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1m-UO9W-m_PslcBvqrAdq-rRw2kMVyo0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
+    "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
   "track": null,
   "page": "/rios/ubaye/t0-gorges-de-st-paul/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

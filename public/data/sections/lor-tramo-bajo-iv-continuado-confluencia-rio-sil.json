@@ -85,7 +85,9 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.kml",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/60a7119c-018e-11f0-82ab-4fd0e9baeddb",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40"
   },
   "countries": null,
   "track": {
@@ -93,6 +95,7 @@
     "matched": true
   },
   "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
+  "engagement": null,
   "profile": {
     "km": 10.4,
     "drop": 68,

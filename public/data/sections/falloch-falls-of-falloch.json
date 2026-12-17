@@ -61,7 +61,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-falloch",
     "rivermap": "https://rivermap.org/map/?inf=4828#sKE---9BLUgUT5DGxr9UoI-FmDT2eG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/falloch",
-    "photos": "https://photos.app.goo.gl/Lrd1kwjntmCr6y4x5"
+    "photos": "https://photos.app.goo.gl/Lrd1kwjntmCr6y4x5",
+    "wwGuide": "https://whitewater.guide/regions/75a9c07e-4fc6-11e9-b032-0fb8eb27dd3e/sections/1a53e94a-56e4-11ea-a3e8-77ec1a1a093a",
+    "riverApp": "https://www.riverapp.net/en/river/559ba5df84821f077403c6b4"
   },
   "countries": [
     "Reino Unido",
@@ -69,6 +71,7 @@
   ],
   "track": null,
   "page": "/rios/falloch/falls-of-falloch/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

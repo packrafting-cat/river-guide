@@ -98,7 +98,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
     "photos": "https://photos.app.goo.gl/RdwXVuDHYby6dsvP6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185556587.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185556587.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185556587.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9"
   },
   "countries": null,
   "track": {
@@ -106,6 +107,7 @@
     "matched": true
   },
   "page": "/rios/esera/congosto-de-olvena/",
+  "engagement": null,
   "profile": {
     "km": 7.5,
     "drop": 58,

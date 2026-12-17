@@ -181,7 +181,9 @@
     "photos": "https://photos.app.goo.gl/7bYMfNSn1eunUtov6",
     "photos2": "https://photos.google.com/u/1/share/AF1QipNQ-_Oxgl8bPl11WK8cZirmFG-BvMd2-fysgJ7B2B4j58Ovk0QQGDRI9jyXCJhNWA?key=bkdrTG83YmlvRktDeEloMkpmc2dsUVJZRlJXZGd3",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179267247.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179267247.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179267247.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c4",
+    "trailCode": "https://thetrailcode.com/rios/gallego/murillo-de-gallego"
   },
   "countries": null,
   "track": {
@@ -189,6 +191,10 @@
     "matched": true
   },
   "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-4/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 8.2,
     "drop": 54,

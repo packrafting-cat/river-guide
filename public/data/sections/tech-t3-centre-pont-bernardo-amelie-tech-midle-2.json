@@ -64,11 +64,17 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17vu3HT_myQztWvABLnT1wHDecZ2RM28",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tech",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1263",
-    "photos": "https://photos.app.goo.gl/RPP1g5KFWTiyh3m9A"
+    "photos": "https://photos.app.goo.gl/RPP1g5KFWTiyh3m9A",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024",
+    "trailCode": "https://thetrailcode.com/rios/tech/pont-de-la-petite-provence-a-la-pasarela-de-can-day"
   },
   "countries": null,
   "track": null,
   "page": "/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

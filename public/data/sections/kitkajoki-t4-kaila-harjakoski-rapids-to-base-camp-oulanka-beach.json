@@ -56,7 +56,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kitkajoki",
     "video": "https://youtu.be/7IqpXxUcALA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179154315.kml",
+    "trailCode": "https://thetrailcode.com/rios/kitkajoki/kaylankoski-a-la-playa-de-basecamp-oulanka"
   },
   "countries": null,
   "track": {
@@ -64,6 +65,7 @@
     "matched": true
   },
   "page": "/rios/kitkajoki/t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach/",
+  "engagement": null,
   "profile": {
     "km": 14.7,
     "drop": 16,

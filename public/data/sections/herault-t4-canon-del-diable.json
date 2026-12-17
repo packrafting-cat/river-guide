@@ -85,7 +85,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/herault/parcours:1082",
     "photos2": "https://photos.google.com/u/1/album/AF1QipOzIBhF0cgWjCFKSoQoriPFn8tnnO7PwATG7LHX",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/240647073.kml",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d69f07e4-2925-11e9-b3c9-1345873cf10c",
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550"
   },
   "countries": null,
   "track": {
@@ -93,6 +95,10 @@
     "matched": true
   },
   "page": "/rios/herault/t4-canon-del-diable/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 4.8,
     "drop": 23,

@@ -72,7 +72,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/S4bdamb7mminP7eD8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "countries": [
     "España",
@@ -83,6 +84,7 @@
     "matched": true
   },
   "page": "/rios/ebro/tortosa-amposta-3/",
+  "engagement": null,
   "profile": {
     "km": 10.1,
     "drop": 1,

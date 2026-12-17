@@ -51,11 +51,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mrtvika-montenegro",
-    "rivermap": "https://rivermap.org/map/?inf=1129#sKB---9xJsA1yA3jNjv6C-O6JjCr3"
+    "rivermap": "https://rivermap.org/map/?inf=1129#sKB---9xJsA1yA3jNjv6C-O6JjCr3",
+    "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77ed"
   },
   "countries": null,
   "track": null,
   "page": "/rios/mrtvica/hike-in/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

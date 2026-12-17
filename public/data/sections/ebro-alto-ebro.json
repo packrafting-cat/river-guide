@@ -73,7 +73,9 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-alto-ebro-tramo-clasico-de-rafting",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=15PiNYbn561KRxUeCvbpU0ioxK4Q92X0"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=15PiNYbn561KRxUeCvbpU0ioxK4Q92X0",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/d5aa2b02-5695-11ec-baca-3fa29dbde130",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "countries": null,
   "track": {
@@ -81,6 +83,7 @@
     "matched": true
   },
   "page": "/rios/ebro/alto-ebro/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

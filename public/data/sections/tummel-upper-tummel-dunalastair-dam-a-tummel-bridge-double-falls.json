@@ -144,7 +144,10 @@
     "photos": "https://photos.app.goo.gl/9Mv8Zk1a41W6dG4aA",
     "photos2": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9",
     "gpx": "https://drive.google.com/uc?export=download&id=1k3mhqREyyO3rXH6Fks_cbJJWFFvkk6wT",
-    "kml": "https://drive.google.com/uc?export=download&id=15pgmYAHj1Gw_Ga86eDjzzeFmWiiCrUXY"
+    "kml": "https://drive.google.com/uc?export=download&id=15pgmYAHj1Gw_Ga86eDjzzeFmWiiCrUXY",
+    "wwGuide": "https://whitewater.guide/regions/75a9c07e-4fc6-11e9-b032-0fb8eb27dd3e/sections/1b00aeaa-56e4-11ea-a3e8-5b1277fb0cd6",
+    "riverApp": "https://www.riverapp.net/en/river/559ba5e184821f077403c6f4",
+    "trailCode": "https://thetrailcode.com/rios/tummel/dunalastair-a-tummel-bridge"
   },
   "countries": [
     "Reino Unido",
@@ -152,6 +155,7 @@
   ],
   "track": null,
   "page": "/rios/tummel/upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

@@ -71,7 +71,8 @@
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180591342.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180591342.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180591342.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0"
   },
   "countries": [
     "España",
@@ -82,6 +83,10 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/sort-collegats/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 22.6,
     "drop": 147,

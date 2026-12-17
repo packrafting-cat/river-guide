@@ -259,7 +259,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "photos": "https://photos.app.goo.gl/JPLAJ7mGN1Gndv5H9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121566826.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121566826.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121566826.kml",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2d2ee194-c03c-11ee-9c23-3b5ac9950927"
   },
   "countries": null,
   "track": {
@@ -267,6 +268,7 @@
     "matched": true
   },
   "page": "/rios/mijares/caos-de-la-cola-del-pantano-de-arenoso/",
+  "engagement": null,
   "profile": {
     "km": 2.8,
     "drop": 31,

@@ -98,7 +98,8 @@
     "video": "https://youtu.be/3Zf_ZM7MaRg?si=0hnM2dFLswxRWCpT",
     "photos": "https://photos.app.goo.gl/oBnsoJmUxJNDT2mWA",
     "gpx": "https://drive.google.com/uc?export=download&id=18GbvVztMIzGjAhbpqhGPscjxPGSDPfm3",
-    "kml": "https://drive.google.com/uc?export=download&id=1DHiN50sw3i3aGphXCQ3e3KEl6F8xQ9wB"
+    "kml": "https://drive.google.com/uc?export=download&id=1DHiN50sw3i3aGphXCQ3e3KEl6F8xQ9wB",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/e2361bd2-6645-11f1-a8c5-bb89f12b2d3a"
   },
   "countries": null,
   "track": {
@@ -107,6 +108,7 @@
     "source": "gpx"
   },
   "page": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/",
+  "engagement": null,
   "profile": {
     "km": 9.1,
     "drop": 85,

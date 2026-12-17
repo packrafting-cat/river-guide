@@ -51,7 +51,9 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-al-riu-cardener",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs",
+    "riverApp": "https://www.riverapp.net/en/river/6331f445863a079423bcde03",
+    "trailCode": "https://thetrailcode.com/rios/cardener/la-llosa-del-cavall-a-olius"
   },
   "countries": [
     "España",
@@ -59,6 +61,7 @@
   ],
   "track": null,
   "page": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

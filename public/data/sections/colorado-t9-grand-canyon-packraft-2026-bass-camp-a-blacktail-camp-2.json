@@ -154,7 +154,8 @@
     "wikiloc": "https://loc.wiki/t/242871894?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1O4lhZxcLusgiMEM8C4mGlDwtiCE9tjc",
     "gpx": "https://drive.google.com/uc?export=download&id=1rhbaHMd0c0X-cAoB-rUoAuwbVjsfS6VP",
-    "kml": "https://drive.google.com/uc?export=download&id=1iz7dhFlCps1Fh0pSHzjP6fDT1MQzEz7K"
+    "kml": "https://drive.google.com/uc?export=download&id=1iz7dhFlCps1Fh0pSHzjP6fDT1MQzEz7K",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -163,6 +164,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/",
+  "engagement": null,
   "profile": {
     "km": 18.7,
     "drop": 19,

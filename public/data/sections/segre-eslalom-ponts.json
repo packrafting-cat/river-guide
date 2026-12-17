@@ -59,7 +59,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "photos": "https://photos.app.goo.gl/LkWHPeDhoMsHChHY6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
   "countries": [
     "España",
@@ -70,6 +71,7 @@
     "matched": true
   },
   "page": "/rios/segre/eslalom-ponts/",
+  "engagement": null,
   "slalom": true,
   "profile": null,
   "split": null,

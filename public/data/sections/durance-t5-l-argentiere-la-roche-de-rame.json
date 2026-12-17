@@ -81,11 +81,16 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
     "rivermap": "https://rivermap.org/map/?inf=369#sKx---9tUjRvH79L_r7LV7_y1W0PG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1383"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1383",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
   "track": null,
   "page": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

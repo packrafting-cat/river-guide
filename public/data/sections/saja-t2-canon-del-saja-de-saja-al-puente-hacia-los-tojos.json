@@ -87,7 +87,9 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-saja",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XgkxnsW_sjajhCjktQP3DwStflpEvyw",
-    "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9"
+    "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9",
+    "riverApp": "https://www.riverapp.net/en/river/6b2286ceb4c1f3fc579e36be",
+    "trailCode": "https://thetrailcode.com/rios/saja/saja-al-puente-de-los-tojos"
   },
   "countries": null,
   "track": {
@@ -95,6 +97,7 @@
     "matched": true
   },
   "page": "/rios/saja/t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

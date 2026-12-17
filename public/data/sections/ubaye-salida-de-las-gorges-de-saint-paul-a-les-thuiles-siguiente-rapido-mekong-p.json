@@ -106,7 +106,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
     "photos": "https://photos.app.goo.gl/s4Vkry52tTETCe5B6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263048951.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263048951.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263048951.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1",
+    "trailCode": "https://thetrailcode.com/rios/ubaye/la-salida-de-las-gargantas-de-saint-paul-a-jausiers"
   },
   "countries": null,
   "track": {
@@ -114,6 +116,7 @@
     "matched": true
   },
   "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
+  "engagement": null,
   "profile": {
     "km": 28.3,
     "drop": 322,

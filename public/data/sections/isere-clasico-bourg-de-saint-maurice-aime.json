@@ -66,7 +66,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
     "video": "https://youtu.be/gWedgbxqKvM?si=3kpiKx4xlfOGXxqj",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177913996.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca1de4b03f58295e767c"
   },
   "countries": null,
   "track": {
@@ -75,6 +76,7 @@
     "loop": true
   },
   "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+  "engagement": null,
   "profile": {
     "km": 10.9,
     "drop": 113,

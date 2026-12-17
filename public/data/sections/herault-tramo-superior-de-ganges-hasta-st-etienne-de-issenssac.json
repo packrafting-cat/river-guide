@@ -128,7 +128,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/herault",
     "photos": "https://photos.app.goo.gl/2r222kvtF9Bstt8A9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180564657.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550"
   },
   "countries": null,
   "track": {
@@ -137,6 +138,7 @@
     "loop": true
   },
   "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",
+  "engagement": null,
   "profile": {
     "km": 12.6,
     "drop": 30,

@@ -198,7 +198,8 @@
     "wikiloc": "https://loc.wiki/t/242864323?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1T0RBGN40UIJgGYl7DNIhw_yK7uG55aI",
     "gpx": "https://drive.google.com/uc?export=download&id=1Y6A3Z-Xf2WSnQlX78d8UK9fHWg1oolg1",
-    "kml": "https://drive.google.com/uc?export=download&id=14g5iUD-MqiOax19412wVFiLMb2Q3BhEC"
+    "kml": "https://drive.google.com/uc?export=download&id=14g5iUD-MqiOax19412wVFiLMb2Q3BhEC",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -207,6 +208,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t8-crystal-camp-a-bass-camp/",
+  "engagement": null,
   "profile": {
     "km": 19.1,
     "drop": 41,

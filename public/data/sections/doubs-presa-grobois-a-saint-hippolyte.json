@@ -66,7 +66,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs",
     "photos": "https://photos.app.goo.gl/dADEMthFvjpGNeNi9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177900379.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177900379.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177900379.kml",
+    "riverApp": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d7625"
   },
   "countries": null,
   "track": {
@@ -75,6 +76,7 @@
     "loop": true
   },
   "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
+  "engagement": null,
   "profile": {
     "km": 5.9,
     "drop": 18,

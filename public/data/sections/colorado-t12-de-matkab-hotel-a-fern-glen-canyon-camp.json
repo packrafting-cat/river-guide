@@ -171,7 +171,8 @@
     "wikiloc": "https://loc.wiki/t/242888042?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1kfBOy7ognAM8t50J_O_XFDc8JQVj50E",
     "gpx": "https://drive.google.com/uc?export=download&id=1S1bvOdVGSjrfW492_JHOsdI7fvkWdyWY",
-    "kml": "https://drive.google.com/uc?export=download&id=1S1bvOdVGSjrfW492_JHOsdI7fvkWdyWY"
+    "kml": "https://drive.google.com/uc?export=download&id=1S1bvOdVGSjrfW492_JHOsdI7fvkWdyWY",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -180,6 +181,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t12-de-matkab-hotel-a-fern-glen-canyon-camp/",
+  "engagement": null,
   "profile": {
     "km": 26.2,
     "drop": 32,

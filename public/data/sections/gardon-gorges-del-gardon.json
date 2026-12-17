@@ -140,7 +140,8 @@
     "photos": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8",
     "photos2": "https://photos.app.goo.gl/5JkPgunZGguevV2k8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230130981.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230130981.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230130981.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9c4e4b03f58295e6f04"
   },
   "countries": null,
   "track": {
@@ -148,6 +149,7 @@
     "matched": true
   },
   "page": "/rios/gardon/gorges-del-gardon/",
+  "engagement": null,
   "profile": {
     "km": 22.1,
     "drop": 25,

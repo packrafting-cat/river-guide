@@ -71,7 +71,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0"
   },
   "countries": [
     "España",
@@ -82,6 +83,10 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/slalom-sort/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "slalom": true,
   "profile": null,
   "split": null,

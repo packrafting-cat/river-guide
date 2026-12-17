@@ -121,7 +121,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758",
-    "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8"
+    "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8",
+    "riverApp": "https://www.riverapp.net/en/river/5c54396d5782af3c9c9aa9a7"
   },
   "countries": null,
   "track": {
@@ -129,6 +130,7 @@
     "matched": false
   },
   "page": "/rios/urederra/lower/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

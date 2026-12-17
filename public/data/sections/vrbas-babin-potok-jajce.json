@@ -55,7 +55,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Z6P90AR6GOm3psbkMOO8AVsodu_b3us",
     "rivermap": "https://rivermap.org/map/?inf=5179",
     "gpx": "https://drive.google.com/uc?export=download&id=1rGpahfI0Mb5pZ3EI5fLVPPq6AOXcL-08",
-    "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD"
+    "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD",
+    "trailCode": "https://thetrailcode.com/rios/vrbas/babin-potok-a-jajce"
   },
   "countries": null,
   "track": {
@@ -64,6 +65,7 @@
     "source": "gpx"
   },
   "page": "/rios/vrbas/babin-potok-jajce/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

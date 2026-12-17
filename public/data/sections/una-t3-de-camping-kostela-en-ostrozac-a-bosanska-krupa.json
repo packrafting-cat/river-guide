@@ -57,7 +57,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.kml",
+    "trailCode": "https://thetrailcode.com/rios/una/kostela-a-bosanska-krupa"
   },
   "countries": null,
   "track": {
@@ -65,6 +66,7 @@
     "matched": true
   },
   "page": "/rios/una/t3-de-camping-kostela-en-ostrozac-a-bosanska-krupa/",
+  "engagement": null,
   "profile": {
     "km": 9.7,
     "drop": 15,

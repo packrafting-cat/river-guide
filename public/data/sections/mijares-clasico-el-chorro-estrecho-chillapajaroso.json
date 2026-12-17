@@ -255,7 +255,8 @@
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml",
+    "trailCode": "https://thetrailcode.com/rios/mijares/tramo-clasico-el-chorro-presa-de-arenos-presa-de-cirat"
   },
   "countries": null,
   "track": {
@@ -264,6 +265,7 @@
     "loop": true
   },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaroso/",
+  "engagement": null,
   "profile": {
     "km": 1.6,
     "drop": 22,

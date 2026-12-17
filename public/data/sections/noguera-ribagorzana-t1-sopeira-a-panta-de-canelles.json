@@ -51,7 +51,8 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-noguera-ribagorana",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana",
+    "riverApp": "https://www.riverapp.net/en/river/5c5438c25782af3c9c9aa95d"
   },
   "countries": [
     "España",
@@ -62,6 +63,7 @@
     "matched": true
   },
   "page": "/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

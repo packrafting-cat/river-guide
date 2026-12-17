@@ -81,7 +81,9 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/primaveral-del-ebre-espada-millars",
-    "photos": "https://photos.app.goo.gl/Uyg8sQcnREBok5Y28"
+    "photos": "https://photos.app.goo.gl/Uyg8sQcnREBok5Y28",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
+    "trailCode": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de"
   },
   "countries": [
     "España",
@@ -89,6 +91,7 @@
   ],
   "track": null,
   "page": "/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

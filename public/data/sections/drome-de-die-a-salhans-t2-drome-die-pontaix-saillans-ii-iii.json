@@ -86,7 +86,9 @@
     "video": "https://www.youtube.com/watch?v=027R8vU-RA8",
     "photos": "https://photos.app.goo.gl/pN99mayUW5xV1EhM9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/115505674.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/115505674.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/115505674.kml",
+    "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
+    "trailCode": "https://thetrailcode.com/rios/drome/die-a-pontaix"
   },
   "countries": null,
   "track": {
@@ -94,6 +96,7 @@
     "matched": true
   },
   "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
+  "engagement": null,
   "profile": {
     "km": 25.3,
     "drop": 140,

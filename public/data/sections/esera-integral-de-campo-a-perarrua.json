@@ -63,7 +63,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
     "photos": "https://photos.app.goo.gl/XVkmaS64wH1KeqNk6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
+    "trailCode": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra"
   },
   "countries": null,
   "track": {
@@ -71,6 +73,7 @@
     "matched": true
   },
   "page": "/rios/esera/integral-de-campo-a-perarrua/",
+  "engagement": null,
   "profile": {
     "km": 22.6,
     "drop": 164,

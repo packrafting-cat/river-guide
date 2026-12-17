@@ -68,7 +68,8 @@
     "photos": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
     "photos2": "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
   },
   "countries": null,
   "track": {
@@ -76,6 +77,7 @@
     "matched": true
   },
   "page": "/rios/sava/kranjska-gora-dovje/",
+  "engagement": null,
   "profile": {
     "km": 21.3,
     "drop": 180,

@@ -101,7 +101,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1iqWVHlUDmdTk4P_2ZwpGYLLxup3fKIo",
     "photos": "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180781263.kml",
+    "riverApp": "https://www.riverapp.net/en/river/67d7e0b99e1ceb1a5b931d59",
+    "trailCode": "https://thetrailcode.com/rios/gudbrandsdalslagen/hunderfossen-al-puente-de-brunlaug"
   },
   "countries": null,
   "track": {
@@ -110,6 +112,7 @@
     "loop": true
   },
   "page": "/rios/gudbrandsdalslagen/hunderfossen-section-lillehammer/",
+  "engagement": null,
   "profile": {
     "km": 6.9,
     "drop": 43,

@@ -48,11 +48,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-cinca-de-hospital-a-ainsa",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf"
   },
   "countries": null,
   "track": null,
   "page": "/rios/cinca/t0-de-hospital-a-ainsa/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

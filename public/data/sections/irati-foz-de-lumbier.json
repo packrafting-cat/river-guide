@@ -78,7 +78,9 @@
     "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou",
     "photos": "https://photos.app.goo.gl/e2Ybq8La5g653JT57",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633f5",
+    "trailCode": "https://thetrailcode.com/rios/irati/foz-de-lumbier"
   },
   "countries": null,
   "track": {
@@ -86,6 +88,7 @@
     "matched": true
   },
   "page": "/rios/irati/foz-de-lumbier/",
+  "engagement": null,
   "profile": {
     "km": 7.1,
     "drop": 16,

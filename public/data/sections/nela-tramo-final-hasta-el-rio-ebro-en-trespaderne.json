@@ -72,7 +72,8 @@
   "imageCaption": null,
   "imageAlt": null,
   "links": {
-    "blog": "https://blog.packrafting.cat/packraft-rio-nela"
+    "blog": "https://blog.packrafting.cat/packraft-rio-nela",
+    "riverApp": "https://www.riverapp.net/en/river/5c5438b25782af3c9c9aa959"
   },
   "countries": null,
   "track": {
@@ -80,6 +81,7 @@
     "matched": true
   },
   "page": "/rios/nela/tramo-final-hasta-el-rio-ebro-en-trespaderne/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

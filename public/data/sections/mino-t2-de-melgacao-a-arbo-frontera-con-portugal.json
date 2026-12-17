@@ -54,7 +54,9 @@
     "wikiloc": "https://loc.wiki/t/259375902?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259375902.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259375902.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259375902.kml",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
+    "trailCode": "https://thetrailcode.com/rios/mino/la-playa-de-arbo-a-la-playa-de-sela"
   },
   "countries": null,
   "track": {
@@ -62,6 +64,7 @@
     "matched": true
   },
   "page": "/rios/mino/t2-de-melgacao-a-arbo-frontera-con-portugal/",
+  "engagement": null,
   "profile": {
     "km": 2.2,
     "drop": 9,

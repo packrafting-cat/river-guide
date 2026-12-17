@@ -82,7 +82,8 @@
     "photos": "https://photos.app.goo.gl/GXc6pB8TDy5gkv6B9",
     "photos2": "https://photos.app.goo.gl/jjWHpKsjXkU47nJY8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634094.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9f2e4b03f58295e71e0"
   },
   "countries": null,
   "track": {
@@ -91,6 +92,7 @@
     "loop": true
   },
   "page": "/rios/vezere/montignac-chateau-de-belcayre/",
+  "engagement": null,
   "profile": {
     "km": 7.9,
     "drop": 9,

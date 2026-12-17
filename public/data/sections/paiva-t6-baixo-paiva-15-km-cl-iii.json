@@ -53,7 +53,8 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-paiva",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ht-DFUDMQteKurE3ZbV6pbvxF1R2PAw",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2479"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2479",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/345dccec-4242-11e8-aa0e-6f9ae4b7dba3"
   },
   "countries": null,
   "track": {
@@ -61,7 +62,13 @@
     "matched": true
   },
   "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/",
+  "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

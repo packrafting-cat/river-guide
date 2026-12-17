@@ -93,7 +93,8 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Moraca/parcours:3028",
     "photos2": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5",
     "gpx": "https://drive.google.com/uc?export=download&id=1QrD4HPUA_IvKxMKhVEQs5jioA8eXRWAJ",
-    "kml": "https://drive.google.com/uc?export=download&id=12rABZAIhbKIbodSEy-fkT7icLeIAVHKw"
+    "kml": "https://drive.google.com/uc?export=download&id=12rABZAIhbKIbodSEy-fkT7icLeIAVHKw",
+    "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77f1"
   },
   "countries": null,
   "track": {
@@ -102,6 +103,10 @@
     "source": "gpx"
   },
   "page": "/rios/moraca/upper/",
+  "engagement": {
+    "v": "E3",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 15.3,
     "drop": 361,

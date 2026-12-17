@@ -130,7 +130,8 @@
     "photos": "https://photos.app.goo.gl/MLLxzQaoyEDwM9Xx9",
     "photos2": "https://photos.app.goo.gl/dyG9bFropKwLTaMU6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178505718.kml",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d42"
   },
   "countries": null,
   "track": {
@@ -138,6 +139,10 @@
     "matched": true
   },
   "page": "/rios/koritnica/t1-fort-kluze-to-soca-2/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 5.3,
     "drop": 78,

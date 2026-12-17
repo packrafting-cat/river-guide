@@ -93,7 +93,10 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:2403",
     "photos": "https://photos.app.goo.gl/uxKQmptDTcSMUdKT9",
     "gpx": "https://drive.google.com/uc?export=download&id=1iWw81yKS6bIUu-mbd6Lsk969K6KFE-7p",
-    "kml": "https://drive.google.com/uc?export=download&id=1St-XqRN4wxe0CNdUvy86rtChi8Nu7BN6"
+    "kml": "https://drive.google.com/uc?export=download&id=1St-XqRN4wxe0CNdUvy86rtChi8Nu7BN6",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d6e154be-2925-11e9-b3c9-1f11bc4251fd",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
+    "trailCode": "https://thetrailcode.com/rios/tarn/les-vignes-al-puente-de-le-rozier"
   },
   "countries": null,
   "track": {
@@ -102,6 +105,10 @@
     "source": "gpx"
   },
   "page": "/rios/tarn/les-vignes-le-rozier/",
+  "engagement": {
+    "v": "E1",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 11.2,
     "drop": 24,

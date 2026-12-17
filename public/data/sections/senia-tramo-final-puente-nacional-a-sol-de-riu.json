@@ -68,7 +68,8 @@
     "photos": "https://photos.app.goo.gl/phsnozUTbZwUHMdCA",
     "photos2": "https://photos.app.goo.gl/3295g1LSVBCXDrxr7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.kml",
+    "trailCode": "https://thetrailcode.com/rios/senia/del-puente-de-la-carretera-nacional-a-sol-de-riu"
   },
   "countries": [
     "España",
@@ -79,6 +80,7 @@
     "matched": true
   },
   "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/",
+  "engagement": null,
   "profile": {
     "km": 1.1,
     "drop": 7,

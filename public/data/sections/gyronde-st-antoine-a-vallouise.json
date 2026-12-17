@@ -50,11 +50,13 @@
   "imageCaption": null,
   "imageAlt": null,
   "links": {
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde",
+    "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
   "countries": null,
   "track": null,
   "page": "/rios/gyronde/st-antoine-a-vallouise/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

@@ -71,7 +71,8 @@
     "photos": "https://photos.app.goo.gl/3ey6N2gSVtUTPt8y6",
     "photos2": "https://photos.app.goo.gl/m4YuimhgX8jZXxBAA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/129945889.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/129945889.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/129945889.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5438c25782af3c9c9aa95d"
   },
   "countries": [
     "España",
@@ -83,6 +84,7 @@
     "loop": true
   },
   "page": "/rios/noguera-ribagorzana/congost-montrebei/",
+  "engagement": null,
   "profile": {
     "km": 10,
     "drop": 295,

@@ -78,7 +78,8 @@
     "wikiloc": "https://loc.wiki/t/160739941?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1GRJzyfhLzwVJWMPyBba8ogq8BQuAM5o",
     "gpx": "https://drive.google.com/uc?export=download&id=1tDIK8RVuEQvMQM6CsNWMndEQKLVp6QEX",
-    "kml": "https://drive.google.com/uc?export=download&id=15ZQqO3vGB5G3ljCemkIfobXmRXSgvwcR"
+    "kml": "https://drive.google.com/uc?export=download&id=15ZQqO3vGB5G3ljCemkIfobXmRXSgvwcR",
+    "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "countries": null,
   "track": {
@@ -87,6 +88,7 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/integral-grand-canyon-2/",
+  "engagement": null,
   "profile": {
     "km": 362.6,
     "drop": 529,

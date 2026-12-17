@@ -73,7 +73,8 @@
     "video": "https://youtu.be/rjnU5Uv-UbQ?si=H0nPIiDWhG3y4cDo",
     "photos": "https://photos.app.goo.gl/tRQTbPMAELDuVpTR9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/233839832.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/233839832.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/233839832.kml",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/1d49cfc4-e067-11ed-b3de-4fcc2781513a"
   },
   "countries": null,
   "track": {
@@ -81,6 +82,7 @@
     "matched": true
   },
   "page": "/rios/mileapotamos/bridge-between-monastiri-mikrolivado-spileo/",
+  "engagement": null,
   "profile": {
     "km": 13.5,
     "drop": 141,

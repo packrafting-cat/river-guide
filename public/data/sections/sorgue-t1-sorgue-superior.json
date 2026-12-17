@@ -106,7 +106,9 @@
     "photos": "https://photos.app.goo.gl/WrKxG9dTovUhLBHi9",
     "photos2": "https://photos.app.goo.gl/6b1Rxxox6CTxap3F8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259573377.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259573377.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259573377.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7558",
+    "trailCode": "https://thetrailcode.com/rios/sorgue/fontaine-de-vaucluse-a-l-isle-sur-la-sorgue"
   },
   "countries": null,
   "track": {
@@ -114,6 +116,7 @@
     "matched": true
   },
   "page": "/rios/sorgue/t1-sorgue-superior/",
+  "engagement": null,
   "profile": {
     "km": 6.2,
     "drop": 21,

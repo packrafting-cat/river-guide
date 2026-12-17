@@ -211,7 +211,8 @@
     "photos": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
     "photos2": "https://photos.app.goo.gl/n22UP8NMQDPum4m18",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.kml",
+    "riverApp": "https://www.riverapp.net/en/river/647f4faf0c31075056bc77e3"
   },
   "countries": null,
   "track": {
@@ -219,6 +220,7 @@
     "matched": true
   },
   "page": "/rios/tara/tara-integral/",
+  "engagement": null,
   "profile": {
     "km": 59,
     "drop": 196,

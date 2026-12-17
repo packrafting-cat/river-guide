@@ -52,11 +52,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome",
+    "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba"
   },
   "countries": null,
   "track": null,
   "page": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

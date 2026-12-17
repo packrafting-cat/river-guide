@@ -260,7 +260,9 @@
     "photos": "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/289843511.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/289843511.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/289843511.kml",
+    "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/35428fb2-4242-11e8-aa0e-ab09b9e4cccb",
+    "trailCode": "https://thetrailcode.com/rios/rioni/zogishi-al-puente-final-de-tvishi-lower"
   },
   "countries": null,
   "track": {
@@ -268,6 +270,7 @@
     "matched": true
   },
   "page": "/rios/rioni/t7-tvishi-lower-11-8-km-iii-iii/",
+  "engagement": null,
   "profile": {
     "km": 11.7,
     "drop": 70,

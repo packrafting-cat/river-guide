@@ -48,11 +48,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lot",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lot-2"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lot-2",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9ece4b03f58295e716c"
   },
   "countries": null,
   "track": null,
   "page": "/rios/lot/t1-de-st-laurent-a-st-genies/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

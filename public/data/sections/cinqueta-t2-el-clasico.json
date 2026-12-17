@@ -50,11 +50,16 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-cinqueta",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:953"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:953",
+    "riverApp": "https://www.riverapp.net/en/river/5c54378f5782af3c9c9aa8d4"
   },
   "countries": null,
   "track": null,
   "page": "/rios/cinqueta/t2-el-clasico/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": null

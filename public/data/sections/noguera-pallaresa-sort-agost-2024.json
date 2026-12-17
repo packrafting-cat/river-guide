@@ -51,7 +51,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0"
   },
   "countries": [
     "España",
@@ -62,6 +63,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/sort-agost-2024/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

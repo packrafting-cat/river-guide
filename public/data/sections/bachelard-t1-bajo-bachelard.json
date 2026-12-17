@@ -49,11 +49,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-bachelard",
     "rivermap": "https://rivermap.org/map/?inf=392",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/bachelard"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/bachelard",
+    "riverApp": "https://www.riverapp.net/en/river/587a880e0229c8c529b6d9d0"
   },
   "countries": null,
   "track": null,
   "page": "/rios/bachelard/t1-bajo-bachelard/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

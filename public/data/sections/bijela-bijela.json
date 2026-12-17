@@ -67,11 +67,14 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-bijela-montenegro",
     "rivermap": "https://rivermap.org/map/?inf=1122#sKB---9xJeA1yA3jNjv6C-R6JjCr3",
-    "photos": "https://photos.app.goo.gl/8AnfZie5qjLUaPVy6"
+    "photos": "https://photos.app.goo.gl/8AnfZie5qjLUaPVy6",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d812f5c2-2925-11e9-b3c9-1fc2410dcdbd",
+    "riverApp": "https://www.riverapp.net/en/river/647f504b0c31075056bc77f5"
   },
   "countries": null,
   "track": null,
   "page": "/rios/bijela/bijela/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

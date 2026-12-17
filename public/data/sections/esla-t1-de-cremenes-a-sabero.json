@@ -146,7 +146,8 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Esla/parcours:3250",
     "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76",
     "gpx": "https://drive.google.com/uc?export=download&id=1CYlgEANBFBqP-NvP5gL7iKmB_ssoMNbG",
-    "kml": "https://drive.google.com/uc?export=download&id=1I-ae4xeMvAon36wg5_d9aJtLSEHO3uVu"
+    "kml": "https://drive.google.com/uc?export=download&id=1I-ae4xeMvAon36wg5_d9aJtLSEHO3uVu",
+    "riverApp": "https://www.riverapp.net/en/river/6b1ebec4a7bc9baa828d0e0c"
   },
   "countries": null,
   "track": {
@@ -155,6 +156,7 @@
     "source": "gpx"
   },
   "page": "/rios/esla/t1-de-cremenes-a-sabero/",
+  "engagement": null,
   "profile": {
     "km": 12.8,
     "drop": 47,

@@ -173,7 +173,8 @@
     "photos": "https://photos.app.goo.gl/saV7nAU8mid3QAG76",
     "photos2": "https://photos.app.goo.gl/TJv3LDM1R1pqu7x86",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/273094649.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/273094649.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/273094649.kml",
+    "riverApp": "https://www.riverapp.net/en/river/6b1ebec4a7bc9baa828d0e0c"
   },
   "countries": null,
   "track": {
@@ -181,6 +182,7 @@
     "matched": true
   },
   "page": "/rios/esla/t1-de-cremenes-a-sabero-2/",
+  "engagement": null,
   "profile": {
     "km": 12.8,
     "drop": 47,

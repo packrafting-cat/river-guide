@@ -78,7 +78,8 @@
     "video": "https://youtu.be/FTK6jDWQmJ8?si=2WOxGMP7gL06nAQT",
     "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.kml",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
   "countries": null,
   "track": {
@@ -86,6 +87,7 @@
     "matched": true
   },
   "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
+  "engagement": null,
   "profile": {
     "km": 4.1,
     "drop": 37,

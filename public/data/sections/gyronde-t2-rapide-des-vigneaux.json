@@ -77,7 +77,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde",
     "photos2": "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A",
     "gpx": "https://drive.google.com/uc?export=download&id=18AeT-srbQ73DD8I7WUV9u_bBsQsn23ru",
-    "kml": "https://drive.google.com/uc?export=download&id=1c87Apb8JZ-v3_H9jpHfYbvw_aBHhClvH"
+    "kml": "https://drive.google.com/uc?export=download&id=1c87Apb8JZ-v3_H9jpHfYbvw_aBHhClvH",
+    "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
   "countries": null,
   "track": {
@@ -86,6 +87,7 @@
     "source": "gpx"
   },
   "page": "/rios/gyronde/t2-rapide-des-vigneaux/",
+  "engagement": null,
   "profile": {
     "km": 1.2,
     "drop": 45,

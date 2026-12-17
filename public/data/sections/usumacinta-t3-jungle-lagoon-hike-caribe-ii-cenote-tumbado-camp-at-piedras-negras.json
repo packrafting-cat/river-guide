@@ -51,11 +51,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-usumacinta-chiapas-mexico",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
+    "trailCode": "https://thetrailcode.com/rios/usumacinta/desempeno-a-piedras-negras"
   },
   "countries": null,
   "track": null,
   "page": "/rios/usumacinta/t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

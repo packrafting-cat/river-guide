@@ -61,7 +61,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
     "video": "https://youtu.be/bB6sUfYozgE?si=udfS3x1lPvrFwnqE",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177912038.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177912038.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177912038.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52a0ca1de4b03f58295e767c"
   },
   "countries": null,
   "track": {
@@ -69,6 +70,7 @@
     "matched": true
   },
   "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
+  "engagement": null,
   "slalom": true,
   "profile": null,
   "split": null,

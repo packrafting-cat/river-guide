@@ -125,7 +125,8 @@
     "video": "https://youtu.be/mo3kC_oo1g0?si=v-RUESukxXcbRczw",
     "photos": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/221336759.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5e46bcd61c14b21eecabb8db"
   },
   "countries": null,
   "track": {
@@ -133,6 +134,7 @@
     "matched": true
   },
   "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
+  "engagement": null,
   "profile": {
     "km": 2.3,
     "drop": 40,

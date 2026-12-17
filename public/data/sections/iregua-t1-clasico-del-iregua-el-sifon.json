@@ -48,11 +48,13 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-iruega-t1-clasico-del-iruega-el-sifon",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zQyDrpVsBkCPsWxqOvnOb4S-1JWcekQ"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zQyDrpVsBkCPsWxqOvnOb4S-1JWcekQ",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46340e"
   },
   "countries": null,
   "track": null,
   "page": "/rios/iregua/t1-clasico-del-iregua-el-sifon/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

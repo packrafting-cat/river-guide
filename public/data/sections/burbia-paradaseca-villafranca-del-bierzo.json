@@ -62,7 +62,9 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/ZuBVtesAsKzjiBPbA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164088523.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164088523.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164088523.kml",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de250a1e241bce1d7fe22",
+    "trailCode": "https://thetrailcode.com/rios/burbia/paradaseca-a-villafranca-del-bierzo"
   },
   "countries": null,
   "track": {
@@ -70,6 +72,7 @@
     "matched": true
   },
   "page": "/rios/burbia/paradaseca-villafranca-del-bierzo/",
+  "engagement": null,
   "profile": {
     "km": 8.8,
     "drop": 103,

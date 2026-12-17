@@ -94,11 +94,13 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-jerea-burgos-las-merindades",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S6irL4MV_swKaWcYr12vD1Nk6X_tRw8",
-    "photos": "https://photos.app.goo.gl/JLPcneJfxDcgcGik9"
+    "photos": "https://photos.app.goo.gl/JLPcneJfxDcgcGik9",
+    "riverApp": "https://www.riverapp.net/en/river/5c54386b5782af3c9c9aa935"
   },
   "countries": null,
   "track": null,
   "page": "/rios/jerea/desfiladero-del-jerea/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

@@ -87,7 +87,8 @@
     "photos": "https://photos.app.goo.gl/geVEgh1vg9wWARYG9",
     "photos2": "https://photos.app.goo.gl/aGHjEKYKqKuPybwF7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
   "countries": [
     "España",
@@ -99,6 +100,7 @@
     "loop": true
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
+  "engagement": null,
   "profile": {
     "km": 21.1,
     "drop": 38,

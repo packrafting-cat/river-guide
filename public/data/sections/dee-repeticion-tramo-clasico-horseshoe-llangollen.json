@@ -51,7 +51,9 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-kaiac/packraft-river-dee-wales-gales-horseshoe-falls-serpent-falls-town-falls-canal-123247360",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.kml",
+    "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5",
+    "trailCode": "https://thetrailcode.com/rios/dee/horseshoe-falls-a-llangollen-town-falls"
   },
   "countries": null,
   "track": {
@@ -60,6 +62,7 @@
     "loop": true
   },
   "page": "/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/",
+  "engagement": null,
   "profile": {
     "km": 3.4,
     "drop": 22,

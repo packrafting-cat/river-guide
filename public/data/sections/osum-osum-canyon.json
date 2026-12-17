@@ -144,7 +144,8 @@
     "video": "https://youtube.com/shorts/0JEcjmXG3zA?si=tXabtj8vOfabRN3f",
     "photos": "https://photos.app.goo.gl/s2FNUUYjCp1x34hB7",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/175347046.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/175347046.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/175347046.kml",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/b641ce64-924b-11f0-8546-bf9a546fda99"
   },
   "countries": null,
   "track": {
@@ -153,6 +154,7 @@
     "loop": true
   },
   "page": "/rios/osum/osum-canyon/",
+  "engagement": null,
   "profile": {
     "km": 7.5,
     "drop": 54,

@@ -96,7 +96,9 @@
     "photos": "https://photos.app.goo.gl/hBVPbLVMneu7vrdk6",
     "photos2": "https://photos.app.goo.gl/bWdgK1Zt1nFACUji9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/184254906.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/184254906.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/184254906.kml",
+    "riverApp": "https://www.riverapp.net/en/river/59e4cd7f5782af5bfb6ead3d",
+    "trailCode": "https://thetrailcode.com/rios/zrmanja/del-puente-de-ervenik-al-antiguo-molino-de-kastel-zegarski"
   },
   "countries": null,
   "track": {
@@ -104,6 +106,7 @@
     "matched": true
   },
   "page": "/rios/zrmanja/t2-tramo-inferior-de-kastel-zegarski-a-muskovci/",
+  "engagement": null,
   "profile": {
     "km": 9,
     "drop": 38,

@@ -70,7 +70,8 @@
   "imageAlt": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-ebro",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "countries": [
     "España",
@@ -78,6 +79,7 @@
   ],
   "track": null,
   "page": "/rios/ebro/rio-ebro-todos-los-tramos/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": null

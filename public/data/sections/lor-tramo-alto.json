@@ -124,7 +124,9 @@
     "photos": "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
     "photos2": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/206979591.kml",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40",
+    "trailCode": "https://thetrailcode.com/rios/lor/mogoxe-a-froxan"
   },
   "countries": null,
   "track": {
@@ -132,6 +134,7 @@
     "matched": true
   },
   "page": "/rios/lor/tramo-alto/",
+  "engagement": null,
   "profile": {
     "km": 15.9,
     "drop": 135,

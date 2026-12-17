@@ -88,7 +88,10 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc",
     "photos": "https://photos.app.goo.gl/zwRFhsPcQBNDuRxa8",
     "gpx": "https://drive.google.com/uc?export=download&id=1o25CMU70SQ8fF9xCG-lg-fNSbLOZJ6l1",
-    "kml": "https://drive.google.com/uc?export=download&id=1_LhzIGgPTFjia9qyzAvEcS7YAy6vL0NA"
+    "kml": "https://drive.google.com/uc?export=download&id=1_LhzIGgPTFjia9qyzAvEcS7YAy6vL0NA",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3bed6a9e-b2f2-11ea-9943-93b64482ea25",
+    "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
+    "trailCode": "https://thetrailcode.com/rios/mino/de-la-presa-de-belesar-a-san-fiz"
   },
   "countries": null,
   "track": {
@@ -97,6 +100,7 @@
     "source": "gpx"
   },
   "page": "/rios/mino/t1-tramo-belesar-chantada/",
+  "engagement": null,
   "profile": {
     "km": 2.4,
     "drop": 14,

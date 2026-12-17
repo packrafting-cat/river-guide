@@ -127,7 +127,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1497",
     "photos": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180181743.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180181743.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180181743.kml",
+    "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/c6af53d8-ed9f-11ec-b597-8bf91d231d7d",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
   "countries": null,
   "track": {
@@ -135,6 +137,10 @@
     "matched": true
   },
   "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "slalom": true,
   "profile": {
     "km": 1,

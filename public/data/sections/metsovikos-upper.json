@@ -56,7 +56,8 @@
   "links": {
     "blog": "https://blog.packrafting.cat/rio-metsovikos-packraft-y-kayak-en-grecia-epirus",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY",
-    "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6"
+    "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/c919ee98-deb3-11ed-a4bd-6b1fa54ab45d"
   },
   "countries": null,
   "track": {
@@ -64,6 +65,7 @@
     "matched": false
   },
   "page": "/rios/metsovikos/upper/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

@@ -112,7 +112,9 @@
     "video": "https://youtu.be/Oe7RfixqnuI?si=g-fnlp-6IO2DT-5N",
     "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",
     "gpx": "https://drive.google.com/uc?export=download&id=1gyWPTXDQd6cRyzyF3ZpN5vSRJXykNtFd",
-    "kml": "https://drive.google.com/uc?export=download&id=1nPs-ycQJief9oVISkHmqQotjjdruzB8m"
+    "kml": "https://drive.google.com/uc?export=download&id=1nPs-ycQJief9oVISkHmqQotjjdruzB8m",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d51dff42-2925-11e9-b3c9-0b58fa4f34d0",
+    "riverApp": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc"
   },
   "countries": null,
   "track": {
@@ -121,6 +123,10 @@
     "source": "gpx"
   },
   "page": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/",
+  "engagement": {
+    "v": "E4",
+    "src": "Eaux-Vives"
+  },
   "profile": {
     "km": 4.4,
     "drop": 98,

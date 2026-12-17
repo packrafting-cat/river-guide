@@ -75,11 +75,17 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",
     "gpx": "https://drive.google.com/uc?export=download&id=1hXRJPH3W9iYuhUOCOnZFI4ROtcTLE-h1",
-    "kml": "https://drive.google.com/uc?export=download&id=1gzBQWRlQZndPfQeAp_uS7Dk28dJfDKmn"
+    "kml": "https://drive.google.com/uc?export=download&id=1gzBQWRlQZndPfQeAp_uS7Dk28dJfDKmn",
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
+    "trailCode": "https://thetrailcode.com/rios/sesia/debajo-del-salto-de-piode-a-scopello"
   },
   "countries": null,
   "track": null,
   "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",
+  "engagement": {
+    "v": "E2",
+    "src": "Eaux-Vives"
+  },
   "profile": null,
   "split": null,
   "durationEst": {

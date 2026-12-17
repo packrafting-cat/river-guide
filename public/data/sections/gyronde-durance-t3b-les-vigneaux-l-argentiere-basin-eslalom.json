@@ -79,11 +79,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11tqLv7CeGx6S6W0VhD_bFMi2-RBNQMY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/gyronde/parcours:1079",
-    "photos2": "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A"
+    "photos2": "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A",
+    "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
   "countries": null,
   "track": null,
   "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
+  "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {

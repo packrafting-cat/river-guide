@@ -92,7 +92,9 @@
     "photos": "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
     "photos2": "https://photos.app.goo.gl/B41638QWHxxCwJKx6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml",
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3349742c-93d2-11ee-8924-4f0f2fd60988",
+    "trailCode": "https://thetrailcode.com/rios/mijares/tramo-clasico-el-chorro-presa-de-arenos-presa-de-cirat"
   },
   "countries": null,
   "track": {
@@ -101,6 +103,7 @@
     "loop": true
   },
   "page": "/rios/mijares/packraft-en-el-rio-mijares-tramo-clasico-3/",
+  "engagement": null,
   "profile": {
     "km": 1.6,
     "drop": 22,

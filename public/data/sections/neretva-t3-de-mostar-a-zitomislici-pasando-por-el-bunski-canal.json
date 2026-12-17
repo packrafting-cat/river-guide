@@ -169,7 +169,9 @@
     "photos": "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
     "photos2": "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.kml",
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/7476cad6-70c9-11f1-ad9a-f707f31633ac",
+    "trailCode": "https://thetrailcode.com/rios/neretva/mostar-a-zitomislici"
   },
   "countries": null,
   "track": {
@@ -177,6 +179,7 @@
     "matched": true
   },
   "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/",
+  "engagement": null,
   "profile": {
     "km": 19.9,
     "drop": 32,

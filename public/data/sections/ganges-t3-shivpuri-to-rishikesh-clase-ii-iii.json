@@ -54,7 +54,8 @@
     "wikiloc": "https://loc.wiki/t/294786254?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
     "gpx": "https://drive.google.com/uc?export=download&id=18S_V2acA6LbGmNcT9PDdW0tm7elspa5d",
-    "kml": "https://drive.google.com/uc?export=download&id=18G11yCY1BAgWZsiEPl072syEqOnEKakb"
+    "kml": "https://drive.google.com/uc?export=download&id=18G11yCY1BAgWZsiEPl072syEqOnEKakb",
+    "wwGuide": "https://whitewater.guide/regions/33807004-4242-11e8-aa0e-4776fb24e4a1/sections/368e8012-eb07-11eb-97c0-5b821c75070c"
   },
   "countries": null,
   "track": {
@@ -63,6 +64,7 @@
     "source": "gpx"
   },
   "page": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii/",
+  "engagement": null,
   "profile": {
     "km": 11.5,
     "drop": 33,

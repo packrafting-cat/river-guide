@@ -80,7 +80,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/fontauliere",
     "photos": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177949773.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177949773.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177949773.kml",
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/7f34ba32-9a63-11f1-9177-c3a3cd27e548",
+    "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068"
   },
   "countries": null,
   "track": {
@@ -88,6 +90,7 @@
     "matched": true
   },
   "page": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
+  "engagement": null,
   "profile": {
     "km": 4.3,
     "drop": 65,

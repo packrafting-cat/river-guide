@@ -123,7 +123,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Saalach",
     "photos": "https://photos.app.goo.gl/JauRJVdX8598Ydyv5",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.kml",
+    "riverApp": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9cfaa"
   },
   "countries": null,
   "track": {
@@ -131,6 +132,7 @@
     "matched": true
   },
   "page": "/rios/saalach/integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth/",
+  "engagement": null,
   "profile": {
     "km": 37.6,
     "drop": 204,

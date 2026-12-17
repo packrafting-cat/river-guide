@@ -69,7 +69,8 @@
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-campo-santa-liestra",
     "photos": "https://photos.app.goo.gl/cic3xAKGauGjzxvt5",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.kml"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121576342.kml",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9"
   },
   "countries": null,
   "track": {
@@ -77,6 +78,7 @@
     "matched": true
   },
   "page": "/rios/esera/campo-silla-3/",
+  "engagement": null,
   "profile": {
     "km": 6.4,
     "drop": 46,
