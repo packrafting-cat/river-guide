@@ -5,6 +5,7 @@ import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml } from './tramo-info.js?v=1';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
+import { hit } from './hit.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -464,6 +465,7 @@ async function select(id, { fly = true } = {}) {
     if (s.tr) drawTrack(s, fly);
     panel.scrollTop = 0;
     document.title = `${d.river} · ${d.section} · The River Guide`;
+    hit(id, 'mapa');
   } catch (err) {
     body.innerHTML = `<p class="loading">No se pudo cargar la ficha (${esc(err.message)}).</p>`;
   }

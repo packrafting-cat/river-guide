@@ -14,6 +14,7 @@ const SECTIONS = [
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
+    { href: '/admin/estadisticas/', t: 'Estadísticas de visitas', d: 'Visitas, páginas y tramos más vistos, países y procedencia', k: 'stats' },
   ]],
   ['Páginas públicas para revisar', [
     { href: '/', t: 'Mapa' }, { href: '/tramos/', t: 'Índice de tramos' }, { href: '/rios/', t: 'Ríos A–Z' },
@@ -53,9 +54,10 @@ async function load() {
   if (!ok) { if (token) $('#err').textContent = 'La clave no es correcta.'; return; }
   render({});
   const j = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [com, gpx, wl, picks, meta, fotos, aud] = await Promise.all([
+  const [com, gpx, wl, picks, meta, fotos, aud, st] = await Promise.all([
     j('/api/community/admin', { headers: auth() }), j('/api/gpx'), j('/data/wikiloc.json', { cache: 'no-store' }),
     j('/api/picks'), j('/data/meta.json', { cache: 'no-store' }), j('/data/fotos.json', { cache: 'no-store' }), j('/data/auditoria.json', { cache: 'no-store' }),
+    j('/api/stats?days=7', { headers: auth() }),
   ]);
   const stats = {};
   if (com) {
@@ -73,6 +75,10 @@ async function load() {
     stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}` };
   }
   if (aud) stats.trazados = { n: aud.counts.missing, sub: `${aud.counts.track} con trazado (${aud.counts.gps} GPS) · ${aud.counts.missing} sin trazado · ${aud.counts.issues} no cuadran` };
+  if (st) {
+    const v = st.web?.totals?.visits;
+    stats.stats = { n: v ?? st.tramos?.total ?? '', sub: `Últimos 7 días: ${v != null ? `${v} visitas · ` : 'Web Analytics sin conectar · '}${st.tramos?.total ?? 0} fichas abiertas` };
+  }
   if (meta) stats.meta = { n: meta.counts?.sections ?? '', sub: `Generado: ${new Date(meta.generatedAt).toLocaleString('es-ES')} · hoja modificada: ${meta.sourceModified ? new Date(meta.sourceModified).toLocaleString('es-ES') : '–'}` };
   render(stats);
 }

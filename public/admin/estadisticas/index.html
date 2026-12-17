@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Estadísticas · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    header a { color: #cfe6f1; font-size: 14px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 14px 20px 40px; }
+    button, select { font: inherit; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; background: #e3ebef; }
+    .on { background: #2e8b57; color: #fff; } .off { background: #c0392b; color: #fff; }
+    .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin: 6px 0 4px; }
+    .kpi { background: #fff; border-radius: 10px; padding: 10px 14px; box-shadow: 0 1px 3px #0002; }
+    .kpi b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+    .kpi small { color: #5b6b76; }
+    h2 { font-size: 16px; margin: 24px 0 8px; color: #0d4f6c; }
+    .box { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; }
+    .cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-weight: 600; color: #5b6b76; font-size: 12.5px; border-bottom: 1px solid #e3ebef; padding: 4px 6px; }
+    td { padding: 4px 6px; border-bottom: 1px solid #f0f3f5; vertical-align: top; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td .bar { height: 4px; background: #2378c8; border-radius: 2px; margin-top: 2px; opacity: .55; }
+    .muted { color: #5b6b76; font-size: 13px; }
+    .warn { background: #fff8e1; border: 1px solid #f0d98a; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+    .warn code, .help code { background: #f3ead0; padding: 0 4px; border-radius: 4px; }
+    .help { font-size: 14px; }
+    .help ol { padding-left: 20px; margin: 6px 0; }
+    .lock { background: #fff; border-radius: 10px; padding: 24px; text-align: center; box-shadow: 0 1px 3px #0002; margin-top: 30px; }
+    svg text { font: 11px system-ui, sans-serif; fill: #5b6b76; }
+    .legend { display: flex; gap: 14px; font-size: 13px; color: #5b6b76; margin-top: 4px; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+    a { color: #0d6b92; }
+    details summary { cursor: pointer; font-weight: 600; color: #0d4f6c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Estadísticas · The River Guide</h1>
+    <a href="/admin/">← Administración</a>
+    <select id="days" aria-label="Periodo">
+      <option value="7">Últimos 7 días</option>
+      <option value="30" selected>Últimos 30 días</option>
+      <option value="90">Últimos 90 días</option>
+      <option value="180">Últimos 180 días</option>
+    </select>
+    <button type="button" id="conn" class="off">○ Sin conectar</button>
+  </header>
+  <main>
+    <div id="lock" class="lock" hidden>
+      <p>Escribe la clave de administración (ADMIN_TOKEN) para ver las estadísticas.</p>
+      <button type="button" id="unlock" class="on">Escribir la clave</button>
+      <p id="err" class="muted"></p>
+    </div>
+    <div id="panel" hidden>
+      <div id="setup"></div>
+      <div class="kpis" id="kpis"></div>
+      <h2>Día a día</h2>
+      <div class="box"><div id="chart"></div>
+        <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div>
+      <h2>Tramos más vistos</h2>
+      <div class="box"><p class="muted">Fichas abiertas en el mapa y fichas completas (/rios/…). Cada navegador cuenta una vez por tramo y sesión.</p><div id="tramos"></div></div>
+      <div class="cols">
+        <div><h2>Páginas más vistas</h2><div class="box" id="pages"></div></div>
+        <div><h2>Procedencia</h2><div class="box" id="referers"></div></div>
+        <div><h2>Países</h2><div class="box" id="countries"></div></div>
+        <div><h2>Dispositivos y navegadores</h2><div class="box" id="devices"></div></div>
+      </div>
+      <h2>Búsquedas en Google</h2>
+      <div class="box help">Las palabras con las que llega la gente desde Google no las da Web Analytics: están en
+        <a href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Apackrafting.cat" target="_blank" rel="noopener">Search Console → Rendimiento</a>
+        (propiedad de dominio packrafting.cat; filtra por la página <code>kayak-whitewater-river-guide</code>).</div>
+      <h2>Cómo funciona</h2>
+      <div class="box help">
+        <details><summary>Qué se mide y cómo activarlo</summary>
+          <p><b>Visitas, páginas, países y procedencia</b> salen de <b>Cloudflare Web Analytics</b>: gratis, sin cookies y sin aviso de consentimiento. Para activarlo (una vez):</p>
+          <ol>
+            <li>Cloudflare → Workers &amp; Pages → proyecto de la River Guide → <b>Metrics</b> → <b>Web Analytics</b> → <i>Enable</i>. Empieza a medir con el siguiente despliegue.</li>
+            <li>Cloudflare → tu perfil → <b>API Tokens</b> → <i>Create Token</i> → <i>Custom token</i> con el permiso <code>Account · Account Analytics · Read</code> (solo esta cuenta).</li>
+            <li>En el proyecto de Pages → Settings → <b>Variables and Secrets</b> (Production): <code>CF_API_TOKEN</code> = el token (tipo <i>Secret</i>) y <code>CF_ACCOUNT_ID</code> = el id de la cuenta (sale en la URL del panel, <code>dash.cloudflare.com/&lt;id&gt;/…</code>). Opcional: <code>CF_WA_SITE_TAG</code> si hay varios sitios en Web Analytics.</li>
+            <li>Volver a desplegar (o esperar a la siguiente sincronización) y recargar esta página.</li>
+          </ol>
+          <p><b>Tramos más vistos</b> sale de un contador propio en la base de datos D1 (tabla <code>tramo_views</code>): solo guarda día, tramo, vía (mapa o ficha completa) y número de aperturas. Sin IP, sin cookies y sin identificador. Funciona sin configurar nada.</p>
+          <p>Web Analytics cuenta solo navegadores reales que ejecutan JavaScript y puede muestrear con mucho tráfico; las cifras son orientativas.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=1"></script>
+</body>
+</html>

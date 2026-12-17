@@ -46,6 +46,12 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Prueba**: [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml) con «Enviar un aviso de prueba».
 - **Configuración (una vez)**: en Cloudflare crea una base de datos D1 (p. ej. `river-guide-push`) y añádela al proyecto de Pages en *Settings → Bindings → D1 database* con el nombre `DB` (Production y Preview). Opcional: variable de repositorio `PUSH_BASE` con el dominio definitivo (por defecto `https://kayak-whitewater-river-guide.packrafting.cat`).
 
+## Estadísticas de visitas (/admin/estadisticas/)
+
+- **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, lo busca por el dominio).
+- **Contador propio de fichas** en la D1 (tabla `tramo_views`: día, tramo, vía y número): Web Analytics no ve qué tramo se abre en el mapa (`?t=…`), así que `public/js/hit.js` avisa a `POST /api/stats/hit` al abrir una ficha en el mapa o una ficha completa. Sin IP, cookies ni identificadores; una vez por tramo y sesión.
+- Las búsquedas de Google están en Search Console (propiedad de dominio packrafting.cat).
+
 ## Desarrollo local
 
 ```bash
