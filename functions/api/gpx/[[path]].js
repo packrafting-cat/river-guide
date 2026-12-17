@@ -5,6 +5,7 @@
  *   GET  /api/gpx                → { gpx: { <wikilocId>: { n, pts, km, updated } } }   (público)
  *   GET  /api/gpx/<id>.json      → { id, name, pts: [[lat, lon, ele|null], …] }       (público)
  *   GET  /api/gpx/<id>.gpx       → el track como archivo GPX                          (público)
+ *   GET  /api/gpx/<id>.kml       → el track como KML para Google Earth                (público)
  *   PUT  /api/gpx/<id>           → cuerpo: texto GPX                    (requiere ADMIN_TOKEN)
  *   DELETE /api/gpx/<id>         → borra                                (requiere ADMIN_TOKEN)
  */
@@ -66,6 +67,22 @@ ${seg}
 `;
 }
 
+/** El mismo track como KML (Google Earth): línea con altitud, embarque y desembarque. */
+function toKml(wid, name, pts) {
+  const n = xmlEsc(name || `Wikiloc ${wid}`);
+  const coords = pts.map(([la, lo, e]) => `${lo},${la},${e == null ? 0 : e}`).join(' ');
+  const [a, b] = [pts[0], pts[pts.length - 1]];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${n}</name>
+<description>The River Guide by Packrafting.cat · https://www.wikiloc.com/wikiloc/view.do?id=${wid}</description>
+<Style id="track"><LineStyle><color>ffd9a71e</color><width>4</width></LineStyle></Style>
+<Placemark><name>${n}</name><styleUrl>#track</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${coords}</coordinates></LineString></Placemark>
+<Placemark><name>Embarque</name><Point><coordinates>${a[1]},${a[0]},0</coordinates></Point></Placemark>
+<Placemark><name>Desembarque</name><Point><coordinates>${b[1]},${b[0]},0</coordinates></Point></Placemark>
+</Document></kml>
+`;
+}
+
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
@@ -79,13 +96,22 @@ export async function onRequest({ request, env, params }) {
     for (const r of results) gpx[r.wid] = { n: r.n, km: r.km, updated: r.updated };
     return json({ gpx });
   }
-  const [, wid, ext] = raw.match(/^(\d{3,12})(?:\.(json|gpx))?$/) || [];
+  const [, wid, ext] = raw.match(/^(\d{3,12})(?:\.(json|gpx|kml))?$/) || [];
   if (!wid) return json({ error: 'id de Wikiloc no válido' }, 400);
 
   if (m === 'GET') {
     const r = await db.prepare(`SELECT name, pts${ext === 'gpx' ? ', raw' : ''} FROM gpx WHERE wid = ?`).bind(wid).first();
     if (!r) return json({ error: 'no encontrado' }, 404);
     const pts = JSON.parse(r.pts);
+    if (ext === 'kml') {
+      return new Response(toKml(wid, r.name, pts), {
+        headers: {
+          'content-type': 'application/vnd.google-earth.kml+xml; charset=utf-8',
+          'content-disposition': `attachment; filename="wikiloc-${wid}.kml"`,
+          'cache-control': 'public, max-age=3600',
+        },
+      });
+    }
     if (ext === 'gpx') {
       return new Response(r.raw || toGpx(wid, r.name, pts), {
         headers: {
