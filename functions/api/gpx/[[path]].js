@@ -1,6 +1,6 @@
 /**
  * Tracks GPX de Wikiloc guardados en la propia River Guide (sustituye subir el GPX a Drive y
- * pegar el enlace en la hoja). Se guardan como puntos [lat, lon, ele] en D1.
+ * pegar el enlace en la hoja). Se guardan en D1 como puntos [lat, lon, ele] y, si cabe, el archivo original.
  *
  *   GET  /api/gpx                → { gpx: { <wikilocId>: { n, pts, km, updated } } }   (público)
  *   GET  /api/gpx/<id>.json      → { id, name, pts: [[lat, lon, ele|null], …] }       (público)
@@ -15,7 +15,10 @@ const MAX_PTS = 20000;
 
 async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS gpx (wid TEXT PRIMARY KEY, name TEXT, pts TEXT, n INTEGER, km REAL, updated TEXT)').run();
+  // Archivo original tal cual (para la descarga y la copia en Drive), si cabe en una fila de D1.
+  try { await db.prepare('ALTER TABLE gpx ADD COLUMN raw TEXT').run(); } catch { /* ya existe */ }
 }
+const RAW_MAX = 1.5e6;
 
 function authorized(request, env) {
   const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -80,11 +83,11 @@ export async function onRequest({ request, env, params }) {
   if (!wid) return json({ error: 'id de Wikiloc no válido' }, 400);
 
   if (m === 'GET') {
-    const r = await db.prepare('SELECT name, pts FROM gpx WHERE wid = ?').bind(wid).first();
+    const r = await db.prepare(`SELECT name, pts${ext === 'gpx' ? ', raw' : ''} FROM gpx WHERE wid = ?`).bind(wid).first();
     if (!r) return json({ error: 'no encontrado' }, 404);
     const pts = JSON.parse(r.pts);
     if (ext === 'gpx') {
-      return new Response(toGpx(wid, r.name, pts), {
+      return new Response(r.raw || toGpx(wid, r.name, pts), {
         headers: {
           'content-type': 'application/gpx+xml; charset=utf-8',
           'content-disposition': `attachment; filename="wikiloc-${wid}.gpx"`,
@@ -107,8 +110,8 @@ export async function onRequest({ request, env, params }) {
     let km = 0;
     for (let i = 1; i < pts.length; i++) km += dist(pts[i - 1], pts[i]);
     if (pts.length > MAX_PTS) { const step = pts.length / MAX_PTS; pts = Array.from({ length: MAX_PTS }, (_, i) => pts[Math.floor(i * step)]).concat([pts[pts.length - 1]]); }
-    await db.prepare('INSERT INTO gpx (wid, name, pts, n, km, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(wid) DO UPDATE SET name = excluded.name, pts = excluded.pts, n = excluded.n, km = excluded.km, updated = excluded.updated')
-      .bind(wid, name, JSON.stringify(pts), pts.length, +km.toFixed(2), new Date().toISOString()).run();
+    await db.prepare('INSERT INTO gpx (wid, name, pts, n, km, updated, raw) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(wid) DO UPDATE SET name = excluded.name, pts = excluded.pts, n = excluded.n, km = excluded.km, updated = excluded.updated, raw = excluded.raw')
+      .bind(wid, name, JSON.stringify(pts), pts.length, +km.toFixed(2), new Date().toISOString(), text.length <= RAW_MAX ? text : null).run();
     return json({ ok: true, id: wid, n: pts.length, km: +km.toFixed(2), name });
   }
   if (m === 'DELETE') {
