@@ -2,7 +2,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);

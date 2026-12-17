@@ -44,7 +44,7 @@ async function template(publicDir, which) {
     .replace(' aria-current="page"', '')
     .replace(`href="/${which}/"`, `href="/${which}/" aria-current="page"`);
   const foot = html.slice(html.indexOf('<footer'));
-  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js"></script>') };
+  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=3"></script>') };
 }
 
 function meta(head, { title, desc, url }) {
@@ -273,7 +273,7 @@ function expeditionsPage(list, t, site) {
     ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
   </main>
 
-  ` + t.foot.replace('<script type="module" src="/js/indice.js"></script>', '');
+  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '');
 }
 
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {

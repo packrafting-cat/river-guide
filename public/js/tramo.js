@@ -2,7 +2,7 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=3';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
