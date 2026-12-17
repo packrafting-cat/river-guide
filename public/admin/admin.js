@@ -14,6 +14,7 @@ const SECTIONS = [
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
+    { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores' },
     { href: '/admin/estadisticas/', t: 'Estadísticas de visitas', d: 'Visitas, páginas y tramos más vistos, países y procedencia', k: 'stats' },
   ]],
   ['Páginas públicas para revisar', [
@@ -74,6 +75,7 @@ async function load() {
     const pend = Array.isArray(fotos) ? fotos.filter((f) => !picks.picks[f.id || `fila-${f.row}`]).length : null;
     stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}` };
   }
+  if (aud?.gauges) stats.medidores = { n: aud.gauges.missing, sub: `${aud.gauges.withGauge} con medidor · ${aud.gauges.missing} sin medidor · ${(aud.gauges.generic?.length || 0) + (aud.gauges.unknown?.length || 0)} sin estación concreta` };
   if (aud) stats.trazados = { n: aud.counts.missing, sub: `${aud.counts.track} con trazado (${aud.counts.gps} GPS) · ${aud.counts.missing} sin trazado · ${aud.counts.issues} no cuadran` };
   if (st) {
     const v = st.web?.totals?.visits;

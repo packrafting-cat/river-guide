@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Medidores · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    header a { color: #cfe6f1; font-size: 14px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 14px 20px 40px; }
+    h2 { font-size: 16px; margin: 24px 0 8px; color: #0d4f6c; }
+    .box { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; overflow-x: auto; }
+    .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .kpi { background: #fff; border-radius: 10px; padding: 10px 14px; box-shadow: 0 1px 3px #0002; }
+    .kpi b { display: block; font-size: 26px; } .kpi small { color: #5b6b76; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; color: #5b6b76; font-size: 12.5px; font-weight: 600; border-bottom: 1px solid #e3ebef; padding: 4px 6px; }
+    td { padding: 4px 6px; border-bottom: 1px solid #f0f3f5; vertical-align: top; }
+    .n { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: #5b6b76; font-size: 13px; }
+    .tag { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: #e3ebef; white-space: nowrap; }
+    .alta { background: #d6f0e0; } .media { background: #fff3d6; } .baja { background: #f6dcd8; }
+    .help { font-size: 14px; }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 3px 9px; cursor: pointer; background: #e3ebef; font-size: 13px; }
+    a { color: #0d6b92; }
+    input[type=search] { font: inherit; padding: 5px 9px; border: 1px solid #cfd9df; border-radius: 6px; width: 260px; }
+  </style>
+</head>
+<body>
+  <header><h1>Medidores de caudal · The River Guide</h1><a href="/admin/">← Administración</a></header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <p class="box help">De cada enlace de la columna <b>medidorUrl</b> la sincronización saca la fuente y el código de la estación. Con estación concreta y fuente con API, el tramo podrá mostrar el <b>caudal en tiempo real</b> (tarea 72). Para Francia, se propone la estación oficial más probable (Hub'Eau): para aceptarla, copia su enlace en <b>medidorUrl</b> de la fila del tramo.</p>
+    <h2>Estaciones propuestas (Francia, Hub'Eau)</h2><div class="box" id="suggest"></div>
+    <h2>Por fuente</h2><div class="box" id="sources"></div>
+    <h2>Enlaces sin estación concreta</h2><div class="box"><p class="muted">Apuntan a un mapa o a una portada: hay que cambiarlos por el enlace de la estación concreta.</p><div id="generic"></div></div>
+    <h2>Tramos verificados de río sin medidor</h2><div class="box"><input type="search" id="q" placeholder="Filtrar por río o país…"><div id="missing"></div></div>
+  </main>
+  <script type="module" src="/admin/medidores/medidores.js?v=1"></script>
+</body>
+</html>

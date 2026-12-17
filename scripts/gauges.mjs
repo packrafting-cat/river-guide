@@ -26,6 +26,16 @@ const SOURCES = [
   ['riverapp', 'RiverApp', false, /riverapp\.net/, /station\/([0-9a-f]{24})/i],
   ['rivermap', 'Rivermap', false, /rivermap\.(org|ch)/, /uuid=([0-9a-f-]{36})/i],
   ['riverlevels-uk', 'riverlevels.uk', false, /riverlevels\.uk/, /riverlevels\.uk\/([a-z0-9-]+)/i],
+  // Fuentes que aparecen en la hoja (17/12). Algunas solo dan un mapa o una portada: sin código de estación.
+  ['saih-tajo', 'SAIH Tajo', false, /saihtajo\.chtajo\.es/, /estacion:([A-Z]{2}\d{2,3})/i],
+  ['saih-cantabrico', 'SAIH Cantábrico', false, /saichcantabrico\.es/, /estacion[=:/]([A-Z0-9]+)/i],
+  ['aca', 'ACA (Catalunya)', false, /aca\.gencat\.cat/, /(?:estacio|station|sensor)[=:/]([A-Z0-9]+)/i],
+  ['embalses', 'embalses.net (embalse)', false, /embalses\.net/, /pantano-(\d+)/i],
+  ['queyraft', 'Queyraft (nivel del Guil)', false, /queyraft\.com/, /water-levels-on-the-(guil)/i],
+  ['4-paddlers', '4-paddlers', false, /4-paddlers\.com/, /pegel\/online\/([a-z0-9-]+)/i],
+  ['jadran-ba', 'AVP Jadransko more (Bosnia)', false, /jadran\.ba/, /vodomjerne_stanice\/\d+\/([A-Za-z-]+)/],
+  ['voda-ba', 'Vodostaji (Bosnia)', false, /vodostaji\.voda\.ba/, /stanica[=/](\d+)/i],
+  ['adafruit', 'Adafruit IO (medidor particular)', false, /io\.adafruit\.com/, /dashboards\/([a-z0-9-]+)/i],
 ];
 
 export function gaugeStation(url) {
