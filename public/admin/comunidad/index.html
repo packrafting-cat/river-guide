@@ -26,6 +26,11 @@
     .empty { color: #5b6b76; font-style: italic; }
     .stars { color: #e7a400; }
     a { color: #0d6b92; }
+    .toggle { display: inline-flex; gap: 6px; align-items: center; margin: 12px 0 4px; font-size: 14px; cursor: pointer; }
+    .goto { display: inline-block; margin-left: auto; font-size: 13px; font-weight: 600; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+    .tag { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: #e3ebef; }
+    .tag.okk { background: #d6f0e0; } .tag.rej { background: #f6dcd8; }
     .help { background: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
   </style>
 </head>
@@ -35,10 +40,13 @@
     <button type="button" id="conn" class="off">○ Sin conectar</button></header>
   <main>
     <div class="stats"><div><b id="tR">–</b>valoraciones</div><div><b id="tC">–</b>comentarios publicados</div><div><b id="tV">–</b>votos a artículos</div></div>
+    <p class="help">Cuando alguien valora un tramo, sus <b>estrellas</b> cuentan en la media al momento. Si además escribe un <b>comentario</b>, el texto no aparece en la ficha del tramo hasta que lo apruebas aquí con «Publicar». «Descartar» lo deja oculto para siempre (las estrellas siguen contando).</p>
     <h2>Comentarios pendientes de revisar</h2><div id="comments"></div>
+    <label class="toggle"><input type="checkbox" id="showAll"> Ver también los comentarios ya publicados y descartados</label>
+    <div id="reviewed" hidden></div>
     <h2>Correcciones propuestas</h2><div id="corrections"></div>
     <h2>Correcciones cerradas (últimas 30)</h2><div id="closed"></div>
-    <p class="help">Los comentarios no se publican hasta que pulsas «Publicar»; las estrellas cuentan desde el primer momento. Las correcciones no cambian nada solas: corrige la hoja y márcala como hecha. El email (si lo dejaron) solo se ve aquí.</p>
+    <p class="help">Las correcciones no cambian nada por sí solas: corrige la hoja de rutas y márcala aquí como «Hecha». El email (si lo dejaron) solo lo ves tú.</p>
   </main>
   <script type="module" src="/admin/comunidad/comunidad-admin.js"></script>
 </body>

@@ -155,8 +155,11 @@ async function admin(request, db, route) {
     const c = await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' ORDER BY date").all();
     const k = await db.prepare("SELECT id, sid, text, email, status, created AS date FROM corrections WHERE status = 'open' ORDER BY id").all();
     const recent = await db.prepare("SELECT id, sid, text, email, status, created AS date FROM corrections WHERE status <> 'open' ORDER BY id DESC LIMIT 30").all();
+    const done = u.searchParams.get('all') === '1'
+      ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
+      : [];
     const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, corrections: k.results, closed: recent.results, totals });
+    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();

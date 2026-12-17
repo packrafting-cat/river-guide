@@ -9,7 +9,8 @@ const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) 
 const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
-const tramo = (sid) => { const s = names.get(sid); return `<a href="${s?.page || `/?t=${encodeURIComponent(sid)}`}" target="_blank">${esc(s ? `${s.r} · ${s.s}` : sid)}</a>`; };
+const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
+const goto = (sid) => `<a class="goto" href="/?t=${encodeURIComponent(sid)}" target="_blank" rel="noopener">Abrir el tramo ↗</a>`;
 
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
 $('#conn').addEventListener('click', async () => {
@@ -26,18 +27,23 @@ async function setStatus(kind, id, status) {
 window.rgSet = setStatus;
 
 async function load() {
-  const r = await api('admin').catch(() => null);
+  const all = $('#showAll').checked;
+  const r = await api(all ? 'admin?all=1' : 'admin').catch(() => null);
   if (!r || !r.ok) { setConn(false); return; }
   setConn(true);
   const d = await r.json();
   $('#tR').textContent = d.totals.ratings; $('#tC').textContent = d.totals.comments; $('#tV').textContent = d.totals.votes;
-  $('#comments').innerHTML = d.comments.length ? d.comments.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')}</div><p>${esc(c.text)}</p>
+  $('#comments').innerHTML = d.comments.length ? d.comments.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')}${goto(c.sid)}</div><p>${esc(c.text)}</p>
     <div class="acts"><button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button><button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Descartar</button></div></div>`).join('') : '<p class="empty">No hay comentarios pendientes.</p>';
-  $('#corrections').innerHTML = d.corrections.length ? d.corrections.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}</div><p>${esc(c.text)}</p>
+  $('#reviewed').hidden = !all;
+  $('#reviewed').innerHTML = !all ? '' : d.reviewed.length ? d.reviewed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')} <span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>${goto(c.sid)}</div><p>${esc(c.text)}</p>
+    <div class="acts">${c.status === 'ok' ? `<button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Retirar</button>` : `<button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button>`}</div></div>`).join('') : '<p class="empty">Todavía no hay comentarios revisados.</p>';
+  $('#corrections').innerHTML = d.corrections.length ? d.corrections.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${goto(c.sid)}</div><p>${esc(c.text)}</p>
     <div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join('') : '<p class="empty">No hay correcciones abiertas.</p>';
-  $('#closed').innerHTML = d.closed.length ? d.closed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${c.status === 'done' ? '✓ hecha' : '✗ descartada'}</div><p>${esc(c.text)}</p><div class="acts"><button onclick="rgSet('correction', ${c.id}, 'open')">Reabrir</button></div></div>`).join('') : '<p class="empty">Ninguna todavía.</p>';
+  $('#closed').innerHTML = d.closed.length ? d.closed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${c.status === 'done' ? '✓ hecha' : '✗ descartada'}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button onclick="rgSet('correction', ${c.id}, 'open')">Reabrir</button></div></div>`).join('') : '<p class="empty">Ninguna todavía.</p>';
 }
 
+$('#showAll').addEventListener('change', load);
 $('#dev').addEventListener('click', async () => {
   try {
     let st = await pushState();
