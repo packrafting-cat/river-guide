@@ -50,6 +50,14 @@ $('#next').addEventListener('click', () => {
   $('#nextInfo').textContent = `Abierta: ${x.n}`;
   render();
 });
+// Atajo: la barra espaciadora equivale a «Abrir siguiente en Wikiloc» (salvo escribiendo en un campo).
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' && e.key !== ' ') return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault();
+  $('#next').click();
+});
 
 /** Id de Wikiloc dentro del GPX (enlaces de la ruta) o en el nombre del archivo. */
 function wikilocIdOf(text, filename) {
