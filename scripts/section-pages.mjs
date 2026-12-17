@@ -78,7 +78,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta property="og:type" content=")[^"]*/, '$1article')
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
-    .replace('<link rel="stylesheet" href="/css/guia.css?v=2">', `<link rel="stylesheet" href="/css/guia.css?v=2">
+    .replace('<link rel="stylesheet" href="/css/guia.css?v=3">', `<link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -277,7 +277,7 @@ function riverPage(name, list, t, site) {
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
   }) + `
   <main class="tramo">
-    <section class="hero-guide hero-index"><div class="wrap">
+    <section class="hero-guide hero-index${img && /^https:\/\/lh3\./.test(img.image) ? ' hero-pic' : ''}"${img && /^https:\/\/lh3\./.test(img.image) ? ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` : ''}><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>${esc(label)}</h1>
       <p class="lead">${esc(countries.join(' · '))} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}</p>

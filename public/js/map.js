@@ -134,7 +134,7 @@ let all = [];
 async function openTramo(id) {
   if (SET.click === 'page') {
     const d = await loadSection(id).catch(() => null);
-    if (d?.page) { location.href = d.page; return; }
+    if (d?.page) { location.href = window.rgPath ? window.rgPath(d.page) : d.page; return; }
   }
   select(id, { fly: false });
 }

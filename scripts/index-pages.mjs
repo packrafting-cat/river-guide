@@ -276,13 +276,14 @@ function expeditionsPage(list, t, site) {
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '');
 }
 
-function shellPage(t, site, { path: p, title, desc, h1, lead, body, script }) {
+function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>${esc(h1)}</h1>
       <p class="lead">${lead}</p>
+      ${tabs ? `<nav class="me-tabs" aria-label="Mi River Guide y Ajustes"><a href="/mi/"${tabs === 'mi' ? ' aria-current="page"' : ''}>👤 Mi River Guide</a><a href="/ajustes/"${tabs === 'ajustes' ? ' aria-current="page"' : ''}>⚙️ Ajustes</a></nav>` : ''}
     </div>
   </section>
   <main class="wrap idx">${body}</main>
@@ -303,26 +304,32 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     if (s.country && !r.places.includes(s.country)) r.places.push(s.country);
   }
   const rivers = [...byRiver.values()];
+  // Fotos para la cabecera de cada índice: las de los tramos mejor valorados (una distinta por página).
+  const pics = list.filter((x) => /^https:\/\/lh3\./.test(x.image || '') && !/=s0|placeholder/.test(x.image))
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.ratingScenery || 0) - (a.ratingScenery || 0) || coll.compare(a.id, b.id))
+    .map((x) => x.image.replace(/=[^=/]*$/, '') + '=w1400-h900-c');
+  const pic = (i) => pics.length ? pics[i % pics.length] : '';
+  const withPic = (html, img) => (img ? html.replace('<section class="hero-guide hero-index">', `<section class="hero-guide hero-index hero-pic" style="--hero-img:url('${img}')">`) : html);
   const [tr, ts] = [await template(publicDir, 'rios'), await template(publicDir, 'tramos')];
   let n = 0;
-  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), riversPage(rivers, list.length, tr, site))) n++;
-  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), sectionsPage(list, rivers, ts, site))) n++;
-  if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), calendarPage(await template(publicDir, 'calendario'), site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site), pic(1)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   const tAj = await template(publicDir, 'ajustes');
-  if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), shellPage(tAj, site, {
+  if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
-    h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales. <a href="/mi/">Ver Mi River Guide →</a>',
+    h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales.', tabs: 'ajustes',
     body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=2',
-  }))) n++;
+  }), pic(4)))) n++;
   const tMi = await template(publicDir, 'mi');
-  if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), shellPage(tMi, site, {
+  if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
-    h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador. <a href="/ajustes/">Ajustes →</a>',
+    h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
     body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=1',
-  }))) n++;
+  }), pic(5)))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
-  if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), expeditionsPage(exps, await template(publicDir, 'expediciones'), site))) n++;
-  if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site))) n++;
+  if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), withPic(expeditionsPage(exps, await template(publicDir, 'expediciones'), site), exps.find((e) => e.status === 'futura' && e.image)?.image || pic(6)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), withPic(draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site), pic(7)))) n++;
   return n;
 }

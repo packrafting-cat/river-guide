@@ -178,3 +178,25 @@ a.cal-item:hover b { text-decoration: underline; }
 
 .cal-item .th { width: 56px; height: 42px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); display: block; }
 .sections li a.card .tags .hz { font-size: 13px; line-height: 1; cursor: help; }
+
+/* Cabeceras de los índices (ríos, tramos, calendario, expediciones…): la misma idea que la portada,
+   con la foto de cada página (--hero-img) a la derecha y fundida; nunca bajo el texto. */
+.hero-pic { position: relative; overflow: hidden; }
+.hero-pic > .wrap { position: relative; z-index: 1; }
+.hero-pic::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 42%;
+  background: var(--hero-img) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 70%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 70%);
+  pointer-events: none;
+}
+.hero-pic .lead { max-width: 600px; }
+.hero-pic h1 { max-width: 640px; }
+@media (max-width: 1300px) { .hero-pic::after { width: 30%; } .hero-pic .lead, .hero-pic h1 { max-width: 560px; } }
+@media (max-width: 1000px) { .hero-pic::after { display: none; } }
+
+/* Conmutador Mi River Guide / Ajustes */
+.me-tabs { display: inline-flex; gap: 4px; margin-top: 22px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); }
+.me-tabs a { color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 20px; border-radius: 999px; transition: background .15s; }
+.me-tabs a:hover { background: rgba(255,255,255,.15); }
+.me-tabs a[aria-current] { background: #fff; color: var(--deep); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
