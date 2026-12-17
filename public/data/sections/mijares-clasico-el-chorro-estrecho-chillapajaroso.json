@@ -251,8 +251,12 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-tramo-clasico-el-chorro-al-estrecho-de-chillapajaros-180611495",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 3.75,
+    "matched": true
+  },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaroso/"
 }

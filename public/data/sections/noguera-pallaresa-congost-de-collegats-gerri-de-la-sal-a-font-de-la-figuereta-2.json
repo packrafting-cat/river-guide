@@ -76,8 +76,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
-    "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA"
+    "photos": "https://photos.app.goo.gl/NhofkqyFkaVo5cXFA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.91,
+    "matched": true
+  },
   "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2/"
 }

@@ -72,10 +72,11 @@
     "blog": "https://blog.packrafting.cat/packraft-en-oulanka-national-park-finlandia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/integral-packrafting-expedition-oulanka-nnal-park-rio-koutajoki-savinajoki-oulankajoki-kitkajoki-y-179169798",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
-    "photos": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
+    "photos": "https://photos.app.goo.gl/weRGex28nkAWPi2e8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179169798.gpx"
   },
   "track": {
-    "km": 1.15,
+    "km": 239.26,
     "matched": true
   },
   "page": "/rios/oulankajoki/oulanka-integral/"

@@ -145,8 +145,12 @@
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
     "photos": "https://photos.app.goo.gl/ha5e27tKXCJg5oxX9",
-    "photos2": "https://photos.app.goo.gl/KfarkHZSuiGG6Lss8"
+    "photos2": "https://photos.app.goo.gl/KfarkHZSuiGG6Lss8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/146116606.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 36.95,
+    "matched": true
+  },
   "page": "/rios/noguera-pallaresa/llavorsi-collegats/"
 }

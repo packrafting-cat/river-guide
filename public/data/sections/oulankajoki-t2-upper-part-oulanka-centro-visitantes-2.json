@@ -77,8 +77,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "video": "https://hutkai.kuvat.fi/blog/109/the-river-oulankajoki-upper-part/",
     "photos": "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9",
-    "photos2": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
+    "photos2": "https://photos.app.goo.gl/weRGex28nkAWPi2e8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179143621.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 22.33,
+    "matched": true
+  },
   "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes-2/"
 }

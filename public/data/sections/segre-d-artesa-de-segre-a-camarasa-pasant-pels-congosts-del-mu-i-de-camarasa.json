@@ -110,8 +110,12 @@
   "links": {
     "wikiloc": "https://loc.wiki/t/213470398?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/213470398.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 18.76,
+    "matched": true
+  },
   "page": "/rios/segre/d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa/"
 }

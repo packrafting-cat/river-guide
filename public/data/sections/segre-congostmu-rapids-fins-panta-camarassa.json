@@ -93,8 +93,12 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-congost-mu-font-de-lespadella-pont-penjant-de-camarasa-i-pont-del-pastor-des-de-alos-de-178017636",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
-    "photos": "https://photos.app.goo.gl/3pYGZLs1X7bD6KjG9"
+    "photos": "https://photos.app.goo.gl/3pYGZLs1X7bD6KjG9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178017636.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 23.86,
+    "matched": true
+  },
   "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/"
 }

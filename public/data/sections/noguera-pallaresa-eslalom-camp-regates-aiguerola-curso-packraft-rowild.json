@@ -262,8 +262,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
-    "photos": "https://photos.app.goo.gl/M8t8MkWKPDZqf9wR9"
+    "photos": "https://photos.app.goo.gl/M8t8MkWKPDZqf9wR9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.84,
+    "matched": true
+  },
   "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
 }

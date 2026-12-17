@@ -89,8 +89,12 @@
     "wikiloc": "https://loc.wiki/t/230166013?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sava_Bohinjka",
-    "photos": "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
+    "photos": "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230166013.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 18.74,
+    "matched": true
+  },
   "page": "/rios/sava-bohinjka/lago-bohinj-a-presa/"
 }

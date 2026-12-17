@@ -88,8 +88,12 @@
     "rivermap": "https://www.google.com/maps/d/u/0/edit?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU&usp=sharing",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "photos": "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
-    "photos2": "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
+    "photos2": "https://photos.app.goo.gl/B41638QWHxxCwJKx6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 3.75,
+    "matched": true
+  },
   "page": "/rios/mijares/packraft-en-el-rio-mijares-tramo-clasico-2/"
 }

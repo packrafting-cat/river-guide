@@ -58,8 +58,12 @@
     "blog": "https://blog.packrafting.cat/san-juan-river",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-san-juan-river-244592289",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1hMEiR0zAhsx85fSeWtRydlcZmdk0kYc",
-    "video": "https://youtu.be/ynXx30TBakw?si=VUiIsOHH_nl2UcS5"
+    "video": "https://youtu.be/ynXx30TBakw?si=VUiIsOHH_nl2UcS5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244592289.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 285.87,
+    "matched": true
+  },
   "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/"
 }

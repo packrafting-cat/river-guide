@@ -79,6 +79,9 @@
     "kayakingSpainPdf": "https://www.kayakingspain.com/noticias/rio-veral-foz-verde",
     "photos": "https://photos.app.goo.gl/PDaEK1xRkicND4c19"
   },
-  "track": null,
+  "track": {
+    "km": 26.02,
+    "matched": true
+  },
   "page": "/rios/veral/3er-puente-des-de-anso-a-aforo-foz-bienes/"
 }

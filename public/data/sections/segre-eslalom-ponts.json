@@ -55,8 +55,12 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-campo-de-regatas-aiguerola-sort-178705392",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
-    "photos": "https://photos.app.goo.gl/LkWHPeDhoMsHChHY6"
+    "photos": "https://photos.app.goo.gl/LkWHPeDhoMsHChHY6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178705392.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.84,
+    "matched": true
+  },
   "page": "/rios/segre/eslalom-ponts/"
 }

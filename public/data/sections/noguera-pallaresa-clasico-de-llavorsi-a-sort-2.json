@@ -81,8 +81,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
-    "photos": "https://photos.app.goo.gl/LpXEnt56dZMXTZoK6"
+    "photos": "https://photos.app.goo.gl/LpXEnt56dZMXTZoK6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/146116606.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 36.95,
+    "matched": true
+  },
   "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-2/"
 }

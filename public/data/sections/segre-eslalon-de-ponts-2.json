@@ -96,8 +96,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "photos": "https://photos.app.goo.gl/G3iW7w6Jsyu6zQRZA",
-    "photos2": "https://photos.app.goo.gl/LkWHPeDhoMsHChHY6"
+    "photos2": "https://photos.app.goo.gl/LkWHPeDhoMsHChHY6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178709145.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.74,
+    "matched": true
+  },
   "page": "/rios/segre/eslalon-de-ponts-2/"
 }

@@ -65,8 +65,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-tacen-whitewater-course-rio-sava-eslovenia",
     "wikiloc": "https://loc.wiki/t/230215652?wa=sc",
     "rivermap": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6",
-    "photos": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
+    "photos": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230215652.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 0.29,
+    "matched": true
+  },
   "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/"
 }

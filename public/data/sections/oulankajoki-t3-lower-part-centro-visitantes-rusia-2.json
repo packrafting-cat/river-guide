@@ -93,8 +93,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "video": "https://hutkai.kuvat.fi/blog/110/the-river-oulankajoki-lower-part/",
     "photos": "https://photos.app.goo.gl/j8sY88ujdAfZVTEL8",
-    "photos2": "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA"
+    "photos2": "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179147140.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 25.47,
+    "matched": true
+  },
   "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia-2/"
 }
