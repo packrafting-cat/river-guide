@@ -34,6 +34,8 @@ a { color: var(--accent-ink); }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
 
 /* ---------- avisos ---------- */
+.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #2b2200 !important; background: #ffdd00; border: 1px solid #e6c500; border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.nav-coffee:hover { background: #ffe633; }
 .nav-bell { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-left: 4px; }
 .nav-bell svg { width: 16px; height: 16px; fill: currentColor; }
 .nav-bell:hover { color: #fff; background: rgba(255,255,255,.1); }
