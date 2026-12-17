@@ -11,6 +11,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { buildIndexPages } from './index-pages.mjs';
 import { buildSectionPages, riverSlug } from './section-pages.mjs';
 
@@ -112,6 +113,63 @@ ${items.map((s) => `  <entry>
 `;
 }
 
+/** Idiomas de la web: el castellano va sin prefijo (igual que public/js/i18n-core.js). */
+const SITEMAP_LANGS = ['es', 'en', 'ca', 'fr', 'it'];
+
+/**
+ * Fecha de última modificación de cada tramo para el sitemap: cambia cuando cambia el contenido
+ * publicado de la ficha (huella en data-cache/lastmod.json). La primera vez se usa la fecha en que
+ * apareció el tramo (seen.json).
+ */
+async function updateLastmod(sections, cacheFile, seen) {
+  let prev = {};
+  try { prev = JSON.parse(await readFile(cacheFile, 'utf8')); } catch { /* primera vez */ }
+  const now = new Date().toISOString();
+  const out = {};
+  for (const s of [...sections].sort((a, b) => a.id.localeCompare(b.id))) {
+    const h = createHash('sha1').update(JSON.stringify(s)).digest('hex').slice(0, 16);
+    const p = prev[s.id];
+    out[s.id] = p && p.h === h ? p : { h, t: p ? now : (seen[s.id] || now) };
+  }
+  await mkdir(path.dirname(cacheFile), { recursive: true });
+  await writeIfChanged(cacheFile, JSON.stringify(out, null, 1) + '\n');
+  return Object.fromEntries(Object.entries(out).map(([id, v]) => [id, v.t]));
+}
+
+/**
+ * sitemap.xml con cada página en los cinco idiomas: una <url> por idioma y, en cada una, los
+ * enlaces hreflang a todas las versiones (lo que recomienda Google para webs multiidioma).
+ */
+function sitemap(sections, site, lastmod) {
+  const verified = sections.filter((s) => s.verified);
+  const day = (t) => (t ? t.slice(0, 10) : '');
+  const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
+  const all = newest(verified);
+  const pages = [
+    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/expediciones/', '/borradores/', '/fuentes/'].map((p) => ({ p, t: all })),
+  ];
+  const byRiver = new Map();
+  for (const s of verified) {
+    const p = `/rios/${riverSlug(s)}/`;
+    if (!byRiver.has(p)) byRiver.set(p, []);
+    byRiver.get(p).push(s);
+  }
+  for (const [p, list] of byRiver) pages.push({ p, t: newest(list) });
+  for (const s of verified) pages.push({ p: s.page, t: lastmod[s.id] });
+
+  const loc = (lang, p) => `${site}${lang === 'es' ? '' : `/${lang}`}${p}`;
+  const entry = ({ p, t }) => {
+    const alts = SITEMAP_LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(loc(l, p))}"/>`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(loc('es', p))}"/>`).join('\n');
+    return SITEMAP_LANGS.map((l) => `  <url>\n    <loc>${esc(loc(l, p))}</loc>${t ? `\n    <lastmod>${day(t)}</lastmod>` : ''}\n${alts}\n  </url>`).join('\n');
+  };
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages.map(entry).join('\n')}
+</urlset>
+`;
+}
+
 export async function buildSitePages(sections, { publicDir, cacheDir, site, baseline }) {
   const { seen, fresh } = await updateSeen(sections, path.join(cacheDir, 'seen.json'), baseline);
   const tDir = path.join(publicDir, 't');
@@ -122,8 +180,8 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
   await buildIndexPages(sections, { publicDir, site, writeIfChanged });
   await buildSectionPages(sections, { publicDir, site, writeIfChanged });
-  const urls = [`${site}/`, `${site}/guia/`, `${site}/rios/`, `${site}/tramos/`, `${site}/calendario/`, `${site}/expediciones/`, `${site}/borradores/`, `${site}/fuentes/`, ...[...new Set(sections.filter((s) => s.verified).map((s) => `${site}/rios/${riverSlug(s)}/`))], ...sections.filter((s) => s.verified).map((s) => `${site}${s.page}`)];
-  await writeIfChanged(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+  const lastmod = await updateLastmod(sections, path.join(cacheDir, 'lastmod.json'), seen);
+  await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemap(sections, site, lastmod));
   return { written, fresh };
 }
 
