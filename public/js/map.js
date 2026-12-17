@@ -309,6 +309,8 @@ function bindSearch() {
 /** Fotos del tramo para el visor. Hoy solo la destacada; preparado para d.gallery = [{src, alt, caption}]. */
 const galleryItems = tramoPhotos;
 
+const SRC_ICON = {"rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "myMaps": "google-my-maps", "video": "youtube"};
+const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
   ['wikiloc', 'Track en Wikiloc'],
@@ -388,7 +390,7 @@ function detailHtml(d) {
   const links = LINKS.filter(([k]) => d.links?.[k]).map(([k, label, cls]) =>
     k === 'blog' && draft
       ? `<a class="btn draft" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
-      : `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+      : `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `

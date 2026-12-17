@@ -32,6 +32,8 @@ const thumbSrc = (s) => (s.image && !PLACEHOLDER_IMG.test(s.image)
 const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER_IMG.test(s.image) ? '' : ' th-logo'}" src="${esc(thumbSrc(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
 const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
+const SRC_ICON = {"rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "myMaps": "google-my-maps", "video": "youtube"};
+const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
   ['wikiloc', 'Track en Wikiloc'],
@@ -138,7 +140,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const links = LINKS.filter(([k]) => s.links?.[k]).map(([k, label, cls]) =>
     k === 'blog' && draft
       ? `<a class="btn draft" href="${esc(s.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
-      : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+      : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, station: f.station || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,

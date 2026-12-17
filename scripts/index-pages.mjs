@@ -6,6 +6,7 @@
  * La cabecera y el pie se copian de public/guia/index.html para no duplicar plantilla.
  */
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
 
@@ -310,7 +311,7 @@ function sourcesPage(list, t, site) {
   const groupOf = (x) => (SOURCE_GROUPS.find(([, , re]) => re.test(x.type)) || SOURCE_GROUPS[0])[0];
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const card = (x) => {
-    const icon = x.logo || (x.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(x.web))}&sz=64` : '');
+    const icon = x.logo || (existsSync(path.join(publicDirG, 'img', 'fuentes', `${x.id}.png`)) ? `/img/fuentes/${x.id}.png` : x.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(x.web))}&sz=64` : '');
     const chips = [
       x.type && `<span class="src-chip">${esc(x.type)}</span>`,
       x.coverage && `<span class="src-chip">🌍 ${esc(x.coverage)}</span>`,
@@ -363,7 +364,9 @@ function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, `<script type="module" src="${script}"></script>`);
 }
 
+let publicDirG = 'public';
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
+  publicDirG = publicDir;
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
   const byRiver = new Map();

@@ -384,3 +384,6 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .src-chip.flow { background: #e2f1fb; color: #1d6fa5; }
 .src-foot { margin-top: auto !important; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
 .split-land { color: #5b6b76; white-space: nowrap; } .split { cursor: help; }
+
+/* Logos de las fuentes en los botones de enlace (tarea 24) */
+.btn .src-ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }

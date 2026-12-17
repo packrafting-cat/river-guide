@@ -21,7 +21,7 @@ function parseList(html) {
   for (const m of html.matchAll(/href="(?:https?:\/\/(?:www\.)?riverapp\.net)?\/en\/river\/([0-9a-f]{24})"[^>]*>([\s\S]*?)<\/a>/gi)) {
     if (seen.has(m[1])) continue;
     seen.add(m[1]);
-    const t = text(m[2]).replace(/\s*Flag of [a-z]{2}\s*/i, ' ').trim();
+    const t = text(m[2]).replace(/\s*Flag of [a-z]{2}\s*/ig, ' ').replace(/\s+/g, ' ').trim();
     const g = t.match(/(\d+)\s+Gauges?/i);
     out.push({ id: m[1], name: t.replace(/\s*\d+\s+Gauges?.*$/i, '').trim(), gauges: g ? Number(g[1]) : null });
   }
@@ -61,8 +61,11 @@ export async function auditRiverApp(sections, log = console.log) {
       }
       if (r) matches.push({ cc, river: o.river, ids: o.ids, name: r.name, url: `${BASE}/en/river/${r.id}`, gauges: r.gauges, conf });
     }
+    // Ideas: los «ríos destacados» de la página del país (con número de estaciones) que no tenemos.
     const have = new Set(ours.keys());
-    for (const r of list) if ((r.gauges || 0) > 0 && !have.has(riverKey(r.name))) ideas.push({ cc, name: r.name, url: `${BASE}/en/river/${r.id}`, gauges: r.gauges });
+    let top = [];
+    try { top = parseList(await get(`${BASE}/en/country/${cc}`, { gap: 2000 })); } catch { /* sin destacados */ }
+    for (const r of top) if ((r.gauges || 0) > 0 && !have.has(riverKey(r.name))) ideas.push({ cc, name: r.name, url: `${BASE}/en/river/${r.id}`, gauges: r.gauges });
   }
   log(`RiverApp: ${matches.length} ríos nuestros con página en RiverApp; ${ideas.length} ríos suyos con estación que no tenemos`);
   return { at: new Date().toISOString(), matches, ideas: ideas.sort((a, b) => a.cc.localeCompare(b.cc) || (b.gauges || 0) - (a.gauges || 0)), skipped };
