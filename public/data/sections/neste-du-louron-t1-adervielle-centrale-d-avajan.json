@@ -67,10 +67,18 @@
     "trailCode": "https://thetrailcode.com/rios/neste-du-louron/del-embalse-de-loudenvielle-al-puente-de-avajan"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 3.75,
+    "matched": true
+  },
   "page": "/rios/neste-du-louron/t1-adervielle-centrale-d-avajan/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

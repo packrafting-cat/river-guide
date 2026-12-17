@@ -231,6 +231,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:34.768Z"
  },
+ "ara-t0-rampas-de-bujaruelo": {
+  "key": "165d2b7fa0d4",
+  "status": "ok",
+  "km": 2.07,
+  "matched": true,
+  "at": "2026-12-17T23:39:14.459Z"
+ },
  "ara-t1-los-navarros": {
   "key": "be61948fdd27",
   "status": "ok",
@@ -1143,6 +1150,20 @@
   "matched": true,
   "at": "2026-12-17T19:09:13.778Z"
  },
+ "drome-t1-drome-pont-de-quart-die-ii-iii": {
+  "key": "2d7b963383b2",
+  "status": "ok",
+  "km": 5.83,
+  "matched": true,
+  "at": "2026-12-17T23:40:45.379Z"
+ },
+ "drome-t3-drome-saillans-aouste-sur-sye-clase-ii": {
+  "key": "26e9d52605ca",
+  "status": "ok",
+  "km": 26.19,
+  "matched": true,
+  "at": "2026-12-17T23:41:29.212Z"
+ },
  "durance-clasico-confluencia-gil-a-embrun": {
   "key": "3d1355c4ebca",
   "status": "ok",
@@ -1402,6 +1423,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:34.082Z"
+ },
+ "fier-p4-naus-a-brogny": {
+  "key": "85f771ecc65b",
+  "status": "ok",
+  "km": 5.97,
+  "matched": true,
+  "at": "2026-12-17T23:50:20.113Z"
  },
  "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour": {
   "key": "7f536369ac11",
@@ -2517,6 +2545,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:52.650Z"
  },
+ "neste-du-louron-t1-adervielle-centrale-d-avajan": {
+  "key": "f55dc3e6107a",
+  "status": "ok",
+  "km": 3.75,
+  "matched": true,
+  "at": "2026-12-17T23:40:04.294Z"
+ },
  "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau": {
   "key": "5af738f99289",
   "status": "ok",
@@ -3495,8 +3530,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 1,
-  "at": "2026-12-17T18:20:32.596Z"
+  "tries": 2,
+  "at": "2026-12-17T23:38:33.460Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",
@@ -3867,6 +3902,34 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:33.314Z"
+ },
+ "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers": {
+  "key": "3ece5b895bb1",
+  "status": "ok",
+  "km": 10.73,
+  "matched": true,
+  "at": "2026-12-17T23:42:23.306Z"
+ },
+ "ubaye-t2-ubaye-jausiers-les-thuiles": {
+  "key": "77a364aaedd0",
+  "status": "ok",
+  "km": 16.17,
+  "matched": true,
+  "at": "2026-12-17T23:43:03.423Z"
+ },
+ "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet": {
+  "key": "10f63b208b48",
+  "status": "ok",
+  "km": 2.53,
+  "matched": true,
+  "at": "2026-12-17T23:44:37.657Z"
+ },
+ "ubaye-t5-ubaye-classique-le-martinet-le-lauzet": {
+  "key": "56b19a1b2d82",
+  "status": "ok",
+  "km": 7.97,
+  "matched": true,
+  "at": "2026-12-17T23:45:21.544Z"
  },
  "ubaye-tramo-clasico-de-le-martinet-le-lauzet": {
   "key": "6599b106379c",

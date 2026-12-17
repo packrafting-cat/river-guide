@@ -64,10 +64,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 10.73,
+    "matched": true
+  },
   "page": "/rios/ubaye/t1-ubaye-sortie-des-gorges-de-st-paul-jausiers/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

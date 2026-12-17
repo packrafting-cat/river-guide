@@ -66,10 +66,18 @@
     "trailCode": "https://thetrailcode.com/rios/ubaye/le-martinet-al-desembarque-de-le-moulin-en-le-lauzet"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.97,
+    "matched": true
+  },
   "page": "/rios/ubaye/t5-ubaye-classique-le-martinet-le-lauzet/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

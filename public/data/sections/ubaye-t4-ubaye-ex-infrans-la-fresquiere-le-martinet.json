@@ -65,10 +65,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 2.53,
+    "matched": true
+  },
   "page": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

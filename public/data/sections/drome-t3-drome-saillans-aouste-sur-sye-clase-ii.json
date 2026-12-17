@@ -57,10 +57,18 @@
     "trailCode": "https://thetrailcode.com/rios/drome/del-pont-de-la-griotte-en-die-al-pont-martial-algoud-en"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 26.19,
+    "matched": true
+  },
   "page": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "distancia y dificultad"
+  }
 }

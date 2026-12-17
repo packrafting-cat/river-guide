@@ -72,10 +72,18 @@
     "trailCode": "https://thetrailcode.com/rios/ara/del-puente-de-santa-elena-a-la-salida-antes-de-los-navarros"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 2.07,
+    "matched": true
+  },
   "page": "/rios/ara/t0-rampas-de-bujaruelo/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }
