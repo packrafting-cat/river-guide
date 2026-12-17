@@ -60,10 +60,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12PfQmUTnJH9VTljqWu0BM85CEWCUpEU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
     "video": "https://youtu.be/TYPgJZVFk0U?si=d_Jh3y1zddcNTL4f",
-    "photos": "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9"
+    "photos": "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx"
   },
   "track": {
-    "km": 3.33,
+    "km": 6.69,
     "matched": true
   },
   "page": "/rios/dee/horseshoe-llangollen/"

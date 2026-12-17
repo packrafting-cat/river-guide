@@ -124,8 +124,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "rivermap": "https://rivermap.org/map/?inf=1561#mKu---XFdjRp-1MfuWno-P6F5eWy",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca/parcours:3135",
-    "photos": "https://photos.app.goo.gl/sUGYbcfJTy4WKnow7"
+    "photos": "https://photos.app.goo.gl/sUGYbcfJTy4WKnow7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 14.07,
+    "matched": true
+  },
   "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/"
 }

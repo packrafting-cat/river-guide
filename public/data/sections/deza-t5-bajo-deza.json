@@ -105,8 +105,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza",
     "video": "https://youtu.be/bnT2bUikZNg?si=fO3RWYDHDHVxzUMh",
     "photos": "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
-    "photos2": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+    "photos2": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204588832.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.01,
+    "matched": true
+  },
   "page": "/rios/deza/t5-bajo-deza/"
 }

@@ -107,8 +107,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Deza/parcours:3153",
     "video": "https://youtu.be/tuvgGaQZrVo?si=oiDL0XuH5oS157y8",
-    "photos": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
+    "photos": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164085405.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 3.48,
+    "matched": true
+  },
   "page": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/"
 }

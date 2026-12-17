@@ -66,8 +66,12 @@
     "wikiloc": "https://loc.wiki/t/230268411?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drac",
-    "photos": "https://photos.app.goo.gl/SKeEkynqvWyZDACd8"
+    "photos": "https://photos.app.goo.gl/SKeEkynqvWyZDACd8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230268411.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 14.41,
+    "matched": true
+  },
   "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/"
 }

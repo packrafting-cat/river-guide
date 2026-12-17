@@ -60,6 +60,9 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/ZuBVtesAsKzjiBPbA"
   },
-  "track": null,
+  "track": {
+    "km": 8.55,
+    "matched": true
+  },
   "page": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
 }

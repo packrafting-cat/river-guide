@@ -54,8 +54,12 @@
     "blog": "https://blog.packrafting.cat/tortosa-amposta-packraft-kayak-rio-ebro",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/tortosa-amposta-1113024",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
-    "photos": "https://photos.app.goo.gl/4E8NQV3ZFBVbAGB38"
+    "photos": "https://photos.app.goo.gl/4E8NQV3ZFBVbAGB38",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/1113024.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 14.95,
+    "matched": true
+  },
   "page": "/rios/ebro/tortosa-amposta/"
 }

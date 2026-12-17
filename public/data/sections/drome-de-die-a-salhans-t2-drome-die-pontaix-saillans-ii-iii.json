@@ -64,8 +64,12 @@
     "rivermap": "https://rivermap.org/map/?inf=857#mKw---XxwtwQTk9l7jDpF19X3QAs",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome",
     "video": "https://www.youtube.com/watch?v=027R8vU-RA8",
-    "photos": "https://photos.app.goo.gl/pN99mayUW5xV1EhM9"
+    "photos": "https://photos.app.goo.gl/pN99mayUW5xV1EhM9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/115505674.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 25.29,
+    "matched": true
+  },
   "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
 }

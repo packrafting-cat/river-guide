@@ -73,10 +73,11 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/bikerafting-cinca-aiguabarreigmonestir-de-santa-maria-descarp-i-esglesia-de-sant-bartomeu-des-de-la-178489089",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinca",
-    "photos": "https://photos.app.goo.gl/HKYMTgFpqepJKWjg9"
+    "photos": "https://photos.app.goo.gl/HKYMTgFpqepJKWjg9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178489089.gpx"
   },
   "track": {
-    "km": 1.23,
+    "km": 26.12,
     "matched": true
   },
   "page": "/rios/cinca/fraga-aiguabarreig/"

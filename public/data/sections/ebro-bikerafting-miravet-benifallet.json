@@ -65,10 +65,11 @@
     "blog": "https://blog.packrafting.cat/bikerafting-miravet-benifallet-pel-pas-de-barrufemes",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-benifallet-pas-de-barrufemes-miravet-benifallet-180615931",
     "photos": "https://photos.app.goo.gl/wyJvJXY327DbSB6X9",
-    "photos2": "https://photos.app.goo.gl/tVfp56drnsgiZyek9"
+    "photos2": "https://photos.app.goo.gl/tVfp56drnsgiZyek9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180615931.gpx"
   },
   "track": {
-    "km": 5.76,
+    "km": 24.56,
     "matched": true
   },
   "page": "/rios/ebro/bikerafting-miravet-benifallet/"

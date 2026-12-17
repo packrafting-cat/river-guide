@@ -63,10 +63,11 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/rio-dee-bikeraft-packrafting-puente-de-corwen-a-horseshow-falls-177890122",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=12PfQmUTnJH9VTljqWu0BM85CEWCUpEU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
-    "photos": "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9"
+    "photos": "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.gpx"
   },
   "track": {
-    "km": 20.08,
+    "km": 34.78,
     "matched": true
   },
   "page": "/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/"
