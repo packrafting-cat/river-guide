@@ -426,7 +426,7 @@ async function main() {
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json') });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -523,7 +523,7 @@ async function writeExpeditions(sections) {
  * Inventario de apps, webs, libros y fuentes oficiales. Cada fila puede apuntar a la columna de
  * «Rutas» donde va el enlace del tramo («Columna en Rutas»): así se cuenta en cuántos tramos sale.
  */
-async function writeSources(sections) {
+async function writeSources(sections, rows) {
   if (!TOKEN) return;
   const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Fuentes')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${TOKEN}` } });
   if (!r.ok) { console.log(`Fuentes: no se pudo leer la pestaña (${r.status}).`); return; }
