@@ -130,3 +130,33 @@ export function riverProfile(d, e, { loop = false, river = true } = {}) {
   fit[0] = iso[0]; fit[fit.length - 1] = iso[iso.length - 1]; // los extremos no se mueven
   return { d: r.d, e: clean.slice(0, from).concat(fit, clean.slice(to + 1)), from, to, approach };
 }
+
+/**
+ * Pendiente máxima (m/km) en una ventana de 1 km (o un cuarto del tramo si es corto) sobre una serie
+ * ya limpia. d en km desde el embarque.
+ */
+export function topGradient(d, e, km) {
+  if (!km || e.length < 5) return null;
+  const win = Math.min(1, km / 4);
+  let best = null;
+  for (let i = 0, j = 0; i < d.length; i++) {
+    while (j < d.length && d[j] - d[i] < win) j++;
+    if (j >= d.length) break;
+    const g = (e[i] - e[j]) / (d[j] - d[i]);
+    if (!best || g > best.g) best = { g, from: d[i], win: d[j] - d[i] };
+  }
+  return best && best.g > 0 ? best : null;
+}
+
+/** Desnivel, pendiente media y máxima de la parte de río de un perfil de riverProfile(). */
+export function profileStats(pr) {
+  const km = pr.d[pr.to] - pr.d[pr.from];
+  if (!(km > 0)) return null;
+  const drop = pr.e[pr.from] - pr.e[pr.to];
+  const d = pr.d.slice(pr.from, pr.to + 1).map((x) => x - pr.d[pr.from]);
+  const top = topGradient(d, pr.e.slice(pr.from, pr.to + 1), km);
+  return { km, drop, grad: drop / km, top: top ? top.g : null, topFrom: top ? top.from : null, topWin: top ? top.win : null };
+}
+
+/** Clase del tramo para comparar pendientes: II-III → 2, III(4) → 3, IV → 4… (null si no hay). */
+export const gradeBucket = (gmin, gmax) => (gmin ? Math.floor((gmin + (gmax || gmin)) / 2) : null);

@@ -81,7 +81,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=3">', `<link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/tramo.css?v=3">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
@@ -135,7 +135,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
       : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
-    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, color: colorFor(s),
+    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s),
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
     title, url, km: s.track?.km || s.km || null,
   };
@@ -266,7 +266,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=6"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=7"></script>');
 }
 
 function riverPage(name, list, t, site) {

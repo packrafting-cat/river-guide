@@ -21,6 +21,7 @@ const KIND = {
   sinFin: 'Sin desembarque y sin GPX',
   sinTrazado: 'Sin trazado (otros motivos)',
   lugar: 'Sitio de Google Maps (Inicio/Fin) lejos de la coordenada',
+  pendiente: 'Pendiente rara para su clase o distinta de RiverApp',
 };
 const CAUSE = {
   latlon: 'en la hoja, LatitudFin repite la longitud (fórmula antigua): la latitud se perdió',

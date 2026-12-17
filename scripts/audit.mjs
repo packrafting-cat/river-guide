@@ -10,6 +10,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { gaugeSummary } from './gauges.mjs';
+import { gradientOutliers } from './gradients.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,7 +76,7 @@ function placeFixes(s, r, gps, cause) {
 }
 const PLACE_FAR = 3; // km: un sitio de Inicio/Fin más lejos que esto de su coordenada merece una revisión
 
-export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {} } = {}) {
+export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {}, gradStats = null } = {}) {
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const missing = [];
   const issues = [];
@@ -172,6 +173,16 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   const order = (x) => (x.v ? 0 : 1);
   missing.sort((x, y) => order(x) - order(y) || x.why.localeCompare(y.why) || x.r.localeCompare(y.r, 'es'));
   issues.sort((x, y) => order(x) - order(y) || Math.max(y.ds || 0, y.de || 0) - Math.max(x.ds || 0, x.de || 0));
+  // Pendientes que no encajan con la clase o con RiverApp (no son de coordenadas, pero se revisan igual).
+  if (gradStats) {
+    const byId = new Map(sections.map((s) => [s.id, s]));
+    for (const o of gradientOutliers(sections, gradStats)) {
+      if (review.some((x) => x.id === o.id)) continue;
+      const s = byId.get(o.id);
+      review.push({ id: s.id, r: s.river, s: s.section, v: s.verified ? 1 : 0, row: s.source?.row || null, page: s.page || null, w: s.wikilocId || null,
+        start: s.start, end: s.end, kind: 'pendiente', msg: o.why.join(' · '), cause: null, loop: s.track?.loop ? 1 : 0, gps: null, fixes: [] });
+    }
+  }
   review.sort((x, y) => order(x) - order(y) || (y.fixes[0]?.conf === 'alta') - (x.fixes[0]?.conf === 'alta') || x.r.localeCompare(y.r, 'es'));
   counts.review = review.length;
   const gauges = gaugeSummary(sections);

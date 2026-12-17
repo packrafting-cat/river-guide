@@ -4,7 +4,7 @@ import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
-import { riverProfile } from './profile-clean.js?v=1';
+import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -120,6 +120,41 @@ function topGradient(d, ele, km) {
   return best && best.g > 0 ? best : null;
 }
 
+// ------------------------------------------------------------------ ¿mucha o poca pendiente?
+// Compara la pendiente del tramo con las de la guía (/data/pendientes.json, de los GPX de todos los
+// tramos de río) y con las de su misma clase de dificultad.
+const gradStatsPromise = fetch('/data/pendientes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+async function gradientContext(box, grad, top) {
+  const st = await gradStatsPromise;
+  if (!st?.sorted?.length || !(grad > 0) || data.flatwater || (data.kind && data.kind !== 'river')) return;
+  const below = st.sorted.filter((g) => g < grad).length;
+  const pct = Math.round((below / st.sorted.length) * 100);
+  const b = gradeBucket(data.gmin, data.gmax);
+  const c = b ? st.classes?.[b] : null;
+  const cg = c && c.grad.n >= 8 ? c.grad : null;
+  const verdict = !cg ? '' : grad > cg.p75 ? 'Más pendiente de lo habitual para su clase.' : grad < cg.p25 ? 'Menos pendiente de lo habitual para su clase.' : 'Dentro de lo habitual para su clase.';
+  // Escala: caja = la mitad central de su clase (p25–p75), bigotes = p10–p90, punto = este tramo.
+  const max = Math.max(cg ? cg.p90 * 1.25 : 0, grad * 1.1, st.all.grad.p90);
+  const W = 600, H = 46, L = 8, Rr = 8;
+  const X = (v) => L + (Math.min(v, max) / max) * (W - L - Rr);
+  const ticks = [0, 5, 10, 20, 30, 50, 80].filter((t) => t <= max);
+  const svg = `<svg class="tr-gscale" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pendiente media del tramo comparada con su clase">
+    ${ticks.map((t) => `<line x1="${X(t)}" x2="${X(t)}" y1="8" y2="30" stroke="#dde5ea"/><text x="${X(t)}" y="${H - 2}" text-anchor="middle" font-size="11" fill="#6b7a84">${t}</text>`).join('')}
+    ${cg ? `<line x1="${X(cg.p10)}" x2="${X(cg.p90)}" y1="19" y2="19" stroke="#9fb6c3" stroke-width="2"/><rect x="${X(cg.p25)}" y="12" width="${Math.max(2, X(cg.p75) - X(cg.p25))}" height="14" rx="3" fill="#cfe2ec" stroke="#7fa3b6"/><line x1="${X(cg.p50)}" x2="${X(cg.p50)}" y1="12" y2="26" stroke="#4f7d94" stroke-width="2"/>` : ''}
+    <circle cx="${X(grad)}" cy="19" r="7" fill="#e0671f" stroke="#fff" stroke-width="2"/>
+  </svg>`;
+  const ref = data.profileRef;
+  const div = document.createElement('div');
+  div.className = 'tr-gctx';
+  div.innerHTML = `<h4>¿Mucha o poca pendiente?</h4>
+    <p><span>Más pendiente que el ${pct} % de los tramos de la guía.</span>${cg ? ` <span>Lo habitual en clase ${c.label}: de ${fmt(cg.p25, 1)} a ${fmt(cg.p75, 1)} m/km.</span> <b>${verdict}</b>` : ''}</p>
+    ${svg}
+    <p class="note">${cg ? '<span>Punto naranja: este tramo. Caja: la mitad central de los tramos de su clase en la guía; línea: del 10 % al 90 %. Pendiente media en m/km.</span>' : '<span>Pendiente media en m/km.</span>'}
+    ${ref?.grad ? ` <span>RiverApp: ${fmt(ref.grad, 1)} m/km de media${ref.top ? ` y ${fmt(ref.top, 1)} m/km de máxima` : ''}.</span>` : ''}
+    <span>La pendiente orienta pero no lo decide todo: con mucho caudal (como el Colorado en el Grand Canyon) hay rápidos de clase III-IV con menos de 2 m/km, y un río suave puede tener un solo paso difícil.</span></p>`;
+  box.appendChild(div);
+}
+
 function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
   const straight = kind === 'straight';
     // El río va de «from» a «to»; antes puede haber una aproximación y después una vuelta (rutas
@@ -153,6 +188,7 @@ function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
       </dl>`;
     if (straight) {
       box.innerHTML = `${stats}<p class="note">El perfil completo aparecerá cuando el tramo tenga trazado por el cauce. Pendiente calculada con ${fmt(km, 1)} km de recorrido. Altitudes vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>`;
+      gradientContext(box, drop / (km || 1), null);
       return;
     }
     box.innerHTML = `${stats}
@@ -163,6 +199,7 @@ function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
         <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(kmAll, 1)} km</text>
       </svg>
       <p class="note">${kind === 'gps' ? `Altitudes del track GPS grabado durante el descenso, filtradas para que el río siempre baje (se quitan los picos del GPS en los cañones).${partial ? ` El GPX incluye ${from > 0 && to < ele.length - 1 ? 'aproximación y vuelta' : from > 0 ? 'una aproximación o subida a pie' : 'la vuelta'} fuera del río (línea discontinua): el río son ${fmt(km, 1)} km, del km ${fmt(d0, 1)} al ${fmt(pts[to].d, 1)}, y solo eso cuenta para el desnivel y la pendiente.` : ''}` : `Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.`}</p>`;
+    gradientContext(box, drop / (km || 1), top?.g);
 }
 
 async function profile() {

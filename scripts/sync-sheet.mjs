@@ -33,7 +33,8 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation } from './gauges.mjs';
-import { riverProfile } from '../public/js/profile-clean.js';
+import { riverProfile, profileStats } from '../public/js/profile-clean.js';
+import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
@@ -300,6 +301,9 @@ function buildSection(get, id, sourceRow) {
     units: rmUnits,
   };
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
+  // Desnivel y pendientes que vienen en la hoja (copiados de RiverApp): para comparar con los del GPX.
+  const refDrop = num(get('Drop')), refGrad = num(get('Gradient')), refTop = num(get('Top gradient'));
+  const profileRef = refGrad != null || refDrop != null ? { drop: refDrop, grad: refGrad, top: refTop, src: 'RiverApp' } : null;
   const station = gaugeStation(flow.gaugeUrl);
   if (station) flow.station = { src: station.src, id: station.id, api: station.api };
 
@@ -339,6 +343,7 @@ function buildSection(get, id, sourceRow) {
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
     source: { sheet: SHEET_RANGE, row: sourceRow },
     flow: Object.values(flow).some(Boolean) ? flow : null,
+    profileRef,
     // Foto entera (sin recortar) para la ficha y versión grande para el visor.
     image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
     imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
@@ -432,8 +437,10 @@ async function main() {
   // Duración: la de la hoja manda; si falta, se estima con la distancia, la dificultad y,
   // si hay track GPS con altitud, su pendiente media (más pendiente = más corriente).
   for (const s of sections) {
-    s.durationEst = s.duration ? null : estimateDuration({ ...s, km: (!s.track?.loop && s.track?.km) || s.km }, gpsGradient(s));
+    s.profile = gpsProfile(s);
+    s.durationEst = s.duration ? null : estimateDuration({ ...s, km: (!s.track?.loop && s.track?.km) || s.km }, !s.track?.loop && s.profile?.grad > 0 ? s.profile.grad : null);
   }
+  const gradStats = await writeGradientStats(sections, OUT);
   await writeWikilocList(sections);
   await writeTracksLayer(tracks);
 
@@ -442,7 +449,7 @@ async function main() {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
   }
-  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords });
+  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
 
@@ -589,21 +596,23 @@ function isLoop(id) {
   } catch { return false; }
 }
 
-/** Pendiente media (m/km) del track GPS del tramo, si tiene altitudes; si no, null. */
-function gpsGradient(s) {
-  if (!s.track) return null;
+/**
+ * Desnivel y pendientes del track GPS del tramo (solo la parte de río, con el perfil limpio que usa la
+ * ficha: sin picos del GPS y siempre bajando). null si no hay GPX con altitudes o no es un río.
+ */
+function gpsProfile(s) {
+  if (!s.track || s.kind !== 'river') return null;
   try {
     const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
-    if (t.source !== 'GPX' || !t.km || s.track.loop || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
-    // Mismo perfil limpio que la ficha (sin picos del GPS y siempre bajando).
+    if (t.source !== 'GPX' || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
     const d = [], e = [];
     let acc = 0;
     t.coords.forEach((p, i) => { if (i) acc += haversineKm(t.coords[i - 1], p); if (t.ele[i] != null) { d.push(acc); e.push(t.ele[i]); } });
-    if (e.length < 10 || !(acc > 0)) return null;
-    const pr = riverProfile(d, e);
-    const km = pr.d[pr.to] - pr.d[pr.from];
-    const drop = pr.e[pr.from] - pr.e[pr.to];
-    return drop > 0 && km > 0 ? drop / km : null;
+    if (e.length < 10 || !(acc > 0.5)) return null;
+    const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
+    if (!st || st.km < 0.5) return null;
+    const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
+    return { km: r1(st.km), drop: Math.round(st.drop), grad: r1(st.grad), top: r1(st.top), src: 'gpx' };
   } catch { return null; }
 }
 
