@@ -3241,8 +3241,8 @@
   "key": "ba6d31e724d7",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-17T12:43:33.698Z"
+  "tries": 3,
+  "at": "2026-12-17T17:01:42.337Z"
  },
  "soca-t0-upper-soca-bunkerji-koritnica": {
   "key": "d7612c95685c",
@@ -3732,8 +3732,8 @@
   "key": "be3aeea8e085",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-17T11:58:03.515Z"
+  "tries": 3,
+  "at": "2026-12-17T17:02:59.629Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",
