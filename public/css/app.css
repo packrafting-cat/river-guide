@@ -276,14 +276,14 @@ body.detail-open .leaflet-right { right: 412px; }
 .cm-ok { font-size: 15px; }
 .tr-community { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 16px 0; }
 .fav-mark { color: #e7a400; }
-.vote-card { display: flex; align-items: center; gap: 10px; }
-.vote-card .cb { flex: 1; min-width: 0; }
-.vote-card .nm { color: inherit; text-decoration: none; }
-.vote-card .nm:hover { text-decoration: underline; }
-.vote-btn { flex: none; font-size: 15px; }
+.sections li.vote-li { display: flex; align-items: center; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.sections li.vote-li:hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+.sections li.vote-li a.card { flex: 1; min-width: 0; background: none; box-shadow: none; }
+.sections li.vote-li .vote-side { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 12px 0 4px; }
+.sections li.vote-li .vote-side a.draft-link { display: inline; padding: 0; background: none; box-shadow: none; font-size: 12px; color: var(--accent-ink); text-decoration: underline; white-space: nowrap; }
+.vote-btn { font-size: 15px; }
 .vote-btn .cm-n { display: inline !important; }
 .vote-note, .vote-group .muted { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
-.draft-link { font-size: 12px; margin-left: 6px; }
 .exp-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .exp-card { background: #fff; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.08); overflow: hidden; display: flex; flex-direction: column; }
 .exp-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--deep-2); }
