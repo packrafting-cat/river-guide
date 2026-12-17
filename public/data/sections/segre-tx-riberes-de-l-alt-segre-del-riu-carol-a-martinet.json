@@ -52,6 +52,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": null,
   "page": "/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/",
   "profile": null,

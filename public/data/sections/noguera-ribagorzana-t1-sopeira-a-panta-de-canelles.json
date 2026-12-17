@@ -53,6 +53,10 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-noguera-ribagorana",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": {
     "km": 25.1,
     "matched": true

@@ -64,6 +64,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-nela"
   },
+  "countries": null,
   "track": {
     "km": 6.15,
     "matched": true

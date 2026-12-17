@@ -58,6 +58,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-serchio-apeninos-toscana-italiana",
     "rivermap": "https://rivermap.org/map/?inf=3095#sKB---9zWxnAB4kGXN7zX-P6JfN8Y"
   },
+  "countries": null,
   "track": {
     "km": 18.8,
     "matched": true

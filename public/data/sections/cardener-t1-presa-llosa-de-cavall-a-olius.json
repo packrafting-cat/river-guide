@@ -53,6 +53,10 @@
     "blog": "https://blog.packrafting.cat/packraft-al-riu-cardener",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": null,
   "page": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/",
   "profile": null,

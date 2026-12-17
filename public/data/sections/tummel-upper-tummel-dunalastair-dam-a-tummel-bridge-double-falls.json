@@ -146,6 +146,10 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1k3mhqREyyO3rXH6Fks_cbJJWFFvkk6wT",
     "kml": "https://drive.google.com/uc?export=download&id=15pgmYAHj1Gw_Ga86eDjzzeFmWiiCrUXY"
   },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
   "track": null,
   "page": "/rios/tummel/upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls/",
   "profile": null,

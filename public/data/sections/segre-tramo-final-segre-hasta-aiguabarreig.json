@@ -89,6 +89,10 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": {
     "km": 41.82,
     "matched": true,

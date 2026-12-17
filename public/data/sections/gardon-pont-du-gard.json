@@ -74,6 +74,7 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182869709.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182869709.kml"
   },
+  "countries": null,
   "track": {
     "km": 5.65,
     "matched": true

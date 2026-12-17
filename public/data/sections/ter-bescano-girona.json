@@ -73,6 +73,10 @@
     "gpx": "https://drive.google.com/uc?export=download&id=17z-4eRTGNl8A_k7G82gy0rZWl1HL3cZm",
     "kml": "https://drive.google.com/uc?export=download&id=1FMXUBF2E_2UGD02Np0wEfq7ZPe8yo-NS"
   },
+  "countries": [
+    "Catalunya",
+    "España"
+  ],
   "track": {
     "km": 7.66,
     "matched": true,

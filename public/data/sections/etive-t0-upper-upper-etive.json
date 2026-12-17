@@ -71,6 +71,10 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11K8Qz2qfKERUYYAEvt3hbKXgu9McmUY",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/etive"
   },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
   "track": null,
   "page": "/rios/etive/t0-upper-upper-etive/",
   "profile": null,

@@ -51,6 +51,10 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": null,
   "page": "/rios/segre/tx-prop-seu-urgell/",
   "profile": null,

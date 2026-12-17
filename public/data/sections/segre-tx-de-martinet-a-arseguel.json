@@ -52,6 +52,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:1067"
   },
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": null,
   "page": "/rios/segre/tx-de-martinet-a-arseguel/",
   "profile": null,

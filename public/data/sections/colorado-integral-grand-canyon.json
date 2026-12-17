@@ -70,6 +70,7 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1tDIK8RVuEQvMQM6CsNWMndEQKLVp6QEX",
     "kml": "https://drive.google.com/uc?export=download&id=15ZQqO3vGB5G3ljCemkIfobXmRXSgvwcR"
   },
+  "countries": null,
   "track": {
     "km": 362.67,
     "matched": true,

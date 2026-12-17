@@ -54,6 +54,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UUMzoU5HjSRFb47e6el3v7X68j7kWZI",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Arachtos"
   },
+  "countries": null,
   "track": {
     "km": 12.81,
     "matched": true

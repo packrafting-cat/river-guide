@@ -73,6 +73,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1crzZq9x4TcnKEtskhkISXYrx33BNpAg",
     "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427"
   },
+  "countries": null,
   "track": {
     "km": 6,
     "matched": true

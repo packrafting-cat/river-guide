@@ -66,6 +66,10 @@
     "rivermap": "https://rivermap.org/map/?inf=4820#sKz---9BLQgUU6-MwFwIt-JMmVFkG",
     "photos": "https://photos.app.goo.gl/XDzfrKceYxCMms8x8"
   },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
   "track": null,
   "page": "/rios/dochart/falls-of-dochart/",
   "profile": null,

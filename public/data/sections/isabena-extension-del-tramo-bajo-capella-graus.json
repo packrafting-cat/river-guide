@@ -66,6 +66,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isabena"
   },
+  "countries": null,
   "track": {
     "km": 8.16,
     "matched": true

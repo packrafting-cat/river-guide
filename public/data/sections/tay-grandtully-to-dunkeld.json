@@ -158,6 +158,10 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1j-QQcG_6nMROUTA1IziXU-yN1-UWH9XM",
     "kml": "https://drive.google.com/uc?export=download&id=14CzSHfPqoWXCfC68l1Z_Lmy1bPhW1N9T"
   },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
   "track": {
     "km": 19.93,
     "matched": true,
