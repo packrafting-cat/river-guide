@@ -149,6 +149,20 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:51.051Z"
  },
+ "cabriel-aldea-de-los-carceles-al-parking-del-tete": {
+  "key": "5c25798b59a0",
+  "status": "ok",
+  "km": 29.11,
+  "matched": true,
+  "at": "2026-12-17T07:22:29.517Z"
+ },
+ "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
+  "key": "ad2a1b265049",
+  "status": "ok",
+  "km": 9.03,
+  "matched": true,
+  "at": "2026-12-17T07:21:53.051Z"
+ },
  "cemit-canyon-cijevna": {
   "key": "e2ef64a0c761",
   "status": "ok",
@@ -507,8 +521,8 @@
   "key": "63b4deed8f86",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-16T18:22:48.496Z"
+  "tries": 4,
+  "at": "2026-12-17T07:19:34.125Z"
  },
  "esla-t1-de-cremenes-a-sabero": {
   "key": "9da390581816",
@@ -760,8 +774,8 @@
   "key": "a41a88727e3c",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-16T17:47:45.971Z"
+  "tries": 4,
+  "at": "2026-12-17T07:18:51.440Z"
  },
  "mijares-clasico-el-chorro-estrecho-chillapajaros": {
   "key": "2d1047d94634",
@@ -1005,8 +1019,8 @@
   "key": "11dcace551ed",
   "status": "fail",
   "error": "GPX sin puntos",
-  "tries": 2,
-  "at": "2026-12-17T00:56:40.478Z"
+  "tries": 3,
+  "at": "2026-12-17T07:18:14.212Z"
  },
  "severaisse-clasico-le-bourg-a-puente-antes-presa": {
   "key": "2ac1b7da93bf",
@@ -1185,8 +1199,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 2,
-  "at": "2026-12-17T00:56:42.014Z"
+  "tries": 3,
+  "at": "2026-12-17T07:18:15.662Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -1216,8 +1230,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 2,
-  "at": "2026-12-17T00:56:41.312Z"
+  "tries": 3,
+  "at": "2026-12-17T07:18:14.960Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",
@@ -1255,8 +1269,8 @@
   "key": "e84c18071af3",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-17T00:59:47.833Z"
+  "tries": 3,
+  "at": "2026-12-17T07:20:13.930Z"
  },
  "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
   "key": "ca834462e83f",
