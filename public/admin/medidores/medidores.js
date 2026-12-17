@@ -45,3 +45,6 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiado ✓'; } catch { prompt('Copia el enlace:', b.dataset.copy); }
 });
+
+const rg = a.riverGuruGeneric || [];
+$('#rg').innerHTML = rg.length ? rg.map((x) => `${tramo(x)}${x.row ? ` <span class="muted">(fila ${x.row})</span>` : ''}`).join(' · ') : '<p class="muted">Ninguno (o la sincronización aún no lo ha calculado).</p>';

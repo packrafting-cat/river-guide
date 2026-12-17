@@ -38,7 +38,7 @@ const LINKS = [
   ['rivermap', 'Rivermap'],
   ['eauxVivesSection', 'Eaux-Vives · recorrido'],
   ['eauxVives', 'Eaux-Vives · río'],
-  ['kayakingSpain', 'Kayaking Spain'],
+  ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
   ['myMaps', 'Google My Maps'],

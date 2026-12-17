@@ -261,6 +261,21 @@ async function addLinkColumn(token, values, name, as) {
 
 // ------------------------------------------------------ transformación datos
 
+/**
+ * River Guru (31): es la marca de kayakingspain.com (escuela de kayak del Pirineo); riverguru.es es la misma.
+ * - «riverGuruUrl» → kayakingSpain, salvo la portada genérica de la guía (/info/guia-de-kayak), que no es del
+ *   tramo: no se publica y sale en la auditoría para cambiarla por el artículo del tramo.
+ * - «KayakingSpain PDF» → kayakingSpainPdf solo si es un PDF; si es un artículo, ocupa el lugar de kayakingSpain.
+ */
+const RG_GENERIC = /(kayakingspain\.com|riverguru\.es)\/info\/guia-de-kayak\/?$/i;
+const riverGuruGeneric = [];
+function riverGuruLinks(article, pdf) {
+  let a = article && RG_GENERIC.test(article) ? null : article;
+  let p = pdf;
+  if (p && !/\.pdf(?:$|[?#])/i.test(p)) { if (!a) a = p; p = null; }
+  return { kayakingSpain: a || null, kayakingSpainPdf: p || null, ...(article && RG_GENERIC.test(article) && !a ? { __rgGeneric: true } : {}) };
+}
+
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
   const pick = pickFor(id, sourceRow);
@@ -365,8 +380,7 @@ function buildSection(get, id, sourceRow) {
       // (parcours). «eauxVivesUrl» trae uno u otro según la fila: se usa solo como respaldo.
       eauxVives: evRiver(url(get('__ev1'))) || evRiver(url(get('eauxVivesUrl'))),
       eauxVivesSection: url(get('__ev2')) || (/\/parcours:\d+/.test(get('eauxVivesUrl') || '') ? url(get('eauxVivesUrl')) : null),
-      kayakingSpain: url(get('riverGuruUrl')),
-      kayakingSpainPdf: url(get('__ksPdf')),
+      ...riverGuruLinks(url(get('riverGuruUrl')), url(get('__ksPdf'))),
       video: url(get('videoUrl')),
       photos: hasPost ? url(get('photosUrl')) : null,
       photos2: hasPost ? url(get('photos2Url')) : null,
@@ -442,6 +456,7 @@ async function main() {
     if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
     else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocId}.kml` };
     delete s.kmlId;
+    if (s.links?.__rgGeneric) { riverGuruGeneric.push({ id: s.id, r: s.river, s: s.section, row: s.source?.row || null }); delete s.links.__rgGeneric; }
     delete s.wlGpx;
   }
   // Duración: la de la hoja manda; si falta, se estima con la distancia, la dificultad y,
@@ -461,7 +476,7 @@ async function main() {
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
   }
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
-  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest });
+  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
 

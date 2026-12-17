@@ -76,7 +76,7 @@ function placeFixes(s, r, gps, cause) {
 }
 const PLACE_FAR = 3; // km: un sitio de Inicio/Fin más lejos que esto de su coordenada merece una revisión
 
-export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {}, gradStats = null, cols = null, gaugeSuggest = null } = {}) {
+export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {}, gradStats = null, cols = null, gaugeSuggest = null, extra = null } = {}) {
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const missing = [];
   const issues = [];
@@ -191,7 +191,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   counts.review = review.length;
   const gauges = gaugeSummary(sections);
   if (gaugeSuggest) gauges.suggest = gaugeSuggest; // estaciones propuestas (Hub'Eau, Francia)
-  const out = { tolKm: TOL, counts, cols, missing, issues, review, gauges };
+  const out = { tolKm: TOL, counts, cols, missing, issues, review, gauges, ...(extra || {}) };
   await writeFile(path.join(dataDir, 'auditoria.json'), JSON.stringify(out) + '\n');
   return counts;
 }
