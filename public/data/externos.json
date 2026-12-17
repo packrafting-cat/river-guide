@@ -15381,7 +15381,7 @@
    }
   ]
  },
- "at": "2026-12-17T18:48:31.721Z",
+ "at": "2026-12-17T18:49:35.460Z",
  "riverapp": {
   "at": "2026-12-17T18:44:07.425Z",
   "matches": [
@@ -18093,7 +18093,8 @@
   ]
  },
  "trailcode": {
-  "at": "2026-12-17T18:48:31.716Z",
+  "v": 2,
+  "at": "2026-12-17T18:49:35.454Z",
   "total": 1712,
   "rivers": 760,
   "proposals": [
@@ -18186,13 +18187,13 @@
     "name": "camping la graviere a langeac",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/allier/prades-a-langeac",
-      "name": "prades a langeac",
+      "url": "https://thetrailcode.com/rios/allier/plage-de-prades-a-camping-la-graviere",
+      "name": "plage de prades a camping la graviere",
       "sc": 0.5
      },
      {
-      "url": "https://thetrailcode.com/rios/allier/plage-de-prades-a-camping-la-graviere",
-      "name": "plage de prades a camping la graviere",
+      "url": "https://thetrailcode.com/rios/allier/prades-a-langeac",
+      "name": "prades a langeac",
       "sc": 0.5
      }
     ]
@@ -18345,8 +18346,8 @@
       "sc": 1
      },
      {
-      "url": "https://thetrailcode.com/rios/allier/prades-a-langeac",
-      "name": "prades a langeac",
+      "url": "https://thetrailcode.com/rios/allier/lavoute-chilhac-a-vieille-brioude",
+      "name": "lavoute chilhac a vieille brioude",
       "sc": 0.5
      }
     ]
@@ -18430,11 +18431,11 @@
      {
       "url": "https://thetrailcode.com/rios/ara/del-puente-de-santa-elena-a-la-salida-antes-de-los-navarros",
       "name": "del puente de santa elena a la salida antes de los navarros",
-      "sc": 0.67
+      "sc": 0.33
      },
      {
-      "url": "https://thetrailcode.com/rios/ara/del-antiguo-aforo-de-torla-al-puente-viejo-de-fiscal",
-      "name": "del antiguo aforo de torla al puente viejo de fiscal",
+      "url": "https://thetrailcode.com/rios/ara/broto-al-puente-de-fiscal",
+      "name": "broto al puente de fiscal",
       "sc": 0.33
      }
     ]
@@ -18516,13 +18517,13 @@
     "name": "del puente de gabardito a puente la reina de jaca",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/aragon-subordan/del-puente-de-gabardito-al-merendero-del-osia",
-      "name": "del puente de gabardito al merendero del osia",
+      "url": "https://thetrailcode.com/rios/aragon-subordan/aguas-abajo-del-estrecho-de-gabardito-a-puente-la-reina",
+      "name": "aguas abajo del estrecho de gabardito a puente la reina",
       "sc": 0.5
      },
      {
-      "url": "https://thetrailcode.com/rios/aragon-subordan/aguas-abajo-del-estrecho-de-gabardito-a-puente-la-reina",
-      "name": "aguas abajo del estrecho de gabardito a puente la reina",
+      "url": "https://thetrailcode.com/rios/aragon-subordan/del-puente-de-gabardito-al-merendero-del-osia",
+      "name": "del puente de gabardito al merendero del osia",
       "sc": 0.5
      }
     ]
@@ -18695,6 +18696,28 @@
     ]
    },
    {
+    "id": "cabriel-aldea-de-los-carceles-al-parking-del-tete",
+    "r": "Cabriel",
+    "s": "Aldea de los carceles al parking del Tete",
+    "row": 137,
+    "conf": "alta",
+    "sc": 1,
+    "url": "https://thetrailcode.com/rios/cabriel/los-carceles-al-area-recreativa-del-tete",
+    "name": "los carceles al area recreativa del tete",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/cabriel/del-puente-de-vadocanas-a-la-aldea-de-los-carceles",
+      "name": "del puente de vadocanas a la aldea de los carceles",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/cabriel/tamayo-y-tete",
+      "name": "tamayo y tete",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
     "id": "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas",
     "r": "Cabriel",
     "s": "Contreras, Presa de Miralsol a Puente de vadocañas",
@@ -18746,7 +18769,7 @@
      {
       "url": "https://thetrailcode.com/rios/cares/aguas-abajo-de-la-presa-de-poncebos-a-las-arenas-de-cabrales",
       "name": "aguas abajo de la presa de poncebos a las arenas de cabrales",
-      "sc": 0.5
+      "sc": 0.33
      },
      {
       "url": "https://thetrailcode.com/rios/cares/aguas-abajo-de-la-presa-de-poncebos-al-puente-de-mier",
@@ -18878,11 +18901,11 @@
      {
       "url": "https://thetrailcode.com/rios/cinca/del-puente-de-las-pilas-al-antiguo-embarcadero-de-monzon",
       "name": "del puente de las pilas al antiguo embarcadero de monzon",
-      "sc": 0.67
+      "sc": 0.4
      },
      {
-      "url": "https://thetrailcode.com/rios/cinca/la-presa-de-laspuna-en-lafortunada-al-puente-de-ainsa",
-      "name": "la presa de laspuna en lafortunada al puente de ainsa",
+      "url": "https://thetrailcode.com/rios/cinca/albalate-de-cinca-a-fraga",
+      "name": "albalate de cinca a fraga",
       "sc": 0.33
      }
     ]
@@ -19130,6 +19153,50 @@
     ]
    },
    {
+    "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+    "r": "Colorado",
+    "s": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
+    "row": 441,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
+    "name": "soap creek camp a shinumo wash camp",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
+      "name": "soap creek camp a kwagunt camp",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
+      "name": "shinumo wash camp a eminence camp",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+    "r": "Colorado",
+    "s": "T6 Grand Canyon Tanner a Clear Creek Camp",
+    "row": 424,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
+    "name": "soap creek camp a shinumo wash camp",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
+      "name": "soap creek camp a kwagunt camp",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
+      "name": "shinumo wash camp a eminence camp",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
     "id": "dee-horseshoe-llangollen",
     "r": "Dee",
     "s": "HorseShoe - Llangollen",
@@ -19203,6 +19270,28 @@
     ]
    },
    {
+    "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
+    "r": "Deza",
+    "s": "Tres tramos superiores, T1, T2 y T3. Train section, upper section y el clásico III",
+    "row": 228,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/deza/del-puente-de-la-estacion-de-taboada-a-la-playa-de-a-carixa",
+    "name": "del puente de la estacion de taboada a la playa de a carixa",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/deza/cernadela-al-puente-de-la-cp-2017",
+      "name": "cernadela al puente de la cp 2017",
+      "sc": 0.33
+     },
+     {
+      "url": "https://thetrailcode.com/rios/deza/la-central-de-merza-al-puente-de-la-cp-2017",
+      "name": "la central de merza al puente de la cp 2017",
+      "sc": 0.25
+     }
+    ]
+   },
+   {
     "id": "dora-baltea-t3-champex-pre-saint-didier-clase-iv",
     "r": "Dora Baltea",
     "s": "T3 Champex - Pré-Saint-Didier. Clase IV+",
@@ -19243,6 +19332,23 @@
       "url": "https://thetrailcode.com/rios/dora-baltea/la-salle-a-equilivaz",
       "name": "la salle a equilivaz",
       "sc": 0
+     }
+    ]
+   },
+   {
+    "id": "drac-clasico-mekong-camping-a-puente",
+    "r": "Drac",
+    "s": "Clasico Mekong Camping a Puente",
+    "row": 264,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/drac/del-camping-les-rives-du-drac-al-pont-de-la-guinguette",
+    "name": "del camping les rives du drac al pont de la guinguette",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/drac/saint-jean-saint-nicolas-al-camping-les-rives-du-drac",
+      "name": "saint jean saint nicolas al camping les rives du drac",
+      "sc": 0.5
      }
     ]
    },
@@ -19352,36 +19458,36 @@
     "name": "pont de quart a die",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/drome/die-a-pontaix",
-      "name": "die a pontaix",
+      "url": "https://thetrailcode.com/rios/drome/luc-en-diois-a-pont-de-quart",
+      "name": "luc en diois a pont de quart",
       "sc": 0.5
      },
      {
-      "url": "https://thetrailcode.com/rios/drome/luc-en-diois-a-pont-de-quart",
-      "name": "luc en diois a pont de quart",
+      "url": "https://thetrailcode.com/rios/drome/die-a-pontaix",
+      "name": "die a pontaix",
       "sc": 0.5
      }
     ]
    },
    {
-    "id": "durance-slalom-l-argentiere-la-bessee",
+    "id": "durance-clasico-confluencia-gil-a-embrun",
     "r": "Durance",
-    "s": "Slalom L'Argentière la Bessée",
-    "row": 562,
+    "s": "Clásico Confluencia Gil a Embrun",
+    "row": 85,
     "conf": "alta",
-    "sc": 0.67,
-    "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-    "name": "del canal de eslalon de l argentiere la bessee a saint",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
+    "name": "del pont de simoust en el guil a la pasarela de embrun",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee",
-      "name": "aguas abajo del azud de prelles a l argentiere la bessee",
-      "sc": 0.67
+      "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
+      "name": "saint clement sur durance a la confluencia con el crevoux",
+      "sc": 0.43
      },
      {
-      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
-      "name": "del pont de simoust en el guil a la pasarela de embrun",
-      "sc": 0
+      "url": "https://thetrailcode.com/rios/durance/la-confluencia-con-la-claree-a-briancon",
+      "name": "la confluencia con la claree a briancon",
+      "sc": 0.25
      }
     ]
    },
@@ -19398,7 +19504,7 @@
      {
       "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
       "name": "del pont de simoust en el guil a la pasarela de embrun",
-      "sc": 0.33
+      "sc": 0.2
      },
      {
       "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
@@ -19430,84 +19536,18 @@
     ]
    },
    {
-    "id": "durance-t4-gorge-de-prelles-prelles-l-argentiere",
-    "r": "Durance",
-    "s": "T4 Gorge de Prelles (Prelles - L'Argentière)",
-    "row": 561,
-    "conf": "alta",
-    "sc": 1,
-    "url": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee",
-    "name": "aguas abajo del azud de prelles a l argentiere la bessee",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-      "name": "del canal de eslalon de l argentiere la bessee a saint",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/durance/briancon-al-azud-de-prelles",
-      "name": "briancon al azud de prelles",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "durance-t7-saint-crepin-saint-clement",
-    "r": "Durance",
-    "s": "T7 Saint Crépin - Saint Clément",
-    "row": 565,
-    "conf": "alta",
-    "sc": 0.67,
-    "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
-    "name": "saint clement sur durance a la confluencia con el crevoux",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-      "name": "del canal de eslalon de l argentiere la bessee a saint",
-      "sc": 0.33
-     },
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
-      "name": "del pont de simoust en el guil a la pasarela de embrun",
-      "sc": 0
-     }
-    ]
-   },
-   {
-    "id": "durance-t8-saint-clement-le-rabioux",
-    "r": "Durance",
-    "s": "T8 Saint Clément - Le Rabioux",
-    "row": 567,
-    "conf": "alta",
-    "sc": 0.67,
-    "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
-    "name": "saint clement sur durance a la confluencia con el crevoux",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-      "name": "del canal de eslalon de l argentiere la bessee a saint",
-      "sc": 0.33
-     },
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
-      "name": "del pont de simoust en el guil a la pasarela de embrun",
-      "sc": 0
-     }
-    ]
-   },
-   {
     "id": "ebro-bikerafting-miravet-benifallet",
     "r": "Ebro",
     "s": "Bikerafting Miravet -Benifallet",
     "row": 140,
     "conf": "alta",
     "sc": 1,
-    "url": "https://thetrailcode.com/rios/ebro/miravet-a-benifallet",
-    "name": "miravet a benifallet",
+    "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
+    "name": "del embarcadero de miravet al antiguo paso de barca de",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
-      "name": "del embarcadero de miravet al antiguo paso de barca de",
+      "url": "https://thetrailcode.com/rios/ebro/miravet-a-benifallet",
+      "name": "miravet a benifallet",
       "sc": 1
      },
      {
@@ -19545,7 +19585,7 @@
     "s": "Desfiladero de los Hocinos",
     "row": 482,
     "conf": "alta",
-    "sc": 0.8,
+    "sc": 0.67,
     "url": "https://thetrailcode.com/rios/ebro/por-el-desfiladero-de-los-hocinos-hasta-el-puente-del-aire",
     "name": "por el desfiladero de los hocinos hasta el puente del aire",
     "alt": [
@@ -19628,6 +19668,28 @@
     ]
    },
    {
+    "id": "ebro-tortosa-illa-dels-bous-campredo",
+    "r": "Ebro",
+    "s": "Tortosa-Illa Dels Bous- Campredo",
+    "row": 71,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/ebro/del-club-de-rem-de-tortosa-al-parque-de-la-pedrera",
+    "name": "del club de rem de tortosa al parque de la pedrera",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
+      "name": "del embarcadero de miravet al antiguo paso de barca de",
+      "sc": 0.2
+     },
+     {
+      "url": "https://thetrailcode.com/rios/ebro/alto-ebro-s1",
+      "name": "alto ebro s1",
+      "sc": 0
+     }
+    ]
+   },
+   {
     "id": "egua-ferrate-a-salto-del-cilindro",
     "r": "Egua",
     "s": "Ferrate a salto del Cilindro",
@@ -19641,6 +19703,270 @@
       "url": "https://thetrailcode.com/rios/egua/del-puente-de-carretera-de-ferrate-a-la-poza-del-cilindro",
       "name": "del puente de carretera de ferrate a la poza del cilindro",
       "sc": 0.6
+     }
+    ]
+   },
+   {
+    "id": "esera-campo-base-rafting-esera",
+    "r": "Ésera",
+    "s": "Campo- Base Rafting Esera",
+    "row": 97,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-primer-puente-de-santaliestra-al-puente-de-la-a-139",
+      "name": "del primer puente de santaliestra al puente de la a 139",
+      "sc": 0.33
+     }
+    ]
+   },
+   {
+    "id": "esera-despues-piramides-perrarua",
+    "r": "Ésera",
+    "s": "Despues Piramides - Perrarua",
+    "row": 36,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua-2",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 634,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua-3",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 635,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua-4",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 636,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua-5",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 668,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua-6",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 669,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-campo-a-perrarua",
+    "r": "Ésera",
+    "s": "Integral- Campo a Perrarua",
+    "row": 168,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-de-campo-a-perarrua-2",
+    "r": "Ésera",
+    "s": "Integral de Campo a Perarrua",
+    "row": 329,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-de-campo-a-perarrua-3",
+    "r": "Ésera",
+    "s": "Integral de Campo a Perarrua",
+    "row": 333,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "esera-integral-de-campo-a-perarrua",
+    "r": "Ésera",
+    "s": "Integral de Campo a Perarrua",
+    "row": 328,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+    "name": "la playa de campo al primer puente de santaliestra",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+      "name": "del puente al norte de campo a la silla",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
+      "name": "del puente al norte de campo al puente de santaliestra",
+      "sc": 0.5
+     }
+    ]
+   },
+   {
+    "id": "etive-t0-upper-upper-etive",
+    "r": "Etive",
+    "s": "T0 Upper Upper Etive",
+    "row": 688,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/etive/upper-etive-desde-el-puente-de-kingshouse",
+    "name": "upper etive desde el puente de kingshouse",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/etive/cabecera-hasta-el-puente-de-kingshouse",
+      "name": "cabecera hasta el puente de kingshouse",
+      "sc": 0.25
+     },
+     {
+      "url": "https://thetrailcode.com/rios/etive/dalness-falls-a-loch-etive",
+      "name": "dalness falls a loch etive",
+      "sc": 0.25
      }
     ]
    },
@@ -19884,12 +20210,12 @@
      {
       "url": "https://thetrailcode.com/rios/gandara/tercera-seccion-del-mapa-del-gandara",
       "name": "tercera seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      },
      {
       "url": "https://thetrailcode.com/rios/gandara/cuarta-seccion-del-mapa-del-gandara",
       "name": "cuarta seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      }
     ]
    },
@@ -19906,12 +20232,12 @@
      {
       "url": "https://thetrailcode.com/rios/gandara/tercera-seccion-del-mapa-del-gandara",
       "name": "tercera seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      },
      {
       "url": "https://thetrailcode.com/rios/gandara/cuarta-seccion-del-mapa-del-gandara",
       "name": "cuarta seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      }
     ]
    },
@@ -20164,7 +20490,7 @@
     "s": "Cascada del Peñón de Tobalina",
     "row": 488,
     "conf": "alta",
-    "sc": 1,
+    "sc": 0.75,
     "url": "https://thetrailcode.com/rios/jerea/cascada-del-penon-en-pedrosa-de-tobalina",
     "name": "cascada del penon en pedrosa de tobalina",
     "alt": []
@@ -20304,6 +20630,72 @@
       "url": "https://thetrailcode.com/rios/lima-2/ponte-da-barca-a-gandra",
       "name": "ponte da barca a gandra",
       "sc": 0.25
+     }
+    ]
+   },
+   {
+    "id": "lima-t4-media-ponte-nero-ponte-militare-di-cevoli",
+    "r": "Lima",
+    "s": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
+    "row": 365,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
+    "name": "la diga di giardinetto a ponte nero",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
+      "name": "del ponte nero al ponte delle catene en fornoli",
+      "sc": 0.4
+     },
+     {
+      "url": "https://thetrailcode.com/rios/lima-2/ponte-da-barca-a-gandra",
+      "name": "ponte da barca a gandra",
+      "sc": 0.25
+     }
+    ]
+   },
+   {
+    "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2",
+    "r": "Lima",
+    "s": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
+    "row": 418,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
+    "name": "del ponte nero al ponte delle catene en fornoli",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/lima/del-ponte-sospeso-delle-ferriere-al-ponte-maggio",
+      "name": "del ponte sospeso delle ferriere al ponte maggio",
+      "sc": 0.4
+     },
+     {
+      "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
+      "name": "la diga di giardinetto a ponte nero",
+      "sc": 0.4
+     }
+    ]
+   },
+   {
+    "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene",
+    "r": "Lima",
+    "s": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
+    "row": 366,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
+    "name": "del ponte nero al ponte delle catene en fornoli",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/lima/del-ponte-sospeso-delle-ferriere-al-ponte-maggio",
+      "name": "del ponte sospeso delle ferriere al ponte maggio",
+      "sc": 0.4
+     },
+     {
+      "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
+      "name": "la diga di giardinetto a ponte nero",
+      "sc": 0.4
      }
     ]
    },
@@ -20590,6 +20982,28 @@
       "url": "https://thetrailcode.com/rios/mino/la-playa-de-goian-a-la-rampa-de-a-pasaxe",
       "name": "la playa de goian a la rampa de a pasaxe",
       "sc": 0.25
+     }
+    ]
+   },
+   {
+    "id": "moraca-middle",
+    "r": "Morača",
+    "s": "Middle",
+    "row": 598,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/moraca/del-radunov-most-de-nikonovac-a-la-playa-de-kravlja",
+    "name": "del radunov most de nikonovac a la playa de kravlja",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/moraca/del-puente-de-dragovica-polje-al-radunov-most-de-nikonovac",
+      "name": "del puente de dragovica polje al radunov most de nikonovac",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/moraca/kravlja-a-elvedelta",
+      "name": "kravlja a elvedelta",
+      "sc": 0
      }
     ]
    },
@@ -21492,6 +21906,28 @@
     ]
    },
    {
+    "id": "rioni-t7-tvishi-lower-11-8-km-iii-iii",
+    "r": "Rioni",
+    "s": "T7 – Tvishi Lower: 11,8 km · III (III+) ⭐⭐⭐⭐⭐",
+    "row": 737,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/rioni/zogishi-al-puente-final-de-tvishi-lower",
+    "name": "zogishi al puente final de tvishi lower",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/rioni/oni-al-puente-junto-a-la-desembocadura-del-krikhula-en",
+      "name": "oni al puente junto a la desembocadura del krikhula en",
+      "sc": 0.4
+     },
+     {
+      "url": "https://thetrailcode.com/rios/rioni/del-puente-del-sharaula-a-zogishi",
+      "name": "del puente del sharaula a zogishi",
+      "sc": 0.33
+     }
+    ]
+   },
+   {
     "id": "saja-t1-de-pozo-del-amo-a-saja",
     "r": "Saja",
     "s": "T1 de Pozo del Amo a Saja",
@@ -21806,7 +22242,7 @@
     "s": "T2 de Isle a Entraigues",
     "row": 377,
     "conf": "alta",
-    "sc": 0.75,
+    "sc": 0.6,
     "url": "https://thetrailcode.com/rios/sorgue/fontaine-de-vaucluse-a-l-isle-sur-la-sorgue",
     "name": "fontaine de vaucluse a l isle sur la sorgue",
     "alt": []
@@ -21896,6 +22332,28 @@
       "url": "https://thetrailcode.com/rios/tarn/pont-du-tarn-en-florac-a-sainte-enimie",
       "name": "pont du tarn en florac a sainte enimie",
       "sc": 0
+     }
+    ]
+   },
+   {
+    "id": "tarn-p5-moyen-tarn-classique",
+    "r": "Tarn",
+    "s": "P5 – Moyen Tarn classique",
+    "row": 775,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/tarn/la-retencion-de-la-vernede-al-puente-de-la-d998-en-cocures",
+    "name": "la retencion de la vernede al puente de la d998 en cocures",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/tarn/cocures-al-pont-du-tarn-en-florac",
+      "name": "cocures al pont du tarn en florac",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/tarn/les-vignes-al-puente-de-le-rozier",
+      "name": "les vignes al puente de le rozier",
+      "sc": 0.33
      }
     ]
    },
@@ -22164,6 +22622,23 @@
     ]
    },
    {
+    "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
+    "r": "Tryweryn",
+    "s": "Lower Tryweryn from National Whitewater Center to Bala",
+    "row": 49,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/tryweryn/del-national-white-water-centre-a-bala",
+    "name": "del national white water centre a bala",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/tryweryn/la-presa-de-llyn-celyn-al-centro-de-aguas-bravas",
+      "name": "la presa de llyn celyn al centro de aguas bravas",
+      "sc": 0
+     }
+    ]
+   },
+   {
     "id": "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
     "r": "Tummel",
     "s": "Upper Tummel – Dunalastair Dam a Tummel Bridge (Double Falls)",
@@ -22173,6 +22648,28 @@
     "url": "https://thetrailcode.com/rios/tummel/dunalastair-a-tummel-bridge",
     "name": "dunalastair a tummel bridge",
     "alt": []
+   },
+   {
+    "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+    "r": "Ubaye",
+    "s": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
+    "row": 584,
+    "conf": "alta",
+    "sc": 0.6,
+    "url": "https://thetrailcode.com/rios/ubaye/la-salida-de-las-gargantas-de-saint-paul-a-jausiers",
+    "name": "la salida de las gargantas de saint paul a jausiers",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/ubaye/jausiers-a-les-thuiles",
+      "name": "jausiers a les thuiles",
+      "sc": 0.5
+     },
+     {
+      "url": "https://thetrailcode.com/rios/ubaye/del-puente-de-les-thuiles-al-embarcadero-de-le-martinet",
+      "name": "del puente de les thuiles al embarcadero de le martinet",
+      "sc": 0.25
+     }
+    ]
    },
    {
     "id": "ubaye-t2-ubaye-jausiers-les-thuiles",
@@ -22577,7 +23074,7 @@
      {
       "url": "https://thetrailcode.com/rios/vjosa/la-playa-aguas-arriba-de-kelcyre-al-puente-de-dragot",
       "name": "la playa aguas arriba de kelcyre al puente de dragot",
-      "sc": 0.2
+      "sc": 0.17
      }
     ]
    },
@@ -22599,7 +23096,7 @@
      {
       "url": "https://thetrailcode.com/rios/vjosa/la-frontera-greco-albanesa-al-campamento-anterior-a-permet",
       "name": "la frontera greco albanesa al campamento anterior a permet",
-      "sc": 0.33
+      "sc": 0.17
      }
     ]
    },
@@ -22621,7 +23118,7 @@
      {
       "url": "https://thetrailcode.com/rios/vjosa/la-frontera-greco-albanesa-al-campamento-anterior-a-permet",
       "name": "la frontera greco albanesa al campamento anterior a permet",
-      "sc": 0.2
+      "sc": 0.17
      }
     ]
    },
@@ -23051,28 +23548,6 @@
     "alt": []
    },
    {
-    "id": "cabriel-aldea-de-los-carceles-al-parking-del-tete",
-    "r": "Cabriel",
-    "s": "Aldea de los carceles al parking del Tete",
-    "row": 137,
-    "conf": "media",
-    "sc": 1,
-    "url": "https://thetrailcode.com/rios/cabriel/tete",
-    "name": "tete",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/cabriel/los-carceles-al-area-recreativa-del-tete",
-      "name": "los carceles al area recreativa del tete",
-      "sc": 1
-     },
-     {
-      "url": "https://thetrailcode.com/rios/cabriel/tamayo-y-tete",
-      "name": "tamayo y tete",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
     "id": "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles",
     "r": "Cabriel",
     "s": "Salto presa despues embalse contreras a Aldea de los Carceles",
@@ -23156,28 +23631,6 @@
     ]
    },
    {
-    "id": "cinca-t0-de-hospital-a-ainsa",
-    "r": "Cinca",
-    "s": "T0 De Hospital a Ainsa",
-    "row": 805,
-    "conf": "media",
-    "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/cinca/la-presa-de-laspuna-en-lafortunada-al-puente-de-ainsa",
-    "name": "la presa de laspuna en lafortunada al puente de ainsa",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/cinca/del-puente-de-escalona-a-laspuna-al-puente-de-ainsa",
-      "name": "del puente de escalona a laspuna al puente de ainsa",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/cinca/del-parque-fluvial-de-fraga-a-la-pasarela-del-segre-en-la",
-      "name": "del parque fluvial de fraga a la pasarela del segre en la",
-      "sc": 0
-     }
-    ]
-   },
-   {
     "id": "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas",
     "r": "Cinqueta",
     "s": "T1 Gargantas de Chisten las 3 Gorgas rojas",
@@ -23205,14 +23658,14 @@
     "s": "Integral Grand Canyon",
     "row": 452,
     "conf": "media",
-    "sc": 0.43,
-    "url": "https://thetrailcode.com/rios/colorado/expedicion-de-lees-ferry-a-diamond-creek-por-el-gran-canon",
-    "name": "expedicion de lees ferry a diamond creek por el gran canon",
+    "sc": 0.4,
+    "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
+    "name": "lees ferry a soap creek camp",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
-      "sc": 0.4
+      "url": "https://thetrailcode.com/rios/colorado/expedicion-de-lees-ferry-a-diamond-creek-por-el-gran-canon",
+      "name": "expedicion de lees ferry a diamond creek por el gran canon",
+      "sc": 0.38
      },
      {
       "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
@@ -23227,14 +23680,14 @@
     "s": "Integral Grand Canyon",
     "row": 435,
     "conf": "media",
-    "sc": 0.43,
-    "url": "https://thetrailcode.com/rios/colorado/expedicion-de-lees-ferry-a-diamond-creek-por-el-gran-canon",
-    "name": "expedicion de lees ferry a diamond creek por el gran canon",
+    "sc": 0.4,
+    "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
+    "name": "lees ferry a soap creek camp",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
-      "sc": 0.4
+      "url": "https://thetrailcode.com/rios/colorado/expedicion-de-lees-ferry-a-diamond-creek-por-el-gran-canon",
+      "name": "expedicion de lees ferry a diamond creek por el gran canon",
+      "sc": 0.38
      },
      {
       "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
@@ -23366,12 +23819,12 @@
      {
       "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
       "name": "lees ferry a soap creek camp",
-      "sc": 0.5
+      "sc": 0.4
      },
      {
       "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
       "name": "soap creek camp a shinumo wash camp",
-      "sc": 0.5
+      "sc": 0.4
      }
     ]
    },
@@ -23388,56 +23841,12 @@
      {
       "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
       "name": "lees ferry a soap creek camp",
-      "sc": 0.5
+      "sc": 0.4
      },
      {
       "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
       "name": "soap creek camp a shinumo wash camp",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
-    "r": "Colorado",
-    "s": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
-    "row": 441,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
-    "name": "soap creek camp a shinumo wash camp",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
-      "name": "soap creek camp a kwagunt camp",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
-      "name": "shinumo wash camp a eminence camp",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
-    "r": "Colorado",
-    "s": "T6 Grand Canyon Tanner a Clear Creek Camp",
-    "row": 424,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp",
-    "name": "soap creek camp a shinumo wash camp",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
-      "name": "soap creek camp a kwagunt camp",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
-      "name": "shinumo wash camp a eminence camp",
-      "sc": 0.5
+      "sc": 0.4
      }
     ]
    },
@@ -23530,28 +23939,6 @@
     ]
    },
    {
-    "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
-    "r": "Deza",
-    "s": "Tres tramos superiores, T1, T2 y T3. Train section, upper section y el clásico III",
-    "row": 228,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/deza/del-puente-de-la-estacion-de-taboada-a-la-playa-de-a-carixa",
-    "name": "del puente de la estacion de taboada a la playa de a carixa",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/deza/cernadela-al-puente-de-la-cp-2017",
-      "name": "cernadela al puente de la cp 2017",
-      "sc": 0.33
-     },
-     {
-      "url": "https://thetrailcode.com/rios/deza/la-central-de-merza-al-puente-de-la-cp-2017",
-      "name": "la central de merza al puente de la cp 2017",
-      "sc": 0.25
-     }
-    ]
-   },
-   {
     "id": "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v",
     "r": "Dora Baltea",
     "s": "T6 Inferno Canyon (Runaz - Leverogne). Clase IV+ (V)",
@@ -23618,23 +24005,6 @@
     ]
    },
    {
-    "id": "drac-clasico-mekong-camping-a-puente",
-    "r": "Drac",
-    "s": "Clasico Mekong Camping a Puente",
-    "row": 264,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/drac/del-camping-les-rives-du-drac-al-pont-de-la-guinguette",
-    "name": "del camping les rives du drac al pont de la guinguette",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/drac/saint-jean-saint-nicolas-al-camping-les-rives-du-drac",
-      "name": "saint jean saint nicolas al camping les rives du drac",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
     "id": "drome-de-die-a-salhans-trainrafting",
     "r": "Drôme",
     "s": "De Die a Salhans. Trainrafting",
@@ -23679,45 +24049,23 @@
     ]
    },
    {
-    "id": "durance-clasico-confluencia-gil-a-embrun",
+    "id": "durance-slalom-l-argentiere-la-bessee",
     "r": "Durance",
-    "s": "Clásico Confluencia Gil a Embrun",
-    "row": 85,
+    "s": "Slalom L'Argentière la Bessée",
+    "row": 562,
     "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
-    "name": "del pont de simoust en el guil a la pasarela de embrun",
+    "sc": 0.4,
+    "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+    "name": "del canal de eslalon de l argentiere la bessee a saint",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
-      "name": "saint clement sur durance a la confluencia con el crevoux",
-      "sc": 0.43
+      "url": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee",
+      "name": "aguas abajo del azud de prelles a l argentiere la bessee",
+      "sc": 0.33
      },
      {
-      "url": "https://thetrailcode.com/rios/durance/la-confluencia-con-la-claree-a-briancon",
-      "name": "la confluencia con la claree a briancon",
-      "sc": 0.25
-     }
-    ]
-   },
-   {
-    "id": "durance-t9-le-rabioux-embrun",
-    "r": "Durance",
-    "s": "T9 Le Rabioux - Embrun",
-    "row": 568,
-    "conf": "media",
-    "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
-    "name": "del pont de simoust en el guil a la pasarela de embrun",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-      "name": "del canal de eslalon de l argentiere la bessee a saint",
-      "sc": 0
-     },
-     {
-      "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
-      "name": "saint clement sur durance a la confluencia con el crevoux",
+      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
+      "name": "del pont de simoust en el guil a la pasarela de embrun",
       "sc": 0
      }
     ]
@@ -23767,63 +24115,19 @@
     ]
    },
    {
-    "id": "ebro-tortosa-illa-dels-bous-campredo",
-    "r": "Ebro",
-    "s": "Tortosa-Illa Dels Bous- Campredo",
-    "row": 71,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/ebro/del-club-de-rem-de-tortosa-al-parque-de-la-pedrera",
-    "name": "del club de rem de tortosa al parque de la pedrera",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
-      "name": "del embarcadero de miravet al antiguo paso de barca de",
-      "sc": 0.2
-     },
-     {
-      "url": "https://thetrailcode.com/rios/ebro/alto-ebro-s1",
-      "name": "alto ebro s1",
-      "sc": 0
-     }
-    ]
-   },
-   {
-    "id": "esera-campo-base-rafting-esera",
-    "r": "Ésera",
-    "s": "Campo- Base Rafting Esera",
-    "row": 97,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-primer-puente-de-santaliestra-al-puente-de-la-a-139",
-      "name": "del primer puente de santaliestra al puente de la a 139",
-      "sc": 0.33
-     }
-    ]
-   },
-   {
     "id": "esera-campo-silla-2",
     "r": "Ésera",
     "s": "Campo-Silla",
     "row": 253,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
+    "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+    "name": "del puente al norte de campo a la silla",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
+      "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+      "name": "la playa de campo al primer puente de santaliestra",
+      "sc": 0.4
      },
      {
       "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
@@ -23839,13 +24143,13 @@
     "row": 654,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
+    "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+    "name": "del puente al norte de campo a la silla",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
+      "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+      "name": "la playa de campo al primer puente de santaliestra",
+      "sc": 0.4
      },
      {
       "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
@@ -23861,13 +24165,13 @@
     "row": 35,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
+    "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
+    "name": "del puente al norte de campo a la silla",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
+      "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
+      "name": "la playa de campo al primer puente de santaliestra",
+      "sc": 0.4
      },
      {
       "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
@@ -23877,232 +24181,12 @@
     ]
    },
    {
-    "id": "esera-despues-piramides-perrarua",
-    "r": "Ésera",
-    "s": "Despues Piramides - Perrarua",
-    "row": 36,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua-2",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 634,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua-3",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 635,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua-4",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 636,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua-5",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 668,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua-6",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 669,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-campo-a-perrarua",
-    "r": "Ésera",
-    "s": "Integral- Campo a Perrarua",
-    "row": 168,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-de-campo-a-perarrua-2",
-    "r": "Ésera",
-    "s": "Integral de Campo a Perarrua",
-    "row": 329,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-de-campo-a-perarrua-3",
-    "r": "Ésera",
-    "s": "Integral de Campo a Perarrua",
-    "row": 333,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
-    "id": "esera-integral-de-campo-a-perarrua",
-    "r": "Ésera",
-    "s": "Integral de Campo a Perarrua",
-    "row": 328,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra",
-    "name": "la playa de campo al primer puente de santaliestra",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla",
-      "name": "del puente al norte de campo a la silla",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-al-puente-de-santaliestra",
-      "name": "del puente al norte de campo al puente de santaliestra",
-      "sc": 0.5
-     }
-    ]
-   },
-   {
     "id": "esla-t1-de-cremenes-a-sabero-2",
     "r": "Esla",
     "s": "T1 de Crémenes a Sabero",
     "row": 629,
     "conf": "media",
-    "sc": 1,
+    "sc": 0.5,
     "url": "https://thetrailcode.com/rios/esla/cremenes",
     "name": "cremenes",
     "alt": [
@@ -24124,7 +24208,7 @@
     "s": "T1 de Crémenes a Sabero",
     "row": 484,
     "conf": "media",
-    "sc": 1,
+    "sc": 0.5,
     "url": "https://thetrailcode.com/rios/esla/cremenes",
     "name": "cremenes",
     "alt": [
@@ -24137,28 +24221,6 @@
       "url": "https://thetrailcode.com/rios/esla/el-dorado-a-la-presa-de-villalcampo",
       "name": "el dorado a la presa de villalcampo",
       "sc": 0
-     }
-    ]
-   },
-   {
-    "id": "etive-t0-upper-upper-etive",
-    "r": "Etive",
-    "s": "T0 Upper Upper Etive",
-    "row": 688,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/etive/upper-etive-desde-el-puente-de-kingshouse",
-    "name": "upper etive desde el puente de kingshouse",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/etive/cabecera-hasta-el-puente-de-kingshouse",
-      "name": "cabecera hasta el puente de kingshouse",
-      "sc": 0.25
-     },
-     {
-      "url": "https://thetrailcode.com/rios/etive/dalness-falls-a-loch-etive",
-      "name": "dalness falls a loch etive",
-      "sc": 0.25
      }
     ]
    },
@@ -24219,7 +24281,7 @@
      {
       "url": "https://thetrailcode.com/rios/gallego/del-pie-de-la-presa-de-la-pena-a-la-playa-de-murillo",
       "name": "del pie de la presa de la pena a la playa de murillo",
-      "sc": 0.33
+      "sc": 0.2
      },
      {
       "url": "https://thetrailcode.com/rios/gallego/carcavilla",
@@ -24241,12 +24303,12 @@
      {
       "url": "https://thetrailcode.com/rios/gandara/tercera-seccion-del-mapa-del-gandara",
       "name": "tercera seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      },
      {
       "url": "https://thetrailcode.com/rios/gandara/cuarta-seccion-del-mapa-del-gandara",
       "name": "cuarta seccion del mapa del gandara",
-      "sc": 0.33
+      "sc": 0.25
      }
     ]
    },
@@ -24667,72 +24729,6 @@
     ]
    },
    {
-    "id": "lima-t4-media-ponte-nero-ponte-militare-di-cevoli",
-    "r": "Lima",
-    "s": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
-    "row": 365,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
-    "name": "la diga di giardinetto a ponte nero",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
-      "name": "del ponte nero al ponte delle catene en fornoli",
-      "sc": 0.4
-     },
-     {
-      "url": "https://thetrailcode.com/rios/lima-2/ponte-da-barca-a-gandra",
-      "name": "ponte da barca a gandra",
-      "sc": 0.25
-     }
-    ]
-   },
-   {
-    "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2",
-    "r": "Lima",
-    "s": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
-    "row": 418,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
-    "name": "del ponte nero al ponte delle catene en fornoli",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/lima/del-ponte-sospeso-delle-ferriere-al-ponte-maggio",
-      "name": "del ponte sospeso delle ferriere al ponte maggio",
-      "sc": 0.4
-     },
-     {
-      "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
-      "name": "la diga di giardinetto a ponte nero",
-      "sc": 0.4
-     }
-    ]
-   },
-   {
-    "id": "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene",
-    "r": "Lima",
-    "s": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
-    "row": 366,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/lima/del-ponte-nero-al-ponte-delle-catene-en-fornoli",
-    "name": "del ponte nero al ponte delle catene en fornoli",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/lima/del-ponte-sospeso-delle-ferriere-al-ponte-maggio",
-      "name": "del ponte sospeso delle ferriere al ponte maggio",
-      "sc": 0.4
-     },
-     {
-      "url": "https://thetrailcode.com/rios/lima/la-diga-di-giardinetto-a-ponte-nero",
-      "name": "la diga di giardinetto a ponte nero",
-      "sc": 0.4
-     }
-    ]
-   },
-   {
     "id": "lukhunistkali-tx-lower-lukhunistkali",
     "r": "Lukhunistkali",
     "s": "TX Lower Lukhunistkali",
@@ -24821,28 +24817,6 @@
     ]
    },
    {
-    "id": "moraca-middle",
-    "r": "Morača",
-    "s": "Middle",
-    "row": 598,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/moraca/del-radunov-most-de-nikonovac-a-la-playa-de-kravlja",
-    "name": "del radunov most de nikonovac a la playa de kravlja",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/moraca/del-puente-de-dragovica-polje-al-radunov-most-de-nikonovac",
-      "name": "del puente de dragovica polje al radunov most de nikonovac",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/moraca/kravlja-a-elvedelta",
-      "name": "kravlja a elvedelta",
-      "sc": 0
-     }
-    ]
-   },
-   {
     "id": "moraca-platje-canyon",
     "r": "Morača",
     "s": "Platje Canyon",
@@ -24870,7 +24844,7 @@
     "s": "Upper",
     "row": 597,
     "conf": "media",
-    "sc": 0.6,
+    "sc": 0.5,
     "url": "https://thetrailcode.com/rios/moraca/del-puente-de-dragovica-polje-al-radunov-most-de-nikonovac",
     "name": "del puente de dragovica polje al radunov most de nikonovac",
     "alt": [
@@ -25035,7 +25009,7 @@
     "s": "Slalom Sort",
     "row": 77,
     "conf": "media",
-    "sc": 0.5,
+    "sc": 0.4,
     "url": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort",
     "name": "del camping de llavorsi al campo de regatas de sort",
     "alt": [
@@ -25285,41 +25259,19 @@
     ]
    },
    {
-    "id": "rioni-t7-tvishi-lower-11-8-km-iii-iii",
-    "r": "Rioni",
-    "s": "T7 – Tvishi Lower: 11,8 km · III (III+) ⭐⭐⭐⭐⭐",
-    "row": 737,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/rioni/zogishi-al-puente-final-de-tvishi-lower",
-    "name": "zogishi al puente final de tvishi lower",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/rioni/oni-al-puente-junto-a-la-desembocadura-del-krikhula-en",
-      "name": "oni al puente junto a la desembocadura del krikhula en",
-      "sc": 0.4
-     },
-     {
-      "url": "https://thetrailcode.com/rios/rioni/del-puente-del-sharaula-a-zogishi",
-      "name": "del puente del sharaula a zogishi",
-      "sc": 0.33
-     }
-    ]
-   },
-   {
     "id": "segre-tx-de-martinet-a-arseguel",
     "r": "Segre",
     "s": "TX DE Martinet a Arseguel",
     "row": 400,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/segre/del-puente-de-l-hostal-nou-de-martinet-al-pont-d-arseguel",
-    "name": "del puente de l hostal nou de martinet al pont d arseguel",
+    "url": "https://thetrailcode.com/rios/segre/la-restitucion-de-martinet-al-puente-de-arseguel",
+    "name": "la restitucion de martinet al puente de arseguel",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/segre/la-restitucion-de-martinet-al-puente-de-arseguel",
-      "name": "la restitucion de martinet al puente de arseguel",
-      "sc": 0.5
+      "url": "https://thetrailcode.com/rios/segre/del-puente-de-l-hostal-nou-de-martinet-al-pont-d-arseguel",
+      "name": "del puente de l hostal nou de martinet al pont d arseguel",
+      "sc": 0.33
      },
      {
       "url": "https://thetrailcode.com/rios/segre/del-puente-de-servicio-bajo-la-presa-de-alos-al-pont-del",
@@ -25461,28 +25413,6 @@
     "alt": []
    },
    {
-    "id": "soca-t1-camping-liza-koritnica-sprenica-1",
-    "r": "Soča",
-    "s": "T1 Camping Liza Koritnica - Sprenica 1",
-    "row": 101,
-    "conf": "media",
-    "sc": 0.4,
-    "url": "https://thetrailcode.com/rios/soca/velika-korita-a-la-confluencia-con-el-koritnica-en-vodenca",
-    "name": "velika korita a la confluencia con el koritnica en vodenca",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/soca/alto-de-lepena-velika-korita-a-boka",
-      "name": "alto de lepena velika korita a boka",
-      "sc": 0.25
-     },
-     {
-      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
-      "name": "tramo bajo de boka a kobarid",
-      "sc": 0
-     }
-    ]
-   },
-   {
     "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
     "r": "Soča",
     "s": "T1 Koritnica + T2 Soca to Slap Boka",
@@ -25493,13 +25423,13 @@
     "name": "alto de lepena velika korita a boka",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
-      "name": "tramo bajo de boka a kobarid",
+      "url": "https://thetrailcode.com/rios/soca/del-puente-de-cezsoca-al-acceso-de-boka",
+      "name": "del puente de cezsoca al acceso de boka",
       "sc": 0.5
      },
      {
-      "url": "https://thetrailcode.com/rios/soca/del-puente-de-cezsoca-al-acceso-de-boka",
-      "name": "del puente de cezsoca al acceso de boka",
+      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
+      "name": "tramo bajo de boka a kobarid",
       "sc": 0.5
      }
     ]
@@ -25511,12 +25441,12 @@
     "row": 92,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
-    "name": "tramo bajo de boka a kobarid",
+    "url": "https://thetrailcode.com/rios/soca/del-puente-de-cezsoca-al-acceso-de-boka",
+    "name": "del puente de cezsoca al acceso de boka",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/soca/del-puente-de-cezsoca-al-acceso-de-boka",
-      "name": "del puente de cezsoca al acceso de boka",
+      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
+      "name": "tramo bajo de boka a kobarid",
       "sc": 0.5
      },
      {
@@ -25555,12 +25485,12 @@
     "row": 109,
     "conf": "media",
     "sc": 0.5,
-    "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
-    "name": "tramo bajo de boka a kobarid",
+    "url": "https://thetrailcode.com/rios/soca/kobarid-al-puente-de-volce-en-tolmin",
+    "name": "kobarid al puente de volce en tolmin",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/soca/kobarid-al-puente-de-volce-en-tolmin",
-      "name": "kobarid al puente de volce en tolmin",
+      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
+      "name": "tramo bajo de boka a kobarid",
       "sc": 0.5
      },
      {
@@ -25703,28 +25633,6 @@
     ]
    },
    {
-    "id": "tarn-p5-moyen-tarn-classique",
-    "r": "Tarn",
-    "s": "P5 – Moyen Tarn classique",
-    "row": 775,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/tarn/la-retencion-de-la-vernede-al-puente-de-la-d998-en-cocures",
-    "name": "la retencion de la vernede al puente de la d998 en cocures",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/tarn/cocures-al-pont-du-tarn-en-florac",
-      "name": "cocures al pont du tarn en florac",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/tarn/les-vignes-al-puente-de-le-rozier",
-      "name": "les vignes al puente de le rozier",
-      "sc": 0.33
-     }
-    ]
-   },
-   {
     "id": "tekhuri-t3-nakalaveki-gorge",
     "r": "Tekhuri",
     "s": "T3 Nakalaveki Gorge",
@@ -25758,29 +25666,12 @@
     ]
    },
    {
-    "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
-    "r": "Tryweryn",
-    "s": "Lower Tryweryn from National Whitewater Center to Bala",
-    "row": 49,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/tryweryn/del-national-white-water-centre-a-bala",
-    "name": "del national white water centre a bala",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/tryweryn/la-presa-de-llyn-celyn-al-centro-de-aguas-bravas",
-      "name": "la presa de llyn celyn al centro de aguas bravas",
-      "sc": 0
-     }
-    ]
-   },
-   {
     "id": "tryweryn-national-whitewater-center-slalom",
     "r": "Tryweryn",
     "s": "National Whitewater Center Slalom",
     "row": 48,
     "conf": "media",
-    "sc": 0.5,
+    "sc": 0.4,
     "url": "https://thetrailcode.com/rios/tryweryn/del-national-white-water-centre-a-bala",
     "name": "del national white water centre a bala",
     "alt": [
@@ -25831,28 +25722,6 @@
     ]
    },
    {
-    "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
-    "r": "Ubaye",
-    "s": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
-    "row": 584,
-    "conf": "media",
-    "sc": 0.6,
-    "url": "https://thetrailcode.com/rios/ubaye/la-salida-de-las-gargantas-de-saint-paul-a-jausiers",
-    "name": "la salida de las gargantas de saint paul a jausiers",
-    "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/ubaye/jausiers-a-les-thuiles",
-      "name": "jausiers a les thuiles",
-      "sc": 0.5
-     },
-     {
-      "url": "https://thetrailcode.com/rios/ubaye/del-puente-de-les-thuiles-al-embarcadero-de-le-martinet",
-      "name": "del puente de les thuiles al embarcadero de le martinet",
-      "sc": 0.25
-     }
-    ]
-   },
-   {
     "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
     "r": "Ubaye",
     "s": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
@@ -25892,7 +25761,7 @@
      {
       "url": "https://thetrailcode.com/rios/ubaye/le-lauzet-al-puente-de-la-d954-en-serre-poncon-por-la-gorge",
       "name": "le lauzet al puente de la d954 en serre poncon por la gorge",
-      "sc": 0.2
+      "sc": 0.17
      }
     ]
    },
@@ -26069,7 +25938,7 @@
      {
       "url": "https://thetrailcode.com/rios/voxnan/voxbron-al-refugio-de-hylstrommen",
       "name": "voxbron al refugio de hylstrommen",
-      "sc": 0.5
+      "sc": 0.33
      },
      {
       "url": "https://thetrailcode.com/rios/voxnan/siksjon-a-rullbo",
@@ -26263,7 +26132,7 @@
      {
       "url": "https://thetrailcode.com/rios/arachthos/del-puente-de-politsa-a-la-playa-de-via-natura-en-plaka",
       "name": "del puente de politsa a la playa de via natura en plaka",
-      "sc": 0.25
+      "sc": 0.17
      }
     ]
    },
@@ -26445,7 +26314,7 @@
     "s": "T2 Bajo Cares",
     "row": 494,
     "conf": "baja",
-    "sc": 0.2,
+    "sc": 0.17,
     "url": "https://thetrailcode.com/rios/cares/aguas-abajo-de-la-presa-de-poncebos-al-puente-de-mier",
     "name": "aguas abajo de la presa de poncebos al puente de mier",
     "alt": [
@@ -26506,6 +26375,28 @@
     ]
    },
    {
+    "id": "cinca-t0-de-hospital-a-ainsa",
+    "r": "Cinca",
+    "s": "T0 De Hospital a Ainsa",
+    "row": 805,
+    "conf": "baja",
+    "sc": 0.25,
+    "url": "https://thetrailcode.com/rios/cinca/del-puente-de-escalona-a-laspuna-al-puente-de-ainsa",
+    "name": "del puente de escalona a laspuna al puente de ainsa",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/cinca/la-presa-de-laspuna-en-lafortunada-al-puente-de-ainsa",
+      "name": "la presa de laspuna en lafortunada al puente de ainsa",
+      "sc": 0.2
+     },
+     {
+      "url": "https://thetrailcode.com/rios/cinca/del-parque-fluvial-de-fraga-a-la-pasarela-del-segre-en-la",
+      "name": "del parque fluvial de fraga a la pasarela del segre en la",
+      "sc": 0
+     }
+    ]
+   },
+   {
     "id": "cinqueta-t2-el-clasico",
     "r": "Cinqueta",
     "s": "T2 El clásico",
@@ -26533,14 +26424,14 @@
     "s": "T3 Las dos últimas Gorgas",
     "row": 395,
     "conf": "baja",
-    "sc": 0.33,
+    "sc": 0.2,
     "url": "https://thetrailcode.com/rios/cinqueta/del-segundo-puente-de-la-pista-a-la-pasarela-de-las-gorgas",
     "name": "del segundo puente de la pista a la pasarela de las gorgas",
     "alt": [
      {
       "url": "https://thetrailcode.com/rios/cinqueta/la-pasarela-de-gorgas-rojas-al-aforo-del-molino-de-gistain",
       "name": "la pasarela de gorgas rojas al aforo del molino de gistain",
-      "sc": 0.33
+      "sc": 0.17
      },
      {
       "url": "https://thetrailcode.com/rios/cinqueta/del-puente-de-hormigon-al-puente-de-madera-de-plan",
@@ -26697,8 +26588,8 @@
       "sc": 0.25
      },
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
+      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
+      "name": "shinumo wash camp a eminence camp",
       "sc": 0.25
      }
     ]
@@ -26719,8 +26610,8 @@
       "sc": 0.25
      },
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
+      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
+      "name": "shinumo wash camp a eminence camp",
       "sc": 0.25
      }
     ]
@@ -26732,18 +26623,18 @@
     "row": 426,
     "conf": "baja",
     "sc": 0.33,
-    "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
-    "name": "soap creek camp a kwagunt camp",
+    "url": "https://thetrailcode.com/rios/colorado/eminence-camp-a-kwagunt-camp",
+    "name": "eminence camp a kwagunt camp",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
-      "sc": 0.33
+      "url": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-kwagunt-camp",
+      "name": "soap creek camp a kwagunt camp",
+      "sc": 0.25
      },
      {
       "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
       "name": "shinumo wash camp a eminence camp",
-      "sc": 0.33
+      "sc": 0.25
      }
     ]
    },
@@ -26763,8 +26654,8 @@
       "sc": 0.25
      },
      {
-      "url": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp",
-      "name": "lees ferry a soap creek camp",
+      "url": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp",
+      "name": "shinumo wash camp a eminence camp",
       "sc": 0.25
      }
     ]
@@ -27028,7 +26919,7 @@
     "s": "Slalom St.Clément",
     "row": 566,
     "conf": "baja",
-    "sc": 0.33,
+    "sc": 0.14,
     "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
     "name": "saint clement sur durance a la confluencia con el crevoux",
     "alt": [
@@ -27133,24 +27024,46 @@
     ]
    },
    {
+    "id": "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+    "r": "Durance",
+    "s": "T4 Gorge de Prelles (Prelles - L'Argentière)",
+    "row": 561,
+    "conf": "baja",
+    "sc": 0.33,
+    "url": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee",
+    "name": "aguas abajo del azud de prelles a l argentiere la bessee",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/durance/briancon-al-azud-de-prelles",
+      "name": "briancon al azud de prelles",
+      "sc": 0.33
+     },
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+      "name": "del canal de eslalon de l argentiere la bessee a saint",
+      "sc": 0.2
+     }
+    ]
+   },
+   {
     "id": "durance-t5-l-argentiere-la-roche-de-rame",
     "r": "Durance",
     "s": "T5 L'Argentière - La Roche de Rame",
     "row": 563,
     "conf": "baja",
     "sc": 0.33,
-    "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
-    "name": "del canal de eslalon de l argentiere la bessee a saint",
+    "url": "https://thetrailcode.com/rios/durance/del-puente-de-rochebrune-a-tallard",
+    "name": "del puente de rochebrune a tallard",
     "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+      "name": "del canal de eslalon de l argentiere la bessee a saint",
+      "sc": 0.2
+     },
      {
       "url": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee",
       "name": "aguas abajo del azud de prelles a l argentiere la bessee",
-      "sc": 0.33
-     },
-     {
-      "url": "https://thetrailcode.com/rios/durance/del-puente-de-rochebrune-a-tallard",
-      "name": "del puente de rochebrune a tallard",
-      "sc": 0.33
+      "sc": 0.17
      }
     ]
    },
@@ -27167,12 +27080,78 @@
      {
       "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
       "name": "del canal de eslalon de l argentiere la bessee a saint",
-      "sc": 0.25
+      "sc": 0.2
      },
      {
       "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
       "name": "saint clement sur durance a la confluencia con el crevoux",
-      "sc": 0.25
+      "sc": 0.14
+     }
+    ]
+   },
+   {
+    "id": "durance-t7-saint-crepin-saint-clement",
+    "r": "Durance",
+    "s": "T7 Saint Crépin - Saint Clément",
+    "row": 565,
+    "conf": "baja",
+    "sc": 0.29,
+    "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
+    "name": "saint clement sur durance a la confluencia con el crevoux",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+      "name": "del canal de eslalon de l argentiere la bessee a saint",
+      "sc": 0.2
+     },
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
+      "name": "del pont de simoust en el guil a la pasarela de embrun",
+      "sc": 0
+     }
+    ]
+   },
+   {
+    "id": "durance-t8-saint-clement-le-rabioux",
+    "r": "Durance",
+    "s": "T8 Saint Clément - Le Rabioux",
+    "row": 567,
+    "conf": "baja",
+    "sc": 0.29,
+    "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
+    "name": "saint clement sur durance a la confluencia con el crevoux",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+      "name": "del canal de eslalon de l argentiere la bessee a saint",
+      "sc": 0.2
+     },
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
+      "name": "del pont de simoust en el guil a la pasarela de embrun",
+      "sc": 0
+     }
+    ]
+   },
+   {
+    "id": "durance-t9-le-rabioux-embrun",
+    "r": "Durance",
+    "s": "T9 Le Rabioux - Embrun",
+    "row": 568,
+    "conf": "baja",
+    "sc": 0.2,
+    "url": "https://thetrailcode.com/rios/durance/del-pont-de-simoust-en-el-guil-a-la-pasarela-de-embrun",
+    "name": "del pont de simoust en el guil a la pasarela de embrun",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/durance/del-canal-de-eslalon-de-l-argentiere-la-bessee-a-saint",
+      "name": "del canal de eslalon de l argentiere la bessee a saint",
+      "sc": 0
+     },
+     {
+      "url": "https://thetrailcode.com/rios/durance/saint-clement-sur-durance-a-la-confluencia-con-el-crevoux",
+      "name": "saint clement sur durance a la confluencia con el crevoux",
+      "sc": 0
      }
     ]
    },
@@ -27182,14 +27161,14 @@
     "s": "Tortosa- Amposta",
     "row": 72,
     "conf": "baja",
-    "sc": 0.25,
+    "sc": 0.2,
     "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
     "name": "del embarcadero de miravet al antiguo paso de barca de",
     "alt": [
      {
       "url": "https://thetrailcode.com/rios/ebro/del-club-de-rem-de-tortosa-al-parque-de-la-pedrera",
       "name": "del club de rem de tortosa al parque de la pedrera",
-      "sc": 0.25
+      "sc": 0.2
      },
      {
       "url": "https://thetrailcode.com/rios/ebro/alto-ebro-s1",
@@ -27204,14 +27183,14 @@
     "s": "Tortosa-Amposta",
     "row": 73,
     "conf": "baja",
-    "sc": 0.25,
+    "sc": 0.2,
     "url": "https://thetrailcode.com/rios/ebro/del-embarcadero-de-miravet-al-antiguo-paso-de-barca-de",
     "name": "del embarcadero de miravet al antiguo paso de barca de",
     "alt": [
      {
       "url": "https://thetrailcode.com/rios/ebro/del-club-de-rem-de-tortosa-al-parque-de-la-pedrera",
       "name": "del club de rem de tortosa al parque de la pedrera",
-      "sc": 0.25
+      "sc": 0.2
      },
      {
       "url": "https://thetrailcode.com/rios/ebro/alto-ebro-s1",
@@ -27459,7 +27438,7 @@
      {
       "url": "https://thetrailcode.com/rios/guil/aguas-abajo-de-la-presa-de-maison-du-roy-al-pont-du-simoust",
       "name": "aguas abajo de la presa de maison du roy al pont du simoust",
-      "sc": 0.33
+      "sc": 0.29
      },
      {
       "url": "https://thetrailcode.com/rios/guil/del-pont-du-simoust-al-estadio-de-aguas-vivas-de-saint",
@@ -28015,14 +27994,14 @@
     "name": "la presa de colombieres al area de reals",
     "alt": [
      {
-      "url": "https://thetrailcode.com/rios/orb/del-inicio-al-final-del-estadio-de-slalom-de-reals",
-      "name": "del inicio al final del estadio de slalom de reals",
-      "sc": 0.25
-     },
-     {
       "url": "https://thetrailcode.com/rios/orb/roquebrun-al-final-del-estadio-de-reals",
       "name": "roquebrun al final del estadio de reals",
       "sc": 0.25
+     },
+     {
+      "url": "https://thetrailcode.com/rios/orb/del-inicio-al-final-del-estadio-de-slalom-de-reals",
+      "name": "del inicio al final del estadio de slalom de reals",
+      "sc": 0.2
      }
     ]
    },
@@ -28732,6 +28711,28 @@
     ]
    },
    {
+    "id": "soca-t1-camping-liza-koritnica-sprenica-1",
+    "r": "Soča",
+    "s": "T1 Camping Liza Koritnica - Sprenica 1",
+    "row": 101,
+    "conf": "baja",
+    "sc": 0.33,
+    "url": "https://thetrailcode.com/rios/soca/velika-korita-a-la-confluencia-con-el-koritnica-en-vodenca",
+    "name": "velika korita a la confluencia con el koritnica en vodenca",
+    "alt": [
+     {
+      "url": "https://thetrailcode.com/rios/soca/alto-de-lepena-velika-korita-a-boka",
+      "name": "alto de lepena velika korita a boka",
+      "sc": 0.25
+     },
+     {
+      "url": "https://thetrailcode.com/rios/soca/tramo-bajo-de-boka-a-kobarid",
+      "name": "tramo bajo de boka a kobarid",
+      "sc": 0
+     }
+    ]
+   },
+   {
     "id": "soca-t2-sprenica-1-tronovo-1-2",
     "r": "Soča",
     "s": "T2 Sprenica 1 - Tronovo 1",
@@ -29035,18 +29036,18 @@
     "row": 517,
     "conf": "baja",
     "sc": 0.2,
-    "url": "https://thetrailcode.com/rios/tech/le-tech-al-puente-de-la-d3-hacia-saint-laurent-de-cerdans",
-    "name": "le tech al puente de la d3 hacia saint laurent de cerdans",
+    "url": "https://thetrailcode.com/rios/tech/la-confluencia-del-riuferrer-a-pont-de-la-petite-provence",
+    "name": "la confluencia del riuferrer a pont de la petite provence",
     "alt": [
-     {
-      "url": "https://thetrailcode.com/rios/tech/la-confluencia-del-riuferrer-a-pont-de-la-petite-provence",
-      "name": "la confluencia del riuferrer a pont de la petite provence",
-      "sc": 0.2
-     },
      {
       "url": "https://thetrailcode.com/rios/tech/pont-de-la-petite-provence-a-la-pasarela-de-can-day",
       "name": "pont de la petite provence a la pasarela de can day",
-      "sc": 0.2
+      "sc": 0.17
+     },
+     {
+      "url": "https://thetrailcode.com/rios/tech/le-tech-al-puente-de-la-d3-hacia-saint-laurent-de-cerdans",
+      "name": "le tech al puente de la d3 hacia saint laurent de cerdans",
+      "sc": 0.14
      }
     ]
    },
@@ -29178,7 +29179,7 @@
      {
       "url": "https://thetrailcode.com/rios/ubaye/la-salida-de-las-gargantas-de-saint-paul-a-jausiers",
       "name": "la salida de las gargantas de saint paul a jausiers",
-      "sc": 0.25
+      "sc": 0.2
      }
     ]
    },
@@ -29254,14 +29255,14 @@
     "s": "Gorges Daluis",
     "row": 87,
     "conf": "baja",
-    "sc": 0.25,
+    "sc": 0.2,
     "url": "https://thetrailcode.com/rios/var/del-pont-des-roberts-al-campo-de-futbol-de-daluis",
     "name": "del pont des roberts al campo de futbol de daluis",
     "alt": [
      {
       "url": "https://thetrailcode.com/rios/var/del-pont-des-roberts-al-puente-de-la-d316-en-daluis",
       "name": "del pont des roberts al puente de la d316 en daluis",
-      "sc": 0.25
+      "sc": 0.2
      }
     ]
    },
