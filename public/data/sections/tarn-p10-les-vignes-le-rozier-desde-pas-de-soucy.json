@@ -47,7 +47,12 @@
     "min": "10",
     "good": "50",
     "max": "150",
-    "units": "m³/s"
+    "units": "m³/s",
+    "station": {
+      "src": "4-paddlers",
+      "id": "millau",
+      "api": false
+    }
   },
   "profileRef": {
     "drop": 22.5,

@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "embalses",
+      "id": "661",
+      "api": false
+    }
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6ttvyQ7od2bTBTHZJmJHl8x8LDBCEhLldl8rFjdPcr4GBcbIRoWC1D6cVEz38Eyh3Ll5Q3vIvejTnSwrCJxEseG8AGfFjNRjUvaI7VLe46uixhsKv",

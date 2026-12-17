@@ -44,7 +44,12 @@
     "min": "15",
     "good": "20-50",
     "max": "70",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": null,
+      "api": false
+    }
   },
   "profileRef": {
     "drop": 48,

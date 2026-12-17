@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": null,
+      "api": false
+    }
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO_cwpww4OAsBQK5zVEzhn-hW6gmpV5YlCFgwh2b4996WTxPFDpyWxayKyP4WZP68IvAkcXU05a4pEeFqPh_lvt0KqRpgI2qwDsGkKT9j5NtQVANSnOwv4fbmQfCcQ3_ZczNScBLTHwbF6TkSgS5jLXUg=w1600-h1600-no-gm",

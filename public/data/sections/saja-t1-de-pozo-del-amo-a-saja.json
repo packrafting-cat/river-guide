@@ -47,7 +47,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": null,
+      "api": false
+    }
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOeAC9kefYbWYDgfxAh-p0BD4moDxcmHljiFwwqaCcNzRSNYW0PxuHM_-TU-LlCMJfIPdflCgayB2it0E3x-bdcLmIQDI-ZOGFJR63HhpQctN95Qh5U",

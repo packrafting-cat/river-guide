@@ -47,7 +47,12 @@
     "min": "150",
     "good": null,
     "max": "600",
-    "units": "cm"
+    "units": "cm",
+    "station": {
+      "src": "jadran-ba",
+      "id": "Mostar",
+      "api": false
+    }
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNLpQfdcP4Cz5LFvtzdSdYw8exVJIAeyON4QtAiDESWL_C7EnfU6x5u5yOcuQonCeH9kMMaHik2XMFCeghOU8i2pjh45SDFlIf4BtbXENyzX6WladLg",

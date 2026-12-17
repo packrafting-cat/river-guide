@@ -44,7 +44,12 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "aca",
+      "id": null,
+      "api": false
+    }
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx",

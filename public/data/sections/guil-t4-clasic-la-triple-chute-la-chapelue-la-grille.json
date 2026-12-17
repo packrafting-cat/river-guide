@@ -47,7 +47,12 @@
     "min": "30",
     "good": "35-80",
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "queyraft",
+      "id": "guil",
+      "api": false
+    }
   },
   "profileRef": {
     "drop": 103,
