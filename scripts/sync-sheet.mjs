@@ -222,6 +222,7 @@ async function readSheet(token) {
   const values = (await r.json()).values;
   await addLinkColumn(token, values, 'KayakingSpain PDF', '__ksPdf');
   // Sitios de Google Maps de las columnas Inicio y Fin (solo para la auditoría de /admin/trazados/).
+  await addLinkColumn(token, values, 'Eaux Vives Topo', '__ev1');
   await addLinkColumn(token, values, 'Eaux Vives Topo 2', '__ev2');
   await addLinkColumn(token, values, 'Inicio', '__inicioLink');
   await addLinkColumn(token, values, 'Fin', '__finLink');
@@ -357,9 +358,10 @@ function buildSection(get, id, sourceRow) {
       wikiloc: url(get('wikilocUrl')),
       myMaps: myMapsViewer(get('googleMapUrl')),
       rivermap: url(get('riverMapUrl')),
-      eauxVives: url(get('eauxVivesUrl')),
-      // «Eaux Vives Topo 2»: enlace al recorrido concreto (parcours) dentro de la página del río.
-      eauxVivesSection: url(get('__ev2')),
+      // Eaux-Vives: «Eaux Vives Topo» enlaza a la página del río y «Eaux Vives Topo 2» al recorrido
+      // (parcours). «eauxVivesUrl» trae uno u otro según la fila: se usa solo como respaldo.
+      eauxVives: evRiver(url(get('__ev1'))) || evRiver(url(get('eauxVivesUrl'))),
+      eauxVivesSection: url(get('__ev2')) || (/\/parcours:\d+/.test(get('eauxVivesUrl') || '') ? url(get('eauxVivesUrl')) : null),
       kayakingSpain: url(get('riverGuruUrl')),
       kayakingSpainPdf: url(get('__ksPdf')),
       video: url(get('videoUrl')),
@@ -676,6 +678,8 @@ function sectionsFromRows(rows) {
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
 // nunca personas, compañeros ni notas.
 const calendar = { entries: [], invalid: [] };
+/** Página del río de Eaux-Vives a partir de un enlace que puede ser de un recorrido o de la descripción. */
+const evRiver = (u) => (u ? u.replace(/\/(parcours:\d+|description)\/?$/, '') : null);
 /** Desembarque tal cual en la hoja por id (para explicar en la auditoría por qué se descarta). */
 const rawCoords = {};
 /** Letra de columna de la hoja para cada cabecera que usa /admin/trazados/ (se rellena al leer la hoja). */
