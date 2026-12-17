@@ -57,15 +57,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY",
     "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6"
   },
-  "track": {
-    "km": 4.58,
-    "matched": false
-  },
+  "track": null,
   "page": "/rios/metsovikos/lower/",
-  "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "distancia y dificultad"
-  }
+  "durationEst": null
 }

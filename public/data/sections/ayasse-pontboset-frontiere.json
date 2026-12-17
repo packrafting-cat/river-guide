@@ -89,7 +89,15 @@
     "rivermap": "https://rivermap.org/map/?inf=1147#sKE---9xJ3A2V49bF2oXcf0pmEQkhG",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ayasse"
   },
-  "track": null,
+  "track": {
+    "km": 0.78,
+    "matched": true
+  },
   "page": "/rios/ayasse/pontboset-frontiere/",
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }
