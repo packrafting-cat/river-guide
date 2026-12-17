@@ -412,6 +412,13 @@
   "matched": true,
   "at": "2026-12-17T09:55:14.257Z"
  },
+ "ayasse-trambesere-la-chataigne": {
+  "key": "659c91146f0a",
+  "status": "ok",
+  "km": 0.93,
+  "matched": true,
+  "at": "2026-12-17T11:58:53.245Z"
+ },
  "bergantes-bajada-con-carlos": {
   "key": "66bd9b14ee09",
   "status": "ok",
@@ -1932,6 +1939,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:13.810Z"
  },
+ "lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2": {
+  "key": "1f2ae1726f6d",
+  "status": "ok",
+  "km": 8.79,
+  "matched": true,
+  "at": "2026-12-17T12:05:40.488Z"
+ },
  "loisach-griesenschlucht": {
   "key": "3bbcbe5de81d",
   "status": "ok",
@@ -2138,13 +2152,6 @@
   "km": 2.17,
   "matched": false,
   "at": "2026-12-17T09:58:17.114Z"
- },
- "metsovikos-upper": {
-  "key": "dc43c2fc8355",
-  "status": "ok",
-  "km": 2.33,
-  "matched": false,
-  "at": "2026-12-17T09:57:47.642Z"
  },
  "metsovikos-upper": {
   "key": "dc43c2fc8355",
@@ -3268,6 +3275,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:16.946Z"
  },
+ "sorgue-t2-de-isle-a-entraigues": {
+  "key": "a4584af10b0c",
+  "status": "ok",
+  "km": 18.25,
+  "matched": true,
+  "at": "2026-12-17T12:04:55.360Z"
+ },
  "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet": {
   "key": "48c2044af008",
   "status": "ok",
@@ -3606,8 +3620,8 @@
   "key": "be3aeea8e085",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-17T08:35:18.756Z"
+  "tries": 2,
+  "at": "2026-12-17T11:58:03.515Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",

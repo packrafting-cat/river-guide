@@ -89,7 +89,15 @@
     "rivermap": "https://rivermap.org/map/?inf=625#sKD---9vNe2RFV5c-QDIel7Ey0uupa",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ayasse"
   },
-  "track": null,
+  "track": {
+    "km": 0.93,
+    "matched": true
+  },
   "page": "/rios/ayasse/trambesere-la-chataigne/",
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }
