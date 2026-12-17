@@ -7,8 +7,9 @@ import { auditEauxVives } from './eauxvives.mjs';
 import { auditWwGuide } from './wwguide.mjs';
 import { auditRiverApp } from './riverapp.mjs';
 import { fetchLogos } from './logos.mjs';
+import { auditTrailCode } from './trailcode.mjs';
 
-const AUDITS = { eauxvives: auditEauxVives, wwguide: auditWwGuide, riverapp: auditRiverApp, logos: fetchLogos };
+const AUDITS = { eauxvives: auditEauxVives, wwguide: auditWwGuide, riverapp: auditRiverApp, logos: fetchLogos, trailcode: auditTrailCode };
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const OUT = path.join(ROOT, 'public', 'data', 'externos.json');
 

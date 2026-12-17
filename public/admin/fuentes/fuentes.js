@@ -73,6 +73,14 @@ const TABS = {
       <table><tr><th>Río</th><th>RiverApp</th><th class="n">Estaciones</th><th>Confianza</th><th></th></tr>${list.map((m) => `<tr><td><b>${esc(m.river)}</b> <span class="muted">${esc(m.cc)} · ${m.ids.length} tramos</span></td><td><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a></td><td class="n">${m.gauges ?? ''}</td><td>${conf(m.conf)}</td><td>${copy(m.url)}</td></tr>`).join('')}</table></div>
       <h2>Ríos de RiverApp con estación que no tenemos (ideas de tramos pendientes)</h2><div class="box">${Object.entries(ideas).map(([cc, is]) => `<details><summary>${esc(cc.toUpperCase())} (${is.length})</summary><p>${is.map((i) => `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="muted">${i.gauges}</span>`).join(' · ')}</p></details>`).join('')}</div>`;
   }],
+  tc: ['The Trail Code', () => {
+    const t = x.trailcode;
+    if (!t) return '<p class="muted">Sin datos.</p>';
+    const [f, list] = confFilter(t.proposals, 'tc');
+    return `<div class="kpis"><div class="kpi"><b>${t.total}</b><small>tramos en The Trail Code</small></div><div class="kpi"><b>${t.proposals.length}</b><small>tramos nuestros en ríos que tiene</small></div></div>
+      <h2>Tramos de The Trail Code (tarea 4)</h2><div class="box"><p class="muted">Emparejados por el río y los nombres del tramo (de su dirección). Los de confianza alta ya salen como botón en la ficha; para otro, columna nueva <code>trailCodeUrl</code>.</p>${f}
+      <table><tr><th>Tramo</th><th>The Trail Code</th><th>Confianza</th><th></th></tr>${list.map((p) => `<tr><td>${tramo(p)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>${p.alt?.length ? `<br><span class="muted">Otros: ${p.alt.map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(' · ')}</span>` : ''}</td><td>${conf(p.conf)}</td><td>${copy(p.url)}</td></tr>`).join('')}</table></div>`;
+  }],
 };
 
 let tab = location.hash.slice(1) in TABS ? location.hash.slice(1) : 'evRivers';

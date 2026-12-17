@@ -53,6 +53,8 @@ const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
 const EXT_RA = readExt('riverapp.json');
 const RA_RIVER = new Map((EXT_RA?.matches || []).filter((m) => m.conf === 'alta').flatMap((m) => m.ids.map((id) => [id, m.url])));
+const EXT_TC = readExt('trailcode.json');
+const TC_HIGH = new Map((EXT_TC?.proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const WW_HIGH = new Map((EXT_WW?.proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, p.url]));
 const SITE = (process.env.SITE_URL || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '');
 
@@ -397,6 +399,7 @@ function buildSection(get, id, sourceRow) {
       topoDirk: url(get('Topo Dirk URL')),
       wwGuide: url(get('wwGuideUrl')),
       riverApp: url(get('riverAppUrl')),
+      trailCode: url(get('trailCodeUrl')),
     }).filter(([, v]) => v)),
   };
 }
@@ -473,6 +476,8 @@ async function main() {
     if (!s.links?.wwGuide && WW_HIGH.has(s.id)) s.links = { ...s.links, wwGuide: WW_HIGH.get(s.id) };
     // RiverApp: página del río (sus tramos solo están en la app), emparejada por nombre y país.
     if (!s.links?.riverApp && RA_RIVER.has(s.id)) s.links = { ...s.links, riverApp: RA_RIVER.get(s.id) };
+    // The Trail Code (4): columna trailCodeUrl o emparejado de confianza alta (mismo río y nombres del tramo).
+    if (!s.links?.trailCode && TC_HIGH.has(s.id)) s.links = { ...s.links, trailCode: TC_HIGH.get(s.id) };
     // 27 · Engagement de Eaux-Vives (E1–E4) del recorrido enlazado.
     const ev = EXT_EV?.exposure?.[s.id];
     s.engagement = ev?.e ? { v: ev.e, src: 'Eaux-Vives' } : null;
