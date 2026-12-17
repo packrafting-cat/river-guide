@@ -58,7 +58,7 @@
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Fuentes</h1>
       <p class="lead">De dónde salen los datos de la guía: además de nuestra experiencia, enlazamos y consultamos estas 16 apps, guías, libros y fuentes oficiales. Gracias a todas.</p>
-      <nav class="src-jump"><a href="#guias">Guías y apps de ríos <small>6</small></a><a href="#oficiales">Datos oficiales de caudal <small>3</small></a><a href="#libros">Libros y topos <small>2</small></a><a href="#mapas">Mapas, tracks y meteorología <small>5</small></a></nav>
+      <nav class="src-jump"><a href="#guias">Guías y apps de ríos <small>6</small></a><a href="#oficiales">Datos oficiales de caudal <small>3</small></a><a href="#libros">Libros y topos <small>2</small></a><a href="#mapas">Mapas, tracks y meteorología <small>5</small></a><a href="#pendiente-y-dificultad">Pendiente y dificultad</a></nav>
     </div>
   </section>
   <main class="wrap idx">
@@ -143,6 +143,18 @@
       <p class="src-chips"><span class="src-chip">Meteo</span><span class="src-chip">🌍 Mundial</span><span class="src-chip">Gratis + premium</span></p>
       <p class="src-foot"><a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com ↗</a></p>
     </article></div></section>
+    <section class="sect" id="pendiente-y-dificultad"><h2>Pendiente y dificultad</h2>
+    <p>En cada ficha comparamos la pendiente del tramo con la del resto de la guía y con la de los tramos de su misma clase. Así es como lo calculamos:</p>
+    <ul>
+      <li>Partimos del GPX grabado durante el descenso y limpiamos el perfil: quitamos los picos del GPS (frecuentes en los cañones), recortamos las subidas imposibles y ajustamos una curva que siempre baja, porque un río no sube.</li>
+      <li>Si el GPX incluye una aproximación a pie o la vuelta de una ruta circular, esa parte no cuenta.</li>
+      <li>Con eso calculamos el desnivel, la pendiente media (desnivel ÷ km) y la pendiente máxima en 1 km.</li>
+      <li>Para comparar usamos todos los tramos de río verificados de la guía: «lo habitual» de una clase es la mitad central de sus tramos (del percentil 25 al 75). Los datos están en <a href="/data/pendientes.json">pendientes.json</a>.</li>
+    </ul>
+    <p>La pendiente orienta pero no decide la dificultad: con mucho caudal hay rápidos fuertes con poca pendiente (en el Grand Canyon del Colorado, clase III-IV con menos de 2 m/km), y un río suave de media puede concentrar el desnivel en un solo paso difícil. La clase de la ficha manda.</p>
+    <h3>Fuentes externas</h3>
+    <div class="src-grid"><article class="src-card"><h3>American Whitewater · escala internacional de dificultad</h3><p>La escala de clases I a VI que usamos, con rápidos de referencia para cada clase. La clase depende de la pendiente, pero también del caudal, los estrechamientos, los obstáculos y lo aislado que esté el río.</p><p class="src-foot"><a href="https://www.americanwhitewater.org/content/Wiki/safety:class1benchmarkrapids" target="_blank" rel="noopener">americanwhitewater.org ↗</a></p></article><article class="src-card"><h3>American Whitewater · ejemplo de ficha con pendiente media</h3><p>Sus fichas dan la clase, la longitud y la pendiente media en pies por milla (1 ft/mi ≈ 0,19 m/km). Es la base de la regla orientativa de las guías norteamericanas: clase I por debajo de ~2 m/km, II hasta ~4 y III hasta ~8.</p><p class="src-foot"><a href="https://www.americanwhitewater.org/content/River/view/river-detail/4068/" target="_blank" rel="noopener">americanwhitewater.org ↗</a></p></article><article class="src-card"><h3>American Whitewater · cómo se calcula la pendiente máxima</h3><p>Recuerda que no hay una forma estándar de calcular la pendiente máxima: depende del tramo de distancia que se mire. Nosotros usamos 1 km (o un cuarto del tramo si es corto).</p><p class="src-foot"><a href="https://www.americanwhitewater.org/content/River/view/river-detail/5564/reports/100630999" target="_blank" rel="noopener">americanwhitewater.org ↗</a></p></article><article class="src-card"><h3>Wikipedia · pendiente de un río (stream gradient)</h3><p>Qué es la pendiente de un río y cómo se mide: desnivel entre dos puntos dividido por la distancia, en m/km, pies por milla o %.</p><p class="src-foot"><a href="https://en.wikipedia.org/wiki/Stream_gradient" target="_blank" rel="noopener">en.wikipedia.org ↗</a></p></article><article class="src-card"><h3>Oregon State University · pendiente del cauce y clase (río Klamath)</h3><p>Estudio que compara la pendiente de los tramos de un río con su clase de aguas bravas: los tramos más empinados tienden a tener más clase, aunque no siempre.</p><p class="src-foot"><a href="https://web.engr.oregonstate.edu/~arrast/Report/W21/Shelby_CE513_final.pdf" target="_blank" rel="noopener">web.engr.oregonstate.edu ↗</a></p></article></div>
+  </section>
     <p class="muted">¿Falta alguna fuente o hay algún dato mal? <a href="mailto:info@packrafting.cat?subject=The%20River%20Guide%20%C2%B7%20fuentes">Escríbenos</a>.</p>
   </main>
 
