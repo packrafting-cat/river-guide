@@ -405,12 +405,12 @@
   "source": "wikiloc",
   "at": "2026-12-17T07:30:38.106Z"
  },
- "ayasse-trambesere-la-chataigne": {
-  "key": "659c91146f0a",
+ "ayasse-pontboset-frontiere": {
+  "key": "dfb5016dd2ad",
   "status": "ok",
-  "km": 0.93,
+  "km": 0.78,
   "matched": true,
-  "at": "2026-12-17T09:41:16.088Z"
+  "at": "2026-12-17T09:55:14.257Z"
  },
  "bergantes-bajada-con-carlos": {
   "key": "66bd9b14ee09",
@@ -1007,6 +1007,13 @@
   "error": "sin camino por el cauce",
   "tries": 1,
   "at": "2026-12-17T09:24:24.825Z"
+ },
+ "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
+  "key": "083c1dd3ea41",
+  "status": "ok",
+  "km": 2.38,
+  "matched": true,
+  "at": "2026-12-17T09:56:04.131Z"
  },
  "dora-baltea-t5-morgex-le-champs-clase-iv": {
   "key": "609321de552e",
@@ -2130,14 +2137,14 @@
   "status": "ok",
   "km": 2.17,
   "matched": false,
-  "at": "2026-12-17T09:46:09.886Z"
+  "at": "2026-12-17T09:58:17.114Z"
  },
- "metsovikos-lower": {
-  "key": "603e83cbd5da",
+ "metsovikos-upper": {
+  "key": "dc43c2fc8355",
   "status": "ok",
-  "km": 4.58,
+  "km": 2.33,
   "matched": false,
-  "at": "2026-12-17T09:46:36.610Z"
+  "at": "2026-12-17T09:57:47.642Z"
  },
  "mijares-caos-de-la-cola-del-pantano-de-arenoso": {
   "key": "e811333a0e33",
