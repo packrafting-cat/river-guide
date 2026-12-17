@@ -1,7 +1,7 @@
 // The Trail Code (tareas 4 y 32): guía en castellano de tramos para kayak y packraft (2000+ tramos, 38 países).
 // Empareja sus tramos con los nuestros por el río y los nombres del tramo (sacados de la dirección,
 // /rios/<río>/<tramo>). Contenido con todos los derechos reservados: solo enlazamos, no copiamos datos.
-import { get, text, tokens, overlap, riverKey } from './common.mjs';
+import { get, text, tokens, riverKey } from './common.mjs';
 
 const BASE = 'https://thetrailcode.com';
 const RE = /https?:\/\/(?:www\.)?thetrailcode\.com\/rios\/([a-z0-9-]+)\/([a-z0-9-]+)\/?/gi;
@@ -43,9 +43,19 @@ export async function auditTrailCode(sections, log = console.log) {
     const cands = byRiver.get(riverKey(s.river)) || [];
     if (!cands.length) continue;
     const ours = `${s.section} ${s.putIn || ''} ${s.takeOut || ''}`;
-    const sc = cands.map((t) => ({ t, sc: Math.round(overlap(t.slug.replace(/-/g, ' '), ours) * 100) / 100 })).sort((a, b) => b.sc - a.sc);
+    // Parecido estricto: palabras del tramo de Trail Code que están en el nuestro (embarque y desembarque
+    // incluidos) y al revés, sobre el total de palabras de cada lado. «alta» solo si coinciden al menos dos
+    // palabras y las dos direcciones pasan de la mitad.
+    const ourT = new Set(tokens(ours));
+    const sc = cands.map((t) => {
+      const T = [...new Set(tokens(t.slug.replace(/-/g, ' ')))];
+      const shared = T.filter((w) => ourT.has(w) || [...ourT].some((v) => v.length > 4 && w.length > 4 && v.slice(0, 5) === w.slice(0, 5))).length;
+      const a = T.length ? shared / T.length : 0;
+      const bb = ourT.size ? shared / Math.min(ourT.size, Math.max(T.length, 2)) : 0;
+      return { t, shared, sc: Math.round(Math.min(a, bb) * 100) / 100 };
+    }).sort((x, y) => y.sc - x.sc || y.shared - x.shared);
     const b = sc[0];
-    const conf = b.sc >= 0.67 && tokens(b.t.slug.replace(/-/g, ' ')).length >= 2 ? 'alta' : b.sc >= 0.34 ? 'media' : 'baja';
+    const conf = b.shared >= 2 && b.sc >= 0.6 ? 'alta' : b.shared >= 1 && b.sc >= 0.34 ? 'media' : 'baja';
     proposals.push({
       id: s.id, r: s.river, s: s.section, row: s.source?.row || null, conf, sc: b.sc,
       url: `${BASE}/rios/${b.t.river}/${b.t.slug}`, name: b.t.slug.replace(/-/g, ' '),
@@ -54,6 +64,6 @@ export async function auditTrailCode(sections, log = console.log) {
   }
   proposals.sort((a, b) => ({ alta: 0, media: 1, baja: 2 }[a.conf] - { alta: 0, media: 1, baja: 2 }[b.conf]) || a.r.localeCompare(b.r, 'es'));
   log(`Trail Code: ${proposals.length} tramos nuestros en ríos que tiene (${proposals.filter((p) => p.conf === 'alta').length} con confianza alta)`);
-  return { at: new Date().toISOString(), total: all.length, rivers: byRiver.size, proposals };
+  return { v: 2, at: new Date().toISOString(), total: all.length, rivers: byRiver.size, proposals };
 }
 export const _t = { text };
