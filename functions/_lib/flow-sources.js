@@ -1,0 +1,156 @@
+/**
+ * Caudal en tiempo real (backlog 72): un adaptador por fuente de datos.
+ *
+ * Todos tienen la misma forma, así que añadir una fuente nueva es añadir una entrada aquí (y su patrón de
+ * enlace en scripts/gauges.mjs):
+ *
+ *   SOURCES[src] = {
+ *     name, country, license, credit, home,   → para el selector y los créditos de la ficha
+ *     page(id)                                → página pública de la estación (si la hoja no trae enlace)
+ *     async fetch(id, sinceMs, env, meta)     → { points: [{ t, q, h }], meta? }
+ *   }
+ *
+ * Unidades normalizadas: t en milisegundos (UTC), q (caudal) en m³/s y h (nivel o altura) en metros.
+ * Cualquiera de los dos puede faltar (hay estaciones que solo dan nivel). `meta` es lo que el adaptador
+ * quiera recordar entre llamadas (p. ej. los ids de las series de SEPA); se guarda en D1 con la estación.
+ */
+
+const UA = { 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat; info@packrafting.cat)' };
+const DAY = 864e5;
+
+async function getJson(url, init = {}) {
+  const r = await fetch(url, { ...init, headers: { accept: 'application/json', ...UA, ...(init.headers || {}) }, cf: { cacheTtl: 300 } });
+  if (!r.ok && r.status !== 206) throw new Error(`HTTP ${r.status} en ${new URL(url).hostname}`);
+  return r.json();
+}
+async function getText(url) {
+  const r = await fetch(url, { headers: UA, cf: { cacheTtl: 300 } });
+  if (!r.ok) throw new Error(`HTTP ${r.status} en ${new URL(url).hostname}`);
+  return r.text();
+}
+const num = (v) => {
+  const n = typeof v === 'number' ? v : Number(String(v ?? '').trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+};
+const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+/** Junta dos series (caudal y nivel) por instante. */
+function merge(q, h) {
+  const m = new Map();
+  for (const [t, v] of q) if (v != null) m.set(t, { t, q: v, h: null });
+  for (const [t, v] of h) if (v != null) (m.get(t) || m.set(t, { t, q: null, h: null }).get(t)).h = v;
+  return [...m.values()].sort((a, b) => a.t - b.t);
+}
+
+/** Hora local de un país (p. ej. «2026-12-17 18:00» en Europe/Ljubljana) → milisegundos UTC. */
+function localToUtc(str, tz) {
+  const m = String(str || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return null;
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(guess)).map((p) => [p.type, p.value]));
+  const asLocal = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return guess - (asLocal - guess);
+}
+
+export const SOURCES = {
+  // ------------------------------------------------------------------ Francia
+  hubeau: {
+    name: "Hub'Eau · Vigicrues", country: 'Francia',
+    license: 'Licence Ouverte / Open Licence (Etalab)', credit: "Hub'Eau Hydrométrie (SCHAPI, Vigicrues)", home: 'https://hubeau.eaufrance.fr/page/api-hydrometrie',
+    page: (id) => `https://www.vigicrues.gouv.fr/station/${id}`,
+    async fetch(id, since) {
+      // observations_tr guarda el último mes. Q en l/s y H en mm.
+      const base = 'https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr';
+      const q = (g) => `${base}?code_entite=${encodeURIComponent(id)}&grandeur_hydro=${g}&date_debut_obs=${iso(since)}&size=20000&sort=asc&fields=date_obs,resultat_obs`;
+      const [rq, rh] = await Promise.allSettled([getJson(q('Q')), getJson(q('H'))]);
+      if (rq.status === 'rejected' && rh.status === 'rejected') throw rq.reason;
+      const rows = (r, k) => (r.status === 'fulfilled' ? r.value.data || [] : []).map((x) => [Date.parse(x.date_obs), num(x.resultat_obs) == null ? null : num(x.resultat_obs) / k]);
+      return { points: merge(rows(rq, 1000), rows(rh, 1000)) };
+    },
+  },
+
+  // ------------------------------------------------------------------ EE. UU.
+  usgs: {
+    name: 'USGS Water Data', country: 'EE. UU.',
+    license: 'Dominio público (U.S. Geological Survey)', credit: 'U.S. Geological Survey, Water Data for the Nation', home: 'https://waterdata.usgs.gov/',
+    page: (id) => `https://waterdata.usgs.gov/monitoring-location/USGS-${id}/`,
+    async fetch(id, since, env) {
+      // API nueva (la antigua waterservices.usgs.gov se apaga en febrero de 2027). 00060 = caudal (ft³/s), 00065 = altura (ft).
+      const key = env.USGS_API_KEY ? `&api_key=${encodeURIComponent(env.USGS_API_KEY)}` : '';
+      const url = (pc) => `https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-${encodeURIComponent(id)}&parameter_code=${pc}&datetime=${iso(since)}/..&limit=10000${key}`;
+      const [rq, rh] = await Promise.allSettled([getJson(url('00060')), getJson(url('00065'))]);
+      if (rq.status === 'rejected' && rh.status === 'rejected') throw rq.reason;
+      const rows = (r, k) => (r.status === 'fulfilled' ? r.value.features || [] : []).map((f) => {
+        const v = num(f.properties?.value);
+        return [Date.parse(f.properties?.time), v == null || v < -999 ? null : v * k];
+      });
+      return { points: merge(rows(rq, 0.0283168), rows(rh, 0.3048)) };
+    },
+  },
+
+  // ------------------------------------------------------------------ Escocia
+  sepa: {
+    name: 'SEPA', country: 'Escocia',
+    license: 'Open Government Licence v3.0', credit: 'Scottish Environment Protection Agency (SEPA)', home: 'https://waterlevels.sepa.org.uk/',
+    page: (id) => `https://waterlevels.sepa.org.uk/Station/${id}`,
+    async fetch(id, since, env, meta) {
+      const K = 'https://timeseries.sepa.org.uk/KiWIS/KiWIS?service=kisters&type=queryServices&datasource=0&format=json';
+      let ts = meta?.ts;
+      if (!ts) {
+        // Series de 15 minutos de la estación: S = nivel (m), Q = caudal (m³/s).
+        const rows = await getJson(`${K}&request=getTimeseriesList&station_no=${encodeURIComponent(id)}&returnfields=ts_id,ts_name,parametertype_name`);
+        const list = Array.isArray(rows) ? rows.slice(1) : [];
+        const pick = (types) => list.find((r) => types.includes(String(r[2]).toUpperCase()) && /^15\s*min/i.test(r[1]))?.[0]
+          || list.find((r) => types.includes(String(r[2]).toUpperCase()))?.[0] || null;
+        ts = { q: pick(['Q']), h: pick(['S', 'SG', 'H']) };
+        if (!ts.q && !ts.h) throw new Error('SEPA: la estación no tiene series de nivel ni de caudal');
+      }
+      const ids = [ts.q, ts.h].filter(Boolean).join(',');
+      const res = await getJson(`${K}&request=getTimeseriesValues&ts_id=${ids}&from=${iso(since)}&returnfields=Timestamp,Value`);
+      const by = Object.fromEntries((Array.isArray(res) ? res : []).map((s) => [String(s.ts_id), (s.data || []).map(([t, v]) => [Date.parse(t), num(v)])]));
+      return { points: merge(by[ts.q] || [], by[ts.h] || []), meta: { ts } };
+    },
+  },
+
+  // ------------------------------------------------------------------ Eslovenia
+  arso: {
+    name: 'ARSO', country: 'Eslovenia',
+    license: 'Datos públicos de ARSO (citar la fuente)', credit: 'Agencija RS za okolje (ARSO)', home: 'https://www.arso.gov.si/vode/podatki/',
+    page: (id) => `https://www.arso.gov.si/vode/podatki/amp/${id}_g_1.html`,
+    async fetch(id) {
+      // Solo da el último dato de cada estación: el histórico se va guardando en D1 con cada lectura.
+      const xml = await getText('https://www.arso.gov.si/xml/vode/hidro_podatki_zadnji.xml');
+      const code = String(id).replace(/^H/i, '');
+      const block = xml.match(new RegExp(`<postaja[^>]*sifra="${code}"[^>]*>([\\s\\S]*?)</postaja>`))?.[1];
+      if (!block) throw new Error(`ARSO: no aparece la estación ${id} en el XML`);
+      const tag = (n) => block.match(new RegExp(`<${n}>([^<]*)</${n}>`))?.[1]?.trim();
+      const t = localToUtc(tag('datum'), 'Europe/Ljubljana');
+      const h = num(tag('vodostaj'));
+      if (!t) throw new Error('ARSO: sin fecha');
+      return { points: [{ t, q: num(tag('pretok')), h: h == null ? null : h / 100 }] };
+    },
+  },
+
+  // ------------------------------------------------------------------ Suecia
+  smhi: {
+    name: 'SMHI', country: 'Suecia',
+    license: 'Creative Commons Attribution 4.0 (SMHI)', credit: 'SMHI (Sveriges meteorologiska och hydrologiska institut)', home: 'https://www.smhi.se/data/hydrologi',
+    page: (id) => `https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=${id},type=water`,
+    async fetch(id, since) {
+      // Parámetro 2 = caudal cada 15 min; si no lo hay, el 1 = caudal diario.
+      const base = 'https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter';
+      const tries = Date.now() - since <= DAY ? [[2, 'latest-day'], [2, 'latest-months'], [1, 'latest-months']] : [[2, 'latest-months'], [1, 'latest-months']];
+      let last;
+      for (const [p, period] of tries) {
+        try {
+          const j = await getJson(`${base}/${p}/station/${encodeURIComponent(id)}/period/${period}/data.json`);
+          const pts = (j.value || []).map((x) => ({ t: Number(x.date), q: num(x.value), h: null })).filter((x) => x.t >= since - DAY && x.q != null);
+          if (pts.length) return { points: pts };
+        } catch (e) { last = e; }
+      }
+      if (last) throw last;
+      return { points: [] };
+    },
+  },
+};

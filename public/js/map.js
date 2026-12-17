@@ -2,6 +2,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
+import { mountFlow, hasLiveFlow } from './flow-live.js?v=1';
 import { durationHtml, transportHtml } from './tramo-info.js?v=1';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
@@ -374,10 +375,11 @@ function detailHtml(d) {
     d.basin && ['Cuenca', esc(d.basin)],
   ].filter(Boolean);
   const f = d.flow;
-  const flow = f && (f.min || f.good || f.max || f.gauge) ? `
-    <section class="block"><h3>Caudal orientativo</h3>
-      <div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div>
-      ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
+  const live = hasLiveFlow(d);
+  const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
+    <section class="block"><h3>Caudal</h3>
+      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">Rango orientativo de Packrafting.cat.</p>` : ''}
+      ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';
   const links = LINKS.filter(([k]) => d.links?.[k]).map(([k, label, cls]) =>
@@ -448,6 +450,7 @@ async function select(id, { fly = true } = {}) {
     body.innerHTML = detailHtml(d);
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
+    mountFlow(body.querySelector('[data-flow-live]'), d);
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
     body.querySelectorAll('[data-crumb]').forEach((a) => a.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;

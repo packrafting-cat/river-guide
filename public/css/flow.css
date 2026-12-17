@@ -1,0 +1,51 @@
+/* Caudal en tiempo real (public/js/flow-live.js), en la ficha del mapa y en la página del tramo. */
+.fl { margin-top: 12px; border: 1px solid var(--line, #e2e8ec); border-radius: 10px; padding: 10px 12px; background: var(--card, #fff); }
+.fl-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.fl-live { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #c0392b; }
+.fl-src { font-size: 12px; color: var(--muted, #5b6b76); display: flex; gap: 6px; align-items: center; min-width: 0; flex: 1 1 200px; justify-content: flex-end; }
+.fl-src select { font: inherit; font-size: 13px; color: var(--ink, #0f1f2a); max-width: 100%; min-width: 0; padding: 4px 6px; border: 1px solid var(--line, #e2e8ec); border-radius: 6px; background: var(--bg, #f6f8f9); }
+.fl-src1 { font-size: 12px; color: var(--muted, #5b6b76); }
+.fl-msg { margin: 6px 0; color: var(--muted, #5b6b76); font-size: 14px; }
+.fl-now { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.fl-val { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.fl-val strong { font-size: 28px; line-height: 1.1; }
+.fl-val small { color: var(--muted, #5b6b76); font-size: 12px; width: 100%; }
+.fl-arrow { font-size: 24px; font-weight: 700; line-height: 1; }
+.fl-arrow.up, .fl-trend.up { color: #c0392b; }
+.fl-arrow.down, .fl-trend.down { color: #1f6fb2; }
+.fl-arrow.flat, .fl-trend.flat { color: var(--muted, #5b6b76); }
+.fl-meta { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.fl-trend { font-weight: 600; }
+.fl-status { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e3f6f4; color: #0d6f6a; }
+.fl-status.low { background: #fdecea; color: #a12b1f; }
+.fl-status.high { background: #fdecea; color: #a12b1f; }
+.fl-status.fair, .fl-status.fair-high { background: #fff4e0; color: #8a5300; }
+.fl-time { color: var(--muted, #5b6b76); font-size: 12px; }
+.fl-time.old { color: #8a5300; font-weight: 600; }
+.fl-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 10px 0 4px; }
+.fl-seg { display: inline-flex; border: 1px solid var(--line, #e2e8ec); border-radius: 8px; overflow: hidden; }
+.fl-seg button { font: inherit; font-size: 12px; border: 0; background: transparent; color: var(--ink, #0f1f2a); padding: 4px 10px; cursor: pointer; }
+.fl-seg button + button { border-left: 1px solid var(--line, #e2e8ec); }
+.fl-seg button[aria-pressed="true"] { background: var(--accent, #19a7a0); color: #fff; }
+.fl-chart { position: relative; }
+.fl-chart svg { display: block; width: 100%; height: 170px; touch-action: pan-y; }
+.fl-chart .grid line { stroke: var(--line, #e2e8ec); stroke-width: 1; }
+.fl-chart text { font-size: 10px; fill: var(--muted, #5b6b76); }
+.fl-chart .line { fill: none; stroke: var(--accent-ink, #0d6f6a); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.fl-chart .area { fill: var(--accent, #19a7a0); opacity: .12; }
+.fl-chart .z-good { fill: #19a7a0; opacity: .16; }
+.fl-chart .z-low, .fl-chart .z-high { fill: #e74c3c; opacity: .07; }
+.fl-chart .cur { stroke: var(--muted, #5b6b76); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.fl-chart .dot { fill: var(--accent-ink, #0d6f6a); stroke: #fff; stroke-width: 2; }
+.fl-tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--deep, #0b2230); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+.fl-units { margin: 2px 0 0; font-size: 11px; color: var(--muted, #5b6b76); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fl-units i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+.fl-units .k-good { background: rgba(25, 167, 160, .35); }
+.fl-units .k-low, .fl-units .k-high { background: rgba(231, 76, 60, .2); }
+.fl-note { font-size: 12px; color: var(--muted, #5b6b76); margin: 6px 0 0; }
+.fl-foot { font-size: 12px; color: var(--muted, #5b6b76); margin: 8px 0 0; }
+.fl-lic { white-space: nowrap; }
+[data-theme=dark] .fl { background: #13242e; }
+[data-theme=dark] .fl-status { background: #12403d; color: #8fe3dc; }
+[data-theme=dark] .fl-status.low, [data-theme=dark] .fl-status.high { background: #4a1f1a; color: #ffb4a9; }
+[data-theme=dark] .fl-status.fair, [data-theme=dark] .fl-status.fair-high { background: #4a3510; color: #ffd28a; }
