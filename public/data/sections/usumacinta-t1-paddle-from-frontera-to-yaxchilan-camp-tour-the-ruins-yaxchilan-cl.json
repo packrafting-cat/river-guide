@@ -18,6 +18,7 @@
   ],
   "km": 20,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -58,5 +59,11 @@
     "km": 19.2,
     "matched": true
   },
-  "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/"
+  "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "pendiente media de 1 m/km y dificultad"
+  }
 }

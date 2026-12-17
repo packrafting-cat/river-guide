@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -103,5 +104,6 @@
     "photos": "https://photos.app.goo.gl/87GipS7mUwcQDaueA"
   },
   "track": null,
-  "page": "/rios/cares/t1-alto-cares/"
+  "page": "/rios/cares/t1-alto-cares/",
+  "durationEst": null
 }

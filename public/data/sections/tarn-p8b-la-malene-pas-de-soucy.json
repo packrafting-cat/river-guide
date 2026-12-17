@@ -18,6 +18,7 @@
   ],
   "km": 9,
   "duration": "2–3 h (estimación)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -271,5 +272,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/p8b-la-malene-pas-de-soucy/"
+  "page": "/rios/tarn/p8b-la-malene-pas-de-soucy/",
+  "durationEst": null
 }

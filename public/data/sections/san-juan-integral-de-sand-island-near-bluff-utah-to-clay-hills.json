@@ -18,6 +18,7 @@
   ],
   "km": 133,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -66,5 +67,11 @@
     "km": 285.87,
     "matched": true
   },
-  "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/"
+  "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/",
+  "durationEst": {
+    "min": 60.5,
+    "max": 86,
+    "text": "60,5–86 h (varias jornadas)",
+    "basis": "pendiente media de 0,2 m/km y dificultad"
+  }
 }

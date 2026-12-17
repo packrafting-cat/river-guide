@@ -15,6 +15,7 @@
   "end": null,
   "km": 18,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -86,5 +87,11 @@
     "km": 17.14,
     "matched": true
   },
-  "page": "/rios/vezere/montignac-chateau-de-belcayre/"
+  "page": "/rios/vezere/montignac-chateau-de-belcayre/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "pendiente media de 0,1 m/km y dificultad"
+  }
 }

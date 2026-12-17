@@ -15,6 +15,7 @@
   "end": null,
   "km": 20,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -65,5 +66,11 @@
     "km": 22.57,
     "matched": true
   },
-  "page": "/rios/esera/despues-piramides-perrarua/"
+  "page": "/rios/esera/despues-piramides-perrarua/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 6,9 m/km y dificultad"
+  }
 }

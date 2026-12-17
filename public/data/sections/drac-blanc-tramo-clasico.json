@@ -15,6 +15,7 @@
   "end": null,
   "km": 5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -68,5 +69,11 @@
     "km": 4.46,
     "matched": true
   },
-  "page": "/rios/drac-blanc/tramo-clasico/"
+  "page": "/rios/drac-blanc/tramo-clasico/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 22,4 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 26,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -52,5 +53,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik"
   },
   "track": null,
-  "page": "/rios/usumacinta/t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d/"
+  "page": "/rios/usumacinta/t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

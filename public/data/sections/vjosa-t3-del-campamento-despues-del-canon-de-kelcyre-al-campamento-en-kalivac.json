@@ -18,6 +18,7 @@
   ],
   "km": 43,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -130,5 +131,11 @@
     "km": 42.96,
     "matched": true
   },
-  "page": "/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/"
+  "page": "/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/",
+  "durationEst": {
+    "min": 7.5,
+    "max": 10.5,
+    "text": "7,5–10,5 h (varias jornadas)",
+    "basis": "pendiente media de 1,9 m/km y dificultad"
+  }
 }

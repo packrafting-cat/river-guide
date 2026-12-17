@@ -18,6 +18,7 @@
   ],
   "km": 10.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -88,5 +89,11 @@
     "km": 10.8,
     "matched": true
   },
-  "page": "/rios/guadalquivir/clasico-despues-embalse-del-tranco/"
+  "page": "/rios/guadalquivir/clasico-despues-embalse-del-tranco/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "pendiente media de 3,9 m/km y dificultad"
+  }
 }

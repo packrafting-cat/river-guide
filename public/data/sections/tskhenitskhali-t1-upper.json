@@ -18,6 +18,7 @@
   ],
   "km": 7.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -52,5 +53,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yEFVHBUBD46OeFcCuC7Xg8reBu5lQ5M"
   },
   "track": null,
-  "page": "/rios/tskhenitskhali/t1-upper/"
+  "page": "/rios/tskhenitskhali/t1-upper/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

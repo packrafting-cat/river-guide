@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -62,5 +63,6 @@
     "photos": "https://photos.app.goo.gl/amxmr2GpLuMLrxAx5"
   },
   "track": null,
-  "page": "/rios/siurana/panta-de-siurana/"
+  "page": "/rios/siurana/panta-de-siurana/",
+  "durationEst": null
 }

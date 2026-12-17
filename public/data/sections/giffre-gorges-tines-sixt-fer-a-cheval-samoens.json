@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -79,5 +80,11 @@
     "km": 6.49,
     "matched": true
   },
-  "page": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/"
+  "page": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 11,7 m/km y dificultad"
+  }
 }

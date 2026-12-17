@@ -18,6 +18,7 @@
   ],
   "km": 23.68,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -272,5 +273,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/"
+  "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "pendiente media de 0,9 m/km y dificultad"
+  }
 }

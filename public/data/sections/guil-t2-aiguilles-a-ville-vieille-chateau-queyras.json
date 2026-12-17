@@ -18,6 +18,7 @@
   ],
   "km": 6.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -95,5 +96,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"
+  "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 16,5 m/km y dificultad"
+  }
 }

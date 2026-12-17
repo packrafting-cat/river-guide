@@ -18,6 +18,7 @@
   ],
   "km": 27.58,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -60,5 +61,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/vrbas/babin-potok-jajce/"
+  "page": "/rios/vrbas/babin-potok-jajce/",
+  "durationEst": {
+    "min": 5,
+    "max": 7.5,
+    "text": "5–7,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

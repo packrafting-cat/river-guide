@@ -18,6 +18,7 @@
   ],
   "km": 35.17,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -209,5 +210,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/orb/t1-colombieres-tarassac/"
+  "page": "/rios/orb/t1-colombieres-tarassac/",
+  "durationEst": {
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "pendiente media de 3,2 m/km y dificultad"
+  }
 }

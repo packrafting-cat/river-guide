@@ -15,6 +15,7 @@
   "end": null,
   "km": 18,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -141,5 +142,11 @@
     "km": 17.5,
     "matched": true
   },
-  "page": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki-2/"
+  "page": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki-2/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 3,5 m/km y dificultad"
+  }
 }

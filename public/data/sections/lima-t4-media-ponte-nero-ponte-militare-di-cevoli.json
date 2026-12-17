@@ -18,6 +18,7 @@
   ],
   "km": 3.7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -105,5 +106,11 @@
     "km": 3.65,
     "matched": true
   },
-  "page": "/rios/lima/t4-media-ponte-nero-ponte-militare-di-cevoli/"
+  "page": "/rios/lima/t4-media-ponte-nero-ponte-militare-di-cevoli/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 17 m/km y dificultad"
+  }
 }

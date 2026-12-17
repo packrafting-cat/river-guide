@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -202,5 +203,6 @@
     "photos": "https://photos.google.com/u/1/share/AF1QipNKc4OMThjEW9uwoV3dsUCcRf2dCo_ccgLuCu7LxHod2KHOUFBH94T3gW3dZHRm7A?hl=es&key=UWk5YjB2Q3RsTk9EMEZOLWZHcjRMZFVpYm1VZ093"
   },
   "track": null,
-  "page": "/rios/orb/t2-tarassac-ceps/"
+  "page": "/rios/orb/t2-tarassac-ceps/",
+  "durationEst": null
 }

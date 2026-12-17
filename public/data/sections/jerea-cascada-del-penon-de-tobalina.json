@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -80,5 +81,6 @@
     "photos": "https://photos.app.goo.gl/JLPcneJfxDcgcGik9"
   },
   "track": null,
-  "page": "/rios/jerea/cascada-del-penon-de-tobalina/"
+  "page": "/rios/jerea/cascada-del-penon-de-tobalina/",
+  "durationEst": null
 }

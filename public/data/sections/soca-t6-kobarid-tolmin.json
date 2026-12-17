@@ -18,6 +18,7 @@
   ],
   "km": 14,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -60,5 +61,11 @@
     "km": 13.63,
     "matched": true
   },
-  "page": "/rios/soca/t6-kobarid-tolmin/"
+  "page": "/rios/soca/t6-kobarid-tolmin/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 2,6 m/km y dificultad"
+  }
 }

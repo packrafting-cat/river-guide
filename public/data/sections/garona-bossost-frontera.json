@@ -15,6 +15,7 @@
   "end": null,
   "km": 9,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -56,5 +57,11 @@
     "km": 8.54,
     "matched": true
   },
-  "page": "/rios/garona/bossost-frontera/"
+  "page": "/rios/garona/bossost-frontera/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "pendiente media de 13,3 m/km y dificultad"
+  }
 }

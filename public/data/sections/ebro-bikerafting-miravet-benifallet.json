@@ -18,6 +18,7 @@
   ],
   "km": 25,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -73,5 +74,11 @@
     "km": 24.56,
     "matched": true
   },
-  "page": "/rios/ebro/bikerafting-miravet-benifallet/"
+  "page": "/rios/ebro/bikerafting-miravet-benifallet/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

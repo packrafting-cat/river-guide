@@ -18,6 +18,7 @@
   ],
   "km": 10.6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -258,5 +259,11 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
   },
   "track": null,
-  "page": "/rios/rioni/t5-scenic-run-dia-1-ghviara-chrebalo/"
+  "page": "/rios/rioni/t5-scenic-run-dia-1-ghviara-chrebalo/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 5,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -149,5 +150,11 @@
     "km": 4.77,
     "matched": true
   },
-  "page": "/rios/acheront/aqueronte-springs/"
+  "page": "/rios/acheront/aqueronte-springs/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 0,6 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 15,
   "duration": "2–3 h (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -72,5 +73,6 @@
     "km": 15.46,
     "matched": true
   },
-  "page": "/rios/allier/p19-dallet-joze/"
+  "page": "/rios/allier/p19-dallet-joze/",
+  "durationEst": null
 }

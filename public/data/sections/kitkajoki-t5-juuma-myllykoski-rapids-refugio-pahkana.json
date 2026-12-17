@@ -18,6 +18,7 @@
   ],
   "km": 25,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -71,5 +72,11 @@
     "km": 24.18,
     "matched": true
   },
-  "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/"
+  "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 8,
+    "text": "5,5–8 h",
+    "basis": "distancia y dificultad"
+  }
 }

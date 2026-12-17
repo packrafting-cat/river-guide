@@ -18,6 +18,7 @@
   ],
   "km": 22.2,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -146,5 +147,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/lumi-i-shales/t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder/"
+  "page": "/rios/lumi-i-shales/t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder/",
+  "durationEst": {
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "pendiente media de 12,1 m/km y dificultad"
+  }
 }

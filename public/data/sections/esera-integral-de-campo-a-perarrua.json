@@ -18,6 +18,7 @@
   ],
   "km": 23,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -67,5 +68,11 @@
     "km": 22.57,
     "matched": true
   },
-  "page": "/rios/esera/integral-de-campo-a-perarrua/"
+  "page": "/rios/esera/integral-de-campo-a-perarrua/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 6,9 m/km y dificultad"
+  }
 }

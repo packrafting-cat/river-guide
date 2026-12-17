@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Danubio</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Danubio</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -115,8 +115,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/42.955/19.160?42.955,19.160,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/42.955/19.160?42.955,19.160,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>7</small></h2>
           <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNE4kj1754uGf3a34c8E6V5C4eSm0YQMrM45ufNn6Ouds-q6TeAbxKZXAKzBJPQITlhfBJYu6gTBP4hXeZIBrCQ2mDVJoifF8tzSLSp3TARdKwy3DQw=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="2" aria-label="Foto 3"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczP42UO2d1CHsAL9ihQpJR2UD5gSLUZUvIINxJIGgXwJ_Pl1EwxNOEN7iMZnD82onUHXBinyDNvD-ve29387NaxbQ91tPemHQ8SJIotAFBKptmE74_Yl=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="3" aria-label="Foto 4"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNLtl0XERNhaNDjrGFnZI3giWUd3kxLZNRQnJ_2AQYTcUxewBM3LksFy6de_VlUTM2F1EKADHPKD0OBfR9-rMhHILJyxKCo1ylyUDrg4FY3NP7pxfrt=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="4" aria-label="Foto 5"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczP7f1taLkxev0cNn5VSTHIBog_zmvVGeqpyIihNlFeDcV-5rWbABez9i_EyvCo8ZdUr0_aERTga5ukBmgB9Yq7QHm4DPUJKhmcVkhC-vEeL0NtrVUmH=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="5" aria-label="Foto 6"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPxftz8SGY1vFcKuX5rYNZX0RClgfg3KdqXaUt0sqBTIk6zg1887jAeae678_w0PpiwXwEgATJs6bzY9UDcWFsNZwKEKiE2YaIFe4PIWm82SUcLvlcZ=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button><button type="button" data-i="6" aria-label="Foto 7"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMcnqxGHsiszVfmZKMYbxjTFrYonv_TK7kmGCgmoITAeR7dCaw-pltifnSu1qp3JClmGP3IcetEUAHxXBvvDCqrDbmilXX-WIfFc53VjITaJ5ayE5CG=w400-h300-c" alt="Bukovica · Upper" referrerpolicy="no-referrer"></button></div>
@@ -170,7 +172,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

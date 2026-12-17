@@ -18,6 +18,7 @@
   ],
   "km": 18.9,
   "duration": "3h30",
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -59,5 +60,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/ganges/t2-kaudilaya-a-shivpuri-clase-ii-iii-iii/"
+  "page": "/rios/ganges/t2-kaudilaya-a-shivpuri-clase-ii-iii-iii/",
+  "durationEst": null
 }

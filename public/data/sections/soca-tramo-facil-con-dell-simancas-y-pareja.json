@@ -18,6 +18,7 @@
   ],
   "km": 12,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -78,5 +79,11 @@
     "km": 11.46,
     "matched": true
   },
-  "page": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/"
+  "page": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 5,7 m/km y dificultad"
+  }
 }

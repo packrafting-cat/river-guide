@@ -18,6 +18,7 @@
   ],
   "km": 5.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -74,5 +75,11 @@
     "photos2": "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A"
   },
   "track": null,
-  "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/"
+  "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

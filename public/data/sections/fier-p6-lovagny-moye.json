@@ -18,6 +18,7 @@
   ],
   "km": 12.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -53,5 +54,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/fier/parcours:2833"
   },
   "track": null,
-  "page": "/rios/fier/p6-lovagny-moye/"
+  "page": "/rios/fier/p6-lovagny-moye/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

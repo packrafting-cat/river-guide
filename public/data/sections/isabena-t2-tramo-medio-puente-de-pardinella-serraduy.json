@@ -18,6 +18,7 @@
   ],
   "km": 5.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -66,5 +67,11 @@
     "km": 5.52,
     "matched": true
   },
-  "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/"
+  "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 18,8 m/km y dificultad"
+  }
 }

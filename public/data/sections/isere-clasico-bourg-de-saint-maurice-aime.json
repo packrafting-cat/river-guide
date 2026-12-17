@@ -15,6 +15,7 @@
   "end": null,
   "km": 21,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -65,5 +66,11 @@
     "km": 21.97,
     "matched": true
   },
-  "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/"
+  "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+  "durationEst": {
+    "min": 8,
+    "max": 11,
+    "text": "8–11 h (varias jornadas)",
+    "basis": "pendiente media de 0,1 m/km y dificultad"
+  }
 }

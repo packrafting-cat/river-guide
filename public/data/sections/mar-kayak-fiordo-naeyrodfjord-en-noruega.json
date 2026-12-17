@@ -18,6 +18,7 @@
   ],
   "km": 5,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -141,5 +142,11 @@
     "km": 5.75,
     "matched": true
   },
-  "page": "/rios/mar/kayak-fiordo-naeyrodfjord-en-noruega/"
+  "page": "/rios/mar/kayak-fiordo-naeyrodfjord-en-noruega/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "aguas sin corriente"
+  }
 }

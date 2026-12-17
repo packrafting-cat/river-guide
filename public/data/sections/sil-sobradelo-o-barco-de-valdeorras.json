@@ -18,6 +18,7 @@
   ],
   "km": 8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -73,5 +74,11 @@
     "km": 8.21,
     "matched": true
   },
-  "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/"
+  "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 2,4 m/km y dificultad"
+  }
 }

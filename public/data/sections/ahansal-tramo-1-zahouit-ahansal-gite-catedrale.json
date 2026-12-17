@@ -15,6 +15,7 @@
   "end": null,
   "km": 13,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -90,5 +91,11 @@
     "km": 13.11,
     "matched": true
   },
-  "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/",
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 17,2 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -61,5 +62,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
   },
   "track": null,
-  "page": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/"
+  "page": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/",
+  "durationEst": null
 }

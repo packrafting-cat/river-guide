@@ -18,6 +18,7 @@
   ],
   "km": 1.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -138,5 +139,11 @@
     "km": 1.5,
     "matched": true
   },
-  "page": "/rios/egua/ferrate-a-salto-del-cilindro/"
+  "page": "/rios/egua/ferrate-a-salto-del-cilindro/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 62 m/km y dificultad"
+  }
 }

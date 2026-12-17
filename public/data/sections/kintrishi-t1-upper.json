@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -52,5 +53,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1cMR7-c2d-IhtwRHZV3W9lmQ91NHqLHY"
   },
   "track": null,
-  "page": "/rios/kintrishi/t1-upper/"
+  "page": "/rios/kintrishi/t1-upper/",
+  "durationEst": null
 }

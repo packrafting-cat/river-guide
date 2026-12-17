@@ -15,6 +15,7 @@
   "end": null,
   "km": 13,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -153,5 +154,11 @@
     "km": 12.74,
     "matched": true
   },
-  "page": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/"
+  "page": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "pendiente media de 3,3 m/km y dificultad"
+  }
 }

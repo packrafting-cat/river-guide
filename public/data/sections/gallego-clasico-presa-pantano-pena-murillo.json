@@ -18,6 +18,7 @@
   ],
   "km": 9,
   "duration": null,
+  "transport": "Patinete-Packraft",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -99,5 +100,11 @@
     "km": 8.27,
     "matched": true
   },
-  "page": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  "page": "/rios/gallego/clasico-presa-pantano-pena-murillo/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 6,4 m/km y dificultad"
+  }
 }

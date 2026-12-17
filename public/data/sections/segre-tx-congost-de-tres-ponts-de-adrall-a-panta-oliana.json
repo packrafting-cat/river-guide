@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -50,5 +51,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
   },
   "track": null,
-  "page": "/rios/segre/tx-congost-de-tres-ponts-de-adrall-a-panta-oliana/"
+  "page": "/rios/segre/tx-congost-de-tres-ponts-de-adrall-a-panta-oliana/",
+  "durationEst": null
 }

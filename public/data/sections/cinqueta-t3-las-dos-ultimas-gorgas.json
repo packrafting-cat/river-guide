@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -50,5 +51,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:954"
   },
   "track": null,
-  "page": "/rios/cinqueta/t3-las-dos-ultimas-gorgas/"
+  "page": "/rios/cinqueta/t3-las-dos-ultimas-gorgas/",
+  "durationEst": null
 }

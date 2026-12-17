@@ -15,6 +15,7 @@
   "end": null,
   "km": 18,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -109,5 +110,11 @@
     "km": 17.52,
     "matched": true
   },
-  "page": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
+  "page": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6,
+    "text": "4,5–6 h",
+    "basis": "aguas sin corriente"
+  }
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -59,5 +60,11 @@
     "km": 0.64,
     "matched": true
   },
-  "page": "/rios/trent/slalom-park/"
+  "page": "/rios/trent/slalom-park/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

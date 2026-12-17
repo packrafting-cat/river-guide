@@ -18,6 +18,7 @@
   ],
   "km": 3.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -73,5 +74,11 @@
     "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9"
   },
   "track": null,
-  "page": "/rios/saja/t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos/"
+  "page": "/rios/saja/t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

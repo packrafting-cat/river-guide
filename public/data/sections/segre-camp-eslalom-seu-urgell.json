@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -50,5 +51,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre"
   },
   "track": null,
-  "page": "/rios/segre/camp-eslalom-seu-urgell/"
+  "page": "/rios/segre/camp-eslalom-seu-urgell/",
+  "durationEst": null
 }

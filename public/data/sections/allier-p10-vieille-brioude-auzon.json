@@ -18,6 +18,7 @@
   ],
   "km": 17,
   "duration": "3–4 h (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -65,5 +66,6 @@
     "km": 18.87,
     "matched": true
   },
-  "page": "/rios/allier/p10-vieille-brioude-auzon/"
+  "page": "/rios/allier/p10-vieille-brioude-auzon/",
+  "durationEst": null
 }

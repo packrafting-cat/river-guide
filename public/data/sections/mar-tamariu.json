@@ -15,6 +15,7 @@
   "end": null,
   "km": 10,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -55,5 +56,11 @@
     "km": 10.02,
     "matched": true
   },
-  "page": "/rios/mar/tamariu/"
+  "page": "/rios/mar/tamariu/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "aguas sin corriente"
+  }
 }

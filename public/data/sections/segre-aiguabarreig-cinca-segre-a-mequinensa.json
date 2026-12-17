@@ -15,6 +15,7 @@
   "end": null,
   "km": 8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -68,5 +69,11 @@
     "km": 7.92,
     "matched": true
   },
-  "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/"
+  "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

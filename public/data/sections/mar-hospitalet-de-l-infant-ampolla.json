@@ -15,6 +15,7 @@
   "end": null,
   "km": 28,
   "duration": null,
+  "transport": "Trainrafting",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -223,5 +224,11 @@
     "km": 28.19,
     "matched": true
   },
-  "page": "/rios/mar/hospitalet-de-l-infant-ampolla/"
+  "page": "/rios/mar/hospitalet-de-l-infant-ampolla/",
+  "durationEst": {
+    "min": 7,
+    "max": 9.5,
+    "text": "7–9,5 h (varias jornadas)",
+    "basis": "aguas sin corriente"
+  }
 }

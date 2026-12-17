@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -58,5 +59,6 @@
     "photos": "https://photos.app.goo.gl/XDzfrKceYxCMms8x8"
   },
   "track": null,
-  "page": "/rios/jucar/tramo-dos-aguas-8km/"
+  "page": "/rios/jucar/tramo-dos-aguas-8km/",
+  "durationEst": null
 }

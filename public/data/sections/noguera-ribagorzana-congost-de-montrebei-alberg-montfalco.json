@@ -15,6 +15,7 @@
   "end": null,
   "km": 26,
   "duration": "7-9 horas",
+  "transport": "Packraft Solo",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -85,5 +86,6 @@
     "km": 25.13,
     "matched": true
   },
-  "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"
+  "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/",
+  "durationEst": null
 }

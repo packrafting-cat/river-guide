@@ -18,6 +18,7 @@
   ],
   "km": 12,
   "duration": "3 h (EVO)",
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -66,5 +67,6 @@
     "km": 9.83,
     "matched": true
   },
-  "page": "/rios/allier/p6-monistrol-prades/"
+  "page": "/rios/allier/p6-monistrol-prades/",
+  "durationEst": null
 }

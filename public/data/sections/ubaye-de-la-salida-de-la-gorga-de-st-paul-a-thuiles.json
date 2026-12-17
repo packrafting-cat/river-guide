@@ -18,6 +18,7 @@
   ],
   "km": 28.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -75,5 +76,11 @@
     "km": 28.36,
     "matched": true
   },
-  "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/"
+  "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "pendiente media de 10,8 m/km y dificultad"
+  }
 }

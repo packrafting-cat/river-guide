@@ -18,6 +18,7 @@
   ],
   "km": 2.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -93,5 +94,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/mino/t1-tramo-belesar-chantada/"
+  "page": "/rios/mino/t1-tramo-belesar-chantada/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 6,2 m/km y dificultad"
+  }
 }

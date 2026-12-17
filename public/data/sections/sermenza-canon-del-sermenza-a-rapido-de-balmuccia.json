@@ -18,6 +18,7 @@
   ],
   "km": 2.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -128,5 +129,11 @@
     "km": 2.28,
     "matched": true
   },
-  "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/"
+  "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 16,7 m/km y dificultad"
+  }
 }

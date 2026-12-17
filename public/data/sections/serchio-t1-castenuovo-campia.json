@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -62,5 +63,11 @@
     "km": 6.95,
     "matched": true
   },
-  "page": "/rios/serchio/t1-castenuovo-campia/"
+  "page": "/rios/serchio/t1-castenuovo-campia/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

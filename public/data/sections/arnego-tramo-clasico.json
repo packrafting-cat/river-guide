@@ -15,6 +15,7 @@
   "end": null,
   "km": 9.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -125,5 +126,11 @@
     "km": 9.57,
     "matched": true
   },
-  "page": "/rios/arnego/tramo-clasico/"
+  "page": "/rios/arnego/tramo-clasico/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 8,7 m/km y dificultad"
+  }
 }

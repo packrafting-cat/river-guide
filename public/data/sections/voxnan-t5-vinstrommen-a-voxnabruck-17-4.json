@@ -18,6 +18,7 @@
   ],
   "km": 17.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -272,5 +273,11 @@
     "km": 27.24,
     "matched": true
   },
-  "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/"
+  "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/",
+  "durationEst": {
+    "min": 6,
+    "max": 8,
+    "text": "6–8 h",
+    "basis": "pendiente media de 1 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -61,5 +62,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316"
   },
   "track": null,
-  "page": "/rios/durance/t7-saint-crepin-saint-clement/"
+  "page": "/rios/durance/t7-saint-crepin-saint-clement/",
+  "durationEst": null
 }

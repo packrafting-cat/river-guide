@@ -18,6 +18,7 @@
   ],
   "km": 9.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -183,5 +184,11 @@
     "km": 9.86,
     "matched": true
   },
-  "page": "/rios/deza/t1-train-section/"
+  "page": "/rios/deza/t1-train-section/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 7,6 m/km y dificultad"
+  }
 }

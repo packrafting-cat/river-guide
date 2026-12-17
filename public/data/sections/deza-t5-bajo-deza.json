@@ -15,6 +15,7 @@
   "end": null,
   "km": 8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -113,5 +114,11 @@
     "km": 8.01,
     "matched": true
   },
-  "page": "/rios/deza/t5-bajo-deza/"
+  "page": "/rios/deza/t5-bajo-deza/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 8 m/km y dificultad"
+  }
 }

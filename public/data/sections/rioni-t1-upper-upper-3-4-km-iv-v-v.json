@@ -18,6 +18,7 @@
   ],
   "km": 3.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -215,5 +216,11 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
   },
   "track": null,
-  "page": "/rios/rioni/t1-upper-upper-3-4-km-iv-v-v/"
+  "page": "/rios/rioni/t1-upper-upper-3-4-km-iv-v-v/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

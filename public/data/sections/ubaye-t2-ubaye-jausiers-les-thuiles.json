@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -61,5 +62,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye"
   },
   "track": null,
-  "page": "/rios/ubaye/t2-ubaye-jausiers-les-thuiles/"
+  "page": "/rios/ubaye/t2-ubaye-jausiers-les-thuiles/",
+  "durationEst": null
 }

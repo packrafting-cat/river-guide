@@ -18,6 +18,7 @@
   ],
   "km": 25.1,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -150,5 +151,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/"
+  "page": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/",
+  "durationEst": {
+    "min": 7,
+    "max": 10,
+    "text": "7–10 h (varias jornadas)",
+    "basis": "pendiente media de 2,7 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 2.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -58,5 +59,11 @@
     "km": 2.22,
     "matched": true
   },
-  "page": "/rios/mino/t2-de-melgacao-a-arbo-frontera-con-portugal/"
+  "page": "/rios/mino/t2-de-melgacao-a-arbo-frontera-con-portugal/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 3,2 m/km y dificultad"
+  }
 }

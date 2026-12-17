@@ -15,6 +15,7 @@
   "end": null,
   "km": 16,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -80,5 +81,11 @@
     "km": 16.37,
     "matched": true
   },
-  "page": "/rios/esera/campo-base-rafting-esera/"
+  "page": "/rios/esera/campo-base-rafting-esera/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 7,2 m/km y dificultad"
+  }
 }

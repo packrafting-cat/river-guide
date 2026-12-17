@@ -18,6 +18,7 @@
   ],
   "km": 35,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -113,5 +114,11 @@
     "km": 34.68,
     "matched": true
   },
-  "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/"
+  "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

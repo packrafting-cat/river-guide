@@ -18,6 +18,7 @@
   ],
   "km": 10,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -108,5 +109,11 @@
     "km": 9.79,
     "matched": true
   },
-  "page": "/rios/ahansal/gite-catedral-tilloguite/"
+  "page": "/rios/ahansal/gite-catedral-tilloguite/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 2 m/km y dificultad"
+  }
 }

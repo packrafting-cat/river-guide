@@ -15,6 +15,7 @@
   "end": null,
   "km": 42,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -91,5 +92,11 @@
     "km": 41.82,
     "matched": true
   },
-  "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/"
+  "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
+  "durationEst": {
+    "min": 8,
+    "max": 11,
+    "text": "8–11 h (varias jornadas)",
+    "basis": "río de aguas tranquilas"
+  }
 }

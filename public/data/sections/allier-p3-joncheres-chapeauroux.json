@@ -18,6 +18,7 @@
   ],
   "km": 11,
   "duration": "1 h 30 (EVO)",
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -66,5 +67,6 @@
     "km": 9.56,
     "matched": true
   },
-  "page": "/rios/allier/p3-joncheres-chapeauroux/"
+  "page": "/rios/allier/p3-joncheres-chapeauroux/",
+  "durationEst": null
 }

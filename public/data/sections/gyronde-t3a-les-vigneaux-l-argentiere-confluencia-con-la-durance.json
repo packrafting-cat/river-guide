@@ -18,6 +18,7 @@
   ],
   "km": 3,
   "duration": null,
+  "transport": null,
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -89,5 +90,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/"
+  "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 16,7 m/km y dificultad"
+  }
 }

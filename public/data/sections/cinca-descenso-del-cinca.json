@@ -15,6 +15,7 @@
   "end": null,
   "km": 19,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -148,5 +149,11 @@
     "km": 18.53,
     "matched": true
   },
-  "page": "/rios/cinca/descenso-del-cinca/"
+  "page": "/rios/cinca/descenso-del-cinca/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

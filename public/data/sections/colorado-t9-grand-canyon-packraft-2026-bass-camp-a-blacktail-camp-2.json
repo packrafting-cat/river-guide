@@ -18,6 +18,7 @@
   ],
   "km": 18.65,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -139,5 +140,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/"
+  "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9.5,
+    "text": "6,5–9,5 h (varias jornadas)",
+    "basis": "pendiente media de 1 m/km y dificultad"
+  }
 }

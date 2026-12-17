@@ -18,6 +18,7 @@
   ],
   "km": 8.91,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -84,5 +85,11 @@
     "km": 8.91,
     "matched": true
   },
-  "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2/"
+  "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 5,6 m/km y dificultad"
+  }
 }

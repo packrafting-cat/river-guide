@@ -18,6 +18,7 @@
   ],
   "km": 14.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -74,5 +75,11 @@
     "km": 14.41,
     "matched": true
   },
-  "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/"
+  "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 9,3 m/km y dificultad"
+  }
 }

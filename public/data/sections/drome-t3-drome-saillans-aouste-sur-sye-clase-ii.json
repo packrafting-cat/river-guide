@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -53,5 +54,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/drome"
   },
   "track": null,
-  "page": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/"
+  "page": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 17.3,
   "duration": "3h30m",
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -79,5 +80,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/alaknanda/t2-middle-alaknanda/"
+  "page": "/rios/alaknanda/t2-middle-alaknanda/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 20,
   "duration": null,
+  "transport": "Trainrafting",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -157,5 +158,11 @@
     "km": 19.95,
     "matched": true
   },
-  "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/"
+  "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "pendiente media de 1,5 m/km y dificultad"
+  }
 }

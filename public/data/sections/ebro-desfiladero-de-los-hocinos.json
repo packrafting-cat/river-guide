@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -67,5 +68,6 @@
     "photos": "https://photos.app.goo.gl/QCWpdGnxKmSCg5EB9"
   },
   "track": null,
-  "page": "/rios/ebro/desfiladero-de-los-hocinos/"
+  "page": "/rios/ebro/desfiladero-de-los-hocinos/",
+  "durationEst": null
 }

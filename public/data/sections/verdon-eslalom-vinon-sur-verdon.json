@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -88,5 +89,11 @@
     "km": 1.17,
     "matched": true
   },
-  "page": "/rios/verdon/eslalom-vinon-sur-verdon/"
+  "page": "/rios/verdon/eslalom-vinon-sur-verdon/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

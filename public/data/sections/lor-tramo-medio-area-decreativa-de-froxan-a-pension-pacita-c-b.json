@@ -18,6 +18,7 @@
   ],
   "km": 12,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -73,5 +74,11 @@
     "km": 11.52,
     "matched": true
   },
-  "page": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/"
+  "page": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "pendiente media de 6,8 m/km y dificultad"
+  }
 }

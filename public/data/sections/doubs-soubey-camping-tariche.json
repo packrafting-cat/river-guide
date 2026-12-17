@@ -15,6 +15,7 @@
   "end": null,
   "km": 18,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -70,5 +71,11 @@
     "km": 17.92,
     "matched": true
   },
-  "page": "/rios/doubs/soubey-camping-tariche/"
+  "page": "/rios/doubs/soubey-camping-tariche/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 0,2 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 8,
   "duration": "1–1 h 30 (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -65,5 +66,6 @@
     "km": 8.18,
     "matched": true
   },
-  "page": "/rios/allier/p11-prades-chanteuges/"
+  "page": "/rios/allier/p11-prades-chanteuges/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 7.9,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -92,5 +93,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/"
+  "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 1,9 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 3.1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -187,5 +188,11 @@
     "km": 3.15,
     "matched": true
   },
-  "page": "/rios/mreznica/tramo-superior-no-realizado-pero-documentado/"
+  "page": "/rios/mreznica/tramo-superior-no-realizado-pero-documentado/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 6,3 m/km y dificultad"
+  }
 }

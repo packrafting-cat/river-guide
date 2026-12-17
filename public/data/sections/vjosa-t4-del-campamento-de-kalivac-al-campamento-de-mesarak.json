@@ -18,6 +18,7 @@
   ],
   "km": 39.7,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -125,5 +126,11 @@
     "km": 39.66,
     "matched": true
   },
-  "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/"
+  "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9.5,
+    "text": "6,5–9,5 h (varias jornadas)",
+    "basis": "pendiente media de 1,3 m/km y dificultad"
+  }
 }

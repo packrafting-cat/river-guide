@@ -18,6 +18,7 @@
   ],
   "km": 3.1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -73,5 +74,11 @@
     "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9"
   },
   "track": null,
-  "page": "/rios/saja/t1-de-pozo-del-amo-a-saja/"
+  "page": "/rios/saja/t1-de-pozo-del-amo-a-saja/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

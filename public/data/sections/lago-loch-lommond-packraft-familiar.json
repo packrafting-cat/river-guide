@@ -15,6 +15,7 @@
   "end": null,
   "km": 3,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -67,5 +68,11 @@
     "km": 2.64,
     "matched": true
   },
-  "page": "/rios/lago/loch-lommond-packraft-familiar/"
+  "page": "/rios/lago/loch-lommond-packraft-familiar/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "aguas sin corriente"
+  }
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 10,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -70,5 +71,11 @@
     "km": 10.38,
     "matched": true
   },
-  "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/"
+  "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 6,4 m/km y dificultad"
+  }
 }

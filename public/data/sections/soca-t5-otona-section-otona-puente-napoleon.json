@@ -15,6 +15,7 @@
   "end": null,
   "km": 5,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -74,5 +75,11 @@
     "km": 4.13,
     "matched": true
   },
-  "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/"
+  "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 8,5 m/km y dificultad"
+  }
 }

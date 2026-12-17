@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -53,5 +54,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1264"
   },
   "track": null,
-  "page": "/rios/tech/t5-les-embulsades-tech-lower/"
+  "page": "/rios/tech/t5-les-embulsades-tech-lower/",
+  "durationEst": null
 }

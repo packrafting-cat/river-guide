@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -88,5 +89,11 @@
     "km": 7.71,
     "matched": true
   },
-  "page": "/rios/mar/bahia-del-fangar/"
+  "page": "/rios/mar/bahia-del-fangar/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "aguas sin corriente"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 16,
   "duration": "3–5 h (EVO y comentario)",
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -66,5 +67,6 @@
     "km": 17.81,
     "matched": true
   },
-  "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
+  "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/",
+  "durationEst": null
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 39,
   "duration": "23",
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -147,5 +148,6 @@
     "km": 39.73,
     "matched": true
   },
-  "page": "/rios/bergantes/bajada-con-carlos/"
+  "page": "/rios/bergantes/bajada-con-carlos/",
+  "durationEst": null
 }

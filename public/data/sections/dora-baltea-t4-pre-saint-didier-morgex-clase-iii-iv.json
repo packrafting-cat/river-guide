@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -128,5 +129,11 @@
     "km": 2.38,
     "matched": true
   },
-  "page": "/rios/dora-baltea/t4-pre-saint-didier-morgex-clase-iii-iv/"
+  "page": "/rios/dora-baltea/t4-pre-saint-didier-morgex-clase-iii-iv/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

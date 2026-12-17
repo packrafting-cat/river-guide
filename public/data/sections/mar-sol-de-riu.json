@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -60,5 +61,11 @@
     "km": 1.15,
     "matched": true
   },
-  "page": "/rios/mar/sol-de-riu/"
+  "page": "/rios/mar/sol-de-riu/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "aguas sin corriente"
+  }
 }

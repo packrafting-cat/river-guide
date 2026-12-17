@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -53,5 +54,6 @@
     "kayakingSpainPdf": "https://wwsup06.regepe.com/sites/default/files/KayakGuideSpain/KayakSpainGuide-Asturias-y-Le%C3%B3n-1.0-4-Enero-2012.pdf"
   },
   "track": null,
-  "page": "/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/"
+  "page": "/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/",
+  "durationEst": null
 }

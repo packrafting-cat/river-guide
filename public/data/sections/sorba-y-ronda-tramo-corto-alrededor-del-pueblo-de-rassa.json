@@ -18,6 +18,7 @@
   ],
   "km": 0.6,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -127,5 +128,11 @@
     "km": 0.57,
     "matched": true
   },
-  "page": "/rios/sorba-y-ronda/tramo-corto-alrededor-del-pueblo-de-rassa/"
+  "page": "/rios/sorba-y-ronda/tramo-corto-alrededor-del-pueblo-de-rassa/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

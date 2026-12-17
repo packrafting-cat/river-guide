@@ -18,6 +18,7 @@
   ],
   "km": 14,
   "duration": "3–4 h (estimación)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -271,5 +272,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/p8a-sainte-enimie-la-malene/"
+  "page": "/rios/tarn/p8a-sainte-enimie-la-malene/",
+  "durationEst": null
 }

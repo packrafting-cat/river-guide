@@ -18,6 +18,7 @@
   ],
   "km": 8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -76,5 +77,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/ter/bescano-girona/"
+  "page": "/rios/ter/bescano-girona/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 3,9 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 12.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -90,5 +91,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/moraca/lower/"
+  "page": "/rios/moraca/lower/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 3,2 m/km y dificultad"
+  }
 }

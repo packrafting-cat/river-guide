@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -82,5 +83,6 @@
     "photos": "https://photos.app.goo.gl/Uyg8sQcnREBok5Y28"
   },
   "track": null,
-  "page": "/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/"
+  "page": "/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/",
+  "durationEst": null
 }

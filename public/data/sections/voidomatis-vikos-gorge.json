@@ -15,6 +15,7 @@
   "end": null,
   "km": 12,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -88,5 +89,11 @@
     "km": 12.12,
     "matched": true
   },
-  "page": "/rios/voidomatis/vikos-gorge/"
+  "page": "/rios/voidomatis/vikos-gorge/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 27,2 m/km y dificultad"
+  }
 }

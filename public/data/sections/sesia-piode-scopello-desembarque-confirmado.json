@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": null,
+  "transport": null,
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -60,5 +61,11 @@
     "kml": "https://drive.google.com/uc?export=download&id=1gzBQWRlQZndPfQeAp_uS7Dk28dJfDKmn"
   },
   "track": null,
-  "page": "/rios/sesia/piode-scopello-desembarque-confirmado/"
+  "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 5.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -108,5 +109,11 @@
     "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
   },
   "track": null,
-  "page": "/rios/etive/t1-upper/"
+  "page": "/rios/etive/t1-upper/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

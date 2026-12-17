@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -270,5 +271,11 @@
     "km": 0.84,
     "matched": true
   },
-  "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
+  "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

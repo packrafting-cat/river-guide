@@ -15,6 +15,7 @@
   "end": null,
   "km": 13,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -65,5 +66,11 @@
     "km": 12.67,
     "matched": true
   },
-  "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/"
+  "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

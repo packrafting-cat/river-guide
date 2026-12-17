@@ -18,6 +18,7 @@
   ],
   "km": 18.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -88,5 +89,11 @@
     "km": 18.32,
     "matched": true
   },
-  "page": "/rios/gave-de-pau/vilellongue-lourdes/"
+  "page": "/rios/gave-de-pau/vilellongue-lourdes/",
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "pendiente media de 4,7 m/km y dificultad"
+  }
 }

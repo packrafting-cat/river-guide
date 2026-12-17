@@ -15,6 +15,7 @@
   "end": null,
   "km": 26,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -72,5 +73,11 @@
     "km": 25.29,
     "matched": true
   },
-  "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
+  "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "pendiente media de 5,5 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 7.8,
   "duration": "2h",
+  "transport": "Autostop",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -69,5 +70,6 @@
     "kml": "https://drive.google.com/uc?export=download&id=1q2wHZr6sXMsgWG7Eh7uozq9mej8fTE2j"
   },
   "track": null,
-  "page": "/rios/tekhuri/t3-nakalaveki-gorge/"
+  "page": "/rios/tekhuri/t3-nakalaveki-gorge/",
+  "durationEst": null
 }

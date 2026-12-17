@@ -18,6 +18,7 @@
   ],
   "km": 17.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -89,5 +90,11 @@
     "km": 17.51,
     "matched": true
   },
-  "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta-amb-cathy/"
+  "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta-amb-cathy/",
+  "durationEst": {
+    "min": 4,
+    "max": 6,
+    "text": "4–6 h",
+    "basis": "pendiente media de 6,5 m/km y dificultad"
+  }
 }

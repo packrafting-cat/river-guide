@@ -15,6 +15,7 @@
   "end": null,
   "km": 23.4,
   "duration": null,
+  "transport": "Trainrafting",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -82,5 +83,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/drome/de-die-a-salhans-trainrafting/"
+  "page": "/rios/drome/de-die-a-salhans-trainrafting/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "pendiente media de 5,5 m/km y dificultad"
+  }
 }

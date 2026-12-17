@@ -18,6 +18,7 @@
   ],
   "km": 5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -95,5 +96,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/"
+  "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 19,1 m/km y dificultad"
+  }
 }

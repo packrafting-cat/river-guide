@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -57,5 +58,6 @@
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
   },
   "track": null,
-  "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/"
+  "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
+  "durationEst": null
 }

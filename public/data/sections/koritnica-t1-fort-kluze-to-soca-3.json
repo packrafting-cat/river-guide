@@ -18,6 +18,7 @@
   ],
   "km": 5.25,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -80,5 +81,11 @@
     "km": 5.29,
     "matched": true
   },
-  "page": "/rios/koritnica/t1-fort-kluze-to-soca-3/"
+  "page": "/rios/koritnica/t1-fort-kluze-to-soca-3/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 21,4 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 15.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -108,5 +109,11 @@
     "km": 15.29,
     "matched": true
   },
-  "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/"
+  "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "pendiente media de 5,4 m/km y dificultad"
+  }
 }

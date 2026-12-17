@@ -15,6 +15,7 @@
   "end": null,
   "km": 8,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -124,5 +125,11 @@
     "km": 8.33,
     "matched": true
   },
-  "page": "/rios/lago/finestres-muralla-china/"
+  "page": "/rios/lago/finestres-muralla-china/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "aguas sin corriente"
+  }
 }

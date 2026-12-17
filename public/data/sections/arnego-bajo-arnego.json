@@ -18,6 +18,7 @@
   ],
   "km": 6.1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -128,5 +129,11 @@
     "km": 6.14,
     "matched": true
   },
-  "page": "/rios/arnego/bajo-arnego/"
+  "page": "/rios/arnego/bajo-arnego/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 5,7 m/km y dificultad"
+  }
 }

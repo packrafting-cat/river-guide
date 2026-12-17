@@ -15,6 +15,7 @@
   "end": null,
   "km": 37,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -153,5 +154,11 @@
     "km": 36.95,
     "matched": true
   },
-  "page": "/rios/noguera-pallaresa/llavorsi-collegats/"
+  "page": "/rios/noguera-pallaresa/llavorsi-collegats/",
+  "durationEst": {
+    "min": 8.5,
+    "max": 12.5,
+    "text": "8,5–12,5 h (varias jornadas)",
+    "basis": "pendiente media de 7,1 m/km y dificultad"
+  }
 }

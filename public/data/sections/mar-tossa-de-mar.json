@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -49,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw"
   },
   "track": null,
-  "page": "/rios/mar/tossa-de-mar/"
+  "page": "/rios/mar/tossa-de-mar/",
+  "durationEst": null
 }

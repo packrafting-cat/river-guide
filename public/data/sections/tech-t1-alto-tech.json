@@ -18,6 +18,7 @@
   ],
   "km": 6.7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -142,5 +143,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tech/t1-alto-tech/"
+  "page": "/rios/tech/t1-alto-tech/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 19,1 m/km y dificultad"
+  }
 }

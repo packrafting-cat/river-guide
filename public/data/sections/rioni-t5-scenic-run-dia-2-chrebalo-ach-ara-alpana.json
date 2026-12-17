@@ -18,6 +18,7 @@
   ],
   "km": 7.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -264,5 +265,11 @@
     "km": 14.08,
     "matched": true
   },
-  "page": "/rios/rioni/t5-scenic-run-dia-2-chrebalo-ach-ara-alpana/"
+  "page": "/rios/rioni/t5-scenic-run-dia-2-chrebalo-ach-ara-alpana/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 4,5 m/km y dificultad"
+  }
 }

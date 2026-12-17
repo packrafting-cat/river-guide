@@ -18,6 +18,7 @@
   ],
   "km": 13,
   "duration": "3–4 h (estimación; porteo)",
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -66,5 +67,6 @@
     "km": 12.51,
     "matched": true
   },
-  "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
+  "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": "1 h 30 (EVO)",
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -66,5 +67,6 @@
     "km": 5.64,
     "matched": true
   },
-  "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
+  "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -87,5 +88,11 @@
     "km": 7.55,
     "matched": true
   },
-  "page": "/rios/esera/congosto-de-olvena/"
+  "page": "/rios/esera/congosto-de-olvena/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 7,3 m/km y dificultad"
+  }
 }

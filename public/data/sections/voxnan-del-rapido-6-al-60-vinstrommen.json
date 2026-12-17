@@ -18,6 +18,7 @@
   ],
   "km": 118,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -83,5 +84,11 @@
     "km": 117.18,
     "matched": true
   },
-  "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
+  "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/",
+  "durationEst": {
+    "min": 27.5,
+    "max": 39,
+    "text": "27,5–39 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

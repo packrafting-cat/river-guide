@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -94,5 +95,6 @@
     "photos": "https://photos.app.goo.gl/YUYrPko8obHL8Jwe7"
   },
   "track": null,
-  "page": "/rios/ebro/hoces-del-alto-ebro-y-rudron/"
+  "page": "/rios/ebro/hoces-del-alto-ebro-y-rudron/",
+  "durationEst": null
 }

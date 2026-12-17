@@ -18,6 +18,7 @@
   ],
   "km": 15,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -92,5 +93,11 @@
     "photos": "https://photos.app.goo.gl/Nk1c17Z8Lh4Vcbhj8"
   },
   "track": null,
-  "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-amb-cathy/"
+  "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-amb-cathy/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
 }

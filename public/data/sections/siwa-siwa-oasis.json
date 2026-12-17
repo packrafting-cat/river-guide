@@ -18,6 +18,7 @@
   ],
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -156,5 +157,11 @@
     "photos": "https://photos.app.goo.gl/vNMHTgktfeczcHYt6"
   },
   "track": null,
-  "page": "/rios/siwa/siwa-oasis/"
+  "page": "/rios/siwa/siwa-oasis/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

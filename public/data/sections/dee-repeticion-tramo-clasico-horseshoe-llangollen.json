@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -55,5 +56,11 @@
     "km": 6.69,
     "matched": true
   },
-  "page": "/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/"
+  "page": "/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

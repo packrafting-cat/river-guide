@@ -18,6 +18,7 @@
   ],
   "km": 17,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -157,5 +158,11 @@
     "km": 17,
     "matched": true
   },
-  "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/"
+  "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/",
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 3,6 m/km y dificultad"
+  }
 }

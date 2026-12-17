@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd><span data-km="1">1 km</span></dd></div><div><dt>Por el cauce</dt><dd>1,2 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Júcar</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>22 de abril de 2022</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd><span data-km="1">1 km</span></dd></div><div><dt>Por el cauce</dt><dd>1,2 km</dd></div><div><dt>Duración</dt><dd>≈ 0,5–1 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de río de aguas tranquilas. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Se llega o se vuelve caminando con el packraft en la mochila."><span aria-hidden="true">🥾</span> Packraft + trekking</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Júcar</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>22 de abril de 2022</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -112,8 +112,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/40.525/0.507?40.525,0.507,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/40.525/0.507?40.525,0.507,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>8</small></h2>
           <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczN_vCPKqkbXhdWfOBTjKUWzrqtNTHqjnihdIgm6PVd8H_AGp4nDSKSagXT6h8MloLfJ7V_O4QPujwOdxXRbvi3zXikqgfjF3cjmNR8A4kncG0DHBXxI=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMpXOcxriEnosumnUSZutJlIONj1Dv_itQPs7i9D4V3CbiNouJs3uUGkukWIPTQqAI5Z0bHS75LOCMG3q6mX4YOz-OQNZiVUDjk3RLHI49hzuWmxNbU=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="2" aria-label="Foto 3"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczN4Dg3uL-2L2Pdw8c9-tItQd_TvqobIh4Ts_3ji8WedtekWUEMMNHZsrFT_yaeHNy8mx8efkwSLn2odtX4SJHqaHzCy6E-tzKP0vsPP8PDfqqRCjv4J=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="3" aria-label="Foto 4"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPyDGl34EN3-sLIdNKin45l0ZAZ0Kob2Xm_FmbZ2NkgRwOru9hVtNWt_xyPgqw1mCr5r8rFRWpJiCjosAan4vOSEUgJmM9gYyL--eEAp_0sBqFn1SUI=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="4" aria-label="Foto 5"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNATvosTWG7Bt7EgypAFx2uZQHJMi1uXn8mToOg-u2N0Qz-6ADymPttnk1ffnZXFq4ufjGLK1D7askRuT5_iXgMegl4I9jPcXyoruz-e4Cwa_wV_PLM=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="5" aria-label="Foto 6"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPwHMZFygi9kRPT_h3WlUmOXZT2xCwBxBdsqKqf43Und2Sjw2pzsSJ5lZLD2JELS8mWuogB-ost0Ncg_NF_vYxlDXWjLPJhSI8nYDq2liaYQraYAok2=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="6" aria-label="Foto 7"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMRWGoZLSRz8UsgWtoBhIuYOyXJB5nTvbPHhH6u-30hkbI2k1r1GNukoOX6lbnjMAncXx368QfjjvpTwEu0GwXU6RGcM9xdHC_Kkn4YIUlBa3SKaGrP=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button><button type="button" data-i="7" aria-label="Foto 8"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNmeIVoOo626elyf3fa_pPpQDyfgQVnueDqFiL-qWikRRstUEtgP4H15kSTV36OmR6dzm-HGBJ4WWyQ8assNNXEd6K6gtalcOkRcgrtUHNyU4vCZo8r=w400-h300-c" alt="Senia · Tramo final puente nacional a Sol de Riu" referrerpolicy="no-referrer"></button></div>
@@ -172,7 +174,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

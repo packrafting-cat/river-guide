@@ -18,6 +18,7 @@
   ],
   "km": 15,
   "duration": null,
+  "transport": "BusRafting",
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -76,5 +77,11 @@
     "km": 10.15,
     "matched": true
   },
-  "page": "/rios/ebro/tortosa-amposta-3/"
+  "page": "/rios/ebro/tortosa-amposta-3/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

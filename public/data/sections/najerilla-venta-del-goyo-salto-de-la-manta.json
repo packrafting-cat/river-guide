@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -84,5 +85,11 @@
     "km": 7.05,
     "matched": true
   },
-  "page": "/rios/najerilla/venta-del-goyo-salto-de-la-manta/"
+  "page": "/rios/najerilla/venta-del-goyo-salto-de-la-manta/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 8,7 m/km y dificultad"
+  }
 }

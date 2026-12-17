@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -122,5 +123,6 @@
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9"
   },
   "track": null,
-  "page": "/rios/dora-baltea/t7-leverogne-chavonne-clase-iii-iv-iv/"
+  "page": "/rios/dora-baltea/t7-leverogne-chavonne-clase-iii-iv-iv/",
+  "durationEst": null
 }

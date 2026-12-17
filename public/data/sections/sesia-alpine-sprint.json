@@ -18,6 +18,7 @@
   ],
   "km": 2.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -90,5 +91,11 @@
     "km": 2.79,
     "matched": true
   },
-  "page": "/rios/sesia/alpine-sprint/"
+  "page": "/rios/sesia/alpine-sprint/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 28,3 m/km y dificultad"
+  }
 }

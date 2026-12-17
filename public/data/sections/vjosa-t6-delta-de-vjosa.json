@@ -18,6 +18,7 @@
   ],
   "km": 17.7,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -70,5 +71,11 @@
     "km": 17.76,
     "matched": true
   },
-  "page": "/rios/vjosa/t6-delta-de-vjosa/"
+  "page": "/rios/vjosa/t6-delta-de-vjosa/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 4.9,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -76,5 +77,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/"
+  "page": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 3,3 m/km y dificultad"
+  }
 }

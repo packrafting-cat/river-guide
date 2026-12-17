@@ -18,6 +18,7 @@
   ],
   "km": 19.06,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -190,5 +191,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t8-boucher-camp-a-bass-camp/"
+  "page": "/rios/colorado/t8-boucher-camp-a-bass-camp/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 2,2 m/km y dificultad"
+  }
 }

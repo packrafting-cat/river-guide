@@ -18,6 +18,7 @@
   ],
   "km": 30.7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -66,5 +67,11 @@
     "km": 30.72,
     "matched": true
   },
-  "page": "/rios/voxnan/t6-voxnabruck-a-edsbyn-30-9/"
+  "page": "/rios/voxnan/t6-voxnabruck-a-edsbyn-30-9/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "pendiente media de 0,9 m/km y dificultad"
+  }
 }

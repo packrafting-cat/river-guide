@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -49,5 +50,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lot-2"
   },
   "track": null,
-  "page": "/rios/lot/t1-de-st-laurent-a-st-genies/"
+  "page": "/rios/lot/t1-de-st-laurent-a-st-genies/",
+  "durationEst": null
 }

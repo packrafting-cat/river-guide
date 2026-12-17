@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -51,5 +52,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:861"
   },
   "track": null,
-  "page": "/rios/cinqueta/t1-gargantas-de-chisten-las-3-gorgas-rojas/"
+  "page": "/rios/cinqueta/t1-gargantas-de-chisten-las-3-gorgas-rojas/",
+  "durationEst": null
 }

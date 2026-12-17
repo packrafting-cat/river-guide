@@ -15,6 +15,7 @@
   "end": null,
   "km": 18,
   "duration": null,
+  "transport": "Trainrafting",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -70,5 +71,11 @@
     "km": 18.01,
     "matched": true
   },
-  "page": "/rios/vienne/aix-survienne-saint-victurnien/"
+  "page": "/rios/vienne/aix-survienne-saint-victurnien/",
+  "durationEst": {
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "pendiente media de 0,9 m/km y dificultad"
+  }
 }

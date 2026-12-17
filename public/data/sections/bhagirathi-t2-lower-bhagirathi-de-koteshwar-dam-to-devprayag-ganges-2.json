@@ -18,6 +18,7 @@
   ],
   "km": 21.7,
   "duration": "5h",
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -77,5 +78,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2/"
+  "page": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges-2/",
+  "durationEst": null
 }

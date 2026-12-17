@@ -15,6 +15,7 @@
   "end": null,
   "km": 28,
   "duration": "4h30",
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -96,5 +97,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/pindar/t2-lower-pindar/"
+  "page": "/rios/pindar/t2-lower-pindar/",
+  "durationEst": null
 }

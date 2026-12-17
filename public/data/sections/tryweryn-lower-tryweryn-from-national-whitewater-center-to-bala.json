@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -62,5 +63,11 @@
     "km": 6.66,
     "matched": true
   },
-  "page": "/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/"
+  "page": "/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 9 m/km y dificultad"
+  }
 }

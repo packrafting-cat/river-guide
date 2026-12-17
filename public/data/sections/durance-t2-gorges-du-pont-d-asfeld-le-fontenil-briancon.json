@@ -18,6 +18,7 @@
   ],
   "km": 3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -82,5 +83,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/"
+  "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+  "durationEst": {
+    "min": 13.5,
+    "max": 19,
+    "text": "13,5–19 h (varias jornadas)",
+    "basis": "pendiente media de 0 m/km y dificultad"
+  }
 }

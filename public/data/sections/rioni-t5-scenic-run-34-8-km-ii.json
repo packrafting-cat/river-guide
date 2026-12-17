@@ -18,6 +18,7 @@
   ],
   "km": 34.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -256,5 +257,11 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
   },
   "track": null,
-  "page": "/rios/rioni/t5-scenic-run-34-8-km-ii/"
+  "page": "/rios/rioni/t5-scenic-run-34-8-km-ii/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

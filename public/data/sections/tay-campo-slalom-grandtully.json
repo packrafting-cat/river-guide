@@ -18,6 +18,7 @@
   ],
   "km": 1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II (III)",
   "gmin": 2,
   "gmax": 2,
@@ -119,5 +120,11 @@
     "photos2": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
   },
   "track": null,
-  "page": "/rios/tay/campo-slalom-grandtully/"
+  "page": "/rios/tay/campo-slalom-grandtully/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

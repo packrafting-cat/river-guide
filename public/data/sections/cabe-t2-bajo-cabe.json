@@ -18,6 +18,7 @@
   ],
   "km": 7.3,
   "duration": null,
+  "transport": "Trainrafting",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -118,5 +119,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/cabe/t2-bajo-cabe/"
+  "page": "/rios/cabe/t2-bajo-cabe/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 10,8 m/km y dificultad"
+  }
 }

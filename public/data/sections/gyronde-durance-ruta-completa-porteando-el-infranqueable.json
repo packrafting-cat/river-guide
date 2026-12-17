@@ -18,6 +18,7 @@
   ],
   "km": 10.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -82,5 +83,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/"
+  "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 16,7 m/km y dificultad"
+  }
 }

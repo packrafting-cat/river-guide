@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -87,5 +88,11 @@
     "km": 0.97,
     "matched": true
   },
-  "page": "/rios/mijares/invernalia/"
+  "page": "/rios/mijares/invernalia/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 15,5 m/km y dificultad"
+  }
 }

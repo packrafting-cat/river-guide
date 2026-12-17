@@ -18,6 +18,7 @@
   ],
   "km": 18,
   "duration": "2 h 30 (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -65,5 +66,6 @@
     "km": 18.28,
     "matched": true
   },
-  "page": "/rios/allier/p9-lavoute-chilhac-vieille-brioude/"
+  "page": "/rios/allier/p9-lavoute-chilhac-vieille-brioude/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 2.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -128,5 +129,11 @@
     "km": 2.2,
     "matched": true
   },
-  "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/"
+  "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 17,3 m/km y dificultad"
+  }
 }

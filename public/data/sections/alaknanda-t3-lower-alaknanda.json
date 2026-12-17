@@ -18,6 +18,7 @@
   ],
   "km": 17,
   "duration": "5h",
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -96,5 +97,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/alaknanda/t3-lower-alaknanda/"
+  "page": "/rios/alaknanda/t3-lower-alaknanda/",
+  "durationEst": null
 }

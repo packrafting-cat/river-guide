@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -58,5 +59,6 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-nela"
   },
   "track": null,
-  "page": "/rios/nela/tramo-final-hasta-el-rio-ebro-en-trespaderne/"
+  "page": "/rios/nela/tramo-final-hasta-el-rio-ebro-en-trespaderne/",
+  "durationEst": null
 }

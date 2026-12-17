@@ -15,6 +15,7 @@
   "end": null,
   "km": 30,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -138,5 +139,11 @@
     "km": 30.52,
     "matched": true
   },
-  "page": "/rios/ebro/garcia-benifallet-otonal/"
+  "page": "/rios/ebro/garcia-benifallet-otonal/",
+  "durationEst": {
+    "min": 6,
+    "max": 8,
+    "text": "6–8 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

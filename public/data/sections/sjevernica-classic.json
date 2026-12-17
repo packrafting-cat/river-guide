@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -48,5 +49,6 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sjevernica-montenegro"
   },
   "track": null,
-  "page": "/rios/sjevernica/classic/"
+  "page": "/rios/sjevernica/classic/",
+  "durationEst": null
 }

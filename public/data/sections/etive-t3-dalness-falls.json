@@ -18,6 +18,7 @@
   ],
   "km": 2.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -113,5 +114,11 @@
     "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
   },
   "track": null,
-  "page": "/rios/etive/t3-dalness-falls/"
+  "page": "/rios/etive/t3-dalness-falls/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

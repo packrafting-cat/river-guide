@@ -15,6 +15,7 @@
   "end": null,
   "km": 32,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -102,5 +103,11 @@
     "km": 31.18,
     "matched": true
   },
-  "page": "/rios/ahansal/tiloguite-gorgas/"
+  "page": "/rios/ahansal/tiloguite-gorgas/",
+  "durationEst": {
+    "min": 7.5,
+    "max": 10.5,
+    "text": "7,5–10,5 h (varias jornadas)",
+    "basis": "pendiente media de 7,8 m/km y dificultad"
+  }
 }

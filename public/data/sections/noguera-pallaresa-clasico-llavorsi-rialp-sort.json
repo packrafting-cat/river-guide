@@ -18,6 +18,7 @@
   ],
   "km": 15,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -122,5 +123,11 @@
     "km": 14.85,
     "matched": true
   },
-  "page": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  "page": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/",
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

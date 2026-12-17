@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -97,5 +98,11 @@
     "km": 6.86,
     "matched": true
   },
-  "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/"
+  "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 7,9 m/km y dificultad"
+  }
 }

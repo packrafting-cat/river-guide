@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd>Ebro</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -112,8 +112,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/42.547/0.165?42.547,0.165,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/42.547/0.165?42.547,0.165,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       
           
@@ -164,7 +166,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

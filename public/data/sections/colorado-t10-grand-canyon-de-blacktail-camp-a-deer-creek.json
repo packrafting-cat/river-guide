@@ -18,6 +18,7 @@
   ],
   "km": 26.7,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -141,5 +142,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-deer-creek/"
+  "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-deer-creek/",
+  "durationEst": {
+    "min": 7.5,
+    "max": 10.5,
+    "text": "7,5–10,5 h (varias jornadas)",
+    "basis": "pendiente media de 2,1 m/km y dificultad"
+  }
 }

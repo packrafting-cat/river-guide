@@ -15,6 +15,7 @@
   "end": null,
   "km": 15,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -85,5 +86,11 @@
     "km": 14.63,
     "matched": true
   },
-  "page": "/rios/var/gorges-daluis/"
+  "page": "/rios/var/gorges-daluis/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
 }

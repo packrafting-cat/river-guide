@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="13">13 km</span></dd></div><div><dt>Por el cauce</dt><dd>12,7 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Doubs</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>10 de septiembre de 2022</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="13">13 km</span></dd></div><div><dt>Por el cauce</dt><dd>12,7 km</dd></div><div><dt>Duración</dt><dd>≈ 2–3 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Bici y packraft juntos: la bici viaja en el bote y el recorrido combina pedalear y remar."><span aria-hidden="true">🚵</span> Bikerafting</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Doubs</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>10 de septiembre de 2022</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -112,8 +112,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/47.335/6.868?47.335,6.868,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/47.335/6.868?47.335,6.868,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>5</small></h2>
           <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPYLvcpWBdb7DiP1rb-1TNg44t2mP8VXZc3sr0CEaer2cg6uj4Q5S5Os0b6vOnmjCl0k5dcsLjCy2b_r6jP01yFfZSBDSbbqEzpuEjqOJE_FtcoEIcR=w400-h300-c" alt="Doubs · Presa Grobois a Saint- Hippolyte" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMtiaAdBKUD5tbi72j1wIFkPHIUF5xwnt11JZy-fZXTExmrcZs9GsCiTHJZyVqf1KZ78-5GkKsOcbmmqIVmT-KY-sODXOj1TdwR-78Rg8aJlfJnAlLc=w400-h300-c" alt="Doubs · Presa Grobois a Saint- Hippolyte" referrerpolicy="no-referrer"></button><button type="button" data-i="2" aria-label="Foto 3"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczO-IQNf6WlnKroYW0I-iaE8fLxmcJwGk4cqjk_XBuCytFDjduQuMrJkFQLB8bGM7XHgOodiZAbUg7u8mu9g8E05D_OBgekh-jP51SNkmYkfrXsygRQL=w400-h300-c" alt="Doubs · Presa Grobois a Saint- Hippolyte" referrerpolicy="no-referrer"></button><button type="button" data-i="3" aria-label="Foto 4"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczOLbStKVXtK9gPdw_e-aiehLN2YWjAJWskYWGxKIIhi1Cikbd7IMna0YA5XSFUm4NKeDlgvbih7dwuoZLpZyKLx9T1ziYT5TsBeNrbg6jOCu9M6nHEr=w400-h300-c" alt="Doubs · Presa Grobois a Saint- Hippolyte" referrerpolicy="no-referrer"></button><button type="button" data-i="4" aria-label="Foto 5"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczN1fIUBX6udvbFoHYhczYRUFbKAMZnoPqstiMvnPCJNl0HGO6ciJVh3IwZ_tO2bCI9EMJJCguOA5o-hlwzyCwH5fpsIpuhCmdLjoMpF6ptvzb_Hd74N=w400-h300-c" alt="Doubs · Presa Grobois a Saint- Hippolyte" referrerpolicy="no-referrer"></button></div>
@@ -172,7 +174,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

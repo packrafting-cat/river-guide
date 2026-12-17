@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -187,5 +188,11 @@
     "photos2": "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
   },
   "track": null,
-  "page": "/rios/machakhela/t3-lower/"
+  "page": "/rios/machakhela/t3-lower/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

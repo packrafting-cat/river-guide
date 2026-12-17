@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -70,5 +71,11 @@
     "km": 6.46,
     "matched": true
   },
-  "page": "/rios/esera/campo-silla-2/"
+  "page": "/rios/esera/campo-silla-2/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 7 m/km y dificultad"
+  }
 }

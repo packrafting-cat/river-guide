@@ -18,6 +18,7 @@
   ],
   "km": 7.6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -133,5 +134,11 @@
     "km": 7.59,
     "matched": true
   },
-  "page": "/rios/tara/del-camping-grab-a-scepan-polje/"
+  "page": "/rios/tara/del-camping-grab-a-scepan-polje/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "pendiente media de 4,9 m/km y dificultad"
+  }
 }

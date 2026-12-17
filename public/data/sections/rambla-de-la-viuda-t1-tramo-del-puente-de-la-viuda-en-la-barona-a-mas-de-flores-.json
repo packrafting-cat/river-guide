@@ -18,6 +18,7 @@
   ],
   "km": 14.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -81,5 +82,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/rambla-de-la-viuda/t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-/"
+  "page": "/rios/rambla-de-la-viuda/t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 6 m/km y dificultad"
+  }
 }

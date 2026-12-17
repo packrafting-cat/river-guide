@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -49,5 +50,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zQyDrpVsBkCPsWxqOvnOb4S-1JWcekQ"
   },
   "track": null,
-  "page": "/rios/iregua/t1-clasico-del-iregua-el-sifon/"
+  "page": "/rios/iregua/t1-clasico-del-iregua-el-sifon/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 28,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -56,5 +57,11 @@
     "km": 28.98,
     "matched": true
   },
-  "page": "/rios/mar/suecia-arixipielago-bohuslan-costa-oeste/"
+  "page": "/rios/mar/suecia-arixipielago-bohuslan-costa-oeste/",
+  "durationEst": {
+    "min": 7,
+    "max": 10,
+    "text": "7–10 h (varias jornadas)",
+    "basis": "aguas sin corriente"
+  }
 }

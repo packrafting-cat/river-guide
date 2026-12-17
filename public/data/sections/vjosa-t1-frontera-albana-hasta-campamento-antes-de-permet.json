@@ -18,6 +18,7 @@
   ],
   "km": 38.52,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -130,5 +131,11 @@
     "km": 38.52,
     "matched": true
   },
-  "page": "/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/"
+  "page": "/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/",
+  "durationEst": {
+    "min": 7,
+    "max": 9.5,
+    "text": "7–9,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

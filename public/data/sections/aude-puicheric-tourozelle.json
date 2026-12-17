@@ -15,6 +15,7 @@
   "end": null,
   "km": 9,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -72,5 +73,11 @@
     "km": 8.45,
     "matched": true
   },
-  "page": "/rios/aude/puicheric-tourozelle/"
+  "page": "/rios/aude/puicheric-tourozelle/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

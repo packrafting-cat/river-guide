@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="14.4">14,4 km</span></dd></div><div><dt>Por el cauce</dt><dd>14,4 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★☆</span></dd></div><div><dt>Cuenca</dt><dd>Drac</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>29 de mayo de 2025</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="14.4">14,4 km</span></dd></div><div><dt>Por el cauce</dt><dd>14,4 km</dd></div><div><dt>Duración</dt><dd>≈ 2,5–3,5 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de pendiente media de 9,3 m/km y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★☆</span></dd></div><div><dt>Cuenca</dt><dd>Drac</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>29 de mayo de 2025</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -112,8 +112,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/44.672/6.227?44.672,6.227,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/44.672/6.227?44.672,6.227,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>11</small></h2>
           <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMJKFDYbzIIU_pNOVDrlVkOmRgWMfuJ9-M3nO2OzPh3IClM0819y3gVyQJV3jVThEOGR-XneYzeibdvi_gaBcQFoRls_-AeHJMll-wtDfCzD_OtU0kB=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMZ_M5c-89XNvEMRQt3gTjW7dyPSV4YUyQT6gPQEkKE4QXkcePWDPLEv62s08l4SliG9XYvDnK5PLm2XT0t5btkQ1Iqg6o6makGijd3FRb8eKyBMRpt=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="2" aria-label="Foto 3"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPilnMnHyx-8m5zn5W4Ro369zNb4lhr2WvtQ1VHvbq3kgP6wFPaQbixfQjqBb7-gPHJ5XKuQa4a1gxYe5QiEPaAMOBz02hxvpRxkeDduEInI4q7Qxtp=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="3" aria-label="Foto 4"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczOtysQrxbXJuPVeBaAR1uHFvrztPVd3JQyJcULEHSI_hBvxGCGq80Ey_nRfCjNHOVgq5saJCtcU1u2ohZLGrV85ICOoSsTOqhvKrVZtqEKtlwez7v5r=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="4" aria-label="Foto 5"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczO7uAbHLPvHSh0cnHM8zyvXhM8MUG7k4tms189hv41mvcmqIKhOYFPaWgbFivzzXf2s3HI83neeiq2jnUJ7bOYhllDwNOj1jAiRgJs4WkjdcNVHdQUi=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="5" aria-label="Foto 6"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczOL69LyviNx8jZv-oGvl3QaZltOd0I5Gj1NgrJSiEIWi3tc4q_IA_oWh9c9fAQZfRx2sDU4jbxY7x2e-e7qJsxqG1bjxDqdx0bcOD0h6AOc_UZrx9y2=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="6" aria-label="Foto 7"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczM47dHBPLqDHWjc21NDRLuFnGIqUQi1k9JKVbzujadWXzIaqkmKPX-C9eh1dY0O7fXtWveORe_qqTqfEPM42_e1XaYR5vul7UBUxv70t6_8UI09kWQn=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="7" aria-label="Foto 8"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNCkTqPEdH3M8df6MKpEhXin5-U97GT3m5zmai4yktX5HUbODzkeNQElKBGl3WEi-iOf63HnI-AJixH_4RFSPGpz0jr_uxSw9WVJO4Qlv3apYpr407e=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="8" aria-label="Foto 9"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczOQylvNvWtow1MgGKs9slwVZV0yGHuFXoO97CZNa1-_ypcWAvd1FyCWMFUaxCd6mzlZ8WYSOsKjwgqCQYJ0i6R8-iavItA8g7kURLOH2cu0UpJ7Z-N8=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="9" aria-label="Foto 10"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPpzG72_TVtlX-TJABVmPyX6FZV__3NA22zRP2RLNcma0C0AltaJ8Wbnn5cIGYWW33e3dZQAqV-UANdPSPkrJT4rhCcyn_rCkJMCOM8d-gnEFwpeuSw=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button><button type="button" data-i="10" aria-label="Foto 11"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMgcN2uMd24qdh7UthIKb1fGrX6E3E2BHKjRH2kZcd142MNgicWo1FAi1xttMjHrA8a8vw6AJHl3FMLL0DboAM6rwY3172xgQlInfNuLx4kbcIEx2bP=w400-h300-c" alt="Drac · Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac" referrerpolicy="no-referrer"></button></div>
@@ -172,7 +174,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

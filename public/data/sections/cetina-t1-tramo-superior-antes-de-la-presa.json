@@ -18,6 +18,7 @@
   ],
   "km": 10.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -66,5 +67,11 @@
     "km": 10.52,
     "matched": true
   },
-  "page": "/rios/cetina/t1-tramo-superior-antes-de-la-presa/"
+  "page": "/rios/cetina/t1-tramo-superior-antes-de-la-presa/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 4,3 m/km y dificultad"
+  }
 }

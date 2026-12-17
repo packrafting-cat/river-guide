@@ -18,6 +18,7 @@
   ],
   "km": 3.7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -106,5 +107,11 @@
     "photos2": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
   },
   "track": null,
-  "page": "/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/"
+  "page": "/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

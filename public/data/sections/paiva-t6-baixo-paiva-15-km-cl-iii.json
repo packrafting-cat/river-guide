@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -53,5 +54,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/PAIVA/parcours:2479"
   },
   "track": null,
-  "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/"
+  "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/",
+  "durationEst": null
 }

@@ -18,6 +18,7 @@
   ],
   "km": 239,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -80,5 +81,11 @@
     "km": 239.26,
     "matched": true
   },
-  "page": "/rios/oulankajoki/oulanka-integral/"
+  "page": "/rios/oulankajoki/oulanka-integral/",
+  "durationEst": {
+    "min": 84.5,
+    "max": 119.5,
+    "text": "84,5–119,5 h (varias jornadas)",
+    "basis": "pendiente media de 0 m/km y dificultad"
+  }
 }

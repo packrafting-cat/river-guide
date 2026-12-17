@@ -15,6 +15,7 @@
   "end": null,
   "km": 14,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -96,5 +97,11 @@
     "km": 14,
     "matched": true
   },
-  "page": "/rios/soca/t0-upper-soca-gorge-2/"
+  "page": "/rios/soca/t0-upper-soca-gorge-2/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 2,2 m/km y dificultad"
+  }
 }

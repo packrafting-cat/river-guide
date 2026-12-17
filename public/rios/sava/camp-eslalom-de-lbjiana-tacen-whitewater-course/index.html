@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -79,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="1">1 km</span></dd></div><div><dt>Por el cauce</dt><dd>0,3 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Soča</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>26 de junio de 2025</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="1">1 km</span></dd></div><div><dt>Por el cauce</dt><dd>0,3 km</dd></div><div><dt>Duración</dt><dd>≈ 0,5–1 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Sin lanzadera: con el packraft a cuestas se vuelve a pie o por otros medios."><span aria-hidden="true">🎒</span> Packraft solo</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★☆☆☆</span></dd></div><div><dt>Cuenca</dt><dd>Soča</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>26 de junio de 2025</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -115,8 +115,10 @@
 
       <div class="tr-full">
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
-            <div id="tr-weather" class="tr-weather"><p class="note">Cargando la previsión…</p></div>
-            <p class="note">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/46.116/14.456?46.116,14.456,10" target="_blank" rel="noopener">Ver viento y lluvia en Windy ↗</a></p>
+            <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
+            <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
+            <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
+            <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/46.116/14.456?46.116,14.456,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
       <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>7</small></h2>
           <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczOKQjv1Y3hatO3d24_ZBy6vnuQpm_5FTK8BDDmO6OpzezTalYVvkk4OpHsQK-WXiLMNQVL99VWirJRKAbXjn_fUxrNPlDid5YesSoTmh0SIfC-GKuKp=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPMZRETpkeRCDfAgkTlWzfXC1JeyqloEP5DrnRxpSsYTL4nQqYM8cfCd-OS5BYK-R4XKgQclLjojdM0v1qBtYcYvjzUG1713d8lGOjD3YXkCUL-qSj_=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="2" aria-label="Foto 3"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNVZJcdyqlQ3zWzUwSw52jldIPiYcfb4CSXPQ1NyHp_3Hel2jExuEPLkm2rgxOx9NotkQvIOQyFcnl6F_0SS1g-7gNwJyfPwsjUsFwXcXbQtITmzYaY=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="3" aria-label="Foto 4"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczNWBG5kEVz4xrLNIIYC_DNMi5rPGhmmGQoLYnBvGjNEmAjuY3gsWq6PsfYeJVeJ_RCuQa3F_zST1svtVwDVyfQdV0vSWjD5DROBiu_1BUsR-ttgQOOs=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="4" aria-label="Foto 5"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPa1f4BoOIM-aFeFyPiEjCU2TKe_n401qKMaL-ep0Y4AnAiEPipShGlslO7zHiqF0_cnE82YlWpSqCeSXABMKxGLKEgGjBJZ3JupnRdL57EU9FkirPz=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="5" aria-label="Foto 6"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczP8onOv1rxC31hkxUN3evx_WYT7vVok-fMs-bP0G4XEvuxeN5lGk62o_OjJON4n3H_Xan2jwJ10Qbly5Xm3stEfYUkzBDtmb8f8dIu6T9nj2lWXZkPZ=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button><button type="button" data-i="6" aria-label="Foto 7"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczMg8Sx7bO8ZS9Tde5ErH869OMaCQeIJI_tSVy1b_C8OGrDPsPK7MF5F1RwMcv3ISqnr8vGWoHx0hzBKCmXrDmB0xP561gf0T9s8pHw3r7UJGXadOMhe=w400-h300-c" alt="Sava · Camp Eslalom de Lbjiana. Tacen Whitewater Course" referrerpolicy="no-referrer"></button></div>
@@ -175,7 +177,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=4"></script>
+  <script type="module" src="/js/tramo.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>

@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -61,5 +62,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1384"
   },
   "track": null,
-  "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/"
+  "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",
+  "durationEst": null
 }

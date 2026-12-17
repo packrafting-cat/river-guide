@@ -18,6 +18,7 @@
   ],
   "km": 12,
   "duration": "2-3 horas (estimación)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -77,5 +78,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/les-vignes-le-rozier/"
+  "page": "/rios/tarn/les-vignes-le-rozier/",
+  "durationEst": null
 }

@@ -15,6 +15,7 @@
   "end": null,
   "km": 72,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -212,5 +213,11 @@
     "km": 58.96,
     "matched": true
   },
-  "page": "/rios/tara/tara-integral/"
+  "page": "/rios/tara/tara-integral/",
+  "durationEst": {
+    "min": 14,
+    "max": 19.5,
+    "text": "14–19,5 h (varias jornadas)",
+    "basis": "pendiente media de 3,2 m/km y dificultad"
+  }
 }

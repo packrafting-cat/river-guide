@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -75,5 +76,11 @@
     "km": 6.95,
     "matched": true
   },
-  "page": "/rios/sesia/de-piode-a-boss-kayak-2/"
+  "page": "/rios/sesia/de-piode-a-boss-kayak-2/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 16,1 m/km y dificultad"
+  }
 }

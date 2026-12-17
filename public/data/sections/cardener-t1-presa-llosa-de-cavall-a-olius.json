@@ -18,6 +18,7 @@
   ],
   "km": 10,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -52,5 +53,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
   },
   "track": null,
-  "page": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
+  "page": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

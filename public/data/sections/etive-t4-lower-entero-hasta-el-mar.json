@@ -18,6 +18,7 @@
   ],
   "km": 8.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -112,5 +113,11 @@
     "photos": "https://photos.app.goo.gl/zzMBZEpkmaeB6TYT9"
   },
   "track": null,
-  "page": "/rios/etive/t4-lower-entero-hasta-el-mar/"
+  "page": "/rios/etive/t4-lower-entero-hasta-el-mar/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

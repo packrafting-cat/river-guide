@@ -18,6 +18,7 @@
   ],
   "km": 7.5,
   "duration": "2–4 h (estimación; muy técnica)",
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -68,5 +69,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/p4-haut-tarn/"
+  "page": "/rios/tarn/p4-haut-tarn/",
+  "durationEst": null
 }

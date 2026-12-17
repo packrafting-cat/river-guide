@@ -18,6 +18,7 @@
   ],
   "km": 14,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -132,5 +133,11 @@
     "km": 14.07,
     "matched": true
   },
-  "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/"
+  "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 1,4 m/km y dificultad"
+  }
 }

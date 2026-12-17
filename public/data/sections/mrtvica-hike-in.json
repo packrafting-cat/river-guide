@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -52,5 +53,6 @@
     "rivermap": "https://rivermap.org/map/?inf=1129#sKB---9xJsA1yA3jNjv6C-O6JjCr3"
   },
   "track": null,
-  "page": "/rios/mrtvica/hike-in/"
+  "page": "/rios/mrtvica/hike-in/",
+  "durationEst": null
 }

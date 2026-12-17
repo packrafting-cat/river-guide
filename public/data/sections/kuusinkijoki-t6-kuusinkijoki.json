@@ -18,6 +18,7 @@
   ],
   "km": 16,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -60,5 +61,11 @@
     "km": 15.71,
     "matched": true
   },
-  "page": "/rios/kuusinkijoki/t6-kuusinkijoki/"
+  "page": "/rios/kuusinkijoki/t6-kuusinkijoki/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 4,1 m/km y dificultad"
+  }
 }

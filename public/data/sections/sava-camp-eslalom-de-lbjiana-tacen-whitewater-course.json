@@ -15,6 +15,7 @@
   "end": null,
   "km": 1,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -73,5 +74,11 @@
     "km": 0.29,
     "matched": true
   },
-  "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/"
+  "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

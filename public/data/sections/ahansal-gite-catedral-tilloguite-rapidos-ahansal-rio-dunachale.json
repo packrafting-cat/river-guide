@@ -15,6 +15,7 @@
   "end": null,
   "km": 25,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -101,5 +102,11 @@
     "km": 25.45,
     "matched": true
   },
-  "page": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/"
+  "page": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/",
+  "durationEst": {
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
+    "basis": "pendiente media de 7 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -128,5 +129,11 @@
     "km": 1.37,
     "matched": true
   },
-  "page": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/"
+  "page": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

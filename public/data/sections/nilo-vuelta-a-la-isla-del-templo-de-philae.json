@@ -18,6 +18,7 @@
   ],
   "km": 3.5,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -150,5 +151,11 @@
     "km": 3.29,
     "matched": true
   },
-  "page": "/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/"
+  "page": "/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

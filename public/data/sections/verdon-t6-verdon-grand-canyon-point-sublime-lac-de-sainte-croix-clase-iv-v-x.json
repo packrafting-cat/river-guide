@@ -18,6 +18,7 @@
   ],
   "km": 22.7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -160,5 +161,11 @@
     "km": 22.77,
     "matched": true
   },
-  "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/"
+  "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 5,7 m/km y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 6.3,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -79,5 +80,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/"
+  "page": "/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

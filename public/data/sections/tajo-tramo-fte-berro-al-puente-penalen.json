@@ -15,6 +15,7 @@
   "end": null,
   "km": 6.7,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -62,5 +63,11 @@
     "km": 11.39,
     "matched": true
   },
-  "page": "/rios/tajo/tramo-fte-berro-al-puente-penalen/"
+  "page": "/rios/tajo/tramo-fte-berro-al-puente-penalen/",
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "pendiente media de 2,6 m/km y dificultad"
+  }
 }

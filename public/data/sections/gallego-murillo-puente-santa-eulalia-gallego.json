@@ -15,6 +15,7 @@
   "end": null,
   "km": 19,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -86,5 +87,11 @@
     "km": 18.18,
     "matched": true
   },
-  "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/"
+  "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/",
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

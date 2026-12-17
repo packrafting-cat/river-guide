@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -61,5 +62,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1383"
   },
   "track": null,
-  "page": "/rios/durance/t5-l-argentiere-la-roche-de-rame/"
+  "page": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
+  "durationEst": null
 }

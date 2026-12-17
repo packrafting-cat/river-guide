@@ -18,6 +18,7 @@
   ],
   "km": 13.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -87,5 +88,11 @@
     "km": 13.15,
     "matched": true
   },
-  "page": "/rios/inn/immsterslucht/"
+  "page": "/rios/inn/immsterslucht/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 3,7 m/km y dificultad"
+  }
 }

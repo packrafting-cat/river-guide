@@ -15,6 +15,7 @@
   "end": null,
   "km": 3.5,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -259,5 +260,11 @@
     "km": 3.75,
     "matched": true
   },
-  "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaroso/"
+  "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaroso/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

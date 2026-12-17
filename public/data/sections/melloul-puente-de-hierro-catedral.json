@@ -15,6 +15,7 @@
   "end": null,
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -83,5 +84,11 @@
     "km": 6.17,
     "matched": true
   },
-  "page": "/rios/melloul/puente-de-hierro-catedral/"
+  "page": "/rios/melloul/puente-de-hierro-catedral/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 14,3 m/km y dificultad"
+  }
 }

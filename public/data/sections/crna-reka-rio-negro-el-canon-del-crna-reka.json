@@ -15,6 +15,7 @@
   "end": null,
   "km": 16.1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -68,5 +69,11 @@
     "km": 16.14,
     "matched": true
   },
-  "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/"
+  "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 7 m/km y dificultad"
+  }
 }

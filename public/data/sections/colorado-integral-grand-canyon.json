@@ -15,6 +15,7 @@
   "end": null,
   "km": 370.44,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -63,5 +64,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/integral-grand-canyon/"
+  "page": "/rios/colorado/integral-grand-canyon/",
+  "durationEst": {
+    "min": 103,
+    "max": 145,
+    "text": "103–145 h (varias jornadas)",
+    "basis": "pendiente media de 1,4 m/km y dificultad"
+  }
 }

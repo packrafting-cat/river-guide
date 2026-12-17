@@ -18,6 +18,7 @@
   ],
   "km": 13.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -77,5 +78,11 @@
     "km": 13.57,
     "matched": true
   },
-  "page": "/rios/mileapotamos/bridge-between-monastiri-mikrolivado-spileo/"
+  "page": "/rios/mileapotamos/bridge-between-monastiri-mikrolivado-spileo/",
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 10,5 m/km y dificultad"
+  }
 }

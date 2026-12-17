@@ -18,6 +18,7 @@
   ],
   "km": 2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -184,5 +185,11 @@
     "km": 2.05,
     "matched": true
   },
-  "page": "/rios/deza/t3-clasico-clase-iii/"
+  "page": "/rios/deza/t3-clasico-clase-iii/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 15,1 m/km y dificultad"
+  }
 }

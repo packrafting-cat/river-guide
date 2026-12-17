@@ -18,6 +18,7 @@
   ],
   "km": null,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -55,5 +56,11 @@
     "km": 25.1,
     "matched": true
   },
-  "page": "/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/"
+  "page": "/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

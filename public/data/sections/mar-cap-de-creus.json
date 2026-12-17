@@ -15,6 +15,7 @@
   "end": null,
   "km": 15,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -68,5 +69,11 @@
     "km": 16.53,
     "matched": true
   },
-  "page": "/rios/mar/cap-de-creus/"
+  "page": "/rios/mar/cap-de-creus/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "aguas sin corriente"
+  }
 }

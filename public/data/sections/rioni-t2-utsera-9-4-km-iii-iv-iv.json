@@ -18,6 +18,7 @@
   ],
   "km": 9.4,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -211,5 +212,11 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
   },
   "track": null,
-  "page": "/rios/rioni/t2-utsera-9-4-km-iii-iv-iv/"
+  "page": "/rios/rioni/t2-utsera-9-4-km-iii-iv-iv/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

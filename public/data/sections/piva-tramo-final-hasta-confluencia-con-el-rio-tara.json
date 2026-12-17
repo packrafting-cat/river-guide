@@ -18,6 +18,7 @@
   ],
   "km": 9.1,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -102,5 +103,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/"
+  "page": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "pendiente media de 7,8 m/km y dificultad"
+  }
 }

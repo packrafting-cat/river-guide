@@ -15,6 +15,7 @@
   "end": null,
   "km": 18.7,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -97,5 +98,11 @@
     "km": 18.74,
     "matched": true
   },
-  "page": "/rios/sava-bohinjka/lago-bohinj-a-presa/"
+  "page": "/rios/sava-bohinjka/lago-bohinj-a-presa/",
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "pendiente media de 2,6 m/km y dificultad"
+  }
 }

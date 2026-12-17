@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": "2–3 h (estimación)",
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -68,5 +69,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/p5-moyen-tarn-classique/"
+  "page": "/rios/tarn/p5-moyen-tarn-classique/",
+  "durationEst": null
 }

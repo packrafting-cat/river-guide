@@ -18,6 +18,7 @@
   ],
   "km": 13.5,
   "duration": "1 h 30–2 h (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -65,5 +66,6 @@
     "km": 13.91,
     "matched": true
   },
-  "page": "/rios/allier/p7-prades-langeac/"
+  "page": "/rios/allier/p7-prades-langeac/",
+  "durationEst": null
 }

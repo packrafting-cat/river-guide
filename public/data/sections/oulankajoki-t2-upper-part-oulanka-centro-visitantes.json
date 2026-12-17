@@ -18,6 +18,7 @@
   ],
   "km": 23,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -117,5 +118,11 @@
     "km": 22.33,
     "matched": true
   },
-  "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes/"
+  "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "pendiente media de 2,4 m/km y dificultad"
+  }
 }

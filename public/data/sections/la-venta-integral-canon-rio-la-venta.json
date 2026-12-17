@@ -18,6 +18,7 @@
   ],
   "km": 60,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -52,5 +53,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1pbTbmsHqKJMr165xuXoPboUZLpxGajY"
   },
   "track": null,
-  "page": "/rios/la-venta/integral-canon-rio-la-venta/"
+  "page": "/rios/la-venta/integral-canon-rio-la-venta/",
+  "durationEst": {
+    "min": 14,
+    "max": 20,
+    "text": "14–20 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

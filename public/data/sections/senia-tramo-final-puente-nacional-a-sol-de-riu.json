@@ -18,6 +18,7 @@
   ],
   "km": 1,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -72,5 +73,11 @@
     "km": 1.15,
     "matched": true
   },
-  "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/"
+  "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

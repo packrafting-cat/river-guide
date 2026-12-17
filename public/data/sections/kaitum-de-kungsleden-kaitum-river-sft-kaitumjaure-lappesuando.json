@@ -15,6 +15,7 @@
   "end": null,
   "km": 151,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -55,5 +56,11 @@
     "km": 151.27,
     "matched": true
   },
-  "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/"
+  "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
+  "durationEst": {
+    "min": 43,
+    "max": 60.5,
+    "text": "43–60,5 h (varias jornadas)",
+    "basis": "pendiente media de 1,4 m/km y dificultad"
+  }
 }

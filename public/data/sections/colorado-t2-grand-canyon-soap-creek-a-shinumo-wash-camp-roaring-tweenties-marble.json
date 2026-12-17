@@ -18,6 +18,7 @@
   ],
   "km": 29.35,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -272,5 +273,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/"
+  "page": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/",
+  "durationEst": {
+    "min": 8.5,
+    "max": 11.5,
+    "text": "8,5–11,5 h (varias jornadas)",
+    "basis": "pendiente media de 1,7 m/km y dificultad"
+  }
 }

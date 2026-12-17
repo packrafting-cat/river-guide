@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -51,5 +52,6 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca"
   },
   "track": null,
-  "page": "/rios/zeta/lower/"
+  "page": "/rios/zeta/lower/",
+  "durationEst": null
 }

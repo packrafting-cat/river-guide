@@ -18,6 +18,7 @@
   ],
   "km": 7.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -52,5 +53,11 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs"
   },
   "track": null,
-  "page": "/rios/cardener/t2-presa-de-san-ponc-a-presa/"
+  "page": "/rios/cardener/t2-presa-de-san-ponc-a-presa/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

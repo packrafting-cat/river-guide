@@ -18,6 +18,7 @@
   ],
   "km": 23.6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -94,5 +95,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/una/kostel-to-bosanska-krupa/"
+  "page": "/rios/una/kostel-to-bosanska-krupa/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 2 m/km y dificultad"
+  }
 }

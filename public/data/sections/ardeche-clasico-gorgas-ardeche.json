@@ -15,6 +15,7 @@
   "end": null,
   "km": 28,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -78,5 +79,11 @@
     "km": 27.45,
     "matched": true
   },
-  "page": "/rios/ardeche/clasico-gorgas-ardeche/"
+  "page": "/rios/ardeche/clasico-gorgas-ardeche/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "pendiente media de 1,2 m/km y dificultad"
+  }
 }

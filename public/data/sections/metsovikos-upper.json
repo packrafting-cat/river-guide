@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -60,5 +61,11 @@
     "km": 2.33,
     "matched": false
   },
-  "page": "/rios/metsovikos/upper/"
+  "page": "/rios/metsovikos/upper/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

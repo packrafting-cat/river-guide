@@ -15,6 +15,7 @@
   "end": null,
   "km": 20,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -90,5 +91,11 @@
     "km": 19.26,
     "matched": true
   },
-  "page": "/rios/lago/congost-de-fet/"
+  "page": "/rios/lago/congost-de-fet/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "aguas sin corriente"
+  }
 }

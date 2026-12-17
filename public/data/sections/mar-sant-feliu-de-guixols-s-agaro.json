@@ -15,6 +15,7 @@
   "end": null,
   "km": 15,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -55,5 +56,11 @@
     "km": 15.03,
     "matched": true
   },
-  "page": "/rios/mar/sant-feliu-de-guixols-s-agaro/"
+  "page": "/rios/mar/sant-feliu-de-guixols-s-agaro/",
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "aguas sin corriente"
+  }
 }

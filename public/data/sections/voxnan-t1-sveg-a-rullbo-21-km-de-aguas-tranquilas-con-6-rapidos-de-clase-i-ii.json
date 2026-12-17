@@ -18,6 +18,7 @@
   ],
   "km": 20.5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -66,5 +67,11 @@
     "km": 20.53,
     "matched": true
   },
-  "page": "/rios/voxnan/t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii/"
+  "page": "/rios/voxnan/t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6,
+    "text": "4,5–6 h",
+    "basis": "pendiente media de 0,5 m/km y dificultad"
+  }
 }

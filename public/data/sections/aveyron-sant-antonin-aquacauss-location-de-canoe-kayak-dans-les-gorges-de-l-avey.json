@@ -15,6 +15,7 @@
   "end": null,
   "km": 16,
   "duration": null,
+  "transport": "Bikeraft",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -132,5 +133,11 @@
     "km": 15.43,
     "matched": true
   },
-  "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/"
+  "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

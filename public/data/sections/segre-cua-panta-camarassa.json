@@ -18,6 +18,7 @@
   ],
   "km": 5,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -65,5 +66,11 @@
     "km": 4.22,
     "matched": true
   },
-  "page": "/rios/segre/cua-panta-camarassa/"
+  "page": "/rios/segre/cua-panta-camarassa/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 0,2 m/km y dificultad"
+  }
 }

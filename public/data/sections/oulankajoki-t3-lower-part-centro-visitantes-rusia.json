@@ -18,6 +18,7 @@
   ],
   "km": 26,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -88,5 +89,11 @@
     "km": 25.47,
     "matched": true
   },
-  "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/"
+  "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/",
+  "durationEst": {
+    "min": 7,
+    "max": 9.5,
+    "text": "7–9,5 h (varias jornadas)",
+    "basis": "pendiente media de 0,7 m/km y dificultad"
+  }
 }

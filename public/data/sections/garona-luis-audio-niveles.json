@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -60,5 +61,11 @@
     "km": 6.88,
     "matched": true
   },
-  "page": "/rios/garona/luis-audio-niveles/"
+  "page": "/rios/garona/luis-audio-niveles/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 12,8 m/km y dificultad"
+  }
 }

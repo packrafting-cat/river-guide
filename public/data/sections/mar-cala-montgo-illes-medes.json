@@ -15,6 +15,7 @@
   "end": null,
   "km": 28,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -55,5 +56,11 @@
     "km": 27.41,
     "matched": true
   },
-  "page": "/rios/mar/cala-montgo-illes-medes/"
+  "page": "/rios/mar/cala-montgo-illes-medes/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9.5,
+    "text": "6,5–9,5 h (varias jornadas)",
+    "basis": "aguas sin corriente"
+  }
 }

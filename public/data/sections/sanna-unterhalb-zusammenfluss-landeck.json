@@ -18,6 +18,7 @@
   ],
   "km": 6.6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -88,5 +89,11 @@
     "km": 6.61,
     "matched": true
   },
-  "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/"
+  "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 13,3 m/km y dificultad"
+  }
 }

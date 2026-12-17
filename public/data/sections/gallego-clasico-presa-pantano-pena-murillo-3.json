@@ -15,6 +15,7 @@
   "end": null,
   "km": 9,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -170,5 +171,11 @@
     "km": 8.27,
     "matched": true
   },
-  "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-3/"
+  "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-3/",
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 6,4 m/km y dificultad"
+  }
 }

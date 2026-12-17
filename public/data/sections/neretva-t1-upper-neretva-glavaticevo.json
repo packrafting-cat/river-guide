@@ -18,6 +18,7 @@
   ],
   "km": 27,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -121,5 +122,11 @@
     "km": 27.01,
     "matched": true
   },
-  "page": "/rios/neretva/t1-upper-neretva-glavaticevo/"
+  "page": "/rios/neretva/t1-upper-neretva-glavaticevo/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "pendiente media de 5,9 m/km y dificultad"
+  }
 }

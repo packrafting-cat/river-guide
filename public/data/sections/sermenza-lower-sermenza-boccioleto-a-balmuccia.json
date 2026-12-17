@@ -15,6 +15,7 @@
   "end": null,
   "km": 4.4,
   "duration": null,
+  "transport": null,
   "grade": "IV (5)",
   "gmin": 4,
   "gmax": 4,
@@ -50,5 +51,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sermenza/parcours:1745"
   },
   "track": null,
-  "page": "/rios/sermenza/lower-sermenza-boccioleto-a-balmuccia/"
+  "page": "/rios/sermenza/lower-sermenza-boccioleto-a-balmuccia/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -18,6 +18,7 @@
   ],
   "km": 10.2,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -116,5 +117,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/"
+  "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 5,9 m/km y dificultad"
+  }
 }

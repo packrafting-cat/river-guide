@@ -18,6 +18,7 @@
   ],
   "km": 29.3,
   "duration": "5h",
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -104,5 +105,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/ganges/dia-3-wet-ganges-expedition-india/"
+  "page": "/rios/ganges/dia-3-wet-ganges-expedition-india/",
+  "durationEst": null
 }

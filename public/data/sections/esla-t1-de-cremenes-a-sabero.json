@@ -18,6 +18,7 @@
   ],
   "km": 12.8,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -135,5 +136,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/esla/t1-de-cremenes-a-sabero/"
+  "page": "/rios/esla/t1-de-cremenes-a-sabero/",
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "pendiente media de 3,6 m/km y dificultad"
+  }
 }

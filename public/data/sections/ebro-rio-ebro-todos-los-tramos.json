@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": null,
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -56,5 +57,6 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc"
   },
   "track": null,
-  "page": "/rios/ebro/rio-ebro-todos-los-tramos/"
+  "page": "/rios/ebro/rio-ebro-todos-los-tramos/",
+  "durationEst": null
 }

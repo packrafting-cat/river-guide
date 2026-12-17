@@ -15,6 +15,7 @@
   "end": null,
   "km": 5,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -86,5 +87,11 @@
     "km": 4.64,
     "matched": true
   },
-  "page": "/rios/ara/torla-broto/"
+  "page": "/rios/ara/torla-broto/",
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 18,8 m/km y dificultad"
+  }
 }

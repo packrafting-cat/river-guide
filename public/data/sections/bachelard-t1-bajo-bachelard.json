@@ -15,6 +15,7 @@
   "end": null,
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -50,5 +51,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/bachelard"
   },
   "track": null,
-  "page": "/rios/bachelard/t1-bajo-bachelard/"
+  "page": "/rios/bachelard/t1-bajo-bachelard/",
+  "durationEst": null
 }

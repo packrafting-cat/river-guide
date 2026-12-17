@@ -15,6 +15,7 @@
   "end": null,
   "km": 6,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -88,5 +89,11 @@
     "km": 27.45,
     "matched": true
   },
-  "page": "/rios/ardeche/tram-del-pont-d-arc/"
+  "page": "/rios/ardeche/tram-del-pont-d-arc/",
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "pendiente media de 1,2 m/km y dificultad"
+  }
 }

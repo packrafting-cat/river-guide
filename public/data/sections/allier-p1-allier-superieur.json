@@ -18,6 +18,7 @@
   ],
   "km": 4,
   "duration": "1 h (EVO)",
+  "transport": "Dos coches",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -66,5 +67,6 @@
     "km": 4.5,
     "matched": true
   },
-  "page": "/rios/allier/p1-allier-superieur/"
+  "page": "/rios/allier/p1-allier-superieur/",
+  "durationEst": null
 }

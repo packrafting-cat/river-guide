@@ -18,6 +18,7 @@
   ],
   "km": null,
   "duration": null,
+  "transport": null,
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -49,5 +50,6 @@
   "imageAlt": null,
   "links": {},
   "track": null,
-  "page": "/rios/guadiato/guadiato/"
+  "page": "/rios/guadiato/guadiato/",
+  "durationEst": null
 }

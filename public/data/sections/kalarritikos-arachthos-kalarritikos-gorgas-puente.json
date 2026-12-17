@@ -15,6 +15,7 @@
   "end": null,
   "km": 50,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -68,5 +69,11 @@
     "km": 47.63,
     "matched": true
   },
-  "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/"
+  "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",
+  "durationEst": {
+    "min": 17,
+    "max": 24,
+    "text": "17–24 h (varias jornadas)",
+    "basis": "pendiente media de 0,5 m/km y dificultad"
+  }
 }

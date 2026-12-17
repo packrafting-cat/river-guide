@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -72,5 +73,6 @@
     "photos": "https://photos.app.goo.gl/JkdyiHdwZaNLkd427"
   },
   "track": null,
-  "page": "/rios/gandara/tramo-4/"
+  "page": "/rios/gandara/tramo-4/",
+  "durationEst": null
 }

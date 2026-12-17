@@ -18,6 +18,7 @@
   ],
   "km": 4,
   "duration": null,
+  "transport": "Packraft trek",
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -65,5 +66,11 @@
     "km": 4.26,
     "matched": true
   },
-  "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/"
+  "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 5,2 m/km y dificultad"
+  }
 }

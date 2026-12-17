@@ -18,6 +18,7 @@
   ],
   "km": 12,
   "duration": "2-3 horas (estimación)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -272,5 +273,6 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/"
+  "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
+  "durationEst": null
 }

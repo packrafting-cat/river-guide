@@ -18,6 +18,7 @@
   ],
   "km": 26.85,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -82,5 +83,11 @@
     "km": 26.85,
     "matched": true
   },
-  "page": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/"
+  "page": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/",
+  "durationEst": {
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
+    "basis": "pendiente media de 12,2 m/km y dificultad"
+  }
 }

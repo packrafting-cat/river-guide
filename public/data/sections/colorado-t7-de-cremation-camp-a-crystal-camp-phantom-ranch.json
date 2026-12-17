@@ -18,6 +18,7 @@
   ],
   "km": 20.5,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -254,5 +255,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/"
+  "page": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/",
+  "durationEst": {
+    "min": 6,
+    "max": 8,
+    "text": "6–8 h",
+    "basis": "pendiente media de 1,9 m/km y dificultad"
+  }
 }

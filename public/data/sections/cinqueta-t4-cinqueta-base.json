@@ -15,6 +15,7 @@
   "end": null,
   "km": null,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -50,5 +51,6 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:1408"
   },
   "track": null,
-  "page": "/rios/cinqueta/t4-cinqueta-base/"
+  "page": "/rios/cinqueta/t4-cinqueta-base/",
+  "durationEst": null
 }

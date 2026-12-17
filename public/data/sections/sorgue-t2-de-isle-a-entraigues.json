@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -91,5 +92,6 @@
     "photos": "https://photos.app.goo.gl/WrKxG9dTovUhLBHi9"
   },
   "track": null,
-  "page": "/rios/sorgue/t2-de-isle-a-entraigues/"
+  "page": "/rios/sorgue/t2-de-isle-a-entraigues/",
+  "durationEst": null
 }

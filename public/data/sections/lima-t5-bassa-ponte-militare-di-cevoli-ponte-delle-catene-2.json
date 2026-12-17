@@ -18,6 +18,7 @@
   ],
   "km": 0,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -99,5 +100,6 @@
     "photos2": "https://photos.app.goo.gl/t529YYAu8oiHqN4x5"
   },
   "track": null,
-  "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2/"
+  "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene-2/",
+  "durationEst": null
 }

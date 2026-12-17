@@ -15,6 +15,7 @@
   "end": null,
   "km": 30,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -214,5 +215,11 @@
     "km": 72.01,
     "matched": true
   },
-  "page": "/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/"
+  "page": "/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/",
+  "durationEst": {
+    "min": 17,
+    "max": 24,
+    "text": "17–24 h (varias jornadas)",
+    "basis": "pendiente media de 3,3 m/km y dificultad"
+  }
 }

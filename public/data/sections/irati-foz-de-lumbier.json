@@ -18,6 +18,7 @@
   ],
   "km": 7,
   "duration": null,
+  "transport": "Dos coches",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -76,5 +77,11 @@
     "km": 7.14,
     "matched": true
   },
-  "page": "/rios/irati/foz-de-lumbier/"
+  "page": "/rios/irati/foz-de-lumbier/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 2,2 m/km y dificultad"
+  }
 }

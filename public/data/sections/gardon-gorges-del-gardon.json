@@ -18,6 +18,7 @@
   ],
   "km": 22,
   "duration": null,
+  "transport": "Raft+Bike",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -128,5 +129,11 @@
     "km": 22.11,
     "matched": true
   },
-  "page": "/rios/gardon/gorges-del-gardon/"
+  "page": "/rios/gardon/gorges-del-gardon/",
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 1,1 m/km y dificultad"
+  }
 }

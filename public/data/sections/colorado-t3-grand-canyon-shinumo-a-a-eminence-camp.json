@@ -18,6 +18,7 @@
   ],
   "km": 23.68,
   "duration": null,
+  "transport": "Packraft MultiDay",
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -272,5 +273,11 @@
     "matched": true,
     "source": "gpx"
   },
-  "page": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/"
+  "page": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/",
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "pendiente media de 0,9 m/km y dificultad"
+  }
 }

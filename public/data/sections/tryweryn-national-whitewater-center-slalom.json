@@ -15,6 +15,7 @@
   "end": null,
   "km": 2,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -63,5 +64,11 @@
     "km": 1.37,
     "matched": true
   },
-  "page": "/rios/tryweryn/national-whitewater-center-slalom/"
+  "page": "/rios/tryweryn/national-whitewater-center-slalom/",
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 15,3 m/km y dificultad"
+  }
 }

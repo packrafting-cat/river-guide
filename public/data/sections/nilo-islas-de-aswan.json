@@ -18,6 +18,7 @@
   ],
   "km": 9,
   "duration": null,
+  "transport": "Packraft Solo",
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -186,5 +187,11 @@
     "km": 8.94,
     "matched": true
   },
-  "page": "/rios/nilo/islas-de-aswan/"
+  "page": "/rios/nilo/islas-de-aswan/",
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "río de aguas tranquilas"
+  }
 }

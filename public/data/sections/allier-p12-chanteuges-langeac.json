@@ -18,6 +18,7 @@
   ],
   "km": 6,
   "duration": "45 min–1 h (EVO)",
+  "transport": "Dos coches",
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -65,5 +66,6 @@
     "km": 5.73,
     "matched": true
   },
-  "page": "/rios/allier/p12-chanteuges-langeac/"
+  "page": "/rios/allier/p12-chanteuges-langeac/",
+  "durationEst": null
 }
