@@ -22,8 +22,8 @@ export function makeTranslator(dict) {
     if (!v) continue;
     if (k.startsWith('~')) {
       const names = [];
-      const src = k.slice(1).replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(n|x|y)\}/g, (_, n) => { names.push(n); return n === 'n' ? '(\\d[\\d.,]*)' : '(.+?)'; });
-      patterns.push({ re: new RegExp(`^${src}$`), names, out: v });
+      const src = k.slice(1).replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(n|m|x|y|z)\}/g, (_, n) => { names.push(n); return n === 'n' || n === 'm' ? '(\\d[\\d.,]*)' : '(.+?)'; });
+      patterns.push({ re: new RegExp(`^${src}$`), names, out: v, sep: /[·›|]/.test(k) });
     } else exact.set(k, v);
   }
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
@@ -33,13 +33,21 @@ export function makeTranslator(dict) {
     const hit = exact.get(t);
     if (hit) return hit;
     if (depth > 2) return t;
-    for (const p of patterns) {
-      const m = t.match(p.re);
-      if (!m) continue;
-      let out = p.out;
-      p.names.forEach((n, i) => { const val = m[i + 1]; out = out.replace(`{${n}}`, n === 'n' ? val : one(val, depth + 1)); });
-      return out;
-    }
+    const tryPatterns = (sep) => {
+      for (const p of patterns) {
+        if (p.sep !== sep) continue;
+        const m = t.match(p.re);
+        if (!m) continue;
+        let out = p.out;
+        p.names.forEach((n, i) => { const val = m[i + 1]; out = out.replace(`{${n}}`, n === 'n' || n === 'm' ? val : one(val, depth + 1)); });
+        return out;
+      }
+      return null;
+    };
+    // Primero los patrones que incluyen separadores («… · The River Guide»), luego los compuestos
+    // («Cataluña, España · 25 km») y por último el resto de patrones.
+    const withSep = tryPatterns(true);
+    if (withSep !== null) return withSep;
     // Compuestos: «Cataluña, España · 25 km», «España › Zaragoza».
     for (const sep of [' · ', ' › ', ' | ']) {
       if (t.includes(sep)) {
@@ -48,6 +56,8 @@ export function makeTranslator(dict) {
         if (tr.some((x, i) => x !== parts[i].trim())) return tr.join(sep);
       }
     }
+    const plain = tryPatterns(false);
+    if (plain !== null) return plain;
     if (t.includes(', ')) {
       const parts = t.split(', ');
       const tr = parts.map((x) => exact.get(x) || x);

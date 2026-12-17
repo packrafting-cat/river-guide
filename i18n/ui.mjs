@@ -445,7 +445,7 @@ export default [
   ['~{n} artículos', '{n} articles', '{n} articles', '{n} articles', '{n} articoli'],
   ['~{n} descensos', '{n} descents', '{n} descensos', '{n} descentes', '{n} discese'],
   ['~{n} fotos', '{n} photos', '{n} fotos', '{n} photos', '{n} foto'],
-  ['~{n} de {y}', '{n} of {y}', '{n} de {y}', '{n} sur {y}', '{n} di {y}'],
+  ['~{n} de {m}', '{n} of {m}', '{n} de {m}', '{n} sur {m}', '{n} di {m}'],
   ['~Grado {x}', 'Grade {x}', 'Grau {x}', 'Classe {x}', 'Grado {x}'],
   ['~Río {x}', 'River {x}', 'Riu {x}', 'Rivière {x}', 'Fiume {x}'],
   ['~Página del río {x} →', '{x} river page →', 'Pàgina del riu {x} →', 'Page de la rivière {x} →', 'Pagina del fiume {x} →'],
@@ -485,4 +485,6 @@ export default [
   ['Noviembre', 'November', 'Novembre', 'Novembre', 'Novembre'], ['Diciembre', 'December', 'Desembre', 'Décembre', 'Dicembre'],
   ['Lun', 'Mon', 'Dl', 'Lun', 'Lun'], ['Mar', 'Tue', 'Dt', 'Mar', 'Mar'], ['Mié', 'Wed', 'Dc', 'Mer', 'Mer'],
   ['Jue', 'Thu', 'Dj', 'Jeu', 'Gio'], ['Vie', 'Fri', 'Dv', 'Ven', 'Ven'], ['Sáb', 'Sat', 'Ds', 'Sam', 'Sab'], ['Dom', 'Sun', 'Dg', 'Dim', 'Dom'],
+  // Genérico al final (menos prioridad): «septiembre de 2022»
+  ['~{x} de {m}', '{x} {m}', '{x} de {m}', '{x} {m}', '{x} {m}'],
 ];
