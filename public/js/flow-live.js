@@ -57,7 +57,9 @@ function status(v, r) {
 /** Opciones del desplegable: estaciones de la hoja (con datos o solo enlace) y la página del tramo en Rivermap. */
 function optionsFor(d) {
   const f = d.flow || {};
-  const list = (f.stations || []).map((s) => ({
+  // Fichas generadas antes de la lista de fuentes: se usa el medidor principal (flow.station).
+  const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
+  const list = stations.map((s) => ({
     key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url,
     label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.api ? '' : ' (solo enlace)'}`,
   }));
