@@ -226,6 +226,7 @@ function renderPanel() {
     <div class="links"><a href="/?t=${encodeURIComponent(x.id)}" target="_blank">mapa</a>${x.page ? `<a href="${esc(x.page)}" target="_blank">ficha</a>` : ''}${x.row ? `<a href="${SHEET}${x.row}" target="_blank">fila ${x.row} de la hoja</a>` : ''}<span class="msg" style="margin-right:10px" title="Columna «id» de la hoja">id ${col('id')} <code>${esc(x.id)}</code></span>${x.w ? `<a href="https://es.wikiloc.com/wikiloc/view.do?id=${x.w}" target="_blank">Wikiloc</a>` : ''}</div>
     <p class="msg">${esc(KIND[x.kind] || x.kind)}${x.msg ? ` · ${esc(x.msg)}` : ''}${x.cause ? ` · ${esc(CAUSE[x.cause] || x.cause)}` : ''}${x.why && !x.gps ? ` · ${esc(x.why)}` : ''}</p>
     <table class="c">${rows.join('')}</table>
+    ${g ? `<div class="fix"><button data-gpx class="gpxbtn${draft?.fixKey === 'gpx' ? ' on' : ''}" title="Tecla W">★ ${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'El GPX'} manda: ${(() => { const d = gpxDraft(x); return d.action === 'keep' ? 'la hoja ya coincide con el GPX' : [d.start && 'embarque = principio del GPX', d.end && (x.loop ? 'desembarque = punto más bajo del GPX' : 'desembarque = final del GPX')].filter(Boolean).join(' y '); })()}</button><small>solo cambia lo que falta o no cuadra; lo validas tú</small></div>` : ''}
     ${x.fixes.length ? `<div class="fixes">${fixBtns}</div>` : '<p class="msg">Sin propuesta automática: coloca los puntos a mano en el mapa o marca que la hoja está bien.</p>'}
     <div class="row2">
       <button data-place="start">Colocar embarque en el mapa</button>
@@ -240,13 +241,14 @@ function renderPanel() {
       ${f ? '<button id="del">Borrar decisión</button>' : ''}
     </div>
     <p class="help">Las etiquetas grises (DD, K…) son la columna de la hoja de la que sale cada dato; pasa el ratón por encima para ver el nombre de la cabecera. «calc.» = calculado aquí.</p>
-    <p class="help">Teclas: ↑/↓ cambiar de tramo · 1–9 elegir propuesta · Enter guardar. Los puntos amarillos se pueden arrastrar. Nada se escribe en la hoja hasta aplicar los «Cambios para la hoja».</p>`;
+    <p class="help">Teclas: ↑/↓ cambiar de tramo · W el GPX manda · 1–9 elegir propuesta · Enter guardar. Los puntos amarillos se pueden arrastrar. Nada se escribe en la hoja hasta aplicar los «Cambios para la hoja».</p>`;
 }
 
 $('#panel').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || !cur) return;
   if (b.dataset.fix != null) return chooseFix(Number(b.dataset.fix));
+  if (b.dataset.gpx != null) return chooseGpx();
   if (b.dataset.place) { placing = b.dataset.place; map.getContainer().style.cursor = 'crosshair'; b.textContent = 'Haz clic en el mapa…'; return; }
   if (b.dataset.keep != null) { draft = { action: 'keep', loop: $('#loop').checked, fixKey: 'keep' }; renderPanel(); drawMap(cur, false); return; }
   if (b.id === 'save') return save();
@@ -258,6 +260,29 @@ $('#panel').addEventListener('change', (e) => {
   if (!draft.start && !draft.end && draft.action !== 'keep' && draft.action !== 'invert') draft.action = 'loop';
   renderPanel();
 });
+
+/**
+ * «El GPX manda»: embarque = principio del GPX y desembarque = final (o el punto más bajo si es circular),
+ * solo en los valores que faltan o que están a más de la tolerancia; los que ya cuadran no se tocan.
+ */
+function gpxDraft(x) {
+  const g = x.gps;
+  if (!g) return null;
+  const tol = audit.tolKm || 1.5;
+  const start = !x.start || dist(x.start, g.a) > tol ? g.a : null;
+  let end = null;
+  if (!x.loop) end = !x.end || dist(x.end, g.b) > tol ? g.b : null;
+  else if (!x.end && g.low) end = g.low.p;
+  const action = start && end ? 'both' : start ? 'start' : end ? 'end' : 'keep';
+  return { action, start, end, loop: $('#loop') ? $('#loop').checked : !!x.loop, fixKey: 'gpx', note: `${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'GPX'} manda` };
+}
+function chooseGpx() {
+  const d = cur && gpxDraft(cur);
+  if (!d) return;
+  draft = d;
+  renderPanel();
+  drawMap(cur, false);
+}
 
 function chooseFix(i) {
   const fx = cur.fixes[i];
@@ -317,6 +342,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); next(1); }
   else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); next(-1); }
   else if (/^[1-9]$/.test(e.key) && cur) chooseFix(Number(e.key) - 1);
+  else if ((e.key === 'w' || e.key === 'W') && cur) chooseGpx();
   else if (e.key === 'Enter' && draft) { e.preventDefault(); save(); }
 });
 
