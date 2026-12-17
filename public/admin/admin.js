@@ -13,6 +13,7 @@ const SECTIONS = [
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
+    { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
   ]],
   ['Páginas públicas para revisar', [
     { href: '/', t: 'Mapa' }, { href: '/tramos/', t: 'Índice de tramos' }, { href: '/rios/', t: 'Ríos A–Z' },
@@ -52,9 +53,9 @@ async function load() {
   if (!ok) { if (token) $('#err').textContent = 'La clave no es correcta.'; return; }
   render({});
   const j = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [com, gpx, wl, picks, meta, fotos] = await Promise.all([
+  const [com, gpx, wl, picks, meta, fotos, aud] = await Promise.all([
     j('/api/community/admin', { headers: auth() }), j('/api/gpx'), j('/data/wikiloc.json', { cache: 'no-store' }),
-    j('/api/picks'), j('/data/meta.json', { cache: 'no-store' }), j('/data/fotos.json', { cache: 'no-store' }),
+    j('/api/picks'), j('/data/meta.json', { cache: 'no-store' }), j('/data/fotos.json', { cache: 'no-store' }), j('/data/auditoria.json', { cache: 'no-store' }),
   ]);
   const stats = {};
   if (com) {
@@ -71,6 +72,7 @@ async function load() {
     const pend = Array.isArray(fotos) ? fotos.filter((f) => !picks.picks[f.id || `fila-${f.row}`]).length : null;
     stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}` };
   }
+  if (aud) stats.trazados = { n: aud.counts.missing, sub: `${aud.counts.track} con trazado (${aud.counts.gps} GPS) · ${aud.counts.missing} sin trazado · ${aud.counts.issues} no cuadran` };
   if (meta) stats.meta = { n: meta.counts?.sections ?? '', sub: `Generado: ${new Date(meta.generatedAt).toLocaleString('es-ES')} · hoja modificada: ${meta.sourceModified ? new Date(meta.sourceModified).toLocaleString('es-ES') : '–'}` };
   render(stats);
 }

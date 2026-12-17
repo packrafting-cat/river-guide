@@ -30,6 +30,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, simplify } from './river-tracks.mjs';
+import { buildAudit } from './audit.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 
@@ -411,6 +412,8 @@ async function main() {
   await writeTracksLayer(tracks);
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
+  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json') });
+  console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
