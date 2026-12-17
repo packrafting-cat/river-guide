@@ -48,6 +48,7 @@ async function load() {
   $('#conn').textContent = ok ? '● Conectado' : '○ Sin conectar';
   $('#lock').hidden = !!ok;
   $('#panel').hidden = !ok;
+  $('#keyhint').hidden = !ok;
   if (!ok) { if (token) $('#err').textContent = 'La clave no es correcta.'; return; }
   render({});
   const j = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);

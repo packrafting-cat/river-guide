@@ -24,6 +24,9 @@
     .card .n.alert { color: #c0392b; }
     .ext b::after { content: ' ↗'; font-weight: 400; }
     .meta { color: #5b6b76; font-size: 13px; }
+    .hint { text-align: left; max-width: 640px; margin: 18px auto 0; background: #fff8e1; border: 1px solid #f0d98a; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; }
+    .hint code { background: #f3ead0; padding: 0 4px; border-radius: 4px; }
+    .foot-hint { margin-top: 26px; }
   </style>
 </head>
 <body>
@@ -33,9 +36,16 @@
       <p>Esta página es solo para administración. Escribe la clave de administración (ADMIN_TOKEN) para continuar.</p>
       <button type="button" id="unlock" class="on">Escribir la clave</button>
       <p id="err" class="meta"></p>
+      <div class="hint">
+        <b>¿Dónde está la clave?</b> Es la variable secreta <code>ADMIN_TOKEN</code> del proyecto de Cloudflare Pages de la River Guide:
+        <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → el proyecto de la River Guide → Settings → Variables and Secrets.
+        Cloudflare no deja volver a verla una vez guardada: guárdala en tu gestor de contraseñas. Si la pierdes, crea allí un valor nuevo (Edit → nuevo valor → Save), espera a que se despliegue y escríbelo aquí.
+        Cada navegador la recuerda una vez escrita, y sirve para todas las páginas de administración (fotos, GPX y comunidad).
+      </div>
     </div>
     <div id="panel" hidden></div>
+    <p class="meta foot-hint" id="keyhint" hidden>🔑 Recordatorio: la clave de administración es la variable secreta <code>ADMIN_TOKEN</code> de Cloudflare Pages (proyecto de la River Guide → Settings → Variables and Secrets). Cloudflare no la muestra una vez guardada: tenla en tu gestor de contraseñas.</p>
   </main>
-  <script type="module" src="/admin/admin.js?v=2"></script>
+  <script type="module" src="/admin/admin.js?v=3"></script>
 </body>
 </html>
