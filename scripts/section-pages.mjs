@@ -82,8 +82,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace('<link rel="stylesheet" href="/css/guia.css?v=3">', `<link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=4">
-  <link rel="stylesheet" href="/css/flow.css?v=1">${noindex ? '
-  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/flow.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
