@@ -3,8 +3,8 @@
   "key": "4c458de0220e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T15:54:24.851Z"
+  "tries": 3,
+  "at": "2026-12-17T00:58:18.534Z"
  },
  "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
   "key": "e03cf689bfed",
@@ -34,8 +34,8 @@
   "key": "a0e1bbb309fa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T13:30:24.878Z"
+  "tries": 3,
+  "at": "2026-12-17T00:57:30.112Z"
  },
  "ara-t2-broto-a-fiscal": {
   "key": "af9e104a94ab",
@@ -840,6 +840,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:17.238Z"
  },
+ "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou": {
+  "key": "b0c953e9a7de",
+  "status": "ok",
+  "km": 28.71,
+  "matched": true,
+  "at": "2026-12-17T01:06:17.221Z"
+ },
  "nive-irrobi-stade-d-eaux-vives-itxassou": {
   "key": "344c5724d3ae",
   "status": "ok",
@@ -865,15 +872,15 @@
   "key": "d563a27de32f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T18:27:11.254Z"
+  "tries": 3,
+  "at": "2026-12-17T01:02:23.108Z"
  },
  "noguera-pallaresa-sort-collegats": {
   "key": "6cde56369c65",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T18:57:46.230Z"
+  "tries": 3,
+  "at": "2026-12-17T01:03:05.932Z"
  },
  "noguera-ribagorzana-congost-montrebei": {
   "key": "0f54d2640903",
@@ -962,8 +969,8 @@
   "key": "9ad239d484ba",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T18:24:18.410Z"
+  "tries": 3,
+  "at": "2026-12-17T00:58:55.292Z"
  },
  "segre-cua-panta-camarassa": {
   "key": "b218a0d5acab",
@@ -998,8 +1005,8 @@
   "key": "11dcace551ed",
   "status": "fail",
   "error": "GPX sin puntos",
-  "tries": 1,
-  "at": "2026-12-16T18:53:24.343Z"
+  "tries": 2,
+  "at": "2026-12-17T00:56:40.478Z"
  },
  "severaisse-clasico-le-bourg-a-puente-antes-presa": {
   "key": "2ac1b7da93bf",
@@ -1178,8 +1185,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 1,
-  "at": "2026-12-16T18:53:50.116Z"
+  "tries": 2,
+  "at": "2026-12-17T00:56:42.014Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -1209,8 +1216,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 1,
-  "at": "2026-12-16T18:53:47.462Z"
+  "tries": 2,
+  "at": "2026-12-17T00:56:41.312Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",
@@ -1248,8 +1255,8 @@
   "key": "e84c18071af3",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-16T12:46:45.381Z"
+  "tries": 2,
+  "at": "2026-12-17T00:59:47.833Z"
  },
  "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
   "key": "ca834462e83f",
@@ -1262,8 +1269,8 @@
   "key": "9435e8e94a5f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-16T18:25:43.438Z"
+  "tries": 3,
+  "at": "2026-12-17T01:00:28.204Z"
  },
  "voxnan-t3-rastplats-voxbron-a-hylstrommen": {
   "key": "e40b523f2f7f",
