@@ -376,6 +376,7 @@ async function main() {
     rows = parseCSV(await readFile(csvPath, 'utf8'));
   } else {
     const token = await googleToken();
+    TOKEN = token;
     sourceModified = await sheetModifiedTime(token);
     await loadPicks();
     await loadWikilocGpx();
@@ -410,7 +411,7 @@ async function main() {
   await writeTracksLayer(tracks);
 
   await writeAll(sections, prevMeta, sourceModified, metaFile);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -459,6 +460,47 @@ async function followUpdates(sections) {
   }
   await writeFile(file, JSON.stringify(next) + '\n');
   return prev ? updates.slice(0, 40) : [];
+}
+
+// ------------------------------------------------ expediciones (pestaña «Expediciones»)
+let TOKEN = null;
+const isoDate = (v) => { const t = clean(v); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : parseDate(t); };
+async function writeExpeditions(sections) {
+  if (!TOKEN) return;
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Expediciones')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${TOKEN}` } });
+  if (!r.ok) { console.log(`Expediciones: no se pudo leer la pestaña (${r.status}).`); return; }
+  const rows = (await r.json()).values || [];
+  if (rows.length < 2) return;
+  const H = rows[0].map((h) => clean(h).toLowerCase());
+  const col = (name) => H.findIndex((h) => h.startsWith(name));
+  const C = { id: col('id'), n: col('nombre'), st: col('estado'), a: col('inicio'), b: col('fin'), c: col('país'), rg: col('regi'), r: col('río'), ids: col('tramos'), u: col('artículo'), d: col('descrip'), im: col('imagen'), p: col('publicar') };
+  const byId = new Map(sections.map((s) => [s.id, s]));
+  const list = [];
+  for (const row of rows.slice(1)) {
+    const g = (k) => (C[k] >= 0 ? clean(row[C[k]] || '') : '');
+    const name = g('n');
+    if (!name || g('p').toLowerCase() === 'n') continue;
+    const id = slugify(g('id') || name);
+    const start = isoDate(g('a')), end = isoDate(g('b'));
+    const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
+    const set = new Set(ids);
+    const desc = calendar.entries.filter((e) => e.id && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const days = new Set(desc.map((e) => e.d)).size;
+    const km = Math.round(desc.reduce((t, e) => t + (e.k || 0), 0));
+    const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
+    const img = url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
+    const blogs = [...new Set(secs.filter((s) => s.blogState === 'published').map((s) => s.links?.blog))].length;
+    list.push({
+      id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
+      countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
+      days, descents: desc.length, km, blog: url(g('u')), description: g('d'), image: img, posts: blogs,
+      sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
+    });
+  }
+  const order = { futura: 0, hecha: 1, explorada: 2, deseo: 3 };
+  list.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.start || '').localeCompare(a.start || '') || a.name.localeCompare(b.name, 'es'));
+  await writeIfChanged(path.join(OUT, 'expediciones.json'), list);
+  console.log(`Expediciones: ${list.length}.`);
 }
 
 async function sectionsFromDisk() {

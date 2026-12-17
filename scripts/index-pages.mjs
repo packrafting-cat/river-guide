@@ -226,6 +226,56 @@ function draftsPage(list, t, site) {
   ` + t.foot.replace('/js/indice.js', '/js/borradores.js');
 }
 
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function dateRange(a, b) {
+  const f = (d, withYear = true) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} de ${MONTHS[m - 1]}${withYear ? ` de ${y}` : ''}`; };
+  if (!a) return '';
+  if (!b || a === b) return f(a);
+  return a.slice(0, 4) === b.slice(0, 4) ? `del ${f(a, false)} al ${f(b)}` : `del ${f(a)} al ${f(b)}`;
+}
+const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w800-h450-c' : u);
+
+function expeditionsPage(list, t, site) {
+  const done = list.filter((e) => e.status === 'hecha');
+  const countries = new Set(done.flatMap((e) => e.countries));
+  const km = done.reduce((t2, e) => t2 + (e.km || 0), 0);
+  const card = (e) => `<article class="exp-card" id="${esc(e.id)}">
+      ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="exp-img exp-noimg"></div>`}
+      <div class="exp-body">
+        <p class="exp-when">${esc(dateRange(e.start, e.end))}${e.countries.length ? ` · ${esc(e.countries.join(', '))}` : ''}</p>
+        <h3>${esc(e.name)}</h3>
+        ${e.description ? `<p>${esc(e.description)}</p>` : ''}
+        ${e.status === 'hecha' && e.descents ? `<p class="exp-stats"><span><b>${e.days}</b> días</span><span><b>${e.descents}</b> descensos</span><span><b>${e.km}</b> km</span><span><b>${e.sections.length}</b> tramos</span>${e.posts ? `<span><b>${e.posts}</b> artículos</span>` : ''}</p>` : ''}
+        ${e.rivers.length && !e.sections.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
+        <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">Crónica en el blog</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
+        ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<img class="th" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
+      </div>
+    </article>`;
+  const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+  const section = (id, title, items, lead = '') => items.length ? `<section class="sect exp-group" id="${id}"><h2>${title} <small>${items.length}</small></h2>${lead ? `<p class="muted">${lead}</p>` : ''}<div class="exp-grid">${items.map(card).join('')}</div></section>` : '';
+  return meta(t.head, {
+    title: 'Expediciones · The River Guide by Packrafting.cat',
+    desc: `Las expediciones y viajes de packraft de Packrafting.cat: ${done.length} realizadas por ${countries.size} países, las próximas y nuestra lista de deseos.`,
+    url: `${site}/expediciones/`,
+  }) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Expediciones</h1>
+      <p class="lead">Los viajes de packraft y kayak de Packrafting.cat: los que ya hemos hecho, los próximos y los ríos que tenemos en la lista de deseos.</p>
+      <dl class="stats"><div><dt>Expediciones</dt><dd>${done.length}</dd></div><div><dt>Países</dt><dd>${countries.size}</dd></div><div><dt>Km remados</dt><dd>${km.toLocaleString('es-ES')}</dd></div></dl>
+    </div>
+  </section>
+  <main class="wrap idx exp">
+    <nav class="az az-wide" aria-label="Apartados">${list.some((e) => e.status === 'futura') ? '<a href="#proximas">Próximas</a>' : ''}${years.map((y) => `<a href="#y-${y}">${y}</a>`).join('')}${list.some((e) => e.status === 'explorada') ? '<a href="#exploradas">Exploradas</a>' : ''}${list.some((e) => e.status === 'deseo') ? '<a href="#deseos">Lista de deseos</a>' : ''}</nav>
+    ${section('proximas', 'Próximas expediciones', list.filter((e) => e.status === 'futura'))}
+    ${years.map((y) => section(`y-${y}`, `Realizadas en ${y}`, done.filter((e) => (e.start || '').startsWith(y)))).join('\n')}
+    ${section('exploradas', 'Exploradas, pendientes de remar', list.filter((e) => e.status === 'explorada'), 'Ríos que hemos visitado o explorado sin llegar a bajarlos.')}
+    ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
+  </main>
+
+  ` + t.foot.replace('<script type="module" src="/js/indice.js"></script>', '');
+}
+
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
@@ -244,6 +294,9 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), riversPage(rivers, list.length, tr, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), sectionsPage(list, rivers, ts, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), calendarPage(await template(publicDir, 'calendario'), site))) n++;
+  const expFile = path.join(publicDir, 'data', 'expediciones.json');
+  const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
+  if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), expeditionsPage(exps, await template(publicDir, 'expediciones'), site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site))) n++;
   return n;
 }

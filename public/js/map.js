@@ -18,7 +18,9 @@ const state = {
   blog: params.get('blog') === '1',
   all: params.get('todos') === '1',
   selected: params.get('t') || '',
+  exp: params.get('exp') || '',
 };
+let expIds = null; // tramos de la expedición elegida (?exp=…)
 
 function syncUrl() {
   const p = new URLSearchParams();
@@ -31,6 +33,7 @@ function syncUrl() {
   if (state.blog) p.set('blog', '1');
   if (state.all) p.set('todos', '1');
   if (state.selected) p.set('t', state.selected);
+  if (state.exp) p.set('exp', state.exp);
   if (!(layersOn.size === 1 && layersOn.has('puntos'))) p.set('capa', [...layersOn].join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
@@ -134,6 +137,7 @@ function markerFor(s) {
 // --------------------------------------------------------------- filtros
 function filtered() {
   return all.filter((s) =>
+    (!expIds || expIds.has(s.id)) &&
     (state.all || s.ok) &&
     (!state.country || s.c === state.country) &&
     (!state.region || s.rg === state.region) &&
@@ -158,7 +162,7 @@ function render({ fit = false } = {}) {
   const n = activeFilterCount();
   const badge = $('#filter-badge');
   badge.hidden = !n; badge.textContent = n;
-  const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.q);
+  const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.q || expIds);
   if (list.length && (fit || fitOnLoad)) {
     map.fitBounds(L.latLngBounds(list.map((s) => s.p)).pad(0.15), { maxZoom: 11 });
   }
@@ -466,6 +470,19 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#det
     return;
   }
   for (const s of all) markers.set(s.id, markerFor(s));
+  if (state.exp) {
+    const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);
+    const e = exps.find((x) => x.id === state.exp);
+    if (e) {
+      expIds = new Set(e.sections.map((x) => x.id));
+      const bar = document.createElement('div');
+      bar.className = 'exp-banner';
+      bar.innerHTML = `<span>Expedición: <b>${esc(e.name)}</b> · ${expIds.size} tramos</span> <a href="/expediciones/#${encodeURIComponent(e.id)}">Ver ficha</a> <button type="button" class="btn-link">Quitar</button>`;
+      bar.querySelector('button').onclick = () => { expIds = null; state.exp = ''; bar.remove(); render({ fit: true }); };
+      document.body.appendChild(bar);
+      firstRender = true;
+    } else state.exp = '';
+  }
   if (layersOn.has('puntos')) map.addLayer(cluster);
   if (layersOn.has('trazados')) {
     map.addLayer(tracksLayer);
