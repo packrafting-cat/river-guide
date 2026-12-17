@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w2400-h2400-no-gm",
   "gallery": [
@@ -163,6 +164,13 @@
     "source": "gpx"
   },
   "page": "/rios/tay/grandtully-to-dunkeld/",
+  "profile": {
+    "km": 19.9,
+    "drop": 17,
+    "grad": 0.8,
+    "top": 5.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 6,

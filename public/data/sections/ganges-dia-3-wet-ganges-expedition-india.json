@@ -42,6 +42,7 @@
     "row": 765
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPOzV0ipsmbn-iej6L2YP0Bi3Zm5Aq0GyblRAfXEosWiit57cMqiDDx2uTxNbCjOAWzBESnUJjEotnkBZ-IXZkiCVM5LvxJso_E-_vLHZLTJceISql8r8AbV1-oW5D7oiVVUC1E_sLOjxdhGS8O3vinAw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPOzV0ipsmbn-iej6L2YP0Bi3Zm5Aq0GyblRAfXEosWiit57cMqiDDx2uTxNbCjOAWzBESnUJjEotnkBZ-IXZkiCVM5LvxJso_E-_vLHZLTJceISql8r8AbV1-oW5D7oiVVUC1E_sLOjxdhGS8O3vinAw=w2400-h2400-no-gm",
   "gallery": [
@@ -106,5 +107,12 @@
     "source": "gpx"
   },
   "page": "/rios/ganges/dia-3-wet-ganges-expedition-india/",
+  "profile": {
+    "km": 29.3,
+    "drop": 63,
+    "grad": 2.2,
+    "top": 9.3,
+    "src": "gpx"
+  },
   "durationEst": null
 }

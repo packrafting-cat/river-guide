@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOyG6a34-4qd7sQTazQq5B3-5NDi2nEhpQHE1Q3GiyKSK7qIZnFJbT0ZV1rpT3N_rxJK0l0M5LyP-r1YIH1GKBZgX4srhdqnSEjt-3Em6pl1HGMkZxB",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOyG6a34-4qd7sQTazQq5B3-5NDi2nEhpQHE1Q3GiyKSK7qIZnFJbT0ZV1rpT3N_rxJK0l0M5LyP-r1YIH1GKBZgX4srhdqnSEjt-3Em6pl1HGMkZxB",
   "gallery": [
@@ -145,6 +146,13 @@
     "matched": true
   },
   "page": "/rios/ebro/garcia-benifallet-otonal/",
+  "profile": {
+    "km": 30.5,
+    "drop": 13,
+    "grad": 0.4,
+    "top": 2.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8,

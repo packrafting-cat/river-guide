@@ -39,6 +39,7 @@
     "row": 66
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM2cqHmsa7GU0kxObkxWY0hvTCtdW0E2gPKskwdB4KXked_9Hs1dE36R-JdiRueKl-PG99NpAp4ltBumwqKJLn0-hhCSmQRsFH1evd8EL_ha4deyxHR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM2cqHmsa7GU0kxObkxWY0hvTCtdW0E2gPKskwdB4KXked_9Hs1dE36R-JdiRueKl-PG99NpAp4ltBumwqKJLn0-hhCSmQRsFH1evd8EL_ha4deyxHR",
   "gallery": [
@@ -64,6 +65,13 @@
     "matched": true
   },
   "page": "/rios/ebro/tortosa-amposta/",
+  "profile": {
+    "km": 14.9,
+    "drop": 8,
+    "grad": 0.5,
+    "top": 3.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

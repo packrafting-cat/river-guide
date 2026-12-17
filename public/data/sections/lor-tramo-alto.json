@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w2400-h2400-no-gm",
   "gallery": [
@@ -120,6 +121,13 @@
     "matched": true
   },
   "page": "/rios/lor/tramo-alto/",
+  "profile": {
+    "km": 15.9,
+    "drop": 135,
+    "grad": 8.5,
+    "top": 19.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

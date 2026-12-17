@@ -42,6 +42,7 @@
     "row": 336
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNJc1Adad07fOKAbA0SzrwJJ4NCGiCTIue4UzvR8vrho3ZPIDz01fUwiZgf9eVBa5m71j1s-GrKLhvb8Fm9S_aAM8_nIVpN69CFgM6YIMdy61s16Jy4",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNJc1Adad07fOKAbA0SzrwJJ4NCGiCTIue4UzvR8vrho3ZPIDz01fUwiZgf9eVBa5m71j1s-GrKLhvb8Fm9S_aAM8_nIVpN69CFgM6YIMdy61s16Jy4",
   "gallery": [
@@ -79,6 +80,13 @@
     "matched": true
   },
   "page": "/rios/mileapotamos/bridge-between-monastiri-mikrolivado-spileo/",
+  "profile": {
+    "km": 13.5,
+    "drop": 141,
+    "grad": 10.4,
+    "top": 21.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

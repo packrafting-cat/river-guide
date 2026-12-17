@@ -39,6 +39,7 @@
     "row": 304
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOk0SP8aK1dBpbVGZe3hVlIlFwOsyvujxWqlQFGyf-KxYn5F7uc8vSvShO8bM0wiJai-9L-gw8fx7CuFAtYRnLSbh_poocmXDH8zTfo17KscDn1Jsqc",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOk0SP8aK1dBpbVGZe3hVlIlFwOsyvujxWqlQFGyf-KxYn5F7uc8vSvShO8bM0wiJai-9L-gw8fx7CuFAtYRnLSbh_poocmXDH8zTfo17KscDn1Jsqc",
   "gallery": [
@@ -126,6 +127,13 @@
     "matched": true
   },
   "page": "/rios/saalach/integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth/",
+  "profile": {
+    "km": 37.6,
+    "drop": 204,
+    "grad": 5.4,
+    "top": 27.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9.5,

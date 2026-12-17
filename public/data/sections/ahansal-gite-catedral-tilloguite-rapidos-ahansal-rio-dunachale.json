@@ -39,6 +39,7 @@
     "row": 162
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOEDiHAWKTtzrl9rrqjG5s76jmoErUjZEbDIx1vEle-Sdj4F35ed2BEJ70npn4t4r7ykZACdnbb3EWKEpjnCGaec05ca8-aakx0GfKAchLpRf3D3iTg",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOEDiHAWKTtzrl9rrqjG5s76jmoErUjZEbDIx1vEle-Sdj4F35ed2BEJ70npn4t4r7ykZACdnbb3EWKEpjnCGaec05ca8-aakx0GfKAchLpRf3D3iTg",
   "gallery": [
@@ -103,6 +104,13 @@
     "matched": true
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/",
+  "profile": {
+    "km": 25.4,
+    "drop": 193,
+    "grad": 7.6,
+    "top": 36.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

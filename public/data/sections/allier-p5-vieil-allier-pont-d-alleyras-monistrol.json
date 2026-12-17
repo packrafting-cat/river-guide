@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -74,5 +75,12 @@
     "matched": true
   },
   "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
+  "profile": {
+    "km": 12.5,
+    "drop": 63,
+    "grad": 5,
+    "top": 14.1,
+    "src": "gpx"
+  },
   "durationEst": null
 }

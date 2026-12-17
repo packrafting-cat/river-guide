@@ -39,6 +39,7 @@
     "row": 183
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMWg5PcgsTQI50WkCV_jK9Vp0ZteQK5Eid5Cmblu5bx2sguSY0zsl2FjWZP1K3z_x5lKKmLYvW-5pnUzKsG3LJ0HNQMTg-diITqg7k1eTMBEDwskl8f",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMWg5PcgsTQI50WkCV_jK9Vp0ZteQK5Eid5Cmblu5bx2sguSY0zsl2FjWZP1K3z_x5lKKmLYvW-5pnUzKsG3LJ0HNQMTg-diITqg7k1eTMBEDwskl8f",
   "gallery": [
@@ -79,6 +80,13 @@
     "loop": true
   },
   "page": "/rios/vjosa/blue-eye-section-kelcire/",
+  "profile": {
+    "km": 17.3,
+    "drop": 47,
+    "grad": 2.7,
+    "top": 12.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8,

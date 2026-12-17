@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
   "gallery": [
@@ -80,6 +81,13 @@
     "matched": true
   },
   "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
+  "profile": {
+    "km": 8.2,
+    "drop": 22,
+    "grad": 2.7,
+    "top": 5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

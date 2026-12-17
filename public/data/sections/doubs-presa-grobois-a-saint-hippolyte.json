@@ -39,6 +39,12 @@
     "row": 52
   },
   "flow": null,
+  "profileRef": {
+    "drop": 19.7,
+    "grad": 3,
+    "top": 13,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPYLvcpWBdb7DiP1rb-1TNg44t2mP8VXZc3sr0CEaer2cg6uj4Q5S5Os0b6vOnmjCl0k5dcsLjCy2b_r6jP01yFfZSBDSbbqEzpuEjqOJE_FtcoEIcR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPYLvcpWBdb7DiP1rb-1TNg44t2mP8VXZc3sr0CEaer2cg6uj4Q5S5Os0b6vOnmjCl0k5dcsLjCy2b_r6jP01yFfZSBDSbbqEzpuEjqOJE_FtcoEIcR",
   "gallery": [
@@ -68,6 +74,13 @@
     "loop": true
   },
   "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
+  "profile": {
+    "km": 5.9,
+    "drop": 18,
+    "grad": 3.1,
+    "top": 9.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3,

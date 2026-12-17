@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNyxXtJbNGwhdn7DlRGxdkiYf6geO9WKaaaCdrSg1A11iFVwGnb_-ynCg3GJzUDhfTO9oIMKlNVTripoAX0wM-p_dKysWQmwlEhvt61x-B5KZrGxIGD",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNyxXtJbNGwhdn7DlRGxdkiYf6geO9WKaaaCdrSg1A11iFVwGnb_-ynCg3GJzUDhfTO9oIMKlNVTripoAX0wM-p_dKysWQmwlEhvt61x-B5KZrGxIGD",
   "gallery": [
@@ -279,6 +285,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t13-de-tuckup-canyon-camp-a-whitmore-wash-camp/",
+  "profile": {
+    "km": 37.8,
+    "drop": 63,
+    "grad": 1.7,
+    "top": 9.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 10.5,
     "max": 15,

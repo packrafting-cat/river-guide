@@ -51,6 +51,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 68,
+    "grad": 18,
+    "top": 40,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNHS_J9uWPFbDg0083zMPwUfz2wquNQuBp-oN2PlmwlvHdrdl927kJMr8v8ZsJ_G4VL-TycBpBiVYKElBbZt1crjuIs7SH_7LjCtNFEvNAviKqX-r1C",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNHS_J9uWPFbDg0083zMPwUfz2wquNQuBp-oN2PlmwlvHdrdl927kJMr8v8ZsJ_G4VL-TycBpBiVYKElBbZt1crjuIs7SH_7LjCtNFEvNAviKqX-r1C",
   "gallery": [
@@ -83,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/sesia/de-piode-a-boss-kayak-2/",
+  "profile": {
+    "km": 6.9,
+    "drop": 115,
+    "grad": 16.5,
+    "top": 21.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",
   "gallery": [
@@ -136,6 +137,13 @@
     "matched": true
   },
   "page": "/rios/gardon/gorges-del-gardon/",
+  "profile": {
+    "km": 22.1,
+    "drop": 25,
+    "grad": 1.1,
+    "top": 2.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

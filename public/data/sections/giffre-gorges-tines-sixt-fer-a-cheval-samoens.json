@@ -51,6 +51,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 72,
+    "grad": 11,
+    "top": 58,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOyS8aoT2M0bk416y_g2JX1TVb_swmF6bz084KGs8M_nCZZOD5mPtt_QqGweGIavvoK3vglCZRxyYD9XxVuA1RMSCB6lS_RTQeHPPnXtRv_MQv9ShSp",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOyS8aoT2M0bk416y_g2JX1TVb_swmF6bz084KGs8M_nCZZOD5mPtt_QqGweGIavvoK3vglCZRxyYD9XxVuA1RMSCB6lS_RTQeHPPnXtRv_MQv9ShSp",
   "gallery": [
@@ -87,6 +93,13 @@
     "matched": true
   },
   "page": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/",
+  "profile": {
+    "km": 6.5,
+    "drop": 78,
+    "grad": 12,
+    "top": 19.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

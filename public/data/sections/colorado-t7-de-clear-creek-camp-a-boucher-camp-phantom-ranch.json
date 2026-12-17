@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMKIehZ2xSiadPJ6pqdCNNC40eNgNoj-UnLSR5DDs_irkxSNtz0O85f7Wwslw_yGy-FvjWDMe4Lv-mWMzK9M8oUb-sH5U09NNIEhWemiw_cT0rYVwz1",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMKIehZ2xSiadPJ6pqdCNNC40eNgNoj-UnLSR5DDs_irkxSNtz0O85f7Wwslw_yGy-FvjWDMe4Lv-mWMzK9M8oUb-sH5U09NNIEhWemiw_cT0rYVwz1",
   "gallery": [
@@ -263,6 +269,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch/",
+  "profile": {
+    "km": 20.5,
+    "drop": 39,
+    "grad": 1.9,
+    "top": 4.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8,

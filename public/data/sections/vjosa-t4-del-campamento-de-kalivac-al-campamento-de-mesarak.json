@@ -42,6 +42,7 @@
     "row": 348
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMrnq3886jK0z0VTXaihcQ_11bTmbZYpe52CLsZ0B2zn0TXdFu20RleiadWc5Hbonf-PXVjaPuikGvMhvtorwHE1w8ueEht_AeSCaa-nkxJdCJ_tX4i",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMrnq3886jK0z0VTXaihcQ_11bTmbZYpe52CLsZ0B2zn0TXdFu20RleiadWc5Hbonf-PXVjaPuikGvMhvtorwHE1w8ueEht_AeSCaa-nkxJdCJ_tX4i",
   "gallery": [
@@ -127,6 +128,13 @@
     "matched": true
   },
   "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/",
+  "profile": {
+    "km": 39.7,
+    "drop": 54,
+    "grad": 1.4,
+    "top": 4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9.5,

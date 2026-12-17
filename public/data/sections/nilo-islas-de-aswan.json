@@ -42,6 +42,7 @@
     "row": 221
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO04368J04hBAyvw2LL-QuhlRj-JSLtKUo0mhuyWfuneeG-R5soI9h5LoViOQw9_Y0YKCsiimqkicqQk-gQqeWObVPcw8AHKaz4k1vBKPbFYXj2lGO8",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO04368J04hBAyvw2LL-QuhlRj-JSLtKUo0mhuyWfuneeG-R5soI9h5LoViOQw9_Y0YKCsiimqkicqQk-gQqeWObVPcw8AHKaz4k1vBKPbFYXj2lGO8",
   "gallery": [
@@ -188,6 +189,13 @@
     "matched": true
   },
   "page": "/rios/nilo/islas-de-aswan/",
+  "profile": {
+    "km": 8.9,
+    "drop": 3,
+    "grad": 0.3,
+    "top": 2.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

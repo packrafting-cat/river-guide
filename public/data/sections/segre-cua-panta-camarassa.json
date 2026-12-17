@@ -42,6 +42,7 @@
     "row": 83
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPkT4nO9mAQ7BVyyqoD2DtqsAkq4uqay-0uNSgYJ4-UgMXp1XAneBXK_IRrxTc0DE4_RzeCfEvoo8c4rY4z5dhAeu9oX7T328XJDWBtlNudtlnj73e4",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPkT4nO9mAQ7BVyyqoD2DtqsAkq4uqay-0uNSgYJ4-UgMXp1XAneBXK_IRrxTc0DE4_RzeCfEvoo8c4rY4z5dhAeu9oX7T328XJDWBtlNudtlnj73e4",
   "gallery": [
@@ -68,6 +69,13 @@
     "loop": true
   },
   "page": "/rios/segre/cua-panta-camarassa/",
+  "profile": {
+    "km": 3.7,
+    "drop": 12,
+    "grad": 3.3,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

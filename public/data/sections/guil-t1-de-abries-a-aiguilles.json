@@ -49,6 +49,12 @@
     "max": null,
     "units": null
   },
+  "profileRef": {
+    "drop": 93,
+    "grad": 17,
+    "top": 45,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNvomKtQwKh8IZ-3oKeWtGJh8qsw5rzJbFGWqdhYwk1fsitW2RumDXW7ViOcN8QiilMogNwsgFwRw6MIA9LdsMupAfudeoTjT5PgWAG8qiMVHYcoRXlhIgPI9Xv8Rf0jLzeocgyCvodl98wsGYUcqaoGg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNvomKtQwKh8IZ-3oKeWtGJh8qsw5rzJbFGWqdhYwk1fsitW2RumDXW7ViOcN8QiilMogNwsgFwRw6MIA9LdsMupAfudeoTjT5PgWAG8qiMVHYcoRXlhIgPI9Xv8Rf0jLzeocgyCvodl98wsGYUcqaoGg=w2400-h2400-no-gm",
   "gallery": [
@@ -97,6 +103,13 @@
     "source": "gpx"
   },
   "page": "/rios/guil/t1-de-abries-a-aiguilles/",
+  "profile": {
+    "km": 5.7,
+    "drop": 93,
+    "grad": 16.4,
+    "top": 36.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

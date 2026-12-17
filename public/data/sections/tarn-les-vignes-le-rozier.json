@@ -49,6 +49,12 @@
     "max": "150",
     "units": "m³/s"
   },
+  "profileRef": {
+    "drop": 22.5,
+    "grad": 2,
+    "top": 7,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNE2m9ECVwrvTcNyw3NLlQ5ekczeVMofiDFc3ONV02_UL0lEaCflPdsDEd2XqqBhwI1YqYJYIg3cbZt1eIZs3DEy202i5i-tI8Q2uNM4xaylTDOachV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNE2m9ECVwrvTcNyw3NLlQ5ekczeVMofiDFc3ONV02_UL0lEaCflPdsDEd2XqqBhwI1YqYJYIg3cbZt1eIZs3DEy202i5i-tI8Q2uNM4xaylTDOachV",
   "gallery": [
@@ -80,5 +86,12 @@
     "source": "gpx"
   },
   "page": "/rios/tarn/les-vignes-le-rozier/",
+  "profile": {
+    "km": 11.2,
+    "drop": 24,
+    "grad": 2.1,
+    "top": 6.2,
+    "src": "gpx"
+  },
   "durationEst": null
 }

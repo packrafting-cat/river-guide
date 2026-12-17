@@ -42,6 +42,12 @@
     "row": 358
   },
   "flow": null,
+  "profileRef": {
+    "drop": 74,
+    "grad": 27,
+    "top": 100,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPIzsIWoLcexFPHGvkJFCMYsu6YFp44LvMhIMcI3_Clm9KU7z857RvbOJACmGZpj2l3MzR8gHW6XVtjjuGcnediggnoiusXWbpz_rb8UXJnO7BBgXhp",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPIzsIWoLcexFPHGvkJFCMYsu6YFp44LvMhIMcI3_Clm9KU7z857RvbOJACmGZpj2l3MzR8gHW6XVtjjuGcnediggnoiusXWbpz_rb8UXJnO7BBgXhp",
   "gallery": [
@@ -74,6 +80,13 @@
     "matched": true
   },
   "page": "/rios/zrmanja/t1-tramo-superior-de-ervenik-a-kastel-zegarski/",
+  "profile": {
+    "km": 10.9,
+    "drop": 72,
+    "grad": 6.6,
+    "top": 20.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

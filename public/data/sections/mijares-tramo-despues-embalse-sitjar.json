@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMdltTjiS2KwJ4y0wOlhh-FBWoIvpzEnjDY392eDXgS542eTlo69YRFYrlQjDhlIt1pnFpVUUr6bMm8adjVgCMN7vI3OsXG4rtZPV76z5NmLhAVNnu-W659BazbajXj6YEx7AwXEBHh8Imp-MOg3nQ6Vw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMdltTjiS2KwJ4y0wOlhh-FBWoIvpzEnjDY392eDXgS542eTlo69YRFYrlQjDhlIt1pnFpVUUr6bMm8adjVgCMN7vI3OsXG4rtZPV76z5NmLhAVNnu-W659BazbajXj6YEx7AwXEBHh8Imp-MOg3nQ6Vw=w2400-h2400-no-gm",
   "gallery": [
@@ -98,6 +99,13 @@
     "source": "gpx"
   },
   "page": "/rios/mijares/tramo-despues-embalse-sitjar/",
+  "profile": {
+    "km": 3,
+    "drop": 24,
+    "grad": 8,
+    "top": 11,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

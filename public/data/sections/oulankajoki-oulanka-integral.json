@@ -42,6 +42,7 @@
     "row": 123
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMqlFOT-ty9NtUb7M1SCrn9lMynrnqQ6W5KX-u3U7zzQEfAN-OxNWMozN4HOEbf60KDa-1pc-_mRuSilXDzYC-0zTtoHc20hIewzFpQxu0AaeI1x3nQ1H0tTeYGFF8t6c9U0FxYKli4yXLYU2rU_gK1pw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMqlFOT-ty9NtUb7M1SCrn9lMynrnqQ6W5KX-u3U7zzQEfAN-OxNWMozN4HOEbf60KDa-1pc-_mRuSilXDzYC-0zTtoHc20hIewzFpQxu0AaeI1x3nQ1H0tTeYGFF8t6c9U0FxYKli4yXLYU2rU_gK1pw=w2400-h2400-no-gm",
   "gallery": [
@@ -83,6 +84,13 @@
     "loop": true
   },
   "page": "/rios/oulankajoki/oulanka-integral/",
+  "profile": {
+    "km": 87.4,
+    "drop": 95,
+    "grad": 1.1,
+    "top": 9.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 56.5,
     "max": 79.5,

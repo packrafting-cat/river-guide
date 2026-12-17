@@ -42,6 +42,7 @@
     "row": 156
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMiojNomNd_KykjpK921dnjM-qqPMoY6ztdHMdmGo8us2rlwJfLEzm1Gpdeyk98N5SKSq1vIC1BvOdFny0NZPDIl4PcgNG2N0T1u8nVruKB5G_AbmRU",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMiojNomNd_KykjpK921dnjM-qqPMoY6ztdHMdmGo8us2rlwJfLEzm1Gpdeyk98N5SKSq1vIC1BvOdFny0NZPDIl4PcgNG2N0T1u8nVruKB5G_AbmRU",
   "gallery": [
@@ -66,6 +67,13 @@
     "matched": true
   },
   "page": "/rios/deza/de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza/",
+  "profile": {
+    "km": 5.5,
+    "drop": 63,
+    "grad": 11.6,
+    "top": 21.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

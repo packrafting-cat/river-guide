@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOTuUPZ4y3af9I53RhfYKEQwK2hbIKat5PxdflUZewHCks3ZI0cl5wVQIkHvVR10_UgM1yaqaHHlN2tzq4FqsRH7HuzQOS0gzUbL0v9tIzIYOVr13LlVzozWfIoB6d7geZ938VGRij2tGRTzvF3_RXdpw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOTuUPZ4y3af9I53RhfYKEQwK2hbIKat5PxdflUZewHCks3ZI0cl5wVQIkHvVR10_UgM1yaqaHHlN2tzq4FqsRH7HuzQOS0gzUbL0v9tIzIYOVr13LlVzozWfIoB6d7geZ938VGRij2tGRTzvF3_RXdpw=w2400-h2400-no-gm",
   "gallery": [
@@ -279,10 +285,17 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/",
+  "profile": {
+    "km": 23.7,
+    "drop": 23,
+    "grad": 1,
+    "top": 7.2,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 6.5,
-    "max": 9,
-    "text": "6,5–9 h",
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
     "basis": "pendiente media de 1 m/km y dificultad"
   }
 }

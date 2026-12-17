@@ -49,6 +49,12 @@
     "max": "400",
     "units": null
   },
+  "profileRef": {
+    "drop": 55,
+    "grad": 4,
+    "top": 11,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
   "gallery": [
@@ -90,6 +96,13 @@
     "matched": true
   },
   "page": "/rios/inn/immsterslucht/",
+  "profile": {
+    "km": 13.1,
+    "drop": 52,
+    "grad": 3.9,
+    "top": 8.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

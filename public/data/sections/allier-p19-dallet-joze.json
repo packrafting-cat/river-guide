@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
   "gallery": [
@@ -80,5 +81,12 @@
     "matched": true
   },
   "page": "/rios/allier/p19-dallet-joze/",
+  "profile": {
+    "km": 15.5,
+    "drop": 26,
+    "grad": 1.7,
+    "top": 4.9,
+    "src": "gpx"
+  },
   "durationEst": null
 }

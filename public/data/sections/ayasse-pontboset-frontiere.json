@@ -49,6 +49,7 @@
     "max": null,
     "units": null
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": [
@@ -94,6 +95,7 @@
     "matched": true
   },
   "page": "/rios/ayasse/pontboset-frontiere/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

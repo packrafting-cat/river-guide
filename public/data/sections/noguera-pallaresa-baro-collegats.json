@@ -51,6 +51,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 72.1,
+    "grad": 6,
+    "top": 14,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOWLP1dq1Mg4wnP7xPkWYLQOnIn_0xZII4SUiY2486mjiJauDe9lfw9iCYIu55pA6aZukbtDQQ-flmsnyGwe2klMVXktMejjVtai_VT0eCa8CRvsvNwtGAZXSRAw9wba5ISGONIeKON90bdOSa8Ice5-Q=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOWLP1dq1Mg4wnP7xPkWYLQOnIn_0xZII4SUiY2486mjiJauDe9lfw9iCYIu55pA6aZukbtDQQ-flmsnyGwe2klMVXktMejjVtai_VT0eCa8CRvsvNwtGAZXSRAw9wba5ISGONIeKON90bdOSa8Ice5-Q=w2400-h2400-no-gm",
   "gallery": [
@@ -79,6 +85,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/baro-collegats/",
+  "profile": {
+    "km": 7.6,
+    "drop": 43,
+    "grad": 5.7,
+    "top": 8.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

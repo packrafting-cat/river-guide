@@ -42,6 +42,7 @@
     "row": 349
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN1D4_YRN7Fp1tyN7RbJMYQZA5K4VGNv54WknD2ZiUy_-k0uFfL_xCwl2_O3wJjsQfa4io484nRnvyNMdpvt6hZ37yb89zDiW7y5P4f82ENKizo-UwV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN1D4_YRN7Fp1tyN7RbJMYQZA5K4VGNv54WknD2ZiUy_-k0uFfL_xCwl2_O3wJjsQfa4io484nRnvyNMdpvt6hZ37yb89zDiW7y5P4f82ENKizo-UwV",
   "gallery": [
@@ -115,6 +116,13 @@
     "matched": true
   },
   "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/",
+  "profile": {
+    "km": 34.7,
+    "drop": 12,
+    "grad": 0.4,
+    "top": 2.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9,

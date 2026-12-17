@@ -42,6 +42,7 @@
     "row": 137
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOySbQzy7Pc9yOa8Qp3rB7GKk_QitlyCHu4JhcMxUlYNoPQ6j4ZSlO5vcStZz5BYHrVPAI5pUCTP9xBWHz1kj6NqlQZHp1Gzmfy5ZpnhxHGCiU9J8N1",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOySbQzy7Pc9yOa8Qp3rB7GKk_QitlyCHu4JhcMxUlYNoPQ6j4ZSlO5vcStZz5BYHrVPAI5pUCTP9xBWHz1kj6NqlQZHp1Gzmfy5ZpnhxHGCiU9J8N1",
   "gallery": [
@@ -139,6 +140,13 @@
     "matched": true
   },
   "page": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/",
+  "profile": {
+    "km": 29.1,
+    "drop": 58,
+    "grad": 2,
+    "top": 5.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

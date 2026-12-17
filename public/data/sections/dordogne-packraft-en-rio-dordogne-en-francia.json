@@ -39,6 +39,7 @@
     "row": 39
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNrw8CUmmDObSXZpJojPWs6P45BZZFd4yad6S-fHCGlR9sMyoDzWChCC-3IkTLZfllmbfYutGBysk4IbxoXKPAVeq8Y-8Dq3zrX4jayy8IOlX5ZQ5B6",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNrw8CUmmDObSXZpJojPWs6P45BZZFd4yad6S-fHCGlR9sMyoDzWChCC-3IkTLZfllmbfYutGBysk4IbxoXKPAVeq8Y-8Dq3zrX4jayy8IOlX5ZQ5B6",
   "gallery": [
@@ -70,6 +71,7 @@
   },
   "track": null,
   "page": "/rios/dordogne/packraft-en-rio-dordogne-en-francia/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

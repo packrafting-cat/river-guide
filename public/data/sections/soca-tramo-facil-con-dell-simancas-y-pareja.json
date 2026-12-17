@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOjaMgXpOxB0jdKaESZ4931CF1SSAmmNY5p2gV7VZYvrsbI71ttxNARR2Dw1XAcVeETPcaI8JcioPq7i51_dvjVoVuQn78JO-H9PhY4lfimfQzUriDI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOjaMgXpOxB0jdKaESZ4931CF1SSAmmNY5p2gV7VZYvrsbI71ttxNARR2Dw1XAcVeETPcaI8JcioPq7i51_dvjVoVuQn78JO-H9PhY4lfimfQzUriDI",
   "gallery": [
@@ -86,6 +87,13 @@
     "matched": true
   },
   "page": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
+  "profile": {
+    "km": 11.4,
+    "drop": 66,
+    "grad": 5.7,
+    "top": 12.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

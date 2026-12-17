@@ -51,6 +51,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 67,
+    "grad": 13,
+    "top": 36,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNsCUC-Sydcuo_FS5eDyJMBHXoV4GQXz1d_NAMNHgv9ynZucLMK3quPg_S2as3bzF8Kq_jgJw5YaNPfRTnD_X2-AJCZ41OgmIREulujS62aYTB_A4mY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNsCUC-Sydcuo_FS5eDyJMBHXoV4GQXz1d_NAMNHgv9ynZucLMK3quPg_S2as3bzF8Kq_jgJw5YaNPfRTnD_X2-AJCZ41OgmIREulujS62aYTB_A4mY",
   "gallery": [
@@ -115,6 +121,7 @@
   },
   "track": null,
   "page": "/rios/etive/t1-upper/",
+  "profile": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

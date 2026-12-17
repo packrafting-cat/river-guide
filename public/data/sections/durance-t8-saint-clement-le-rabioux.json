@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 88,
+    "grad": 5,
+    "top": 12,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNRDUsYTS6XxGt7FqDGDrn1PGRREfOVpdAbEGFwBnQfm54vmMvWK-aNeoRpgu-iHUxH7v5YHInxTZaOL40Ue56IsB-cGoU8OC1ktnXdst_wir4-vlNj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNRDUsYTS6XxGt7FqDGDrn1PGRREfOVpdAbEGFwBnQfm54vmMvWK-aNeoRpgu-iHUxH7v5YHInxTZaOL40Ue56IsB-cGoU8OC1ktnXdst_wir4-vlNj",
   "gallery": [
@@ -87,5 +93,6 @@
   },
   "track": null,
   "page": "/rios/durance/t8-saint-clement-le-rabioux/",
+  "profile": null,
   "durationEst": null
 }

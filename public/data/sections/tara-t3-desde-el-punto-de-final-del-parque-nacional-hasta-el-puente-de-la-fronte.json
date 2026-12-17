@@ -39,6 +39,7 @@
     "row": 191
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
   "gallery": [
@@ -216,6 +217,13 @@
     "matched": true
   },
   "page": "/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/",
+  "profile": {
+    "km": 72,
+    "drop": 251,
+    "grad": 3.5,
+    "top": 12.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 17,
     "max": 24,

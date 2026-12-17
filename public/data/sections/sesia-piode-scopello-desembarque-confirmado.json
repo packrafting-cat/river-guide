@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -68,6 +69,7 @@
   },
   "track": null,
   "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",
+  "profile": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

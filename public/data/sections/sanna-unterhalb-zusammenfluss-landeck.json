@@ -49,6 +49,12 @@
     "max": "260",
     "units": null
   },
+  "profileRef": {
+    "drop": 86.4,
+    "grad": 13,
+    "top": 36,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMvfbKpraSfPGum8mcFKJwTyhSa3OMSBUKUQLiGoO06goWXadtkmVFM6gDn9_pmIll8Tp7NsANqSqJRJ1MEQkePToNTxH6x6Ab82u_T803IRikMDcK5",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMvfbKpraSfPGum8mcFKJwTyhSa3OMSBUKUQLiGoO06goWXadtkmVFM6gDn9_pmIll8Tp7NsANqSqJRJ1MEQkePToNTxH6x6Ab82u_T803IRikMDcK5",
   "gallery": [
@@ -91,6 +97,13 @@
     "matched": true
   },
   "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
+  "profile": {
+    "km": 6.6,
+    "drop": 92,
+    "grad": 13.9,
+    "top": 19.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

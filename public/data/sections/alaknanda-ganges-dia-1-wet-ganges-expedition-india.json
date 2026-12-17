@@ -42,6 +42,7 @@
     "row": 763
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPLk922pJ9sbNVZZDyuOY79Rchunyw1T2Gv1WeBVnYqv35-X66FPlAn9YV9_tJXsDXzeWa1IiiSaRKIxfm2fDHgNIfYvpSiW7kJ95lrDN6moyFspBiRa3SmIFhg3L7AvYOlUSBHE2Iw0XVXEmdbhKRYgQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPLk922pJ9sbNVZZDyuOY79Rchunyw1T2Gv1WeBVnYqv35-X66FPlAn9YV9_tJXsDXzeWa1IiiSaRKIxfm2fDHgNIfYvpSiW7kJ95lrDN6moyFspBiRa3SmIFhg3L7AvYOlUSBHE2Iw0XVXEmdbhKRYgQ=w2400-h2400-no-gm",
   "gallery": [
@@ -84,5 +85,12 @@
     "source": "gpx"
   },
   "page": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/",
+  "profile": {
+    "km": 29.8,
+    "drop": 66,
+    "grad": 2.2,
+    "top": 16.3,
+    "src": "gpx"
+  },
   "durationEst": null
 }

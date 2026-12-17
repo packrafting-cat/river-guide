@@ -42,6 +42,7 @@
     "row": 313
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
   "gallery": null,
@@ -63,6 +64,13 @@
     "matched": true
   },
   "page": "/rios/una/t1-martin-brod-a-kulen-vakuf/",
+  "profile": {
+    "km": 28.9,
+    "drop": 51,
+    "grad": 1.8,
+    "top": 12.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

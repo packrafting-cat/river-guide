@@ -39,6 +39,7 @@
     "row": 165
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMPGH2p1ZqwjvrDzTLIK5iG18EGEwOSipDLvjzREY7QS-bFiyPFO-_TRw20Rrk1HgoFl4rpvfsym6jcZ5b0Cm5j3f1ULnD0u6HNnp1nDwsZwpGoJcF_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMPGH2p1ZqwjvrDzTLIK5iG18EGEwOSipDLvjzREY7QS-bFiyPFO-_TRw20Rrk1HgoFl4rpvfsym6jcZ5b0Cm5j3f1ULnD0u6HNnp1nDwsZwpGoJcF_",
   "gallery": [
@@ -104,6 +105,13 @@
     "matched": true
   },
   "page": "/rios/ahansal/tiloguite-gorgas/",
+  "profile": {
+    "km": 31.2,
+    "drop": 256,
+    "grad": 8.2,
+    "top": 36.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7,
     "max": 9.5,

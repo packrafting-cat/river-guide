@@ -39,6 +39,7 @@
     "row": 3
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
   "gallery": [
@@ -69,6 +70,13 @@
     "matched": true
   },
   "page": "/rios/sella/descenso-internacional-del-sella/",
+  "profile": {
+    "km": 16,
+    "drop": 23,
+    "grad": 1.4,
+    "top": 2.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

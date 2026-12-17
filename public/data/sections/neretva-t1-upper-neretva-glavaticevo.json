@@ -49,6 +49,7 @@
     "max": "600",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNxZqi6BrXsIH4k8ppJS1gDaIAIr7XyNW8xME-Tl_G3AXylQHweo1u0zwIS9E_-1TcYvPtrk5TvMEWdxju2q81WqgfP61ga5QAnF6-I4erBc5ydGMgT",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNxZqi6BrXsIH4k8ppJS1gDaIAIr7XyNW8xME-Tl_G3AXylQHweo1u0zwIS9E_-1TcYvPtrk5TvMEWdxju2q81WqgfP61ga5QAnF6-I4erBc5ydGMgT",
   "gallery": [
@@ -124,6 +125,13 @@
     "matched": true
   },
   "page": "/rios/neretva/t1-upper-neretva-glavaticevo/",
+  "profile": {
+    "km": 27,
+    "drop": 161,
+    "grad": 6,
+    "top": 17.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9,

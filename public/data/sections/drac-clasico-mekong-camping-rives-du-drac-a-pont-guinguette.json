@@ -39,6 +39,12 @@
     "row": 86
   },
   "flow": null,
+  "profileRef": {
+    "drop": 115,
+    "grad": 12,
+    "top": 24,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
   "gallery": [
@@ -74,6 +80,13 @@
     "matched": true
   },
   "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/",
+  "profile": {
+    "km": 19.4,
+    "drop": 220,
+    "grad": 11.3,
+    "top": 19.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

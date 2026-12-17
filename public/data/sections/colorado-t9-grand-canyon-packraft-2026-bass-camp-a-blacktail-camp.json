@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPTjXAFhLUKkEubZ8BQKNGP-2bcOT66m0u1cHs-iEierZuJ1GDPOXAPHSbAdk7ShwIYQ2HKH_AJzQvozpjsx-SjhksodoXQi0syqa84k5264t2DoaSo",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPTjXAFhLUKkEubZ8BQKNGP-2bcOT66m0u1cHs-iEierZuJ1GDPOXAPHSbAdk7ShwIYQ2HKH_AJzQvozpjsx-SjhksodoXQi0syqa84k5264t2DoaSo",
   "gallery": [
@@ -148,6 +154,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
+  "profile": {
+    "km": 18.7,
+    "drop": 19,
+    "grad": 1,
+    "top": 10.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

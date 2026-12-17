@@ -42,6 +42,7 @@
     "row": 310
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNVm7A3ayl6VL59arPJAmOhVlIW8jHtzR0ku2eiz2dTeXG-QUbLkdP9QExOhMkI5M8LjBvDW4Ghyi1OrfhGICxL0W_wB7ZWMCN9ktGIZyen0MQAMqaY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNVm7A3ayl6VL59arPJAmOhVlIW8jHtzR0ku2eiz2dTeXG-QUbLkdP9QExOhMkI5M8LjBvDW4Ghyi1OrfhGICxL0W_wB7ZWMCN9ktGIZyen0MQAMqaY",
   "gallery": [
@@ -189,6 +190,13 @@
     "matched": true
   },
   "page": "/rios/mreznica/lower-mrzenica/",
+  "profile": {
+    "km": 22,
+    "drop": 54,
+    "grad": 2.5,
+    "top": 14,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 9,

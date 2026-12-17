@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 223,
+    "grad": 32,
+    "top": 66,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
   "gallery": null,
@@ -73,6 +79,13 @@
     "matched": true
   },
   "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/",
+  "profile": {
+    "km": 5.5,
+    "drop": 104,
+    "grad": 18.9,
+    "top": 20.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

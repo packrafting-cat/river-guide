@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOZr-ngG3lLV_qcOM9BgbmFP-ya_E-U9NBDjcIVVzUK0X_xa8uPfiajfky7-D9gruoJqXV8k3i31-_bFHFgVQPt4VaH9QriNl3p3Y76DGcJcA6rp35R",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOZr-ngG3lLV_qcOM9BgbmFP-ya_E-U9NBDjcIVVzUK0X_xa8uPfiajfky7-D9gruoJqXV8k3i31-_bFHFgVQPt4VaH9QriNl3p3Y76DGcJcA6rp35R",
   "gallery": [
@@ -206,6 +212,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp-2/",
+  "profile": {
+    "km": 15.2,
+    "drop": 14,
+    "grad": 0.9,
+    "top": 7.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

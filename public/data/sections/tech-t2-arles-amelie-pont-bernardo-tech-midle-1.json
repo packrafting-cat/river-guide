@@ -42,6 +42,12 @@
     "row": 518
   },
   "flow": null,
+  "profileRef": {
+    "drop": 64,
+    "grad": 14,
+    "top": 32,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNp3JQe_OqBogTEeW9GwPWkTlaeJ-g1T-nd7UmFBEZq_Qw34I9FB3Zrt0FQKrjrjPfqNnC-lLrIW6nJ32NWFABnPrYuU-W9rNKzfwK0JNJ0ZCV4YVf8",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNp3JQe_OqBogTEeW9GwPWkTlaeJ-g1T-nd7UmFBEZq_Qw34I9FB3Zrt0FQKrjrjPfqNnC-lLrIW6nJ32NWFABnPrYuU-W9rNKzfwK0JNJ0ZCV4YVf8",
   "gallery": [
@@ -131,5 +137,6 @@
   },
   "track": null,
   "page": "/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/",
+  "profile": null,
   "durationEst": null
 }

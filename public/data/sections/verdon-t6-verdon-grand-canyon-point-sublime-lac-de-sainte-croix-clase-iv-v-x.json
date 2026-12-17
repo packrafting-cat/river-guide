@@ -49,6 +49,12 @@
     "max": "40",
     "units": null
   },
+  "profileRef": {
+    "drop": 134,
+    "grad": 6,
+    "top": 50,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNgBKbRNqwd7Bobm8wa32DknHE6SoEaBKeKHuneASfGevugZwsSedUjV9JoKI2PSnxbfw4p6IUdGoLFDoAuPOmugBSMsy8rfWgau8OrnB1OnGF9Mn8M",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNgBKbRNqwd7Bobm8wa32DknHE6SoEaBKeKHuneASfGevugZwsSedUjV9JoKI2PSnxbfw4p6IUdGoLFDoAuPOmugBSMsy8rfWgau8OrnB1OnGF9Mn8M",
   "gallery": [
@@ -163,6 +169,13 @@
     "matched": true
   },
   "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
+  "profile": {
+    "km": 22.7,
+    "drop": 134,
+    "grad": 5.9,
+    "top": 13.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

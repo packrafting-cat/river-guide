@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -74,5 +75,12 @@
     "matched": true
   },
   "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/",
+  "profile": {
+    "km": 17.8,
+    "drop": 81,
+    "grad": 4.6,
+    "top": 11.1,
+    "src": "gpx"
+  },
   "durationEst": null
 }

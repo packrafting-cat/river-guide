@@ -46,6 +46,7 @@
     "max": "200",
     "units": null
   },
+  "profileRef": null,
   "image": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
   "imageFull": "https://exposure-media.s3.amazonaws.com/production/posts/4592539/cover-photo/cover-1728368687.jpg",
   "gallery": [
@@ -273,6 +274,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

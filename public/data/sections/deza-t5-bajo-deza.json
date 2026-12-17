@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPmEjzGvFlW264XlXtu1sHWsk-5sfoqtTnZNbgfghg7fwzrRRh48M_RN4Roqdf64M9WVJbMgUS_I1hQIbFr8rUN9NOHHlZImpVDR9dEQyLinnyTvRQa",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPmEjzGvFlW264XlXtu1sHWsk-5sfoqtTnZNbgfghg7fwzrRRh48M_RN4Roqdf64M9WVJbMgUS_I1hQIbFr8rUN9NOHHlZImpVDR9dEQyLinnyTvRQa",
   "gallery": [
@@ -120,6 +121,13 @@
     "matched": true
   },
   "page": "/rios/deza/t5-bajo-deza/",
+  "profile": {
+    "km": 8,
+    "drop": 63,
+    "grad": 7.9,
+    "top": 14.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

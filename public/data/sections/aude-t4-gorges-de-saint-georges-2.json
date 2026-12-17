@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 45,
+    "grad": 16,
+    "top": 45,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPrAuiSfR8bpXDuF5H6mZjsNcuWFDY7NOrLkpTPagxNfYz57NB3nuUEJpsGqi_awid7KQIRSKS1-t9NgflgETaLUFjyAuId9ImH7ijDx1NKFESgX5DU",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPrAuiSfR8bpXDuF5H6mZjsNcuWFDY7NOrLkpTPagxNfYz57NB3nuUEJpsGqi_awid7KQIRSKS1-t9NgflgETaLUFjyAuId9ImH7ijDx1NKFESgX5DU",
   "gallery": [
@@ -158,6 +164,13 @@
     "source": "gpx"
   },
   "page": "/rios/aude/t4-gorges-de-saint-georges-2/",
+  "profile": {
+    "km": 3.2,
+    "drop": 45,
+    "grad": 14.1,
+    "top": 24.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

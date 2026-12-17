@@ -49,6 +49,12 @@
     "max": null,
     "units": null
   },
+  "profileRef": {
+    "drop": 85,
+    "grad": 10,
+    "top": 32,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOYCvoVvaAAkXPhJ8m_xteUACPevddr203Pd51RnY0a0HbnLKk4nounutr2K-C7Pvab5llf7HfE4F-DKe_vZ_wQgXa2PnlJ7Lltpst7hiiKqMC1TMei",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOYCvoVvaAAkXPhJ8m_xteUACPevddr203Pd51RnY0a0HbnLKk4nounutr2K-C7Pvab5llf7HfE4F-DKe_vZ_wQgXa2PnlJ7Lltpst7hiiKqMC1TMei",
   "gallery": [
@@ -108,6 +114,13 @@
     "matched": true
   },
   "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene/",
+  "profile": {
+    "km": 8.7,
+    "drop": 83,
+    "grad": 9.5,
+    "top": 17.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

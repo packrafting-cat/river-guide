@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
   "gallery": [
@@ -89,6 +90,13 @@
     "matched": true
   },
   "page": "/rios/voxnan/t2-rullbo-a-rastplats-voxbron-carretera-310/",
+  "profile": {
+    "km": 19.8,
+    "drop": 52,
+    "grad": 2.6,
+    "top": 9.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 6,

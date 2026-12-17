@@ -42,6 +42,12 @@
     "row": 266
   },
   "flow": null,
+  "profileRef": {
+    "drop": 45,
+    "grad": 25,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPm2_G5-ES0A6YLycO1rv8ikeIDpoIIYmqJrJdbxfE29z3lusMEIzzBGmXYTHePaoKrAP6MqkzXJijsZt1W99TAjbUucWx_89sfWKCCTf4wi55iGgPq",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPm2_G5-ES0A6YLycO1rv8ikeIDpoIIYmqJrJdbxfE29z3lusMEIzzBGmXYTHePaoKrAP6MqkzXJijsZt1W99TAjbUucWx_89sfWKCCTf4wi55iGgPq",
   "gallery": [
@@ -131,6 +137,13 @@
     "matched": true
   },
   "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/",
+  "profile": {
+    "km": 2.2,
+    "drop": 38,
+    "grad": 17.6,
+    "top": 25.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

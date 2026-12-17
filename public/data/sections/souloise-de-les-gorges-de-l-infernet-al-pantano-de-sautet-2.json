@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w2400-h2400-no-gm",
   "gallery": [
@@ -82,6 +83,13 @@
     "matched": true
   },
   "page": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet-2/",
+  "profile": {
+    "km": 5,
+    "drop": 0,
+    "grad": 0,
+    "top": null,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

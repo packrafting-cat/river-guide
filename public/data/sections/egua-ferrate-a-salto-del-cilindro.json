@@ -42,6 +42,12 @@
     "row": 268
   },
   "flow": null,
+  "profileRef": {
+    "drop": 79,
+    "grad": 79,
+    "top": 123,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNouHUYsGgfwAbVURMInYRC3FxDaRPZR_PGF5qQFsgSSZtbKhu6yGVV8UxYqcYYEKCXj9QVPMq3nLCXfPrRz6L85a5kwwhFj5LXMWj-FRRdysLUB--Q",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNouHUYsGgfwAbVURMInYRC3FxDaRPZR_PGF5qQFsgSSZtbKhu6yGVV8UxYqcYYEKCXj9QVPMq3nLCXfPrRz6L85a5kwwhFj5LXMWj-FRRdysLUB--Q",
   "gallery": [
@@ -141,6 +147,13 @@
     "matched": true
   },
   "page": "/rios/egua/ferrate-a-salto-del-cilindro/",
+  "profile": {
+    "km": 1.5,
+    "drop": 96,
+    "grad": 66.3,
+    "top": 78.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -42,6 +42,7 @@
     "row": 337
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPZupqaq86Bp8xWvptS8txwki0lVBQYNBxwygJIK4-IQI55BdrDIrQK2fsd6h_NSP5pZfKUbTyKzfISoaJpdgQX2up7HpJBt7rHX8jKnL6-V9jh75lJ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPZupqaq86Bp8xWvptS8txwki0lVBQYNBxwygJIK4-IQI55BdrDIrQK2fsd6h_NSP5pZfKUbTyKzfISoaJpdgQX2up7HpJBt7rHX8jKnL6-V9jh75lJ",
   "gallery": [
@@ -76,6 +77,13 @@
     "matched": true
   },
   "page": "/rios/venetikos/eleutheroxori-bridge-agapi/",
+  "profile": {
+    "km": 9.2,
+    "drop": 41,
+    "grad": 4.4,
+    "top": 8.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

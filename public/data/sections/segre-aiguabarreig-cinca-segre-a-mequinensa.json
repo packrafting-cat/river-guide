@@ -39,6 +39,7 @@
     "row": 78
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMAo_EcZkeeS7tyiB2fCfeF2ricQKoWrtQp5h760bRzxT5l9Yyr0hiaAiMtTT4ZV7CiScZgMxidWi0ls3HBThVrpzRTEE-bVtZD94wFxTl44kZeI7Wm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMAo_EcZkeeS7tyiB2fCfeF2ricQKoWrtQp5h760bRzxT5l9Yyr0hiaAiMtTT4ZV7CiScZgMxidWi0ls3HBThVrpzRTEE-bVtZD94wFxTl44kZeI7Wm",
   "gallery": [
@@ -70,6 +71,13 @@
     "matched": true
   },
   "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
+  "profile": {
+    "km": 7.9,
+    "drop": 4,
+    "grad": 0.5,
+    "top": 2.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

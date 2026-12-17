@@ -46,6 +46,7 @@
     "max": "120",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOKQjv1Y3hatO3d24_ZBy6vnuQpm_5FTK8BDDmO6OpzezTalYVvkk4OpHsQK-WXiLMNQVL99VWirJRKAbXjn_fUxrNPlDid5YesSoTmh0SIfC-GKuKp",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOKQjv1Y3hatO3d24_ZBy6vnuQpm_5FTK8BDDmO6OpzezTalYVvkk4OpHsQK-WXiLMNQVL99VWirJRKAbXjn_fUxrNPlDid5YesSoTmh0SIfC-GKuKp",
   "gallery": [
@@ -75,6 +76,7 @@
     "matched": true
   },
   "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

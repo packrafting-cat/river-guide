@@ -42,6 +42,7 @@
     "row": 383
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPm_4u8CgaG0PaWCvGdInTdPcTYTmdiL-1xyxCubjHwZ6BjlWzGjcn2-TSOjTjYXS4rDYtHrgvtBDk8-grPCgW13Cp_PvoaCU5lZizDr9lxRZCofSshJYaxKnczbvuBjhRv9wJyySJS6d9Gr1a5xpH_Sw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPm_4u8CgaG0PaWCvGdInTdPcTYTmdiL-1xyxCubjHwZ6BjlWzGjcn2-TSOjTjYXS4rDYtHrgvtBDk8-grPCgW13Cp_PvoaCU5lZizDr9lxRZCofSshJYaxKnczbvuBjhRv9wJyySJS6d9Gr1a5xpH_Sw=w2400-h2400-no-gm",
   "gallery": [
@@ -141,6 +142,13 @@
     "matched": true
   },
   "page": "/rios/ter/packraft-al-riu-ter-del-pasteral-a-bonmati/",
+  "profile": {
+    "km": 8.6,
+    "drop": 45,
+    "grad": 5.3,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

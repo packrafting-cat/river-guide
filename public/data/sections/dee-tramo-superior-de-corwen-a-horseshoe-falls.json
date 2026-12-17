@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",
   "gallery": [
@@ -79,6 +80,13 @@
     "loop": true
   },
   "page": "/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/",
+  "profile": {
+    "km": 19.4,
+    "drop": 40,
+    "grad": 2,
+    "top": 7.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

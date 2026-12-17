@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w2400-h2400-no-gm",
   "gallery": [
@@ -133,6 +134,13 @@
     "matched": true
   },
   "page": "/rios/arnego/tramo-clasico/",
+  "profile": {
+    "km": 9.5,
+    "drop": 85,
+    "grad": 8.9,
+    "top": 13.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

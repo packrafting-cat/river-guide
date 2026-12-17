@@ -39,6 +39,7 @@
     "row": 50
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPCO1e4vyu3QT6wIbXjZGAInMvWGyMpOARpcJ-QTQ7FWqP2OF4YZ0n_reZa9FI15ZDU0KmqBIn9c9B3Vo4iZHQvkBH59abzlDyPhNdGmaLWxP-rtVhC",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPCO1e4vyu3QT6wIbXjZGAInMvWGyMpOARpcJ-QTQ7FWqP2OF4YZ0n_reZa9FI15ZDU0KmqBIn9c9B3Vo4iZHQvkBH59abzlDyPhNdGmaLWxP-rtVhC",
   "gallery": [
@@ -65,6 +66,7 @@
     "matched": true
   },
   "page": "/rios/segre/eslalom-ponts/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

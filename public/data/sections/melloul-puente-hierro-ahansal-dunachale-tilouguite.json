@@ -39,6 +39,7 @@
     "row": 164
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
   "gallery": [
@@ -67,6 +68,13 @@
     "matched": true
   },
   "page": "/rios/melloul/puente-hierro-ahansal-dunachale-tilouguite/",
+  "profile": {
+    "km": 14.8,
+    "drop": 120,
+    "grad": 8.1,
+    "top": 35.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

@@ -46,6 +46,7 @@
     "max": "200",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNo_OKl8sBsZTz3Ol79VDSXtHYh48Q5foVtezxQcAu0mMYxmZkZZZBQBT7NUgH3lD7zpCRg0Dkog25-5BbENce7wLcBVhC3OJprF7jhihdrdbHB6xBk",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNo_OKl8sBsZTz3Ol79VDSXtHYh48Q5foVtezxQcAu0mMYxmZkZZZBQBT7NUgH3lD7zpCRg0Dkog25-5BbENce7wLcBVhC3OJprF7jhihdrdbHB6xBk",
   "gallery": [
@@ -78,6 +79,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/slalom-sort/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

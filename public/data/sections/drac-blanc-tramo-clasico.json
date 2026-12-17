@@ -39,6 +39,12 @@
     "row": 169
   },
   "flow": null,
+  "profileRef": {
+    "drop": 164,
+    "grad": 18,
+    "top": 47,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOuUEqfKWtUgdwk_wHrrHVatyWmXvaGrccedEYaEyslrArqEC0Le4lRFSQ6zJdfgtIoWC6CMyZpiIx9lk1O0edi-Y7Hb4rDJ9xkvJhqGX8z3ksV9sq8vBC5k9iW4SuODvOoy_ymQjwH7d17v01FlIb2=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOuUEqfKWtUgdwk_wHrrHVatyWmXvaGrccedEYaEyslrArqEC0Le4lRFSQ6zJdfgtIoWC6CMyZpiIx9lk1O0edi-Y7Hb4rDJ9xkvJhqGX8z3ksV9sq8vBC5k9iW4SuODvOoy_ymQjwH7d17v01FlIb2=w2400-h2400-no-gm",
   "gallery": [
@@ -71,6 +77,13 @@
     "matched": true
   },
   "page": "/rios/drac-blanc/tramo-clasico/",
+  "profile": {
+    "km": 4.4,
+    "drop": 100,
+    "grad": 22.5,
+    "top": 32.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

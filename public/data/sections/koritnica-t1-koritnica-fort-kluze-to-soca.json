@@ -42,6 +42,12 @@
     "row": 89
   },
   "flow": null,
+  "profileRef": {
+    "drop": 65,
+    "grad": 14,
+    "top": 45,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPI4N9SEUyBiYgww2vRqMH8bxCgyRYMHZdaL3fkhBNrQm4Au2oXBD0xei7Azg49y62bP5ogpAINQXU0jLagfk1eaBmvZMDTqz22UnE_D6OAMxWipKSe",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPI4N9SEUyBiYgww2vRqMH8bxCgyRYMHZdaL3fkhBNrQm4Au2oXBD0xei7Azg49y62bP5ogpAINQXU0jLagfk1eaBmvZMDTqz22UnE_D6OAMxWipKSe",
   "gallery": [
@@ -90,6 +96,13 @@
     "matched": true
   },
   "page": "/rios/koritnica/t1-koritnica-fort-kluze-to-soca/",
+  "profile": {
+    "km": 5.3,
+    "drop": 78,
+    "grad": 14.9,
+    "top": 20.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

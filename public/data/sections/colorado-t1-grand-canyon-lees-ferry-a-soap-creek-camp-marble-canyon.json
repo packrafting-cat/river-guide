@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPoLFnXuB2UJZ97p-9zvDhXDr6wLFswiY8sLaEvj1jC7jTJO9fXFqzjA_JuNR4NTycaJLnDh4zp4HcVtu3rciaEsLZzMGLgpEBq8Zx6IACj3EeU2Z-n",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPoLFnXuB2UJZ97p-9zvDhXDr6wLFswiY8sLaEvj1jC7jTJO9fXFqzjA_JuNR4NTycaJLnDh4zp4HcVtu3rciaEsLZzMGLgpEBq8Zx6IACj3EeU2Z-n",
   "gallery": [
@@ -248,6 +254,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/",
+  "profile": {
+    "km": 18.3,
+    "drop": 9,
+    "grad": 0.5,
+    "top": 3.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5,
     "max": 7,

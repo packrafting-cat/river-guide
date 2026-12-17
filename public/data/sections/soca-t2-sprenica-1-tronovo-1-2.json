@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 14,
+    "grad": 5,
+    "top": 15,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNV50q9l2pa0krIWyNq16DBzyucMrYPzA8DlFSH4o62mwgFEk7TpLe41gOo-Sl9k1zglZnh55nLqKuEBT3hJYSypBKyhdjIL0JC-l35rjIQv72jLm4i",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNV50q9l2pa0krIWyNq16DBzyucMrYPzA8DlFSH4o62mwgFEk7TpLe41gOo-Sl9k1zglZnh55nLqKuEBT3hJYSypBKyhdjIL0JC-l35rjIQv72jLm4i",
   "gallery": [
@@ -173,6 +179,13 @@
     "matched": true
   },
   "page": "/rios/soca/t2-sprenica-1-tronovo-1-2/",
+  "profile": {
+    "km": 5.4,
+    "drop": 30,
+    "grad": 5.6,
+    "top": 9.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

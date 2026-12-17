@@ -49,6 +49,12 @@
     "max": "40",
     "units": null
   },
+  "profileRef": {
+    "drop": 108,
+    "grad": 6,
+    "top": 18,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNKMaoNUZEH4mJyqLcgQyGQKb5rJtV-ctHdK_GvWtg53-Diw9FVjjhxEEee-LfZ_9w8aietkGvdn5_SPGdBP4RLgCWHlIWEwnaUktoUGgPsLIcz84oo",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNKMaoNUZEH4mJyqLcgQyGQKb5rJtV-ctHdK_GvWtg53-Diw9FVjjhxEEee-LfZ_9w8aietkGvdn5_SPGdBP4RLgCWHlIWEwnaUktoUGgPsLIcz84oo",
   "gallery": [
@@ -118,6 +124,13 @@
     "matched": true
   },
   "page": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/",
+  "profile": {
+    "km": 3.7,
+    "drop": 22,
+    "grad": 6.1,
+    "top": 11.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

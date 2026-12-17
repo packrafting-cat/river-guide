@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPCavHMKT4VaCxZEJDtQCtBcNALEZxGPa3TyEQSjur8WwNsq53UTWHkp9z7-rfBBLh4uc39DhRHjMEOPdYjnhIlYX1Yu5g--0klS4Ub9fZBQnILPo0iHgJlfIappUt0U4hZZoNSgDZr0zQRQrPvBoL_7A=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPCavHMKT4VaCxZEJDtQCtBcNALEZxGPa3TyEQSjur8WwNsq53UTWHkp9z7-rfBBLh4uc39DhRHjMEOPdYjnhIlYX1Yu5g--0klS4Ub9fZBQnILPo0iHgJlfIappUt0U4hZZoNSgDZr0zQRQrPvBoL_7A=w2400-h2400-no-gm",
   "gallery": [
@@ -96,6 +97,13 @@
     "matched": true
   },
   "page": "/rios/gave-de-pau/vilellongue-lourdes/",
+  "profile": {
+    "km": 18.3,
+    "drop": 88,
+    "grad": 4.8,
+    "top": 11.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

@@ -51,6 +51,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 95,
+    "grad": 11,
+    "top": 34,
+    "src": "RiverApp"
+  },
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -71,6 +77,13 @@
     "matched": true
   },
   "page": "/rios/sesia/tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx/",
+  "profile": {
+    "km": 5.5,
+    "drop": 55,
+    "grad": 10.1,
+    "top": 12.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

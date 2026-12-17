@@ -42,6 +42,7 @@
     "row": 28
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOdI-WsLbNI1MHQCUTwizyR9MyNJqHkdPFstMOleVItEor3GwB-LMWEae77roVnqAyTA63zQ1gVBB1DOKjOdkkC-cGQaGj1FnCuHwVA1NvQ0MP4YG1V",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOdI-WsLbNI1MHQCUTwizyR9MyNJqHkdPFstMOleVItEor3GwB-LMWEae77roVnqAyTA63zQ1gVBB1DOKjOdkkC-cGQaGj1FnCuHwVA1NvQ0MP4YG1V",
   "gallery": [
@@ -84,6 +85,13 @@
     "loop": true
   },
   "page": "/rios/mar/la-rapita-far-de-la-banya/",
+  "profile": {
+    "km": 21.3,
+    "drop": 5,
+    "grad": 0.2,
+    "top": 4.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 6,

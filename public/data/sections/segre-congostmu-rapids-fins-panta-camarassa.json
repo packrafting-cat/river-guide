@@ -39,6 +39,7 @@
     "row": 32
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMmqWgW-9A6PqeZvpOopWD09nhVtP5YZiLg6uUiPvGMXH1PVnpGxfQXbK0FvwZykiD55NZCfwXItq123lnBzPD7yLsPCVvIPvr5cDUhHlGnqbMCLAid",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMmqWgW-9A6PqeZvpOopWD09nhVtP5YZiLg6uUiPvGMXH1PVnpGxfQXbK0FvwZykiD55NZCfwXItq123lnBzPD7yLsPCVvIPvr5cDUhHlGnqbMCLAid",
   "gallery": [
@@ -104,6 +105,13 @@
     "loop": true
   },
   "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/",
+  "profile": {
+    "km": 9.4,
+    "drop": 31,
+    "grad": 3.2,
+    "top": 13,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6,

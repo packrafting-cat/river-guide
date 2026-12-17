@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 51,
+    "grad": 9,
+    "top": 63,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w2400-h2400-no-gm",
   "gallery": [
@@ -121,6 +127,13 @@
     "source": "gpx"
   },
   "page": "/rios/moraca/middle/",
+  "profile": {
+    "km": 9.4,
+    "drop": 100,
+    "grad": 10.7,
+    "top": 21,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

@@ -42,6 +42,7 @@
     "row": 743
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w2400-h2400-no-gm",
   "gallery": [
@@ -92,5 +93,12 @@
     "source": "gpx"
   },
   "page": "/rios/khobistskali/t2-lower-2/",
+  "profile": {
+    "km": 6.7,
+    "drop": 25,
+    "grad": 3.7,
+    "top": 20.9,
+    "src": "gpx"
+  },
   "durationEst": null
 }

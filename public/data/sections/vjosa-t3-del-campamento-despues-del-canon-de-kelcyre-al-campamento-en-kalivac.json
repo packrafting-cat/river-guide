@@ -42,6 +42,7 @@
     "row": 347
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPo_-rvkZUQdIxA7xnAoAK7eAdZGrAcwumOQHmub5iZeGl255yQapb5tS863eyXzwSPx9JHBJ19S61wvyWYox8VXKob5Gomuq9xo_3ScSMvRkbOd3iI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPo_-rvkZUQdIxA7xnAoAK7eAdZGrAcwumOQHmub5iZeGl255yQapb5tS863eyXzwSPx9JHBJ19S61wvyWYox8VXKob5Gomuq9xo_3ScSMvRkbOd3iI",
   "gallery": [
@@ -132,6 +133,13 @@
     "matched": true
   },
   "page": "/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/",
+  "profile": {
+    "km": 43,
+    "drop": 87,
+    "grad": 2,
+    "top": 7.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7.5,
     "max": 10.5,

@@ -39,6 +39,7 @@
     "row": 298
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
   "gallery": [
@@ -98,6 +99,13 @@
     "matched": true
   },
   "page": "/rios/kitkajoki/t4-kaila-camping-juuma/",
+  "profile": {
+    "km": 14.7,
+    "drop": 16,
+    "grad": 1.1,
+    "top": 4.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

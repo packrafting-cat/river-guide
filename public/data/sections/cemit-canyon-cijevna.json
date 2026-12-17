@@ -42,6 +42,7 @@
     "row": 188
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN249x17P0FPObipwwC5fKNvxjBYVyUr_S2Ab9TD-XPMcVfBSY4SFfVWmLVdcp7GRFHImBskudoQH_lIi91QdFGQJTLR-MiDNj-DhZuHKaWNs8MwZN-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN249x17P0FPObipwwC5fKNvxjBYVyUr_S2Ab9TD-XPMcVfBSY4SFfVWmLVdcp7GRFHImBskudoQH_lIi91QdFGQJTLR-MiDNj-DhZuHKaWNs8MwZN-",
   "gallery": [
@@ -74,6 +75,13 @@
     "loop": true
   },
   "page": "/rios/cemit/canyon-cijevna/",
+  "profile": {
+    "km": 3.3,
+    "drop": 19,
+    "grad": 5.7,
+    "top": 7.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOlqpFpddrBRdOJk1OBQ8hMU8YawojC4MzeldRgJc_oSm0v06YvVy1G9qjI6gMNlLlMRqGs9Fj1klOb1d7l-ujYCFn3r1fZBs_Ie-YqHS2rCjpcolJW",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOlqpFpddrBRdOJk1OBQ8hMU8YawojC4MzeldRgJc_oSm0v06YvVy1G9qjI6gMNlLlMRqGs9Fj1klOb1d7l-ujYCFn3r1fZBs_Ie-YqHS2rCjpcolJW",
   "gallery": [
@@ -88,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/cinca/t2-de-monzon-a-albalate/",
+  "profile": {
+    "km": 27.2,
+    "drop": 76,
+    "grad": 2.8,
+    "top": 5.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8,

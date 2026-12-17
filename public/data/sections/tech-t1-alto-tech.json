@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 140.3,
+    "grad": 21,
+    "top": 68,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV",
   "gallery": [
@@ -150,6 +156,13 @@
     "source": "gpx"
   },
   "page": "/rios/tech/t1-alto-tech/",
+  "profile": {
+    "km": 6.7,
+    "drop": 133,
+    "grad": 19.9,
+    "top": 26.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -66,6 +67,7 @@
   },
   "track": null,
   "page": "/rios/gallego/campo-eslalom-murillo/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP5jLVFwvEW3ciW9R5PfPmtJ3B9_fJu6nY3KKiTgsg_s9R3D6PeRqm7Y1CCfLez--_iPw7OQ5JyvltO1Z8akY99InZQwqIrMr5GrIArWybNVAx5JARk8gN1K5W3LqfD6nNSrv6A8DuMq9-G7-NyQOLiIg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP5jLVFwvEW3ciW9R5PfPmtJ3B9_fJu6nY3KKiTgsg_s9R3D6PeRqm7Y1CCfLez--_iPw7OQ5JyvltO1Z8akY99InZQwqIrMr5GrIArWybNVAx5JARk8gN1K5W3LqfD6nNSrv6A8DuMq9-G7-NyQOLiIg=w2400-h2400-no-gm",
   "gallery": [
@@ -279,6 +285,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/",
+  "profile": {
+    "km": 29.3,
+    "drop": 51,
+    "grad": 1.7,
+    "top": 11.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8.5,
     "max": 11.5,

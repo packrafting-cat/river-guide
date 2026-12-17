@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 20,
+    "grad": 1.29,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -73,5 +79,12 @@
     "matched": true
   },
   "page": "/rios/allier/p8-langeac-lavoute-chilhac/",
+  "profile": {
+    "km": 17.5,
+    "drop": 37,
+    "grad": 2.1,
+    "top": 5.8,
+    "src": "gpx"
+  },
   "durationEst": null
 }

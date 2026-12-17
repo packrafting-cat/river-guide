@@ -49,6 +49,7 @@
     "max": "200",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN2-Ib9880x69II6ja5O4veoLWE5lO1hlCFSI_1eFiA7leM4XMPulJbNexvqp-cGKlOSdOPmQRxQnuTz7lSs08AzQQrCbDa4RWB89CGn-5Lu6JHYL4U",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN2-Ib9880x69II6ja5O4veoLWE5lO1hlCFSI_1eFiA7leM4XMPulJbNexvqp-cGKlOSdOPmQRxQnuTz7lSs08AzQQrCbDa4RWB89CGn-5Lu6JHYL4U",
   "gallery": [
@@ -274,6 +275,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/slalom-camp-regates-aiguerola-a-sort/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

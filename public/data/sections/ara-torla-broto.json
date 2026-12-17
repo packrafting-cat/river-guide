@@ -46,6 +46,12 @@
     "max": "60",
     "units": null
   },
+  "profileRef": {
+    "drop": 207,
+    "grad": 12,
+    "top": 35,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPcuOLT-BAwNhmEWPSvjPPiWxmTjyRM9nluhPUQ9XXxIPu1CrcIcpl2Mo__AWqX-6r9EskbRKGgA6PEjLAKtoeZZyB6UbHqM5lctdtQWJirZ5726OlBzoi2foP_815sg3kwJLrEYeH8VpfSl-rlTFxh=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPcuOLT-BAwNhmEWPSvjPPiWxmTjyRM9nluhPUQ9XXxIPu1CrcIcpl2Mo__AWqX-6r9EskbRKGgA6PEjLAKtoeZZyB6UbHqM5lctdtQWJirZ5726OlBzoi2foP_815sg3kwJLrEYeH8VpfSl-rlTFxh=w2400-h2400-no-gm",
   "gallery": [
@@ -89,6 +95,13 @@
     "matched": true
   },
   "page": "/rios/ara/torla-broto/",
+  "profile": {
+    "km": 4.6,
+    "drop": 87,
+    "grad": 18.7,
+    "top": 25.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

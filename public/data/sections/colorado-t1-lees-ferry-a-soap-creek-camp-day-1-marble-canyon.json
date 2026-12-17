@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN1K7dyojX9Ik_SH5emloLb_GIuJ1Zry81yjCMlxpwj8zY59EbquV3Ku8QrkLOqxIammvAvzAkYraMYEY-39eHZaVE_SlYnyKeXg_C8vm57x_Qk7kzCx95F-BJHVvVOGjX04ooT1GNR0KbtPsYo59Bf=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN1K7dyojX9Ik_SH5emloLb_GIuJ1Zry81yjCMlxpwj8zY59EbquV3Ku8QrkLOqxIammvAvzAkYraMYEY-39eHZaVE_SlYnyKeXg_C8vm57x_Qk7kzCx95F-BJHVvVOGjX04ooT1GNR0KbtPsYo59Bf=w2400-h2400-no-gm",
   "gallery": [
@@ -248,6 +254,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon/",
+  "profile": {
+    "km": 18.3,
+    "drop": 9,
+    "grad": 0.5,
+    "top": 3.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5,
     "max": 7,

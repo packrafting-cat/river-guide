@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
   "gallery": null,
@@ -73,6 +74,13 @@
     "matched": true
   },
   "page": "/rios/voxnan/t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii/",
+  "profile": {
+    "km": 20.5,
+    "drop": 12,
+    "grad": 0.6,
+    "top": 4.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6,

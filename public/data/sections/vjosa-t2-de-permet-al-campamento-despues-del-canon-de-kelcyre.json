@@ -42,6 +42,7 @@
     "row": 346
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN",
   "gallery": [
@@ -122,6 +123,13 @@
     "matched": true
   },
   "page": "/rios/vjosa/t2-de-permet-al-campamento-despues-del-canon-de-kelcyre/",
+  "profile": {
+    "km": 26.3,
+    "drop": 72,
+    "grad": 2.7,
+    "top": 9.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

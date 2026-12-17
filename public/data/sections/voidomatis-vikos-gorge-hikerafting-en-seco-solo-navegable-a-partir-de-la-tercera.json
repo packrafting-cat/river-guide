@@ -42,6 +42,7 @@
     "row": 327
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
   "gallery": [
@@ -124,6 +125,13 @@
     "matched": true
   },
   "page": "/rios/voidomatis/vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera/",
+  "profile": {
+    "km": 6.2,
+    "drop": 303,
+    "grad": 48.6,
+    "top": 157.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM2La3yF8AMiXKzmamkv7GJb64bKEDPMAfBumLDMBrwJYg9Eui47TdqVx-Vvw5TbGOr_DMobEyNVhlB_bcngGQiB8-raA-HCNBl8UaPv1-K2mZXiZQAh6ml3MGcdINffmrlP_rbwxklkhjMRbcsP7nQlA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM2La3yF8AMiXKzmamkv7GJb64bKEDPMAfBumLDMBrwJYg9Eui47TdqVx-Vvw5TbGOr_DMobEyNVhlB_bcngGQiB8-raA-HCNBl8UaPv1-K2mZXiZQAh6ml3MGcdINffmrlP_rbwxklkhjMRbcsP7nQlA=w2400-h2400-no-gm",
   "gallery": [
@@ -136,6 +137,13 @@
     "matched": true
   },
   "page": "/rios/arnego/bajo-arnego/",
+  "profile": {
+    "km": 6.1,
+    "drop": 36,
+    "grad": 5.9,
+    "top": 12,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

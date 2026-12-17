@@ -51,6 +51,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 87.8,
+    "grad": 5,
+    "top": 12,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNfV-Y0fxzutyM_Niw39dp2PWSZZaOZgTI5eSRA2orwsS0QojO1spZ4Gp6Aufytjfo21osDfGhG7nFN3a6zX0cY3-bp2FTnHtv9Nq92Li2cfmKIKvyK",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNfV-Y0fxzutyM_Niw39dp2PWSZZaOZgTI5eSRA2orwsS0QojO1spZ4Gp6Aufytjfo21osDfGhG7nFN3a6zX0cY3-bp2FTnHtv9Nq92Li2cfmKIKvyK",
   "gallery": [
@@ -84,6 +90,13 @@
     "matched": true
   },
   "page": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
+  "profile": {
+    "km": 23.2,
+    "drop": 129,
+    "grad": 5.6,
+    "top": 15,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

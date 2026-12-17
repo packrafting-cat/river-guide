@@ -42,6 +42,7 @@
     "row": 737
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPDHeTJSzvfL7UlAluhNYOOxvHf3bCYKfxBaVPd1YBXYB6KvK2CBW-0fqEIhpYyZ_euSqk4ImCsfqjT7BLDPDwAIwRRRYz2_iBCYJD4aMtRkbb8wg92",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPDHeTJSzvfL7UlAluhNYOOxvHf3bCYKfxBaVPd1YBXYB6KvK2CBW-0fqEIhpYyZ_euSqk4ImCsfqjT7BLDPDwAIwRRRYz2_iBCYJD4aMtRkbb8wg92",
   "gallery": [
@@ -266,6 +267,13 @@
     "matched": true
   },
   "page": "/rios/rioni/t7-tvishi-lower-11-8-km-iii-iii/",
+  "profile": {
+    "km": 11.7,
+    "drop": 70,
+    "grad": 6,
+    "top": 17.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

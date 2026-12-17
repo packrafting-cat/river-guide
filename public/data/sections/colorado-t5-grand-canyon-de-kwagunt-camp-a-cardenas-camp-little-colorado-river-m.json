@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOymWMIVLOo-4vrZhISizESKHMJ2UG16T9Hu680RVe6iAjff--99M3Qua5ZHUhZl92ByNBpF352pmpriG1wnzy1qL5sneRl9CKatsOcmp4kmVK-k2DR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOymWMIVLOo-4vrZhISizESKHMJ2UG16T9Hu680RVe6iAjff--99M3Qua5ZHUhZl92ByNBpF352pmpriG1wnzy1qL5sneRl9CKatsOcmp4kmVK-k2DR",
   "gallery": [
@@ -220,6 +226,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m/",
+  "profile": {
+    "km": 25.3,
+    "drop": 34,
+    "grad": 1.3,
+    "top": 10.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMH1vHx5nJ3Ik3Iq5GPTPbdaQM5INeGh39-JquWTptJjoKeSIuohmCWG9d3OJg1JYKkJr4gALJ2phtktgLgyy4f4LN1gEeb-8zsR0tOYTZSOd5juUD6",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMH1vHx5nJ3Ik3Iq5GPTPbdaQM5INeGh39-JquWTptJjoKeSIuohmCWG9d3OJg1JYKkJr4gALJ2phtktgLgyy4f4LN1gEeb-8zsR0tOYTZSOd5juUD6",
   "gallery": [
@@ -178,6 +179,13 @@
     "matched": true
   },
   "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-4/",
+  "profile": {
+    "km": 8.2,
+    "drop": 54,
+    "grad": 6.6,
+    "top": 11.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

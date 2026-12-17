@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": null,
+    "grad": 4,
+    "top": 12,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNvHlCm_KWCdOkyijdtfHwBPo-_pyWplSnBnl0TFD8AUl37cnS9sZppS9ItV34gIcNNjuPXsUoNc-AbcWqp8rzKtfoVGXxGd_5qSNNkcWRrToOfQ9kg",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNvHlCm_KWCdOkyijdtfHwBPo-_pyWplSnBnl0TFD8AUl37cnS9sZppS9ItV34gIcNNjuPXsUoNc-AbcWqp8rzKtfoVGXxGd_5qSNNkcWRrToOfQ9kg",
   "gallery": [
@@ -84,6 +90,13 @@
     "matched": true
   },
   "page": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/",
+  "profile": {
+    "km": 8.4,
+    "drop": 49,
+    "grad": 5.9,
+    "top": 12,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

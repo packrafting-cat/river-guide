@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ=w2400-h2400-no-gm",
   "gallery": [
@@ -100,6 +101,13 @@
     "source": "gpx"
   },
   "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/",
+  "profile": {
+    "km": 7.8,
+    "drop": 21,
+    "grad": 2.7,
+    "top": 5.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

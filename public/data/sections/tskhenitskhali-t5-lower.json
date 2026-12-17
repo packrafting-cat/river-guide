@@ -42,6 +42,7 @@
     "row": 710
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMSacQZX-JOUV036LoQ3TZeBOanp9UuetL8XFeKoIySmHnjGr4Yw0gxjWXZgz2FnJMMtRKdALRMEnvUrg0GGqPPBT4QLYfmvyWSuwGU1usHaaQYx5OZ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMSacQZX-JOUV036LoQ3TZeBOanp9UuetL8XFeKoIySmHnjGr4Yw0gxjWXZgz2FnJMMtRKdALRMEnvUrg0GGqPPBT4QLYfmvyWSuwGU1usHaaQYx5OZ",
   "gallery": [
@@ -95,6 +96,13 @@
     "source": "gpx"
   },
   "page": "/rios/tskhenitskhali/t5-lower/",
+  "profile": {
+    "km": 26,
+    "drop": 156,
+    "grad": 6,
+    "top": 18.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

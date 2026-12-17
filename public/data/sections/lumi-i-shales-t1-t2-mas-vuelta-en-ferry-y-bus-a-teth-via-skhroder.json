@@ -42,6 +42,7 @@
     "row": 325
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOwcd9ah_XxRIWGGNXfnxAbJt-8KiXdR3twn_CK9QVmNvqYcUxmlcAanHK-buKs4nWkLjdtw-5gl1QRo5fo9tbdNbDbz8G8IqRZpMP2rtzGTb4LaNdz",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOwcd9ah_XxRIWGGNXfnxAbJt-8KiXdR3twn_CK9QVmNvqYcUxmlcAanHK-buKs4nWkLjdtw-5gl1QRo5fo9tbdNbDbz8G8IqRZpMP2rtzGTb4LaNdz",
   "gallery": [
@@ -148,6 +149,13 @@
     "source": "gpx"
   },
   "page": "/rios/lumi-i-shales/t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder/",
+  "profile": {
+    "km": 22.2,
+    "drop": 309,
+    "grad": 13.9,
+    "top": 46.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5,
     "max": 7,

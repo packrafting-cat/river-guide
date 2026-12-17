@@ -42,6 +42,7 @@
     "row": 739
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOx_1KM7rRJTW06U8t94vK-qD-BTZmuNu2Qe19rGs1N5y2Cvi7j6aBK9j8hfL7yvQAYB3Oh_nLJUnalYD_UJQExu9xq22uPPjnXyx93I-7OA791dCYa",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOx_1KM7rRJTW06U8t94vK-qD-BTZmuNu2Qe19rGs1N5y2Cvi7j6aBK9j8hfL7yvQAYB3Oh_nLJUnalYD_UJQExu9xq22uPPjnXyx93I-7OA791dCYa",
   "gallery": [
@@ -266,6 +267,13 @@
     "matched": true
   },
   "page": "/rios/rioni/t5-scenic-run-dia-2-chrebalo-ach-ara-alpana/",
+  "profile": {
+    "km": 14.1,
+    "drop": 69,
+    "grad": 4.9,
+    "top": 14.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

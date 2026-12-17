@@ -42,6 +42,7 @@
     "row": 303
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMkjPy4PLWXkOUnfc83wSSXePRby2qXa9hR6Pr4ZhT2HNXzbDPAkwBsK5lzN8bbb5nrYAYALbfj9CrOn-VHmqmLTdDnhIYdPn8EaIb4etxcgCbsLBeu",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMkjPy4PLWXkOUnfc83wSSXePRby2qXa9hR6Pr4ZhT2HNXzbDPAkwBsK5lzN8bbb5nrYAYALbfj9CrOn-VHmqmLTdDnhIYdPn8EaIb4etxcgCbsLBeu",
   "gallery": [
@@ -88,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes-2/",
+  "profile": {
+    "km": 22.3,
+    "drop": 56,
+    "grad": 2.5,
+    "top": 14.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9,

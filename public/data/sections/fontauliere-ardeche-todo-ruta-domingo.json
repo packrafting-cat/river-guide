@@ -46,6 +46,7 @@
     "max": "80",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
   "gallery": [
@@ -84,6 +85,13 @@
     "matched": true
   },
   "page": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
+  "profile": {
+    "km": 8.4,
+    "drop": 96,
+    "grad": 11.5,
+    "top": 19.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

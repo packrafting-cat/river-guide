@@ -42,6 +42,7 @@
     "row": 463
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMMEknglyw3BTb3nZtg9jQriV4LTbNaAv5w-LPrHAZWTmFkB_bEiUPYts8i_zc8JBV1b0bpHHZ9IfM-FeDfgRPPViRXYdLqh6Qogk1YbQvVeGhQ7nst",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMMEknglyw3BTb3nZtg9jQriV4LTbNaAv5w-LPrHAZWTmFkB_bEiUPYts8i_zc8JBV1b0bpHHZ9IfM-FeDfgRPPViRXYdLqh6Qogk1YbQvVeGhQ7nst",
   "gallery": [
@@ -99,6 +100,13 @@
     "loop": true
   },
   "page": "/rios/mijares/packraft-en-el-rio-mijares-tramo-clasico/",
+  "profile": {
+    "km": 1.6,
+    "drop": 22,
+    "grad": 13.4,
+    "top": 24.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

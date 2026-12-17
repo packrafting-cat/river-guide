@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w2400-h2400-no-gm",
   "gallery": [
@@ -123,6 +124,13 @@
     "matched": true
   },
   "page": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/",
+  "profile": {
+    "km": 3.5,
+    "drop": 52,
+    "grad": 14.9,
+    "top": 32.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

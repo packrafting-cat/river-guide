@@ -42,6 +42,7 @@
     "row": 311
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMGhLHTRkt97xBA-nndwQV5CSsHHbr3j2ON0uG7mmek0g9zas_PXv6dOSWJiJD6gNZc7a0I9RmZomfG7adPkVz03Tj-kaf8GGL8D8oS-qJiCzX-XHRF",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMGhLHTRkt97xBA-nndwQV5CSsHHbr3j2ON0uG7mmek0g9zas_PXv6dOSWJiJD6gNZc7a0I9RmZomfG7adPkVz03Tj-kaf8GGL8D8oS-qJiCzX-XHRF",
   "gallery": [
@@ -189,6 +190,13 @@
     "matched": true
   },
   "page": "/rios/mreznica/tramo-superior-no-realizado-pero-documentado/",
+  "profile": {
+    "km": 3.2,
+    "drop": 26,
+    "grad": 8.2,
+    "top": 23.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

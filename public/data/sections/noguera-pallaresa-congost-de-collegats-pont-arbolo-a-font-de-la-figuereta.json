@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 72.1,
+    "grad": 6,
+    "top": 14,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOjMOEEhLoWbClVmJwf4nOkdYKOdDtSO5Kgw50LkaCwWbZ1IaGj4O5K4EEFAWj2WEn61HaVjoHVLcrmSCUF6nwehcobxN8K65xmhv1C5GYPBOC1Fs-AJkseh2JuawnJULyw9oS-JkRArhb3238BnnFL=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOjMOEEhLoWbClVmJwf4nOkdYKOdDtSO5Kgw50LkaCwWbZ1IaGj4O5K4EEFAWj2WEn61HaVjoHVLcrmSCUF6nwehcobxN8K65xmhv1C5GYPBOC1Fs-AJkseh2JuawnJULyw9oS-JkRArhb3238BnnFL=w2400-h2400-no-gm",
   "gallery": [
@@ -100,6 +106,7 @@
   },
   "track": null,
   "page": "/rios/noguera-pallaresa/congost-de-collegats-pont-arbolo-a-font-de-la-figuereta/",
+  "profile": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

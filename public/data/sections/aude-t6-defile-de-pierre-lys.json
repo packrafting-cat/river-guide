@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 18,
+    "grad": 11,
+    "top": 44,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNcneLaIxS7o9wHsmj8UjzQRs1KOUBaDX0AZnQYNZOqdnzmr768oTa2H3jBF1j6ZEgshrXN7ECcFiNa4H2oxhgOQBgDh21V1QPNLBnWGITt0iq7AcxH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNcneLaIxS7o9wHsmj8UjzQRs1KOUBaDX0AZnQYNZOqdnzmr768oTa2H3jBF1j6ZEgshrXN7ECcFiNa4H2oxhgOQBgDh21V1QPNLBnWGITt0iq7AcxH",
   "gallery": [
@@ -158,6 +164,13 @@
     "source": "gpx"
   },
   "page": "/rios/aude/t6-defile-de-pierre-lys/",
+  "profile": {
+    "km": 1.9,
+    "drop": 31,
+    "grad": 16.4,
+    "top": 45.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

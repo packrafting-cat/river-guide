@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNoQlBvXFIJ166jrkbp_tFXFIL0ftXzq8QdZKJXb0FWGkAJplHqPaM8nvnS1eQCFsRDmEVWjjNhGx3P4tkI7ffvjfw4p7Lu0PKPDrzQcn9YsdO9iw6d",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNoQlBvXFIJ166jrkbp_tFXFIL0ftXzq8QdZKJXb0FWGkAJplHqPaM8nvnS1eQCFsRDmEVWjjNhGx3P4tkI7ffvjfw4p7Lu0PKPDrzQcn9YsdO9iw6d",
   "gallery": [
@@ -169,6 +175,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon/",
+  "profile": {
+    "km": 36.5,
+    "drop": 43,
+    "grad": 1.2,
+    "top": 7.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8,
     "max": 11,

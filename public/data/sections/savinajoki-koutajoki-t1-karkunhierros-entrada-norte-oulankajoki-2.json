@@ -39,6 +39,7 @@
     "row": 299
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPD7a__142l6cLJPanaPPcIBngEeERILs9uDlZmY28ko_G8VDexm4EJQjFuELx0kD35NwWCMcRY3fUrdTtMKqp28ovcw4qtqEVeNlYthGVQYrsq1K3E",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPD7a__142l6cLJPanaPPcIBngEeERILs9uDlZmY28ko_G8VDexm4EJQjFuELx0kD35NwWCMcRY3fUrdTtMKqp28ovcw4qtqEVeNlYthGVQYrsq1K3E",
   "gallery": [
@@ -143,6 +144,13 @@
     "matched": true
   },
   "page": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki-2/",
+  "profile": {
+    "km": 17.5,
+    "drop": 62,
+    "grad": 3.5,
+    "top": 8.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -73,5 +74,12 @@
     "matched": true
   },
   "page": "/rios/allier/p10-vieille-brioude-auzon/",
+  "profile": {
+    "km": 18.9,
+    "drop": 32,
+    "grad": 1.7,
+    "top": 9.9,
+    "src": "gpx"
+  },
   "durationEst": null
 }

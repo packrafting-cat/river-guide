@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 208,
+    "grad": 12,
+    "top": 35,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPQrHllHXWVj8PzRjNC8HPYbn9KpvvJskl40W47TrCPKDTf1Y-8MUkZYPfBBp7wN_B2Als_Uydsdlmexx0Y9RT4jCrXjN8AJJvcqgeL-60g4D8Ros6D-tathlhOB7WQ0Tdil3to8_T3mDBILH9oViHfDg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPQrHllHXWVj8PzRjNC8HPYbn9KpvvJskl40W47TrCPKDTf1Y-8MUkZYPfBBp7wN_B2Als_Uydsdlmexx0Y9RT4jCrXjN8AJJvcqgeL-60g4D8Ros6D-tathlhOB7WQ0Tdil3to8_T3mDBILH9oViHfDg=w2400-h2400-no-gm",
   "gallery": [
@@ -90,6 +96,13 @@
     "source": "gpx"
   },
   "page": "/rios/ara/t2-broto-a-fiscal/",
+  "profile": {
+    "km": 14.4,
+    "drop": 136,
+    "grad": 9.4,
+    "top": 13.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN_el0cYpDtwImAnghO1TXLgbwNuEgU2uvsZ2TV-iqzWswKCsoCd99bfUTXBuGh1ft6Ln2wj8c2JAodWnKLTm_3pv_wggCdg4mRcrNp4KYfZM3-NKgq",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN_el0cYpDtwImAnghO1TXLgbwNuEgU2uvsZ2TV-iqzWswKCsoCd99bfUTXBuGh1ft6Ln2wj8c2JAodWnKLTm_3pv_wggCdg4mRcrNp4KYfZM3-NKgq",
   "gallery": [
@@ -169,6 +170,13 @@
     "matched": true
   },
   "page": "/rios/esla/t1-de-cremenes-a-sabero-2/",
+  "profile": {
+    "km": 12.8,
+    "drop": 47,
+    "grad": 3.7,
+    "top": 5.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

@@ -46,6 +46,12 @@
     "max": "280",
     "units": null
   },
+  "profileRef": {
+    "drop": 48.8,
+    "grad": 2,
+    "top": 5,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMnVn6Ni6N8iTmWb64G8_nXpKuGsY52U9HQIzgGHSn1Y60xyiCz7_cjPfgOLDDKgWT-o-5FNMVJWwR8bLvkwjwjGV9g8-ldZqkSL7IRw6AV3k2c6BOd",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMnVn6Ni6N8iTmWb64G8_nXpKuGsY52U9HQIzgGHSn1Y60xyiCz7_cjPfgOLDDKgWT-o-5FNMVJWwR8bLvkwjwjGV9g8-ldZqkSL7IRw6AV3k2c6BOd",
   "gallery": [
@@ -79,6 +85,13 @@
     "loop": true
   },
   "page": "/rios/aar/thun-berna/",
+  "profile": {
+    "km": 26.7,
+    "drop": 51,
+    "grad": 1.9,
+    "top": 7.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 10.5,
     "max": 14.5,

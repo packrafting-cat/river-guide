@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 52,
+    "grad": 15,
+    "top": 91,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOYCvoVvaAAkXPhJ8m_xteUACPevddr203Pd51RnY0a0HbnLKk4nounutr2K-C7Pvab5llf7HfE4F-DKe_vZ_wQgXa2PnlJ7Lltpst7hiiKqMC1TMei",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOYCvoVvaAAkXPhJ8m_xteUACPevddr203Pd51RnY0a0HbnLKk4nounutr2K-C7Pvab5llf7HfE4F-DKe_vZ_wQgXa2PnlJ7Lltpst7hiiKqMC1TMei",
   "gallery": [
@@ -113,6 +119,13 @@
     "matched": true
   },
   "page": "/rios/lima/t4-media-ponte-nero-ponte-militare-di-cevoli/",
+  "profile": {
+    "km": 3.6,
+    "drop": 53,
+    "grad": 14.6,
+    "top": 20.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

@@ -42,6 +42,7 @@
     "row": 736
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPpGJMmr4yVAMzhe3W_MoFrhdOuJSvI-ls7A38Cn5Agp7Z3HR9n9VBmcdbkqnwXOrz6sELaV6SP2lVMaHueNU83D4MliKgpy9bLRd9nz7brC-l_c3-x",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPpGJMmr4yVAMzhe3W_MoFrhdOuJSvI-ls7A38Cn5Agp7Z3HR9n9VBmcdbkqnwXOrz6sELaV6SP2lVMaHueNU83D4MliKgpy9bLRd9nz7brC-l_c3-x",
   "gallery": [
@@ -266,6 +267,13 @@
     "matched": true
   },
   "page": "/rios/rioni/t6-tvishi-upper-13-9-km-ii-iii/",
+  "profile": {
+    "km": 14,
+    "drop": 69,
+    "grad": 4.9,
+    "top": 11.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

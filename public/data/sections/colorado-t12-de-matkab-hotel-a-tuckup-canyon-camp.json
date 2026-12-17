@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNlB4oevMlAFq1cX_UJQ1tG2USOldaHBBIvS0UVD4gWB67shj_fsw9c9MlHyKB0HfKd5lEp-mC5JGa-56FaJeqxvdtfmHs7mSZcPm3sYxLhJaYDuMcH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNlB4oevMlAFq1cX_UJQ1tG2USOldaHBBIvS0UVD4gWB67shj_fsw9c9MlHyKB0HfKd5lEp-mC5JGa-56FaJeqxvdtfmHs7mSZcPm3sYxLhJaYDuMcH",
   "gallery": [
@@ -165,6 +171,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/",
+  "profile": {
+    "km": 26.2,
+    "drop": 32,
+    "grad": 1.2,
+    "top": 9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7.5,
     "max": 10.5,

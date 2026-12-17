@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNLx1s4DHjcV3CX5YuTJ2wya0xmkoles3eF5ZXoD95N9Cd5H_7gZXr4y641sb6ri2GnkJLbSct56wsR667pmymNvvWiLpUt2KfOPiAvvWNxkCcjhK_7",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNLx1s4DHjcV3CX5YuTJ2wya0xmkoles3eF5ZXoD95N9Cd5H_7gZXr4y641sb6ri2GnkJLbSct56wsR667pmymNvvWiLpUt2KfOPiAvvWNxkCcjhK_7",
   "gallery": [
@@ -94,6 +95,13 @@
     "loop": true
   },
   "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/",
+  "profile": {
+    "km": 8,
+    "drop": 23,
+    "grad": 2.9,
+    "top": 3.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

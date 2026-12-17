@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOko0OzI4lESxaOQi84HmSrtRtPH111xgGpyJZYrAjLkLONgMLpJju4U2OisRnIieo4cIE-_7RLMG-_WwKT_j4Wq-Vjs3damo6pruktKSJaVMRmCA3o",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOko0OzI4lESxaOQi84HmSrtRtPH111xgGpyJZYrAjLkLONgMLpJju4U2OisRnIieo4cIE-_7RLMG-_WwKT_j4Wq-Vjs3damo6pruktKSJaVMRmCA3o",
   "gallery": [
@@ -132,6 +138,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp/",
+  "profile": {
+    "km": 19.1,
+    "drop": 35,
+    "grad": 1.9,
+    "top": 10.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

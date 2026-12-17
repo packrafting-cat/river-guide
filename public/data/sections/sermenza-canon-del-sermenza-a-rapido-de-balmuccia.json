@@ -42,6 +42,7 @@
     "row": 267
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMeWbq-apWjukEU3f7n1ItNLaXP04V4ZJhwZnEB5SiLsF6kg4GUImtUTeR6ynqpHifVfZHH2tUclL5ojm9dBEfoojffZRvkGWPH7l0poQOmgo2xy8OV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMeWbq-apWjukEU3f7n1ItNLaXP04V4ZJhwZnEB5SiLsF6kg4GUImtUTeR6ynqpHifVfZHH2tUclL5ojm9dBEfoojffZRvkGWPH7l0poQOmgo2xy8OV",
   "gallery": [
@@ -131,6 +132,13 @@
     "matched": true
   },
   "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
+  "profile": {
+    "km": 2.3,
+    "drop": 40,
+    "grad": 17.7,
+    "top": 28.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

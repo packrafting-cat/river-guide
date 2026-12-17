@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPvnKJkWbhPblfATij_MzSLE8yIau9O0HgB-8XVIlu8Xvwj-XpqYtx_WdLihkqoquelQLn15jrBtsSag2P466EdKaVoZWrMcljP4qoqD38nkj2CX8wc",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPvnKJkWbhPblfATij_MzSLE8yIau9O0HgB-8XVIlu8Xvwj-XpqYtx_WdLihkqoquelQLn15jrBtsSag2P466EdKaVoZWrMcljP4qoqD38nkj2CX8wc",
   "gallery": [
@@ -159,6 +165,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t6-grand-canyon-tanner-a-clear-creek-camp/",
+  "profile": {
+    "km": 25,
+    "drop": 68,
+    "grad": 2.7,
+    "top": 11.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7,
     "max": 10,

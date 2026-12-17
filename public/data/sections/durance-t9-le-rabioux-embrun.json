@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 88,
+    "grad": 5,
+    "top": 12,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNBubwYSsOnENQbbgvLl-oOIWml2D0I8E2xgDkcl7Akk2spQ4jiwHZss-dYM9qyHTUEUzUnwylrcgT93AvkUud7gtpw7hinTo4T-ymOrvAborpMN97b",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNBubwYSsOnENQbbgvLl-oOIWml2D0I8E2xgDkcl7Akk2spQ4jiwHZss-dYM9qyHTUEUzUnwylrcgT93AvkUud7gtpw7hinTo4T-ymOrvAborpMN97b",
   "gallery": [
@@ -87,5 +93,6 @@
   },
   "track": null,
   "page": "/rios/durance/t9-le-rabioux-embrun/",
+  "profile": null,
   "durationEst": null
 }

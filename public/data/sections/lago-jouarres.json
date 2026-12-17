@@ -39,6 +39,7 @@
     "row": 14
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMftQyc2ggswE-IoxBnWqWpBQu-P3IsolUTACMtsG3m6IOb1o9M9rYgTBtrDUAy78-cLHDJEUBLxolgy_kZVVdCAbzBsnLCSFKriK8tQbLycJAG6Zya",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMftQyc2ggswE-IoxBnWqWpBQu-P3IsolUTACMtsG3m6IOb1o9M9rYgTBtrDUAy78-cLHDJEUBLxolgy_kZVVdCAbzBsnLCSFKriK8tQbLycJAG6Zya",
   "gallery": [
@@ -74,6 +75,13 @@
     "loop": true
   },
   "page": "/rios/lago/jouarres/",
+  "profile": {
+    "km": 1.7,
+    "drop": 2,
+    "grad": 1.2,
+    "top": 4.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

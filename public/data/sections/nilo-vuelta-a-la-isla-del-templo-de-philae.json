@@ -42,6 +42,7 @@
     "row": 220
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNGqX1p5U-5WZhH0XVqGoNvs_ow40TtXtRLlUOXN_HT8sRmEzCVyPijgDrgfW5PIFMb23fLGj4g7RshLPvetg68IoRKX_8yquxRpVhLm_-dME3t1fiI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNGqX1p5U-5WZhH0XVqGoNvs_ow40TtXtRLlUOXN_HT8sRmEzCVyPijgDrgfW5PIFMb23fLGj4g7RshLPvetg68IoRKX_8yquxRpVhLm_-dME3t1fiI",
   "gallery": [
@@ -153,6 +154,13 @@
     "loop": true
   },
   "page": "/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/",
+  "profile": {
+    "km": 2.3,
+    "drop": 2,
+    "grad": 1,
+    "top": 3.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

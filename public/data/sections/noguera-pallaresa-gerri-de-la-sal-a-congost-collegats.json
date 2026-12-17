@@ -46,6 +46,12 @@
     "max": "200",
     "units": null
   },
+  "profileRef": {
+    "drop": 72.1,
+    "grad": 6,
+    "top": 14,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNc9GkwzC6FxynVdVMOfBqomjfmDEgkKKnI6L_q5JflMoMYPQF150lSxxpZD8QoNdPS7S9eBtn9_MxB9aaH5a2NWS4ZiCvAD3pi07WtmKwBYHDxIRA9OUg7PS7ciMn7ccdToLPqmlArbxQhWHdwuBF8yQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNc9GkwzC6FxynVdVMOfBqomjfmDEgkKKnI6L_q5JflMoMYPQF150lSxxpZD8QoNdPS7S9eBtn9_MxB9aaH5a2NWS4ZiCvAD3pi07WtmKwBYHDxIRA9OUg7PS7ciMn7ccdToLPqmlArbxQhWHdwuBF8yQ=w2400-h2400-no-gm",
   "gallery": [
@@ -88,6 +94,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/gerri-de-la-sal-a-congost-collegats/",
+  "profile": {
+    "km": 36.9,
+    "drop": 266,
+    "grad": 7.2,
+    "top": 14.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6.5,
     "max": 9,

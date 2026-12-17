@@ -51,6 +51,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 64.3,
+    "grad": 9,
+    "top": 28,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPGpPFsgx8tcr1RDMvYHN4llNU425cfZuyEUpR1weQsfYwwt1wiFVjLOoY6WRa7wwwT3JufuVQm528YuExsLhsnKlcDkJPqCV1XmFJbKBUrQHPaMZRD",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPGpPFsgx8tcr1RDMvYHN4llNU425cfZuyEUpR1weQsfYwwt1wiFVjLOoY6WRa7wwwT3JufuVQm528YuExsLhsnKlcDkJPqCV1XmFJbKBUrQHPaMZRD",
   "gallery": [
@@ -104,6 +110,13 @@
     "matched": true
   },
   "page": "/rios/soca/t0-upper-soca-gorge-2/",
+  "profile": {
+    "km": 14,
+    "drop": 62,
+    "grad": 4.5,
+    "top": 10.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

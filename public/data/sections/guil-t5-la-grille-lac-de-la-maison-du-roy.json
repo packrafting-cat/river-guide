@@ -46,6 +46,12 @@
     "max": "0",
     "units": null
   },
+  "profileRef": {
+    "drop": 88,
+    "grad": 26,
+    "top": 37,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM-JZi5OtURM1cVAzjaoWLCR0MujBskSNPjUS0PC1q9NFLe7B4A77gVu-WCsVgMj4-2SRbaAZuuAzqeAFVRlHynuIIYv-krVelTx4TG1C_pXg1MSVKyVRBK7vyISE3COFnwix_vkKrzBjQJ4fp4HR7FbQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM-JZi5OtURM1cVAzjaoWLCR0MujBskSNPjUS0PC1q9NFLe7B4A77gVu-WCsVgMj4-2SRbaAZuuAzqeAFVRlHynuIIYv-krVelTx4TG1C_pXg1MSVKyVRBK7vyISE3COFnwix_vkKrzBjQJ4fp4HR7FbQ=w2400-h2400-no-gm",
   "gallery": [
@@ -95,6 +101,13 @@
     "source": "gpx"
   },
   "page": "/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/",
+  "profile": {
+    "km": 3.7,
+    "drop": 88,
+    "grad": 24.1,
+    "top": 30.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

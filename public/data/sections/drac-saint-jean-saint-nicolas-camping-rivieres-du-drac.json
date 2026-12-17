@@ -42,6 +42,7 @@
     "row": 260
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMJKFDYbzIIU_pNOVDrlVkOmRgWMfuJ9-M3nO2OzPh3IClM0819y3gVyQJV3jVThEOGR-XneYzeibdvi_gaBcQFoRls_-AeHJMll-wtDfCzD_OtU0kB",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMJKFDYbzIIU_pNOVDrlVkOmRgWMfuJ9-M3nO2OzPh3IClM0819y3gVyQJV3jVThEOGR-XneYzeibdvi_gaBcQFoRls_-AeHJMll-wtDfCzD_OtU0kB",
   "gallery": [
@@ -76,6 +77,13 @@
     "matched": true
   },
   "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
+  "profile": {
+    "km": 14.4,
+    "drop": 146,
+    "grad": 10.2,
+    "top": 13,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

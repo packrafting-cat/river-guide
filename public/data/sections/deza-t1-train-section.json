@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w2400-h2400-no-gm",
   "gallery": [
@@ -190,6 +191,13 @@
     "matched": true
   },
   "page": "/rios/deza/t1-train-section/",
+  "profile": {
+    "km": 9.8,
+    "drop": 78,
+    "grad": 7.9,
+    "top": 12.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

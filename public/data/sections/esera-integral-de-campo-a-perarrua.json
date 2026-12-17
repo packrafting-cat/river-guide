@@ -42,6 +42,7 @@
     "row": 328
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNULrnASvkx_gGTcWwp-YyM5qulE4JWTBa6Et5RgalYZJGiL5Z0HNeqjIF8NQD-rZ9GWGOKG3aut7Li0tAiTT6cjJerE8HpGsvPrfnUg8GyQBTy2UEj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNULrnASvkx_gGTcWwp-YyM5qulE4JWTBa6Et5RgalYZJGiL5Z0HNeqjIF8NQD-rZ9GWGOKG3aut7Li0tAiTT6cjJerE8HpGsvPrfnUg8GyQBTy2UEj",
   "gallery": [
@@ -69,6 +70,13 @@
     "matched": true
   },
   "page": "/rios/esera/integral-de-campo-a-perarrua/",
+  "profile": {
+    "km": 22.6,
+    "drop": 164,
+    "grad": 7.3,
+    "top": 10.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

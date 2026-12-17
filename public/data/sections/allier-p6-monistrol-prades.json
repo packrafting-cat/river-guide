@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -74,5 +75,12 @@
     "matched": true
   },
   "page": "/rios/allier/p6-monistrol-prades/",
+  "profile": {
+    "km": 9.8,
+    "drop": 49,
+    "grad": 5,
+    "top": 10.2,
+    "src": "gpx"
+  },
   "durationEst": null
 }

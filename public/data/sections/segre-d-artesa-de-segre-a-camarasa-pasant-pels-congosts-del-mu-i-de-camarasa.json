@@ -42,6 +42,7 @@
     "row": 255
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOnM_WzSIQJyu-NMkTlZf56X3dZXUK6x-1-u3QGk9TpxfBo79BLYzvBPHHLX0boarqB6MYxwhs9onHKCvgHfyZ6_wFfPgbVOphqRvvBgdkUHb64XqKH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOnM_WzSIQJyu-NMkTlZf56X3dZXUK6x-1-u3QGk9TpxfBo79BLYzvBPHHLX0boarqB6MYxwhs9onHKCvgHfyZ6_wFfPgbVOphqRvvBgdkUHb64XqKH",
   "gallery": [
@@ -120,6 +121,13 @@
     "matched": true
   },
   "page": "/rios/segre/d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa/",
+  "profile": {
+    "km": 18.7,
+    "drop": 42,
+    "grad": 2.2,
+    "top": 14.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

@@ -46,6 +46,12 @@
     "max": "50",
     "units": null
   },
+  "profileRef": {
+    "drop": 164.8,
+    "grad": 7,
+    "top": 18,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPNQDD4dwIccgeZV9qCBNTyQxj4qRwxYNvzFlguFePQxyxbQPOUp0ery5-7CXKdzVWsTlFRRaeLNwr5872zP3pOZne69knwt7-mpqIgaLfprlJ2pRnj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPNQDD4dwIccgeZV9qCBNTyQxj4qRwxYNvzFlguFePQxyxbQPOUp0ery5-7CXKdzVWsTlFRRaeLNwr5872zP3pOZne69knwt7-mpqIgaLfprlJ2pRnj",
   "gallery": [
@@ -85,6 +91,13 @@
     "matched": true
   },
   "page": "/rios/esera/integral-campo-a-perrarua-4/",
+  "profile": {
+    "km": 22.6,
+    "drop": 164,
+    "grad": 7.3,
+    "top": 10.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

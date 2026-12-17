@@ -42,6 +42,7 @@
     "row": 27
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN_vCPKqkbXhdWfOBTjKUWzrqtNTHqjnihdIgm6PVd8H_AGp4nDSKSagXT6h8MloLfJ7V_O4QPujwOdxXRbvi3zXikqgfjF3cjmNR8A4kncG0DHBXxI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN_vCPKqkbXhdWfOBTjKUWzrqtNTHqjnihdIgm6PVd8H_AGp4nDSKSagXT6h8MloLfJ7V_O4QPujwOdxXRbvi3zXikqgfjF3cjmNR8A4kncG0DHBXxI",
   "gallery": [
@@ -74,6 +75,13 @@
     "matched": true
   },
   "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/",
+  "profile": {
+    "km": 1.1,
+    "drop": 7,
+    "grad": 5.9,
+    "top": 15.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

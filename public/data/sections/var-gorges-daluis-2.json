@@ -42,6 +42,12 @@
     "row": 536
   },
   "flow": null,
+  "profileRef": {
+    "drop": 132,
+    "grad": 16,
+    "top": 58,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPyU8d3Rx1dmqoS8hLOBJxVV6_AbmMzLIsNRky0MCg_aTTCx5R6U2eiDnRBSOJ6sY8Rec6nyuBc8QQWEvB2Vv8MiuwWxxDwAjZq9rhmfJ2nzGZvs6tvHyUSNtNKHmBdN-MlIJugzfKVTAUk5uETJjpydA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPyU8d3Rx1dmqoS8hLOBJxVV6_AbmMzLIsNRky0MCg_aTTCx5R6U2eiDnRBSOJ6sY8Rec6nyuBc8QQWEvB2Vv8MiuwWxxDwAjZq9rhmfJ2nzGZvs6tvHyUSNtNKHmBdN-MlIJugzfKVTAUk5uETJjpydA=w2400-h2400-no-gm",
   "gallery": [
@@ -91,6 +97,13 @@
     "matched": true
   },
   "page": "/rios/var/gorges-daluis-2/",
+  "profile": {
+    "km": 7.2,
+    "drop": 110,
+    "grad": 15.4,
+    "top": 25.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

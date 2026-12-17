@@ -42,6 +42,7 @@
     "row": 324
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOLbtXeOjonxzxlYtqLOd5p4pNSvwRKZgr-PrJ5fJAobls_faprSQrVcbpZqt6lKK1GXrXaMLC0cpGL5tqJLjM0SwJstXG8CETlKX2o9ME9ub2IDFNQ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOLbtXeOjonxzxlYtqLOd5p4pNSvwRKZgr-PrJ5fJAobls_faprSQrVcbpZqt6lKK1GXrXaMLC0cpGL5tqJLjM0SwJstXG8CETlKX2o9ME9ub2IDFNQ",
   "gallery": [
@@ -150,6 +151,13 @@
     "source": "gpx"
   },
   "page": "/rios/lumi-i-shales/t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts/",
+  "profile": {
+    "km": 15.1,
+    "drop": 275,
+    "grad": 18.3,
+    "top": 63.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

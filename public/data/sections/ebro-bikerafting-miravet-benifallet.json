@@ -42,6 +42,7 @@
     "row": 140
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOQS4smooMQz-qqJzyonxrKqFtdhPAGf0UpTEldoga8Hbw1jk4lA60EGihNAAxr7CMVERvW4M3LSP1GTGxQQMWAVHmzXe5EHbW5_lLXs_bh20c58emx",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOQS4smooMQz-qqJzyonxrKqFtdhPAGf0UpTEldoga8Hbw1jk4lA60EGihNAAxr7CMVERvW4M3LSP1GTGxQQMWAVHmzXe5EHbW5_lLXs_bh20c58emx",
   "gallery": [
@@ -76,6 +77,13 @@
     "loop": true
   },
   "page": "/rios/ebro/bikerafting-miravet-benifallet/",
+  "profile": {
+    "km": 18.5,
+    "drop": 15,
+    "grad": 0.8,
+    "top": 8.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

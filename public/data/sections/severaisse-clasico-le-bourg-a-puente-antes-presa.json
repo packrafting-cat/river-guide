@@ -42,6 +42,7 @@
     "row": 84
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk",
   "gallery": [
@@ -82,6 +83,13 @@
     "loop": true
   },
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
+  "profile": {
+    "km": 8.4,
+    "drop": 137,
+    "grad": 16.4,
+    "top": 31.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

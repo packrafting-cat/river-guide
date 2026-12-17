@@ -39,6 +39,7 @@
     "row": 26
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPluLedkLhVKOt361wqY3eq3t0AgI56W8UQ7uh34oWwP1laO7PgN4oxEoSShyySgP01LzmqYdogsoEsh7YAVs29ivvI2f9lStRihAKvAhUZnXDgnyN0",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPluLedkLhVKOt361wqY3eq3t0AgI56W8UQ7uh34oWwP1laO7PgN4oxEoSShyySgP01LzmqYdogsoEsh7YAVs29ivvI2f9lStRihAKvAhUZnXDgnyN0",
   "gallery": [
@@ -94,6 +95,13 @@
     "loop": true
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
+  "profile": {
+    "km": 21.1,
+    "drop": 38,
+    "grad": 1.8,
+    "top": 4.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8,
     "max": 11,

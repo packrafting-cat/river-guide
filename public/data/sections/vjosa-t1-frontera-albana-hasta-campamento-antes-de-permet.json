@@ -42,6 +42,7 @@
     "row": 345
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We",
   "gallery": [
@@ -133,6 +134,13 @@
     "loop": true
   },
   "page": "/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/",
+  "profile": {
+    "km": 17.9,
+    "drop": 58,
+    "grad": 3.2,
+    "top": 7.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7,
     "max": 9.5,

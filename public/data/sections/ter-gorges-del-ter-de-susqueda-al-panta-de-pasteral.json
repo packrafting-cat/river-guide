@@ -42,6 +42,7 @@
     "row": 379
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOedVCOrFAlAuj3UFkiw-kiQR0vIXlat9o9oNHU6nRWtTDqSFJYKUV1ZkzfDp4YmiVJytSQa84-2YcSmX8zzcfemnQfLNTO7sw4rzO9CwzncwoaK9cC",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOedVCOrFAlAuj3UFkiw-kiQR0vIXlat9o9oNHU6nRWtTDqSFJYKUV1ZkzfDp4YmiVJytSQa84-2YcSmX8zzcfemnQfLNTO7sw4rzO9CwzncwoaK9cC",
   "gallery": [
@@ -88,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/ter/gorges-del-ter-de-susqueda-al-panta-de-pasteral/",
+  "profile": {
+    "km": 6.4,
+    "drop": 49,
+    "grad": 7.7,
+    "top": 12.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

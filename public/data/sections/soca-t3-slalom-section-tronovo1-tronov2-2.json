@@ -42,6 +42,7 @@
     "row": 294
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNWG7uB0dj3sgZ_9Rs04woyBugCXBCEapyCSyF6ilEYMi2bZMhLWs6ztBvULAIDd120DkT4fanrIDNh3CcPbHVtKi2vtG-ETttrRCyAZFgNdWwdmY3j",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNWG7uB0dj3sgZ_9Rs04woyBugCXBCEapyCSyF6ilEYMi2bZMhLWs6ztBvULAIDd120DkT4fanrIDNh3CcPbHVtKi2vtG-ETttrRCyAZFgNdWwdmY3j",
   "gallery": [
@@ -160,6 +161,13 @@
     "matched": true
   },
   "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2-2/",
+  "profile": {
+    "km": 1,
+    "drop": 27,
+    "grad": 26.3,
+    "top": 42.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

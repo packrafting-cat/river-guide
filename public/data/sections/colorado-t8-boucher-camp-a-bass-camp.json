@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMj3cwMHNZN9hRHRjgjo-Uk4zw9MDE5bkfOho_0MM6QjqJh_QuM1twPIZQfSKnP-8S-yhRekUdOGxz_Oz5uCn9If1my8M1hkt-ZrbwytG_I0TO3bhu4",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMj3cwMHNZN9hRHRjgjo-Uk4zw9MDE5bkfOho_0MM6QjqJh_QuM1twPIZQfSKnP-8S-yhRekUdOGxz_Oz5uCn9If1my8M1hkt-ZrbwytG_I0TO3bhu4",
   "gallery": [
@@ -197,6 +203,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t8-boucher-camp-a-bass-camp/",
+  "profile": {
+    "km": 19.1,
+    "drop": 41,
+    "grad": 2.2,
+    "top": 7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

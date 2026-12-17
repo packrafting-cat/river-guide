@@ -46,6 +46,7 @@
     "max": null,
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6ttvyQ7od2bTBTHZJmJHl8x8LDBCEhLldl8rFjdPcr4GBcbIRoWC1D6cVEz38Eyh3Ll5Q3vIvejTnSwrCJxEseG8AGfFjNRjUvaI7VLe46uixhsKv",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP6ttvyQ7od2bTBTHZJmJHl8x8LDBCEhLldl8rFjdPcr4GBcbIRoWC1D6cVEz38Eyh3Ll5Q3vIvejTnSwrCJxEseG8AGfFjNRjUvaI7VLe46uixhsKv",
   "gallery": [
@@ -75,6 +76,13 @@
     "loop": true
   },
   "page": "/rios/mijares/embalse-del-sitchar/",
+  "profile": {
+    "km": 3.7,
+    "drop": 0,
+    "grad": 0,
+    "top": null,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

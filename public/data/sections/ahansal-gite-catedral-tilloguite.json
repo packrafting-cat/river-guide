@@ -42,6 +42,7 @@
     "row": 160
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOjY0VPf8uY111VOzXMPAvrFMlfqQ9Rb046lVY0mr638SQgWqUeka-nPzEJUjFnR3wFaR3xNHR9JL7LaoOHpkd3Gy1TLarULRVxNNduuxd3DDrak82A",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOjY0VPf8uY111VOzXMPAvrFMlfqQ9Rb046lVY0mr638SQgWqUeka-nPzEJUjFnR3wFaR3xNHR9JL7LaoOHpkd3Gy1TLarULRVxNNduuxd3DDrak82A",
   "gallery": [
@@ -110,6 +111,13 @@
     "matched": true
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite/",
+  "profile": {
+    "km": 9.8,
+    "drop": 39,
+    "grad": 4,
+    "top": 24.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

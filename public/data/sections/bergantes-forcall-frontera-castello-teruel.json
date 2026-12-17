@@ -39,6 +39,7 @@
     "row": 209
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg",
   "imageFull": "https://www.eauxvives.org/img/uploads/topos/forcall_a-forcall-au-depart-du-bergantes-superieur-en-packraft-le-8-mars-2025.jpg",
   "gallery": [
@@ -151,5 +152,12 @@
     "loop": true
   },
   "page": "/rios/bergantes/forcall-frontera-castello-teruel/",
+  "profile": {
+    "km": 16.6,
+    "drop": 162,
+    "grad": 9.7,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": null
 }

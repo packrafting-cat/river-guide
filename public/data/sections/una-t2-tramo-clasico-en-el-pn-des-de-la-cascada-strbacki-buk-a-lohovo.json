@@ -46,6 +46,12 @@
     "max": "70",
     "units": null
   },
+  "profileRef": {
+    "drop": 48,
+    "grad": 4,
+    "top": 27,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOV40jZwuXa93Ores07oQpVo_c1ZNTv0cN7Sz25ARl4yg0kVw0_ueauOBHwURGlJ8KAY1pDDyprE7Uuwpr8QTIoL-BHl3kSWUOZQpvUCKRcDKxBv0Aa",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOV40jZwuXa93Ores07oQpVo_c1ZNTv0cN7Sz25ARl4yg0kVw0_ueauOBHwURGlJ8KAY1pDDyprE7Uuwpr8QTIoL-BHl3kSWUOZQpvUCKRcDKxBv0Aa",
   "gallery": [
@@ -156,6 +162,13 @@
     "matched": true
   },
   "page": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/",
+  "profile": {
+    "km": 12.7,
+    "drop": 45,
+    "grad": 3.5,
+    "top": 17.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3,

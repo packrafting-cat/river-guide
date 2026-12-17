@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",
   "gallery": [
@@ -279,10 +280,17 @@
     "matched": true
   },
   "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/",
+  "profile": {
+    "km": 27.2,
+    "drop": 27,
+    "grad": 1,
+    "top": 3.3,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 6,
-    "max": 8,
-    "text": "6–8 h",
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
     "basis": "pendiente media de 1 m/km y dificultad"
   }
 }

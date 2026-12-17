@@ -42,6 +42,7 @@
     "row": 584
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMPRCf1q4mlLndPWmMqjH7f4iTQRAsxhtTpwDT55zoqJZ7QdU1SiL41RAKuwP6Mo_J_ENzgU1-orb_23iDqcctpU--ZF_BK9fyL4OJW9IpXiwAA6ic",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMPRCf1q4mlLndPWmMqjH7f4iTQRAsxhtTpwDT55zoqJZ7QdU1SiL41RAKuwP6Mo_J_ENzgU1-orb_23iDqcctpU--ZF_BK9fyL4OJW9IpXiwAA6ic",
   "gallery": [
@@ -112,6 +113,13 @@
     "matched": true
   },
   "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
+  "profile": {
+    "km": 28.3,
+    "drop": 322,
+    "grad": 11.4,
+    "top": 28.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

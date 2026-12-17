@@ -39,6 +39,7 @@
     "row": 40
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPnp_Ky_QTyX9tjmm3NTQfhFAU_QKJdoKaPbwni94zqB2TWQGpRLcclhWlrWUDgs1P9Q9Ps0RRISa0ulG9IFflShaAwHIFGXEz9VDN2t_jfIsql8inW",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPnp_Ky_QTyX9tjmm3NTQfhFAU_QKJdoKaPbwni94zqB2TWQGpRLcclhWlrWUDgs1P9Q9Ps0RRISa0ulG9IFflShaAwHIFGXEz9VDN2t_jfIsql8inW",
   "gallery": [
@@ -89,6 +90,13 @@
     "loop": true
   },
   "page": "/rios/vezere/montignac-chateau-de-belcayre/",
+  "profile": {
+    "km": 7.9,
+    "drop": 9,
+    "grad": 1.1,
+    "top": 4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

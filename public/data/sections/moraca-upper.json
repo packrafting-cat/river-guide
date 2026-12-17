@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 395,
+    "grad": 23,
+    "top": 96,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOw0LTNBM9czSSCh_Q6an4MrZ3JV2nBy1zi2MpxwcwkjGf0pTpEYKG2gV2p-TWBNZn1R6xAA53l7k6uXf7jkhjnnj24rxgHdseSmlQhrRJ-KZphVDkDioyBcAG10Ana-5O4pQub_YXBHHoXfw1_PW2kdQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOw0LTNBM9czSSCh_Q6an4MrZ3JV2nBy1zi2MpxwcwkjGf0pTpEYKG2gV2p-TWBNZn1R6xAA53l7k6uXf7jkhjnnj24rxgHdseSmlQhrRJ-KZphVDkDioyBcAG10Ana-5O4pQub_YXBHHoXfw1_PW2kdQ=w2400-h2400-no-gm",
   "gallery": [
@@ -85,6 +91,13 @@
     "source": "gpx"
   },
   "page": "/rios/moraca/upper/",
+  "profile": {
+    "km": 15.3,
+    "drop": 361,
+    "grad": 23.6,
+    "top": 50.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

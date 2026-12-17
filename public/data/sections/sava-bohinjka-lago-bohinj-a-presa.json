@@ -39,6 +39,7 @@
     "row": 307
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72",
   "gallery": [
@@ -99,6 +100,13 @@
     "matched": true
   },
   "page": "/rios/sava-bohinjka/lago-bohinj-a-presa/",
+  "profile": {
+    "km": 18.7,
+    "drop": 50,
+    "grad": 2.7,
+    "top": 5.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4.5,

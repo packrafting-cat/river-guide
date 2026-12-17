@@ -49,6 +49,12 @@
     "max": "150",
     "units": "m³/s"
   },
+  "profileRef": {
+    "drop": 22.5,
+    "grad": 2,
+    "top": 7,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMf8ixqzqzBUcAKjc2GHdBB5Uybw95SfRKLxCg9FU67I74grgBJYm7Q5h-DHlgdCC-PQlSw7hUhHFL1De-NpeObbA5rC36rF526BiXvUVwbs2K3HQ6t",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMf8ixqzqzBUcAKjc2GHdBB5Uybw95SfRKLxCg9FU67I74grgBJYm7Q5h-DHlgdCC-PQlSw7hUhHFL1De-NpeObbA5rC36rF526BiXvUVwbs2K3HQ6t",
   "gallery": [
@@ -275,5 +281,12 @@
     "source": "gpx"
   },
   "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
+  "profile": {
+    "km": 11.2,
+    "drop": 24,
+    "grad": 2.1,
+    "top": 6.2,
+    "src": "gpx"
+  },
   "durationEst": null
 }

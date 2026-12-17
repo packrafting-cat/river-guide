@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 56.8,
+    "grad": 7,
+    "top": 23,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNAanXiAY5d6hzlWAJgbqn_LVuS_IdFAxhUQky88ddw2ktd9W-KR3bqOBJkqChR7jRgXaYeO2hzxfbZtzxaF--nKALwM1a7QSJGYWzsrHXwU8CYxmXq",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNAanXiAY5d6hzlWAJgbqn_LVuS_IdFAxhUQky88ddw2ktd9W-KR3bqOBJkqChR7jRgXaYeO2hzxfbZtzxaF--nKALwM1a7QSJGYWzsrHXwU8CYxmXq",
   "gallery": [
@@ -120,6 +126,7 @@
   },
   "track": null,
   "page": "/rios/etive/t4-lower-entero-hasta-el-mar/",
+  "profile": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

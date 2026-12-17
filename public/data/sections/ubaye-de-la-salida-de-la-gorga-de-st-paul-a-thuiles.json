@@ -42,6 +42,7 @@
     "row": 537
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNYhzpZuNvpEqMEgYgKV87oOyqcA8k4Azy-7ckBykFCW_iCyM8gXUDvQ_tUTid-GkIQyE8dcV3BQkQCD7n8ojsmUx4O4BQr1qR2eaS4mCSQ4z0v69M4WdPMFYL5uIE9Bx7MF6uiuk3A3jp0oijmcemz1w=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNYhzpZuNvpEqMEgYgKV87oOyqcA8k4Azy-7ckBykFCW_iCyM8gXUDvQ_tUTid-GkIQyE8dcV3BQkQCD7n8ojsmUx4O4BQr1qR2eaS4mCSQ4z0v69M4WdPMFYL5uIE9Bx7MF6uiuk3A3jp0oijmcemz1w=w2400-h2400-no-gm",
   "gallery": [
@@ -77,6 +78,13 @@
     "matched": true
   },
   "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
+  "profile": {
+    "km": 28.3,
+    "drop": 322,
+    "grad": 11.4,
+    "top": 28.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 78,
+    "grad": 13,
+    "top": 23,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMq3oFqs0nFmnO6txC4OA8-eWLmgbkHXmb3KEGRAEgAVBd1MnGDExauaMXb8Y1lDIuLgfUg1zWMOOuB7uqHUjtuJJatytApH4hyHELLyxZ0D5ccYf8_F1MXgdFxo-1u_zLtVIAZc63gCUdM8RDpgtKL6A=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMq3oFqs0nFmnO6txC4OA8-eWLmgbkHXmb3KEGRAEgAVBd1MnGDExauaMXb8Y1lDIuLgfUg1zWMOOuB7uqHUjtuJJatytApH4hyHELLyxZ0D5ccYf8_F1MXgdFxo-1u_zLtVIAZc63gCUdM8RDpgtKL6A=w2400-h2400-no-gm",
   "gallery": [
@@ -93,6 +99,13 @@
     "matched": true
   },
   "page": "/rios/veral/3er-puente-des-de-anso-a-aforo-foz-bienes/",
+  "profile": {
+    "km": 10.8,
+    "drop": 128,
+    "grad": 11.9,
+    "top": 20.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

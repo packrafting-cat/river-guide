@@ -49,6 +49,12 @@
     "max": "200",
     "units": null
   },
+  "profileRef": {
+    "drop": 107,
+    "grad": 8,
+    "top": 24,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMDyBuhhMeFvN2tspYezlwCyJZr8Wc3B6sF-qp1Cn0iH4RyZ7SyBOVkqKnDj3136mHkb-L_FV5O_pn8Rlyr0oPzmzrtsLhYTVE_bZr4XX131zvv0M8S",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMDyBuhhMeFvN2tspYezlwCyJZr8Wc3B6sF-qp1Cn0iH4RyZ7SyBOVkqKnDj3136mHkb-L_FV5O_pn8Rlyr0oPzmzrtsLhYTVE_bZr4XX131zvv0M8S",
   "gallery": [
@@ -125,6 +131,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/",
+  "profile": {
+    "km": 14.8,
+    "drop": 118,
+    "grad": 7.9,
+    "top": 14.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

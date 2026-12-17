@@ -51,6 +51,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 87.8,
+    "grad": 5,
+    "top": 12,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w2400-h2400-no-gm",
   "gallery": [
@@ -81,6 +87,13 @@
     "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
+  "profile": {
+    "km": 30.7,
+    "drop": 130,
+    "grad": 4.2,
+    "top": 16.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 9,
     "max": 13,

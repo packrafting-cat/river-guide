@@ -39,6 +39,7 @@
     "row": 41
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPFO_2egvp3BfEWKmchRngF7JoVeZLTYVLKQZSx99MaRzPaRQh5Q4CtH8TiRbUeN11s5fjxdMdI_e8hGsbnm9tPNmxg2xT9688sabZkkZXO18ElJC40",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPFO_2egvp3BfEWKmchRngF7JoVeZLTYVLKQZSx99MaRzPaRQh5Q4CtH8TiRbUeN11s5fjxdMdI_e8hGsbnm9tPNmxg2xT9688sabZkkZXO18ElJC40",
   "gallery": [
@@ -72,6 +73,13 @@
     "matched": true
   },
   "page": "/rios/vienne/aix-survienne-saint-victurnien/",
+  "profile": {
+    "km": 18,
+    "drop": 22,
+    "grad": 1.2,
+    "top": 3.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

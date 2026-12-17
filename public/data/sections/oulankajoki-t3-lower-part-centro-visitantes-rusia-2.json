@@ -42,6 +42,7 @@
     "row": 300
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNTasywrH6WnH4tAKiDDAnxtL7JWsKCuapPwy8wQt8hBa8g_DshWwWoTwwR78du7Xjnleqb8inlb0BYTlcTqLsK-E_tv9CfI2xbwK1OlVNDjOQ7xIH5",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNTasywrH6WnH4tAKiDDAnxtL7JWsKCuapPwy8wQt8hBa8g_DshWwWoTwwR78du7Xjnleqb8inlb0BYTlcTqLsK-E_tv9CfI2xbwK1OlVNDjOQ7xIH5",
   "gallery": [
@@ -104,6 +105,13 @@
     "matched": true
   },
   "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia-2/",
+  "profile": {
+    "km": 25.5,
+    "drop": 22,
+    "grad": 0.8,
+    "top": 12.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7,
     "max": 9.5,

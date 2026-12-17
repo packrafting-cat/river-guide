@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN7k0J1na2GgSLoML78TH3VZNskfpwwXHxubYdzDe5HDQeYk8kZPsTGh2gYTdyUBgNBpcWSh4iJyWcvLuGYBy9PnNHpMCgowPymw80slSQ7ctOxFliE",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN7k0J1na2GgSLoML78TH3VZNskfpwwXHxubYdzDe5HDQeYk8kZPsTGh2gYTdyUBgNBpcWSh4iJyWcvLuGYBy9PnNHpMCgowPymw80slSQ7ctOxFliE",
   "gallery": [
@@ -155,6 +156,13 @@
     "matched": true
   },
   "page": "/rios/cinca/descenso-del-cinca/",
+  "profile": {
+    "km": 18.5,
+    "drop": 28,
+    "grad": 1.5,
+    "top": 5.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

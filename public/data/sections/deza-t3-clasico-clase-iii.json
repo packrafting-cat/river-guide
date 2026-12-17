@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPdaZT3zovWIbrzsPpFgoodHPx_rUpOM_Y2Uqmk5Z6OxzdhSecDyK7_httigbhvfNJmyWJxdzSJ02pB1nTgcCnPwdX97AuX4b4QQJvjAUik1idMARvd9cLcU0zxj051iee6f86Vd0MrVNFGB2tUdUXrqw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPdaZT3zovWIbrzsPpFgoodHPx_rUpOM_Y2Uqmk5Z6OxzdhSecDyK7_httigbhvfNJmyWJxdzSJ02pB1nTgcCnPwdX97AuX4b4QQJvjAUik1idMARvd9cLcU0zxj051iee6f86Vd0MrVNFGB2tUdUXrqw=w2400-h2400-no-gm",
   "gallery": [
@@ -191,6 +192,13 @@
     "matched": true
   },
   "page": "/rios/deza/t3-clasico-clase-iii/",
+  "profile": {
+    "km": 2,
+    "drop": 32,
+    "grad": 15.8,
+    "top": 28.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPGMbyCh0nuh19eZEeuSoH6D-mME7Em2H6oTjca50M0WRlA_HgN48QJeWlCy_zQNt7mNv_ELAUgnelvFWqtdR4hmyBPIwx48THQDKnrpPmOCnk54HS_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPGMbyCh0nuh19eZEeuSoH6D-mME7Em2H6oTjca50M0WRlA_HgN48QJeWlCy_zQNt7mNv_ELAUgnelvFWqtdR4hmyBPIwx48THQDKnrpPmOCnk54HS_",
   "gallery": [
@@ -79,6 +80,13 @@
     "matched": true
   },
   "page": "/rios/cabrera/llamas-de-cabrera-pombriego/",
+  "profile": {
+    "km": 8.5,
+    "drop": 76,
+    "grad": 8.9,
+    "top": 17.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

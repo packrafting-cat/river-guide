@@ -49,6 +49,12 @@
     "max": "40",
     "units": null
   },
+  "profileRef": {
+    "drop": 134,
+    "grad": 6,
+    "top": 50,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNclrvOhVxGIawvK1tOET50uShfpJ26aHl8kiGVSISqXJmuW-pT7GFc0uX8Wa8aiMCkssrniniDvNFRqimE3tOH87zA-Q6CkKRlBPB8mk_LmLIGPxIy",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNclrvOhVxGIawvK1tOET50uShfpJ26aHl8kiGVSISqXJmuW-pT7GFc0uX8Wa8aiMCkssrniniDvNFRqimE3tOH87zA-Q6CkKRlBPB8mk_LmLIGPxIy",
   "gallery": [
@@ -119,6 +125,13 @@
     "source": "gpx"
   },
   "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/",
+  "profile": {
+    "km": 10.2,
+    "drop": 66,
+    "grad": 6.5,
+    "top": 17.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

@@ -49,6 +49,7 @@
     "max": "600",
     "units": "cm"
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNLpQfdcP4Cz5LFvtzdSdYw8exVJIAeyON4QtAiDESWL_C7EnfU6x5u5yOcuQonCeH9kMMaHik2XMFCeghOU8i2pjh45SDFlIf4BtbXENyzX6WladLg",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNLpQfdcP4Cz5LFvtzdSdYw8exVJIAeyON4QtAiDESWL_C7EnfU6x5u5yOcuQonCeH9kMMaHik2XMFCeghOU8i2pjh45SDFlIf4BtbXENyzX6WladLg",
   "gallery": [
@@ -160,6 +161,13 @@
     "matched": true
   },
   "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/",
+  "profile": {
+    "km": 17,
+    "drop": 64,
+    "grad": 3.8,
+    "top": 25.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

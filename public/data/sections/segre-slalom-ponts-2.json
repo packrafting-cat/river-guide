@@ -42,6 +42,7 @@
     "row": 81
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOBmxLLElDtnVgsd_pU_Yf5uM5MMVKZYUT7GTLYenAhVT0NXV98Re_saxbIhiw_Y-2ddXAVYz-kFwih7YbpcCdo3GWhDr1XiP8Sg9IaZSlBSfFdzHkx",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOBmxLLElDtnVgsd_pU_Yf5uM5MMVKZYUT7GTLYenAhVT0NXV98Re_saxbIhiw_Y-2ddXAVYz-kFwih7YbpcCdo3GWhDr1XiP8Sg9IaZSlBSfFdzHkx",
   "gallery": [
@@ -74,6 +75,7 @@
     "matched": true
   },
   "page": "/rios/segre/slalom-ponts-2/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

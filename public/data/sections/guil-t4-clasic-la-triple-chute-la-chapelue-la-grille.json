@@ -49,6 +49,12 @@
     "max": null,
     "units": null
   },
+  "profileRef": {
+    "drop": 103,
+    "grad": 23,
+    "top": 104,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPyrVGAzyghUIljhHbpru8x9I49HKEJaTaX86JSO59WXZVJcCsakqpDgr0EeD63SgQTOpZLsr945cEv0o2SWqSvTWrOlRiDI4KfJwn7HWzfFzemUgF7hdmJy9e1n7kypE0BOW2Kq72lEYHIeXCwam-Kxw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPyrVGAzyghUIljhHbpru8x9I49HKEJaTaX86JSO59WXZVJcCsakqpDgr0EeD63SgQTOpZLsr945cEv0o2SWqSvTWrOlRiDI4KfJwn7HWzfFzemUgF7hdmJy9e1n7kypE0BOW2Kq72lEYHIeXCwam-Kxw=w2400-h2400-no-gm",
   "gallery": [
@@ -98,6 +104,13 @@
     "source": "gpx"
   },
   "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/",
+  "profile": {
+    "km": 5.1,
+    "drop": 95,
+    "grad": 18.7,
+    "top": 28.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

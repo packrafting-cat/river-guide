@@ -42,6 +42,12 @@
     "row": 359
   },
   "flow": null,
+  "profileRef": {
+    "drop": 40,
+    "grad": 4,
+    "top": 28,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMXTWXyU3vQFMJd9hikMrswnOGbIz7PbY6Qgkz_VwErVRW2g4uNyskDCvM80eX6zRcdhDGDeHO9MaNYqb982kH69gG_AKFAAhFYMDn7c1GsJUl-fCC0DOof8C-hYlu5UIhUDy8GLyQXr3LBo78CHYUJBQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMXTWXyU3vQFMJd9hikMrswnOGbIz7PbY6Qgkz_VwErVRW2g4uNyskDCvM80eX6zRcdhDGDeHO9MaNYqb982kH69gG_AKFAAhFYMDn7c1GsJUl-fCC0DOof8C-hYlu5UIhUDy8GLyQXr3LBo78CHYUJBQ=w2400-h2400-no-gm",
   "gallery": [
@@ -97,6 +103,13 @@
     "matched": true
   },
   "page": "/rios/zrmanja/t2-tramo-inferior-de-kastel-zegarski-a-muskovci/",
+  "profile": {
+    "km": 9,
+    "drop": 38,
+    "grad": 4.2,
+    "top": 16.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

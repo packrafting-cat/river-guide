@@ -39,6 +39,7 @@
     "row": 21
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN-5xkBfWRphlnhgRMcHiyha67jRIcxjVc4PJvmHlCspKPtQCy_eRExI8wrM9aYZH--IVW991tvdxGKm4xCipjMV1lOJ-V-tCM22iIZqKtjNr3PbiUi",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN-5xkBfWRphlnhgRMcHiyha67jRIcxjVc4PJvmHlCspKPtQCy_eRExI8wrM9aYZH--IVW991tvdxGKm4xCipjMV1lOJ-V-tCM22iIZqKtjNr3PbiUi",
   "gallery": [
@@ -100,6 +101,7 @@
     "loop": true
   },
   "page": "/rios/mar/la-rapita-badia-dels-alfacs/",
+  "profile": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

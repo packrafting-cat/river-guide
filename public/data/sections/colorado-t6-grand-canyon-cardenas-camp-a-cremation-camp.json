@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMMldN3cIOXbmv3dNU5J9GDjNun5gwTIGPer8r7MNkO6gUrW0m6QusjK9e6rpyM5oiTi9Qfw4Le5RfMXQSOwQU2D6WYJzSIV9sa6Vv8nqpOtNeiBNfA",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMMldN3cIOXbmv3dNU5J9GDjNun5gwTIGPer8r7MNkO6gUrW0m6QusjK9e6rpyM5oiTi9Qfw4Le5RfMXQSOwQU2D6WYJzSIV9sa6Vv8nqpOtNeiBNfA",
   "gallery": [
@@ -157,6 +163,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/",
+  "profile": {
+    "km": 25,
+    "drop": 68,
+    "grad": 2.7,
+    "top": 11.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 7,
     "max": 10,

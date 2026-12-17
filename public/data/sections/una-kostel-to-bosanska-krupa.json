@@ -49,6 +49,12 @@
     "max": "90",
     "units": null
   },
+  "profileRef": {
+    "drop": 22,
+    "grad": 13,
+    "top": 30,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN_phmYD8SEJaTKTnfn43m5lwvdnIM6Os46Jt--tyxUJEJL2VBZGEX0lMqqYIY4t-RuRjto2WtQiMt5GLnfE4ET-u6PW9NTCKtuiHhsch1dlxenReVn1tRQiQW9p8JJxfPKONtfHI38Ty10Qwb0yO_xlw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN_phmYD8SEJaTKTnfn43m5lwvdnIM6Os46Jt--tyxUJEJL2VBZGEX0lMqqYIY4t-RuRjto2WtQiMt5GLnfE4ET-u6PW9NTCKtuiHhsch1dlxenReVn1tRQiQW9p8JJxfPKONtfHI38Ty10Qwb0yO_xlw=w2400-h2400-no-gm",
   "gallery": [
@@ -97,6 +103,13 @@
     "source": "gpx"
   },
   "page": "/rios/una/kostel-to-bosanska-krupa/",
+  "profile": {
+    "km": 23.6,
+    "drop": 51,
+    "grad": 2.2,
+    "top": 14.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

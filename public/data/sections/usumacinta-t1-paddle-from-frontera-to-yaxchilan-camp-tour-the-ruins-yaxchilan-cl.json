@@ -42,6 +42,7 @@
     "row": 808
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
   "gallery": null,
@@ -60,6 +61,13 @@
     "matched": true
   },
   "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/",
+  "profile": {
+    "km": 19.2,
+    "drop": 20,
+    "grad": 1,
+    "top": 10.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

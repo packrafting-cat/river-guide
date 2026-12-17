@@ -42,6 +42,7 @@
     "row": 136
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNGwIh32v8_mBbhj15Ribf3zV_DADjcgdcG81nlXbqfo23b3ngFz1gS9gciF9iUrVosGf-NgqGzzSscW4p4veKVweTQCGojaK6Yoy3M-EjZ70kIRKYC",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNGwIh32v8_mBbhj15Ribf3zV_DADjcgdcG81nlXbqfo23b3ngFz1gS9gciF9iUrVosGf-NgqGzzSscW4p4veKVweTQCGojaK6Yoy3M-EjZ70kIRKYC",
   "gallery": [
@@ -269,6 +270,13 @@
     "matched": true
   },
   "page": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/",
+  "profile": {
+    "km": 25.7,
+    "drop": 96,
+    "grad": 3.7,
+    "top": 17.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

@@ -42,6 +42,7 @@
     "row": 757
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w2400-h2400-no-gm",
   "gallery": null,
@@ -61,5 +62,12 @@
     "source": "gpx"
   },
   "page": "/rios/ganges/t2-kaudilaya-a-shivpuri-clase-ii-iii-iii/",
+  "profile": {
+    "km": 18.9,
+    "drop": 35,
+    "grad": 1.9,
+    "top": 11.5,
+    "src": "gpx"
+  },
   "durationEst": null
 }

@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 69.3,
+    "grad": 21,
+    "top": 37,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMM5AliGuMhBxTOZItwUVVBZUkO4ZHwHkhQLoKVsVZMPbSm8vxAijKGn-yYA9qJlqKO39f2heYfaagTP7QowkZR3UaPTH7gU_yo_6uN1NLMWteuJEiV3mLEhLDH9_4hawUtoPbhHbyXLQfyySENvlWPDw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMM5AliGuMhBxTOZItwUVVBZUkO4ZHwHkhQLoKVsVZMPbSm8vxAijKGn-yYA9qJlqKO39f2heYfaagTP7QowkZR3UaPTH7gU_yo_6uN1NLMWteuJEiV3mLEhLDH9_4hawUtoPbhHbyXLQfyySENvlWPDw=w2400-h2400-no-gm",
   "gallery": [
@@ -91,6 +97,13 @@
     "loop": true
   },
   "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+  "profile": {
+    "km": 30.7,
+    "drop": 130,
+    "grad": 4.2,
+    "top": 16.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

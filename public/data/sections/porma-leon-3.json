@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOIIx-ckR5cfL6jIt4XW1km1vqSEv0Y3qAhqB91CMvrK-QLD-iQR5sDX8aP2U6oYoK-F6RspOij9bonRR_Ct-rGb2SZIdDhPEvX1eiIR2Mjcnb_FZ1h",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOIIx-ckR5cfL6jIt4XW1km1vqSEv0Y3qAhqB91CMvrK-QLD-iQR5sDX8aP2U6oYoK-F6RspOij9bonRR_Ct-rGb2SZIdDhPEvX1eiIR2Mjcnb_FZ1h",
   "gallery": [
@@ -93,6 +94,13 @@
     "matched": true
   },
   "page": "/rios/porma/leon-3/",
+  "profile": {
+    "km": 6,
+    "drop": 36,
+    "grad": 6,
+    "top": 8.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

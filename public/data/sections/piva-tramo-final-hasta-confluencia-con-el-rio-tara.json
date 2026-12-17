@@ -49,6 +49,7 @@
     "max": null,
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPqPpuY312zzKEdffohv1qoic--5pyF98-nnMOo3Ry6vDrfwtEoFf-GURzVWE3BV74_zy5v79ObX3vIv1UTVz6xIQewudNj6FNu2bpk-koQLtjspLTbLRbzHfXT5VeN6T4oQus0yiI9PZN8goq--Qov-Q=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPqPpuY312zzKEdffohv1qoic--5pyF98-nnMOo3Ry6vDrfwtEoFf-GURzVWE3BV74_zy5v79ObX3vIv1UTVz6xIQewudNj6FNu2bpk-koQLtjspLTbLRbzHfXT5VeN6T4oQus0yiI9PZN8goq--Qov-Q=w2400-h2400-no-gm",
   "gallery": [
@@ -105,6 +106,13 @@
     "source": "gpx"
   },
   "page": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/",
+  "profile": {
+    "km": 9.1,
+    "drop": 85,
+    "grad": 9.4,
+    "top": 34.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

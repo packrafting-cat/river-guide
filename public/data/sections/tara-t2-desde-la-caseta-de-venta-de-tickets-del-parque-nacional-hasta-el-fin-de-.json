@@ -42,6 +42,7 @@
     "row": 190
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMClCjKZMJFZbcya0qxWeBFelASP2RhUsPAIF5Ee5YzGj0fxl4zdRhbPUeuavEa_iIohtuGrXFN1hLUnz_434__KAx-Lw8yOKdGJXls_jwT1AFRELTx",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMClCjKZMJFZbcya0qxWeBFelASP2RhUsPAIF5Ee5YzGj0fxl4zdRhbPUeuavEa_iIohtuGrXFN1hLUnz_434__KAx-Lw8yOKdGJXls_jwT1AFRELTx",
   "gallery": [
@@ -218,6 +219,13 @@
     "matched": true
   },
   "page": "/rios/tara/t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-/",
+  "profile": {
+    "km": 72,
+    "drop": 251,
+    "grad": 3.5,
+    "top": 12.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 17,
     "max": 24,

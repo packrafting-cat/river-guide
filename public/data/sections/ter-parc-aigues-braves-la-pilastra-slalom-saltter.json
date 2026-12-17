@@ -46,6 +46,7 @@
     "max": null,
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx",
   "gallery": [
@@ -74,6 +75,13 @@
     "source": "gpx"
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
+  "profile": {
+    "km": 1,
+    "drop": 18,
+    "grad": 17.6,
+    "top": 41.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

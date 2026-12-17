@@ -39,6 +39,7 @@
     "row": 25
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO6p87r6LOiyAsYL1Hf0d1tq6Ily9O5yWULMtNXjSq_gzi0o7KBkOukzx-dCROpfwGWc6Q1apHLKjhKcDDJbXXPmpvvOIA2ssGe0dVc1x_zYuRciUcV",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO6p87r6LOiyAsYL1Hf0d1tq6Ily9O5yWULMtNXjSq_gzi0o7KBkOukzx-dCROpfwGWc6Q1apHLKjhKcDDJbXXPmpvvOIA2ssGe0dVc1x_zYuRciUcV",
   "gallery": [
@@ -98,6 +99,13 @@
     "loop": true
   },
   "page": "/rios/ebro/xerta-tortosa/",
+  "profile": {
+    "km": 20.3,
+    "drop": 12,
+    "grad": 0.6,
+    "top": 4.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

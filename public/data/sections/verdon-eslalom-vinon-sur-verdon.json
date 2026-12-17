@@ -39,6 +39,7 @@
     "row": 174
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
   "gallery": [
@@ -90,6 +91,7 @@
     "matched": true
   },
   "page": "/rios/verdon/eslalom-vinon-sur-verdon/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

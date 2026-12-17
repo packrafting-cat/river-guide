@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMl5aWLnylbpz7lYsiSvPD2XNewlIkuPxHKx48Bcdi7CgGz2bzW-ohOcUpifoXrpoFAAeHakas1EW99RrY0L2k667TMLDSJ6DBvdsg6CkWq3qQ7IDuY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMl5aWLnylbpz7lYsiSvPD2XNewlIkuPxHKx48Bcdi7CgGz2bzW-ohOcUpifoXrpoFAAeHakas1EW99RrY0L2k667TMLDSJ6DBvdsg6CkWq3qQ7IDuY",
   "gallery": [
@@ -279,6 +285,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/",
+  "profile": {
+    "km": 29.3,
+    "drop": 51,
+    "grad": 1.7,
+    "top": 11.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8.5,
     "max": 11.5,

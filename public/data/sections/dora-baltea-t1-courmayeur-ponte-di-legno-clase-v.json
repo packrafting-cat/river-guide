@@ -42,6 +42,7 @@
     "row": 275
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPaBEXSiu7hIbTDji9VVWyxjMLOyFDnyDw3DPYbQmd09FZ8WQMXTt_h2ei9KnRQ66x-5lRH-ivbp1W0scr8zsJPmtkH_Ga4Lv4_m4IpFicL9g74fsAX",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPaBEXSiu7hIbTDji9VVWyxjMLOyFDnyDw3DPYbQmd09FZ8WQMXTt_h2ei9KnRQ66x-5lRH-ivbp1W0scr8zsJPmtkH_Ga4Lv4_m4IpFicL9g74fsAX",
   "gallery": [
@@ -131,6 +132,7 @@
     "matched": true
   },
   "page": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

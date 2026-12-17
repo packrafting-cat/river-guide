@@ -42,6 +42,7 @@
     "row": 766
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOUHtheVOj4PQ6dWTtnKdNvmh-VDHFQahlx7No8NSlgzMbCyi1zKF-rRMY01wEuL5pUD-_3VT9iLuEO2OBcenfqjKhJzki2quxVyEcYoijzpge3Pg6YrPHWKJQNpvx1aJtDuguV4822W-iwb-0zMa69Ig=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOUHtheVOj4PQ6dWTtnKdNvmh-VDHFQahlx7No8NSlgzMbCyi1zKF-rRMY01wEuL5pUD-_3VT9iLuEO2OBcenfqjKhJzki2quxVyEcYoijzpge3Pg6YrPHWKJQNpvx1aJtDuguV4822W-iwb-0zMa69Ig=w2400-h2400-no-gm",
   "gallery": [
@@ -94,5 +95,12 @@
     "source": "gpx"
   },
   "page": "/rios/pindar/t1-upper-pindar/",
+  "profile": {
+    "km": 16.7,
+    "drop": 212,
+    "grad": 12.7,
+    "top": 27.4,
+    "src": "gpx"
+  },
   "durationEst": null
 }

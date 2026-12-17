@@ -39,6 +39,7 @@
     "row": 193
   },
   "flow": null,
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -58,6 +59,7 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/sort-agost-2024/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -42,6 +42,7 @@
     "row": 44
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczONiQnCEy_AyfbSzap5ttZPI7AeI9G1CH8KeQEDTJEpGe6bZKyPpfWtNQdc_Xv5x8_XFGZYjZrHWwx5Alc8Vg1lfFAk9AkyBDK1-nLEl3q2L3zgaBUE",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczONiQnCEy_AyfbSzap5ttZPI7AeI9G1CH8KeQEDTJEpGe6bZKyPpfWtNQdc_Xv5x8_XFGZYjZrHWwx5Alc8Vg1lfFAk9AkyBDK1-nLEl3q2L3zgaBUE",
   "gallery": [
@@ -78,6 +79,13 @@
     "source": "gpx"
   },
   "page": "/rios/ter/bescano-girona/",
+  "profile": {
+    "km": 7.6,
+    "drop": 35,
+    "grad": 4.6,
+    "top": 13.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

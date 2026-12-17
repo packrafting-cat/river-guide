@@ -42,6 +42,7 @@
     "row": 326
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPTzMW8PLhC07at7_75o5OI5v81Q290S7UhcJEyn98QEweZ1zRMynAgjDN41IxH8Q5U-H9JwayCCxw6atdhp9voVHTbNX8GwmATCH5X_KW1GA_Zv6ZR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPTzMW8PLhC07at7_75o5OI5v81Q290S7UhcJEyn98QEweZ1zRMynAgjDN41IxH8Q5U-H9JwayCCxw6atdhp9voVHTbNX8GwmATCH5X_KW1GA_Zv6ZR",
   "gallery": [
@@ -77,6 +78,13 @@
     "matched": true
   },
   "page": "/rios/langarica/langarica-canyon/",
+  "profile": {
+    "km": 5.1,
+    "drop": 94,
+    "grad": 18.5,
+    "top": 81.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

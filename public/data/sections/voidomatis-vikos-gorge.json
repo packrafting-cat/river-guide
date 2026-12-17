@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
   "gallery": [
@@ -95,6 +96,13 @@
     "matched": true
   },
   "page": "/rios/voidomatis/vikos-gorge/",
+  "profile": {
+    "km": 12,
+    "drop": 331,
+    "grad": 27.5,
+    "top": 153.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

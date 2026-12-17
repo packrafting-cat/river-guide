@@ -39,6 +39,7 @@
     "row": 67
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMDNPOpo7Rn2-t5KdnCOqUTO7AVRPrN-Xlv8zdqXNTPi7T95VZ2uQ3jy94ykCwmkbRDn8fgggjh_k01BmZT7Xw9IDM-OjDEWECXXVg43Du6th5WJ4Wi",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMDNPOpo7Rn2-t5KdnCOqUTO7AVRPrN-Xlv8zdqXNTPi7T95VZ2uQ3jy94ykCwmkbRDn8fgggjh_k01BmZT7Xw9IDM-OjDEWECXXVg43Du6th5WJ4Wi",
   "gallery": [
@@ -262,6 +263,13 @@
     "matched": true
   },
   "page": "/rios/mijares/caos-de-la-cola-del-pantano-de-arenoso/",
+  "profile": {
+    "km": 2.8,
+    "drop": 31,
+    "grad": 11,
+    "top": 25,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

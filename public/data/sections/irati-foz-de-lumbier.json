@@ -49,6 +49,12 @@
     "max": null,
     "units": null
   },
+  "profileRef": {
+    "drop": 14.8,
+    "grad": 2,
+    "top": 11,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOxR-XmZOudhfLqMwGAxO1EXiXxsibyxme5OT6YW9VM59Q9xkX4t1ZsQjaYoBYyrG5Lwxr_j_wrg4eZQf0JA_KwZbK_abyM1wbMqRp-zKysyg8uD6yg",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOxR-XmZOudhfLqMwGAxO1EXiXxsibyxme5OT6YW9VM59Q9xkX4t1ZsQjaYoBYyrG5Lwxr_j_wrg4eZQf0JA_KwZbK_abyM1wbMqRp-zKysyg8uD6yg",
   "gallery": [
@@ -79,6 +85,13 @@
     "matched": true
   },
   "page": "/rios/irati/foz-de-lumbier/",
+  "profile": {
+    "km": 7.1,
+    "drop": 16,
+    "grad": 2.2,
+    "top": 6.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

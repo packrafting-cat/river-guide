@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNkTmQMXAHw8wtYMdm5Aj6fmXusnvNmozqx0XYuyedEJnjR0opbjw7DKFO4Cy4vudUypKoRxRbT_Km-3JdBmGHb9sH42BjCsXXPkBCsem9Xbo9DG8v0",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNkTmQMXAHw8wtYMdm5Aj6fmXusnvNmozqx0XYuyedEJnjR0opbjw7DKFO4Cy4vudUypKoRxRbT_Km-3JdBmGHb9sH42BjCsXXPkBCsem9Xbo9DG8v0",
   "gallery": [
@@ -92,6 +93,13 @@
     "source": "gpx"
   },
   "page": "/rios/isabena/t3-tramo-bajo-de-la-colomina-a-torrelabad/",
+  "profile": {
+    "km": 1,
+    "drop": 18,
+    "grad": 17.6,
+    "top": 41.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 62,
+    "grad": 13,
+    "top": 56,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPQBuAr5P1Kqnx_C1Kg-830rtu7xkO6iQS6iKvG_QRJXa4dwhsF1GkdH-f7Y10bEFZi8AUrj5nXnbI91EcZfuyfYvSOh18kF7JwfjdG-iD5J5AhwjjI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPQBuAr5P1Kqnx_C1Kg-830rtu7xkO6iQS6iKvG_QRJXa4dwhsF1GkdH-f7Y10bEFZi8AUrj5nXnbI91EcZfuyfYvSOh18kF7JwfjdG-iD5J5AhwjjI",
   "gallery": [
@@ -112,6 +118,13 @@
     "matched": true
   },
   "page": "/rios/lima/t2-alta-inferiore-centrale-di-lucchio-ponte-maggio/",
+  "profile": {
+    "km": 5,
+    "drop": 53,
+    "grad": 10.5,
+    "top": 20.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

@@ -42,6 +42,7 @@
     "row": 45
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi",
   "gallery": [
@@ -71,6 +72,13 @@
     "loop": true
   },
   "page": "/rios/dee/horseshoe-llangollen/",
+  "profile": {
+    "km": 3.4,
+    "drop": 22,
+    "grad": 6.4,
+    "top": 9.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

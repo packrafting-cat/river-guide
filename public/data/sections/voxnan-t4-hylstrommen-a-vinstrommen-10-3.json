@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNdqAPnoIuHpv_l3RflnBHhvb-AtbPouVjd0hjpC_iM8XA4cP7aOqoDOs2MWyiwzBnqXWHegGhQ5bWIZzSnegjMzbqtPu8jBsXP825MgnalyCyhQPuY",
   "gallery": [
@@ -279,10 +280,17 @@
     "matched": true
   },
   "page": "/rios/voxnan/t4-hylstrommen-a-vinstrommen-10-3/",
+  "profile": {
+    "km": 27.2,
+    "drop": 27,
+    "grad": 1,
+    "top": 3.3,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 7,
-    "max": 10,
-    "text": "7–10 h (varias jornadas)",
+    "min": 6,
+    "max": 8,
+    "text": "6–8 h",
     "basis": "pendiente media de 1 m/km y dificultad"
   }
 }

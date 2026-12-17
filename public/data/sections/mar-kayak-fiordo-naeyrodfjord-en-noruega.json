@@ -42,6 +42,7 @@
     "row": 113
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM0AHc1UqmyVfpgOTrlc5WHqDlwupRD2oM0okngJxvLr8R_B80VsomuKPJgiacWr4oSIa8nLc2drLTBupLNxGaCQH78RwzF1uagysdz6-shGnEKruqD",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM0AHc1UqmyVfpgOTrlc5WHqDlwupRD2oM0okngJxvLr8R_B80VsomuKPJgiacWr4oSIa8nLc2drLTBupLNxGaCQH78RwzF1uagysdz6-shGnEKruqD",
   "gallery": [
@@ -144,6 +145,7 @@
     "loop": true
   },
   "page": "/rios/mar/kayak-fiordo-naeyrodfjord-en-noruega/",
+  "profile": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

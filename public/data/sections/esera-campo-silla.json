@@ -46,6 +46,7 @@
     "max": "50",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNUCxeYZVB8u4uSGderQQHTf00AxEoIBS6QSgKZ9E-7uwypMDtNYTaf5gGa7neqRWigb4ZMzOtnNOTderz_HlsQPz-W4YgdvHnQBOrUCdp_QiWXM4mm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNUCxeYZVB8u4uSGderQQHTf00AxEoIBS6QSgKZ9E-7uwypMDtNYTaf5gGa7neqRWigb4ZMzOtnNOTderz_HlsQPz-W4YgdvHnQBOrUCdp_QiWXM4mm",
   "gallery": [
@@ -73,6 +74,13 @@
     "matched": true
   },
   "page": "/rios/esera/campo-silla/",
+  "profile": {
+    "km": 6.4,
+    "drop": 46,
+    "grad": 7.1,
+    "top": 9.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

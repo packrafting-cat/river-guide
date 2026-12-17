@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP7BQ_dGqNeRMSLv1vc4gYVJlcYvIqKfQMn-bDemhcsFSdBgKBLcvrtHB3NuTIrCo4r55f-Hr5F68rf4SxnUQGd1_C0H5BjYv8MGxn2JFjZTunptNYG",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP7BQ_dGqNeRMSLv1vc4gYVJlcYvIqKfQMn-bDemhcsFSdBgKBLcvrtHB3NuTIrCo4r55f-Hr5F68rf4SxnUQGd1_C0H5BjYv8MGxn2JFjZTunptNYG",
   "gallery": [
@@ -105,6 +106,13 @@
     "matched": true
   },
   "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/",
+  "profile": {
+    "km": 6.8,
+    "drop": 52,
+    "grad": 7.6,
+    "top": 11.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

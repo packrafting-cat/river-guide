@@ -42,6 +42,7 @@
     "row": 768
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMTdRvM_gKKLMCMwokunNUpa5Uv15W2Zozp6rn9d7JFpJ49BfKv3JLYEadxEKBuWzVio8Cs88DryQCrR5IAE_DPi-gRqbldTg9oWLu7tddr5ScfftuT7yQF2MQbTSL1uWptErn7EuXHGca-UfuzYIwmSw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMTdRvM_gKKLMCMwokunNUpa5Uv15W2Zozp6rn9d7JFpJ49BfKv3JLYEadxEKBuWzVio8Cs88DryQCrR5IAE_DPi-gRqbldTg9oWLu7tddr5ScfftuT7yQF2MQbTSL1uWptErn7EuXHGca-UfuzYIwmSw=w2400-h2400-no-gm",
   "gallery": [
@@ -81,5 +82,12 @@
     "source": "gpx"
   },
   "page": "/rios/alaknanda/t2-middle-alaknanda/",
+  "profile": {
+    "km": 17.3,
+    "drop": 93,
+    "grad": 5.4,
+    "top": 27.2,
+    "src": "gpx"
+  },
   "durationEst": null
 }

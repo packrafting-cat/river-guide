@@ -39,6 +39,7 @@
     "row": 16
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOUB5CwtOrv9Cd0BIMHVax8NB_08YHIJA-EMaxxNE2AoHkJbYTsl_XZsV-yrxgM9WqcWJ6n2e1KX-N5cXa3wSjZOPYKVE1D6d3qocOMM2WDwkNllO2J",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOUB5CwtOrv9Cd0BIMHVax8NB_08YHIJA-EMaxxNE2AoHkJbYTsl_XZsV-yrxgM9WqcWJ6n2e1KX-N5cXa3wSjZOPYKVE1D6d3qocOMM2WDwkNllO2J",
   "gallery": [
@@ -75,6 +76,13 @@
     "matched": true
   },
   "page": "/rios/gardon/pont-du-gard/",
+  "profile": {
+    "km": 5.7,
+    "drop": 5,
+    "grad": 0.9,
+    "top": 4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

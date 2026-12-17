@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOnOwnahwzkqPAWqxKGJKGyWx3hI6G38pA2zOWFqXNXi59fCUld81cbPO1WWItGJrs2F7N-XKJo8mWxsBOrjLyGkfjGB_XEgx6jmjdtGTHr7IIYV0zX",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOnOwnahwzkqPAWqxKGJKGyWx3hI6G38pA2zOWFqXNXi59fCUld81cbPO1WWItGJrs2F7N-XKJo8mWxsBOrjLyGkfjGB_XEgx6jmjdtGTHr7IIYV0zX",
   "gallery": [
@@ -222,6 +228,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca/",
+  "profile": {
+    "km": 25.3,
+    "drop": 34,
+    "grad": 1.3,
+    "top": 10.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

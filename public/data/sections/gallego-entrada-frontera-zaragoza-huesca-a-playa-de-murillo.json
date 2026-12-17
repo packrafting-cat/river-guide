@@ -51,6 +51,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOrNnWwwunQC0QWW6ogaFrENiFu7DM9FvKxEpizXhpcEqMNuVtzH7kLNu5qW4j3mHPm0MBylHzm1xZkYF1bvyY1Ljv1-0SbWEsK4pqb4ClHwIIgXw6-6FpzkfuXrhPUafclyOoTg7Rq6XYUN9-BKBUAHw=w2400-h2400-no-gm",
   "gallery": [
@@ -192,6 +193,13 @@
     "matched": true
   },
   "page": "/rios/gallego/entrada-frontera-zaragoza-huesca-a-playa-de-murillo/",
+  "profile": {
+    "km": 8.2,
+    "drop": 54,
+    "grad": 6.6,
+    "top": 11.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

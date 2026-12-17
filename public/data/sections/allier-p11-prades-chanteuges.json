@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -73,5 +74,12 @@
     "matched": true
   },
   "page": "/rios/allier/p11-prades-chanteuges/",
+  "profile": {
+    "km": 8.2,
+    "drop": 29,
+    "grad": 3.5,
+    "top": 5.7,
+    "src": "gpx"
+  },
   "durationEst": null
 }

@@ -49,6 +49,7 @@
     "max": "450",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMg4fG2xDJ1Trv7JzYeqvwBxfADbOxYnMhvcLluHnMd5g9sMVDISRnvpt5vVKwa_D14VPEPEV-bU6lTE67GbmR_KySWtw1zGXX7aCbjB13zQ2fLPxRI",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMg4fG2xDJ1Trv7JzYeqvwBxfADbOxYnMhvcLluHnMd5g9sMVDISRnvpt5vVKwa_D14VPEPEV-bU6lTE67GbmR_KySWtw1zGXX7aCbjB13zQ2fLPxRI",
   "gallery": [
@@ -113,6 +114,13 @@
     "matched": true
   },
   "page": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/",
+  "profile": {
+    "km": 28.2,
+    "drop": 112,
+    "grad": 4,
+    "top": 9.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5,
     "max": 7,

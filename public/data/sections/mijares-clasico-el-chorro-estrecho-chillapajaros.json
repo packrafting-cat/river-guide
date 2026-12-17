@@ -42,6 +42,7 @@
     "row": 138
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOfcQPRBba4sssH1lbmIzZQ9tHvkNYuqC_i9ILzcOIPbP_ylZN0gOUfy3w7a2pkFvsMHc8DTh4jGbluKzZPTIWIoW3s2Urq2g5p8EgPilcy6Ichgm95",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOfcQPRBba4sssH1lbmIzZQ9tHvkNYuqC_i9ILzcOIPbP_ylZN0gOUfy3w7a2pkFvsMHc8DTh4jGbluKzZPTIWIoW3s2Urq2g5p8EgPilcy6Ichgm95",
   "gallery": [
@@ -88,6 +89,13 @@
     "loop": true
   },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
+  "profile": {
+    "km": 1.6,
+    "drop": 22,
+    "grad": 13.4,
+    "top": 24.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

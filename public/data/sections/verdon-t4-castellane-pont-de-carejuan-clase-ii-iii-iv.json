@@ -42,6 +42,12 @@
     "row": 372
   },
   "flow": null,
+  "profileRef": {
+    "drop": 108,
+    "grad": 6,
+    "top": 18,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMzX3iy1_9aZCrGzUloUze0JczouaPeNWse5n6MFEEmt5-UghZG6xrr-kFYxWMZbJ7xEuvMg_fQsJy26lSQYHKoKC5yZv_Y5vUJ5gfaCAjKT9Zxu8df",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMzX3iy1_9aZCrGzUloUze0JczouaPeNWse5n6MFEEmt5-UghZG6xrr-kFYxWMZbJ7xEuvMg_fQsJy26lSQYHKoKC5yZv_Y5vUJ5gfaCAjKT9Zxu8df",
   "gallery": [
@@ -111,6 +117,13 @@
     "matched": true
   },
   "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
+  "profile": {
+    "km": 15.3,
+    "drop": 84,
+    "grad": 5.5,
+    "top": 19.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2.5,
     "max": 4,

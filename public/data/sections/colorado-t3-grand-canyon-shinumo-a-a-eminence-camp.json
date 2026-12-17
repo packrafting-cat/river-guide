@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMHY_8NIAoYxzJq47sWRvO8_2MgTD8RLLwILUQMcJY6omvZvDtC6DL5jIgYIcPvVzxtoP-DuAUIsAraJt5DYNsmlqUnQZ9kVxNYJbE9nd2a4SdRljfj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMHY_8NIAoYxzJq47sWRvO8_2MgTD8RLLwILUQMcJY6omvZvDtC6DL5jIgYIcPvVzxtoP-DuAUIsAraJt5DYNsmlqUnQZ9kVxNYJbE9nd2a4SdRljfj",
   "gallery": [
@@ -279,10 +285,17 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/",
+  "profile": {
+    "km": 23.7,
+    "drop": 23,
+    "grad": 1,
+    "top": 7.2,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 6.5,
-    "max": 9,
-    "text": "6,5–9 h",
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
     "basis": "pendiente media de 1 m/km y dificultad"
   }
 }

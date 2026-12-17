@@ -42,6 +42,7 @@
     "row": 582
   },
   "flow": null,
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -53,6 +54,7 @@
   },
   "track": null,
   "page": "/rios/gyronde/st-antoine-a-vallouise/",
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

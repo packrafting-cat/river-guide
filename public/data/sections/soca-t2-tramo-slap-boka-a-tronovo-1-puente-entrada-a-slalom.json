@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": null,
+    "grad": 5,
+    "top": 15,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
   "gallery": [
@@ -83,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/soca/t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom/",
+  "profile": {
+    "km": 8.5,
+    "drop": 54,
+    "grad": 6.4,
+    "top": 11.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

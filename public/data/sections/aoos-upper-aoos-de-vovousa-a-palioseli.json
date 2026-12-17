@@ -42,6 +42,7 @@
     "row": 338
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMa_hFv7NXgDH4trzEGbNU7NxphjojaA4vHisYkWeU5ivOQoG5A69fBPnrjgk-kr2Z2eX3kCis5jV071JRK8ZCDte5d8vOwc2_nViKsrMlGW2ZTDiOxLDG5FJ2uXtnc2LYOy6RH0bkGPVmeoRQm_aSSFQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMa_hFv7NXgDH4trzEGbNU7NxphjojaA4vHisYkWeU5ivOQoG5A69fBPnrjgk-kr2Z2eX3kCis5jV071JRK8ZCDte5d8vOwc2_nViKsrMlGW2ZTDiOxLDG5FJ2uXtnc2LYOy6RH0bkGPVmeoRQm_aSSFQ=w2400-h2400-no-gm",
   "gallery": [
@@ -85,6 +86,13 @@
     "matched": true
   },
   "page": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/",
+  "profile": {
+    "km": 26.8,
+    "drop": 337,
+    "grad": 12.6,
+    "top": 30.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

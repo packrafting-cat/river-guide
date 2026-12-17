@@ -42,6 +42,7 @@
     "row": 139
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN0Z4xBJcY_1tHrvEhDyzZJJazvEiOPM88vDs9LPBba1-zknv_7AzGnv-Crbyy6JnpX3__3sG37Kq6UH9sFTGwq0CdOujpWfvd_54r6QW1X2GK3c5bc",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN0Z4xBJcY_1tHrvEhDyzZJJazvEiOPM88vDs9LPBba1-zknv_7AzGnv-Crbyy6JnpX3__3sG37Kq6UH9sFTGwq0CdOujpWfvd_54r6QW1X2GK3c5bc",
   "gallery": [
@@ -135,6 +136,13 @@
     "loop": true
   },
   "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",
+  "profile": {
+    "km": 12.6,
+    "drop": 30,
+    "grad": 2.4,
+    "top": 7.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

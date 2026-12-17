@@ -39,6 +39,7 @@
     "row": 192
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNQCU9maFcA2JQlaHPfZRw8hmpYLIQv2RrLQUFZvWCkZogOR2fIC7HvpKcO8t7yRxMYix86ECHArORLU5RAKnaqeXic4B6gHuYSFzLN-8HhbavumefG",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNQCU9maFcA2JQlaHPfZRw8hmpYLIQv2RrLQUFZvWCkZogOR2fIC7HvpKcO8t7yRxMYix86ECHArORLU5RAKnaqeXic4B6gHuYSFzLN-8HhbavumefG",
   "gallery": [
@@ -214,6 +215,13 @@
     "matched": true
   },
   "page": "/rios/tara/tara-integral/",
+  "profile": {
+    "km": 59,
+    "drop": 196,
+    "grad": 3.3,
+    "top": 13.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 14,
     "max": 19.5,

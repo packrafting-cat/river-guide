@@ -42,6 +42,7 @@
     "row": 315
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-",
   "gallery": [
@@ -136,6 +137,13 @@
     "matched": true
   },
   "page": "/rios/tara/del-camping-grab-a-scepan-polje/",
+  "profile": {
+    "km": 7.6,
+    "drop": 40,
+    "grad": 5.2,
+    "top": 10.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,

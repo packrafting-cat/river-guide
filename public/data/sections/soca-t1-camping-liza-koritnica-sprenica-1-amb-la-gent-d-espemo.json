@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
   "gallery": [
@@ -85,6 +86,13 @@
     "matched": true
   },
   "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
+  "profile": {
+    "km": 11.4,
+    "drop": 66,
+    "grad": 5.7,
+    "top": 12.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

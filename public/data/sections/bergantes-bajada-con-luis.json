@@ -39,6 +39,7 @@
     "row": 460
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPsbpcP9si9BqDn0rtTegEbhudBzI3deZnqjKLZyO1efGVTSy5Ckm5c0TlIwr7qGA-N3ZL5gmWna9f0CK7ICFQ_Vf3-QHzjAzXhk-ro5EP1XjTE0xho",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPsbpcP9si9BqDn0rtTegEbhudBzI3deZnqjKLZyO1efGVTSy5Ckm5c0TlIwr7qGA-N3ZL5gmWna9f0CK7ICFQ_Vf3-QHzjAzXhk-ro5EP1XjTE0xho",
   "gallery": [
@@ -150,5 +151,12 @@
     "loop": true
   },
   "page": "/rios/bergantes/bajada-con-luis/",
+  "profile": {
+    "km": 16.6,
+    "drop": 162,
+    "grad": 9.7,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": null
 }

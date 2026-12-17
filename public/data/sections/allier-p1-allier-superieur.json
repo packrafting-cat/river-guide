@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 20,
+    "grad": 5,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -74,5 +80,12 @@
     "matched": true
   },
   "page": "/rios/allier/p1-allier-superieur/",
+  "profile": {
+    "km": 4.5,
+    "drop": 21,
+    "grad": 4.7,
+    "top": 9.5,
+    "src": "gpx"
+  },
   "durationEst": null
 }

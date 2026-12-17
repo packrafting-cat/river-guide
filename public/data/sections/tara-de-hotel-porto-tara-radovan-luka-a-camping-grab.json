@@ -39,6 +39,7 @@
     "row": 316
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM2y5qRNIKWd3GWHZaQ7NAc-3v1rqh-Z6f6TQ4LDP7IFyPS0Nwj1AekmQqWniY8RbmoTdjm0bFvXOV2T-kTFk2YRky5sNQ7rHZLbyipbbFHZA762TmK",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM2y5qRNIKWd3GWHZaQ7NAc-3v1rqh-Z6f6TQ4LDP7IFyPS0Nwj1AekmQqWniY8RbmoTdjm0bFvXOV2T-kTFk2YRky5sNQ7rHZLbyipbbFHZA762TmK",
   "gallery": [
@@ -136,6 +137,13 @@
     "matched": true
   },
   "page": "/rios/tara/de-hotel-porto-tara-radovan-luka-a-camping-grab/",
+  "profile": {
+    "km": 24.5,
+    "drop": 81,
+    "grad": 3.3,
+    "top": 18.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6,

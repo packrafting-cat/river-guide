@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 42.7,
+    "grad": 4,
+    "top": 37,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w2400-h2400-no-gm",
   "gallery": [
@@ -142,6 +148,13 @@
     "matched": true
   },
   "page": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/",
+  "profile": {
+    "km": 19.4,
+    "drop": 57,
+    "grad": 2.9,
+    "top": 8.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

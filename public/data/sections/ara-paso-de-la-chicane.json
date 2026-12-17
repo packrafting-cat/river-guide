@@ -46,6 +46,12 @@
     "max": "60",
     "units": null
   },
+  "profileRef": {
+    "drop": 208,
+    "grad": 12,
+    "top": 35,
+    "src": "RiverApp"
+  },
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -61,5 +67,6 @@
   },
   "track": null,
   "page": "/rios/ara/paso-de-la-chicane/",
+  "profile": null,
   "durationEst": null
 }

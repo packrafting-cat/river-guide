@@ -42,6 +42,7 @@
     "row": 350
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNtAd8CNDiq2bGXSdN5jap-jcx8P6SKaYccB-pI1492fwpjDqNMbrO1P7sJd2ZnfEicGtvxFNXPatKGrlPNLK1pkJUx7y2dYqog841d87cBLfT2lmAo",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNtAd8CNDiq2bGXSdN5jap-jcx8P6SKaYccB-pI1492fwpjDqNMbrO1P7sJd2ZnfEicGtvxFNXPatKGrlPNLK1pkJUx7y2dYqog841d87cBLfT2lmAo",
   "gallery": [
@@ -72,6 +73,13 @@
     "matched": true
   },
   "page": "/rios/vjosa/t6-delta-de-vjosa/",
+  "profile": {
+    "km": 17.8,
+    "drop": 2,
+    "grad": 0.1,
+    "top": 0.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

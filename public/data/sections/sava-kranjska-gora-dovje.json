@@ -42,6 +42,7 @@
     "row": 100
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
   "gallery": [
@@ -74,6 +75,13 @@
     "matched": true
   },
   "page": "/rios/sava/kranjska-gora-dovje/",
+  "profile": {
+    "km": 21.3,
+    "drop": 180,
+    "grad": 8.4,
+    "top": 13.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

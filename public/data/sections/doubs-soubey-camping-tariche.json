@@ -46,6 +46,7 @@
     "max": "150",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPHhwYT3PwjHptbmHWhVy3134VUb8nJGXjYsoK6j8u10oEcWQx96-fCOqUpd8kBMp3ynax1tgoW0JvgL8oejBkRsWPdxRNrbwr0Ta6PzVJ2_ZLhTyV_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPHhwYT3PwjHptbmHWhVy3134VUb8nJGXjYsoK6j8u10oEcWQx96-fCOqUpd8kBMp3ynax1tgoW0JvgL8oejBkRsWPdxRNrbwr0Ta6PzVJ2_ZLhTyV_",
   "gallery": [
@@ -73,6 +74,13 @@
     "loop": true
   },
   "page": "/rios/doubs/soubey-camping-tariche/",
+  "profile": {
+    "km": 14.7,
+    "drop": 107,
+    "grad": 7.3,
+    "top": 80.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

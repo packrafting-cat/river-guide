@@ -39,6 +39,7 @@
     "row": 141
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczModJNr3znmP9sSyte74TZxm239Bl9tK6_W-2i1Eq18MH-jI03Q3_257ejg6u4b47-b8yWGN0LNmQoN3bBR-hHqDuJoMv_REXlpCQx1Ah1wk43jFZaR",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczModJNr3znmP9sSyte74TZxm239Bl9tK6_W-2i1Eq18MH-jI03Q3_257ejg6u4b47-b8yWGN0LNmQoN3bBR-hHqDuJoMv_REXlpCQx1Ah1wk43jFZaR",
   "gallery": [
@@ -83,6 +84,13 @@
     "matched": true
   },
   "page": "/rios/mijares/invernalia-2/",
+  "profile": {
+    "km": 1,
+    "drop": 15,
+    "grad": 15.1,
+    "top": 43.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

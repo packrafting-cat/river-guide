@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 68,
+    "grad": 27,
+    "top": 52,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6XSzHX5pcG-eBgtRG0QVUycyV9IHVFU8WTf3BLjz7ftr_3OkPDw9QtcZdfpK__63vwJwG8XDKa9SrKDUWYjgQK4UUrLphT0UFeBZ6Dj8JGzLe4P1-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP6XSzHX5pcG-eBgtRG0QVUycyV9IHVFU8WTf3BLjz7ftr_3OkPDw9QtcZdfpK__63vwJwG8XDKa9SrKDUWYjgQK4UUrLphT0UFeBZ6Dj8JGzLe4P1-",
   "gallery": [
@@ -98,6 +104,13 @@
     "matched": true
   },
   "page": "/rios/sesia/alpine-sprint/",
+  "profile": {
+    "km": 2.8,
+    "drop": 82,
+    "grad": 29.4,
+    "top": 36.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 72.1,
+    "grad": 6,
+    "top": 14,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOGlvVFZqb88_gd9Oqff7V2HIXDygzsF0YsJUZw0Zk14OZ8p7HKrHUo6-ccIluCkGAx59lzisRPdQVdOeZAZzwQzumI2-W1mp9UVa1YYdWlc88UnFqs",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOGlvVFZqb88_gd9Oqff7V2HIXDygzsF0YsJUZw0Zk14OZ8p7HKrHUo6-ccIluCkGAx59lzisRPdQVdOeZAZzwQzumI2-W1mp9UVa1YYdWlc88UnFqs",
   "gallery": [
@@ -92,6 +98,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta/",
+  "profile": {
+    "km": 8.9,
+    "drop": 52,
+    "grad": 5.8,
+    "top": 8.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

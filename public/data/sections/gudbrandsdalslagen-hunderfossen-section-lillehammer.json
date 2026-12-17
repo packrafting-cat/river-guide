@@ -42,6 +42,12 @@
     "row": 112
   },
   "flow": null,
+  "profileRef": {
+    "drop": 26,
+    "grad": 4,
+    "top": 16,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN8Nv5hRLyj-UQbQLuULWrvYt2OIqhai-BfKT3ZQaKUSUR3PBnVxFfMazooXxAujJrB1LKxl8WYyDZrRAne31149dKeR9Y6nAUY45rHIjm_xKw4nKzG",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN8Nv5hRLyj-UQbQLuULWrvYt2OIqhai-BfKT3ZQaKUSUR3PBnVxFfMazooXxAujJrB1LKxl8WYyDZrRAne31149dKeR9Y6nAUY45rHIjm_xKw4nKzG",
   "gallery": [
@@ -103,6 +109,13 @@
     "loop": true
   },
   "page": "/rios/gudbrandsdalslagen/hunderfossen-section-lillehammer/",
+  "profile": {
+    "km": 6.9,
+    "drop": 43,
+    "grad": 6.2,
+    "top": 16.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

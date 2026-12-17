@@ -42,6 +42,7 @@
     "row": 308
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNf8bYgR8EkTOee6lyT2Z9waR95fwgyLb53vJZDy8GC4hwPWPSp5F8hxgiVUBwSXVdhmxGSKRp36b83mWkX8CI9ee6Sae3OJpdS5u_42eGPxJ3zA2Qz",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNf8bYgR8EkTOee6lyT2Z9waR95fwgyLb53vJZDy8GC4hwPWPSp5F8hxgiVUBwSXVdhmxGSKRp36b83mWkX8CI9ee6Sae3OJpdS5u_42eGPxJ3zA2Qz",
   "gallery": [
@@ -103,6 +104,13 @@
     "matched": true
   },
   "page": "/rios/sava-bohinjka/presa-a-bohinjka-bela/",
+  "profile": {
+    "km": 4.4,
+    "drop": 36,
+    "grad": 8,
+    "top": 11.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

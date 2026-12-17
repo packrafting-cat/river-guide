@@ -42,6 +42,7 @@
     "row": 122
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",
   "gallery": [
@@ -74,6 +75,13 @@
     "loop": true
   },
   "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",
+  "profile": {
+    "km": 12,
+    "drop": 80,
+    "grad": 6.6,
+    "top": 16.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

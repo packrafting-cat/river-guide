@@ -51,6 +51,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP5SmAm20yoAuxliSxtvRFFJV8YtQKKDnZhcRxpHJab80D-01cFEU9uYJ2VY96H1LzzOco22mKA_1t9ih8Ho2UZ5-KEpHmCA73wTuzqnLd5mnefSDEB",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP5SmAm20yoAuxliSxtvRFFJV8YtQKKDnZhcRxpHJab80D-01cFEU9uYJ2VY96H1LzzOco22mKA_1t9ih8Ho2UZ5-KEpHmCA73wTuzqnLd5mnefSDEB",
   "gallery": [
@@ -79,6 +80,13 @@
     "matched": true
   },
   "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
+  "profile": {
+    "km": 25.3,
+    "drop": 140,
+    "grad": 5.5,
+    "top": 12.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

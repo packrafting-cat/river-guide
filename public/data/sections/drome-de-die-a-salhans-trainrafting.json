@@ -51,6 +51,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPOf7_lIgJA-xm_r6YNa1eGm81nkF-qup4mjPApxdS1A8r0R2iutzQTfbSTpt88zIZ3ZpUGUdArWgGvkzspG828ezknyYlZsjRAnvU6MTezyS-v1iyYxDF4FH_E3fP_4dHb1qmlGXSY9tXAGq67r-ervQ=w2400-h2400-no-gm",
   "gallery": [
@@ -90,6 +91,13 @@
     "source": "gpx"
   },
   "page": "/rios/drome/de-die-a-salhans-trainrafting/",
+  "profile": {
+    "km": 23.3,
+    "drop": 130,
+    "grad": 5.6,
+    "top": 12.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

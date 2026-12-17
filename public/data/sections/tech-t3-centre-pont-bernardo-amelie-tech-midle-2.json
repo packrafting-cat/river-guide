@@ -42,6 +42,12 @@
     "row": 519
   },
   "flow": null,
+  "profileRef": {
+    "drop": 38.1,
+    "grad": 14,
+    "top": 32,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO1FwuuqYE3RiPfAMhMBgUN5NX3kuhl5_rpayq2OH5hKyIlF1Kf7bwCtUykk5gbNOluK7f1Y-eTF-f8sEziXT8bqgJGyCcBi268dkSNra8MnsDP2eN_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO1FwuuqYE3RiPfAMhMBgUN5NX3kuhl5_rpayq2OH5hKyIlF1Kf7bwCtUykk5gbNOluK7f1Y-eTF-f8sEziXT8bqgJGyCcBi268dkSNra8MnsDP2eN_",
   "gallery": [
@@ -62,5 +68,6 @@
   },
   "track": null,
   "page": "/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/",
+  "profile": null,
   "durationEst": null
 }

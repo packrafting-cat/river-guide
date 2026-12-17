@@ -39,6 +39,7 @@
     "row": 12
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNkTGq0lvAi0j8jMeBRk0NW2jNx8NcJpE_Wn1B496Q6LlWm8KdXJF_2Xb2OW_f8KZq6XcJvxIokroE0cvZ6Nac2XN1BQtvjE12ly_q9EXJTJjqXnByE",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNkTGq0lvAi0j8jMeBRk0NW2jNx8NcJpE_Wn1B496Q6LlWm8KdXJF_2Xb2OW_f8KZq6XcJvxIokroE0cvZ6Nac2XN1BQtvjE12ly_q9EXJTJjqXnByE",
   "gallery": [
@@ -88,5 +89,12 @@
     "loop": true
   },
   "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/",
+  "profile": {
+    "km": 11.7,
+    "drop": 256,
+    "grad": 22,
+    "top": 117.6,
+    "src": "gpx"
+  },
   "durationEst": null
 }

@@ -39,6 +39,7 @@
     "row": 175
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPo_kHyL4utPMxqETed6b9joOQ0_iCMylDSxySWWIa90w6K1RRJowOyTRvnfUsyOCZd1OREhjQDEf4CKOzB7ZzcLvpgxdkpzAwBRkqPT9rerVHQLVu_",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPo_kHyL4utPMxqETed6b9joOQ0_iCMylDSxySWWIa90w6K1RRJowOyTRvnfUsyOCZd1OREhjQDEf4CKOzB7ZzcLvpgxdkpzAwBRkqPT9rerVHQLVu_",
   "gallery": [
@@ -146,6 +147,13 @@
     "loop": true
   },
   "page": "/rios/thyamis-kalamas/thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece/",
+  "profile": {
+    "km": 21.6,
+    "drop": 51,
+    "grad": 2.4,
+    "top": 7.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8.5,
     "max": 12,

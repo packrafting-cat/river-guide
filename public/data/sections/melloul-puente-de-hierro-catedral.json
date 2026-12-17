@@ -39,6 +39,7 @@
     "row": 161
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOgF8Xd17sdhiPgdf37tVLH8UWUy_1Iq5XdpEcT-IhWE0NDu1xA77weBeIpZvbEg8MyZExencc1K0R_Aaf2bwIIfiU3fzovYx2-ibg4FAkLseV4KxOy",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOgF8Xd17sdhiPgdf37tVLH8UWUy_1Iq5XdpEcT-IhWE0NDu1xA77weBeIpZvbEg8MyZExencc1K0R_Aaf2bwIIfiU3fzovYx2-ibg4FAkLseV4KxOy",
   "gallery": [
@@ -85,6 +86,13 @@
     "matched": true
   },
   "page": "/rios/melloul/puente-de-hierro-catedral/",
+  "profile": {
+    "km": 6.2,
+    "drop": 96,
+    "grad": 15.6,
+    "top": 39.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
     "max": 2,

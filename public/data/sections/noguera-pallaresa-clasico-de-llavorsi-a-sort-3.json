@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 107,
+    "grad": 8,
+    "top": 24,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNw7xCXgqMESuwMYxreSxTOXf7u0tH-R_ej_qVXIE4lhe5c7oFpu1Ul675qUBRoNd3gh5ulbXfNgKO5A07b4iXD_xYo1NFGIWyoiwPWNGKzpOOmFCtNtEnYuqOQxqAk8mbF4bUQzciLpr9FE2yQL7l0OQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNw7xCXgqMESuwMYxreSxTOXf7u0tH-R_ej_qVXIE4lhe5c7oFpu1Ul675qUBRoNd3gh5ulbXfNgKO5A07b4iXD_xYo1NFGIWyoiwPWNGKzpOOmFCtNtEnYuqOQxqAk8mbF4bUQzciLpr9FE2yQL7l0OQ=w2400-h2400-no-gm",
   "gallery": [
@@ -97,6 +103,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-3/",
+  "profile": {
+    "km": 36.9,
+    "drop": 266,
+    "grad": 7.2,
+    "top": 14.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 8.5,
     "max": 12.5,

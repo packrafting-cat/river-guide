@@ -49,6 +49,7 @@
     "max": "600",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczODbHdLx_lkSu-83rUBEj87CdMZmzkfHTgkBJihqbzCZXK45ipMaJcBRylicDra4gywYhGTFim34LNE3Ghd9thctHVABq6LKIZTW_chhPGXbLKSyThm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczODbHdLx_lkSu-83rUBEj87CdMZmzkfHTgkBJihqbzCZXK45ipMaJcBRylicDra4gywYhGTFim34LNE3Ghd9thctHVABq6LKIZTW_chhPGXbLKSyThm",
   "gallery": [
@@ -160,6 +161,13 @@
     "matched": true
   },
   "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/",
+  "profile": {
+    "km": 19.9,
+    "drop": 32,
+    "grad": 1.6,
+    "top": 6.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3.5,
     "max": 5,

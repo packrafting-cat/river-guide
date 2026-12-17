@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPt-fUAekaKj6B8ktmCpXp9WdjMpmAZpbgIdBhkjzDkCdRKxXBzyuCQ0Heuj977TCOS_91vUvvp6HhF6K8APqR12RoliZML_2XlecS9lE1DS6Nv99Ni",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPt-fUAekaKj6B8ktmCpXp9WdjMpmAZpbgIdBhkjzDkCdRKxXBzyuCQ0Heuj977TCOS_91vUvvp6HhF6K8APqR12RoliZML_2XlecS9lE1DS6Nv99Ni",
   "gallery": [
@@ -89,6 +90,13 @@
     "matched": true
   },
   "page": "/rios/voxnan/t3-rastplats-voxbron-a-hylstrommen/",
+  "profile": {
+    "km": 28.3,
+    "drop": 73,
+    "grad": 2.6,
+    "top": 18.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 6,
     "max": 8.5,

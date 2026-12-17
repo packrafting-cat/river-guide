@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 532,
+    "grad": null,
+    "top": null,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMLNPSHDyZfIRhuZRNzOcmxpqvwe0-ky6SCDiRWKmJVBMACH-x0SgYCqiz9i8NbRy2YZR0a6HJ4hssNVzQdTeEuot-AdwoV2_Z32W0Gw8g3dXmRexTb",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMLNPSHDyZfIRhuZRNzOcmxpqvwe0-ky6SCDiRWKmJVBMACH-x0SgYCqiz9i8NbRy2YZR0a6HJ4hssNVzQdTeEuot-AdwoV2_Z32W0Gw8g3dXmRexTb",
   "gallery": [
@@ -190,6 +196,13 @@
     "source": "gpx"
   },
   "page": "/rios/colorado/t8-crystal-camp-a-bass-camp/",
+  "profile": {
+    "km": 19.1,
+    "drop": 41,
+    "grad": 2.2,
+    "top": 7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

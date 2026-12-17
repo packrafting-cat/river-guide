@@ -42,6 +42,7 @@
     "row": 189
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO_uw3hhavUIlw1t8gHwi4D-LMifLyR0uPs7Hwy1r1QhM7HdJeyLlXOGRh5u2iXbaq_-rH9U1h3_L0uTO0E7WkhK7ZNWHiKxtA0zyNp7KbsDufXCdpF",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO_uw3hhavUIlw1t8gHwi4D-LMifLyR0uPs7Hwy1r1QhM7HdJeyLlXOGRh5u2iXbaq_-rH9U1h3_L0uTO0E7WkhK7ZNWHiKxtA0zyNp7KbsDufXCdpF",
   "gallery": [
@@ -216,6 +217,13 @@
     "matched": true
   },
   "page": "/rios/tara/t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets/",
+  "profile": {
+    "km": 72,
+    "drop": 251,
+    "grad": 3.5,
+    "top": 12.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 17,
     "max": 24,

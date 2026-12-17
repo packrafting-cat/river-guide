@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": null,
   "imageFull": null,
   "gallery": null,
@@ -74,5 +75,12 @@
     "matched": true
   },
   "page": "/rios/allier/p3-joncheres-chapeauroux/",
+  "profile": {
+    "km": 9.6,
+    "drop": 90,
+    "grad": 9.4,
+    "top": 16.7,
+    "src": "gpx"
+  },
   "durationEst": null
 }

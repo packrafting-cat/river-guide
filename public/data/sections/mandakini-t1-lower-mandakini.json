@@ -42,6 +42,7 @@
     "row": 770
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPd3Gt_0t1wQTYNruAv9vUWi2UlOIsxLqxxEWxLJcpI7DhK8VkwIEt-KF2-snX1wHxOdB7Fvsneb8dvjt9jEu8e9aRyQJH9BiOWXUpfqnsnasUmhjID",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPd3Gt_0t1wQTYNruAv9vUWi2UlOIsxLqxxEWxLJcpI7DhK8VkwIEt-KF2-snX1wHxOdB7Fvsneb8dvjt9jEu8e9aRyQJH9BiOWXUpfqnsnasUmhjID",
   "gallery": [
@@ -83,5 +84,12 @@
     "matched": true
   },
   "page": "/rios/mandakini/t1-lower-mandakini/",
+  "profile": {
+    "km": 9.7,
+    "drop": 94,
+    "grad": 9.7,
+    "top": 30.6,
+    "src": "gpx"
+  },
   "durationEst": null
 }

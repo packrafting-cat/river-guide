@@ -46,6 +46,12 @@
     "max": "50",
     "units": null
   },
+  "profileRef": {
+    "drop": 164,
+    "grad": 7,
+    "top": 18,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPNQDD4dwIccgeZV9qCBNTyQxj4qRwxYNvzFlguFePQxyxbQPOUp0ery5-7CXKdzVWsTlFRRaeLNwr5872zP3pOZne69knwt7-mpqIgaLfprlJ2pRnj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPNQDD4dwIccgeZV9qCBNTyQxj4qRwxYNvzFlguFePQxyxbQPOUp0ery5-7CXKdzVWsTlFRRaeLNwr5872zP3pOZne69knwt7-mpqIgaLfprlJ2pRnj",
   "gallery": [
@@ -83,6 +89,13 @@
     "matched": true
   },
   "page": "/rios/esera/campo-base-rafting-esera/",
+  "profile": {
+    "km": 16.3,
+    "drop": 118,
+    "grad": 7.2,
+    "top": 10.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

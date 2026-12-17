@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 58,
+    "grad": 8,
+    "top": 28,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMhAupv4bU9ruh_2zhDK6aUyik3H2B7gOgHihgZ_tkcFN8SvKwggxzHAzTcokf8W2hZPiRD2re0GoYRIjTwb2MARXKlyN_pp5KEb5VDzaEHy5RBw9LH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMhAupv4bU9ruh_2zhDK6aUyik3H2B7gOgHihgZ_tkcFN8SvKwggxzHAzTcokf8W2hZPiRD2re0GoYRIjTwb2MARXKlyN_pp5KEb5VDzaEHy5RBw9LH",
   "gallery": [
@@ -158,6 +164,13 @@
     "source": "gpx"
   },
   "page": "/rios/aude/t5-l-entre-2-gorges/",
+  "profile": {
+    "km": 7.2,
+    "drop": 60,
+    "grad": 8.3,
+    "top": 16.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

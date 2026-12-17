@@ -39,6 +39,7 @@
     "row": 335
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
   "gallery": [
@@ -70,6 +71,13 @@
     "matched": true
   },
   "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/",
+  "profile": {
+    "km": 16.1,
+    "drop": 118,
+    "grad": 7.3,
+    "top": 22.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

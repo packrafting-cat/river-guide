@@ -54,6 +54,7 @@
       "api": true
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
   "gallery": [
@@ -91,6 +92,13 @@
     "loop": true
   },
   "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/",
+  "profile": {
+    "km": 59.9,
+    "drop": 140,
+    "grad": 2.3,
+    "top": 14.8,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 28,
     "max": 39.5,

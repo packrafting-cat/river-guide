@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOe-5dhrObZ0AtCrXxlXEqcbGNFrl6iITLtUrv0H-aozt2TyWdTbPzSrmB-Q-T_emALTCZADPtpg3r9wK07NgP-Qfrb57R-o7do5Pub2Jjw2BOmhEC1RB-jdR_AcEn2jr_EnG01yQGr5jY2YYGjQV7GLg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOe-5dhrObZ0AtCrXxlXEqcbGNFrl6iITLtUrv0H-aozt2TyWdTbPzSrmB-Q-T_emALTCZADPtpg3r9wK07NgP-Qfrb57R-o7do5Pub2Jjw2BOmhEC1RB-jdR_AcEn2jr_EnG01yQGr5jY2YYGjQV7GLg=w2400-h2400-no-gm",
   "gallery": [
@@ -190,6 +191,13 @@
     "matched": true
   },
   "page": "/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/",
+  "profile": {
+    "km": 17.3,
+    "drop": 167,
+    "grad": 9.7,
+    "top": 22.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4,
     "max": 5.5,

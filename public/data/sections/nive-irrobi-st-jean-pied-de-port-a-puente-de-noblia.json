@@ -46,6 +46,7 @@
     "max": "450",
     "units": null
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMO1ict128ElQJ1Z9RIlMtSr-wIlxHr7Rq5mgDOCBzxMlfrdWU0Q_8E8PJTNA42DdVxaxf7q92TpNMulvQpR1b-oQNmJBinxB_VDdbHKEOH3PtuIzQ3",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMO1ict128ElQJ1Z9RIlMtSr-wIlxHr7Rq5mgDOCBzxMlfrdWU0Q_8E8PJTNA42DdVxaxf7q92TpNMulvQpR1b-oQNmJBinxB_VDdbHKEOH3PtuIzQ3",
   "gallery": [
@@ -110,6 +111,13 @@
     "matched": true
   },
   "page": "/rios/nive-irrobi/st-jean-pied-de-port-a-puente-de-noblia/",
+  "profile": {
+    "km": 28.2,
+    "drop": 112,
+    "grad": 4,
+    "top": 9.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 5,
     "max": 7,

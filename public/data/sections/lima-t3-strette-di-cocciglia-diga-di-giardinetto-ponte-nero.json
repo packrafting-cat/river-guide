@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMJ0OnNFgtZ2OD2wysWVFEM3TvvbMf_QLDjZNkJDQXiHQRtHXbe0LCZjeIqbHaYjwqZIAHvnXh4ok98tk_upcjSxy23Dj2JuckEDqRAEoIHHfpRPRLk",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMJ0OnNFgtZ2OD2wysWVFEM3TvvbMf_QLDjZNkJDQXiHQRtHXbe0LCZjeIqbHaYjwqZIAHvnXh4ok98tk_upcjSxy23Dj2JuckEDqRAEoIHHfpRPRLk",
   "gallery": [
@@ -112,6 +113,13 @@
     "matched": true
   },
   "page": "/rios/lima/t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero/",
+  "profile": {
+    "km": 1.5,
+    "drop": 7,
+    "grad": 4.6,
+    "top": 16.1,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

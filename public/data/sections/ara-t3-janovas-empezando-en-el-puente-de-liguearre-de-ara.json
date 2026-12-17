@@ -54,6 +54,12 @@
       "api": false
     }
   },
+  "profileRef": {
+    "drop": 163,
+    "grad": 8,
+    "top": 25,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOAfEw55Gi1xc9gPhYTlt6Itk5bLxB8LvnjlE1WN2pbFW0SHuItKjKJeH5M7vtDSu6GvQNkHOyqCslNO4AR1YJOOyaUfuTluAkw_OtgnVv9Y8at8kXL8y52JgJftEAfAUDCxe3IU420-rwYEoQ8VRokLA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOAfEw55Gi1xc9gPhYTlt6Itk5bLxB8LvnjlE1WN2pbFW0SHuItKjKJeH5M7vtDSu6GvQNkHOyqCslNO4AR1YJOOyaUfuTluAkw_OtgnVv9Y8at8kXL8y52JgJftEAfAUDCxe3IU420-rwYEoQ8VRokLA=w2400-h2400-no-gm",
   "gallery": null,
@@ -75,6 +81,13 @@
     "source": "gpx"
   },
   "page": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/",
+  "profile": {
+    "km": 16.1,
+    "drop": 125,
+    "grad": 7.8,
+    "top": 9.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

@@ -54,6 +54,7 @@
       "api": false
     }
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w2400-h2400-no-gm",
   "gallery": [
@@ -191,6 +192,13 @@
     "matched": true
   },
   "page": "/rios/deza/t2-alto-deza/",
+  "profile": {
+    "km": 5,
+    "drop": 55,
+    "grad": 10.9,
+    "top": 21.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

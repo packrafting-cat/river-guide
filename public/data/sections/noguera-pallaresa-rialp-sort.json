@@ -46,6 +46,12 @@
     "max": "200",
     "units": null
   },
+  "profileRef": {
+    "drop": 95.8,
+    "grad": 7,
+    "top": 30,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNp90B4knNfU2H5v_Wus3FfCc7RJFLaK8m6S1c_UZPtWwrqi1lDvnzcz95us394goPpHUQSgv1w3t9pfpQi2HiwEy6mmcJYdF_k7q2821azcdHEA4KH",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNp90B4knNfU2H5v_Wus3FfCc7RJFLaK8m6S1c_UZPtWwrqi1lDvnzcz95us394goPpHUQSgv1w3t9pfpQi2HiwEy6mmcJYdF_k7q2821azcdHEA4KH",
   "gallery": [
@@ -106,6 +112,13 @@
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/rialp-sort/",
+  "profile": {
+    "km": 6.2,
+    "drop": 44,
+    "grad": 7.1,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

@@ -42,6 +42,7 @@
     "row": 323
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOesrMGfbk_ptGB5A7BSATWSgOXMKUcrQqa_vtXvB8mzmupM7pG1pCA2brhEciLMZwSbaVWMN2Ys1pf3oa4-clbNcPysVzdAXbO67fUVy0Il7FjfzpT",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOesrMGfbk_ptGB5A7BSATWSgOXMKUcrQqa_vtXvB8mzmupM7pG1pCA2brhEciLMZwSbaVWMN2Ys1pf3oa4-clbNcPysVzdAXbO67fUVy0Il7FjfzpT",
   "gallery": [
@@ -150,6 +151,13 @@
     "source": "gpx"
   },
   "page": "/rios/lumi-i-shales/t1-de-nderlysaj-a-ura-e-re/",
+  "profile": {
+    "km": 9.1,
+    "drop": 188,
+    "grad": 20.7,
+    "top": 45.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,

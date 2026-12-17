@@ -49,6 +49,7 @@
     "max": null,
     "units": "m³/s"
   },
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNq4j3gPyaqSxfJEHS7iMig5IZLcR0qQ8Vg8g0nURzTy4vA1rRDadHq5Pp7Xy6xnl5RWqJUP45GIordArsroNSPqmex-j4WKiBVj72U0Smvlw4f2us3nEDxGxexT62N9Z5PmK7Zpfu1XZ_CeWVD0diwHQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNq4j3gPyaqSxfJEHS7iMig5IZLcR0qQ8Vg8g0nURzTy4vA1rRDadHq5Pp7Xy6xnl5RWqJUP45GIordArsroNSPqmex-j4WKiBVj72U0Smvlw4f2us3nEDxGxexT62N9Z5PmK7Zpfu1XZ_CeWVD0diwHQ=w2400-h2400-no-gm",
   "gallery": [
@@ -92,6 +93,13 @@
     "source": "gpx"
   },
   "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/",
+  "profile": {
+    "km": 3,
+    "drop": 50,
+    "grad": 16.7,
+    "top": 21.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 0.5,
     "max": 1,

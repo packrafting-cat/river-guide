@@ -39,6 +39,7 @@
     "row": 163
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOUilay7xqJvesXWZmZP_W2NWA6-2SnmUL9H_z8G4PkTZHR7PphO4PjoctD6KPFehQvESvIeLM9Id06GW9Wk96sGVwvWIZ4SwC7UkQh6na4zh477ngf",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOUilay7xqJvesXWZmZP_W2NWA6-2SnmUL9H_z8G4PkTZHR7PphO4PjoctD6KPFehQvESvIeLM9Id06GW9Wk96sGVwvWIZ4SwC7UkQh6na4zh477ngf",
   "gallery": [
@@ -92,6 +93,13 @@
     "matched": true
   },
   "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/",
+  "profile": {
+    "km": 13.1,
+    "drop": 236,
+    "grad": 18,
+    "top": 58.3,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 3,
     "max": 4,

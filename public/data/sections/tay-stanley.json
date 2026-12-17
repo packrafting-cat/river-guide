@@ -54,6 +54,12 @@
       "api": true
     }
   },
+  "profileRef": {
+    "drop": 13,
+    "grad": 3,
+    "top": 10,
+    "src": "RiverApp"
+  },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMoVoXIAgvmAE4QuXv58DaKW7-1pLsWapMZwuB6sVUSjj38skRg2aSI8ATu3raMCmPYb4QE_m4C8QpmWQhUa553SiW5hpj9ZuApVEfGk5pIbHUKomeYOT9Ci05OiUA3T3EyQjtn4vghv9zX5LL_r3v_cg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMoVoXIAgvmAE4QuXv58DaKW7-1pLsWapMZwuB6sVUSjj38skRg2aSI8ATu3raMCmPYb4QE_m4C8QpmWQhUa553SiW5hpj9ZuApVEfGk5pIbHUKomeYOT9Ci05OiUA3T3EyQjtn4vghv9zX5LL_r3v_cg=w2400-h2400-no-gm",
   "gallery": [
@@ -155,6 +161,13 @@
     "source": "gpx"
   },
   "page": "/rios/tay/stanley/",
+  "profile": {
+    "km": 3.8,
+    "drop": 10,
+    "grad": 2.6,
+    "top": 5.7,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,

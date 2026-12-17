@@ -42,6 +42,7 @@
     "row": 276
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",
   "gallery": [
@@ -128,5 +129,6 @@
   },
   "track": null,
   "page": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/",
+  "profile": null,
   "durationEst": null
 }

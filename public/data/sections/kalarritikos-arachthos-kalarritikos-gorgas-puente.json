@@ -39,6 +39,7 @@
     "row": 178
   },
   "flow": null,
+  "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNfAsKV3GnZYbloglGFtSACBjyj-4wLNIwn3J2LTpgcf8yhXffAfH9B4tWa58Ja8IpgIxCvGOy3ysx5wd1OfYkB8kvuuDagEHR6RF3N5CX7dKiC6TTN",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNfAsKV3GnZYbloglGFtSACBjyj-4wLNIwn3J2LTpgcf8yhXffAfH9B4tWa58Ja8IpgIxCvGOy3ysx5wd1OfYkB8kvuuDagEHR6RF3N5CX7dKiC6TTN",
   "gallery": [
@@ -71,6 +72,13 @@
     "loop": true
   },
   "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",
+  "profile": {
+    "km": 29.3,
+    "drop": 693,
+    "grad": 23.6,
+    "top": 96,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 12,
     "max": 16.5,
