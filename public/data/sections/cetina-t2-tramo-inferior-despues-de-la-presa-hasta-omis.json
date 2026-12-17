@@ -126,8 +126,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3246",
     "video": "https://youtu.be/bwWfyvgGjc0?si=vmexytUr-SVBYK7l",
     "photos": "https://photos.app.goo.gl/xkejfA8EV9kP7PUX9",
-    "photos2": "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8"
+    "photos2": "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237176903.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 19.42,
+    "matched": true
+  },
   "page": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/"
 }

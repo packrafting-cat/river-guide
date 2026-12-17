@@ -64,8 +64,12 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraf-galicia-rio-cabrera-llamas-de-cabrera-pombriego-163975303",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
-    "photos": "https://photos.app.goo.gl/8aBUR887hQz2zbjz5"
+    "photos": "https://photos.app.goo.gl/8aBUR887hQz2zbjz5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/163975303.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 8.53,
+    "matched": true
+  },
   "page": "/rios/cabrera/llamas-de-cabrera-pombriego/"
 }

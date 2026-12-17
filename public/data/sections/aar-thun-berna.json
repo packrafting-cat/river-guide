@@ -68,8 +68,12 @@
     "blog": "https://blog.packrafting.cat/bicicleta-packraft-en-el-rio-aar-suiza",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/bikerafting-amb-packraft-thun-bern-i-tornada-per-la-via-verda-121122437",
     "rivermap": "https://rivermap.org/map/?inf=20#mKr---WUHRzcpBf_414V7EyZypEa",
-    "photos": "https://photos.app.goo.gl/111Lnw5jh9EqJshu9"
+    "photos": "https://photos.app.goo.gl/111Lnw5jh9EqJshu9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121122437.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 56.3,
+    "matched": true
+  },
   "page": "/rios/aar/thun-berna/"
 }

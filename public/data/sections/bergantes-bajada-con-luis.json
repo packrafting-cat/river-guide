@@ -139,8 +139,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1GRICxyG1bI1U0z9X3J_XV-_Z0QELlY0",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Bergantes",
     "photos": "https://photos.app.goo.gl/49TYQsBtHLweH7Dj7",
-    "photos2": "https://photos.app.goo.gl/ipkGQo6EyNjEZhSL7"
+    "photos2": "https://photos.app.goo.gl/ipkGQo6EyNjEZhSL7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186381779.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 39.73,
+    "matched": true
+  },
   "page": "/rios/bergantes/bajada-con-luis/"
 }

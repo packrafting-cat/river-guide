@@ -58,8 +58,12 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p4-chapeauroux-pont-dalleyras-mapa-de-referencia-299648317",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "rivermap": "https://rivermap.org/map/?inf=708",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648317.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 17.81,
+    "matched": true
+  },
   "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
 }

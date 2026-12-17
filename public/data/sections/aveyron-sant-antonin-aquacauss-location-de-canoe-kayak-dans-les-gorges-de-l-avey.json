@@ -124,8 +124,12 @@
     "rivermap": "https://rivermap.org/map/?inf=1370#mKv---XERrRuhEhfEsBa-R6JFGW5",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1",
     "photos": "https://photos.app.goo.gl/Lfz2PgWqYdn1ot1B8",
-    "photos2": "https://photos.app.goo.gl/1mL3hZNEGFojbpx39"
+    "photos2": "https://photos.app.goo.gl/1mL3hZNEGFojbpx39",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121633528.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 15.43,
+    "matched": true
+  },
   "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/"
 }

@@ -51,8 +51,12 @@
     "blog": "https://blog.packrafting.cat/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-rio-shumulja",
     "wikiloc": "https://loc.wiki/t/259734826?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Vwp5xn3zc6eNPtdVXtFWfkrIr4koejk",
-    "video": "https://www.youtube.com/watch?v=4bt5OWZ0mgo"
+    "video": "https://www.youtube.com/watch?v=4bt5OWZ0mgo",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259734826.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 6.64,
+    "matched": true
+  },
   "page": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
 }

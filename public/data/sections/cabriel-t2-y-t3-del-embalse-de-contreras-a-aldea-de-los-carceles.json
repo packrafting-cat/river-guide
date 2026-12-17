@@ -116,8 +116,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabriel-2/parcours:3234",
     "video": "https://www.youtube.com/user/carlosizquie",
     "photos": "https://photos.app.goo.gl/HFct41CxyiucJ5S48",
-    "photos2": "https://photos.app.goo.gl/T39JYv7g8mu8RUWh8"
+    "photos2": "https://photos.app.goo.gl/T39JYv7g8mu8RUWh8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180436769.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 25.72,
+    "matched": true
+  },
   "page": "/rios/cabriel/t2-y-t3-del-embalse-de-contreras-a-aldea-de-los-carceles/"
 }

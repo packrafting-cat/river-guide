@@ -58,8 +58,12 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p3-joncheres-chapeauroux-mapa-de-referencia-299648243",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "rivermap": "https://rivermap.org/map/?inf=707",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648243.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 9.56,
+    "matched": true
+  },
   "page": "/rios/allier/p3-joncheres-chapeauroux/"
 }

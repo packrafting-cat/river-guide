@@ -1,10 +1,75 @@
 {
+ "aar-thun-berna": {
+  "key": "8083f5bc032a",
+  "status": "ok",
+  "km": 56.3,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:38.978Z"
+ },
  "abiskojakka-abisko-canyon": {
-  "key": "4c458de0220e",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-17T00:58:18.534Z"
+  "key": "110bff8d0333",
+  "status": "ok",
+  "km": 4.41,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:41.625Z"
+ },
+ "acheront-aqueronte-springs": {
+  "key": "22f2e8d10360",
+  "status": "ok",
+  "km": 4.77,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:49.499Z"
+ },
+ "agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r": {
+  "key": "378d17ab9560",
+  "status": "ok",
+  "km": 6.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:15.409Z"
+ },
+ "ahansal-ahansal-integral": {
+  "key": "5fcb9b9c9f01",
+  "status": "ok",
+  "km": 80.35,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:48.613Z"
+ },
+ "ahansal-gite-catedral-tilloguite": {
+  "key": "6808dfcddbf7",
+  "status": "ok",
+  "km": 9.79,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:45.094Z"
+ },
+ "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale": {
+  "key": "a6b2d8a12f70",
+  "status": "ok",
+  "km": 25.45,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:45.955Z"
+ },
+ "ahansal-tiloguite-gorgas": {
+  "key": "415dabe7926f",
+  "status": "ok",
+  "km": 31.18,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:47.719Z"
+ },
+ "ahansal-tramo-1-zahouit-ahansal-gite-catedrale": {
+  "key": "b4de1f4c97c7",
+  "status": "ok",
+  "km": 13.11,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:46.829Z"
  },
  "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
   "key": "e03cf689bfed",
@@ -30,12 +95,117 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:58.717Z"
  },
+ "allier-p1-allier-superieur": {
+  "key": "b1985f45a4ab",
+  "status": "ok",
+  "km": 4.5,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:05.954Z"
+ },
+ "allier-p11-prades-chanteuges": {
+  "key": "088c2831107c",
+  "status": "ok",
+  "km": 8.18,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:12.846Z"
+ },
+ "allier-p12-chanteuges-langeac": {
+  "key": "e92d9ed92712",
+  "status": "ok",
+  "km": 5.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:13.713Z"
+ },
+ "allier-p19-dallet-joze": {
+  "key": "0ed4cfb95d66",
+  "status": "ok",
+  "km": 15.46,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:14.563Z"
+ },
+ "allier-p2-saint-etienne-du-vigan-joncheres": {
+  "key": "b6f8e98f0286",
+  "status": "ok",
+  "km": 5.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:06.813Z"
+ },
+ "allier-p3-joncheres-chapeauroux": {
+  "key": "1ceb11bebb83",
+  "status": "ok",
+  "km": 9.56,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:07.682Z"
+ },
+ "allier-p4-chapeauroux-pont-d-alleyras": {
+  "key": "440d44f0c78a",
+  "status": "ok",
+  "km": 17.81,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:08.544Z"
+ },
+ "allier-p5-vieil-allier-pont-d-alleyras-monistrol": {
+  "key": "a6161468b175",
+  "status": "ok",
+  "km": 12.51,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:09.400Z"
+ },
+ "allier-p7-prades-langeac": {
+  "key": "9dbc9e12dc31",
+  "status": "ok",
+  "km": 13.91,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:10.264Z"
+ },
+ "allier-p8-langeac-lavoute-chilhac": {
+  "key": "cdda75776f99",
+  "status": "ok",
+  "km": 17.51,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:11.126Z"
+ },
+ "allier-p9-lavoute-chilhac-vieille-brioude": {
+  "key": "82f0f1bff586",
+  "status": "ok",
+  "km": 18.28,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:11.984Z"
+ },
+ "aoos-middle-aoos-de-palioseli-a-konitsa": {
+  "key": "054292b081c1",
+  "status": "ok",
+  "km": 16.66,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:56.471Z"
+ },
+ "aoos-upper-aoos-de-vovousa-a-palioseli": {
+  "key": "d97cd732fda8",
+  "status": "ok",
+  "km": 26.85,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:55.621Z"
+ },
  "ara-broto-fiscal": {
-  "key": "a0e1bbb309fa",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-17T00:57:30.112Z"
+  "key": "878a1ecaa6e6",
+  "status": "ok",
+  "km": 14.37,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:40.759Z"
  },
  "ara-t2-broto-a-fiscal": {
   "key": "af9e104a94ab",
@@ -52,6 +222,54 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:00.313Z"
+ },
+ "ara-torla-broto": {
+  "key": "8cc23c72d947",
+  "status": "ok",
+  "km": 4.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:39.858Z"
+ },
+ "arachthos-arachtos-gorge": {
+  "key": "7e6c4455add9",
+  "status": "ok",
+  "km": 8.72,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:50.373Z"
+ },
+ "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina": {
+  "key": "88f45cc13a23",
+  "status": "ok",
+  "km": 34.16,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:52.101Z"
+ },
+ "arnego-2-ultimos-tramos-clasico-y-bajo-arnego": {
+  "key": "aba2f9cfbc4f",
+  "status": "ok",
+  "km": 13.52,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:54.737Z"
+ },
+ "arnego-bajo-arnego": {
+  "key": "fd4717dbdbd1",
+  "status": "ok",
+  "km": 6.14,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:53.870Z"
+ },
+ "arnego-tramo-clasico": {
+  "key": "2edaeadc7337",
+  "status": "ok",
+  "km": 9.57,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:52.996Z"
  },
  "aude-t4-gorges-de-saint-georges": {
   "key": "aff486993960",
@@ -109,6 +327,46 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:40.302Z"
  },
+ "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey": {
+  "key": "7c407ff25edb",
+  "status": "ok",
+  "km": 15.43,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:38.106Z"
+ },
+ "bergantes-bajada-con-carlos": {
+  "key": "cc3178998c55",
+  "status": "ok",
+  "km": 39.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:01.698Z"
+ },
+ "bergantes-bajada-con-david": {
+  "key": "cc3178998c55",
+  "status": "ok",
+  "km": 39.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:00.834Z"
+ },
+ "bergantes-bajada-con-luis": {
+  "key": "cc3178998c55",
+  "status": "ok",
+  "km": 39.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:59.947Z"
+ },
+ "bergantes-forcall-frontera-castello-teruel": {
+  "key": "cc3178998c55",
+  "status": "ok",
+  "km": 39.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:51.242Z"
+ },
  "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges": {
   "key": "80dbfcadac25",
   "status": "ok",
@@ -149,19 +407,45 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:51.051Z"
  },
- "cabriel-aldea-de-los-carceles-al-parking-del-tete": {
-  "key": "5c25798b59a0",
+ "cabrera-llamas-de-cabrera-pombriego": {
+  "key": "672e3ba17e73",
   "status": "ok",
-  "km": 29.11,
+  "km": 8.53,
   "matched": true,
-  "at": "2026-12-17T07:22:29.517Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:44.248Z"
+ },
+ "cabriel-aldea-de-los-carceles-al-parking-del-tete": {
+  "key": "072764c9141f",
+  "status": "ok",
+  "km": 29.16,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:43.371Z"
+ },
+ "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
+  "key": "7bf6679a68f3",
+  "status": "ok",
+  "km": 25.72,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:31:03.515Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
-  "key": "ad2a1b265049",
+  "key": "7bf6679a68f3",
   "status": "ok",
-  "km": 9.03,
+  "km": 25.72,
   "matched": true,
-  "at": "2026-12-17T07:21:53.051Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:42.492Z"
+ },
+ "cabriel-t2-y-t3-del-embalse-de-contreras-a-aldea-de-los-carceles": {
+  "key": "7bf6679a68f3",
+  "status": "ok",
+  "km": 25.72,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:59.073Z"
  },
  "cemit-canyon-cijevna": {
   "key": "e2ef64a0c761",
@@ -170,6 +454,38 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:51:43.578Z"
+ },
+ "cetina-t1-tramo-superior-antes-de-la-presa": {
+  "key": "68c980850fd0",
+  "status": "ok",
+  "km": 10.52,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:57.342Z"
+ },
+ "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis": {
+  "key": "926209dde70f",
+  "status": "ok",
+  "km": 19.42,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:58.204Z"
+ },
+ "cinca-congost-entremon": {
+  "key": "6299c9ab1699",
+  "status": "ok",
+  "km": 4.4,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:37.217Z"
+ },
+ "cinca-descenso-del-cinca": {
+  "key": "a8b4b60b9ab4",
+  "status": "ok",
+  "km": 18.53,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:36.348Z"
  },
  "cinca-fraga-aiguabarreig": {
   "key": "04bb8d9ab1c0",
@@ -1020,7 +1336,7 @@
   "status": "fail",
   "error": "GPX sin puntos",
   "tries": 3,
-  "at": "2026-12-17T07:18:14.212Z"
+  "at": "2026-12-17T07:31:02.653Z"
  },
  "severaisse-clasico-le-bourg-a-puente-antes-presa": {
   "key": "2ac1b7da93bf",
@@ -1200,7 +1516,7 @@
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
   "tries": 3,
-  "at": "2026-12-17T07:18:15.662Z"
+  "at": "2026-12-17T07:31:05.100Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -1231,7 +1547,7 @@
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
   "tries": 3,
-  "at": "2026-12-17T07:18:14.960Z"
+  "at": "2026-12-17T07:31:04.446Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",

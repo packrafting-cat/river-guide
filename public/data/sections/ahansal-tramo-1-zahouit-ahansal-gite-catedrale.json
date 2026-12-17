@@ -82,8 +82,12 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-entrada-gorges-ahansal-tramo-0-hasta-la-catedral-178622432",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
     "photos": "https://photos.app.goo.gl/j2517STjxyioCpgZ7",
-    "photos2": "https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7"
+    "photos2": "https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178622432.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 13.11,
+    "matched": true
+  },
   "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
 }

@@ -141,8 +141,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-las-fuentes-del-rio-aqueronte-grecia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-modo-turista-acheron-springs-178585643",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Acheron",
-    "photos": "https://photos.app.goo.gl/snjQccWc62fuKygN8"
+    "photos": "https://photos.app.goo.gl/snjQccWc62fuKygN8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.77,
+    "matched": true
+  },
   "page": "/rios/acheront/aqueronte-springs/"
 }

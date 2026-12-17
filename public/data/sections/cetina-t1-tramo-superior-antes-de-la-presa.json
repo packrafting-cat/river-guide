@@ -58,8 +58,12 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-cetina-croacia",
     "wikiloc": "https://loc.wiki/t/237304457?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WUB1PElq7BWWZ9bBJ-TIve8dqEmcVsE",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 10.52,
+    "matched": true
+  },
   "page": "/rios/cetina/t1-tramo-superior-antes-de-la-presa/"
 }

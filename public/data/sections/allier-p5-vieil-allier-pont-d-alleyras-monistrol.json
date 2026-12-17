@@ -58,8 +58,12 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p5-vieil-allier-pont-dalleyras-monistrol-mapa-de-referencia-299648358",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
     "rivermap": "https://rivermap.org/map/?inf=5200",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648358.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 12.51,
+    "matched": true
+  },
   "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
 }

@@ -60,8 +60,12 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
     "rivermap": "https://rivermap.org/map/?inf=1560#mKq---XFdbRrpLCehyGF19XUASe",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1330",
-    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak"
+    "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 14.37,
+    "matched": true
+  },
   "page": "/rios/ara/broto-fiscal/"
 }

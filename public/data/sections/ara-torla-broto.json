@@ -78,8 +78,12 @@
     "kayakingSpain": "https://www.kayakingspain.com/info/guia-de-kayak",
     "video": "https://youtu.be/NULggPMvffI?si=6wJE12UR7gUjUq7G",
     "photos": "https://photos.app.goo.gl/oBzNuACjHPohxEBXA",
-    "photos2": "https://photos.app.goo.gl/KfgtcUEQTj1Eu6s38"
+    "photos2": "https://photos.app.goo.gl/KfgtcUEQTj1Eu6s38",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180796218.gpx"
   },
-  "track": null,
+  "track": {
+    "km": 4.64,
+    "matched": true
+  },
   "page": "/rios/ara/torla-broto/"
 }
