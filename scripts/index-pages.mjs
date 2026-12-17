@@ -237,7 +237,7 @@ const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.re
 
 function expeditionsPage(list, t, site) {
   const done = list.filter((e) => e.status === 'hecha');
-  const countries = new Set(done.flatMap((e) => e.countries));
+  const countries = new Set(done.flatMap((e) => e.countries.flatMap((c) => c.split('-'))));
   const km = done.reduce((t2, e) => t2 + (e.km || 0), 0);
   const card = (e) => `<article class="exp-card" id="${esc(e.id)}">
       ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="exp-img exp-noimg"></div>`}
@@ -267,7 +267,7 @@ function expeditionsPage(list, t, site) {
   </section>
   <main class="wrap idx exp">
     <nav class="az az-wide" aria-label="Apartados">${list.some((e) => e.status === 'futura') ? '<a href="#proximas">Próximas</a>' : ''}${years.map((y) => `<a href="#y-${y}">${y}</a>`).join('')}${list.some((e) => e.status === 'explorada') ? '<a href="#exploradas">Exploradas</a>' : ''}${list.some((e) => e.status === 'deseo') ? '<a href="#deseos">Lista de deseos</a>' : ''}</nav>
-    ${section('proximas', 'Próximas expediciones', list.filter((e) => e.status === 'futura'))}
+    ${section('proximas', 'Próximas expediciones', list.filter((e) => e.status === 'futura').sort((a, b) => (a.start || '9').localeCompare(b.start || '9')))}
     ${years.map((y) => section(`y-${y}`, `Realizadas en ${y}`, done.filter((e) => (e.start || '').startsWith(y)))).join('\n')}
     ${section('exploradas', 'Exploradas, pendientes de remar', list.filter((e) => e.status === 'explorada'), 'Ríos que hemos visitado o explorado sin llegar a bajarlos.')}
     ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
