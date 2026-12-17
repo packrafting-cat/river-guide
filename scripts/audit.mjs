@@ -86,7 +86,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   for (const s of sections) {
     if (s.verified) counts.verified++;
     if (s.slalom) counts.slalom++;
-    const base = { gpxFrom: s.gpxId ? 'drive' : /\/api\/gpx\//.test(s.links?.gpx || '') ? 'wikiloc' : null, id: s.id, r: s.river, s: s.section, page: s.page || null, row: s.source?.row || null, w: s.wikilocId || null, v: s.verified ? 1 : 0, start: s.start, end: s.end || null };
+    const base = { split: s.split || null, gpxFrom: s.gpxId ? 'drive' : /\/api\/gpx\//.test(s.links?.gpx || '') ? 'wikiloc' : null, id: s.id, r: s.river, s: s.section, page: s.page || null, row: s.source?.row || null, w: s.wikilocId || null, v: s.verified ? 1 : 0, start: s.start, end: s.end || null };
     const tf = path.join(dataDir, 'tracks', `${s.id}.json`);
     if (!s.track || !existsSync(tf)) {
       counts.missing++;

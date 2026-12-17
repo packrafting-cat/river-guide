@@ -40,7 +40,24 @@ const fmtH = (h) => String(h).replace('.', ',');
  * @param {{km?:number, kind?:string, flatwater?:boolean, gmax?:number|null, gmin?:number|null}} s
  * @param {number|null} gradient  pendiente media en m/km (o null)
  */
-export function estimateDuration(s, gradient = null) {
+const LAND_SPEED = { walk: 4, bike: 12, scooter: 10 };
+export const LAND_MODE = { walk: ['🥾', 'a pie'], bike: ['🚲', 'en bici'], scooter: ['🛴', 'en patinete'], car: ['🚗', 'en coche'], train: ['🚆', 'en tren'], bus: ['🚌', 'en autobús'] };
+
+/**
+ * Distancia repartida entre el río y la parte en tierra (rutas circulares y aproximaciones, 93).
+ * fmt: función que formatea los km (unidades del usuario en el navegador).
+ */
+export function splitHtml(sp, fmt = (k) => `${String(k).replace('.', ',')} km`) {
+  if (!sp) return '';
+  const [icon, how] = LAND_MODE[sp.mode] || LAND_MODE.walk;
+  const land = Math.round((sp.before + sp.after) * 10) / 10;
+  const km = (k) => `${String(k).replace('.', ',')} km`;
+  const parts = [sp.before >= 0.3 && `aproximación ${km(sp.before)}`, sp.after >= 0.3 && `vuelta ${km(sp.after)}`].filter(Boolean).join(' · ');
+  const tip = `Calculado con el GPX: ${sp.src === 'hoja' ? 'el río va del embarque al desembarque de la ficha' : 'la parte de río se detecta por el perfil (punto más bajo o subida inicial)'}; el resto es ${how} (${parts}). El modo sale del transporte del tramo.`;
+  return `<span class="split" title="${esc(tip)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">· ${icon} ${fmt(land)} ${how}</span></span>`;
+}
+
+export function estimateDuration(s, gradient = null, split = null) {
   const km = Number(s.km);
   if (!Number.isFinite(km) || km <= 0) return null;
   const g = s.gmax ?? s.gmin ?? null;
@@ -59,7 +76,10 @@ export function estimateDuration(s, gradient = null) {
     const factor = g == null || g <= 2 ? 1 : g === 3 ? 0.8 : g === 4 ? 0.6 : 0.45;
     speed = (3 + current) * factor;
   }
-  const h = km / speed;
+  // Solo suma tiempo la parte a pie, en bici o en patinete (la lanzadera en coche, tren o bus no es tiempo de ruta).
+  const land = split && LAND_SPEED[split.mode] ? split.before + split.after : 0;
+  const h = km / speed + (land ? land / LAND_SPEED[split.mode] : 0);
+  if (land) basis += ` y ${String(Math.round(land * 10) / 10).replace('.', ',')} km ${(LAND_MODE[split.mode] || LAND_MODE.walk)[1]}`;
   const min = half(h * 0.85), max = Math.max(half(h * 1.2), min + 0.5);
   return { min, max, text: `${fmtH(min)}–${fmtH(max)} h${max > 9 ? ' (varias jornadas)' : ''}`, basis };
 }

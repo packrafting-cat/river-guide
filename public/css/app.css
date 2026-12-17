@@ -383,3 +383,4 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .src-chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--bg, #f3f5f6); color: var(--muted); }
 .src-chip.flow { background: #e2f1fb; color: #1d6fa5; }
 .src-foot { margin-top: auto !important; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
+.split-land { color: #5b6b76; white-space: nowrap; } .split { cursor: help; }
