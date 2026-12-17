@@ -1,6 +1,7 @@
 // Comunidad: favoritos (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';
+import { getSettings } from './settings.js?v=1';
 
 const API = '/api/community';
 export const SUPPORT = {
@@ -117,7 +118,7 @@ function correctionDialog(d) {
     const msg = f.querySelector('.cm-msg');
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, web: f.web.value }) }).catch(() => null);
+    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, cid: cid(), web: f.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
@@ -144,6 +145,7 @@ function bindForm(block, d) {
   let stars = mine?.stars || 0;
   const paint = () => f.querySelectorAll('[data-star]').forEach((b) => { const on = Number(b.dataset.star) <= stars; b.textContent = on ? '★' : '☆'; b.setAttribute('aria-checked', String(Number(b.dataset.star) === stars)); });
   if (mine) { f.text.value = mine.text || ''; f.name.value = mine.name || ''; f.querySelector('.cm-label').textContent = 'Tu valoración (puedes cambiarla):'; }
+  else if (getSettings().alias) f.name.value = getSettings().alias;
   paint();
   f.querySelectorAll('[data-star]').forEach((b) => b.addEventListener('click', () => { stars = Number(b.dataset.star); paint(); }));
   f.addEventListener('submit', async (e) => {
@@ -213,6 +215,7 @@ export function bindCommunity(root, d) {
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }
+  // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
   if (block) { bindForm(block, d); loadBlock(block, d); }
 }

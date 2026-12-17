@@ -2,21 +2,26 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=3';
+import { getSettings, fmtDist } from './settings.js?v=1';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
+const SET = getSettings();
+// Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
+const urlHasFilters = ['q', 'pais', 'region', 'g', 'tipo', 'val', 'blog', 'todos', 'exp'].some((k) => params.has(k));
+const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
 const state = {
   q: params.get('q') || '',
   country: params.get('pais') || '',
   region: params.get('region') || '',
-  grades: new Set((params.get('g') || '').split(',').filter(Boolean).map(Number)),
+  grades: new Set((params.get('g') || (urlHasFilters ? '' : gradeDefaults)).split(',').filter(Boolean).map(Number)),
   kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
   rating: Number(params.get('val') || 0),
   blog: params.get('blog') === '1',
-  all: params.get('todos') === '1',
+  all: params.get('todos') === '1' || (!urlHasFilters && SET.showUnverified),
   selected: params.get('t') || '',
   exp: params.get('exp') || '',
 };
@@ -50,7 +55,7 @@ const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Wo
   maxZoom: 19, attribution: 'Imágenes &copy; Esri',
 });
 
-const map = L.map('map', { zoomControl: false, layers: [topo], worldCopyJump: true })
+const map = L.map('map', { zoomControl: false, layers: [({ topo, osm, sat })[SET.base] || topo], worldCopyJump: true })
   .setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
@@ -72,7 +77,7 @@ map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#ff
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
   maxClusterRadius: 45,
-  disableClusteringAtZoom: 11,
+  disableClusteringAtZoom: SET.cluster ? 11 : 1,
   iconCreateFunction: (c) => {
     const n = c.getChildCount();
     const size = n < 10 ? 32 : n < 50 ? 38 : 46;
@@ -88,7 +93,7 @@ const trackLines = new Map();
 function trackLine(s, t) {
   const line = L.polyline(t.c, { color: colorFor(s), weight: 4, opacity: s.ok ? 0.9 : 0.55, dashArray: t.g ? null : '7 6' });
   line.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)'}</small>`, { sticky: true });
-  line.on('click', () => select(s.id, { fly: false }));
+  line.on('click', () => openTramo(s.id));
   return line;
 }
 function renderTracks(list) {
@@ -101,7 +106,7 @@ function renderTracks(list) {
     tracksLayer.addLayer(trackLines.get(s.id));
   }
 }
-const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || ''; } catch { return params.get('capa') || ''; } })();
+const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : ['puntos']);
 function saveLayers() {
   try { localStorage.setItem('rg-capa', [...layersOn].join(',')); } catch { /* sin almacenamiento */ }
@@ -124,13 +129,22 @@ const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
 let all = [];
 
+/** Pulsar un tramo: panel lateral o ficha completa, según los ajustes. */
+async function openTramo(id) {
+  if (SET.click === 'page') {
+    const d = await loadSection(id).catch(() => null);
+    if (d?.page) { location.href = d.page; return; }
+  }
+  select(id, { fly: false });
+}
+
 function markerFor(s) {
   const m = L.circleMarker(s.p, {
     radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55,
     dashArray: s.ok ? null : '2 3',
   });
   m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -6] });
-  m.on('click', () => select(s.id, { fly: false }));
+  m.on('click', () => openTramo(s.id));
   return m;
 }
 
@@ -336,13 +350,13 @@ function shareHtml(d) {
 function detailHtml(d) {
   const facts = [
     d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>`],
-    d.km && ['Distancia', `${String(d.km).replace('.', ',')} km`],
+    d.km && ['Distancia', fmtDist(d.km)],
     d.duration && ['Duración', esc(d.duration)],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
-    d.track && [d.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${String(d.track.km.toFixed(1)).replace('.', ',')} km`],
+    d.track && [d.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', fmtDist(d.track.km)],
     d.basin && ['Cuenca', esc(d.basin)],
   ].filter(Boolean);
   const f = d.flow;
@@ -369,7 +383,7 @@ function detailHtml(d) {
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
-      ${d.page || d.gallery?.length ? `<p class="to-page-row">${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
+      ${d.page || d.gallery?.length ? `<p class="to-page-row">${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${communityBar(d)}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -382,8 +396,8 @@ function detailHtml(d) {
       ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
       ${flow}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
-      ${communityBlock(d)}
-      ${supportBlock()}
+      ${SET.hide.comunidad ? '' : communityBlock(d)}
+      ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}
@@ -478,6 +492,19 @@ function closeDetail() {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) closeDetail(); });
 
 // ------------------------------------------------------------------ init
+/** Vista inicial según los ajustes (si el enlace no pide un tramo, filtros o una expedición). */
+function initialView() {
+  if (state.selected || urlHasFilters || params.has('t')) return;
+  if (SET.view === 'last') {
+    try { const v = JSON.parse(localStorage.getItem('rg-view')); if (v?.c) map.setView([v.c.lat, v.c.lng], v.z); } catch { /* nada */ }
+  } else if (SET.view === 'location') {
+    map.locate({ setView: true, maxZoom: 9 });
+  } else if (SET.view === 'place' && SET.place.pais) {
+    const pts = all.filter((x) => x.c === SET.place.pais && (!SET.place.region || x.rg === SET.place.region)).map((x) => x.p);
+    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 11 });
+  }
+}
+
 (async function init() {
   try {
     all = await loadIndex();
@@ -510,6 +537,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#det
   bindFilters();
   bindSearch();
   render();
+  initialView();
+  map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
   if (state.selected) {
     const s = all.find((x) => x.id === state.selected);
     if (s && !s.ok) { state.all = true; $('#f-all').checked = true; render(); }

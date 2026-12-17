@@ -41,6 +41,8 @@ a { color: var(--accent-ink); }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
 
 /* ---------- avisos ---------- */
+.nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.nav-me:hover { background: rgba(255,255,255,.1); color: #fff !important; }
 .nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #2b2200 !important; background: #ffdd00; border: 1px solid #e6c500; border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
 .nav-coffee:hover { background: #ffe633; }
 .nav-bell { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-left: 4px; }
@@ -311,3 +313,46 @@ body.detail-open .leaflet-right { right: 412px; }
 .exp-secs summary { cursor: pointer; font-weight: 600; color: var(--accent-ink); }
 .exp-secs .sections { margin-top: 8px; }
 .exp-banner { position: fixed; z-index: 1100; top: calc(var(--top) + 10px); left: 50%; transform: translateX(-50%); background: #fff; border-radius: 999px; box-shadow: var(--shadow); padding: 6px 14px; font-size: 14px; display: flex; gap: 10px; align-items: center; max-width: 94vw; }
+
+/* ---------- ajustes y Mi River Guide ---------- */
+.aj-card { background: #fff; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 14px 18px; margin: 14px 0; }
+.aj-card h2 { margin: 0 0 6px; font-size: 18px; }
+.aj-card h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.aj-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.aj-col { flex-direction: column; align-items: flex-start; }
+.aj-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.aj-opt small { color: var(--muted); }
+.aj-card select, .aj-card input[type=text], .aj-card input:not([type]) { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.aj-saved { position: fixed; right: 16px; bottom: 16px; background: var(--accent-ink); color: #fff; padding: 6px 12px; border-radius: 999px; z-index: 50; }
+.aj-follows { margin: 4px 0; padding-left: 18px; }
+.aj-msg { color: var(--accent-ink); min-height: 1em; }
+.btn.danger { background: #fbe3e0; border-color: #e5a69e; color: #8e2318; }
+.mi-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.mi-stats a { background: #fff; border-radius: 10px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); color: var(--muted); text-decoration: none; font-size: 13px; }
+.mi-stats b { display: block; font-size: 22px; color: var(--ink); }
+.mi-sec h2 { font-size: 19px; margin: 24px 0 8px; }
+.mi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.mi-item { display: flex; gap: 10px; background: #fff; border-radius: 8px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.mi-th { width: 76px; height: 57px; border-radius: 6px; object-fit: cover; flex: none; background: var(--bg); display: block; }
+.mi-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mi-body a { color: var(--ink); text-decoration: none; } .mi-body a:hover { text-decoration: underline; }
+.mi-body small { color: var(--muted); }
+.mi-body .btn-link { align-self: flex-start; font-size: 13px; }
+.mi-text { margin: 2px 0; font-size: 14px; }
+.mi-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #e3ebef; }
+.mi-tag.ok { background: #d6f0e0; } .mi-tag.pend { background: #fff1cc; } .mi-tag.rej { background: #f6dcd8; }
+.mi-note { margin-top: 26px; }
+.mi-rate .stars { color: #e7a400; }
+
+/* ---------- tema oscuro ---------- */
+[data-theme=dark] { --ink: #e3edf2; --muted: #9db0bb; --line: #2c3f4a; --bg: #0f1c24; --accent-ink: #6fd3cc; color-scheme: dark; }
+[data-theme=dark] body, [data-theme=dark] .page-guide { background: var(--bg); color: var(--ink); }
+[data-theme=dark] .aj-card, [data-theme=dark] .mi-item, [data-theme=dark] .mi-stats a, [data-theme=dark] .sections li a, [data-theme=dark] .sections li.vote-li,
+[data-theme=dark] .exp-card, [data-theme=dark] .detail, [data-theme=dark] #detail, [data-theme=dark] .tr-block, [data-theme=dark] .country, [data-theme=dark] details.river,
+[data-theme=dark] .cm-btn, [data-theme=dark] .cm-dialog, [data-theme=dark] .filters, [data-theme=dark] .drawer, [data-theme=dark] .search-box, [data-theme=dark] .results,
+[data-theme=dark] .cal-item, [data-theme=dark] .idx-tools, [data-theme=dark] .sect, [data-theme=dark] .block { background-color: #172a35; color: var(--ink); border-color: var(--line); }
+[data-theme=dark] input, [data-theme=dark] select, [data-theme=dark] textarea { background: #0f1c24; color: var(--ink); border-color: var(--line); }
+[data-theme=dark] .btn { background: #20394a; color: var(--ink); border-color: #2f4d61; }
+[data-theme=dark] .btn.primary { background: var(--accent); color: #04201e; }
+[data-theme=dark] .cm-support { background: linear-gradient(135deg, #12313a, #2a2416); }
+[data-theme=dark] .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }

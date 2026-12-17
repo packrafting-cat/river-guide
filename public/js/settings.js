@@ -1,0 +1,88 @@
+// Ajustes de cada usuario (se guardan en este navegador). Los usan el mapa, las fichas y /ajustes/.
+const KEY = 'rg-settings';
+
+export const DEFAULTS = {
+  base: 'topo', // topo | osm | sat
+  layers: ['puntos'], // puntos, trazados
+  view: 'default', // default | last | location | place
+  place: { pais: '', region: '' },
+  maxGrade: 0, // 0 = sin límite; 4 = ocultar V o más; 3 = ocultar IV o más
+  onlyAT: false,
+  showUnverified: false,
+  cluster: true,
+  click: 'panel', // panel | page
+  hide: { meteo: false, perfil: false, galeria: false, comunidad: false, apoyo: false },
+  units: { dist: 'km', temp: 'c', flow: 'm3' },
+  theme: 'light', // light | dark | auto
+  alias: '',
+};
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+function merge(base, extra) {
+  const out = clone(base);
+  for (const [k, v] of Object.entries(extra || {})) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) out[k] = { ...base[k], ...v };
+    else if (k in base) out[k] = v;
+  }
+  return out;
+}
+
+export function getSettings() {
+  try { return merge(DEFAULTS, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return clone(DEFAULTS); }
+}
+export function setSettings(patch) {
+  const s = merge(getSettings(), patch);
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* sin almacenamiento */ }
+  applyTheme(s.theme);
+  document.dispatchEvent(new CustomEvent('rg:settings', { detail: s }));
+  return s;
+}
+
+export function applyTheme(theme = getSettings().theme) {
+  const t = theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+  document.documentElement.dataset.theme = t;
+}
+
+// --------------------------------------------------------------- unidades
+const nf = (n, d) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
+export function fmtDist(km, d = 1) {
+  if (km == null || km === '') return '';
+  const u = getSettings().units.dist;
+  return u === 'mi' ? `${nf(km * 0.621371, d)} mi` : `${nf(km, d)} km`;
+}
+export function fmtTemp(c) {
+  if (c == null) return '';
+  return getSettings().units.temp === 'f' ? `${Math.round(c * 9 / 5 + 32)} °F` : `${Math.round(c)} °C`;
+}
+export const tempUnit = () => (getSettings().units.temp === 'f' ? '°F' : '°C');
+export const toTemp = (c) => (getSettings().units.temp === 'f' ? c * 9 / 5 + 32 : c);
+/** Convierte un caudal en m³/s a la unidad elegida (cfs si se pidió). */
+export function fmtFlow(m3) {
+  const n = Number(String(m3).replace(',', '.'));
+  if (!Number.isFinite(n)) return String(m3);
+  return getSettings().units.flow === 'cfs' ? `${nf(n * 35.3147, 0)} cfs` : `${nf(n, n < 10 ? 1 : 0)} m³/s`;
+}
+
+// ------------------------------------------------- exportar / importar
+const PRIVATE = ['rg-fotos-v2']; // clave de administración: nunca se exporta
+export function exportData() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('rg-') && !PRIVATE.includes(k)) data[k] = localStorage.getItem(k);
+  }
+  return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, data }))));
+}
+export function importData(code) {
+  const obj = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  if (!obj || obj.v !== 1 || typeof obj.data !== 'object') throw new Error('código no válido');
+  let n = 0;
+  for (const [k, v] of Object.entries(obj.data)) if (k.startsWith('rg-') && !PRIVATE.includes(k) && typeof v === 'string') { localStorage.setItem(k, v); n++; }
+  return n;
+}
+export function clearData() {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('rg-') && !PRIVATE.includes(k)) keys.push(k); }
+  keys.forEach((k) => localStorage.removeItem(k));
+  return keys.length;
+}

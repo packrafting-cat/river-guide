@@ -247,7 +247,7 @@ function expeditionsPage(list, t, site) {
         ${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${e.status === 'hecha' && e.descents ? `<p class="exp-stats"><span><b>${e.days}</b> días</span><span><b>${e.descents}</b> descensos</span><span><b>${e.km}</b> km</span><span><b>${e.sections.length}</b> tramos</span>${e.posts ? `<span><b>${e.posts}</b> artículos</span>` : ''}</p>` : ''}
         ${e.rivers.length && !e.sections.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
-        <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">Crónica en el blog</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
+        <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
         ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<img class="th" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
       </div>
     </article>`;
@@ -276,6 +276,20 @@ function expeditionsPage(list, t, site) {
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '');
 }
 
+function shellPage(t, site, { path: p, title, desc, h1, lead, body, script }) {
+  return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
+    .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>${esc(h1)}</h1>
+      <p class="lead">${lead}</p>
+    </div>
+  </section>
+  <main class="wrap idx">${body}</main>
+
+  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, `<script type="module" src="${script}"></script>`);
+}
+
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
@@ -294,6 +308,18 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), riversPage(rivers, list.length, tr, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), sectionsPage(list, rivers, ts, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), calendarPage(await template(publicDir, 'calendario'), site))) n++;
+  const tAj = await template(publicDir, 'ajustes');
+  if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), shellPage(tAj, site, {
+    path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
+    h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales. <a href="/mi/">Ver Mi River Guide →</a>',
+    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=1',
+  }))) n++;
+  const tMi = await template(publicDir, 'mi');
+  if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), shellPage(tMi, site, {
+    path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
+    h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador. <a href="/ajustes/">Ajustes →</a>',
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=1',
+  }))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), expeditionsPage(exps, await template(publicDir, 'expediciones'), site))) n++;

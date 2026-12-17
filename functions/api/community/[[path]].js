@@ -7,7 +7,8 @@
  *   GET  /api/community/tramo/<id>         → { n, avg, comments: [{ stars, text, name, date }], votes }
  *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
  *   POST /api/community/vote               → { sid, cid, on }
- *   POST /api/community/correction         → { sid, text, email?, web? }
+ *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
+ *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
  * Administración (Authorization: Bearer ADMIN_TOKEN):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
@@ -37,6 +38,7 @@ async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS votes (sid TEXT, cid TEXT, created TEXT, ip TEXT, PRIMARY KEY (sid, cid))'),
     db.prepare('CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, text TEXT, email TEXT, status TEXT, created TEXT, ip TEXT)'),
   ]);
+  try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   ready = true;
 }
 
@@ -143,9 +145,21 @@ async function correction(request, env, db) {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'El email no parece válido.' }, 400);
   const ip = await ipHash(request);
   if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
-  await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip) VALUES (?, ?, ?, 'open', ?, ?)").bind(b.sid, text, email, now(), ip).run();
+  const cid = /^[\w-]{16,64}$/.test(String(b.cid || '')) ? await sha(`rg-cid:${b.cid}`) : null;
+  await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip, cid) VALUES (?, ?, ?, 'open', ?, ?, ?)").bind(b.sid, text, email, now(), ip, cid).run();
   await notifyAdmins(db, { title: `Corrección propuesta · ${s.r} · ${s.s}`, body: text.slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
   return json({ ok: true });
+}
+
+/** Aportaciones de este navegador (identificado por su cid). */
+async function mine(request, db) {
+  const cid = new URL(request.url).searchParams.get('cid') || '';
+  if (!/^[\w-]{16,64}$/.test(cid)) return json({ error: 'identificador no válido' }, 400);
+  const hc = await sha(`rg-cid:${cid}`);
+  const r = await db.prepare('SELECT sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
+  const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
+  const c = await db.prepare('SELECT sid, text, status, created AS date FROM corrections WHERE cid = ? ORDER BY id DESC').bind(hc).all();
+  return json({ ratings: r.results, votes: v.results, corrections: c.results });
 }
 
 // ------------------------------------------------------------ administración
@@ -192,6 +206,7 @@ export async function onRequest({ request, env, params }) {
     }
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
+    if (m === 'GET' && route === 'mine') return mine(request, db);
     if (m === 'POST' && route === 'rate') return rate(request, env, db);
     if (m === 'POST' && route === 'vote') return vote(request, env, db);
     if (m === 'POST' && route === 'correction') return correction(request, env, db);

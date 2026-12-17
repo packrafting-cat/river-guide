@@ -111,7 +111,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   ].filter(Boolean);
   const facts = [
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
-    s.km && ['Distancia', `${fmtKm(s.km)} km`],
+    s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
     s.duration && ['Duración', esc(s.duration)],
     ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
@@ -256,7 +256,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=3"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=4"></script>');
 }
 
 function riverPage(name, list, t, site) {

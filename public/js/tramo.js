@@ -2,7 +2,8 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=3';
+import { getSettings, toTemp, fmtDist } from './settings.js?v=1';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 const $ = (q) => document.querySelector(q);
@@ -186,9 +187,9 @@ async function weather() {
       const [, icon, label] = wmo(d.weather_code[i]);
       const day = new Date(`${t}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
       return `<li title="${esc(label)}"><b>${esc(i === 0 ? 'Hoy' : day)}</b><span class="wi" aria-hidden="true">${icon}</span><span class="wl">${esc(label)}</span>
-        <span class="tt">${fmt(d.temperature_2m_max[i])}° <small>${fmt(d.temperature_2m_min[i])}°</small></span>
+        <span class="tt">${fmt(toTemp(d.temperature_2m_max[i]))}° <small>${fmt(toTemp(d.temperature_2m_min[i]))}°</small></span>
         <span class="pp">💧 ${fmt(d.precipitation_sum[i], 1)} mm${d.precipitation_probability_max?.[i] != null ? ` · ${d.precipitation_probability_max[i]}%` : ''}</span>
-        <span class="ww">💨 ${fmt(d.wind_speed_10m_max[i])} km/h</span></li>`;
+        <span class="ww">💨 ${getSettings().units.dist === 'mi' ? `${fmt(d.wind_speed_10m_max[i] * 0.621371)} mph` : `${fmt(d.wind_speed_10m_max[i])} km/h`}</span></li>`;
     }).join('')}</ol>`;
   } catch {
     box.innerHTML = '<p class="note">No se ha podido cargar la previsión ahora mismo.</p>';
@@ -225,6 +226,16 @@ profile();
 weather();
 
 document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
+
+// Ajustes del usuario: bloques ocultos y unidades de distancia en los datos del tramo.
+{
+  const SET = getSettings();
+  const hide = { meteo: '#meteo', perfil: '#perfil', galeria: '#galeria' };
+  for (const [k, sel] of Object.entries(hide)) if (SET.hide[k]) { document.querySelector(sel)?.remove(); document.querySelector(`.tr-jump a[href="${sel}"]`)?.remove(); }
+  if (SET.hide.comunidad) { document.getElementById('cm-slot')?.remove(); document.querySelector('.tr-jump a[href="#comunidad"]')?.remove(); }
+  if (SET.hide.apoyo) document.getElementById('cm-support-slot')?.remove();
+  if (SET.units.dist === 'mi') document.querySelectorAll('[data-km]').forEach((el) => { el.textContent = fmtDist(Number(el.dataset.km)); });
+}
 
 // Comunidad: favoritos, seguir, corrección, votos, valoraciones y apoyo.
 {

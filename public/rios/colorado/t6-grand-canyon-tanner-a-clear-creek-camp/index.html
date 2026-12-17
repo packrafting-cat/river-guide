@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Colorado · T6 Grand Canyon Tanner a Clear Creek Camp · The River Guide</title>
   <meta name="description" content="Grado IV · 25,1 km · Coconino County, Arizona, Estados Unidos">
@@ -26,7 +27,7 @@
   <meta name="twitter:title" content="Colorado · T6 Grand Canyon Tanner a Clear Creek Camp · The River Guide">
   <meta name="twitter:description" content="Grado IV · 25,1 km · Coconino County, Arizona, Estados Unidos">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPvnKJkWbhPblfATij_MzSLE8yIau9O0HgB-8XVIlu8Xvwj-XpqYtx_WdLihkqoquelQLn15jrBtsSag2P466EdKaVoZWrMcljP4qoqD38nkj2CX8wc">
-  <link rel="stylesheet" href="/css/app.css?v=10">
+  <link rel="stylesheet" href="/css/app.css?v=11">
   <link rel="stylesheet" href="/css/guia.css?v=2">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css">
@@ -47,6 +48,7 @@
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+      <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
       <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
       <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
@@ -77,7 +79,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd>25,1 km</dd></div><div><dt>Track GPS</dt><dd>25 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd>Colorado</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>19 de enero de 2026</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="25.1">25,1 km</span></dd></div><div><dt>Track GPS</dt><dd>25 km</dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd>Colorado</dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>19 de enero de 2026</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -128,6 +130,7 @@
             <div class="links">
               <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa" target="_blank" rel="noopener">Descargar GPX del descenso</a>
               
+              
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               <a class="btn" href="https://loc.wiki/t/242803769?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
             </div>
@@ -172,7 +175,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=3"></script>
+  <script type="module" src="/js/tramo.js?v=4"></script>
   <script type="module" src="/js/push.js?v=3"></script>
 </body>
 </html>
