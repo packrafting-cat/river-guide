@@ -508,7 +508,7 @@
   "status": "ok",
   "km": 7.96,
   "matched": false,
-  "at": "2026-12-18T12:45:38.185Z"
+  "at": "2026-12-18T13:00:55.003Z"
  },
  "bukovica-upper": {
   "key": "9abdce846c44",
@@ -1213,21 +1213,7 @@
   "status": "ok",
   "km": 0.38,
   "matched": true,
-  "at": "2026-12-18T12:43:01.756Z"
- },
- "durance-t10-pont-de-rochebrune-tallard": {
-  "key": "9f5ad1abc627",
-  "status": "ok",
-  "km": 13.81,
-  "matched": true,
-  "at": "2026-12-18T12:43:43.561Z"
- },
- "durance-t11-la-saulce-monetier-allemont": {
-  "key": "caf0038ba981",
-  "status": "ok",
-  "km": 7.78,
-  "matched": true,
-  "at": "2026-12-18T12:44:09.947Z"
+  "at": "2026-12-18T12:55:52.673Z"
  },
  "durance-t12-monetier-allemont-sisteron": {
   "key": "698548714562",
