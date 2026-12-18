@@ -6,21 +6,22 @@ import { allSections } from './trailcode.mjs';
 
 const BASE = 'https://thetrailcode.com';
 const SKIP = /(^|\.)thetrailcode\.com$|blob\.core\.windows\.net$|(^|\.)packrafting\.cat$|^fonts\.|^cdn|jsdelivr|cloudflare|googleapis\.com$|gstatic\.com$|schema\.org$|w3\.org$/;
-const PER_RIVER = 3, MAX = 700;
+const PER_RIVER = 1, MAX = 320;
 
 export async function auditTcSources(_sections, log = console.log) {
   const all = await allSections(log);
   const byRiver = new Map();
   for (const t of all) (byRiver.get(t.river) || byRiver.set(t.river, []).get(t.river)).push(t);
   const sample = [];
-  for (const list of byRiver.values()) sample.push(...list.slice(0, PER_RIVER));
-  sample.splice(MAX);
+  const rivers = [...byRiver.values()];
+  const step = Math.max(1, rivers.length / MAX);
+  for (let i = 0; i < rivers.length && sample.length < MAX; i += step) sample.push(...rivers[Math.floor(i)].slice(0, PER_RIVER));
   log(`Trail Code · fuentes: ${sample.length} páginas de ${byRiver.size} ríos`);
   const domains = new Map();
   let ok = 0;
   for (const t of sample) {
     let html;
-    try { html = await get(`${BASE}/rios/${t.river}/${t.slug}`, { gap: 900 }); ok++; } catch (e) { log(`  ${t.river}/${t.slug}: ${e.message}`); continue; }
+    try { html = await get(`${BASE}/rios/${t.river}/${t.slug}`, { gap: 500 }); ok++; } catch (e) { log(`  ${t.river}/${t.slug}: ${e.message}`); continue; }
     const seen = new Set();
     for (const m of html.matchAll(/href="(https?:\/\/[^"#]+)"/gi)) {
       let u; try { u = new URL(m[1].replace(/&amp;/g, '&')); } catch { continue; }
