@@ -1,22 +1,203 @@
 {
- "at": "2026-12-18T13:17",
+ "at": "2026-12-18T13:19",
  "seeds": [
-  "Andoni",
-  "Put",
-  "https://www.youtube.com/watch?v=j_61TXXoygM"
+  "https://www.youtube.com/channel/UCy9xZkBqnbbehxMxFhWyzTQ",
+  "https://www.youtube.com/channel/UCpjpGyjUI7mAnSNq-T2l_rg"
  ],
  "channels": {
-  "https://www.youtube.com/@andoniput2349": {
-   "id": null,
-   "name": "Andoni Put",
-   "how": "",
-   "videos": []
+  "https://www.youtube.com/channel/UCpjpGyjUI7mAnSNq-T2l_rg": {
+   "id": "UCpjpGyjUI7mAnSNq-T2l_rg",
+   "name": null,
+   "how": "rss (solo los 15 últimos)",
+   "videos": [
+    {
+     "id": "q4hWJbuCCiA",
+     "title": "PACKRAFTING EXPEDITION NORWAY - SWEDEN 2026",
+     "date": "2026-09-06",
+     "description": "A big shout-out to our amazing sponsors for this expedition: Aoraki Packraft & Food Force!\n\n100 km over 7 days, through stunning scenery and challenging conditions. From strong winds and heavy rain to sketchy river crossings, every day brought a new challenge—and made this adventure truly unforgettable."
+    },
+    {
+     "id": "TnGeLZeiQN4",
+     "title": "SORBA SLIDES - POSTUREO DAY",
+     "date": "2026-09-01",
+     "description": ""
+    },
+    {
+     "id": "yXoo46fBzBc",
+     "title": "GUIL RIVER AIGUILLES - L'ANGE GARDIEN",
+     "date": "2026-07-19",
+     "description": "aoraki_packraft in action"
+    },
+    {
+     "id": "4M8ehb-dlnU",
+     "title": "PACKRAFT NERETVA RIVER MOSTAR - ŽITOMISLIĆI",
+     "date": "2026-06-25",
+     "description": ""
+    },
+    {
+     "id": "Y9x9SrZMPwM",
+     "title": "PACKRAFT MORAČA RIVER LOWER SECTION",
+     "date": "2026-06-22",
+     "description": ""
+    },
+    {
+     "id": "1Xyj_SaJ0zY",
+     "title": "PACKRAFT MORAČA RIVER PLATJA KANJON SECTION ",
+     "date": "2026-06-11",
+     "description": ""
+    },
+    {
+     "id": "mo3kC_oo1g0",
+     "title": "PACKRAFT SERMENZA RIVER BOCCIOLETO - LOWER CANYON",
+     "date": "2026-06-09",
+     "description": ""
+    },
+    {
+     "id": "Q_FpuyjjCuI",
+     "title": "PACKRAFT SESIA RIVER ALPIN SPRINT SECTION",
+     "date": "2026-06-08",
+     "description": ""
+    },
+    {
+     "id": "X2AiytxQmbM",
+     "title": "PACKRAFT KOMARNICA RIVER",
+     "date": "2026-06-07",
+     "description": ""
+    },
+    {
+     "id": "bwWfyvgGjc0",
+     "title": "PACKRAFT CETINA RIVER",
+     "date": "2026-06-06",
+     "description": ""
+    },
+    {
+     "id": "QfxPzKzVN3s",
+     "title": "PACKRAFT SESIA RIVER PIODE - SCOPA",
+     "date": "2026-06-05",
+     "description": ""
+    },
+    {
+     "id": "VRfK9cfPYdI",
+     "title": "PACKRAFT MORAČA RIVER MIDDLE SECTION",
+     "date": "2026-05-31",
+     "description": ""
+    },
+    {
+     "id": "-7dCvI2dg3M",
+     "title": "TARA CANYON PACKRAFT KAPIJA KANJONA - ŠĆEPAN POLJE",
+     "date": "2026-05-29",
+     "description": ""
+    },
+    {
+     "id": "3Zf_ZM7MaRg",
+     "title": "PIVA RIVER PACKRAFT ",
+     "date": "2026-05-27",
+     "description": ""
+    },
+    {
+     "id": "6582i-C5lLg",
+     "title": "PACKRAFT UNA RIVER KOSTELA - PLANDISTE",
+     "date": "2026-05-23",
+     "description": ""
+    }
+   ]
   },
-  "https://www.youtube.com/watch?v=j_61TXXoygM": {
-   "id": null,
-   "name": "ROWILD PACKRAFT ADVENTURES",
-   "how": "",
-   "videos": []
+  "https://www.youtube.com/channel/UCy9xZkBqnbbehxMxFhWyzTQ": {
+   "id": "UCy9xZkBqnbbehxMxFhWyzTQ",
+   "name": null,
+   "how": "rss (solo los 15 últimos)",
+   "videos": [
+    {
+     "id": "AmNF5HrF3z8",
+     "title": "Kayak Middle Pindar",
+     "date": "2026-12-18",
+     "description": "The Pindar river in Uttarakhand, India. From Tharali to Panti, Ali. Class IV. November 2026. Guiding by Amit, Chris, Ester, Fredy, Miguel and Naina. Organized by WET (Whitewater Expedition Travel)."
+    },
+    {
+     "id": "5Y2bbW4wr1k",
+     "title": "Kayak Ganges",
+     "date": "2026-12-10",
+     "description": "Whitewater kayaking on the Mama Ganga river in Uttarakhand, India. From Dev Prayag to Rishikesh. Class II-III (IV). November 2026. Guiding by Amit, Chris, Ester, Fredy, Miguel and Naina. Organized by WET (Whitewater Expedition Travel). Camera & drone by Alvaro Lafuente."
+    },
+    {
+     "id": "D4y7KdYHJxY",
+     "title": "Kayak Alaknanda [ Middle & Lower ]",
+     "date": "2026-12-04",
+     "description": "Kayak on the Alaknanda river in Uttarakhand, India. Middle Alaknanda: From Devali Bagar to Karn Prayag. Class III-IV. Lower Alaknanda: From Bagwan to Dev Prayag. Class II-III (IV-). November 2026. Guiding by Amit, Chris, Ester, Fredy, Miguel and Naina. Organized by WET (Whitewater Expedition Travel). Camera & drone by Alvaro."
+    },
+    {
+     "id": "JI9w8aU-Mn0",
+     "title": "Kayak Bhagirathi",
+     "date": "2026-12-04",
+     "description": "Kayak on the Bhagirathi river in Uttarakhand, India. From Koteshwar Dam to Dev Prayag. Class III-IV. November 2026. Guiding by Amit, Chris, Ester, Fredy, Miguel and Naina. Organized by WET (Whitewater Expedition Travel). Camera & drone by Alvaro."
+    },
+    {
+     "id": "YmbJM6qj1EI",
+     "title": "Kayak Moyen Tarn",
+     "date": "2026-11-06",
+     "description": "The middle Tarn in Cevennes, France. Class III-IV. Water level: Cocurès - 225 cm. From Barrage de la Vernède to Le Pont du Tarn. At this water level it's better to start from the bridge de la Vernède (put-in rivermap), because the first 2 kilomters are too bumpy."
+    },
+    {
+     "id": "vgTZZ4sMCTY",
+     "title": "MTB Willingen - Winterberg - Green Hill",
+     "date": "2026-10-27",
+     "description": "Downhill in bikeparks Willingen, Winterberg and Green Hill in Germany. 14 to 16 october, 2026."
+    },
+    {
+     "id": "g66qsfNO-1c",
+     "title": "MTB Vosges [ Lac Blanc & La Bresse-Hohneck ]",
+     "date": "2026-09-28",
+     "description": "Two downhill days in bikeparks Lac Blanc and La Bresse-Hohneck in Vosges, France."
+    },
+    {
+     "id": "BVnUfvVg1WU",
+     "title": "Kayak Dora Baltea [ Pré-Saint-Didier - Morgex & Leverogne - Chavonne ]",
+     "date": "2026-09-12",
+     "description": "The Dora Baltea in valle d'Aosta, Italy. From Pré-Saint-Didier to Morgex, put-in 200m downstream of Totem Adventure Rafting, class III-IV, 27M³ at PSD. From Leverogne to Chavonne, class III-IV, 35M³ at Arbonne."
+    },
+    {
+     "id": "lcA3AXTtxrs",
+     "title": "Kayak Durance [ Briançon Gorge - L'Argentière - Sunshine Run ]",
+     "date": "2026-09-02",
+     "description": "The Durance river in Écrins, France.  Le Fontenil - Briançon, class III (IV), 15M³ at Val-des-Prés. Slalom l'Argentière-la-Bessée, class II-III, 52M³ at Argentière. Le Rabioux - Embrun, class II-III, 62M³ at Embrun. May 2026.\n\n0:00 Le Fontenil - Briançon\n1:16 Piste l'Argentière-la-Bessée\n1:43 Le Rabioux - Embrun"
+    },
+    {
+     "id": "QCfYqoiC5Hg",
+     "title": "Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]",
+     "date": "2026-08-14",
+     "description": "The Guil intégrale in Haut-Alpes, France.  Tributary of the Durance river. Les Aguilles, 64 cm, class III-IV. Chateau Queyras, 46 cm, class IV. l'Ange Gardien, 43 cm, class IV-V (X). Middle Guil (Triple Chute - La Grille) 43-64 cm, class III-IV. La Grille - Lac de la Maison du Roy, 43-46 cm, Class IV (V). Water level at Le Chateau-Ville-Vieille (Pont de la Chapelue). May & June 2026. Guiding by Govin Kayak.\n\n00:00 Aiguilles\n00:17 Château Queyras\n01:01 l'Ange Gardien - Millenium\n02:13 La Triple Chute\n02:35 La Chapelue\n03:25 La Grille\n03:54 La Grille - Le Tunnel\n04:24 Le Tunnel\n04:43 Le Tunnel - Lac de la Maison du Roy"
+    },
+    {
+     "id": "uD-xxKhFTpA",
+     "title": "Kayak Ubaye [ Les Thuiles - Ex-Infrans - Classic - Ex-Infrans du bas ]",
+     "date": "2026-07-17",
+     "description": "The Ubaye in Provence-Alpes-Côte d'Azur.  Tributary of the Durance river. Les Thuiles-La Fresquière: 21 M³, class III (IV). Ex-Infrans: 18 M³, class IV+. Classic (Racecourse): 21 M³, class III-IV. Ex-Infrans du bas (Royal Gorge): 17 M³, Class IV-V. Water level at Le Lauzet-Ubaye (Roche Rousse). May & June 2026.\n\n00:00 Les Thuiles - La Fresquière\n00:30 Ex-Infrans (La Fresquière - Le Martinet)\n01:33 Classic // Racecourse (Le Martinet - Le Lauzet)\n03:08 Ex-Infrans du bas // Royal Gorge (Le Lauzet - Le Lac)"
+    },
+    {
+     "id": "jKomFeik8MQ",
+     "title": "Kayak Guisane [ Upper & Lower ]",
+     "date": "2026-07-03",
+     "description": "Two days on the Guisane in Écrins, France. Tributary of the Durance river. Haute Guisane class II-III (IV). Basse Guisane class IV. Water level: Monêtier-les-Bains - 4,6 and 5 M³. June 2026."
+    },
+    {
+     "id": "-z7WkevAKOQ",
+     "title": "Kayak Gyr",
+     "date": "2026-06-22",
+     "description": "The Gyr river in Écrins, France. Class IV+. June 9, 2026. Guiding by Govin Kayak."
+    },
+    {
+     "id": "ve3p_lzUN6o",
+     "title": "Kayak Moyen Chéran",
+     "date": "2026-06-05",
+     "description": "The middle Cheran river in France. Class III/IV (X). Water level: Allèves - 13 M³. From Pont de l'Abime to Alby. May 17th, 2026."
+    },
+    {
+     "id": "4jx4EztYp3Q",
+     "title": "Kayak Semine",
+     "date": "2026-05-28",
+     "description": "The Semine river in France. Class III/IV (X). Water level: Châtillon-en-Michaille - 16 M³. From Saint-Germain-de-Joux to Châtillon-en-Michaille. May 16th, 2026."
+    }
+   ]
   }
  }
 }
