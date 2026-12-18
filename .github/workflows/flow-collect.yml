@@ -9,13 +9,36 @@ on:
     - cron: '41 * * * *'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            public/data/flow-stations.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # SAIH Ebro: no acepta peticiones desde Cloudflare, así que se lee aquí con su API Open Data y se
+      # guarda en la guía (POST /api/flow/ingest). Sin los secretos, el paso no hace nada.
+      - name: Caudales del SAIH Ebro (API Open Data)
+        continue-on-error: true
+        env:
+          SAIH_EBRO_API_KEY: ${{ secrets.SAIH_EBRO_API_KEY }}
+          FLOW_INGEST_TOKEN: ${{ secrets.FLOW_INGEST_TOKEN }}
+          SAIH_EBRO_URL: ${{ vars.SAIH_EBRO_URL }}
+          SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/saih-ebro.mjs
+
       - name: Poner al día las estaciones
         env:
           SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}

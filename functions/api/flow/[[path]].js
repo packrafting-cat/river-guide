@@ -61,28 +61,35 @@ async function refresh(db, env, src, sid, row) {
       .bind(key, src, sid, now, msg).run();
     return { ok: false, error: msg };
   }
+  return { ...(await store(db, src, sid, res.points, res.meta, row)), fetchMs: Date.now() - t0 };
+}
+
+/** Guarda lecturas de una estación (de su adaptador o de un recolector externo) y pone al día su resumen. */
+async function store(db, src, sid, points, resMeta, row) {
+  const key = `${src}:${sid}`;
+  const now = Date.now();
+  const t0 = now;
   // Una lectura por tramo de 30 min (la última de cada tramo), sin fechas imposibles.
   const byBucket = new Map();
-  for (const p of res.points || []) {
+  for (const p of points || []) {
     if (!Number.isFinite(p.t) || p.t > now + HOUR || p.t < now - KEEP) continue;
     if (p.q == null && p.h == null) continue;
     byBucket.set(Math.floor(p.t / BUCKET), p);
   }
   const pts = [...byBucket.values()].sort((a, b) => a.t - b.t);
-  const fetchMs = Date.now() - t0;
   const stmt = db.prepare('INSERT OR REPLACE INTO flow_readings (key, t, q, h) VALUES (?1, ?2, ?3, ?4)');
   for (let i = 0; i < pts.length; i += 100) {
     await db.batch(pts.slice(i, i + 100).map((p) => stmt.bind(key, p.t, round(p.q), round(p.h))));
   }
   const last = pts.at(-1);
-  const meta = res.meta ? JSON.stringify(res.meta) : row?.meta || null;
+  const meta = resMeta ? JSON.stringify(resMeta) : row?.meta || null;
   await db.prepare(`INSERT INTO flow_stations (key, src, sid, fetched, last_t, last_q, last_h, error, meta, n_ok) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULL, ?8, 1)
     ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = NULL, meta = ?8, n_ok = n_ok + 1,
       last_t = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?5 ELSE last_t END,
       last_q = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?6 ELSE last_q END,
       last_h = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?7 ELSE last_h END`)
     .bind(key, src, sid, now, last?.t ?? null, round(last?.q), round(last?.h), meta).run();
-  return { ok: true, n: pts.length, raw: (res.points || []).length, fetchMs, dbMs: Date.now() - t0 - fetchMs };
+  return { ok: true, n: pts.length, raw: (points || []).length, dbMs: Date.now() - t0 };
 }
 const round = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000);
 
@@ -128,7 +135,7 @@ async function station(db, env, request, src, sid) {
   const key = `${src}:${sid}`;
   let row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   let note = null;
-  if (!row || Date.now() - (row.fetched || 0) > TTL) {
+  if (!SOURCES[src].pushed && (!row || Date.now() - (row.fetched || 0) > TTL)) {
     const r = await withTimeout(refresh(db, env, src, sid, row), 25000);
     if (!r.ok) note = r.error;
     row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
@@ -157,7 +164,7 @@ async function refreshAll(db, env, request) {
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 5 * 60e3) return json({ skipped: 'Se ha puesto al día hace menos de 5 minutos' });
   await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('refresh', ?1)").bind(String(Date.now())).run();
-  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src]);
+  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed);
   const { results } = await db.prepare('SELECT * FROM flow_stations').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
   const todo = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
@@ -180,6 +187,34 @@ async function refreshAll(db, env, request) {
   return json({ stations: list.length, refreshed: done.length, pending: Math.max(todo.length - done.length, 0), done });
 }
 
+/**
+ * Lecturas que trae un recolector externo (fuentes con `pushed`, p. ej. el SAIH Ebro, que no acepta
+ * peticiones desde Cloudflare y se lee desde GitHub Actions con scripts/saih-ebro.mjs).
+ *   POST /api/flow/ingest   Authorization: Bearer FLOW_INGEST_TOKEN
+ *   { src: 'saih-ebro', stations: { A017: [{ t, q, h }, …], … } }
+ */
+async function ingest(db, env, request) {
+  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!env.FLOW_INGEST_TOKEN || tok !== env.FLOW_INGEST_TOKEN) return json({ error: 'No autorizado' }, 401);
+  const body = await request.json().catch(() => null);
+  const src = body?.src;
+  if (!SOURCES[src]?.pushed || !body.stations || typeof body.stations !== 'object') return json({ error: 'Datos no válidos' }, 400);
+  const list = await stationList(env, request);
+  const out = {};
+  for (const [sid, points] of Object.entries(body.stations)) {
+    if (!list.has(`${src}:${sid}`) || !Array.isArray(points)) { out[sid] = { ok: false, error: 'Estación que no está en la hoja' }; continue; }
+    const row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(`${src}:${sid}`).first();
+    out[sid] = await store(db, src, sid, points.slice(0, 2000).map((p) => ({ t: Number(p.t), q: p.q == null ? null : Number(p.q), h: p.h == null ? null : Number(p.h) })), null, row);
+  }
+  // Estaciones de la hoja sin datos en este envío: se apunta el motivo (si lo trae) para verlo en /status.
+  for (const [sid, msg] of Object.entries(body.errors || {})) {
+    if (!list.has(`${src}:${sid}`)) continue;
+    await db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
+      .bind(`${src}:${sid}`, src, sid, Date.now(), String(msg).slice(0, 280)).run();
+  }
+  return json({ ok: true, stations: Object.keys(out).length, out });
+}
+
 async function status(db, env, request) {
   const list = [...(await stationList(env, request)).values()];
   const { results } = await db.prepare('SELECT key, fetched, last_t, last_q, last_h, error, n_ok, n_err, (SELECT COUNT(*) FROM flow_readings r WHERE r.key = s.key) AS n FROM flow_stations s').all();
@@ -195,11 +230,13 @@ async function status(db, env, request) {
 
 export async function onRequest({ request, env, params }) {
   if (request.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET' } });
-  if (request.method !== 'GET') return json({ error: 'Método no permitido' }, 405);
-  if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   const parts = (params.path || []).map((p) => decodeURIComponent(p));
+  const isIngest = request.method === 'POST' && parts[0] === 'ingest' && parts.length === 1;
+  if (request.method !== 'GET' && !isIngest) return json({ error: 'Método no permitido' }, 405);
+  if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   try {
     await ensure(env.DB);
+    if (isIngest) return await ingest(env.DB, env, request);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'status') return await status(env.DB, env, request);

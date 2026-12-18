@@ -174,7 +174,10 @@ export const SOURCES = {
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',
-    license: 'Datos públicos de la Confederación Hidrográfica del Ebro (en tiempo real, sin validar; citar la fuente)', credit: 'SAIH Ebro · Confederación Hidrográfica del Ebro', home: 'https://www.saihebro.com/',
+    license: 'Open Data SAIH Ebro (Ley 37/2007 de reutilización de la información del sector público; datos en tiempo real sin validar)', credit: 'SAIH Ebro · Confederación Hidrográfica del Ebro', home: 'https://www.saihebro.com/',
+    // Su servidor no acepta peticiones desde Cloudflare: las lecturas las trae scripts/saih-ebro.mjs desde
+    // GitHub Actions (API Open Data con clave) y las guarda con POST /api/flow/ingest. `fetch` queda de reserva.
+    pushed: true,
     page: (id) => `https://www.saihebro.com/tiempo-real/estacion-aforos-${id}`,
     async fetch(id, since, env, meta) {
       // Las mismas llamadas que hace su web (saihebro.com): valores actuales → códigos de las señales de

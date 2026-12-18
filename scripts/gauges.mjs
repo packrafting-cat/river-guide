@@ -11,8 +11,8 @@ const SOURCES = [
   ['hubeau', "Hub'Eau / Vigicrues (Francia)", true, /vigicrues\.gouv\.fr|hydro\.eaufrance\.fr/, /(?:station|stationhydro)\/([A-Z]\d{9})/i],
   ['usgs', 'USGS (EE. UU.)', true, /waterdata\.usgs\.gov/, /USGS-(\d{8,15})/],
   ['sepa', 'SEPA (Escocia)', true, /sepa\.org\.uk/, /Station\/(\d+)/i],
-  // SAIH Ebro: hay adaptador (functions/_lib/flow-sources.js), pero su servidor rechaza las peticiones desde
-  // Cloudflare (HTTP 401/522, 18/12/2026). Hasta que la CHE dé acceso, solo como enlace.
+  // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare (HTTP 401/522), así que las lecturas las trae
+  // scripts/saih-ebro.mjs desde GitHub Actions con la API Open Data (clave SAIH_EBRO_API_KEY). Se pasa a true cuando el recolector traiga datos.
   ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
   ['saih-minosil', 'SAIH Miño-Sil', false, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
   ['saih-duero', 'SAIH Duero', false, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
@@ -76,7 +76,8 @@ export function flowStationList(sections) {
   const map = new Map();
   for (const s of sections) {
     for (const st of s.flow?.stations || []) {
-      if (!st.api) continue;
+      // El SAIH Ebro entra aunque aún no se muestre en las fichas: así el recolector ya puede guardar lecturas.
+      if (!st.api && !(st.src === 'saih-ebro' && st.id)) continue;
       const k = `${st.src}:${st.id}`;
       const e = map.get(k) || { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [] };
       e.tramos.push(s.id);
