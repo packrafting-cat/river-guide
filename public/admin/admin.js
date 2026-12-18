@@ -73,8 +73,14 @@ async function load() {
   }
   if (picks) {
     const n = Object.keys(picks.picks || {}).length;
-    const pend = Array.isArray(fotos) ? fotos.filter((f) => !picks.picks[f.id || `fila-${f.row}`]).length : null;
-    stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}` };
+    // Igual que el asistente: los tramos «saltados» solo se guardan en este navegador (localStorage).
+    let local = {};
+    try { local = JSON.parse(localStorage.getItem('rg-fotos-v2')) || {}; } catch { /* sin almacenamiento */ }
+    const key = (f) => f.id || `fila-${f.row}`;
+    const open = Array.isArray(fotos) ? fotos.filter((f) => !picks.picks[key(f)] && !local.picks?.[key(f)]) : null;
+    const skipped = open ? open.filter((f) => local.skipped?.[key(f)]).length : 0;
+    const pend = open ? open.length - skipped : null;
+    stats.fotos = { n: pend ?? n, sub: `${n} tramos con fotos elegidas${pend != null ? ` · ${pend} por elegir` : ''}${skipped ? ` · ${skipped} saltados (en este navegador)` : ''}` };
   }
   const ext = await j('/data/externos.json', { cache: 'no-store' });
   if (ext?.at) stats.externos = { n: (ext.eauxvives?.proposals?.length || 0) + (ext.wwguide?.proposals?.length || 0), sub: `Eaux-Vives: ${ext.eauxvives?.missing?.length ?? '–'} ríos sin alta · ${ext.eauxvives?.proposals?.length ?? '–'} recorridos propuestos · whitewater.guide: ${ext.wwguide?.proposals?.length ?? '–'} propuestas` };

@@ -91,7 +91,12 @@ async function show() {
     $('#name').textContent = '¡Terminado!';
     $('#meta').textContent = '';
     $('#state').textContent = '✓';
-    $('#grid').innerHTML = '<p class="msg">No quedan tramos por elegir.</p>';
+    // Los «saltados» solo se guardan en este navegador: si los hay, se pueden volver a ver.
+    const skipped = queue.filter((x) => store.skipped[keyOf(x)] && !store.picks[keyOf(x)] && !serverDone.has(keyOf(x)));
+    $('#grid').innerHTML = skipped.length
+      ? `<p class="msg">No quedan tramos por elegir. Has saltado ${skipped.length} (${skipped.map((x) => `${x.r}${x.s ? ` · ${x.s}` : ''}`).join('; ')}). <button type="button" id="unskip" class="btn">Volver a verlos</button></p>`
+      : '<p class="msg">No quedan tramos por elegir.</p>';
+    $('#unskip')?.addEventListener('click', () => { for (const x of skipped) delete store.skipped[keyOf(x)]; save(); show(); });
     return;
   }
   const state = { 1: ['s1', 'Publicado en el blog'], 2: ['s2', 'Borrador en el blog'], 0: ['s0', 'Sin artículo'] }[item.b];
