@@ -262,15 +262,18 @@
     "trailCode": "https://thetrailcode.com/rios/rioni/zogishi-al-puente-final-de-tvishi-lower"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 19.64,
+    "matched": true
+  },
   "page": "/rios/rioni/t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
     "min": 3.5,
-    "max": 4.5,
-    "text": "3,5–4,5 h",
+    "max": 5,
+    "text": "3,5–5 h",
     "basis": "distancia y dificultad"
   }
 }

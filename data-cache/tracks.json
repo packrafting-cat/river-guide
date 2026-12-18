@@ -1557,6 +1557,13 @@
   "matched": true,
   "at": "2026-12-18T13:31:09.142Z"
  },
+ "etive-t3-dalness-falls": {
+  "key": "450b35395cb6",
+  "status": "ok",
+  "km": 0.91,
+  "matched": true,
+  "at": "2026-12-18T22:03:00.786Z"
+ },
  "etive-t4-lower-entero-hasta-el-mar": {
   "key": "8d4a0c18a095",
   "status": "ok",
@@ -2374,6 +2381,20 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:51:47.900Z"
+ },
+ "machakhela-t1-upper": {
+  "key": "d7c70d6bd215",
+  "status": "ok",
+  "km": 3.54,
+  "matched": false,
+  "at": "2026-12-18T22:10:04.334Z"
+ },
+ "machakhela-t2-middle": {
+  "key": "cf914d208f7a",
+  "status": "ok",
+  "km": 5.19,
+  "matched": false,
+  "at": "2026-12-18T22:10:48.734Z"
  },
  "mala-rijeka-mala-rijeka": {
   "key": "8ac5f0b0c423",
@@ -3204,8 +3225,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-18T12:44:54.489Z"
+  "tries": 3,
+  "at": "2026-12-18T21:59:57.266Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",
@@ -3299,6 +3320,48 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:45.235Z"
  },
+ "rioni-t1-upper-upper-3-4-km-iv-v-v": {
+  "key": "df1dc866f7fa",
+  "status": "ok",
+  "km": 3.59,
+  "matched": true,
+  "at": "2026-12-18T22:03:54.326Z"
+ },
+ "rioni-t2-utsera-9-4-km-iii-iv-iv": {
+  "key": "15bfbfaef6a4",
+  "status": "ok",
+  "km": 9.23,
+  "matched": true,
+  "at": "2026-12-18T22:04:51.363Z"
+ },
+ "rioni-t3-oni-24-1-km-ii-iii": {
+  "key": "703c046ffd70",
+  "status": "ok",
+  "km": 24.76,
+  "matched": true,
+  "at": "2026-12-18T22:05:31.795Z"
+ },
+ "rioni-t4-mukhli-gorge-6-7-km-ii-iii": {
+  "key": "ea68b00568b2",
+  "status": "ok",
+  "km": 6.6,
+  "matched": true,
+  "at": "2026-12-18T22:06:18.748Z"
+ },
+ "rioni-t5-scenic-run-34-8-km-ii": {
+  "key": "264440388aa1",
+  "status": "ok",
+  "km": 28.99,
+  "matched": true,
+  "at": "2026-12-18T22:07:05.334Z"
+ },
+ "rioni-t5-scenic-run-dia-1-ghviara-chrebalo": {
+  "key": "90ed07c90887",
+  "status": "ok",
+  "km": 11.11,
+  "matched": true,
+  "at": "2026-12-18T22:07:52.347Z"
+ },
  "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana": {
   "key": "053348f7177e",
   "status": "ok",
@@ -3307,6 +3370,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:55.093Z"
  },
+ "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower": {
+  "key": "77651e50217a",
+  "status": "ok",
+  "km": 19.64,
+  "matched": true,
+  "at": "2026-12-18T22:09:20.676Z"
+ },
  "rioni-t6-tvishi-upper-13-9-km-ii-iii": {
   "key": "55a354a8f073",
   "status": "ok",
@@ -3314,6 +3384,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:53.550Z"
+ },
+ "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana": {
+  "key": "0e12ff00c00a",
+  "status": "ok",
+  "km": 6.45,
+  "matched": true,
+  "at": "2026-12-18T22:08:38.678Z"
  },
  "rioni-t7-tvishi-lower-11-8-km-iii-iii": {
   "key": "5349d52ebd28",

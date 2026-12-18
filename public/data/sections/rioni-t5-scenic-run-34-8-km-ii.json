@@ -259,15 +259,18 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 28.99,
+    "matched": true
+  },
   "page": "/rios/rioni/t5-scenic-run-34-8-km-ii/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 5.5,
-    "max": 7.5,
-    "text": "5,5–7,5 h",
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
   }
 }
