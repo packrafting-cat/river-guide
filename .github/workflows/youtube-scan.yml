@@ -1,0 +1,36 @@
+name: Vídeos de YouTube (canales de compañeros)
+
+# Lista los vídeos de canales de YouTube (y el autor de los vídeos que ya están en la hoja) para
+# proponer vídeos por tramo. Nunca escribe en la hoja: deja los datos en data-cache/external/.
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: 'Canales (URL), vídeos de cada canal (URL) o nombres de autor a buscar entre los vídeos de la hoja, separados por comas'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q yt-dlp
+      - name: Escanear
+        run: python scripts/youtube/scan.py "${{ inputs.seeds }}"
+      - name: Commit si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain data-cache/external)" ]; then
+            git config user.name "river-guide-bot"
+            git config user.email "river-guide-bot@users.noreply.github.com"
+            git add data-cache/external/youtube-*.json
+            git commit -m "data: vídeos de YouTube"
+            git pull --rebase --autostash -X theirs -q origin main && git push
+          fi
