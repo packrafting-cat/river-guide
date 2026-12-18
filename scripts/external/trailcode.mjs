@@ -7,7 +7,7 @@ import { get, text, tokens, riverKey, km, readJson, writeJson, CACHE } from './c
 const BASE = 'https://thetrailcode.com';
 const RE = /https?:\/\/(?:www\.)?thetrailcode\.com\/rios\/([a-z0-9-]+)\/([a-z0-9-]+)\/?/gi;
 
-async function allSections(log) {
+export async function allSections(log) {
   const urls = new Map();
   const add = (html) => { for (const m of html.matchAll(RE)) urls.set(`${m[1]}/${m[2]}`, { river: m[1], slug: m[2] }); };
   for (const sm of ['/sitemap.xml', '/sitemap_index.xml', '/sitemap-0.xml', '/sitemaps/sitemap.xml']) {

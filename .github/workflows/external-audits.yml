@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'Solo estas auditorías, separadas por comas (eauxvives, wwguide, riverapp, logos, trailcode). Vacío = todas'
+        description: 'Solo estas auditorías, separadas por comas (eauxvives, wwguide, riverapp, logos, trailcode, tcsources). Vacío = todas'
         type: string
         default: ''
   schedule:
