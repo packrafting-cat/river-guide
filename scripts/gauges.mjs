@@ -11,7 +11,9 @@ const SOURCES = [
   ['hubeau', "Hub'Eau / Vigicrues (Francia)", true, /vigicrues\.gouv\.fr|hydro\.eaufrance\.fr/, /(?:station|stationhydro)\/([A-Z]\d{9})/i],
   ['usgs', 'USGS (EE. UU.)', true, /waterdata\.usgs\.gov/, /USGS-(\d{8,15})/],
   ['sepa', 'SEPA (Escocia)', true, /sepa\.org\.uk/, /Station\/(\d+)/i],
-  ['saih-ebro', 'SAIH Ebro', true, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
+  // SAIH Ebro: hay adaptador (functions/_lib/flow-sources.js), pero su servidor rechaza las peticiones desde
+  // Cloudflare (HTTP 401/522, 18/12/2026). Hasta que la CHE dé acceso, solo como enlace.
+  ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
   ['saih-minosil', 'SAIH Miño-Sil', false, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
   ['saih-duero', 'SAIH Duero', false, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
