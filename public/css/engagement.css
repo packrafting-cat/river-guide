@@ -1,0 +1,17 @@
+/* Compromiso (engagement) E1–E4 junto a la clase: semáforo y caja flotante (public/js/engagement.js) */
+.eng { position: relative; display: inline-block; font-weight: 600; cursor: help; white-space: nowrap; }
+.eng > b { display: inline-block; padding: 0 6px; border-radius: 999px; color: #fff; font-size: .85em; line-height: 1.5; }
+.eng-1 > b, .eng-scale .eng-1 { background: #2e9b4f; }
+.eng-2 > b, .eng-scale .eng-2 { background: #e08a00; }
+.eng-3 > b, .eng-scale .eng-3 { background: #d0342c; }
+.eng-4 > b, .eng-scale .eng-4 { background: #7a1414; }
+.eng-pop { display: none; position: absolute; z-index: 50; left: 0; top: calc(100% + 6px); width: min(320px, 80vw); padding: 10px 12px;
+  background: var(--card, #fff); color: var(--text, #1d2b33); border: 1px solid #0002; border-radius: 10px; box-shadow: 0 6px 20px #0003;
+  font-weight: 400; font-size: 13px; line-height: 1.45; white-space: normal; cursor: auto; }
+.eng:hover .eng-pop, .eng:focus .eng-pop, .eng:focus-within .eng-pop { display: flex; flex-direction: column; gap: 6px; }
+.eng-pop strong { font-size: 14px; }
+.eng-note { color: var(--muted, #5b6b76); font-size: 12px; }
+.eng-scale { display: flex; gap: 4px; }
+.eng-scale i { font-style: normal; color: #fff; font-size: 11px; padding: 0 6px; border-radius: 999px; opacity: .45; }
+.eng-scale i.on { opacity: 1; outline: 2px solid #0004; }
+.eng-links { display: flex; flex-direction: column; gap: 2px; }

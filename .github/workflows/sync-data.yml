@@ -68,7 +68,7 @@ jobs:
         continue-on-error: true
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
-        run: node scripts/translate-auto.mjs && node scripts/build-i18n.mjs
+        run: node scripts/translate-auto.mjs && node scripts/build-i18n.mjs && node scripts/i18n-check.mjs
 
       - name: Commit si hay cambios
         run: |

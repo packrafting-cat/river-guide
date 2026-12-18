@@ -2,11 +2,12 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact } from './tramo-info.js?v=5';
+import { durationHtml, transportHtml, splitHtml, trackFact } from './tramo-info.js?v=6';
 import { mountFlow, hasLiveFlow } from './flow-live.js?v=3';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { hit } from './hit.js';
+import { engagementHtml } from './engagement.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -366,8 +367,7 @@ function shareHtml(d) {
 
 function detailHtml(d) {
   const facts = [
-    d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>`],
-    d.engagement && ['Engagement', `<span class="loop-badge" title="Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).">${esc(d.engagement.v)} · ${esc(d.engagement.src)}</span>`],
+    d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>${d.engagement ? engagementHtml(d.engagement, d.links, (location.pathname.match(/^\/(en|ca|fr|it)\//) || [])[1] || '') : ''}`],
     d.split ? ['Distancia', splitHtml(d.split, fmtDist)] : d.km && ['Distancia', fmtDist(d.km)],
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
     d.transport && ['Transporte', transportHtml(d.transport)],

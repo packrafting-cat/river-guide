@@ -9,6 +9,7 @@ import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact } from '../public/js/tramo-info.js';
+import { engagementHtml } from '../public/js/engagement.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -87,7 +88,8 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=6">
-  <link rel="stylesheet" href="/css/flow.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/flow.css?v=2">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
@@ -118,8 +120,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     [riverHref, s.river],
   ].filter(Boolean);
   const facts = [
-    s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
-    s.engagement && ['Engagement', `<span class="loop-badge" title="Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).">${esc(s.engagement.v)} · ${esc(s.engagement.src)}</span>`],
+    s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>${s.engagement ? engagementHtml(s.engagement, s.links, '') : ''}`],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     trackFact(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`),
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
