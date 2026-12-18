@@ -88,10 +88,18 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 26.11,
+    "matched": true
+  },
   "page": "/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

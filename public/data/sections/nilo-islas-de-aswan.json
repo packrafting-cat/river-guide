@@ -182,8 +182,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1e0hjxB1-RIA8yw_N1NVInjZrfOCe4tM",
     "photos": "https://photos.app.goo.gl/Yf1GonkHnWoyfA3k6",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/199510029.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/199510029.kml",
-    "trailCode": "https://thetrailcode.com/rios/nilo/del-embarcadero-de-sehel-a-go-inn-en-asuan"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/199510029.kml"
   },
   "countries": null,
   "track": {

@@ -1040,15 +1040,15 @@
   "key": "0887aba05aae",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-17T17:31:47.007Z"
+  "tries": 4,
+  "at": "2026-12-18T07:30:58.870Z"
  },
  "dora-baltea-t3-champex-pre-saint-didier-clase-iv": {
   "key": "dd7753807dbe",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-17T17:32:36.166Z"
+  "tries": 4,
+  "at": "2026-12-18T07:31:44.060Z"
  },
  "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
   "key": "083c1dd3ea41",
@@ -1232,6 +1232,13 @@
   "km": 10.78,
   "matched": true,
   "at": "2026-12-17T16:23:19.979Z"
+ },
+ "ebro-primaveral-del-ebre-2026-kayak-espada-millars": {
+  "key": "c28bc46369fa",
+  "status": "ok",
+  "km": 26.11,
+  "matched": true,
+  "at": "2026-12-18T07:35:30.804Z"
  },
  "ebro-tortosa-amposta": {
   "key": "c4d2333a97f2",
@@ -3530,8 +3537,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 2,
-  "at": "2026-12-17T23:38:33.460Z"
+  "tries": 3,
+  "at": "2026-12-18T07:32:25.460Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",
