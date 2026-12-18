@@ -129,7 +129,9 @@
 .tr-gctx h4 { margin: 0 0 4px; font-size: 14px; }
 .tr-gctx p { margin: 0 0 6px; font-size: 14px; }
 .tr-gscale { width: 100%; height: auto; max-height: 60px; display: block; }
-.split-land { color: #5b6b76; white-space: nowrap; } .split { cursor: help; }
+.facts > div, .facts dd { min-width: 0; }
+.split { display: block; cursor: help; }
+.split-land { display: block; color: #5b6b76; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Móvil: el índice de apartados se desliza de lado sin ensanchar la página */
 .tr-jump { max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }

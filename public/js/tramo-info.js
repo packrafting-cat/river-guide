@@ -54,8 +54,8 @@ export function splitHtml(sp, fmt = (k) => `${String(k).replace('.', ',')} km`) 
   const km = (k) => `${String(k).replace('.', ',')} km`;
   const parts = [sp.before >= 0.3 && `aproximación ${km(sp.before)}`, sp.after >= 0.3 && `vuelta ${km(sp.after)}`].filter(Boolean).join(' · ');
   const tip = `Calculado con el GPX: ${sp.src === 'hoja' ? 'el río va del embarque al desembarque de la ficha' : 'la parte de río se detecta por el perfil (punto más bajo o subida inicial)'}; el resto es ${how} (${parts}). El modo sale del transporte del tramo.`;
-  if (sp.mode === 'canal') return `<span class="split" title="${esc(`Calculado con el GPX: se baja el río y se vuelve remando por el canal (${km(land)}). Todo el recorrido es en el agua.`)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">· ${icon} ${fmt(land)} de vuelta por el canal (todo en el agua)</span></span>`;
-  return `<span class="split" title="${esc(tip)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">· ${icon} ${fmt(land)} ${how}</span></span>`;
+  if (sp.mode === 'canal') return `<span class="split" title="${esc(`Calculado con el GPX: se baja el río y se vuelve remando por el canal (${km(land)}). Todo el recorrido es en el agua.`)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">${icon} ${fmt(land)} de vuelta por el canal (todo en el agua)</span></span>`;
+  return `<span class="split" title="${esc(tip)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">${icon} ${fmt(land)} ${how}</span></span>`;
 }
 
 export function estimateDuration(s, gradient = null, split = null) {

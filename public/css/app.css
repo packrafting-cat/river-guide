@@ -383,7 +383,9 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .src-chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--bg, #f3f5f6); color: var(--muted); }
 .src-chip.flow { background: #e2f1fb; color: #1d6fa5; }
 .src-foot { margin-top: auto !important; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
-.split-land { color: #5b6b76; white-space: nowrap; } .split { cursor: help; }
+.facts > div, .facts dd { min-width: 0; }
+.split { display: block; cursor: help; }
+.split-land { display: block; color: #5b6b76; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Logos de las fuentes en los botones de enlace (tarea 24) */
 .btn .src-ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }
