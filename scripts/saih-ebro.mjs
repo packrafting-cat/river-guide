@@ -31,6 +31,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = process.env.SAIH_EBRO_API_KEY;
@@ -157,6 +158,21 @@ function keep(rs, onlyTipo) {
   return n;
 }
 const label = (inicio) => inicio || 'hoy';
+/** Mensaje de error con la causa de red (fetch solo dice «fetch failed»). */
+const why = (e) => [e.message, e.cause?.code, e.cause?.message].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ');
+let diagnosed = false;
+/** Si falla la conexión, se mira con curl (sin la clave) qué pasa: DNS, conexión, certificado… */
+function diagnose() {
+  if (diagnosed) return; diagnosed = true;
+  try {
+    const host = new URL(BASE).origin + '/';
+    const out = execFileSync('curl', ['-sS', '-v', '-o', '/dev/null', '--max-time', '30', '-w', 'HTTP %{http_code} · IP %{remote_ip} · %{time_total}s\\n', host], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    console.log('  diagnóstico curl:', out.trim());
+  } catch (e) {
+    const err = String(e.stderr || e.message).split('\n').filter((l) => /^\* |curl:/.test(l)).slice(-12).join('\n    ');
+    console.log('  diagnóstico curl (falla):\n    ' + err);
+  }
+}
 
 // 1. Por tipo de señal: 2 llamadas para todas las estaciones.
 if (!NO_TYPE) {
@@ -165,7 +181,7 @@ if (!NO_TYPE) {
       try {
         const rs = await call(`tipo_senal=${tipo}`, inicio);
         console.log(`  tipo_senal=${tipo} (${label(inicio)}): ${rs.length} lecturas, ${keep(rs, tipo)} de nuestras estaciones`);
-      } catch (e) { errors.push(`tipo_senal=${tipo} ${label(inicio)}: ${e.message}`); }
+      } catch (e) { errors.push(`tipo_senal=${tipo} ${label(inicio)}: ${why(e)}`); if (e.cause) diagnose(); }
     }
   }
 }
@@ -189,7 +205,7 @@ if (missing.length) {
     try {
       const rs = await call(`senal=${chunk.join(',')}`, '');
       console.log(`  senal= (${chunk.length} códigos): ${rs.length} lecturas, ${keep(rs)} de nuestras estaciones`);
-    } catch (e) { errors.push(`senal= lote ${i / MAX_PER_CALL + 1}: ${e.message}`); }
+    } catch (e) { errors.push(`senal= lote ${i / MAX_PER_CALL + 1}: ${why(e)}`); if (e.cause) diagnose(); }
   }
 }
 
