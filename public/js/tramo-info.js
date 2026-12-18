@@ -58,6 +58,21 @@ export function splitHtml(sp, fmt = (k) => `${String(k).replace('.', ',')} km`) 
   return `<span class="split" title="${esc(tip)}">🚣 ${fmt(sp.river)} en el río <span class="split-land">${icon} ${fmt(land)} ${how}</span></span>`;
 }
 
+/**
+ * Caja con la distancia del trazado, junto a «Distancia»:
+ *  - ruta circular o con aproximación → «Total» (río + tierra, todo el GPX)
+ *  - si coincide con la distancia de la hoja (±10 %, mínimo 0,5 km) no se muestra: serían dos cajas iguales
+ *  - si no, «Track GPS» o «Por el cauce» según de dónde sale el trazado.
+ */
+export function trackFact(s, fmt) {
+  const t = s.track;
+  if (!t?.km) return null;
+  if (s.split || t.loop) return ['Total', `<span title="${esc('Distancia total del GPX: el río más la aproximación o la vuelta.')}">${fmt(t.km)}</span>`];
+  if (s.km && Math.abs(t.km - s.km) <= Math.max(0.5, 0.1 * s.km)) return null;
+  const gps = /gpx/i.test(t.source || '') || !!s.gpxId || !!s.links?.gpx;
+  return [gps ? 'Track GPS' : 'Por el cauce', fmt(t.km)];
+}
+
 export function estimateDuration(s, gradient = null, split = null) {
   const km = Number(s.km);
   if (!Number.isFinite(km) || km <= 0) return null;

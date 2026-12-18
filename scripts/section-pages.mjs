@@ -8,7 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { durationHtml, transportHtml, splitHtml } from '../public/js/tramo-info.js';
+import { durationHtml, transportHtml, splitHtml, trackFact } from '../public/js/tramo-info.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -121,7 +121,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>`],
     s.engagement && ['Engagement', `<span class="loop-badge" title="Engagement según Eaux-Vives, de E1 a E4: lo aislado y comprometido que es el tramo (facilidad para salir del río, para pedir ayuda y para ser rescatado).">${esc(s.engagement.v)} · ${esc(s.engagement.src)}</span>`],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
-    s.track && [s.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', `${fmtKm(s.track.km)} km`],
+    trackFact(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`),
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
     s.transport && ['Transporte', transportHtml(s.transport)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],

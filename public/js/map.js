@@ -2,7 +2,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml } from './tramo-info.js?v=4';
+import { durationHtml, transportHtml, splitHtml, trackFact } from './tramo-info.js?v=5';
 import { mountFlow, hasLiveFlow } from './flow-live.js?v=2';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
@@ -377,7 +377,7 @@ function detailHtml(d) {
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
-    d.track && [d.track.source === 'gpx' ? 'Track GPS' : 'Por el cauce', fmtDist(d.track.km)],
+    trackFact(d, fmtDist),
     d.basin && ['Cuenca', esc(d.basin)],
   ].filter(Boolean);
   const f = d.flow;
