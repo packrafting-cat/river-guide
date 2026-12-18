@@ -72,10 +72,10 @@ jobs:
 
       - name: Commit si hay cambios
         run: |
-          if [ -n "$(git status --porcelain public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache)" ]; then
+          if [ -n "$(git status --porcelain public/data public/t public/rios public/cuencas public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data public/t public/rios public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache
+            git add public/data public/t public/rios public/cuencas public/tramos public/calendario public/borradores public/expediciones public/ajustes public/mi public/fuentes public/i18n public/feed.xml public/sitemap.xml data-cache
             CHANGED=$(git diff --cached --name-only -- public/data/sections | wc -l)
             TRACKS=$(git diff --cached --name-only -- public/data/tracks | wc -l)
             git commit -m "data: sincronización con la hoja (${CHANGED} fichas, ${TRACKS} trazados)"

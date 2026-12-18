@@ -141,3 +141,15 @@
 /* Cuenca: enlace al SAIH de la demarcación y cadena de afluentes (basins.js) */
 .basin-link small { color: var(--muted, #667); font-weight: normal; }
 .basin-chain { display: block; font-size: .85em; color: var(--muted, #667); margin-top: .15em; }
+
+/* Páginas de cuenca (/cuencas/) */
+.basin-org { margin: .6em 0 0; opacity: .85; font-size: .95em; }
+.basin-index h2, .basin-river h2 { margin: 1.4em 0 .4em; }
+.basin-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.basin-cards a { display: block; padding: 12px 14px; border: 1px solid var(--line, #dde3e8); border-radius: 10px; text-decoration: none; color: inherit; background: var(--card, #fff); min-height: 44px; }
+.basin-cards a:hover { border-color: var(--accent, #1d7fb8); }
+.basin-cards b { display: block; }
+.basin-cards small { color: var(--muted, #667); }
+.basin-rivers ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.basin-rivers small { color: var(--muted, #667); }
+.basin-river .basin-chain { margin: -.2em 0 .6em; }

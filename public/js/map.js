@@ -8,13 +8,13 @@ import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
-import { basinHtml } from './basins.js?v=1';
+import { basinHtml } from './basins.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const SET = getSettings();
 // Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
-const urlHasFilters = ['q', 'pais', 'region', 'g', 'tipo', 'val', 'blog', 'todos', 'exp'].some((k) => params.has(k));
+const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'exp'].some((k) => params.has(k));
 const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
@@ -22,6 +22,7 @@ const state = {
   q: params.get('q') || '',
   country: params.get('pais') || '',
   region: params.get('region') || '',
+  basin: params.get('cuenca') || '',
   grades: new Set((params.get('g') || (urlHasFilters ? '' : gradeDefaults)).split(',').filter(Boolean).map(Number)),
   kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
   rating: Number(params.get('val') || 0),
@@ -37,6 +38,7 @@ function syncUrl() {
   if (state.q) p.set('q', state.q);
   if (state.country) p.set('pais', state.country);
   if (state.region) p.set('region', state.region);
+  if (state.basin) p.set('cuenca', state.basin);
   if (state.grades.size) p.set('g', [...state.grades].join(','));
   if (state.kinds.size) p.set('tipo', [...state.kinds].join(','));
   if (state.rating) p.set('val', state.rating);
@@ -160,6 +162,7 @@ function filtered() {
     (state.all || s.ok) &&
     (!state.country || inCountry(s, state.country)) &&
     (!state.region || s.rg === state.region) &&
+    (!state.basin || s.cu === state.basin) &&
     (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
     (!state.kinds.size || state.kinds.has(s.t)) &&
     (!state.rating || (s.v || 0) >= state.rating) &&
@@ -168,7 +171,7 @@ function filtered() {
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.grades.size, state.kinds.size, state.rating, state.blog, state.all].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all].filter(Boolean).length;
 }
 
 let firstRender = true;
@@ -181,7 +184,7 @@ function render({ fit = false } = {}) {
   const n = activeFilterCount();
   const badge = $('#filter-badge');
   badge.hidden = !n; badge.textContent = n;
-  const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.q || expIds);
+  const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.basin || state.q || expIds);
   if (list.length && (fit || fitOnLoad)) {
     map.fitBounds(L.latLngBounds(list.map((s) => s.p)).pad(0.15), { maxZoom: 11 });
   }
@@ -213,6 +216,7 @@ function refreshSelects() {
   const base = all.filter((s) => state.all || s.ok);
   fillSelect($('#f-country'), countCountries(base), state.country, 'Todos');
   fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
+  fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
 }
 
 function buildChips() {
@@ -230,6 +234,7 @@ function bindFilters() {
 
   $('#f-country').addEventListener('change', (e) => { state.country = e.target.value; state.region = ''; refreshSelects(); render({ fit: true }); });
   $('#f-region').addEventListener('change', (e) => { state.region = e.target.value; render({ fit: true }); });
+  $('#f-basin').addEventListener('change', (e) => { state.basin = e.target.value; render({ fit: true }); });
   $('#f-rating').value = String(state.rating);
   $('#f-rating').addEventListener('change', (e) => { state.rating = Number(e.target.value); render(); });
   $('#f-blog').checked = state.blog;
@@ -250,7 +255,7 @@ function bindFilters() {
     b.setAttribute('aria-pressed', state.kinds.has(k)); render();
   });
   $('#btn-reset').addEventListener('click', () => {
-    Object.assign(state, { q: '', country: '', region: '', rating: 0, blog: false, all: false });
+    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false });
     state.grades.clear(); state.kinds.clear();
     $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false;
     buildChips(); refreshSelects(); render();

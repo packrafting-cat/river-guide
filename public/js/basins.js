@@ -42,13 +42,22 @@ export function spanishBasin(name) {
   return key ? { name: key, ...BASINS[key] } : null;
 }
 
-/** HTML de la casilla «Cuenca»: enlace al SAIH (España) o texto, y la cadena de afluentes debajo. */
+/** Nombre con que se agrupa la cuenca (el oficial si es una demarcación española). */
+export const basinName = (name) => spanishBasin(name)?.name || String(name || '').trim();
+/** Ruta de la página de la cuenca: /cuencas/<nombre>/. */
+export function basinPath(name) {
+  const s = norm(basinName(name)).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  return s ? `/cuencas/${s}/` : '';
+}
+
+/** HTML de la casilla «Cuenca»: enlace a la página de la cuenca y al SAIH (España), y la cadena de afluentes debajo. */
 export function basinHtml(basin, chain) {
   if (!basin && !chain) return '';
   const es = spanishBasin(basin);
-  const main = es
-    ? `<a class="basin-link" href="${esc(es.url)}" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación ${esc(es.name)} (${esc(es.code)}): ${esc(es.org)}">${esc(es.name)} <small>· ${esc(es.src)} ↗</small></a>`
-    : esc(basin || '');
+  const name = basinName(basin);
+  const page = basinPath(basin);
+  const main = (page ? `<a class="basin-page" href="${page}" title="Todos los tramos de la cuenca">${esc(name)}</a>` : esc(name))
+    + (es ? ` <a class="basin-link" href="${esc(es.url)}" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación ${esc(es.name)} (${esc(es.code)}): ${esc(es.org)}"><small>· ${esc(es.src)} ↗</small></a>` : '');
   const sub = chain && norm(chain) !== norm(basin)
     ? `<span class="basin-chain" title="Del río principal al afluente">${esc(chain)}</span>`
     : '';

@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact } from '../public/js/tramo-info.js';
 import { engagementHtml } from '../public/js/engagement.js';
-import { basinHtml } from '../public/js/basins.js';
+import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -88,7 +88,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=7">
+  <link rel="stylesheet" href="/css/tramo.css?v=8">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -285,6 +285,12 @@ function sectionPage(s, siblings, t, site, descents = []) {
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=13"></script>');
 }
 
+const mainBasin = (list) => {
+  const c = new Map();
+  for (const s of list) { const n = basinName(s.basin); if (n && !/^(mar|lago)\b/i.test(n)) c.set(n, (c.get(n) || 0) + 1); }
+  return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+};
+
 function riverPage(name, list, t, site) {
   const r = riverSlug(list[0]);
   const label = list[0].kind === 'river' ? `Río ${name}` : name;
@@ -293,6 +299,7 @@ function riverPage(name, list, t, site) {
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
   const img = list.find((s) => s.image);
   const verified = list.some((s) => s.verified);
+  const bn = mainBasin(list);
   return withMeta(t.head, {
     title: `${label} en packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.`,
@@ -302,7 +309,7 @@ function riverPage(name, list, t, site) {
     <section class="hero-guide hero-index${img && /^https:\/\/lh3\./.test(img.image) ? ' hero-pic' : ''}"${img && /^https:\/\/lh3\./.test(img.image) ? ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` : ''}><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>${esc(label)}</h1>
-      <p class="lead">${esc(countries.join(' · '))} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}</p>
+      <p class="lead">${esc(countries.join(' · '))} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${bn ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
       <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a></div>
     </div></section>
     <div class="wrap idx">
@@ -310,6 +317,119 @@ function riverPage(name, list, t, site) {
     </div>
   </main>
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+}
+
+// Lista de tramos (misma tarjeta que la página del río).
+const tramoItems = (list) => list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('');
+const heroPic = (img) => (img && /^https:\/\/lh3\./.test(img.image) ? { cls: ' hero-pic', style: ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` } : { cls: '', style: '' });
+const mainCountry = (list) => {
+  const c = new Map();
+  for (const s of list) if (s.country) c.set(s.country, (c.get(s.country) || 0) + 1);
+  return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+};
+
+/** Página de una cuenca: /cuencas/<cuenca>/ con sus ríos y tramos y, en España, el enlace al SAIH. */
+function basinPage(name, list, t, site) {
+  const es = spanishBasin(name);
+  const url = `${site}${basinPath(name)}`;
+  const label = es ? `Demarcación hidrográfica ${/^Cuencas/.test(name) ? 'de las' : 'del'} ${name}` : `Cuenca del ${name}`;
+  const countries = [...new Set(list.map((s) => s.country).filter(Boolean))];
+  const km = list.reduce((a, s) => a + (s.km || 0), 0);
+  const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
+  const verified = list.some((s) => s.verified);
+  const byRiver = new Map();
+  for (const s of list) {
+    const r = riverSlug(s);
+    if (!byRiver.has(r)) byRiver.set(r, []);
+    byRiver.get(r).push(s);
+  }
+  const rivers = [...byRiver.values()].sort((a, b) => b.length - a.length || coll.compare(a[0].river || '', b[0].river || ''));
+  const h = heroPic(img);
+  const chainOf = (rl) => {
+    // La cadena más repetida entre los tramos del río (de la cuenca principal al afluente).
+    // Se corta en el propio río: los arroyos que siguen son del embarque, no del río.
+    const nz = (v) => norm(v).replace(/c/g, 'z'); // Ribagorça / Ribagorza
+    const rn = nz(rl[0].river);
+    const n = new Map();
+    for (const s of rl) {
+      const parts = String(s.basinChain || '').split('›').map((x) => x.trim()).filter(Boolean);
+      const i = parts.findIndex((x) => nz(x) === rn || nz(x).includes(rn) || (rn.includes(nz(x)) && nz(x).length > 3));
+      const c = (i >= 0 ? parts.slice(0, i + 1) : parts).join(' › ');
+      if (c.includes('›')) n.set(c, (n.get(c) || 0) + 1);
+    }
+    return [...n].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0]?.[0] || '';
+  };
+  return withMeta(t.head, {
+    title: `${label}: rutas de packraft y kayak · The River Guide`,
+    desc: `${list.length} tramo${list.length > 1 ? 's' : ''} en ${rivers.length} río${rivers.length > 1 ? 's' : ''} de la cuenca del ${name} (${countries.join(', ')}) documentados por Packrafting.cat${es ? `, con enlace a los datos en tiempo real del ${es.src}` : ''}.`,
+    url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
+  }) + `
+  <main class="tramo">
+    <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
+      <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
+      <h1>${esc(label)}</h1>
+      <p class="lead">${esc(countries.join(' · '))} · ${rivers.length} río${rivers.length > 1 ? 's' : ''} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}</p>
+      <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ cuenca: name })}">Ver en el mapa</a>${es ? `<a class="btn big ghost" href="${esc(es.url)}" target="_blank" rel="noopener">Caudales en tiempo real · ${esc(es.src)} ↗</a>` : ''}</div>
+      ${es ? `<p class="basin-org">${esc(es.org)} · código ${esc(es.code)}</p>` : ''}
+    </div></section>
+    <div class="wrap idx">
+      <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
+      ${rivers.map((rl) => {
+        rl.sort((a, b) => coll.compare(a.section || '', b.section || ''));
+        const c = chainOf(rl);
+        return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h2><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h2>${c ? `<p class="basin-chain">${esc(c)}</p>` : ''}<ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`;
+      }).join('\n      ')}
+    </div>
+  </main>
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+}
+
+/** Índice de cuencas: /cuencas/. Primero las demarcaciones españolas; después, el resto por país. */
+function basinIndexPage(groups, t, site) {
+  const card = ([name, list]) => {
+    const es = spanishBasin(name);
+    const rivers = new Set(list.map((s) => riverSlug(s))).size;
+    return `<li><a href="${basinPath(name)}"><b>${esc(name)}</b><small>${rivers} río${rivers > 1 ? 's' : ''} · ${list.length} tramo${list.length > 1 ? 's' : ''}${es ? ` · ${esc(es.src)}` : ''}</small></a></li>`;
+  };
+  const spain = groups.filter(([n]) => spanishBasin(n)).sort((a, b) => b[1].length - a[1].length);
+  const rest = new Map();
+  for (const g of groups.filter(([n]) => !spanishBasin(n))) {
+    const c = mainCountry(g[1]) || 'Otros';
+    if (!rest.has(c)) rest.set(c, []);
+    rest.get(c).push(g);
+  }
+  const restSorted = [...rest].sort((a, b) => coll.compare(a[0], b[0]));
+  const total = groups.reduce((a, g) => a + g[1].length, 0);
+  return withMeta(t.head, {
+    title: 'Cuencas hidrográficas: rutas de packraft y kayak · The River Guide',
+    desc: `${groups.length} cuencas hidrográficas con ${total} tramos de packraft y kayak. En España, por demarcación hidrográfica y con enlace al SAIH de cada una para ver los caudales en tiempo real.`,
+    url: `${site}/cuencas/`, image: `${site}/img/og-default.jpg`, noindex: false,
+  }) + `
+  <main class="tramo">
+    <section class="hero-guide hero-index"><div class="wrap">
+      <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
+      <h1>Cuencas hidrográficas</h1>
+      <p class="lead">${groups.length} cuencas · ${total} tramos. En España, cada demarcación hidrográfica con su sistema de datos en tiempo real (SAIH); fuera, la cuenca del río que llega al mar.</p>
+    </div></section>
+    <div class="wrap idx basin-index">
+      <h2>España</h2>
+      <ul class="basin-cards">${spain.map(card).join('')}</ul>
+      ${restSorted.map(([c, gs]) => `<h2>${esc(c)}</h2><ul class="basin-cards">${gs.sort((a, b) => b[1].length - a[1].length || coll.compare(a[0], b[0])).map(card).join('')}</ul>`).join('\n      ')}
+    </div>
+  </main>
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+}
+
+/** Tramos agrupados por cuenca (nombre oficial en España). Sin cuenca o «Mar»/«Lago»: fuera. */
+export function basinGroups(sections) {
+  const m = new Map();
+  for (const s of sections) {
+    const n = basinName(s.basin);
+    if (!n || /^(mar|lago)\b/i.test(n)) continue;
+    if (!m.has(n)) m.set(n, []);
+    m.get(n).push(s);
+  }
+  return [...m];
 }
 
 export async function buildSectionPages(sections, { publicDir, site, writeIfChanged }) {
@@ -349,5 +469,16 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
       for (const d of await readdir(path.join(rios, r))) if (d !== 'index.html' && !subs.has(d)) await rm(path.join(rios, r, d), { recursive: true, force: true });
     }
   }
+  // Páginas de cuenca.
+  const groups = basinGroups(sections);
+  const keepB = new Set(['index.html']);
+  if (await writeIfChanged(path.join(publicDir, 'cuencas', 'index.html'), basinIndexPage(groups, t, site))) n++;
+  for (const [name, list] of groups) {
+    const dir = basinPath(name).split('/')[2];
+    keepB.add(dir);
+    if (await writeIfChanged(path.join(publicDir, 'cuencas', dir, 'index.html'), basinPage(name, list, t, site))) n++;
+  }
+  const cu = path.join(publicDir, 'cuencas');
+  if (existsSync(cu)) for (const d of await readdir(cu)) if (!keepB.has(d)) await rm(path.join(cu, d), { recursive: true, force: true });
   return n;
 }

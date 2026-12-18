@@ -131,7 +131,7 @@ function riversPage(rivers, total, t, site) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa.`, `${rivers.length} ríos`, 'Filtra por río, país o tramo…')
+  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${rivers.length} ríos`, 'Filtra por río, país o tramo…')
     + `\n  <main class="wrap idx">\n    ${letterNav(letters)}\n    ${body}\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 

@@ -41,6 +41,7 @@ import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
+import { basinName } from '../public/js/basins.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -461,9 +462,12 @@ function buildSection(get, id, sourceRow) {
   };
 }
 
+// Cuenca para el filtro del mapa (nombre oficial en España; «Mar» y «Lago» no son cuencas).
+const indexBasin = (b) => { const n = basinName(b); return n && !/^(mar|lago)\b/i.test(n) ? n : null; };
+
 /** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
 const toIndex = (s) => ({
-  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}),
+  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
