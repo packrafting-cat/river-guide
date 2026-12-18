@@ -238,3 +238,119 @@ function bindChart(box, series, on) {
   svg.addEventListener('pointerleave', out);
   svg.addEventListener('touchmove', move, { passive: true });
 }
+
+// ------------------------------------------------------------------ estado de navegación (resumen arriba)
+// Lo más importante de la ficha: ¿hay agua para navegarlo ahora? Valor actual (o el último, con aviso si es
+// antiguo), estado según el rango de navegación (colores como Rivermap) y cómo cambia la dificultad.
+// Si hay rangos de varias fuentes que no coinciden, se puede elegir cuál usar.
+const RKEY = 'rg-flow-range';
+const STALE_H = 3; // a partir de 3 h sin lecturas, el valor ya no es «actual»
+const LEVELS = {
+  vlow: { c: 'vlow', t: 'Por debajo del mínimo', d: 'Seguramente no navegable: demasiado poca agua' },
+  low: { c: 'low', t: 'Bajo · navegable', d: 'En el mínimo: más técnico y con más roca; la dificultad suele bajar un grado' },
+  good: { c: 'good', t: 'Nivel ideal', d: 'En su rango ideal: la dificultad es la de la guía' },
+  high: { c: 'high', t: 'Alto', d: 'Más agua y más empuje que lo ideal: pide más experiencia' },
+  vhigh: { c: 'vhigh', t: 'Por encima de lo recomendado', d: 'Más alto que el máximo recomendado: la dificultad suele subir un grado y puede ser peligroso' },
+  in: { c: 'good', t: 'Dentro del rango', d: 'Entre el mínimo y el máximo recomendados' },
+};
+/** Grado con un paso menos o más: «IV» → «IV−» / «IV+», «III-IV» → «III-IV−». */
+const shift = (g, dir) => (g ? `${String(g).replace(/[+−-]$/, '')}${dir < 0 ? '−' : '+'}` : '');
+function levelOf(v, r) {
+  if (v == null || !r) return null;
+  if (r.min != null && v < r.min) return 'vlow';
+  if (r.max != null && v > r.max) return 'vhigh';
+  if (r.gmin != null && v < r.gmin) return 'low';
+  if (r.gmax != null && v > r.gmax) return 'high';
+  if (r.gmin != null || r.gmax != null) return 'good';
+  return 'in';
+}
+/** Rangos del tramo: los de cada fuente (flow.ranges) o, en fichas antiguas, el combinado de la hoja. */
+function rangesOf(f) {
+  if (f?.ranges?.length) return f.ranges;
+  const r = rangeOf(f || {});
+  return r ? [{ src: 'Rivermap', on: r.on, min: r.min, gmin: r.good?.[0] ?? null, gmax: r.good?.[1] ?? null, max: r.max }] : [];
+}
+const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
+const rangeText = (r) => [r.min != null && `mín. ${fmtV(r.min, r.on)}`, r.gmin != null && `ideal ${r.gmin === r.gmax ? fmtV(r.gmin, r.on) : `${fmtV(r.gmin, r.on)}–${fmtV(r.gmax, r.on)}`}`, r.max != null && `máx. ${fmtV(r.max, r.on)}`].filter(Boolean).join(' · ');
+
+/** Resumen del estado de navegación en `el` (un <div data-flow-status>) para el tramo `d`. */
+export async function mountFlowStatus(el, d) {
+  if (!el) return;
+  if (d.kind && d.kind !== 'river') { el.remove(); return; }
+  el.className = 'fs';
+  const opts = optionsFor(d);
+  const api = opts.filter((o) => o.api);
+  const ranges = rangesOf(d.flow);
+  const links = opts.filter((o) => !o.api);
+  const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
+
+  if (!api.length) {
+    el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>Sin información de caudal en tiempo real</b>
+      <small>${ranges.length ? `Rango recomendado (${esc(ranges[0].src)}): ${esc(rangeText(ranges[0]))}. ` : ''}${links.length ? 'Consulta el caudal en: ' : ''}</small>${linkHtml(links)}</div></div>`;
+    return;
+  }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nada */ }
+  // Primero la estación elegida en el bloque «Caudal» (si la hay); si no da datos, las demás con API.
+  const order = [...api.filter((x) => x.key === saved[d.id]), ...api.filter((x) => x.key !== saved[d.id])];
+  el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
+  const get = (o) => {
+    const k = `${o.key}|1`;
+    if (!cache.has(k)) cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=1`).then((r) => r.json()).catch(() => ({ error: 'No se ha podido conectar' })));
+    return cache.get(k);
+  };
+  let o = order[0], x = await get(o);
+  for (const alt of order.slice(1)) {
+    if (x.last && (x.last.q != null || x.last.h != null) && Date.now() - x.last.t < STALE_H * 36e5) break;
+    const y = await get(alt);
+    // Se queda con la que tenga el dato más reciente.
+    if (y.last && (!x.last || y.last.t > x.last.t)) { o = alt; x = y; }
+  }
+  const k = `${o.key}|1`;
+  const L = x.last;
+  if (!L || (L.q == null && L.h == null)) {
+    cache.delete(k);
+    el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>Ahora no hay datos de caudal</b>
+      <small>La estación (${esc(o.label)}) no ha dado lecturas${x.error ? ` (${esc(x.error)})` : ''}. Consúltala en su web: </small>${linkHtml([{ ...o, url: x.station?.url || o.url }, ...links])}</div></div>`;
+    return;
+  }
+  // Magnitud: caudal si hay (preferido), salvo que los rangos solo estén en nivel y haya nivel.
+  const qR = ranges.filter((r) => r.on === 'q'), hR = ranges.filter((r) => r.on === 'h');
+  const on = L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h';
+  const v = on === 'q' ? L.q : L.h;
+  const t = (on === 'q' ? L.tq : L.th) || L.t;
+  const stale = Date.now() - t > STALE_H * 36e5;
+  const usable = on === 'q' ? qR : hR;
+  let rsaved = {};
+  try { rsaved = JSON.parse(localStorage.getItem(RKEY)) || {}; } catch { /* nada */ }
+  let r = usable.find((x) => x.src === rsaved[d.id]) || usable[0] || null;
+
+  const T = x.trend?.[on];
+  const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
+  const draw = () => {
+    const lv = levelOf(v, r);
+    const L2 = lv ? LEVELS[lv] : null;
+    const grade = d.grade || d.g || '';
+    const gTxt = lv === 'low' && grade ? ` (aprox. ${shift(grade, -1)})` : lv === 'vhigh' && grade ? ` (aprox. ${shift(grade, +1)})` : lv === 'good' && grade ? ` (${grade})` : '';
+    // ¿Las fuentes de rango dicen cosas distintas para este valor? Entonces se ofrece elegir.
+    const verdicts = new Set(usable.map((x) => levelOf(v, x)));
+    const pick = usable.length > 1 ? `<label class="fs-pick">Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select>${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</label>` : '';
+    el.innerHTML = `
+      <div class="fs-row ${L2 ? L2.c : 'none'}${stale ? ' stale' : ''}">
+        <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
+        <div class="fs-main">
+          <div class="fs-top"><b class="fs-state">${L2 ? esc(L2.t) : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
+          ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
+          ${pick}
+        </div>
+      </div>`;
+    el.querySelector('select')?.addEventListener('change', (e) => {
+      r = usable.find((x) => x.src === e.target.value) || r;
+      try { rsaved[d.id] = r.src; localStorage.setItem(RKEY, JSON.stringify(rsaved)); } catch { /* nada */ }
+      draw();
+    });
+  };
+  draw();
+}

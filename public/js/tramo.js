@@ -6,7 +6,7 @@ import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
-import { mountFlow } from './flow-live.js?v=3';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=4';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
@@ -348,3 +348,4 @@ document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggle
 
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);
+mountFlowStatus(document.querySelector('[data-flow-status]'), data);

@@ -3,7 +3,7 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact } from './tramo-info.js?v=6';
-import { mountFlow, hasLiveFlow } from './flow-live.js?v=3';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=4';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { hit } from './hit.js';
@@ -404,6 +404,7 @@ function detailHtml(d) {
       ].filter(Boolean).join(' › ')}</p>
       <h2>${esc(d.river)}</h2>
       <p class="subtitle">${esc(d.section)}</p>
+      ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
       ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.links?.blog ? `<a class="btn primary blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a> ` : ''}${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${communityBar(d)}
@@ -457,6 +458,7 @@ async function select(id, { fly = true } = {}) {
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
     mountFlow(body.querySelector('[data-flow-live]'), d);
+    mountFlowStatus(body.querySelector('[data-flow-status]'), d);
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
     body.querySelectorAll('[data-crumb]').forEach((a) => a.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;

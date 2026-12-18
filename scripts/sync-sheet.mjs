@@ -83,6 +83,49 @@ function slugify(s) {
 }
 
 /** Número con coma o punto decimal («43,388» o «43.388»). */
+/** Número con unidad opcional («25», «0,55m», «40 cm», «1m») → { v, on: 'q'|'h' } (nivel en metros). */
+function qty(v, units) {
+  const t = String(v ?? '').trim().replace(',', '.');
+  const m = t.match(/-?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  const n = Number(m[0]);
+  const u = (t.slice(m.index + m[0].length) || units || '').toLowerCase();
+  if (/cm/.test(u)) return { v: n / 100, on: 'h' };
+  if (/^\s*m\b(?!³|3)|metro/.test(u)) return { v: n, on: 'h' };
+  return { v: n, on: 'q' };
+}
+/** Rangos de navegación de cada fuente, normalizados a { src, on, min, gmin, gmax, max }. */
+function flowRanges({ rivermap, ww, riverapp, sheet }) {
+  const out = [];
+  const ok = (r) => r && [r.min, r.gmin, r.gmax, r.max].filter((x) => x != null).every((x, i, a) => i === 0 || x >= a[i - 1]);
+  // Rivermap: mínimo, rango ideal «20-70» y máximo; unidades de su columna.
+  {
+    const [mn, good, mx, units] = rivermap;
+    const a = qty(mn, units), z = qty(mx, units);
+    const g = String(good ?? '').replace(/,/g, '.').match(/\d+(?:\.\d+)?/g)?.map((x) => qty(x, units));
+    const on = (a || z || g?.[0])?.on;
+    const r = on && { src: 'Rivermap', on, min: a?.v ?? null, gmin: g?.[0]?.v ?? null, gmax: g?.at(-1)?.v ?? null, max: z?.v ?? null };
+    if (r && ok(r)) out.push(r);
+  }
+  // whitewater.guide (min / opt / max) y RiverApp (Low / Med / High): la zona ideal va de la mitad entre
+  // el mínimo y el óptimo a la mitad entre el óptimo y el máximo.
+  for (const [src, [mn, op, mx]] of [['whitewater.guide', ww], ['RiverApp', riverapp]]) {
+    const a = qty(mn), o = qty(op), z = qty(mx);
+    const on = (a || o || z)?.on;
+    if (!on || [a, o, z].some((x) => x && x.on !== on)) continue;
+    const r = { src, on, min: a?.v ?? null, max: z?.v ?? null, gmin: null, gmax: null };
+    if (o) { r.gmin = a ? +((a.v + o.v) / 2).toFixed(3) : o.v; r.gmax = z ? +((o.v + z.v) / 2).toFixed(3) : o.v; }
+    if ((r.min != null || r.max != null) && ok(r)) out.push(r);
+  }
+  // Columnas propias de la hoja (Caudal Min / Max).
+  {
+    const a = qty(sheet[0]), z = qty(sheet[1]);
+    const r = (a || z) && { src: 'Packrafting.cat', on: (a || z).on, min: a?.v ?? null, gmin: null, gmax: null, max: z?.v ?? null };
+    if (r && ok(r)) out.push(r);
+  }
+  return out;
+}
+
 function num(v) {
   const s = clean(v).replace(/\s/g, '');
   if (!s) return null;
@@ -331,6 +374,15 @@ function buildSection(get, id, sourceRow) {
     max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
     units: rmUnits,
   };
+  // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
+  // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
+  const ranges = flowRanges({
+    rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
+    ww: [get('min'), get('opt'), get('max')],
+    riverapp: [get('Low'), get('Med'), get('High')],
+    sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max')],
+  });
+  if (ranges.length) flow.ranges = ranges;
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
   // Desnivel y pendientes que vienen en la hoja (copiados de RiverApp): para comparar con los del GPX.
   const refDrop = num(get('Drop')), refGrad = num(get('Gradient')), refTop = num(get('Top gradient'));

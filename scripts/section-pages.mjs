@@ -88,7 +88,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=6">
-  <link rel="stylesheet" href="/css/flow.css?v=2">
+  <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
@@ -191,6 +191,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
           <a class="btn" href="#compartir">Compartir</a>
           ${s.highlights ? `<button type="button" class="btn hz-btn" data-hazard aria-expanded="false">⚠️ Rápidos y peligros</button>` : ''}
         </div>
+        ${s.kind === 'river' ? '<div data-flow-status></div>' : ''}
       </header>
       <div id="cm-bar-slot"></div>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
@@ -280,7 +281,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=12"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=13"></script>');
 }
 
 function riverPage(name, list, t, site) {

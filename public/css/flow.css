@@ -49,3 +49,36 @@
 [data-theme=dark] .fl-status { background: #12403d; color: #8fe3dc; }
 [data-theme=dark] .fl-status.low, [data-theme=dark] .fl-status.high { background: #4a1f1a; color: #ffb4a9; }
 [data-theme=dark] .fl-status.fair, [data-theme=dark] .fl-status.fair-high { background: #4a3510; color: #ffd28a; }
+
+/* ---------- Estado de navegación según el caudal actual (arriba en la ficha) ---------- */
+/* Colores como Rivermap: azul = mínimo navegable, verde = ideal, amarillo = alto, rojo = por encima. */
+.fs { margin: 10px 0 12px; }
+.fs-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid #dfe6ea; background: #f6f8f9; border-left-width: 6px; }
+.fs-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; background: #b8c2c9; box-shadow: 0 0 0 3px rgba(0,0,0,.05); }
+.fs-main, .fs-row > div { min-width: 0; flex: 1; }
+.fs-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.fs-state { font-size: 16px; }
+.fs-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fs-val small { font-size: 12px; font-weight: 500; opacity: .7; }
+.fs-row small { display: block; font-size: 13px; line-height: 1.4; margin-top: 3px; color: #46545e; }
+.fs-row .fs-warn { color: #8a5a00; background: #fff4d6; border-radius: 6px; padding: 3px 7px; margin-top: 6px; display: inline-block; }
+.fs-row .fs-range { color: #5b6b76; }
+.fs-links a { font-size: 13px; }
+.fs-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: #46545e; }
+.fs-pick select { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid #cfd9df; background: #fff; }
+.fs-diff { font-size: 12px; background: #fff4d6; color: #8a5a00; border-radius: 999px; padding: 1px 7px; }
+.fs-row.vlow  { border-color: #c5ccd2; border-left-color: #7b8790; background: #f1f3f5; } .fs-dot.vlow  { background: #7b8790; }
+.fs-row.low   { border-color: #b9cdf5; border-left-color: #1f5fd6; background: #edf3ff; } .fs-dot.low   { background: #1f5fd6; }
+.fs-row.good  { border-color: #b6e2c3; border-left-color: #1f9d4c; background: #ebf8ef; } .fs-dot.good  { background: #1f9d4c; }
+.fs-row.high  { border-color: #f1dc8c; border-left-color: #e0a800; background: #fff8dc; } .fs-dot.high  { background: #e0a800; }
+.fs-row.vhigh { border-color: #f2b9b3; border-left-color: #d0352a; background: #fdeceb; } .fs-dot.vhigh { background: #d0352a; }
+.fs-row.stale { background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,.025) 10px 20px); }
+.fs-row.stale .fs-val { opacity: .75; }
+.fs-row.vlow .fs-state { color: #4d5860; } .fs-row.low .fs-state { color: #1648a8; } .fs-row.good .fs-state { color: #147a39; }
+.fs-row.high .fs-state { color: #7a5c00; } .fs-row.vhigh .fs-state { color: #a8261d; }
+.fs-trend { font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .fs-row { color: inherit; }
+}
+:root[data-theme="dark"] .fs-row { background: #1e2a31; border-color: #33434d; }
+:root[data-theme="dark"] .fs-row small { color: #b7c4cc; }
