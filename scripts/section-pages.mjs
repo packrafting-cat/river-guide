@@ -87,7 +87,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=6">
-  <link rel="stylesheet" href="/css/flow.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/flow.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
@@ -149,7 +149,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], ['#meteo', 'Meteo'], hasFlow && ['#caudal', 'Caudal'],
+  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
@@ -211,11 +211,6 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-            ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">Rango orientativo de Packrafting.cat.</p>` : ''}
-            ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
-            ${live ? '<div data-flow-live></div>' : ''}
-          </section>` : ''}
 
         </div>
         <aside class="tr-side">
@@ -231,6 +226,11 @@ function sectionPage(s, siblings, t, site, descents = []) {
       </div>
 
       <div class="tr-full">
+      ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
+        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">Rango orientativo de Packrafting.cat.</p>` : ''}
+        ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
+        ${live ? '<div data-flow-live></div>' : ''}
+      </section>` : ''}
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
             ${s.start ? `<div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>` : ''}
             <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
@@ -276,7 +276,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=9"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=10"></script>');
 }
 
 function riverPage(name, list, t, site) {

@@ -150,7 +150,7 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === st.days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${chart(x.series, st.on, range && range.on === st.on ? range : null, st.days)}
+      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days))}
       ${x.since && Date.now() - x.since < st.days * 864e5 * 0.9 ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }))}: la guía va guardando las lecturas.</p>` : ''}
       <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${esc(x.source.license)})</span>` : ''}.
         Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`;
@@ -163,7 +163,8 @@ export function mountFlow(el, d) {
 }
 
 // ------------------------------------------------------------------ gráfico (SVG, sin librerías)
-const W = 600, H = 170, P = { l: 44, r: 10, t: 10, b: 22 };
+const P = { l: 44, r: 10, t: 10, b: 22 };
+let W = 600, H = 170; // se ajustan al ancho real del bloque en cada dibujo
 
 function chart(series, on, range, days) {
   const i = on === 'q' ? 1 : 2;
@@ -191,11 +192,11 @@ function chart(series, on, range, days) {
     if (g) zones += `<rect class="z-good" x="${P.l}" width="${W - P.l - P.r}" y="${clampY(g[1])}" height="${Math.max(clampY(g[0]) - clampY(g[1]), 1)}"/>`;
   }
   const ticksY = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v, Math.abs(hi - lo) < 3 ? 2 : Math.abs(hi) < 30 ? 1 : 0)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
-  const nT = days <= 1 ? 6 : days <= 7 ? days : 6;
+  const nT = Math.max(3, Math.min(days <= 1 ? Math.round(W / 90) : days <= 7 ? days : Math.round(W / 110), 12));
   const ticksX = Array.from({ length: nT + 1 }, (_, k) => t0 + ((t1 - t0) * k) / nT).slice(1, -1)
     .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(days <= 1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }))}</text>`).join('');
   return `<div class="fl-chart" data-t0="${t0}" data-t1="${t1}" data-lo="${lo}" data-hi="${hi}">
-    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} de los últimos ${days} días">
+    <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} de los últimos ${days} días">
       <g class="grid">${ticksY}</g>${zones}
       <path class="area" d="${area}"/><path class="line" d="${line}"/>
       <g class="ax">${ticksX}</g>

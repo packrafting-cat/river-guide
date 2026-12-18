@@ -28,7 +28,7 @@
 .fl-seg button + button { border-left: 1px solid var(--line, #e2e8ec); }
 .fl-seg button[aria-pressed="true"] { background: var(--accent, #19a7a0); color: #fff; }
 .fl-chart { position: relative; }
-.fl-chart svg { display: block; width: 100%; height: 170px; touch-action: pan-y; }
+.fl-chart svg { display: block; width: 100%; touch-action: pan-y; }
 .fl-chart .grid line { stroke: var(--line, #e2e8ec); stroke-width: 1; }
 .fl-chart text { font-size: 10px; fill: var(--muted, #5b6b76); }
 .fl-chart .line { fill: none; stroke: var(--accent-ink, #0d6f6a); stroke-width: 2; vector-effect: non-scaling-stroke; }
