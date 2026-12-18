@@ -58,10 +58,18 @@
     "trailCode": "https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 14.39,
+    "matched": true
+  },
   "page": "/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
 }

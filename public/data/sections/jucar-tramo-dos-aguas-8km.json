@@ -61,10 +61,18 @@
     "photos": "https://photos.app.goo.gl/XDzfrKceYxCMms8x8"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.2,
+    "matched": true
+  },
   "page": "/rios/jucar/tramo-dos-aguas-8km/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -55,10 +55,18 @@
     "rivermap": "https://rivermap.org/map/?inf=5195"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.07,
+    "matched": true
+  },
   "page": "/rios/mala-rijeka/mala-rijeka/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

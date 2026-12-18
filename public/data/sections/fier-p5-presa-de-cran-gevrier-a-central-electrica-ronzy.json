@@ -80,10 +80,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca21e4b03f58295e7730"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.71,
+    "matched": true
+  },
   "page": "/rios/fier/p5-presa-de-cran-gevrier-a-central-electrica-ronzy/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

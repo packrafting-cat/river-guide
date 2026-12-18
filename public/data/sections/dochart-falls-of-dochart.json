@@ -83,10 +83,18 @@
     "Reino Unido",
     "Escocia"
   ],
-  "track": null,
+  "track": {
+    "km": 0.72,
+    "matched": true
+  },
   "page": "/rios/dochart/falls-of-dochart/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }
