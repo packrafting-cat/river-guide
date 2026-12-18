@@ -28,7 +28,7 @@ const DAYS = Math.min(Number((process.argv.join(' ').match(/--dias\s+(\d)/) || [
 
 // Petición por tipo de señal y día. Se puede cambiar sin tocar el código con la variable SAIH_EBRO_URL
 // ({tipo}, {fecha} AAAA-MM-DD y {apikey}), por si la API cambia el nombre de los parámetros.
-const URL_TPL = process.env.SAIH_EBRO_URL || 'https://www.saihebro.com/datos/apiopendata?tipo_senal={tipo}&fecha={fecha}&apikey={apikey}';
+const URL_TPL = process.env.SAIH_EBRO_URL || 'https://www.saihebro.com/datos/apiopendata?tipo_senal={tipo}&inicio={fecha}&apikey={apikey}';
 const TYPES = { QRIO: 'q', NRIO: 'h' };
 const TAG = /^([A-Z]\d{3})[A-Z0-9]*?(QRIO|NRIO)(\d?)$/;
 
