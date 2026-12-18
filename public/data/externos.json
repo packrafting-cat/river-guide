@@ -15360,7 +15360,7 @@
    }
   ]
  },
- "at": "2026-12-18T08:21:31.446Z",
+ "at": "2026-12-18T13:38:30.953Z",
  "riverapp": {
   "at": "2026-12-18T08:21:31.443Z",
   "matches": [
@@ -26612,6 +26612,5104 @@
     "da": 0.1,
     "db": 12.5,
     "alt": []
+   }
+  ]
+ },
+ "tcsources": {
+  "at": "2026-12-18T13:38:30.952Z",
+  "pages": 264,
+  "totalSections": 1712,
+  "domains": [
+   {
+    "host": "instagram.com",
+    "pages": 264,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "osum",
+     "eresma",
+     "mijares",
+     "cega",
+     "lanuza",
+     "cadiz"
+    ],
+    "examples": [
+     "https://www.instagram.com/thetrailcode/"
+    ],
+    "nRivers": 264
+   },
+   {
+    "host": "youtube.com",
+    "pages": 264,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "osum",
+     "eresma",
+     "mijares",
+     "cega",
+     "lanuza",
+     "cadiz"
+    ],
+    "examples": [
+     "https://www.youtube.com/@thetrailcode",
+     "https://www.youtube.com/watch?v=L9VboYhDlyA",
+     "https://www.youtube.com/watch?v=je-D361Cu-k",
+     "https://www.youtube.com/watch?v=7mCVaqp7wsw"
+    ],
+    "nRivers": 264
+   },
+   {
+    "host": "maps.google.com",
+    "pages": 264,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "osum",
+     "eresma",
+     "mijares",
+     "cega",
+     "lanuza",
+     "cadiz"
+    ],
+    "examples": [
+     "https://maps.google.com/?q=40.297993%2C-3.542658",
+     "https://maps.google.com/?q=40.211994%2C-3.559598",
+     "https://maps.google.com/?q=40.010881600901484%2C-4.7168845776468515",
+     "https://maps.google.com/?q=39.964941%2C-4.774061"
+    ],
+    "nRivers": 264
+   },
+   {
+    "host": "waze.com",
+    "pages": 264,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "osum",
+     "eresma",
+     "mijares",
+     "cega",
+     "lanuza",
+     "cadiz"
+    ],
+    "examples": [
+     "https://waze.com/?ll=40.297993%2C-3.542658&navigate=yes",
+     "https://waze.com/?ll=40.211994%2C-3.559598&navigate=yes",
+     "https://waze.com/?ll=40.010881600901484%2C-4.7168845776468515&navigate=yes",
+     "https://waze.com/?ll=39.964941%2C-4.774061&navigate=yes"
+    ],
+    "nRivers": 264
+   },
+   {
+    "host": "google.com",
+    "pages": 264,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "osum",
+     "eresma",
+     "mijares",
+     "cega",
+     "lanuza",
+     "cadiz"
+    ],
+    "examples": [
+     "https://www.google.com/maps?q=40.297993,-3.542658",
+     "https://www.google.com/maps?q=40.295407,-3.542602",
+     "https://www.google.com/maps?q=40.281715,-3.552210",
+     "https://www.google.com/maps?q=40.275510,-3.546124"
+    ],
+    "nRivers": 264
+   },
+   {
+    "host": "4-paddlers.com",
+    "pages": 98,
+    "rivers": [
+     "inn",
+     "bonne",
+     "lech",
+     "koritnica",
+     "raumunzach",
+     "inn-2",
+     "ese",
+     "brandenberger-ache",
+     "tarn",
+     "sava-dolinka",
+     "acheron",
+     "kintrishi"
+    ],
+    "examples": [
+     "https://4-paddlers.com/flussfuehrer/gewaesser/inn/imster-schlucht/",
+     "https://4-paddlers.com/flussfuehrer/gewaesser/bonne/pegel/online/entraigues/",
+     "https://4-paddlers.com/flussfuehrer/gewaesser/bonne/valbonnais-pont-haut/",
+     "https://4-paddlers.com/flussfuehrer/gewaesser/lech/lech-warth/"
+    ],
+    "nRivers": 98
+   },
+   {
+    "host": "openstreetmap.org",
+    "pages": 93,
+    "rivers": [
+     "alberche",
+     "osum",
+     "guadalfeo",
+     "dunachale",
+     "solana",
+     "cabrera",
+     "mino",
+     "ulla",
+     "kitkajoki",
+     "gardon",
+     "tryweryn",
+     "besaya"
+    ],
+    "examples": [
+     "https://www.openstreetmap.org/way/32649584",
+     "https://www.openstreetmap.org/way/292746099",
+     "https://www.openstreetmap.org/way/34941077",
+     "https://www.openstreetmap.org/way/834202270"
+    ],
+    "nRivers": 93
+   },
+   {
+    "host": "eauxvives.org",
+    "pages": 90,
+    "rivers": [
+     "sella",
+     "mijares",
+     "dunachale",
+     "inn",
+     "noguera-pallaresa",
+     "gardon",
+     "ara",
+     "gave-de-larrau",
+     "neste-d-aure",
+     "agout",
+     "albarine",
+     "argens"
+    ],
+    "examples": [
+     "https://www.eauxvives.org/fr/rivieres/voir/Sella/parcours%3A2741",
+     "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2/parcours%3A3127",
+     "https://www.eauxvives.org/fr/rivieres/voir/oued-ahansal/parcours:1382",
+     "https://www.eauxvives.org/fr/rivieres/voir/Inn/parcours:2193"
+    ],
+    "nRivers": 90
+   },
+   {
+    "host": "commons.wikimedia.org",
+    "pages": 87,
+    "rivers": [
+     "tajo",
+     "gallego",
+     "salazar",
+     "inn",
+     "una",
+     "solana",
+     "aragon",
+     "bergantes",
+     "esera",
+     "noguera-pallaresa",
+     "cabrera",
+     "mino"
+    ],
+    "examples": [
+     "https://commons.wikimedia.org/wiki/File:Salto_de_Poveda_2601.jpg",
+     "https://commons.wikimedia.org/wiki/File:Els_Mallos_de_Riglos_i_el_riu_G%C3%A0llego_en_primer_terme.jpeg",
+     "https://commons.wikimedia.org/wiki/File:Foz_de_Arbay%C3%BAn_r%C3%ADo_cerca.jpg",
+     "https://commons.wikimedia.org/wiki/File:Innbr%C3%BCcken_L16_L61.png"
+    ],
+    "nRivers": 87
+   },
+   {
+    "host": "legifrance.gouv.fr",
+    "pages": 66,
+    "rivers": [
+     "agout",
+     "albarine",
+     "argens",
+     "bonne",
+     "buech",
+     "cher",
+     "dore",
+     "gardon-de-mialet",
+     "ariege-haute",
+     "cagne",
+     "eyrieux",
+     "correze-de-pradines"
+    ],
+    "examples": [
+     "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006833144",
+     "https://www.legifrance.gouv.fr/affichCodeArticle.do?cidTexte=LEGITEXT000006074220&idArticle=LEGIARTI000006833144"
+    ],
+    "nRivers": 66
+   },
+   {
+    "host": "hydro.eaufrance.fr",
+    "pages": 50,
+    "rivers": [
+     "ardeche",
+     "drac",
+     "gardon",
+     "gave-de-larrau",
+     "neste-d-aure",
+     "albarine",
+     "argens",
+     "buech",
+     "cher",
+     "dore",
+     "gardon-de-mialet",
+     "ariege-haute"
+    ],
+    "examples": [
+     "https://www.hydro.eaufrance.fr/stationhydro/V505401001/fiche",
+     "https://www.hydro.eaufrance.fr/stationhydro/W202202101/fiche",
+     "https://www.hydro.eaufrance.fr/stationhydro/V718401501/fiche",
+     "https://www.hydro.eaufrance.fr/stationhydro/Q724252001/fiche"
+    ],
+    "nRivers": 50
+   },
+   {
+    "host": "rivermap.org",
+    "pages": 33,
+    "rivers": [
+     "neste-d-aure",
+     "leza",
+     "agout",
+     "albarine",
+     "dore",
+     "gardon-de-mialet",
+     "ariege-haute",
+     "eyrieux",
+     "lech",
+     "correze-de-pradines",
+     "archiane",
+     "cere"
+    ],
+    "examples": [
+     "https://rivermap.org/map/?inf=1444",
+     "https://rivermap.org/reuse.php",
+     "https://rivermap.org/map/?inf=1566",
+     "https://rivermap.org/map/?inf=1006"
+    ],
+    "nRivers": 33
+   },
+   {
+    "host": "saihebro.com",
+    "pages": 27,
+    "rivers": [
+     "gallego",
+     "lanuza",
+     "salazar",
+     "aragon",
+     "bergantes",
+     "esera",
+     "noguera-pallaresa",
+     "ara",
+     "areta",
+     "cidacos",
+     "guatizalema",
+     "najerilla"
+    ],
+    "examples": [
+     "https://www.saihebro.com/tiempo-real/estacion-aforos-A059",
+     "https://saihebro.com/tiempo-real/estacion-embalses-E040-lanuza",
+     "https://www.saihebro.com/tiempo-real/estacion-aforos-A064-salazar-aspurz",
+     "https://www.saihebro.com/tiempo-real/estacion-aforos-A018-aragon-jaca"
+    ],
+    "nRivers": 27
+   },
+   {
+    "host": "chebro.es",
+    "pages": 26,
+    "rivers": [
+     "gallego",
+     "salazar",
+     "aragon",
+     "bergantes",
+     "esera",
+     "noguera-pallaresa",
+     "ara",
+     "cidacos",
+     "guatizalema",
+     "najerilla",
+     "oja",
+     "rudron"
+    ],
+    "examples": [
+     "https://www.chebro.es/documents/20121/318550/Instrucciones_cumplimiento_declaracion_responsable_navegacion%2B19-03-2026%2B%281%29.pdf/44f36ba5-ee28-76a5-a969-64d02679f62f?t=1774006666950",
+     "https://www.chebro.es/es/web/guest/navegacion-en-rios",
+     "https://www.chebro.es/documents/20121/319379/Tabla%2Banexo%2B4_Punto1C_web.pdf/875619bb-ad04-a71d-38c5-0e2bd3abc807?t=1630399462211",
+     "https://www.chebro.es/documents/20121/66562/07eseraAtlas.pdf/dda22cae-972f-f0a4-5d37-7f3f85d5c828"
+    ],
+    "nRivers": 26
+   },
+   {
+    "host": "geoportail.gouv.fr",
+    "pages": 18,
+    "rivers": [
+     "albarine",
+     "bonne",
+     "buech",
+     "coudoulous",
+     "dordogne",
+     "borne-haute-savoie",
+     "daronne",
+     "ese",
+     "fier",
+     "gave-d-ossau",
+     "arros",
+     "brezou"
+    ],
+    "examples": [
+     "https://www.geoportail.gouv.fr/carte?c=5.3628235,45.947735&z=17&l0=ORTHOIMAGERY.ORTHOPHOTOS::GEOPORTAIL:OGC:WMTS(1)&permalink=yes",
+     "https://www.geoportail.gouv.fr/carte?c=5.868799,44.894501&z=17",
+     "https://www.geoportail.gouv.fr/carte?c=5.764239,44.488675&z=17",
+     "https://www.geoportail.gouv.fr/carte?c=3.583414,43.981599&z=17"
+    ],
+    "nRivers": 18
+   },
+   {
+    "host": "id.eaufrance.fr",
+    "pages": 16,
+    "rivers": [
+     "albarine",
+     "argens",
+     "cher",
+     "dore",
+     "ariege-haute",
+     "cagne",
+     "eyrieux",
+     "correze-de-pradines",
+     "archiane",
+     "cere",
+     "clevieux",
+     "arre"
+    ],
+    "examples": [
+     "https://id.eaufrance.fr/ObstEcoul/ROE43137",
+     "https://id.eaufrance.fr/ObstEcoul/ROE43135",
+     "https://id.eaufrance.fr/ObstEcoul/ROE43127",
+     "https://id.eaufrance.fr/ObstEcoul/ROE43124"
+    ],
+    "nRivers": 16
+   },
+   {
+    "host": "sitebro-srv.chebro.es",
+    "pages": 15,
+    "rivers": [
+     "salazar",
+     "aragon",
+     "bergantes",
+     "esera",
+     "noguera-pallaresa",
+     "ara",
+     "cidacos",
+     "guatizalema",
+     "oja",
+     "rudron",
+     "leza",
+     "cinqueta"
+    ],
+    "examples": [
+     "https://sitebro-srv.chebro.es/server/rest/services/Sitebro_Internet/Inventario/MapServer/15",
+     "https://sitebro-srv.chebro.es/server/rest/services/Sitebro_Internet/Cartografia_general/MapServer/8",
+     "https://sitebro-srv.chebro.es/server/rest/services/Sitebro_Internet/Cartografia_general/MapServer/2",
+     "https://sitebro-srv.chebro.es/server/rest/services/Sitebro_Internet/Inventario/MapServer/87/query?objectIds=1119875&outFields=LRS_CODIGO_TXT%2CLRS_NOMBRE%2CLRS_FECHA_REFRESH&outSR=4326&f=pjson"
+    ],
+    "nRivers": 15
+   },
+   {
+    "host": "ign.es",
+    "pages": 14,
+    "rivers": [
+     "alberche",
+     "mijares",
+     "cabrera",
+     "mino",
+     "bernesga",
+     "luna",
+     "guadalquivir",
+     "alagon",
+     "bornova",
+     "escabas",
+     "sorbe",
+     "segura"
+    ],
+    "examples": [
+     "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG%3A3857&BBOX=-530641.9768318734%2C4861407.844947034%2C-529621.9768318734%2C4862087.844947034&WIDTH=750&HEIGHT=500&FORMAT=image%2Fjpeg",
+     "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A3857&BBOX=-68020.32%2C4883044.17%2C-67471.09%2C4883456.09&WIDTH=850&HEIGHT=638&FORMAT=image%2Fjpeg",
+     "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A3857&BBOX=-742512.67%2C5223155.66%2C-742038.60%2C5223511.22&WIDTH=850&HEIGHT=638&FORMAT=image%2Fjpeg",
+     "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A3857&BBOX=-985420.59%2C5144143.61%2C-984937.00%2C5144506.30&WIDTH=850&HEIGHT=638&FORMAT=image%2Fjpeg"
+    ],
+    "nRivers": 14
+   },
+   {
+    "host": "data.geopf.fr",
+    "pages": 13,
+    "rivers": [
+     "bonne",
+     "buech",
+     "gardon-de-mialet",
+     "ariege-haute",
+     "asco",
+     "clevieux",
+     "arre",
+     "douyge",
+     "arroux",
+     "duzon",
+     "borrey",
+     "chapeauroux"
+    ],
+    "examples": [
+     "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3%3Aconstruction_lineaire&cql_filter=cleabs%3D%27CONSLINE0000000007531104%27&srsName=CRS%3A84&outputFormat=application%2Fjson",
+     "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3%3Aconstruction_lineaire&cql_filter=cleabs%3D%27CONSLINE0000000007531105%27&srsName=CRS%3A84&outputFormat=application%2Fjson",
+     "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3%3Aconstruction_lineaire&cql_filter=cleabs%3D%27CONSLINE0000000075655817%27&srsName=CRS%3A84&outputFormat=application%2Fjson",
+     "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3%3Atroncon_hydrographique&cql_filter=cleabs%3D%27TRON_EAU0000002287764419%27&srsName=CRS%3A84&outputFormat=application%2Fjson"
+    ],
+    "nRivers": 13
+   },
+   {
+    "host": "kajaktour.de",
+    "pages": 11,
+    "rivers": [
+     "buech",
+     "cher",
+     "eyrieux",
+     "koritnica",
+     "asco",
+     "inn-2",
+     "fier",
+     "brandenberger-ache",
+     "acheron",
+     "chalaux",
+     "dourbie"
+    ],
+    "examples": [
+     "https://www.kajaktour.de/buechpetit.htm",
+     "https://www.kajaktour.de/cher.htm",
+     "https://www.kajaktour.de/eyrieux.htm",
+     "https://www.kajaktour.de/koritnica.htm"
+    ],
+    "nRivers": 11
+   },
+   {
+    "host": "kayakingspain.com",
+    "pages": 10,
+    "rivers": [
+     "gallego",
+     "salazar",
+     "dunachale",
+     "aragon",
+     "urrobi",
+     "leitzaran",
+     "cinqueta",
+     "oitaven",
+     "barrosa",
+     "xesta"
+    ],
+    "examples": [
+     "https://www.kayakingspain.com/info/guia-de-kayak",
+     "https://www.kayakingspain.com/noticias/rio-salazar-foz-de-arbayun",
+     "https://www.kayakingspain.com/noticias/rio-ahansal-canon-de-tilouguite",
+     "https://www.kayakingspain.com/noticias/rio-ahansal-gran-descenso"
+    ],
+    "nRivers": 10
+   },
+   {
+    "host": "saihtajo.chtajo.es",
+    "pages": 9,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "canal-del-guadarrama",
+     "alagon",
+     "bornova",
+     "escabas",
+     "sorbe",
+     "pelayo"
+    ],
+    "examples": [
+     "https://saihtajo.chtajo.es/aforosenrio",
+     "https://saihtajo.chtajo.es/embalses",
+     "https://saihtajo.chtajo.es/"
+    ],
+    "nRivers": 9
+   },
+   {
+    "host": "ris.bka.gv.at",
+    "pages": 9,
+    "rivers": [
+     "steyr",
+     "gurk",
+     "traun",
+     "ischler-ache",
+     "feldaist",
+     "pulkau",
+     "pielach",
+     "mendlingbach",
+     "aubach-voglau"
+    ],
+    "examples": [
+     "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=10000393",
+     "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008374",
+     "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251113_66/LGBLA_KA_20251113_66.html",
+     "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20000671"
+    ],
+    "nRivers": 9
+   },
+   {
+    "host": "connect.garmin.com",
+    "pages": 8,
+    "rivers": [
+     "jarama",
+     "tajo",
+     "gallego",
+     "nalon",
+     "sella",
+     "lanuza",
+     "sava",
+     "canal-del-guadarrama"
+    ],
+    "examples": [
+     "https://connect.garmin.com/modern/activity/18282074550",
+     "https://connect.garmin.com/modern/activity/19433403646",
+     "https://connect.garmin.com/modern/activity/17092550176",
+     "https://connect.garmin.com/modern/activity/11937666186"
+    ],
+    "nRivers": 8
+   },
+   {
+    "host": "chtajo.es",
+    "pages": 8,
+    "rivers": [
+     "jarama",
+     "alberche",
+     "tajo",
+     "alagon",
+     "bornova",
+     "escabas",
+     "sorbe",
+     "pelayo"
+    ],
+    "examples": [
+     "https://www.chtajo.es/documents/33827/691463/ANEXO%2BIII_Cauces.pdf/15a384b0-4415-bc2c-5b87-ef96b3ed0c3a",
+     "https://www.chtajo.es/documents/33827/798041/DR-ARU_NAVEGACION_INSTRUCCIONES+Y+REQUISITOS.pdf/258828fd-9b19-d6c0-d31f-9ccd49557048",
+     "https://www.chtajo.es/documents/d/guest/pelayo-pdf",
+     "https://www.chtajo.es/documents/d/guest/arenal-pdf"
+    ],
+    "nRivers": 8
+   },
+   {
+    "host": "boe.es",
+    "pages": 8,
+    "rivers": [
+     "jarama",
+     "mijares",
+     "mino",
+     "ulla",
+     "luna",
+     "ara",
+     "urrobi",
+     "narla"
+    ],
+    "examples": [
+     "https://www.boe.es/buscar/act.php?id=BOE-A-1994-19704",
+     "https://www.boe.es/buscar/doc.php?id=BOE-B-2026-37681",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-11228",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-1978-23916"
+    ],
+    "nRivers": 8
+   },
+   {
+    "host": "miteco.gob.es",
+    "pages": 8,
+    "rivers": [
+     "jarama",
+     "tajo",
+     "bornova",
+     "escabas",
+     "sorbe",
+     "segura",
+     "pas",
+     "agadon"
+    ],
+    "examples": [
+     "https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/inventario-obstaculos-transversales.html",
+     "https://www.miteco.gob.es/content/dam/miteco/es/agua/planes-y-estrategias/informes-de-viabilidad-de-obras-hidraulicas/rios_segura_tcm30-82509.pdf",
+     "https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/delimitacion-y-restauracion-del-dominio-publico-hidraulico/ficha_037_alto_agadon_tcm30-382962.pdf"
+    ],
+    "nRivers": 8
+   },
+   {
+    "host": "hydrodaten.admin.ch",
+    "pages": 8,
+    "rivers": [
+     "inn-2",
+     "moesa",
+     "aare",
+     "weisse-lutschine",
+     "necker",
+     "reuss",
+     "maggia",
+     "albula"
+    ],
+    "examples": [
+     "https://www.hydrodaten.admin.ch/de/seen-und-fluesse/stationen-und-daten/2265",
+     "https://www.hydrodaten.admin.ch/de/seen-und-fluesse/stationen-und-daten/2420",
+     "https://www.hydrodaten.admin.ch/de/seen-und-fluesse/stationen-und-daten/2029",
+     "https://www.hydrodaten.admin.ch/de/seen-und-fluesse/stationen-und-daten/2200"
+    ],
+    "nRivers": 8
+   },
+   {
+    "host": "riverguru.es",
+    "pages": 7,
+    "rivers": [
+     "aragon",
+     "ara",
+     "gave-de-larrau",
+     "urederra",
+     "real",
+     "gave-d-aydius",
+     "canal-roya"
+    ],
+    "examples": [
+     "https://www.riverguru.es/info/guia-de-kayak-river-guru",
+     "https://www.riverguru.es/noticias/rafting-rio-ara"
+    ],
+    "nRivers": 7
+   },
+   {
+    "host": "sede.xunta.gal",
+    "pages": 7,
+    "rivers": [
+     "arnego",
+     "ulla",
+     "lerez",
+     "verdugo",
+     "oitaven",
+     "xesta",
+     "ouro"
+    ],
+    "examples": [
+     "https://sede.xunta.gal/es/detalle-procedemento?codtram=AU214A",
+     "https://sede.xunta.gal/detalle-procedemento?codtram=AU214A&lang=gl",
+     "https://sede.xunta.gal/detalle-procedemento?codtram=AU214A&langId=es_ES"
+    ],
+    "nRivers": 7
+   },
+   {
+    "host": "arso.gov.si",
+    "pages": 6,
+    "rivers": [
+     "sava",
+     "sava-bohinjka",
+     "koritnica",
+     "selska-sora",
+     "krka",
+     "kupa"
+    ],
+    "examples": [
+     "https://www.arso.gov.si/vode/podatki/amp/H3080_t_1.html",
+     "https://www.arso.gov.si/vode/podatki/amp/H3250_t_1.html",
+     "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
+     "https://www.arso.gov.si/vode/podatki/amp/H8240_t_30.html"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "chcantabrico.es",
+    "pages": 6,
+    "rivers": [
+     "besaya",
+     "deva",
+     "pas",
+     "leitzaran",
+     "oria",
+     "aguera"
+    ],
+    "examples": [
+     "https://www.chcantabrico.es/documents/d/guest/anexo-2-cantabria",
+     "https://www.chcantabrico.es/documents/d/guest/anexo-2-principado-de-asturias",
+     "https://www.chcantabrico.es/documents/d/guest/anexo-2-pais-vasco"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "pnoa.ign.es",
+    "pages": 6,
+    "rivers": [
+     "besaya",
+     "deva",
+     "areta",
+     "escabas",
+     "sorbe",
+     "pas"
+    ],
+    "examples": [
+     "https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web",
+     "https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "riverapp.net",
+    "pages": 6,
+    "rivers": [
+     "neste-d-aure",
+     "gardon-de-mialet",
+     "eyrieux",
+     "lech",
+     "koritnica",
+     "daronne"
+    ],
+    "examples": [
+     "https://www.riverapp.net/en/station/52a0c9e0e4b03f58295e70a2",
+     "https://www.riverapp.net/en/station/52a0c9c5e4b03f58295e6f16",
+     "https://www.riverapp.net/en/station/52fa773230045a6748a5f4ba",
+     "https://www.riverapp.net/en/station/51b60957e4b082f2a473700e"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "geoservices.ign.fr",
+    "pages": 6,
+    "rivers": [
+     "neste-d-aure",
+     "ariege-haute",
+     "alet",
+     "pique",
+     "salat",
+     "vicdessos"
+    ],
+    "examples": [
+     "https://geoservices.ign.fr/bdtopo"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "equipements.sports.gouv.fr",
+    "pages": 6,
+    "rivers": [
+     "buech",
+     "cher",
+     "dore",
+     "fier",
+     "gave-d-ossau",
+     "borrey"
+    ],
+    "examples": [
+     "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/records?where=equip_numero%3D%27E001I051660008%27",
+     "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/records?where=equip_numero%3D%27E002I031400003%27",
+     "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/records?where=equip_numero%3D%27E001I634140001%27",
+     "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/records?where=equip_numero%3D%27E001I740190008%27&limit=1"
+    ],
+    "nRivers": 6
+   },
+   {
+    "host": "saih.chminosil.es",
+    "pages": 5,
+    "rivers": [
+     "cabrera",
+     "mino",
+     "narla",
+     "arnoia",
+     "couso"
+    ],
+    "examples": [
+     "https://saih.chminosil.es/index.php?url=%2Fdatos%2Fficha%2Festacion%3AA029%2Farea%3AHID",
+     "https://saih.chminosil.es/index.php?url=%2Fdatos%2Fficha%2Festacion%3AN025%2Farea%3AHID",
+     "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A009/area:HID",
+     "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A041/area:HID"
+    ],
+    "nRivers": 5
+   },
+   {
+    "host": "augasdegalicia.xunta.gal",
+    "pages": 5,
+    "rivers": [
+     "arnego",
+     "ulla",
+     "lerez",
+     "oitaven",
+     "ouro"
+    ],
+    "examples": [
+     "https://augasdegalicia.xunta.gal/c/document_library/get_file?file_path=/portal-augas-de-galicia/redeAforos/140515-Arnego-Ulla_es_gl.pdf",
+     "https://augasdegalicia.xunta.gal/c/document_library/get_file?file_path=/portal-augas-de-galicia/redeAforos/140540-Ulla-Teo_es_gl.pdf",
+     "https://augasdegalicia.xunta.gal/c/document_library/get_file?file_path=/portal-augas-de-galicia/redeAforos/140365-Lerez_es_gl.pdf",
+     "https://augasdegalicia.xunta.gal/c/document_library/get_file?file_path=/portal-augas-de-galicia/redeAforos/140165-Oitaven_es_gl.pdf"
+    ],
+    "nRivers": 5
+   },
+   {
+    "host": "xunta.gal",
+    "pages": 5,
+    "rivers": [
+     "arnego",
+     "verdugo",
+     "oitaven",
+     "arnoia",
+     "ouro"
+    ],
+    "examples": [
+     "https://www.xunta.gal/dog/Publicados/2023/20230220/AnuncioG0533-080223-0001_es.html",
+     "https://www.xunta.gal/dog/Publicados/2025/20251222/AnuncioG0760-111225-0005_es.html"
+    ],
+    "nRivers": 5
+   },
+   {
+    "host": "visor.saichcantabrico.es",
+    "pages": 4,
+    "rivers": [
+     "nalon",
+     "sella",
+     "nansa",
+     "besaya"
+    ],
+    "examples": [
+     "https://visor.saichcantabrico.es/"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "wikiloc.com",
+    "pages": 4,
+    "rivers": [
+     "guadalfeo",
+     "koritnica",
+     "sava-dolinka",
+     "acheron"
+    ],
+    "examples": [
+     "https://www.wikiloc.com/kayaking-canoeing-trails/descenso-del-guadalfeo-orgiva-265701049",
+     "https://www.wikiloc.com/kayaking-canoeing-trails/guadalfeo-262974615",
+     "https://www.wikiloc.com/rafting-trails/packrafting-rio-soca-camping-liza-kal-koritnica-srpenica-1-179977599",
+     "https://www.wikiloc.com/rafting-trails/packrafting-sava-dolinkariver-slovenia-kranjska-gora-dovje-179307734"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "api-features.idee.es",
+    "pages": 4,
+    "rivers": [
+     "guadalfeo",
+     "guadalquivir",
+     "segura",
+     "pas"
+    ],
+    "examples": [
+     "https://api-features.idee.es/collections/crossing/items/ES060HYCRSL0000001528099",
+     "https://api-features.idee.es/collections/crossing/items/ES050HYCRSL0000001511289",
+     "https://api-features.idee.es/collections/crossing/items/ES050HYCRSL0000001449289",
+     "https://api-features.idee.es/collections/watercourselink/items/ES050HYWCLL0000007797972"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "sircaduero.com",
+    "pages": 4,
+    "rivers": [
+     "solana",
+     "bernesga",
+     "luna",
+     "barbellido"
+    ],
+    "examples": [
+     "https://sircaduero.com/risr/EA085",
+     "https://sircaduero.com/risr/EA115",
+     "https://sircaduero.com/risr/EA075"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "maps.app.goo.gl",
+    "pages": 4,
+    "rivers": [
+     "esera",
+     "guadalquivir",
+     "nilo",
+     "acheron"
+    ],
+    "examples": [
+     "https://maps.app.goo.gl/NEMZC2ZSPXhQJdqUA",
+     "https://maps.app.goo.gl/WMnZ8XtJ8ZKWFMeB9",
+     "https://maps.app.goo.gl/ZneX2NzvH9t96uH46",
+     "https://maps.app.goo.gl/TWGf4UguhLuYhsDi7"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "chminosil.es",
+    "pages": 4,
+    "rivers": [
+     "cabrera",
+     "narla",
+     "arnoia",
+     "couso"
+    ],
+    "examples": [
+     "https://www.chminosil.es/sites/default/files/recursos/impresos/autorizaciones_concesiones/28.pdf"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "vimeo.com",
+    "pages": 4,
+    "rivers": [
+     "guatizalema",
+     "bonne",
+     "archiane",
+     "chalaux"
+    ],
+    "examples": [
+     "https://vimeo.com/182198945",
+     "https://vimeo.com/15683799",
+     "https://vimeo.com/124697202",
+     "http://www.vimeo.com/7459745"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "servizos.meteogalicia.gal",
+    "pages": 4,
+    "rivers": [
+     "lerez",
+     "verdugo",
+     "oitaven",
+     "ouro"
+    ],
+    "examples": [
+     "https://servizos.meteogalicia.gal/mgafos/estacions/estacions.action?request_locale=gl"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "sildre.nve.no",
+    "pages": 4,
+    "rivers": [
+     "gudbrandsdalslagen",
+     "valldola",
+     "unsetaa",
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://sildre.nve.no/station/2.145.0",
+     "https://sildre.nve.no/station/100.1.0",
+     "https://sildre.nve.no/station/2.265.0",
+     "https://sildre.nve.no/station/62.10.0"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "lfc.at",
+    "pages": 4,
+    "rivers": [
+     "argens",
+     "sava-bohinjka",
+     "inn-2",
+     "selska-sora"
+    ],
+    "examples": [
+     "https://lfc.at/fluesse.php?bid=671",
+     "https://lfc.at/fluesse.php?bid=500",
+     "https://lfc.at/fluesse.php?bid=463",
+     "https://lfc.at/fluesse.php?bid=102"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "rivers.raft.cz",
+    "pages": 4,
+    "rivers": [
+     "sava-bohinjka",
+     "koritnica",
+     "sava-dolinka",
+     "krka"
+    ],
+    "examples": [
+     "https://rivers.raft.cz/slovinsko/bohinjka.aspx?ID_reky=77",
+     "https://rivers.raft.cz/slovinsko/koritnica.aspx?ID_reky=188",
+     "https://rivers.raft.cz/slovinsko/dolinka.aspx?ID_reky=80&kilo=mapa",
+     "https://rivers.raft.cz/slovinsko/krka.aspx?ID_reky=86"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "vigicrues.gouv.fr",
+    "pages": 4,
+    "rivers": [
+     "gave-d-ossau",
+     "tarn",
+     "borrey",
+     "salat"
+    ],
+    "examples": [
+     "https://www.vigicrues.gouv.fr/station/Q610291001",
+     "https://www.vigicrues.gouv.fr/station/O340101002",
+     "https://www.vigicrues.gouv.fr/station/V251501002",
+     "https://www.vigicrues.gouv.fr/station/O036252001"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "hydro.chmi.cz",
+    "pages": 4,
+    "rivers": [
+     "uhlava",
+     "sazava",
+     "jihlava",
+     "luzicka-nisa"
+    ],
+    "examples": [
+     "https://hydro.chmi.cz/hppsevlist/download?lng=eng&seq=36008850",
+     "https://hydro.chmi.cz/hpps/pov/objekt/307068",
+     "https://hydro.chmi.cz/hppsevlist/download?seq=306997",
+     "https://hydro.chmi.cz/hppsevlist/download?lng=eng&seq=2497645"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "belex.sites.be.ch",
+    "pages": 4,
+    "rivers": [
+     "aare",
+     "weisse-lutschine",
+     "saane-sarine",
+     "schwarze-lutschine"
+    ],
+    "examples": [
+     "https://www.belex.sites.be.ch/app/de/texts_of_law/767.11",
+     "https://www.belex.sites.be.ch/api/fr/versions/3102/pdf_file",
+     "https://www.belex.sites.be.ch/app/de/texts_of_law/923.111"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "raft.cz",
+    "pages": 4,
+    "rivers": [
+     "jihlava",
+     "doubrava",
+     "svratka",
+     "luzicka-nisa"
+    ],
+    "examples": [
+     "https://www.raft.cz/morava/jihlava.aspx?id_reky=34",
+     "https://www.raft.cz/CECHY/doubrava.aspx",
+     "https://www.raft.cz/morava/svratka.aspx",
+     "https://www.raft.cz/CECHY/nisa.aspx?ID_reky=248&kilo=mapa"
+    ],
+    "nRivers": 4
+   },
+   {
+    "host": "sobreescalada.com",
+    "pages": 3,
+    "rivers": [
+     "jarama",
+     "mijares",
+     "najerilla"
+    ],
+    "examples": [
+     "https://sobreescalada.com/2021/02/13/bikeraft-en-el-parque-regional-del-sureste-de-rivas-vaciamadrid-a-titulcia/",
+     "https://sobreescalada.com/2023/08/20/packraft-en-el-rio-mijares-tramo-clasico-y-de-caballos-a-cola-de-embalse/",
+     "https://sobreescalada.com/2023/12/03/packraft-en-el-rio-najerilla-la-rioja/"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "es.wikiloc.com",
+    "pages": 3,
+    "rivers": [
+     "osum",
+     "mijares",
+     "supsa"
+    ],
+    "examples": [
+     "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-albania-osum-canyon-kanionet-e-sumit-175347046",
+     "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-mijares-monzona-campos-arenoso-186798176",
+     "https://es.wikiloc.com/rutas-kayac/rio-mijares-los-dines-o-ibanez-bajos-los-lucas-la-monzona-los-cantos-23445177",
+     "https://es.wikiloc.com/rutas-senderismo/31-10-26-rio-supsa-amb-sergi-class-ii-iii-ultim-riu-que-fem-a-georgia-mdinare-supsa-sergistan-ertad-294662488"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "saihduero.es",
+    "pages": 3,
+    "rivers": [
+     "eresma",
+     "cega",
+     "agadon"
+    ],
+    "examples": [
+     "https://www.saihduero.es/risr/EA526",
+     "https://www.saihduero.es/risr/EA016",
+     "https://www.saihduero.es/risr/EA501"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "saih.chj.es",
+    "pages": 3,
+    "rivers": [
+     "mijares",
+     "rambla-de-la-viuda",
+     "senia"
+    ],
+    "examples": [
+     "https://saih.chj.es/aforos/2725/chart",
+     "https://saih.chj.es/aforos/13917/chart",
+     "https://saih.chj.es/chj/saih/glayer?t=a"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "tirol.gv.at",
+    "pages": 3,
+    "rivers": [
+     "inn",
+     "brandenberger-ache",
+     "trisanna"
+    ],
+    "examples": [
+     "https://www.tirol.gv.at/fileadmin/buergerservice/bote/downloads/Bote06-2016.pdf",
+     "https://www.tirol.gv.at/fileadmin/themen/sport/wassersport-in-tirol/downloads/Beschraenkungen_auf_Wildwasserstrecken.pdf",
+     "https://www.tirol.gv.at/fileadmin/themen/sport/wassersport-in-tirol/downloads/Anlage_Rafting_VO_Stand_1-2020__002_.pdf",
+     "https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/schifffahrt/wildwasserstrecken/"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "chduero.es",
+    "pages": 3,
+    "rivers": [
+     "solana",
+     "bernesga",
+     "luna"
+    ],
+    "examples": [
+     "https://www.chduero.es/documents/20126/602521/HI%20DECLARACION%20RESPONSABLE%20NAVEGACION.pdf/fbf2a644-3ad9-b92b-9340-5bc9e302626b",
+     "https://www.chduero.es/documents/20126/89007/PHD15-060_00_AsigReserva-v03_04.pdf"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "aragon.es",
+    "pages": 3,
+    "rivers": [
+     "bergantes",
+     "ara",
+     "vallibierna"
+    ],
+    "examples": [
+     "https://www.aragon.es/-/r%C3%ADo-guadalope-meandros-del-r%C3%ADo-bergantes",
+     "https://www.aragon.es/documents/20127/3427740/ORDESA_PRUG_202202.pdf/a57774e9-9bcc-1763-c516-572c871332df",
+     "https://www.aragon.es/-/piscifactorias-publicas",
+     "https://www.aragon.es/-/planificacion-y-gestion-de-los-espacios-naturales-protegidos"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "necca.gov.gr",
+    "pages": 3,
+    "rivers": [
+     "arachthos",
+     "acheron",
+     "acheloos"
+    ],
+    "examples": [
+     "https://necca.gov.gr/mdpp/m-d-prostatevomenon-periochon-ipeirou/",
+     "https://necca.gov.gr/en/mdpp/management-unit-of-the-protected-areas-of-epirus-necca/"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "ceh.cedex.es",
+    "pages": 3,
+    "rivers": [
+     "deva",
+     "pas",
+     "aguera"
+    ],
+    "examples": [
+     "https://ceh.cedex.es/anuarioaforos/afo/estaf-datos.asp?indroea=1268",
+     "https://ceh.cedex.es/anuarioaforos/afo/estaf-datos.asp?indroea=1215",
+     "https://ceh.cedex.es/anuarioaforos/afo/estaf-datos.asp?indroea=1186"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "datos.chduero.es",
+    "pages": 3,
+    "rivers": [
+     "bernesga",
+     "luna",
+     "agadon"
+    ],
+    "examples": [
+     "https://datos.chduero.es/dataset/presas-y-azudes"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "kayakrioja.com",
+    "pages": 3,
+    "rivers": [
+     "cidacos",
+     "najerilla",
+     "oja"
+    ],
+    "examples": [
+     "https://kayakrioja.com/rios.php?id_rio=cidacos",
+     "https://kayakrioja.com/rios.php?id_rio=najerilla_t1&ver=mapa",
+     "https://kayakrioja.com/rios.php?id_rio=oja",
+     "https://kayakrioja.com/rios.php?id_rio=oja&ver=mapa"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "hubeau.eaufrance.fr",
+    "pages": 3,
+    "rivers": [
+     "argens",
+     "cagne",
+     "daronne"
+    ],
+    "examples": [
+     "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y511201001&grandeur_hydro=Q&size=1&sort=desc",
+     "https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_station=Y562511201",
+     "https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_station=V373000201",
+     "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=V373000201&grandeur_hydro=H%2CQ&sort=desc"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "whitewater.guide",
+    "pages": 3,
+    "rivers": [
+     "cinqueta",
+     "narla",
+     "oitaven"
+    ],
+    "examples": [
+     "https://whitewater.guide/sections/478d5200-8b8e-11ea-9494-5b0ab31325e4",
+     "https://whitewater.guide/sections/58ff1280-c807-11ee-bec0-d71b102b1943",
+     "https://whitewater.guide/sections/3439867a-4242-11e8-aa0e-b322d70af74b"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "kanu.de",
+    "pages": 3,
+    "rivers": [
+     "asco",
+     "rin-rhein",
+     "oker"
+    ],
+    "examples": [
+     "https://www.kanu.de/Korsika-Ile-de-la-beaut-77033.html",
+     "https://www.kanu.de/DER-DKV/Vereine/DKV-Kanu-Stationen/DKV-Kanu-Stationen-print-85535.html",
+     "https://www.kanu.de/WW-SPOT-TIPP-Wilde-Waldschlucht-auf-der-Oker-88265.html"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "service.rlp.de",
+    "pages": 3,
+    "rivers": [
+     "prum",
+     "wied",
+     "sieg"
+    ],
+    "examples": [
+     "https://service.rlp.de/detail?areaId=33837&ouId=10349294&pstId=11791784",
+     "https://service.rlp.de/portaldeeplink?tsa_leistung_id=11791784&tsa_sprache=de_DE"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "kanu-nrw.de",
+    "pages": 3,
+    "rivers": [
+     "prum",
+     "ems",
+     "sieg"
+    ],
+    "examples": [
+     "https://www.kanu-nrw.de/de/freizeitsport/gewaesserinformationen/pegeldienst/bezugspegel/",
+     "https://www.kanu-nrw.de/de/verband/aktuelles/kv-nrw-news/entfall-der-kanueinstiegsstelle-in-saerbeck-an-der-ems/"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "vodackanavigace.cz",
+    "pages": 3,
+    "rivers": [
+     "uhlava",
+     "doubrava",
+     "tepla"
+    ],
+    "examples": [
+     "https://www.vodackanavigace.cz/aktualni-sjizdnost.aspx?riverid=55",
+     "https://www.vodackanavigace.cz/aktualni-sjizdnost.aspx?riverid=51",
+     "https://www.vodackanavigace.cz/aktualni-sjizdnost.aspx?riverid=56"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "gesetze-im-internet.de",
+    "pages": 3,
+    "rivers": [
+     "elba-elbe",
+     "rin-rhein",
+     "nims"
+    ],
+    "examples": [
+     "https://www.gesetze-im-internet.de/binschstro_2012/__17_01.html",
+     "https://www.gesetze-im-internet.de/binschstro_2012/__6_02.html",
+     "https://www.gesetze-im-internet.de/rheinschpv_1994/__6_02.html",
+     "https://www.gesetze-im-internet.de/whg_2009/__25.html"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "land-oberoesterreich.gv.at",
+    "pages": 3,
+    "rivers": [
+     "traun",
+     "ischler-ache",
+     "feldaist"
+    ],
+    "examples": [
+     "https://www.land-oberoesterreich.gv.at/33202.htm",
+     "https://www.land-oberoesterreich.gv.at/73372.htm"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "corse-du-sud.gouv.fr",
+    "pages": 3,
+    "rivers": [
+     "vecchio",
+     "taravo",
+     "gravona"
+    ],
+    "examples": [
+     "https://www.corse-du-sud.gouv.fr/Actualites/Arretes",
+     "https://www.corse-du-sud.gouv.fr/Actualites/Arretes/interdiction-d-acces-aux-cours-d-eau-des-Vallees-du-Prunelli-de-Ia-Gravona-et-du-Taravo"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "regione.piemonte.it",
+    "pages": 3,
+    "rivers": [
+     "sesia",
+     "germanasca",
+     "stura-di-ala"
+    ],
+    "examples": [
+     "https://www.regione.piemonte.it/web/temi/mobilita-trasporti/navigazione-interna"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "kartverket.no",
+    "pages": 3,
+    "rivers": [
+     "valldola",
+     "unsetaa",
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://www.kartverket.no/til-lands/kart/norgeskart"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "mattilsynet.no",
+    "pages": 3,
+    "rivers": [
+     "valldola",
+     "unsetaa",
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://mattilsynet.no/dyr/fritidfiske-og-fangst-av-skalldyr/hindre-spredning?noJS=true"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "miljodirektoratet.no",
+    "pages": 3,
+    "rivers": [
+     "valldola",
+     "unsetaa",
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://www.miljodirektoratet.no/ansvarsomrader/friluftsliv/friluftsliv-og-allemannsretten/bruke-bat-og-kajakk/"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "mdpi.com",
+    "pages": 3,
+    "rivers": [
+     "trikeriotis",
+     "karpenissiotis",
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://www.mdpi.com/2673-4834/7/2/64",
+     "https://www.mdpi.com/2073-4441/10/12/1761"
+    ],
+    "nRivers": 3
+   },
+   {
+    "host": "medionatural.castillalamancha.es",
+    "pages": 2,
+    "rivers": [
+     "tajo",
+     "escabas"
+    ],
+    "examples": [
+     "https://medionatural.castillalamancha.es/sites/default/files/documentos/legislacion/20210713/prug_consolidado_at.pdf",
+     "https://medionatural.castillalamancha.es/sites/default/files/documentos/pdf/20231220/pn_serrania_cuenca_interactivo.pdf"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "akt.gov.al",
+    "pages": 2,
+    "rivers": [
+     "osum",
+     "lumi-i-shales"
+    ],
+    "examples": [
+     "https://akt.gov.al/en/natyre/kanioni-i-osumit/",
+     "https://akt.gov.al/en/zonat_turistike/lumi-i-shales/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "lexnavarra.navarra.es",
+    "pages": 2,
+    "rivers": [
+     "salazar",
+     "areta"
+    ],
+    "examples": [
+     "https://www.lexnavarra.navarra.es/detalle.asp?r=39037",
+     "https://www.lexnavarra.navarra.es/detalle.asp?r=37020"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "juntadeandalucia.es",
+    "pages": 2,
+    "rivers": [
+     "guadalfeo",
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://www.juntadeandalucia.es/medioambiente/portal/documents/328607/0/Anexo_1_Actualizado_20_08_21.pdf/aa7432b4-fb29-dca5-04e7-b2293215d62b",
+     "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/gestion-espacios-protegidos/porn-prug-planes-de-gestion/documentos-aprobados/parque-natural-sierras-cazorla-segura-y-villas",
+     "https://www.juntadeandalucia.es/medioambiente/mapwms/REDIAM_zonificacion_PORN_vigentes?service=WFS&request=GetCapabilities"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "fr.wikiloc.com",
+    "pages": 2,
+    "rivers": [
+     "dunachale",
+     "ulla"
+    ],
+    "examples": [
+     "https://fr.wikiloc.com/itineraires-rafting/packraft-ahansal-i-dunachale-gite-etape-la-cathedral-afluente-melloul-dunachale-tilouguite-178605838",
+     "https://fr.wikiloc.com/itineraires-rafting/packraft-en-el-rio-ulla-tramo-comercial-des-del-area-recreativa-xirimbao-259131555"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "diariodarepublica.pt",
+    "pages": 2,
+    "rivers": [
+     "mino",
+     "louredo"
+    ],
+    "examples": [
+     "https://diariodarepublica.pt/dr/detalhe/edital/653-2023-212322841",
+     "https://diariodarepublica.pt/dr/detalhe/lei/58-2005-469068"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "ideg.xunta.gal",
+    "pages": 2,
+    "rivers": [
+     "arnego",
+     "ouro"
+    ],
+    "examples": [
+     "https://ideg.xunta.gal/servizos/rest/services/IDE_DHGC/PHGC2021_2027_ZProtex_PHGC/MapServer/1",
+     "https://ideg.xunta.gal/servizos/rest/services/IDE_DHGC/PHGC2021_2027_ZProtex_PHGC/MapServer/4"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "rutasnavarra.com",
+    "pages": 2,
+    "rivers": [
+     "areta",
+     "urrobi"
+    ],
+    "examples": [
+     "https://rutasnavarra.com/Rutas/Descenso-r%C3%ADo-Areta_Imirizaldu-Murillo-de-Berroya_26005.html",
+     "https://rutasnavarra.com/Rutas/Descenso-r%C3%ADo-Urrobi_Camping-de-Espinal-Arrieta_26002.html"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "espaciosnaturales.navarra.es",
+    "pages": 2,
+    "rivers": [
+     "urrobi",
+     "urtxuria"
+    ],
+    "examples": [
+     "https://espaciosnaturales.navarra.es/documents/57648/134306/SistFluvialIrati%2BPlan%2Bde%2Baccion.pdf/fa06fedd-fd95-d0b3-ccb7-35bbb9cdcb2d",
+     "https://espaciosnaturales.navarra.es/es/sistema-fluvial-de-los-rios-irati-urrobi-y-erro"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "gis.lfrz.gv.at",
+    "pages": 2,
+    "rivers": [
+     "lech",
+     "brandenberger-ache"
+    ],
+    "examples": [
+     "https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501%3Amessstellen_owf/items/messstellen_owf.200378?f=text%2Fhtml",
+     "https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501%3Apegel_aktuell/items/pegel_aktuell.201822?f=json"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "gipuzkoa.eus",
+    "pages": 2,
+    "rivers": [
+     "leitzaran",
+     "oria"
+    ],
+    "examples": [
+     "https://www.gipuzkoa.eus/es/web/obrahidraulikoak/hidrologia-y-calidad/datos-en-tiempo-real?p_p_id=doa_kontsultak_ur_instalazioak_Doa_kontsultak_ur_instalazioakPortlet_INSTANCE_0GhC6J69712o&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_doa_kontsultak_ur_instalazioak_Doa_kontsultak_ur_instalazioakPortlet_INSTANCE_0GhC6J69712o_idEstacion=C8Z1&_doa_kontsultak_ur_instalazioak_Doa_kontsultak_ur_instalazioakPortlet_INSTANCE_0GhC6J69712o_nameEstacion=LEITZARAN&_doa_kontsultak_ur_instalazioak_Doa_kontsultak_ur_instalazioakPortlet_INSTANCE_0GhC6J69712o_view=datosTiempoReal",
+     "https://www.gipuzkoa.eus/es/web/obrahidraulikoak/hidrologia-y-calidad/datos-en-tiempo-real"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "euskadi.eus",
+    "pages": 2,
+    "rivers": [
+     "leitzaran",
+     "oria"
+    ],
+    "examples": [
+     "https://www.euskadi.eus/estacion_meteorologica/station_c077/web01-ejeduki/es/",
+     "https://www.euskadi.eus/estacion_meteorologica/station_c0e9/web01-ejeduki/es/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "geo.euskadi.eus",
+    "pages": 2,
+    "rivers": [
+     "leitzaran",
+     "oria"
+    ],
+    "examples": [
+     "https://www.geo.euskadi.eus/geoeuskadi/rest/services/V06GIS/URA_CAS_EUS/MapServer/23/4615",
+     "https://www.geo.euskadi.eus/geoeuskadi/rest/services/V06GIS/URA_CAS_EUS/MapServer/23/4453"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "mapillary.com",
+    "pages": 2,
+    "rivers": [
+     "douyge",
+     "brandenberger-ache"
+    ],
+    "examples": [
+     "https://www.mapillary.com/app/?pKey=2785482168371630",
+     "https://www.mapillary.com/app/?pKey=632804392778406"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "cirkwi.com",
+    "pages": 2,
+    "rivers": [
+     "arroux",
+     "gave-d-ossau"
+    ],
+    "examples": [
+     "https://www.cirkwi.com/fr/point-interet/1150093-mise-a-l-eau-canoe-kayak",
+     "https://www.cirkwi.com/fr/point-interet/2795295-l-hydroelectricite-en-ossau"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "georgia.travel",
+    "pages": 2,
+    "rivers": [
+     "supsa",
+     "kintrishi"
+    ],
+    "examples": [
+     "https://georgia.travel/kayaking-on-the-supsa-river-guria",
+     "https://georgia.travel/kayaking-on-the-kintrishi"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "matsne.gov.ge",
+    "pages": 2,
+    "rivers": [
+     "supsa",
+     "kintrishi"
+    ],
+    "examples": [
+     "https://www.matsne.gov.ge/ka/document/view/5846594",
+     "https://matsne.gov.ge/ka/document/view/6917170",
+     "https://www.matsne.gov.ge/ka/document/view/6897369"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "peakflows.app",
+    "pages": 2,
+    "rivers": [
+     "sava-dolinka",
+     "pulkau"
+    ],
+    "examples": [
+     "https://peakflows.app/rivers/slovenia/sava-dolinka-mojstrana",
+     "https://peakflows.app/rivers/austria/pulkau-missingdorf"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "ccabp.pt",
+    "pages": 2,
+    "rivers": [
+     "louredo",
+     "peio"
+    ],
+    "examples": [
+     "https://ccabp.pt/images/stories/guias/Louredo_1.pdf",
+     "https://ccabp.pt/guia-dos-rios/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "hochwasser.rlp.de",
+    "pages": 2,
+    "rivers": [
+     "prum",
+     "nims"
+    ],
+    "examples": [
+     "https://www.hochwasser.rlp.de/flussgebiet/mosel/echtershausen",
+     "https://www.hochwasser.rlp.de/kommunale-messstellen/nimsreuland"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "gr.ch",
+    "pages": 2,
+    "rivers": [
+     "moesa",
+     "albula"
+    ],
+    "examples": [
+     "https://www.gr.ch/DE/institutionen/verwaltung/ekud/anu/themen/oberflaechengewaesser/freizeit/Seiten/info.aspx"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "gr-lex.gr.ch",
+    "pages": 2,
+    "rivers": [
+     "moesa",
+     "albula"
+    ],
+    "examples": [
+     "https://www.gr-lex.gr.ch/app/de/texts_of_law/877.100"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "www4.ti.ch",
+    "pages": 2,
+    "rivers": [
+     "moesa",
+     "maggia"
+    ],
+    "examples": [
+     "https://www4.ti.ch/di/sc/navigazione",
+     "https://www4.ti.ch/di/acque-sicure/acque-sicure/tempo-libero/6-regole-per-i-fiumi"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "geo2.apps.be.ch",
+    "pages": 2,
+    "rivers": [
+     "weisse-lutschine",
+     "schwarze-lutschine"
+    ],
+    "examples": [
+     "https://www.geo2.apps.be.ch/fr/pdf/geoproduct/TRENDSPO?mode=pub"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "elwis.de",
+    "pages": 2,
+    "rivers": [
+     "lahn",
+     "elba-elbe"
+    ],
+    "examples": [
+     "https://www.elwis.de/DE/dynamisch/Wasserstaende/Pegelgrafik%3Aws%3ALAHN",
+     "https://www.elwis.de/DE/dynamisch/Schleuseninformationen/anzeigen?schleusenid=255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266",
+     "https://www.elwis.de/DE/dynamisch/Nfb/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "pegelonline.wsv.de",
+    "pages": 2,
+    "rivers": [
+     "elba-elbe",
+     "rin-rhein"
+    ],
+    "examples": [
+     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/85d686f1-55b2-4d36-8dba-3207b50901a7.json?includeCurrentMeasurement=true",
+     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9.json?includeCurrentMeasurement=true"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "geoportal.de",
+    "pages": 2,
+    "rivers": [
+     "elba-elbe",
+     "rin-rhein"
+    ],
+    "examples": [
+     "https://www.geoportal.de/info/dfd91e39-f477-40fb-b158-d92c3e99e86f"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "geodaten-wasser.rlp-umwelt.de",
+    "pages": 2,
+    "rivers": [
+     "wied",
+     "sieg"
+    ],
+    "examples": [
+     "https://geodaten-wasser.rlp-umwelt.de/wasserstand/2716040600",
+     "https://geodaten-wasser.rlp-umwelt.de/wasserstand/2720050000"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "arpa.piemonte.it",
+    "pages": 2,
+    "rivers": [
+     "sesia",
+     "germanasca"
+    ],
+    "examples": [
+     "https://www.arpa.piemonte.it/temi/acqua/risorse-idriche/idrologia"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "meteo.provincia.bz.it",
+    "pages": 2,
+    "rivers": [
+     "passirio",
+     "aurino"
+    ],
+    "examples": [
+     "https://meteo.provincia.bz.it/it/stazioni-idrometriche"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "mobilitaet.provinz.bz.it",
+    "pages": 2,
+    "rivers": [
+     "passirio",
+     "aurino"
+    ],
+    "examples": [
+     "https://mobilitaet.provinz.bz.it/it/navigazione-interna"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "cf.regione.vda.it",
+    "pages": 2,
+    "rivers": [
+     "dora-di-la-thuile",
+     "grand-eyvia"
+    ],
+    "examples": [
+     "https://cf.regione.vda.it/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "pescavda.it",
+    "pages": 2,
+    "rivers": [
+     "dora-di-la-thuile",
+     "grand-eyvia"
+    ],
+    "examples": [
+     "https://www.pescavda.it/dora-di-la-thuile/",
+     "https://www.pescavda.it/ordinanza-n-2-2025-revoca-totale-della-propria-precedente-ordinanza-n-6-del-26-07-2024/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "cittametropolitana.torino.it",
+    "pages": 2,
+    "rivers": [
+     "germanasca",
+     "stura-di-ala"
+    ],
+    "examples": [
+     "https://www.cittametropolitana.torino.it/tutela-fauna-e-flora/pesca/principali-regole-pesca-acque-interne",
+     "https://www.cittametropolitana.torino.it/tutela-fauna-e-flora/pesca/zone-turistiche-di-pesca-e-zone-no-kill"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "ardeche.gouv.fr",
+    "pages": 2,
+    "rivers": [
+     "drobie",
+     "chassezac"
+    ],
+    "examples": [
+     "https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Navigation/Arretes-permanents"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "simondawson.com",
+    "pages": 2,
+    "rivers": [
+     "gravona",
+     "rizzanese"
+    ],
+    "examples": [
+     "https://www.simondawson.com/crsprint.htm"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "ehyd.gv.at",
+    "pages": 2,
+    "rivers": [
+     "feldaist",
+     "pielach"
+    ],
+    "examples": [
+     "https://ehyd.gv.at/"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "visitkarpenissi.gr",
+    "pages": 2,
+    "rivers": [
+     "trikeriotis",
+     "karpenissiotis"
+    ],
+    "examples": [
+     "https://visitkarpenissi.gr/rafting-kayak/?lang=en",
+     "https://visitkarpenissi.gr/trikeriotis-potamos/?lang=en",
+     "https://visitkarpenissi.gr/karpenisiotis-river/?lang=en"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "bav.admin.ch",
+    "pages": 2,
+    "rivers": [
+     "necker",
+     "albula"
+    ],
+    "examples": [
+     "https://www.bav.admin.ch/de/freizeitschifffahrt"
+    ],
+    "nRivers": 2
+   },
+   {
+    "host": "gestiona.comunidad.madrid",
+    "pages": 1,
+    "rivers": [
+     "jarama"
+    ],
+    "examples": [
+     "https://gestiona.comunidad.madrid/rlma_web/html/web/FichaNormativa.icm?ID=671"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "idem.comunidad.madrid",
+    "pages": 1,
+    "rivers": [
+     "jarama"
+    ],
+    "examples": [
+     "https://idem.comunidad.madrid/catalogocartografia/catalogocartografia/api/records/spacm_prs"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cimafoundation.org",
+    "pages": 1,
+    "rivers": [
+     "osum"
+    ],
+    "examples": [
+     "https://www.cimafoundation.org/en/news/acronet-in-albania-the-environmental-monitoring-network-that-connects-technology-and-knowledge/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "chatgpt.com",
+    "pages": 1,
+    "rivers": [
+     "osum"
+    ],
+    "examples": [
+     "https://chatgpt.com/c/67b2fb65-8c88-8004-b471-2bb01a564559"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "photos.google.com",
+    "pages": 1,
+    "rivers": [
+     "osum"
+    ],
+    "examples": [
+     "https://photos.google.com/share/AF1QipOFgFuhBiHA0q-vQkyLpnVI9RA7Dx5HONPTKStfuMdKczs-nFkvZuvZUIn0LJ64YA?key=WFl0a3FyZkR5VTk1cHZrOUxfQ0c1WEIwOXpHaG93"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "chj.es",
+    "pages": 1,
+    "rivers": [
+     "mijares"
+    ],
+    "examples": [
+     "https://www.chj.es/es-es/ciudadano/masinformaciontramites/Documents/Procedimientos%20relativos%20a%20los%20usos%20comunes%20especiales%20del%20DPH%20sometidos%20a%20Declaracion%20Responsable/Listado%20especifico%20prohibiciones.pdf",
+     "https://www.chj.es/es-es/Organismo/normativa/Documents/Resoluci%C3%B3nNAVEGACI%C3%93NyANEXOS%2030oct2026.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rutasyfotos.com",
+    "pages": 1,
+    "rivers": [
+     "cadiz"
+    ],
+    "examples": [
+     "https://www.rutasyfotos.com/2023/08/kayak-san-fernando-chiclana.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "jonymaotravel.blogspot.com",
+    "pages": 1,
+    "rivers": [
+     "salazar"
+    ],
+    "examples": [
+     "https://jonymaotravel.blogspot.com/2010/07/foz-de-arbayun.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "turismo.comarcasajanansa.es",
+    "pages": 1,
+    "rivers": [
+     "nansa"
+    ],
+    "examples": [
+     "https://turismo.comarcasajanansa.es/poi.php?id=11"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "senditur.com",
+    "pages": 1,
+    "rivers": [
+     "nansa"
+    ],
+    "examples": [
+     "https://www.senditur.com/es/ruta/senda-fluvial-del-nansa/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "redhidrosurmedioambiente.es",
+    "pages": 1,
+    "rivers": [
+     "guadalfeo"
+    ],
+    "examples": [
+     "https://www.redhidrosurmedioambiente.es/saih/visor/visorA"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ayuntamientodeorgiva.es",
+    "pages": 1,
+    "rivers": [
+     "guadalfeo"
+    ],
+    "examples": [
+     "https://www.ayuntamientodeorgiva.es/ruta-senderista-circular-orgiva-la-chuca-rio-guadalfeo-orgiva/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "raftingenandalucia.com",
+    "pages": 1,
+    "rivers": [
+     "guadalfeo"
+    ],
+    "examples": [
+     "https://www.raftingenandalucia.com/rafting-guadalfeo-orgiva/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "provinceazilal.ma",
+    "pages": 1,
+    "rivers": [
+     "dunachale"
+    ],
+    "examples": [
+     "https://provinceazilal.ma/le-tourisme/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lavidaessilbar.blogspot.com",
+    "pages": 1,
+    "rivers": [
+     "dunachale"
+    ],
+    "examples": [
+     "https://lavidaessilbar.blogspot.com/2024/04/marruecos-en-packraft-rios-ahansal-y.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lasrozas.es",
+    "pages": 1,
+    "rivers": [
+     "canal-del-guadarrama"
+    ],
+    "examples": [
+     "https://www.lasrozas.es/node/1089",
+     "https://www.lasrozas.es/WEB_CONTENT/pages/MedioAmbiente/Las%20Lagunas%20de%20Las%20Rozas%20de%20Madrid.pdf",
+     "https://www.lasrozas.es/deportes/instalaciones/navalcarbon"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "piraguamadrid.com",
+    "pages": 1,
+    "rivers": [
+     "canal-del-guadarrama"
+    ],
+    "examples": [
+     "https://www.piraguamadrid.com/competiciones-federadas/clubes/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "canoakayaklasrozas.es",
+    "pages": 1,
+    "rivers": [
+     "canal-del-guadarrama"
+    ],
+    "examples": [
+     "https://canoakayaklasrozas.es/",
+     "https://www.canoakayaklasrozas.es/es/club/contact"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "danubehis.org",
+    "pages": 1,
+    "rivers": [
+     "una"
+    ],
+    "examples": [
+     "https://www.danubehis.org/results/BA2050_HYDRO"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "white-water.ba",
+    "pages": 1,
+    "rivers": [
+     "una"
+    ],
+    "examples": [
+     "https://white-water.ba/",
+     "https://white-water.ba/static/media/una.0469853f77af55cc919e.kml"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "voda.ba",
+    "pages": 1,
+    "rivers": [
+     "una"
+    ],
+    "examples": [
+     "https://www.voda.ba/vodostaji"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "naturaart.ba",
+    "pages": 1,
+    "rivers": [
+     "una"
+    ],
+    "examples": [
+     "https://naturaart.ba/en/rafting-on-the-una-river/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "jaca.es",
+    "pages": 1,
+    "rivers": [
+     "aragon"
+    ],
+    "examples": [
+     "https://www.jaca.es/sites/default/files/paseos_desde_el_puente_las_grajas.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mediambient.gencat.cat",
+    "pages": 1,
+    "rivers": [
+     "noguera-pallaresa"
+    ],
+    "examples": [
+     "https://mediambient.gencat.cat/ca/05_ambits_dactuacio/patrimoni_natural/senp_catalunya/espais_sistema/alt_pirineu_i_aran/clg/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "sort.cat",
+    "pages": 1,
+    "rivers": [
+     "noguera-pallaresa"
+    ],
+    "examples": [
+     "https://sort.cat/sortkayak/es/rulo/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "geoparcorigens.cat",
+    "pages": 1,
+    "rivers": [
+     "noguera-pallaresa"
+    ],
+    "examples": [
+     "https://www.geoparcorigens.cat/es/georutas/georuta-aquatica-de-la-noguera-pallaresa/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "altominho.pt",
+    "pages": 1,
+    "rivers": [
+     "mino"
+    ],
+    "examples": [
+     "https://www.altominho.pt/es/visitar/mover/punto-flotante-en-foz-do-rio-minho/",
+     "https://www.altominho.pt/es/visitar/mover/pantalan-pesqueira-de-lanhelas/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "turismoriasbaixas.com",
+    "pages": 1,
+    "rivers": [
+     "mino"
+    ],
+    "examples": [
+     "https://turismoriasbaixas.com/es/search/playa-fluvial-de-goian"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "clubalagua.com",
+    "pages": 1,
+    "rivers": [
+     "mino"
+    ],
+    "examples": [
+     "https://www.clubalagua.com/routes.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rajapinnat.ymparisto.fi",
+    "pages": 1,
+    "rivers": [
+     "kitkajoki"
+    ],
+    "examples": [
+     "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.2/odata/Virtaama?$filter=Paikka_Id%20eq%201427&$orderby=Aika%20desc&$top=30"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "retkipaikka.fi",
+    "pages": 1,
+    "rivers": [
+     "kitkajoki"
+    ],
+    "examples": [
+     "https://retkipaikka.fi/oulangan-top-6-parhaat-packrafting-melontareitit/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "finlex.fi",
+    "pages": 1,
+    "rivers": [
+     "kitkajoki"
+    ],
+    "examples": [
+     "https://www.finlex.fi/fi/lainsaadanto/2005/653"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "julkaisut.metsa.fi",
+    "pages": 1,
+    "rivers": [
+     "kitkajoki"
+    ],
+    "examples": [
+     "https://julkaisut.metsa.fi/assets/pdf/lp/Js/oulanka-js.pdf",
+     "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/05/oulankafineng.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "luontoon.fi",
+    "pages": 1,
+    "rivers": [
+     "kitkajoki"
+    ],
+    "examples": [
+     "https://www.luontoon.fi/fi/kohteet/oulangan-kansallispuisto/ohjeet-ja-saannot"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gorgesdelardeche.fr",
+    "pages": 1,
+    "rivers": [
+     "ardeche"
+    ],
+    "examples": [
+     "https://www.gorgesdelardeche.fr/pratique/reglementation-dans-les-gorges/",
+     "https://www.gorgesdelardeche.fr/wp-content/uploads/2025/08/ap-07-2025-08-19-00001.pdf",
+     "https://www.gorgesdelardeche.fr/decouvrir/les-aires-de-bivouac/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gorgesdugardon.fr",
+    "pages": 1,
+    "rivers": [
+     "gardon"
+    ],
+    "examples": [
+     "https://www.gorgesdugardon.fr/pratique/la-reglementation-dans-les-gorges/",
+     "https://www.gorgesdugardon.fr/decouvrir/les-activites-de-pleine-nature/canoe-kayak/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hydro-stations.hcmr.gr",
+    "pages": 1,
+    "rivers": [
+     "arachthos"
+    ],
+    "examples": [
+     "https://hydro-stations.hcmr.gr/station/politsa/realtime/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "imbriw.hcmr.gr",
+    "pages": 1,
+    "rivers": [
+     "arachthos"
+    ],
+    "examples": [
+     "https://imbriw.hcmr.gr/press-release-epirus-waters-%ce%b4%ce%b5%ce%bb%cf%84%ce%af%ce%bf-%cf%84%cf%8d%cf%80%ce%bf%cf%85/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "documents1.worldbank.org",
+    "pages": 1,
+    "rivers": [
+     "piva"
+    ],
+    "examples": [
+     "https://documents1.worldbank.org/curated/en/734891530192900955/pdf/IWRM-Country-Report-Montenegro.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gov.me",
+    "pages": 1,
+    "rivers": [
+     "piva"
+    ],
+    "examples": [
+     "https://www.gov.me/uprava-za-vode/galerija"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rivers-and-seas.naturalresources.wales",
+    "pages": 1,
+    "rivers": [
+     "tryweryn"
+    ],
+    "examples": [
+     "https://rivers-and-seas.naturalresources.wales/Station/4153?lang=en"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "nationalwhitewatercentre.co.uk",
+    "pages": 1,
+    "rivers": [
+     "tryweryn"
+    ],
+    "examples": [
+     "https://www.nationalwhitewatercentre.co.uk/kayaking-faqs",
+     "https://www.nationalwhitewatercentre.co.uk/terms-and-conditions"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "upl.es",
+    "pages": 1,
+    "rivers": [
+     "bernesga"
+    ],
+    "examples": [
+     "https://www.upl.es/upl-pide-recuperar-la-navegabilidad-del-bernesga-y-garantizar-la-practica-del-piraguismo-en-leon/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "info-kayak.blogspot.com",
+    "pages": 1,
+    "rivers": [
+     "ara"
+    ],
+    "examples": [
+     "https://info-kayak.blogspot.com/2008/12/rio-ara.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "larioja.org",
+    "pages": 1,
+    "rivers": [
+     "cidacos"
+    ],
+    "examples": [
+     "https://www.larioja.org/larioja-client/cm/emergencias-112/tkContent?idContent=1782744&locale=es"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "senderos.hoyadehuesca.es",
+    "pages": 1,
+    "rivers": [
+     "guatizalema"
+    ],
+    "examples": [
+     "https://senderos.hoyadehuesca.es/ruta/92"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visor.montanasegura.com",
+    "pages": 1,
+    "rivers": [
+     "guatizalema"
+    ],
+    "examples": [
+     "https://visor.montanasegura.com/ruta/ficha/138"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "boa.aragon.es",
+    "pages": 1,
+    "rivers": [
+     "guatizalema"
+    ],
+    "examples": [
+     "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=827425485454"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lasviniegras.es",
+    "pages": 1,
+    "rivers": [
+     "najerilla"
+    ],
+    "examples": [
+     "https://lasviniegras.es/paramanos/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "turismoaltonajerilla.com",
+    "pages": 1,
+    "rivers": [
+     "najerilla"
+    ],
+    "examples": [
+     "https://turismoaltonajerilla.com/recurso/area-recreativa-paramanos/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "patrimonionatural.org",
+    "pages": 1,
+    "rivers": [
+     "rudron"
+    ],
+    "examples": [
+     "https://patrimonionatural.org/ficheros/hocesdelaltoebroyrudronplandeordenacionpdf120810_192329.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "administracionelectronica.navarra.es",
+    "pages": 1,
+    "rivers": [
+     "urrobi"
+    ],
+    "examples": [
+     "https://administracionelectronica.navarra.es/aguaEnNavarra/ctaDatosEstacion.aspx?IdEstacion=34"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "valledearce.com",
+    "pages": 1,
+    "rivers": [
+     "urrobi"
+    ],
+    "examples": [
+     "https://valledearce.com/data/PLAN-ESPECIAL-DEL-ENTORNO-DEL-EMBALSE-DE-NAGORE.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "chguadalquivir.es",
+    "pages": 1,
+    "rivers": [
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://www.chguadalquivir.es/saih/",
+     "https://www.chguadalquivir.es/documents/10182/41545/DECLARACI%C3%93N+RESPONSABLE+NAVEGACI%C3%93N/9b606d16-b361-688c-4bcc-276b83e72daf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "idechg.chguadalquivir.es",
+    "pages": 1,
+    "rivers": [
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://idechg.chguadalquivir.es/ggis-cloud/files/navega/G-2.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "jaenparaisointerior.es",
+    "pages": 1,
+    "rivers": [
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://www.jaenparaisointerior.es/es/w/rafting-por-el-rio-guadalquivir-con-guadalkayak"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "services9.arcgis.com",
+    "pages": 1,
+    "rivers": [
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://services9.arcgis.com/OV5QimbIezDDb8bd/arcgis/rest/services/AMBERbarrieratlas/FeatureServer/0/31673",
+     "https://services9.arcgis.com/OV5QimbIezDDb8bd/arcgis/rest/services/AMBERbarrieratlas/FeatureServer/0/31412"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "guadalkayak.com",
+    "pages": 1,
+    "rivers": [
+     "guadalquivir"
+    ],
+    "examples": [
+     "https://www.guadalkayak.com/rafting/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "santjoandemoro.es",
+    "pages": 1,
+    "rivers": [
+     "rambla-de-la-viuda"
+    ],
+    "examples": [
+     "https://www.santjoandemoro.es/sites/L01129023/files/2021-01/R1%20-Mas%20de%20Flors.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mvodostaji.voda.hr",
+    "pages": 1,
+    "rivers": [
+     "mreznica"
+    ],
+    "examples": [
+     "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=4&bpID=0&postajaID=1485",
+     "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?bpID=0&postajaID=37&sektorID=4"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "naturaviva.hr",
+    "pages": 1,
+    "rivers": [
+     "mreznica"
+    ],
+    "examples": [
+     "https://naturaviva.hr/novi-web/wp-content/uploads/2025/01/Studija_CC_Mreznica_objedinjeno_isporuka_NV_06_09_24_FMTU.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "haop.hr",
+    "pages": 1,
+    "rivers": [
+     "mreznica"
+    ],
+    "examples": [
+     "https://www.haop.hr/hr/novosti/spomenik-prirode-mreznica-tounjcica-i-znacajni-krajobraz-mreznica"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "campolameiro.org",
+    "pages": 1,
+    "rivers": [
+     "lerez"
+    ],
+    "examples": [
+     "https://campolameiro.org/es/patrimonio-natural/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cerdedo-cotobade.gal",
+    "pages": 1,
+    "rivers": [
+     "lerez"
+    ],
+    "examples": [
+     "https://www.cerdedo-cotobade.gal/cerdedo-cotobade/patrimonio/patrimonio-civil/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aventurasengalicia.com",
+    "pages": 1,
+    "rivers": [
+     "lerez"
+    ],
+    "examples": [
+     "https://aventurasengalicia.com/actividad/rafting-en-el-rio-lerez-campo-lameiro-ponte-bora-pontevedra/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "saihweb.chsegura.es",
+    "pages": 1,
+    "rivers": [
+     "segura"
+    ],
+    "examples": [
+     "https://saihweb.chsegura.es/apps/iVisor/sadder1.php?punto=04A06&zona=*"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "chsegura.es",
+    "pages": 1,
+    "rivers": [
+     "segura"
+    ],
+    "examples": [
+     "https://www.chsegura.es/es/ciudadano/informacion-publica/navegacion/index.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "previfor.org",
+    "pages": 1,
+    "rivers": [
+     "segura"
+    ],
+    "examples": [
+     "https://previfor.org/lluvias-invierno-precipitaciones-yeste/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "x.com",
+    "pages": 1,
+    "rivers": [
+     "segura"
+    ],
+    "examples": [
+     "https://x.com/MeteoHellin/status/2019345248426827926"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mapa.gob.es",
+    "pages": 1,
+    "rivers": [
+     "pas"
+    ],
+    "examples": [
+     "https://www.mapa.gob.es/es/desarrollo-rural/temas/caminos-naturales/valletoranzoes_tcm30-146901.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rivieres.info",
+    "pages": 1,
+    "rivers": [
+     "gave-de-larrau"
+    ],
+    "examples": [
+     "https://www.rivieres.info/gpr/GH/gave%28larrau%29.htm"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "shem.fr",
+    "pages": 1,
+    "rivers": [
+     "gave-de-larrau"
+    ],
+    "examples": [
+     "https://shem.fr/philippe-gillino-est-nomme-chef-du-groupement-des-centrales-shem-au-pays-basque/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cartes.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "gave-de-larrau"
+    ],
+    "examples": [
+     "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-ORTHO"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "loisirs-aventures-rafting.com",
+    "pages": 1,
+    "rivers": [
+     "neste-d-aure"
+    ],
+    "examples": [
+     "https://www.loisirs-aventures-rafting.com/activites/hydrospeed-saint-lary-soulan"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "parksavnik.com",
+    "pages": 1,
+    "rivers": [
+     "komarnica"
+    ],
+    "examples": [
+     "https://www.parksavnik.com/o-nama/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "balkanexpeditions.com",
+    "pages": 1,
+    "rivers": [
+     "komarnica"
+    ],
+    "examples": [
+     "https://balkanexpeditions.com/2024/08/12/packrafting-the-wild-komarnica-river/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "meteo.co.me",
+    "pages": 1,
+    "rivers": [
+     "komarnica"
+    ],
+    "examples": [
+     "https://www.meteo.co.me/index.php?id=129"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "riders.me",
+    "pages": 1,
+    "rivers": [
+     "komarnica"
+    ],
+    "examples": [
+     "https://riders.me/komarnica-kayak-canoe-adventure/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "flickr.com",
+    "pages": 1,
+    "rivers": [
+     "komarnica"
+    ],
+    "examples": [
+     "https://www.flickr.com/photos/194283541@N05/53922742283"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "nve.no",
+    "pages": 1,
+    "rivers": [
+     "gudbrandsdalslagen"
+    ],
+    "examples": [
+     "https://www.nve.no/energi/energisystem/vannkraft/vannkraftverk/?id=164"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "environmentagency.no",
+    "pages": 1,
+    "rivers": [
+     "gudbrandsdalslagen"
+    ],
+    "examples": [
+     "https://www.environmentagency.no/areas-of-activity/right-to-roam/canoeing-rowing-and-sailing/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "geoportal.asig.gov.al",
+    "pages": 1,
+    "rivers": [
+     "lumi-i-shales"
+    ],
+    "examples": [
+     "https://geoportal.asig.gov.al/service/akzm/wms?service=WMS&request=GetCapabilities"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "akzm.gov.al",
+    "pages": 1,
+    "rivers": [
+     "lumi-i-shales"
+    ],
+    "examples": [
+     "https://akzm.gov.al/parku-natyror-lugina-e-shales/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "turizmi.gov.al",
+    "pages": 1,
+    "rivers": [
+     "lumi-i-shales"
+    ],
+    "examples": [
+     "https://turizmi.gov.al/wp-content/uploads/2024/11/LIGJ-nr.-81-dat%C3%AB-4.5.2017.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "uragentzia.euskadi.eus",
+    "pages": 1,
+    "rivers": [
+     "arantzazu"
+    ],
+    "examples": [
+     "https://www.uragentzia.euskadi.eus/datos-de-estaciones-de-aforo/webura00-contents/es/",
+     "https://www.uragentzia.euskadi.eus/contenidos/informacion/dec_resp_nyf_dph/es_def/adjuntos/FODC1E_1.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pontecaldelas.gal",
+    "pages": 1,
+    "rivers": [
+     "verdugo"
+    ],
+    "examples": [
+     "https://www.pontecaldelas.gal/patrimonio/esp-verdugo.html",
+     "https://www.pontecaldelas.gal/patrimonio/esp-calzada.html",
+     "https://pontecaldelas.gal/espacios-naturales/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "compositerunoff.sr.unh.edu",
+    "pages": 1,
+    "rivers": [
+     "nilo"
+    ],
+    "examples": [
+     "https://www.compositerunoff.sr.unh.edu/html/Polygons/P1362600.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "eeaa.gov.eg",
+    "pages": 1,
+    "rivers": [
+     "nilo"
+    ],
+    "examples": [
+     "https://www.eeaa.gov.eg/Uploads/Topics/Files/20221213125436535.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "sis.gov.eg",
+    "pages": 1,
+    "rivers": [
+     "nilo"
+    ],
+    "examples": [
+     "https://sis.gov.eg/en/egypt/tourism/environmental-tourism/saluga-and-ghazal-reserve/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "sandre.eaufrance.fr",
+    "pages": 1,
+    "rivers": [
+     "agout"
+    ],
+    "examples": [
+     "https://www.sandre.eaufrance.fr/geo/ObstEcoul/ROE34545"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "matheysine-tourisme.com",
+    "pages": 1,
+    "rivers": [
+     "bonne"
+    ],
+    "examples": [
+     "https://www.matheysine-tourisme.com/fr/catalogue/detail/viaduc-de-la-bonne-6006939/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "montlucon-tourisme.fr",
+    "pages": 1,
+    "rivers": [
+     "cher"
+    ],
+    "examples": [
+     "https://www.montlucon-tourisme.fr/offres/base-eaux-vives-du-moulin-de-chauviere-canoe-kayak-lavault-sainte-anne-fr-2700378/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "vowis.vorarlberg.at",
+    "pages": 1,
+    "rivers": [
+     "lech"
+    ],
+    "examples": [
+     "https://vowis.vorarlberg.at/stationsInfo/_Abfluss/ofwStation.aspx?hzbnr=200378"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lechzuers.com",
+    "pages": 1,
+    "rivers": [
+     "lech"
+    ],
+    "examples": [
+     "https://www.lechzuers.com/de/zur-bodenalpe"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "maptoolkit.net",
+    "pages": 1,
+    "rivers": [
+     "lech"
+    ],
+    "examples": [
+     "https://maptoolkit.net/export/lechzuers_routes/ce4895dc-37aa-41c3-94be-a578e8e2b6eb.gpx"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "fun-rafting.at",
+    "pages": 1,
+    "rivers": [
+     "lech"
+    ],
+    "examples": [
+     "https://www.fun-rafting.at/ortsinfo/faq-ortsinfo/lech---der-letzte-wildfluss-europas.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "leitzaran.net",
+    "pages": 1,
+    "rivers": [
+     "leitzaran"
+    ],
+    "examples": [
+     "https://www.leitzaran.net/puentes/bertxin.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "provincia.imperia.it",
+    "pages": 1,
+    "rivers": [
+     "bevera"
+    ],
+    "examples": [
+     "https://www.provincia.imperia.it/attivita/territorio-pianificazione/biodiversita/ecomuseo-4908"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "sudcevennes.com",
+    "pages": 1,
+    "rivers": [
+     "coudoulous"
+    ],
+    "examples": [
+     "https://www.sudcevennes.com/activites/nature-2/randonnees-pedestres/espace-ceventrail/7085968_espace-ceventrail-n22/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rando.gard.fr",
+    "pages": 1,
+    "rivers": [
+     "coudoulous"
+    ],
+    "examples": [
+     "https://rando.gard.fr/trek/343694-Tour-d-Aulas"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "puydedome-tourisme.com",
+    "pages": 1,
+    "rivers": [
+     "dordogne"
+    ],
+    "examples": [
+     "https://www.puydedome-tourisme.com/fr/fiche/equipement/parcours-no-kill-la-dordogne-a-chalameyroux-messeix_TFO882036/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "landkreis-waldshut.de",
+    "pages": 1,
+    "rivers": [
+     "alb"
+    ],
+    "examples": [
+     "https://www.landkreis-waldshut.de/news/albtalstrasse-felssicherungsarbeiten-bis-mitte-mai-fortsetzung-ab-september-streckenabschnitt-zwischen-hohenfels-und-tiefen-stein-bleibt-weiterhin-voll-gesperrt/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "albsteig.de",
+    "pages": 1,
+    "rivers": [
+     "alb"
+    ],
+    "examples": [
+     "https://www.albsteig.de/umleitung-von-hohenfels-bis-tiefenstein/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "schwarzwald-tourismus.info",
+    "pages": 1,
+    "rivers": [
+     "alb"
+    ],
+    "examples": [
+     "https://www.schwarzwald-tourismus.info/attraktionen/ausblick-ueber-den-studingersteg-ccf1816755"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "it4paddlers.org",
+    "pages": 1,
+    "rivers": [
+     "alb"
+    ],
+    "examples": [
+     "https://it4paddlers.org/webcams/tiefenstein/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "tnp.si",
+    "pages": 1,
+    "rivers": [
+     "koritnica"
+    ],
+    "examples": [
+     "https://www.tnp.si/en/visiting-park/activities/water-sports/boating/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "soca-plovba.si",
+    "pages": 1,
+    "rivers": [
+     "koritnica"
+    ],
+    "examples": [
+     "https://www.soca-plovba.si/odlok-in-pravilnik/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gosoca.si",
+    "pages": 1,
+    "rivers": [
+     "koritnica"
+    ],
+    "examples": [
+     "https://gosoca.si/portal"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "socasplash.de",
+    "pages": 1,
+    "rivers": [
+     "koritnica"
+    ],
+    "examples": [
+     "https://www.socasplash.de/2017/04/26/kayaking-upper-soca-valley/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pisrs.si",
+    "pages": 1,
+    "rivers": [
+     "koritnica"
+    ],
+    "examples": [
+     "https://pisrs.si/pregledPredpisa?id=MP_ODLO60489"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mairiedesamoens.fr",
+    "pages": 1,
+    "rivers": [
+     "clevieux"
+    ],
+    "examples": [
+     "https://www.mairiedesamoens.fr/travaux-rive-clevieux"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "turismoa.tolosa.eus",
+    "pages": 1,
+    "rivers": [
+     "oria"
+    ],
+    "examples": [
+     "https://turismoa.tolosa.eus/es/puente-navarra"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "udala.tolosa.eus",
+    "pages": 1,
+    "rivers": [
+     "oria"
+    ],
+    "examples": [
+     "https://udala.tolosa.eus/es/servicios/deportes/instalaciones/embarcadero-del-tinglado",
+     "https://udala.tolosa.eus/es/noticias/obras-servicios-barrios/caudal-r%C3%ADo-oria-disminuido-aver%C3%ADa-en-sistema-electr%C3%B3nico-presa"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "instalazioak.euskalkirola.com",
+    "pages": 1,
+    "rivers": [
+     "oria"
+    ],
+    "examples": [
+     "https://instalazioak.euskalkirola.com/instalacion/57440301"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "tolosaldea.eus",
+    "pages": 1,
+    "rivers": [
+     "oria"
+    ],
+    "examples": [
+     "https://tolosaldea.eus/es/donde-aparcar-en-tolosa/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hvz.baden-wuerttemberg.de",
+    "pages": 1,
+    "rivers": [
+     "raumunzach"
+    ],
+    "examples": [
+     "https://hvz.baden-wuerttemberg.de/pegel.html?id=00170"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "enbw.com",
+    "pages": 1,
+    "rivers": [
+     "raumunzach"
+    ],
+    "examples": [
+     "https://www.enbw.com/presse/hundertjaehrige-schwarzenbachtalsperre-entleerung.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "archives.gard.fr",
+    "pages": 1,
+    "rivers": [
+     "arre"
+    ],
+    "examples": [
+     "https://archives.gard.fr/toute-lactualite/curiosites-tresors-septembre-2026.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pechegard.com",
+    "pages": 1,
+    "rivers": [
+     "arre"
+    ],
+    "examples": [
+     "https://www.pechegard.com/les-parcours/parcours-reussite/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "colombierlevieux.fr",
+    "pages": 1,
+    "rivers": [
+     "daronne"
+    ],
+    "examples": [
+     "https://www.colombierlevieux.fr/index.php/tourisme-loisirs/visiter-colombier-le-vieux/barrage-de-clauzel"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "geotrek-ardeche-hermitage.fr",
+    "pages": 1,
+    "rivers": [
+     "daronne"
+    ],
+    "examples": [
+     "https://geotrek-ardeche-hermitage.fr/api/fr/treks/56879/saint-sorny_booklet.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cartedescascades.fr",
+    "pages": 1,
+    "rivers": [
+     "douyge"
+    ],
+    "examples": [
+     "https://cartedescascades.fr/cascade/6b0cba642b1f44ad89b7e75f-gour-gloutonnier"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aides-redevances.eau-loire-bretagne.fr",
+    "pages": 1,
+    "rivers": [
+     "arroux"
+    ],
+    "examples": [
+     "https://aides-redevances.eau-loire-bretagne.fr/home/retours-dexperiences/retablissement-de-la-continuite-ecologique-sur-larroux.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "api.panoramax.xyz",
+    "pages": 1,
+    "rivers": [
+     "ese"
+    ],
+    "examples": [
+     "https://api.panoramax.xyz/api/collections/06d82ed2-d7d5-43b8-9ef7-ca0b5c905e15/items/d5f325f8-680b-4dac-85fe-5bbdac902c13"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "alliance.numerique.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "ese"
+    ],
+    "examples": [
+     "https://alliance.numerique.gouv.fr/licence-ouverte-open-licence/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lyonurbankayak.com",
+    "pages": 1,
+    "rivers": [
+     "fier"
+    ],
+    "examples": [
+     "https://www.lyonurbankayak.com/les-itineraires/topo-2021-le-fier-pont-de-dingy-a-pont-de-brogny-9-km/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rando.parc-du-vercors.fr",
+    "pages": 1,
+    "rivers": [
+     "gervanne"
+    ],
+    "examples": [
+     "https://rando.parc-du-vercors.fr/fr/trek/45414-La-Chute-de-la-Druise"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "app.panneaupocket.com",
+    "pages": 1,
+    "rivers": [
+     "gervanne"
+    ],
+    "examples": [
+     "https://app.panneaupocket.com/ville/972312538-beaufort-sur-gervanne-26400?panneau=1940921872"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "creativecommons.org",
+    "pages": 1,
+    "rivers": [
+     "brandenberger-ache"
+    ],
+    "examples": [
+     "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ardeche-hermitage.com",
+    "pages": 1,
+    "rivers": [
+     "duzon"
+    ],
+    "examples": [
+     "https://www.ardeche-hermitage.com/fr/zoom-sur/lieux-de-baignade-tournon/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "descente-canyon.com",
+    "pages": 1,
+    "rivers": [
+     "duzon"
+    ],
+    "examples": [
+     "https://www.descente-canyon.com/canyoning/canyon-description/21214/topo.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lempreinte.valenceromansagglo.fr",
+    "pages": 1,
+    "rivers": [
+     "duzon"
+    ],
+    "examples": [
+     "https://www.lempreinte.valenceromansagglo.fr/la-cascade-des-cuves-de-duzon-pres-tournon,B263626101_CPA392.htm"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "es.wikipedia.org",
+    "pages": 1,
+    "rivers": [
+     "aguera"
+    ],
+    "examples": [
+     "https://es.wikipedia.org/wiki/R%C3%ADo_Ag%C3%BCera"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aytoguriezo.es",
+    "pages": 1,
+    "rivers": [
+     "aguera"
+    ],
+    "examples": [
+     "https://aytoguriezo.es/rutas/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "castropuntoradio.es",
+    "pages": 1,
+    "rivers": [
+     "aguera"
+    ],
+    "examples": [
+     "https://castropuntoradio.es/nos-ponemos-ruta-hacia-la-senda-fluvial-del-rio-aguera-guriezo/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ifomo.es",
+    "pages": 1,
+    "rivers": [
+     "aguera"
+    ],
+    "examples": [
+     "https://www.ifomo.es/articulo/ason-aguera/cantabria-chc-realiza-obras-conservacion-rio-aguera-tresagua-45000-euros/20200917142941158152.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mirame.chduero.es",
+    "pages": 1,
+    "rivers": [
+     "agadon"
+    ],
+    "examples": [
+     "https://mirame.chduero.es/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=mirame%3APresas&featureID=Presas.1009963&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+     "https://mirame.chduero.es/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=mirame%3APresas&featureID=Presas.1007491&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+     "https://mirame.chduero.es/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=mirame%3APresas&featureID=Presas.1007482&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "servicios.idee.es",
+    "pages": 1,
+    "rivers": [
+     "agadon"
+    ],
+    "examples": [
+     "https://servicios.idee.es/wfs-inspire/hidrografia?service=WFS&version=2.0.0&request=GetFeature&resourceID=HY-P_DAMORWEIR_ES020HYDAML0000000180672",
+     "https://servicios.idee.es/wfs-inspire/hidrografia?service=WFS&version=2.0.0&request=GetFeature&resourceID=HY-P_DAMORWEIR_ES020HYDAML0000000181210"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "monsagro.es",
+    "pages": 1,
+    "rivers": [
+     "agadon"
+    ],
+    "examples": [
+     "https://monsagro.es/jornada-de-voluntariado-ambiental-en-monsagro-2/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "navasfrias.net",
+    "pages": 1,
+    "rivers": [
+     "agadon"
+    ],
+    "examples": [
+     "https://www.navasfrias.net/en/rutas-senderismo/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "kayakgares.blogspot.com",
+    "pages": 1,
+    "rivers": [
+     "urederra"
+    ],
+    "examples": [
+     "https://kayakgares.blogspot.com/2012/03/urederra-alto-18-03-2012.html",
+     "https://kayakgares.blogspot.com/2012/03/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "blog.turismo.gal",
+    "pages": 1,
+    "rivers": [
+     "arnoia"
+    ],
+    "examples": [
+     "https://blog.turismo.gal/recorriendo-el-rio-arnoia/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "arnoia.es",
+    "pages": 1,
+    "rivers": [
+     "arnoia"
+    ],
+    "examples": [
+     "https://arnoia.es/es/que-ver/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "laregion.es",
+    "pages": 1,
+    "rivers": [
+     "arnoia"
+    ],
+    "examples": [
+     "https://www.laregion.es/arnoia/paseo-fluvial-arnoia-arrasado-temporal_1_20260311-4194221.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "tarn-amont.fr",
+    "pages": 1,
+    "rivers": [
+     "tarn"
+    ],
+    "examples": [
+     "https://www.tarn-amont.fr/navigation/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lozere.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "tarn"
+    ],
+    "examples": [
+     "https://www.lozere.gouv.fr/Actions-de-l-Etat/Transports-Deplacements-Securite-routiere/Navigation/Arretes-reglementant-la-navigation",
+     "https://www.lozere.gouv.fr/layout/set/print/Actions-de-l-Etat/Environnement-Risques-naturels-et-technologiques/Consultation-du-public/projet-d-arrete-inter-prefectoral-exercice-navigation-plaisance-et-activites-sportives-sur-Le-Tarn"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "paddlescotland.org.uk",
+    "pages": 1,
+    "rivers": [
+     "tummel"
+    ],
+    "examples": [
+     "https://www.paddlescotland.org.uk/go-paddling/water-releases"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "outdooraccess-scotland.scot",
+    "pages": 1,
+    "rivers": [
+     "tummel"
+    ],
+    "examples": [
+     "https://www.outdooraccess-scotland.scot/practical-guide-all/water/rivers-lochs-and-reservoirs"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ukriversguidebook.co.uk",
+    "pages": 1,
+    "rivers": [
+     "tummel"
+    ],
+    "examples": [
+     "https://www.ukriversguidebook.co.uk/rivers/scotland/central-highlands/river-tummel-dunalastair-water-to-loch-tummel"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "uradni-list.si",
+    "pages": 1,
+    "rivers": [
+     "sava-dolinka"
+    ],
+    "examples": [
+     "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2002-01-1254/zakon-o-plovbi-po-celinskih-vodah-zpcv"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "isere.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "souloise"
+    ],
+    "examples": [
+     "https://www.isere.gouv.fr/content/download/27512/211564/file/RPPN%20DU%20SAUTET_AP2014135_0021.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitgreece.gr",
+    "pages": 1,
+    "rivers": [
+     "acheron"
+    ],
+    "examples": [
+     "https://www.visitgreece.gr/en/experiences/nature/rivers/acherodas-river"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "apa.gov.ge",
+    "pages": 1,
+    "rivers": [
+     "kintrishi"
+    ],
+    "examples": [
+     "https://apa.gov.ge/En/ProtectedAreas/ProtectedAreaDetails?areaId=40"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ain-tourisme.com",
+    "pages": 1,
+    "rivers": [
+     "borrey"
+    ],
+    "examples": [
+     "https://www.ain-tourisme.com/en/offers/lamartine-rock-waterfall-vieu-dizenave-en-5390481/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "parcdumorvan.org",
+    "pages": 1,
+    "rivers": [
+     "chalaux"
+    ],
+    "examples": [
+     "https://www.parcdumorvan.org/action/le-calendrier-des-lachers-deau-pour-les-activites-deau-vives/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cckayakversailles.com",
+    "pages": 1,
+    "rivers": [
+     "epte"
+    ],
+    "examples": [
+     "https://cckayakversailles.com/2026/05/loisirs-sortie-sur-lepte-24-mai-2026/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pop.culture.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "epte"
+    ],
+    "examples": [
+     "https://pop.culture.gouv.fr/notice/merimee/PA00135709"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "comune.cannobio.vb.it",
+    "pages": 1,
+    "rivers": [
+     "cannobino"
+    ],
+    "examples": [
+     "https://comune.cannobio.vb.it/vivere-il-comune/luoghi/orrido-di-santanna/",
+     "https://comune.cannobio.vb.it/tipi_notizia/avvisi/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "guide.corsica",
+    "pages": 1,
+    "rivers": [
+     "porto"
+    ],
+    "examples": [
+     "https://guide.corsica/poi/ouest/porto/randonnee-gorges-spelunca/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "campo.es",
+    "pages": 1,
+    "rivers": [
+     "viu"
+    ],
+    "examples": [
+     "https://www.campo.es/es/central-de-argon%C3%A9-viu"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "parcsnaturals.gencat.cat",
+    "pages": 1,
+    "rivers": [
+     "rio-de-tor-alins"
+    ],
+    "examples": [
+     "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/alt-pirineu/gaudeix-del-parc/consells/regulacio-activitats/index.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "reperesdecrues.developpement-durable.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "pique"
+    ],
+    "examples": [
+     "https://www.reperesdecrues.developpement-durable.gouv.fr/site/prise-deau-edf-de-ravi"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "dados.gov.pt",
+    "pages": 1,
+    "rivers": [
+     "ocreza"
+    ],
+    "examples": [
+     "https://dados.gov.pt/pt/datasets/6543c7faf5060095c765fcad?resource_id=789934fa-eb43-4b3f-acb4-833e204cb2cd"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pt.wikiloc.com",
+    "pages": 1,
+    "rivers": [
+     "peio"
+    ],
+    "examples": [
+     "https://pt.wikiloc.com/trilhas-kayak/rio-peio-ou-rio-de-ouro-ponte-de-pe-gaiteiras-122092118"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "fileserver.naturschutz.rlp.de",
+    "pages": 1,
+    "rivers": [
+     "prum"
+    ],
+    "examples": [
+     "https://fileserver.naturschutz.rlp.de/rvo/nsg/NSG-7100-268.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "horydoly.cz",
+    "pages": 1,
+    "rivers": [
+     "uhlava"
+    ],
+    "examples": [
+     "https://www.horydoly.cz/vodaci/uhlava.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "myswitzerland.com",
+    "pages": 1,
+    "rivers": [
+     "aare"
+    ],
+    "examples": [
+     "https://www.myswitzerland.com/de-ch/erlebnisse/route/aare-kanu-1_02/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "so.ch",
+    "pages": 1,
+    "rivers": [
+     "aare"
+    ],
+    "examples": [
+     "https://so.ch/verwaltung/departement-des-innern/gesundheitsamt/lebensmittel-und-gebrauchsgegenstaende/badegewaesser/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hmljn.arso.gov.si",
+    "pages": 1,
+    "rivers": [
+     "ljubljanica"
+    ],
+    "examples": [
+     "https://hmljn.arso.gov.si/vode/podatki/amp/H5078_t_1.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gov.si",
+    "pages": 1,
+    "rivers": [
+     "ljubljanica"
+    ],
+    "examples": [
+     "https://www.gov.si/novice/2026-03-05-uredba-o-uporabi-plovil-na-ljubljanici-in-poplavna-varnost-prestolnice/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitczechia.com",
+    "pages": 1,
+    "rivers": [
+     "sazava"
+    ],
+    "examples": [
+     "https://www.visitczechia.com/en-us/things-to-do/places/summer-sports/water-sports-and-swimming/s-canoe-tourism-on-the-sazava-river"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wada.sites.be.ch",
+    "pages": 1,
+    "rivers": [
+     "schwarze-lutschine"
+    ],
+    "examples": [
+     "https://www.wada.sites.be.ch/geoportal/hydromn/oberflaechengewaesser/stationsblatt/A112.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "daslahntal.de",
+    "pages": 1,
+    "rivers": [
+     "lahn"
+    ],
+    "examples": [
+     "https://www.daslahntal.de/entdecken-und-erleben/kanufahren/alle-lahn-etappen/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "m.hnd.bayern.de",
+    "pages": 1,
+    "rivers": [
+     "frankische-saale"
+    ],
+    "examples": [
+     "https://m.hnd.bayern.de/pegel.php?pgnr=24406005"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "main-spessart.de",
+    "pages": 1,
+    "rivers": [
+     "frankische-saale"
+    ],
+    "examples": [
+     "https://www.main-spessart.de/media/www.main-spessart.de/org/med_1599/4964_fraenkische_saale_gemeingebrauch_aktuelle_lesefassung.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "landkreis-badkissingen.de",
+    "pages": 1,
+    "rivers": [
+     "frankische-saale"
+    ],
+    "examples": [
+     "https://www.landkreis-badkissingen.de/buerger--politik/aktuelle-meldungen/meldungsarchiv/subdir9/20219.Ab-sofort-darf-auf-der-Saale-offiziell-wieder-durchgehend-gepaddelt-werden.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "reisen-meissen.de",
+    "pages": 1,
+    "rivers": [
+     "elba-elbe"
+    ],
+    "examples": [
+     "https://reisen-meissen.de/wp-content/uploads/2020/05/Streckenkarte-Elbe.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rvsoe.de",
+    "pages": 1,
+    "rivers": [
+     "elba-elbe"
+    ],
+    "examples": [
+     "https://www.rvsoe.de/freizeit/wanderschiff"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitskofjaloka.si",
+    "pages": 1,
+    "rivers": [
+     "selska-sora"
+    ],
+    "examples": [
+     "https://www.visitskofjaloka.si/si/dozivetja/tematske-poti/pot-v-suso"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "padler.cz",
+    "pages": 1,
+    "rivers": [
+     "jihlava"
+    ],
+    "examples": [
+     "https://www.padler.cz/vodacky-pruvodce/jihlava-jedna-z-nasich-nejdelsich-rek/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitdolenjska.eu",
+    "pages": 1,
+    "rivers": [
+     "krka"
+    ],
+    "examples": [
+     "https://www.visitdolenjska.eu/en/offer/sport-na-vodi/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aopk.gov.cz",
+    "pages": 1,
+    "rivers": [
+     "doubrava"
+    ],
+    "examples": [
+     "https://aopk.gov.cz/data1/web/uredni_deska/attachments/FD17F3D07E8DDE74C1258D7A003E118B/PLP_Udoli_Doubravy_2026_2033.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "suchanoha.cz",
+    "pages": 1,
+    "rivers": [
+     "tepla"
+    ],
+    "examples": [
+     "https://suchanoha.cz/akce/tepla-2026/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "virvudolisvratky.cz",
+    "pages": 1,
+    "rivers": [
+     "svratka"
+    ],
+    "examples": [
+     "https://www.virvudolisvratky.cz/sport-ve-viru/vodacky-kanal/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pmo.cz",
+    "pages": 1,
+    "rivers": [
+     "svratka"
+    ],
+    "examples": [
+     "https://www.pmo.cz/cz/uzitecne/vodni-dila/vir-i/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gewaesser.rudern.de",
+    "pages": 1,
+    "rivers": [
+     "rin-rhein"
+    ],
+    "examples": [
+     "https://gewaesser.rudern.de/niederrhein"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "althofen.gv.at",
+    "pages": 1,
+    "rivers": [
+     "gurk"
+    ],
+    "examples": [
+     "https://althofen.gv.at/buergerservice/wandern-und-pilgern"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hydro.ooe.gv.at",
+    "pages": 1,
+    "rivers": [
+     "traun"
+    ],
+    "examples": [
+     "https://hydro.ooe.gv.at/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "stadl-paura.at",
+    "pages": 1,
+    "rivers": [
+     "traun"
+    ],
+    "examples": [
+     "https://www.stadl-paura.at/Salzstadln"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "kanuverband.at",
+    "pages": 1,
+    "rivers": [
+     "traun"
+    ],
+    "examples": [
+     "https://kanuverband.at/verband/okv-vereine/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "sps.gov.cz",
+    "pages": 1,
+    "rivers": [
+     "luzicka-nisa"
+    ],
+    "examples": [
+     "https://sps.gov.cz/predpisy/omezeni.php"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "natura2000-bwp-sb.naturschutz.rlp.de",
+    "pages": 1,
+    "rivers": [
+     "wied"
+    ],
+    "examples": [
+     "https://natura2000-bwp-sb.naturschutz.rlp.de/steckbrief_gebiete.php?sbg_pk=FFH5410-302"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wasserportal.rlp-umwelt.de",
+    "pages": 1,
+    "rivers": [
+     "wied"
+    ],
+    "examples": [
+     "https://wasserportal.rlp-umwelt.de/fileadmin/user_upload/download/steckbriefe/Untere%20Wied.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "neustadt-wied.de",
+    "pages": 1,
+    "rivers": [
+     "wied"
+    ],
+    "examples": [
+     "https://www.neustadt-wied.de/freizeitangebote"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "piemonteparchi.it",
+    "pages": 1,
+    "rivers": [
+     "sesia"
+    ],
+    "examples": [
+     "https://www.piemonteparchi.it/cms/index.php/territorio/turismo/item/543-acqua-mossa"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "cfd.calabria.it",
+    "pages": 1,
+    "rivers": [
+     "lao"
+    ],
+    "examples": [
+     "https://www.cfd.calabria.it/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pollinorafting.it",
+    "pages": 1,
+    "rivers": [
+     "lao"
+    ],
+    "examples": [
+     "https://pollinorafting.it/canoa-e-kayak/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "regione.calabria.it",
+    "pages": 1,
+    "rivers": [
+     "lao"
+    ],
+    "examples": [
+     "https://www.regione.calabria.it/cultura-turismo-ed-eventi/catasto-regionale-dei-percorsi-cicloturistici/ciclovia-dei-parchi-della-calabria/tappa-n-1-parco-nazionale-del-pollino/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pegelonline.nlwkn.niedersachsen.de",
+    "pages": 1,
+    "rivers": [
+     "ems"
+    ],
+    "examples": [
+     "https://www.pegelonline.nlwkn.niedersachsen.de/Messwerte"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "kreis-steinfurt.de",
+    "pages": 1,
+    "rivers": [
+     "ems"
+    ],
+    "examples": [
+     "https://www.kreis-steinfurt.de/kv_steinfurt/Ressourcen/Tourismus/Kanuerlebnis%20Flyer.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hnd.bayern.de",
+    "pages": 1,
+    "rivers": [
+     "altmuhl"
+    ],
+    "examples": [
+     "https://www.hnd.bayern.de/pegel/meldestufen/tabellen"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "naturpark-altmuehltal.de",
+    "pages": 1,
+    "rivers": [
+     "altmuhl"
+    ],
+    "examples": [
+     "https://www.naturpark-altmuehltal.de/bootwandern/verhalten/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "landkreis-eichstaett.de",
+    "pages": 1,
+    "rivers": [
+     "altmuhl"
+    ],
+    "examples": [
+     "https://www.landkreis-eichstaett.de/fileadmin/Dateien/Website/Dateien/Merkblaetter/Naturpark_Altmuehltal_VO_ges.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "it.naturpark-altmuehltal.de",
+    "pages": 1,
+    "rivers": [
+     "altmuhl"
+    ],
+    "examples": [
+     "https://it.naturpark-altmuehltal.de/pdf/downloads/karte_bootwandern.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "eglv.de",
+    "pages": 1,
+    "rivers": [
+     "lippe"
+    ],
+    "examples": [
+     "https://www.eglv.de/lippe/lebendige-lippe/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lippe-kanu-touren.de",
+    "pages": 1,
+    "rivers": [
+     "lippe"
+    ],
+    "examples": [
+     "https://www.lippe-kanu-touren.de/touren/kanu-touren-schermbeck-krudenburg-l6.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "herault.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "herault"
+    ],
+    "examples": [
+     "https://www.herault.gouv.fr/layout/set/print/Publications/Documentation/Amenagement-Numerique-Urbanisme-et-Habitat-Accessibilite-Biodiversite-Securite-Routiere/Porter-a-connaissance-reglementation-pour-les-activites-de-canoe-dans-les-gorges-de-l-Herault"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "tourisme-occitanie.com",
+    "pages": 1,
+    "rivers": [
+     "herault"
+    ],
+    "examples": [
+     "https://www.tourisme-occitanie.com/fr/fiche/itineraire/canoe-du-barrage-bertrand-au-barrage-belbezet-causse-de-la-selle_TFOITICRTL1705479922/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hautes-alpes.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "onde"
+    ],
+    "examples": [
+     "https://www.hautes-alpes.gouv.fr/Actions-de-l-Etat/Environnement-bruit-risques-naturels-et-technologiques/Eau-Peche/Navigation/Reglement-de-la-navigation-dans-les-Hautes-Alpes"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "regione.vda.it",
+    "pages": 1,
+    "rivers": [
+     "dora-di-la-thuile"
+    ],
+    "examples": [
+     "https://www.regione.vda.it/gestione/riviweb/templates/aspx/environnement.aspx?pkArt=908"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "riservasele.it",
+    "pages": 1,
+    "rivers": [
+     "sele"
+    ],
+    "examples": [
+     "https://www.riservasele.it/documentazione/cartografie/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "burc.regione.campania.it",
+    "pages": 1,
+    "rivers": [
+     "sele"
+    ],
+    "examples": [
+     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2025_4_14_17_28.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "seiacontursiterme.it",
+    "pages": 1,
+    "rivers": [
+     "sele"
+    ],
+    "examples": [
+     "https://seiacontursiterme.it/attivita/pesca-a-mosca/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wisserland.de",
+    "pages": 1,
+    "rivers": [
+     "sieg"
+    ],
+    "examples": [
+     "https://wisserland.de/freizeit/flyer-der-naturregion-sieg-kanufahren-auf-der-sieg/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "eifelehrlich.de.tl",
+    "pages": 1,
+    "rivers": [
+     "sieg"
+    ],
+    "examples": [
+     "https://eifelehrlich.de.tl/Die-Sieg.htm"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "bcn.cl",
+    "pages": 1,
+    "rivers": [
+     "rio-azul-futaleufu"
+    ],
+    "examples": [
+     "https://www.bcn.cl/leychile/navegar?i=1104217"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "directemar.cl",
+    "pages": 1,
+    "rivers": [
+     "rio-azul-futaleufu"
+    ],
+    "examples": [
+     "https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/deportes-nauticos/reglamentos-y-circulares"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "futaleufu.cl",
+    "pages": 1,
+    "rivers": [
+     "rio-azul-futaleufu"
+    ],
+    "examples": [
+     "https://www.futaleufu.cl/descarga/docuQ3ld8.pdf",
+     "https://www.futaleufu.cl/rio-azul/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "riversofchile.com",
+    "pages": 1,
+    "rivers": [
+     "rio-azul-futaleufu"
+    ],
+    "examples": [
+     "https://www.riversofchile.com/rio-azul/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "alpes-maritimes.gouv.fr",
+    "pages": 1,
+    "rivers": [
+     "tinee"
+    ],
+    "examples": [
+     "https://www.alpes-maritimes.gouv.fr/Publications/Recueil-des-actes-administratifs-RAA"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "canoekayak06.com",
+    "pages": 1,
+    "rivers": [
+     "tinee"
+    ],
+    "examples": [
+     "https://canoekayak06.com/cdck06_riviere-2/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aquareve.org",
+    "pages": 1,
+    "rivers": [
+     "tinee"
+    ],
+    "examples": [
+     "https://aquareve.org/en/en-rafting/rafting-tinee-half-day-athletic/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "elveguide.netrunner.nu",
+    "pages": 1,
+    "rivers": [
+     "valldola"
+    ],
+    "examples": [
+     "https://elveguide.netrunner.nu/guider/m%C3%B8re-og-romsdal/valld%C3%B8la"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pnrr.cittametropolitana.torino.it",
+    "pages": 1,
+    "rivers": [
+     "germanasca"
+    ],
+    "examples": [
+     "https://pnrr.cittametropolitana.torino.it/interventi/s-p-170-di-massello-ed-s-p-170-01-messa-in-sicurezza-del-versante-e-del-corpo-stradale"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "regione.marche.it",
+    "pages": 1,
+    "rivers": [
+     "metauro"
+    ],
+    "examples": [
+     "https://www.regione.marche.it/Regione-Utile/Protezione-Civile/Previsione-e-Monitoraggio/Procedure-di-Allertamento"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "parks.it",
+    "pages": 1,
+    "rivers": [
+     "faraoni"
+    ],
+    "examples": [
+     "https://www.parks.it/parco.nazionale.cilento/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "rofrano.org",
+    "pages": 1,
+    "rivers": [
+     "faraoni"
+    ],
+    "examples": [
+     "https://www.rofrano.org/torrentismo-e-kayak-nel-fiume-faraone-cilento-salerno/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "atapsambiente.it",
+    "pages": 1,
+    "rivers": [
+     "faraoni"
+    ],
+    "examples": [
+     "https://www.atapsambiente.it/regolamento-di-pesca-nelle-acque-interne-della-provincia-di-salerno.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "pngp.it",
+    "pages": 1,
+    "rivers": [
+     "grand-eyvia"
+    ],
+    "examples": [
+     "https://www.pngp.it/regolamento-fruizione"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "consorziopesca.vda.it",
+    "pages": 1,
+    "rivers": [
+     "grand-eyvia"
+    ],
+    "examples": [
+     "https://www.consorziopesca.vda.it/torrente-grand-eyvia/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "raftingaostavalley.it",
+    "pages": 1,
+    "rivers": [
+     "grand-eyvia"
+    ],
+    "examples": [
+     "https://www.raftingaostavalley.it/content.asp?ID=5"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "nokken.net",
+    "pages": 1,
+    "rivers": [
+     "unsetaa"
+    ],
+    "examples": [
+     "https://nokken.net/section/73"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ilua.fr",
+    "pages": 1,
+    "rivers": [
+     "drobie"
+    ],
+    "examples": [
+     "https://ilua.fr/ardeche/themes/canoe/index.htm"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "fluggs.wupperverband.de",
+    "pages": 1,
+    "rivers": [
+     "wupper"
+    ],
+    "examples": [
+     "https://fluggs.wupperverband.de/kanusport-untere-wupper",
+     "https://fluggs.wupperverband.de/v2p/web/fluggs/kanusport/untere-wupper",
+     "https://fluggs.wupperverband.de/arcgis/rest/services/offen/Kanusport_Untere_Wupper/MapServer"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wupperkanu.de",
+    "pages": 1,
+    "rivers": [
+     "wupper"
+    ],
+    "examples": [
+     "https://wupperkanu.de/routenverlauf-kanutouren/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "harzwasserwerke.de",
+    "pages": 1,
+    "rivers": [
+     "oker"
+    ],
+    "examples": [
+     "https://www.harzwasserwerke.de/infoservice/sport-und-freizeit/kanufahren-testseite/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "corse.edf.fr",
+    "pages": 1,
+    "rivers": [
+     "rizzanese"
+    ],
+    "examples": [
+     "https://corse.edf.fr/le-barrage-de-rizzanese/un-environnement-preserve"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "senspo.fr",
+    "pages": 1,
+    "rivers": [
+     "rizzanese"
+    ],
+    "examples": [
+     "https://www.senspo.fr/gouvernement/prefets/recueil/corse-du-sud-2a-2026-110-24-aout-2026"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "lfvooe.at",
+    "pages": 1,
+    "rivers": [
+     "feldaist"
+    ],
+    "examples": [
+     "https://www.lfvooe.at/reviere-und-gewaesser/aist-pregarten/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "naturland-noe.at",
+    "pages": 1,
+    "rivers": [
+     "pulkau"
+    ],
+    "examples": [
+     "https://www.naturland-noe.at/landschaftsschutzgebiet-oberes-pulkautal"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "niederoesterreich.gv.at",
+    "pages": 1,
+    "rivers": [
+     "pielach"
+    ],
+    "examples": [
+     "https://www.niederoesterreich.gv.at/noe/St-Poelten/Erklaerung_Pielach_zur_Laichschonstaette.html?print=true"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "erlebniswelt-mendlingtal.at",
+    "pages": 1,
+    "rivers": [
+     "mendlingbach"
+    ],
+    "examples": [
+     "https://erlebniswelt-mendlingtal.at/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "hydrometrie.wallonie.be",
+    "pages": 1,
+    "rivers": [
+     "semois"
+    ],
+    "examples": [
+     "https://hydrometrie.wallonie.be/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "environnement.wallonie.be",
+    "pages": 1,
+    "rivers": [
+     "semois"
+    ],
+    "examples": [
+     "https://environnement.wallonie.be/files/eDocs%20Environnement/legis/eau-circulation.html",
+     "https://environnement.wallonie.be/files/eDocs%20Environnement/legis/eau/eacir016.htm"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "kayak.spw.wallonie.be",
+    "pages": 1,
+    "rivers": [
+     "semois"
+    ],
+    "examples": [
+     "https://kayak.spw.wallonie.be/public/home"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "semois-chiers.be",
+    "pages": 1,
+    "rivers": [
+     "semois"
+    ],
+    "examples": [
+     "https://www.semois-chiers.be/infos-pratiques/kayak/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "nafpaktos.gr",
+    "pages": 1,
+    "rivers": [
+     "kotsalos"
+    ],
+    "examples": [
+     "https://www.nafpaktos.gr/en/alternative-tourism"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wildhaus-altstjohann.ch",
+    "pages": 1,
+    "rivers": [
+     "necker"
+    ],
+    "examples": [
+     "https://www.wildhaus-altstjohann.ch/verwaltung/aktuelles.html/232/news/2747"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gesetzessammlung.sg.ch",
+    "pages": 1,
+    "rivers": [
+     "necker"
+    ],
+    "examples": [
+     "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/854.374"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitsilba.croatia.hr",
+    "pages": 1,
+    "rivers": [
+     "kupa"
+    ],
+    "examples": [
+     "https://visitsilba.croatia.hr/en-gb/outdoors-and-active-holidays/canoeing-and-kayaking/kupa"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gorski-tok.hr",
+    "pages": 1,
+    "rivers": [
+     "kupa"
+    ],
+    "examples": [
+     "https://www.gorski-tok.hr/en/faq.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "wfdver.ypeka.gr",
+    "pages": 1,
+    "rivers": [
+     "acheloos"
+    ],
+    "examples": [
+     "https://wfdver.ypeka.gr/wp-content/uploads/2026/04/EL04_2REV_SDLAP_Summary_EN.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "nyuduvizig.hu",
+    "pages": 1,
+    "rivers": [
+     "raab-raba"
+    ],
+    "examples": [
+     "https://www.nyuduvizig.hu/nyugat-dunantuli/viziturazoknak/raba-1",
+     "https://www.nyuduvizig.hu/nyugat-dunantuli/arvizvedelem-vizkarelharitas/arvizvedelem/nagyvizi-mederkezelesi-tervek"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "raba-vizitura.hu",
+    "pages": 1,
+    "rivers": [
+     "raab-raba"
+    ],
+    "examples": [
+     "https://www.raba-vizitura.hu/cikkek/1-napos-raba-vizitura/1-napos-raba-vizitura--szentgotthard---rabagyarmat--20-km-/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "ag.ch",
+    "pages": 1,
+    "rivers": [
+     "reuss"
+    ],
+    "examples": [
+     "https://www.ag.ch/de/themen/mobilitaet-verkehr/schifffahrt",
+     "https://www.ag.ch/media/kanton-aargau/bvu/umwelt-natur/hochwasserschutz-und-gewaesser/gewaessernutzung/kleinschifffahrt-reuss.pdf"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "gesetzessammlungen.ag.ch",
+    "pages": 1,
+    "rivers": [
+     "reuss"
+    ],
+    "examples": [
+     "https://gesetzessammlungen.ag.ch/data/997.111",
+     "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/761.520"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aargautourismus.ch",
+    "pages": 1,
+    "rivers": [
+     "reuss"
+    ],
+    "examples": [
+     "https://aargautourismus.ch/de/map/poi/reuss-kanu--id--tou_4kq_ddecajbj.html"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "www3.ti.ch",
+    "pages": 1,
+    "rivers": [
+     "maggia"
+    ],
+    "examples": [
+     "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/459"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "aet.ch",
+    "pages": 1,
+    "rivers": [
+     "maggia"
+    ],
+    "examples": [
+     "https://www.aet.ch/it/info-canyoning"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "visitslunj.croatia.hr",
+    "pages": 1,
+    "rivers": [
+     "korana"
+    ],
+    "examples": [
+     "https://visitslunj.croatia.hr/en-gb/outdoors-and-active-holidays/rafting-kayaking-canoeing"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "laregionduvelo.fr",
+    "pages": 1,
+    "rivers": [
+     "glueyre"
+    ],
+    "examples": [
+     "https://www.laregionduvelo.fr/service/22807-Plage-de-Fontugne"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "skitalets.ru",
+    "pages": 1,
+    "rivers": [
+     "joon-aryk"
+    ],
+    "examples": [
+     "https://skitalets.ru/tourism-types/all/otchet-o-vodnom-pokhode-v-rayone-tsentralnogo-tyan-shanya"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "legilux.public.lu",
+    "pages": 1,
+    "rivers": [
+     "clerve"
+    ],
+    "examples": [
+     "https://legilux.public.lu/eli/etat/leg/rgd/2022/06/01/a278/jo"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "berichte.naturschutz.rlp.de",
+    "pages": 1,
+    "rivers": [
+     "nims"
+    ],
+    "examples": [
+     "https://berichte.naturschutz.rlp.de/oneo/nsg/NSG-7100-249"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "tourism.gov.ua",
+    "pages": 1,
+    "rivers": [
+     "bilyi-cheremosh"
+    ],
+    "examples": [
+     "https://www.tourism.gov.ua/blog/podorozhi-ukrayinoyu-pid-chas-viyni-pravila-bezpeki"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "exteriores.gob.es",
+    "pages": 1,
+    "rivers": [
+     "bilyi-cheremosh"
+    ],
+    "examples": [
+     "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Ucrania"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "if.gov.ua",
+    "pages": 1,
+    "rivers": [
+     "bilyi-cheremosh"
+    ],
+    "examples": [
+     "https://www.if.gov.ua/npas/pro-zatverdzhennia-pravyl-plavannia-dlia-malykh-sportyvnykh-suden-i-vodnykh-mototsykliv-ta-vykorystannia-zasobiv-dlia-rozvah-na-vodi-v-ivano-frankivskii-oblasti-4"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "zakononline.ua",
+    "pages": 1,
+    "rivers": [
+     "bilyi-cheremosh"
+    ],
+    "examples": [
+     "https://zakononline.ua/documents/show/509674___705061"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "karpaty.rocks",
+    "pages": 1,
+    "rivers": [
+     "bilyi-cheremosh"
+    ],
+    "examples": [
+     "https://karpaty.rocks/yak-otrymaty-dozvil-dlya-vidviduvannya-prykordonnoyi-zony-v-karpatah-v-2024"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "dogc.gencat.cat",
+    "pages": 1,
+    "rivers": [
+     "cardener"
+    ],
+    "examples": [
+     "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1040589"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "vosselveklubb.no",
+    "pages": 1,
+    "rivers": [
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://vosselveklubb.no/elvestrekker-for-plastrydding/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "voss.herad.no",
+    "pages": 1,
+    "rivers": [
+     "myrkdalselvi"
+    ],
+    "examples": [
+     "https://voss.herad.no/tenester/samfunnsutvikling/kunngjeringar-og-hoyringar/hoyring-av-soknad-om-loyve-til-uttak-av-grunnvatn-i-myrkdalen.12959.aspx"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "doc.govt.nz",
+    "pages": 1,
+    "rivers": [
+     "whirinaki"
+    ],
+    "examples": [
+     "https://www.doc.govt.nz/parks-and-recreation/places-to-go/east-coast/places/whirinaki-te-pua-a-tane-conservation-park/things-to-do/huts/okui-hut/",
+     "https://www.doc.govt.nz/whirinaki"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "packraftingtrips.nz",
+    "pages": 1,
+    "rivers": [
+     "whirinaki"
+    ],
+    "examples": [
+     "https://www.packraftingtrips.nz/lower-whirinaki-ii-iii-okui-gorge/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "herengaanuku.govt.nz",
+    "pages": 1,
+    "rivers": [
+     "whirinaki"
+    ],
+    "examples": [
+     "https://www.herengaanuku.govt.nz/types-of-access/rivers-lakes-and-coast/access-along-rivers-lakes-and-the-coast"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "prodmnz.maritimenz.govt.nz",
+    "pages": 1,
+    "rivers": [
+     "whirinaki"
+    ],
+    "examples": [
+     "https://prodmnz.maritimenz.govt.nz/recreational-craft/on-the-water/rules-and-safety/regional-safety-information/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "mpi.govt.nz",
+    "pages": 1,
+    "rivers": [
+     "whirinaki"
+    ],
+    "examples": [
+     "https://www.mpi.govt.nz/outdoor-activities/boating-and-water-activities-preventing-the-spread-of-pests-weeds-and-diseases/check-clean-dry-help-protect-new-zealands-waterways/know-the-check-clean-dry-rules-for-the-waterway-youre-using"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "comune.aladistura.to.it",
+    "pages": 1,
+    "rivers": [
+     "stura-di-ala"
+    ],
+    "examples": [
+     "https://www.comune.aladistura.to.it/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "meteotrentino.it",
+    "pages": 1,
+    "rivers": [
+     "avisio"
+    ],
+    "examples": [
+     "https://www.meteotrentino.it/"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "provincia.tn.it",
+    "pages": 1,
+    "rivers": [
+     "avisio"
+    ],
+    "examples": [
+     "https://www.provincia.tn.it/News/Approfondimenti/Riserva-naturale-provinciale-Foci-dell-Avisio-attivita-ammesse-e-divieti"
+    ],
+    "nRivers": 1
+   },
+   {
+    "host": "abtenau-info.at",
+    "pages": 1,
+    "rivers": [
+     "aubach-voglau"
+    ],
+    "examples": [
+     "https://abtenau-info.at/ausflugsziel/wasserfaelle-in-abtenau/"
+    ],
+    "nRivers": 1
    }
   ]
  }
