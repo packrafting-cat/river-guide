@@ -5,15 +5,28 @@
  * Su servidor no acepta peticiones desde Cloudflare, así que esto corre en GitHub Actions
  * (.github/workflows/flow-collect.yml) y entrega las lecturas a la guía con POST /api/flow/ingest.
  *
- *   - Estaciones: las del SAIH Ebro que salen en public/data/flow-stations.json (columna medidorUrl de la hoja).
- *   - Por cada tipo de señal (QRIO caudal, NRIO nivel) se hace UNA llamada con la fecha de hoy: devuelve las
- *     lecturas cada 15 min de todas las estaciones. La API permite 5 llamadas por minuto: aquí se hacen 2
- *     (4 si hay que recuperar también el día anterior, justo después de medianoche o con --dias 2).
- *   - Condición de uso: citar en lugar visible que el origen es el SAIH Ebro (la ficha lo hace en el pie del
- *     bloque de caudal: «Datos de SAIH Ebro · Confederación Hidrográfica del Ebro»).
+ * La API (ejemplos PHP oficiales de la web de Open Data, 18/12/2026):
+ *   GET https://www.saihebro.com/datos/apiopendata?tipo_senal=NRIO&inicio=&apikey=<clave>
+ *   GET https://www.saihebro.com/datos/apiopendata?senal=A001L17NRIO1,A001L65QRIO1,…&inicio=&apikey=<clave>
+ *   - `tipo_senal`: todas las señales de un tipo (QRIO caudal, NRIO nivel…) de todas las estaciones.
+ *   - `senal`: lista de códigos separados por comas, como mucho 100 por llamada.
+ *     Código = estación + letra + número + tipo + índice: A001L17NRIO1, A001L65QRIO1, A383K17NRIO1, A004T66NRIO3.
+ *   - `inicio` vacío = datos del día. Con fecha, los de ese día (hasta 365 días atrás).
+ *   - Límite: 5 llamadas por minuto (aquí se respeta con una ventana deslizante de 61 s).
+ *
+ * Qué hace:
+ *   1. Por cada tipo de señal (QRIO y NRIO) UNA llamada con `tipo_senal` e `inicio` vacío: 2 llamadas para todas
+ *      las estaciones. Justo después de medianoche (o con --dias N) también los días anteriores, con fecha.
+ *   2. Si alguna estación de la hoja se queda sin datos, otra pasada con `senal=` y los códigos conocidos de esa
+ *      estación: los de su enlace en la hoja (…/grafica-senal-A383K17NRIO1-…), los de la variable SAIH_EBRO_SENALES
+ *      y, como último recurso, los candidatos habituales ({id}{L|T|K|Y}17NRIO1, {id}{L|T|K|Y}65QRIO1).
+ *   Condición de uso: citar en lugar visible el origen «SAIH Ebro» (el pie del bloque Caudal de la ficha lo hace).
  *
  * Variables: SAIH_EBRO_API_KEY (secreto de GitHub), FLOW_INGEST_TOKEN (secreto de GitHub y de Cloudflare),
- * SITE (por defecto la web). Con --dry no envía nada: solo muestra lo que ha leído.
+ * SITE (por defecto la web), SAIH_EBRO_SENALES (opcional, códigos extra separados por comas),
+ * SAIH_EBRO_FECHA (formato de `inicio` para días anteriores: «iso» AAAA-MM-DD, por defecto, o «es» DD/MM/AAAA).
+ * Opciones: --dry (no envía nada, solo muestra lo leído) · --dias N (recupera N días, máx. 3) · --sin-tipo
+ * (salta el paso 1, para probar el paso 2).
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -23,31 +36,40 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = process.env.SAIH_EBRO_API_KEY;
 const INGEST = process.env.FLOW_INGEST_TOKEN;
 const SITE = process.env.SITE || 'https://kayak-whitewater-river-guide.packrafting.cat';
+const BASE = process.env.SAIH_EBRO_BASE || 'https://www.saihebro.com/datos/apiopendata';
 const DRY = process.argv.includes('--dry');
+const NO_TYPE = process.argv.includes('--sin-tipo');
 const DAYS = Math.min(Number((process.argv.join(' ').match(/--dias\s+(\d)/) || [])[1]) || 0, 3);
+const DATE_FMT = (process.env.SAIH_EBRO_FECHA || 'iso').toLowerCase();
+const MAX_PER_CALL = 100;
+const PER_MINUTE = 5;
 
-// Petición por tipo de señal y día. Se puede cambiar sin tocar el código con la variable SAIH_EBRO_URL
-// ({tipo}, {fecha} AAAA-MM-DD y {apikey}), por si la API cambia el nombre de los parámetros.
-const URL_TPL = process.env.SAIH_EBRO_URL || 'https://www.saihebro.com/datos/apiopendata?tipo_senal={tipo}&inicio={fecha}&apikey={apikey}';
 const TYPES = { QRIO: 'q', NRIO: 'h' };
 const TAG = /^([A-Z]\d{3})[A-Z0-9]*?(QRIO|NRIO)(\d?)$/;
+const TAG_IN_URL = /([A-Z]\d{3}[A-Z]\d{2}(?:QRIO|NRIO)\d)/gi;
 
 if (!KEY) { console.log('SAIH Ebro: falta SAIH_EBRO_API_KEY, no se lee nada.'); process.exit(0); }
 if (!INGEST && !DRY) { console.log('SAIH Ebro: falta FLOW_INGEST_TOKEN, no se puede guardar nada.'); process.exit(0); }
 
-const stations = JSON.parse(await readFile(path.join(ROOT, 'public/data/flow-stations.json'), 'utf8')).filter((s) => s.src === 'saih-ebro');
+const stations = JSON.parse(await readFile(path.join(ROOT, 'public/data/flow-stations.json'), 'utf8')).filter((s) => s.src === 'saih-ebro' && s.id);
 const wanted = new Set(stations.map((s) => s.id));
-console.log(`SAIH Ebro: ${wanted.size} estaciones en la hoja.`);
+console.log(`SAIH Ebro: ${wanted.size} estaciones en la hoja${wanted.size ? ` (${[...wanted].join(', ')})` : ''}.`);
 if (!wanted.size) process.exit(0);
 
-/** «Hoy» y los días anteriores en hora de España. */
+// ───────────────────────── utilidades ─────────────────────────
+
+const madridParts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  .formatToParts(d).map((x) => [x.type, x.value]));
+
+/** Valor de `inicio`: '' para hoy; fecha para los días anteriores. */
 function days() {
-  const fmt = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
   const now = new Date();
-  const out = [fmt(now)];
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(now));
-  const extra = Math.max(DAYS - 1, hour < 2 ? 1 : 0);
-  for (let i = 1; i <= extra; i++) out.push(fmt(new Date(now - i * 864e5)));
+  const out = [''];
+  const extra = Math.max(DAYS - 1, Number(madridParts(now).hour) < 2 ? 1 : 0);
+  for (let i = 1; i <= extra; i++) {
+    const p = madridParts(new Date(now - i * 864e5));
+    out.push(DATE_FMT === 'es' ? `${p.day}/${p.month}/${p.year}` : `${p.year}-${p.month}-${p.day}`);
+  }
   return out;
 }
 
@@ -59,8 +81,7 @@ function madridToUtc(str) {
   if (!m) { const d = s.match(/^(\d{2})\/(\d{2})\/(\d{4})[ T](\d{2}):(\d{2})/); if (d) m = [d[0], d[3], d[2], d[1], d[4], d[5]]; }
   if (!m) return null;
   const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-    .formatToParts(new Date(guess)).map((x) => [x.type, x.value]));
+  const p = madridParts(new Date(guess));
   return guess - (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - guess);
 }
 const num = (v) => { const n = typeof v === 'number' ? v : Number(String(v ?? '').trim().replace(',', '.')); return Number.isFinite(n) ? n : null; };
@@ -94,33 +115,84 @@ function rows(data) {
   return out;
 }
 
-const byTag = new Map();      // señal → [{ t, v }]
-let calls = 0, errors = [];
-for (const day of days()) {
-  for (const [tipo, field] of Object.entries(TYPES)) {
-    if (calls && calls % 5 === 0) await new Promise((r) => setTimeout(r, 61e3)); // 5 llamadas por minuto
-    const url = URL_TPL.replace('{tipo}', tipo).replace('{fecha}', day).replace('{apikey}', encodeURIComponent(KEY));
-    calls++;
-    let data;
-    try {
-      const r = await fetch(url, { headers: { accept: 'application/json', 'cache-control': 'no-cache', 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)' }, signal: AbortSignal.timeout(60e3) });
-      const text = await r.text();
-      if (!r.ok) throw new Error(`HTTP ${r.status}: ${text.slice(0, 160)}`);
-      try { data = JSON.parse(text); } catch { throw new Error(`la respuesta no es JSON: ${text.slice(0, 160)}`); }
-    } catch (e) {
-      errors.push(`${tipo} ${day}: ${e.message}`);
-      continue;
-    }
-    const rs = rows(data);
-    console.log(`  ${tipo} ${day}: ${rs.length} lecturas`);
-    if (!rs.length) console.log('  (respuesta sin lecturas reconocibles; muestra):', JSON.stringify(data).slice(0, 400));
-    for (const { tag, t, v } of rs) {
-      const m = tag.match(TAG);
-      if (!m || !wanted.has(m[1]) || m[2] !== tipo) continue;
-      (byTag.get(tag) || byTag.set(tag, []).get(tag)).push({ t, v });
+// 5 llamadas por minuto: ventana deslizante (61 s de margen).
+const stamps = [];
+async function throttle() {
+  while (stamps.length >= PER_MINUTE) {
+    const wait = stamps[0] + 61e3 - Date.now();
+    if (wait > 0) { console.log(`  (límite de ${PER_MINUTE} llamadas/min: espero ${Math.ceil(wait / 1000)} s)`); await new Promise((r) => setTimeout(r, wait)); }
+    stamps.shift();
+  }
+  stamps.push(Date.now());
+}
+
+let shownSample = false;
+/** Una llamada. `query` es «tipo_senal=NRIO» o «senal=A,B,C» (las comas sin codificar, como en el ejemplo PHP). */
+async function call(query, inicio) {
+  await throttle();
+  const url = `${BASE}?${query}&inicio=${encodeURIComponent(inicio)}&apikey=${encodeURIComponent(KEY)}`;
+  const r = await fetch(url, { headers: { accept: 'application/json', 'cache-control': 'no-cache', 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)' }, signal: AbortSignal.timeout(60e3) });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`HTTP ${r.status}: ${text.slice(0, 160)}`);
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error(`la respuesta no es JSON: ${text.slice(0, 160)}`); }
+  const rs = rows(data);
+  // La primera vez se enseña un trozo de la respuesta: sirve para ajustar el lector si el formato cambia.
+  if (!shownSample || !rs.length) { console.log(`  muestra de la respuesta (${text.length} bytes):`, text.slice(0, 400)); shownSample = true; }
+  return rs;
+}
+
+// ───────────────────────── lectura ─────────────────────────
+
+const byTag = new Map();      // señal → Map(t → v)
+const errors = [];
+function keep(rs, onlyTipo) {
+  let n = 0;
+  for (const { tag, t, v } of rs) {
+    const m = tag.match(TAG);
+    if (!m || !wanted.has(m[1]) || (onlyTipo && m[2] !== onlyTipo)) continue;
+    (byTag.get(tag) || byTag.set(tag, new Map()).get(tag)).set(t, v);
+    n++;
+  }
+  return n;
+}
+const label = (inicio) => inicio || 'hoy';
+
+// 1. Por tipo de señal: 2 llamadas para todas las estaciones.
+if (!NO_TYPE) {
+  for (const inicio of days()) {
+    for (const tipo of Object.keys(TYPES)) {
+      try {
+        const rs = await call(`tipo_senal=${tipo}`, inicio);
+        console.log(`  tipo_senal=${tipo} (${label(inicio)}): ${rs.length} lecturas, ${keep(rs, tipo)} de nuestras estaciones`);
+      } catch (e) { errors.push(`tipo_senal=${tipo} ${label(inicio)}: ${e.message}`); }
     }
   }
 }
+
+// 2. Estaciones sin datos: por código de señal, en lotes de 100.
+const stationsWithData = () => new Set([...byTag.keys()].map((t) => t.match(TAG)[1]));
+const missing = [...wanted].filter((id) => !stationsWithData().has(id));
+if (missing.length) {
+  const extra = String(process.env.SAIH_EBRO_SENALES || '').split(/[\s,;]+/).map((x) => x.trim().toUpperCase()).filter((x) => TAG.test(x));
+  const codes = new Set();
+  for (const id of missing) {
+    const st = stations.find((s) => s.id === id);
+    const known = [...String(st?.url || '').matchAll(TAG_IN_URL)].map((m) => m[1].toUpperCase()).concat(extra.filter((x) => x.startsWith(id)));
+    if (known.length) known.forEach((c) => codes.add(c));
+    else for (const l of ['L', 'T', 'K', 'Y']) { codes.add(`${id}${l}17NRIO1`); codes.add(`${id}${l}65QRIO1`); }
+  }
+  const list = [...codes];
+  console.log(`  ${missing.length} estaciones sin datos por tipo (${missing.join(', ')}): ${list.length} señales por código`);
+  for (let i = 0; i < list.length; i += MAX_PER_CALL) {
+    const chunk = list.slice(i, i + MAX_PER_CALL);
+    try {
+      const rs = await call(`senal=${chunk.join(',')}`, '');
+      console.log(`  senal= (${chunk.length} códigos): ${rs.length} lecturas, ${keep(rs)} de nuestras estaciones`);
+    } catch (e) { errors.push(`senal= lote ${i / MAX_PER_CALL + 1}: ${e.message}`); }
+  }
+}
+
 // Por estación, la señal de caudal y la de nivel de número más bajo (A017…QRIO1 antes que …QRIO2).
 const byStation = new Map();   // A017 → Map(t → { t, q, h })
 for (const tag of [...byTag.keys()].sort().reverse()) {
@@ -128,7 +200,7 @@ for (const tag of [...byTag.keys()].sort().reverse()) {
   const field = TYPES[tipo];
   const pts = byStation.get(id) || byStation.set(id, new Map()).get(id);
   for (const p of pts.values()) p[field] = null;   // gana la señal de número más bajo, que llega la última
-  for (const { t, v } of byTag.get(tag)) (pts.get(t) || pts.set(t, { t, q: null, h: null }).get(t))[field] = v;
+  for (const [t, v] of byTag.get(tag)) (pts.get(t) || pts.set(t, { t, q: null, h: null }).get(t))[field] = v;
 }
 if (errors.length) console.log('Errores:\n - ' + errors.join('\n - '));
 
@@ -139,8 +211,8 @@ for (const id of wanted) {
   else payload.errors[id] = errors.length ? `SAIH Ebro: ${errors[0]}` : 'SAIH Ebro: la estación no tiene señal de caudal (QRIO) ni de nivel (NRIO) en Open Data';
 }
 const ok = Object.keys(payload.stations);
-console.log(`Con datos: ${ok.length}/${wanted.size} estaciones` + (ok.length ? ` (${ok.slice(0, 12).join(', ')}${ok.length > 12 ? '…' : ''})` : ''));
-for (const id of ok.slice(0, 3)) { const l = payload.stations[id].at(-1); console.log(`  ${id}: ${new Date(l.t).toISOString()} q=${l.q} h=${l.h}`); }
+console.log(`Con datos: ${ok.length}/${wanted.size} estaciones` + (ok.length ? ` (${ok.join(', ')})` : ''));
+for (const id of ok) { const l = payload.stations[id].at(-1); console.log(`  ${id}: ${payload.stations[id].length} lecturas, última ${new Date(l.t).toISOString()} q=${l.q} h=${l.h}`); }
 
 if (DRY) process.exit(errors.length && !ok.length ? 1 : 0);
 const r = await fetch(`${SITE}/api/flow/ingest`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${INGEST}` }, body: JSON.stringify(payload) });

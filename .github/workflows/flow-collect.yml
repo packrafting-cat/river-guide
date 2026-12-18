@@ -35,7 +35,7 @@ jobs:
         env:
           SAIH_EBRO_API_KEY: ${{ secrets.SAIH_EBRO_API_KEY }}
           FLOW_INGEST_TOKEN: ${{ secrets.FLOW_INGEST_TOKEN }}
-          SAIH_EBRO_URL: ${{ vars.SAIH_EBRO_URL }}
+          SAIH_EBRO_SENALES: ${{ vars.SAIH_EBRO_SENALES }}
           SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
         run: node scripts/saih-ebro.mjs
 
