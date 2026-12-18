@@ -93,7 +93,10 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
-const ogImage = (s, site) => (s.image ? s.image.replace(/=w\d+-h\d+(-p)?-no-gm$/, '=w1200-h630-p-no-gm') : `${site}/img/og-default.jpg`);
+// Imagen de compartir (WhatsApp, Telegram, redes): la foto destacada recortada a 1200×630 y comprimida
+// (-l65: calidad JPEG 65) para que pese poco; WhatsApp descarta las imágenes de más de ~300 KB y entonces
+// enseña el icono del sitio.
+const ogImage = (s, site) => (s.image ? s.image.replace(/=[^/=]*$/, '') + '=w1200-h630-p-l65-no-gm' : `${site}/img/og-default.jpg`);
 const summary = (s) => {
   const bits = [s.grade && (s.flatwater ? 'Aguas tranquilas' : `Grado ${s.grade}`), s.km && `${fmtKm(s.km)} km`, [s.region, s.country].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
   const t = [bits, s.description].filter(Boolean).join('. ');
