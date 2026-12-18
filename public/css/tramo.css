@@ -137,3 +137,7 @@
 .tr-jump { max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tr-jump::-webkit-scrollbar { display: none; }
 .tr-jump a { flex: none; white-space: nowrap; }
+
+/* Cuenca: enlace al SAIH de la demarcación y cadena de afluentes (basins.js) */
+.basin-link small { color: var(--muted, #667); font-weight: normal; }
+.basin-chain { display: block; font-size: .85em; color: var(--muted, #667); margin-top: .15em; }

@@ -8,6 +8,7 @@ import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
+import { basinHtml } from './basins.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -378,7 +379,7 @@ function detailHtml(d) {
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
     trackFact(d, fmtDist),
-    d.basin && ['Cuenca', esc(d.basin)],
+    (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
   ].filter(Boolean);
   const f = d.flow;
   const live = hasLiveFlow(d);

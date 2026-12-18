@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact } from '../public/js/tramo-info.js';
 import { engagementHtml } from '../public/js/engagement.js';
+import { basinHtml } from '../public/js/basins.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -87,7 +88,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=6">
+  <link rel="stylesheet" href="/css/tramo.css?v=7">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -134,7 +135,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
     s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
-    s.basin && ['Cuenca', esc(s.basin)],
+    (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
     descents.length ? ['Descensos', `${descents.length}`] : null,
     descents.length ? ['Último descenso', esc(fmtDate(descents[0]))] : s.date && ['Descendido', esc(fmtDate(s.date))],
   ].filter(Boolean);
