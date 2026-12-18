@@ -20,7 +20,7 @@
   "gmin": 1,
   "gmax": 1,
   "category": "Kayak",
-  "kind": "river",
+  "kind": "lake",
   "craft": "kayak",
   "rating": 3,
   "ratingWW": 1,
@@ -77,18 +77,12 @@
   },
   "page": "/rios/lago/jouarres/",
   "engagement": null,
-  "profile": {
-    "km": 1.7,
-    "drop": 2,
-    "grad": 1.2,
-    "top": 4.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,
     "text": "1–1,5 h",
-    "basis": "río de aguas tranquilas"
+    "basis": "aguas sin corriente"
   }
 }

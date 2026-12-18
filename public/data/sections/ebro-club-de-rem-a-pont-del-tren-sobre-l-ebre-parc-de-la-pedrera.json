@@ -19,12 +19,12 @@
   "km": 6.3,
   "duration": null,
   "transport": "Dos coches",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 3,
   "ratingWW": 1,
   "ratingScenery": 3,
@@ -34,7 +34,7 @@
   "date": "2025-12-19",
   "wikilocId": "244855942",
   "gpxId": "1GYHWXZOLyl_VKrt3i6w3jrFA_trezami",
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -116,6 +116,6 @@
     "min": 1,
     "max": 1.5,
     "text": "1–1,5 h",
-    "basis": "río de aguas tranquilas"
+    "basis": "distancia y dificultad"
   }
 }

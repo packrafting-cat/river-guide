@@ -19,7 +19,7 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Kayak",
@@ -34,7 +34,7 @@
   "date": "2021-07-22",
   "wikilocId": "182852977",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -113,8 +113,8 @@
   "split": null,
   "durationEst": {
     "min": 1.5,
-    "max": 2.5,
-    "text": "1,5–2,5 h",
-    "basis": "río de aguas tranquilas"
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 1,3 m/km y dificultad"
   }
 }

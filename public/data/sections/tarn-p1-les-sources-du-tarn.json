@@ -16,9 +16,9 @@
   "km": 4.6,
   "duration": null,
   "transport": "Dos coches",
-  "grade": "AT",
-  "gmin": 1,
-  "gmax": 1,
+  "grade": "IV-VI",
+  "gmin": 4,
+  "gmax": 6,
   "category": "Kayak",
   "kind": "river",
   "craft": "kayak",
@@ -31,7 +31,7 @@
   "date": null,
   "wikilocId": null,
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": false,
   "blogState": null,
   "source": {
@@ -80,9 +80,9 @@
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
-    "basis": "río de aguas tranquilas"
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
   }
 }

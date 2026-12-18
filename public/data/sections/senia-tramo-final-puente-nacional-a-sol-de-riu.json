@@ -19,12 +19,12 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft trek",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 2,
   "ratingWW": 1,
   "ratingScenery": 3,
@@ -34,7 +34,7 @@
   "date": "2022-04-22",
   "wikilocId": "178009728",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -93,6 +93,6 @@
     "min": 0.5,
     "max": 1,
     "text": "0,5–1 h",
-    "basis": "río de aguas tranquilas"
+    "basis": "pendiente media de 5,9 m/km y dificultad"
   }
 }

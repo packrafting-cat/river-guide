@@ -19,12 +19,12 @@
   "km": 25,
   "duration": null,
   "transport": "Bikeraft",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 3,
   "ratingWW": 1,
   "ratingScenery": 4,
@@ -34,7 +34,7 @@
   "date": "2024-10-04",
   "wikilocId": "180615931",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -101,6 +101,6 @@
     "min": 2.5,
     "max": 3.5,
     "text": "2,5–3,5 h",
-    "basis": "río de aguas tranquilas y 18,8 km en bici"
+    "basis": "pendiente media de 0,8 m/km y dificultad y 18,8 km en bici"
   }
 }

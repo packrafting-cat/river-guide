@@ -23,7 +23,7 @@
   "gmin": 1,
   "gmax": 1,
   "category": "Kayak",
-  "kind": "river",
+  "kind": "sea",
   "craft": "kayak",
   "rating": 3,
   "ratingWW": 1,
@@ -90,24 +90,12 @@
   },
   "page": "/rios/mar/la-rapita-far-de-la-banya/",
   "engagement": null,
-  "profile": {
-    "km": 21.3,
-    "drop": 5,
-    "grad": 0.2,
-    "top": 4.6,
-    "src": "gpx"
-  },
-  "split": {
-    "river": 10.2,
-    "before": 0,
-    "after": 11.1,
-    "mode": "walk",
-    "src": "hoja"
-  },
+  "profile": null,
+  "split": null,
   "durationEst": {
-    "min": 4.5,
-    "max": 6,
-    "text": "4,5–6 h",
-    "basis": "río de aguas tranquilas y 11,1 km a pie"
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "aguas sin corriente"
   }
 }

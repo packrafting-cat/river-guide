@@ -19,12 +19,12 @@
   "km": 15,
   "duration": null,
   "transport": "Dos coches",
-  "grade": "AT",
-  "gmin": 1,
-  "gmax": 1,
+  "grade": "III-IV (IV)",
+  "gmin": 3,
+  "gmax": 4,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 4,
   "ratingWW": 5,
   "ratingScenery": 5,
@@ -34,7 +34,7 @@
   "date": "2023-06-18",
   "wikilocId": "179386736",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": false,
   "blogState": "published",
   "source": {
@@ -143,9 +143,9 @@
   },
   "split": null,
   "durationEst": {
-    "min": 3,
-    "max": 4,
-    "text": "3–4 h",
-    "basis": "río de aguas tranquilas"
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "pendiente media de 7,9 m/km y dificultad"
   }
 }

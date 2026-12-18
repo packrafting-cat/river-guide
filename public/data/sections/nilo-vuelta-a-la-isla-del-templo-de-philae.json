@@ -19,12 +19,12 @@
   "km": 3.5,
   "duration": null,
   "transport": "Packraft Solo",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 4,
   "ratingWW": 1,
   "ratingScenery": 4,
@@ -34,7 +34,7 @@
   "date": "2025-01-23",
   "wikilocId": "199350936",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -168,6 +168,6 @@
     "min": 0.5,
     "max": 1,
     "text": "0,5–1 h",
-    "basis": "río de aguas tranquilas"
+    "basis": "distancia y dificultad"
   }
 }

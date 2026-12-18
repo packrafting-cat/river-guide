@@ -19,12 +19,12 @@
   "km": 20,
   "duration": null,
   "transport": "Raft+Bike",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 3,
   "ratingWW": 1,
   "ratingScenery": 4,
@@ -34,7 +34,7 @@
   "date": "2026-12-13",
   "wikilocId": "101057610",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": false,
   "blogState": "draft",
   "source": {
@@ -152,9 +152,9 @@
     "src": "hoja"
   },
   "durationEst": {
-    "min": 5.5,
-    "max": 7.5,
-    "text": "5,5–7,5 h",
-    "basis": "río de aguas tranquilas y 20,8 km en bici"
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "pendiente media de 1,8 m/km y dificultad y 20,8 km en bici"
   }
 }

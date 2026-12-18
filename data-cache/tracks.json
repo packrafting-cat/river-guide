@@ -3490,13 +3490,6 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:16.602Z"
  },
- "siwa-siwa-oasis": {
-  "key": "ba6d31e724d7",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-18T07:59:41.009Z"
- },
  "soca-t0-upper-soca-bunkerji-koritnica": {
   "key": "d7612c95685c",
   "status": "ok",

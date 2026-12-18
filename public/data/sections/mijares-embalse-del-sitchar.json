@@ -20,7 +20,7 @@
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
-  "kind": "river",
+  "kind": "lake",
   "craft": "packraft-at",
   "rating": 3,
   "ratingWW": 1,
@@ -93,18 +93,12 @@
   },
   "page": "/rios/mijares/embalse-del-sitchar/",
   "engagement": null,
-  "profile": {
-    "km": 3.7,
-    "drop": 0,
-    "grad": 0,
-    "top": null,
-    "src": "gpx"
-  },
+  "profile": null,
   "split": null,
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "río de aguas tranquilas"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "aguas sin corriente"
   }
 }

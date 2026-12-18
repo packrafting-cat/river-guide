@@ -19,12 +19,12 @@
   "km": 35,
   "duration": null,
   "transport": "Packraft MultiDay",
-  "grade": "AT",
+  "grade": "I",
   "gmin": 1,
   "gmax": 1,
   "category": "Packraft AT",
   "kind": "river",
-  "craft": "packraft-at",
+  "craft": "packraft",
   "rating": 3,
   "ratingWW": 1,
   "ratingScenery": 3,
@@ -34,7 +34,7 @@
   "date": "2025-10-12",
   "wikilocId": "237206297",
   "gpxId": null,
-  "flatwater": true,
+  "flatwater": false,
   "verified": true,
   "blogState": "draft",
   "source": {
@@ -128,9 +128,9 @@
   },
   "split": null,
   "durationEst": {
-    "min": 6.5,
-    "max": 9,
-    "text": "6,5–9 h",
-    "basis": "río de aguas tranquilas"
+    "min": 7.5,
+    "max": 10.5,
+    "text": "7,5–10,5 h (varias jornadas)",
+    "basis": "pendiente media de 0,4 m/km y dificultad"
   }
 }
