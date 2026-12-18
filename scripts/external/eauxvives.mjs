@@ -88,8 +88,9 @@ export async function auditEauxVives(sections, log = console.log) {
     if (s.kind !== 'river' || NOT_RIVER.test(s.river || '')) continue;
     const k = riverKey(s.river);
     if (!k) continue;
-    const o = ours.get(k) || { river: s.river, country: s.country, ids: [], linked: null };
+    const o = ours.get(k) || { river: s.river, country: s.country, ids: [], rows: [], linked: null };
     o.ids.push(s.id);
+    if (s.source?.row) o.rows.push(s.source.row);
     const sl = evSlug(s.links?.eauxVives || s.links?.eauxVivesSection);
     if (sl) o.linked = sl;
     ours.set(k, o);
@@ -115,7 +116,7 @@ export async function auditEauxVives(sections, log = console.log) {
     missing.push({ river: o.river, country: o.country, n: o.ids.length, ids: o.ids.slice(0, 5), near });
   }
   const unlinked = [...ours.values()].filter((o) => o.candidate && !o.linked)
-    .map((o) => ({ river: o.river, country: o.country, ids: o.ids, slug: o.candidate.slug, name: o.candidate.name, url: `${BASE}/fr/rivieres/voir/${o.candidate.slug}` }));
+    .map((o) => ({ river: o.river, country: o.country, ids: o.ids, rows: o.rows, slug: o.candidate.slug, name: o.candidate.name, url: `${BASE}/fr/rivieres/voir/${o.candidate.slug}` }));
   log(`Eaux-Vives: ${found} de nuestros ${ours.size} ríos están; ${missing.length} no; ${unlinked.length} están pero sin enlace en la hoja; ${broken.length} enlaces que no están en la lista`);
 
   // 87 · Recorridos que faltan y 27 · engagement de los que ya tienen recorrido.

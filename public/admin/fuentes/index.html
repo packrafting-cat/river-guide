@@ -14,7 +14,7 @@
     nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
     nav.tabs button { font: inherit; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; background: #e3ebef; }
     nav.tabs button.on { background: #0d4f6c; color: #fff; }
-    main { max-width: 1150px; margin: 0 auto; padding: 14px 20px 40px; }
+    main { max-width: 1150px; margin: 0 auto; padding: 14px 20px 90px; }
     h2 { font-size: 16px; margin: 22px 0 8px; color: #0d4f6c; }
     .box { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; overflow-x: auto; }
     .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-bottom: 8px; }
@@ -42,8 +42,8 @@
     <nav class="tabs" id="tabs"></nav>
     <div id="panel"></div>
     <h2>Cómo se actualiza</h2>
-    <div class="box muted">Lo calcula la Action <a href="https://github.com/packrafting-cat/river-guide/actions/workflows/external-audits.yml" target="_blank" rel="noopener">«Auditorías externas»</a> cada lunes (o a mano con «Run workflow»). Solo propone: nada se escribe en la hoja. Para aceptar una propuesta, copia el enlace y pégalo en la columna que se indica, en la fila del tramo.</div>
+    <div class="box muted">Lo calcula la Action <a href="https://github.com/packrafting-cat/river-guide/actions/workflows/external-audits.yml" target="_blank" rel="noopener">«Auditorías externas»</a> cada lunes (o a mano con «Run workflow»). Solo propone: nada se escribe en la hoja. Para aceptar propuestas, pulsa «✓ Validar» en las que estén bien y, al acabar, «🤖 Instrucciones para la IA» (abajo): copia un texto para pedirle a Claude que las escriba en la hoja. También puedes copiar un enlace y pegarlo a mano.</div>
   </main>
-  <script type="module" src="/admin/fuentes/fuentes.js?v=1"></script>
+  <script type="module" src="/admin/fuentes/fuentes.js?v=2"></script>
 </body>
 </html>

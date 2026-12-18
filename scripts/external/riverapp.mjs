@@ -50,7 +50,9 @@ export async function auditRiverApp(sections, log = console.log) {
     for (const s of ss) {
       const k = riverKey(s.river);
       if (!k) continue;
-      (ours.get(k) || ours.set(k, { river: s.river, ids: [] }).get(k)).ids.push(s.id);
+      const o = ours.get(k) || ours.set(k, { river: s.river, ids: [], rows: [] }).get(k);
+      o.ids.push(s.id);
+      if (s.source?.row) o.rows.push(s.source.row);
     }
     for (const [k, o] of ours) {
       let r = byKey.get(k);
@@ -59,7 +61,7 @@ export async function auditRiverApp(sections, log = console.log) {
         const near = list.map((x) => ({ x, sc: similar(o.river, x.name) })).filter((y) => y.sc >= 0.85).sort((a, b) => b.sc - a.sc)[0];
         if (near) { r = near.x; conf = 'media'; }
       }
-      if (r) matches.push({ cc, river: o.river, ids: o.ids, name: r.name, url: `${BASE}/en/river/${r.id}`, gauges: r.gauges, conf });
+      if (r) matches.push({ cc, river: o.river, ids: o.ids, rows: o.rows, name: r.name, url: `${BASE}/en/river/${r.id}`, gauges: r.gauges, conf });
     }
     // Ideas: los «ríos destacados» de la página del país (con número de estaciones) que no tenemos.
     const have = new Set(ours.keys());

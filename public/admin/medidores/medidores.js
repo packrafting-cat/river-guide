@@ -1,4 +1,5 @@
 // Panel de medidores (tarea 34): datos de /data/auditoria.json → gauges (sincronización).
+import { approveBtn, refreshBar } from '/admin/aprobar.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const tramo = (x) => `<a href="/?t=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.r)} · ${esc(x.s)}</a>`;
@@ -23,7 +24,7 @@ $('#suggest').innerHTML = sug.length ? `<table><tr><th>Tramo</th><th>Estación p
   <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> <span class="muted">${esc(x.code)}</span>${x.alt?.length ? `<br><span class="muted">Otras: ${x.alt.map((o) => `${esc(o.name)} (${o.km} km)`).join(' · ')}</span>` : ''}</td>
   <td class="n">${x.km} km</td><td><span class="tag ${x.conf}">${x.conf}</span></td>
   <td class="muted">${x.now ? `<a href="${esc(x.now)}" target="_blank" rel="noopener">${esc(x.nowSrc || short(x.now))}</a>` : 'sin medidor'}</td>
-  <td><button type="button" data-copy="${esc(x.url)}">Copiar enlace</button></td></tr>`).join('')}</table>`
+  <td>${approveBtn({ rows: x.row, col: 'medidorUrl', url: x.url, label: `${x.r} · ${x.s} → ${x.name}` })} <button type="button" data-copy="${esc(x.url)}">Copiar enlace</button></td></tr>`).join('')}</table>`
   : '<p class="muted">Todavía no hay propuestas: aparecen después de la siguiente sincronización.</p>';
 
 $('#sources').innerHTML = `<table><tr><th>Fuente</th><th class="n">Tramos</th><th class="n">Estaciones</th><th>API abierta</th></tr>${Object.entries(g.bySource || {}).map(([k, b]) => `<tr><td>${esc(b.name || k)}</td><td class="n">${b.tramos}</td><td class="n">${b.estaciones}</td><td>${b.api ? '✅' : '—'}</td></tr>`).join('')}</table>`;
@@ -48,3 +49,5 @@ document.addEventListener('click', async (e) => {
 
 const rg = a.riverGuruGeneric || [];
 $('#rg').innerHTML = rg.length ? rg.map((x) => `${tramo(x)}${x.row ? ` <span class="muted">(fila ${x.row})</span>` : ''}`).join(' · ') : '<p class="muted">Ninguno (o la sincronización aún no lo ha calculado).</p>';
+
+refreshBar();

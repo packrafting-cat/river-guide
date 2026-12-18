@@ -53,7 +53,7 @@ export async function suggestGauges(sections, cacheFile, { max = 60 } = {}) {
     const best = cands[0];
     if (!best) continue;
     out.push({
-      id: s.id, r: s.river, s: s.section, now: s.flow?.gaugeUrl || null, nowSrc: st?.src || null,
+      id: s.id, r: s.river, s: s.section, row: s.source?.row || null, now: s.flow?.gaugeUrl || null, nowSrc: st?.src || null,
       code: best.code, name: best.name, river: best.river, km: best.km, conf: best.same && best.km <= 10 ? 'alta' : best.same ? 'media' : 'baja',
       url: `https://www.hydro.eaufrance.fr/stationhydro/${best.code}/fiche`,
       alt: cands.slice(1, 3).map((x) => ({ code: x.code, name: x.name, km: x.km })),
