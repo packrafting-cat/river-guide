@@ -61,6 +61,15 @@ async function riverPage(slug, cache, log) {
   } catch (e) { log(`  ${slug}: ${e.message}`); return c?.p || null; }
 }
 
+async function linkOk(slug) {
+  try {
+    const r = await fetch(`${BASE}/fr/rivieres/voir/${encodeURIComponent(slug)}`, { headers: { 'user-agent': 'TheRiverGuide-audit/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)' }, redirect: 'follow' });
+    if (r.status === 404 || r.status === 410) return false;
+    if (!r.ok) return true; // error del servidor o límite: no se puede comprobar, no se marca como roto
+    const html = await r.text();
+    return parseParcours(html, slug).length > 0 || new RegExp(`/rivieres/voir/${slug}`, 'i').test(html);
+  } catch { return true; }
+}
 const NOT_RIVER = /^(lago|lac|mar|piscina|embalse|pantano|canal)\b/i;
 const evSlug = (u) => { const m = String(u || '').match(/\/rivieres\/voir\/([^/?#]+)/i); return m ? decodeURIComponent(m[1]) : null; };
 const evParcours = (u) => { const m = String(u || '').match(/parcours:(\d+)/i); return m ? Number(m[1]) : null; };
@@ -90,8 +99,11 @@ export async function auditEauxVives(sections, log = console.log) {
   const broken = [];
   for (const [k, o] of ours) {
     if (o.linked && bySlug.has(o.linked.toLowerCase())) { found++; continue; }
-    // Enlace en la hoja a un río que ya no está en la lista de Eaux-Vives: probablemente roto.
-    if (o.linked) broken.push({ river: o.river, country: o.country, ids: o.ids, url: `${BASE}/fr/rivieres/voir/${o.linked}`, near: list.map((r) => ({ r, sc: similar(o.river, r.name) })).filter((x) => x.sc >= 0.75).sort((a, b) => b.sc - a.sc).slice(0, 3).map((x) => ({ slug: x.r.slug, name: x.r.name, loc: x.r.loc.join(' > ') })) });
+    // Enlace en la hoja a un río que no sale en la lista con esa dirección. Antes de darlo por roto:
+    // (1) si el nombre del río sí está en la lista, el enlace es válido; (2) se abre la página: solo es
+    // «roto» si Eaux-Vives responde que no existe (404/410) o la página no tiene recorridos de ese río.
+    if (o.linked && byKey.has(k)) { found++; continue; }
+    if (o.linked && !(await linkOk(o.linked))) broken.push({ river: o.river, country: o.country, ids: o.ids, url: `${BASE}/fr/rivieres/voir/${o.linked}`, near: list.map((r) => ({ r, sc: similar(o.river, r.name) })).filter((x) => x.sc >= 0.75).sort((a, b) => b.sc - a.sc).slice(0, 3).map((x) => ({ slug: x.r.slug, name: x.r.name, loc: x.r.loc.join(' > ') })) });
     const alt = String(o.river).split(/\s*[+/]\s*|\s+-\s+/).map(riverKey).filter(Boolean);
     const hit = [k, ...alt].find((x) => byKey.has(x));
     if (hit) { found++; o.candidate = byKey.get(hit); }
