@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A070",
-      "api": true
+      "api": false
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A070",
-        "api": true,
+        "api": false,
         "name": "SAIH Ebro",
         "url": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
         "label": "A070 Urederra Eraul"

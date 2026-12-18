@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A163",
-      "api": true
+      "api": false
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A163",
-        "api": true,
+        "api": false,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A163-ebro-asco",
         "label": "A163 Ebro Asco"

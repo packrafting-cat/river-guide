@@ -48,13 +48,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "E051",
-      "api": true
+      "api": false
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "E051",
-        "api": true,
+        "api": false,
         "name": "SAIH Ebro",
         "url": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
         "label": "Cañelles"
