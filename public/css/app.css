@@ -387,3 +387,49 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 
 /* Logos de las fuentes en los botones de enlace (tarea 24) */
 .btn .src-ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }
+
+/* ---------- Menú de hamburguesa en móvil (mobile first) ---------- */
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: transparent; color: #fff; cursor: pointer; flex: none; }
+.nav-toggle svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+.nav-toggle path { transition: transform .2s, opacity .2s; transform-origin: 12px 12px; }
+.topbar.nav-open .nav-toggle .l1 { transform: translateY(6px) rotate(45deg); }
+.topbar.nav-open .nav-toggle .l2 { opacity: 0; }
+.topbar.nav-open .nav-toggle .l3 { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 1100px) {
+  .nav-toggle { display: inline-flex; }
+  .topbar .brand-text { display: none; }
+  .mainnav {
+    position: fixed; left: 0; right: 0; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 1001;
+    flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - var(--top)); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--deep); box-shadow: 0 12px 24px rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
+  .mainnav a, .mainnav .hide-sm { display: block; }
+  .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }
+  .mainnav .nav-me, .mainnav .nav-coffee, .mainnav .nav-bell { display: flex; justify-content: flex-start; margin: 6px 0 0; padding: 12px; font-size: 16px; width: 100%; }
+  .mainnav .nav-me .hide-sm, .mainnav .nav-coffee .hide-sm, .mainnav .nav-bell .hide-sm { display: inline; }
+  .mainnav .lang-sw { margin: 6px 0 0; }
+  .mainnav .lang-sw .lang-btn { width: 100%; justify-content: flex-start; padding: 12px; font-size: 16px; }
+  .mainnav .lang-sw .lang-menu { position: static; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; box-shadow: none; background: transparent; }
+  .mainnav .lang-sw .lang-menu[hidden] { display: none; }
+  body.nav-lock { overflow: hidden; }
+}
+
+/* ---------- Nada más ancho que la pantalla en móvil ---------- */
+@media (max-width: 1100px) {
+  html, body { overflow-x: clip; }
+}
+/* Botones de la ficha del mapa: que bajen de línea en vez de salirse */
+.to-page-row { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1100px) {
+  .mainnav .lang-sw { display: block; position: static; }
+  .mainnav .lang-menu a { color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); padding: 8px 12px; font-size: 15px; }
+  .mainnav .lang-menu a[aria-current] { background: rgba(255,255,255,.15); color: #fff !important; }
+}
+/* Con el menú abierto, la cabecera (y su panel) va por encima del buscador y de los paneles del mapa */
+.topbar.nav-open { z-index: 3000; }
+
+/* El nombre junto al logo solo cuando cabe al lado del menú completo */
+@media (max-width: 1500px) and (min-width: 1101px) { .topbar .brand-text { display: none; } }
