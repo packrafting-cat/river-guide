@@ -161,7 +161,7 @@ function grade(...candidates) {
       const min = Math.min(...found);
       const max = Math.max(...found);
       const label = min === max ? toRoman(min) : `${toRoman(min)}-${toRoman(max)}`;
-      const extra = (s.match(/\((.*?)\)/) || [])[1];
+      const extra = (clean(c).match(/\((.*?)\)/) || [])[1];
       return { min, max, label: extra ? `${label} (${extra.trim()})` : label };
     }
   }
