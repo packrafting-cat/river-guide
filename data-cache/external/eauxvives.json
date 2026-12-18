@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T18:40:11.924Z",
+ "at": "2026-12-18T08:19:28.979Z",
  "total": 897,
  "ours": 182,
  "found": 108,
@@ -198,6 +198,19 @@
    "n": 1,
    "ids": [
     "iregua-t1-clasico-del-iregua-el-sifon"
+   ],
+   "near": []
+  },
+  {
+   "river": "Isábena",
+   "country": "España",
+   "n": 5,
+   "ids": [
+    "isabena-extension-del-tramo-bajo-capella-graus",
+    "isabena-extension-del-tramo-medio",
+    "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+    "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+    "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
    ],
    "near": []
   },
@@ -776,42 +789,8 @@
    "near": []
   }
  ],
- "unlinked": [
-  {
-   "river": "Dordogne",
-   "country": "Francia",
-   "ids": [
-    "dordogne-packraft-en-rio-dordogne-en-francia"
-   ],
-   "slug": "dordogne",
-   "name": "Dordogne",
-   "url": "https://www.eauxvives.org/fr/rivieres/voir/dordogne"
-  }
- ],
- "broken": [
-  {
-   "river": "Alberche",
-   "country": "España",
-   "ids": [
-    "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
-   ],
-   "url": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
-   "near": []
-  },
-  {
-   "river": "Isábena",
-   "country": "España",
-   "ids": [
-    "isabena-extension-del-tramo-bajo-capella-graus",
-    "isabena-extension-del-tramo-medio",
-    "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
-    "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
-    "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad"
-   ],
-   "url": "https://www.eauxvives.org/fr/rivieres/voir/isabena",
-   "near": []
-  }
- ],
+ "unlinked": [],
+ "broken": [],
  "proposals": [
   {
    "id": "ahansal-gite-catedral-tilloguite",
