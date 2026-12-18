@@ -86,18 +86,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
-  "track": {
-    "km": 1.98,
-    "matched": true
-  },
+  "track": null,
   "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "distancia y dificultad"
-  }
+  "durationEst": null
 }

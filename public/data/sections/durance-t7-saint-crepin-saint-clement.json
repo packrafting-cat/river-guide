@@ -85,7 +85,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.26,
+    "matched": true
+  },
   "page": "/rios/durance/t7-saint-crepin-saint-clement/",
   "engagement": {
     "v": "E1",
@@ -93,5 +96,10 @@
   },
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

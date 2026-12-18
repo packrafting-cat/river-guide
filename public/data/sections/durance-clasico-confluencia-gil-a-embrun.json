@@ -12,7 +12,10 @@
     44.670429,
     6.604572
   ],
-  "end": null,
+  "end": [
+    44.5608,
+    6.51258
+  ],
   "km": 39,
   "duration": null,
   "transport": "Trainrafting",
@@ -115,7 +118,7 @@
     "before": 19.9,
     "after": 0,
     "mode": "train",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 4.5,

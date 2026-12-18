@@ -12,7 +12,10 @@
     52.981348,
     -3.199783
   ],
-  "end": null,
+  "end": [
+    52.97091,
+    -3.17081
+  ],
   "km": 7,
   "duration": null,
   "transport": "Packraft Solo",
@@ -71,16 +74,16 @@
     "src": "gpx"
   },
   "split": {
-    "river": 3.3,
+    "river": 3.4,
     "before": 0.1,
-    "after": 3.3,
+    "after": 3.2,
     "mode": "canal",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 1.5,
     "max": 2.5,
     "text": "1,5–2,5 h",
-    "basis": "pendiente media de 6,4 m/km y dificultad y 3,4 km por el canal"
+    "basis": "pendiente media de 6,4 m/km y dificultad y 3,3 km por el canal"
   }
 }

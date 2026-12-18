@@ -12,7 +12,10 @@
     42.331144,
     -0.743684
   ],
-  "end": null,
+  "end": [
+    42.26973,
+    -0.75193
+  ],
   "km": 19,
   "duration": null,
   "transport": "Bikeraft",

@@ -12,7 +12,10 @@
     40.904024,
     0.492354
   ],
-  "end": null,
+  "end": [
+    40.81391,
+    0.52029
+  ],
   "km": 25,
   "duration": null,
   "transport": "Bikeraft",
@@ -113,16 +116,16 @@
     "src": "gpx"
   },
   "split": {
-    "river": 8.1,
+    "river": 11.9,
     "before": 12.2,
-    "after": 3.9,
+    "after": 0.1,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
-    "min": 2.5,
-    "max": 4,
-    "text": "2,5–4 h",
-    "basis": "río de aguas tranquilas y 16,1 km en bici"
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "río de aguas tranquilas y 12,3 km en bici"
   }
 }

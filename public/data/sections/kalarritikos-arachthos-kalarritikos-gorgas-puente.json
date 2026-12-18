@@ -12,7 +12,10 @@
     39.539365,
     21.057701
   ],
-  "end": null,
+  "end": [
+    39.45274,
+    21.03458
+  ],
   "km": 50,
   "duration": null,
   "transport": "Raft+Bike",
@@ -86,7 +89,7 @@
     "before": 31,
     "after": 0,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 6,

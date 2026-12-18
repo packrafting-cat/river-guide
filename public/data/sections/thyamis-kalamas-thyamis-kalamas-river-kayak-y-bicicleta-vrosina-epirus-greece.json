@@ -12,7 +12,10 @@
     39.646034,
     20.51674
   ],
-  "end": null,
+  "end": [
+    39.53319,
+    20.4427
+  ],
   "km": 49,
   "duration": null,
   "transport": "Raft+Bike",

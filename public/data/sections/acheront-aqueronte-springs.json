@@ -12,7 +12,10 @@
     39.331865,
     20.636919
   ],
-  "end": null,
+  "end": [
+    39.32658,
+    20.61717
+  ],
   "km": 5,
   "duration": null,
   "transport": "Packraft trek",
@@ -167,7 +170,7 @@
     "before": 2.1,
     "after": 0,
     "mode": "walk",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 1,

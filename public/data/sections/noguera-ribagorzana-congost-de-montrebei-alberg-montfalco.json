@@ -12,7 +12,10 @@
     42.119446,
     0.702467
   ],
-  "end": null,
+  "end": [
+    42.05206,
+    0.65553
+  ],
   "km": 26,
   "duration": "7-9 horas",
   "transport": "Packraft Solo",
@@ -103,6 +106,12 @@
     "top": 117.6,
     "src": "gpx"
   },
-  "split": null,
+  "split": {
+    "river": 13.5,
+    "before": 0,
+    "after": 11.6,
+    "mode": "walk",
+    "src": "hoja"
+  },
   "durationEst": null
 }

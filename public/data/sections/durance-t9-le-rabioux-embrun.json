@@ -103,10 +103,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 10.87,
+    "matched": true
+  },
   "page": "/rios/durance/t9-le-rabioux-embrun/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

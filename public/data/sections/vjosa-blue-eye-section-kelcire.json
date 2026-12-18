@@ -12,7 +12,10 @@
     40.2918,
     20.232731
   ],
-  "end": null,
+  "end": [
+    40.29348,
+    20.07942
+  ],
   "km": 33,
   "duration": null,
   "transport": "Raft+Bike",
@@ -93,14 +96,14 @@
   "split": {
     "river": 16.6,
     "before": 16.4,
-    "after": 0,
+    "after": 0.1,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,
     "text": "4,5–6,5 h",
-    "basis": "pendiente media de 2,7 m/km y dificultad y 16,4 km en bici"
+    "basis": "pendiente media de 2,7 m/km y dificultad y 16,5 km en bici"
   }
 }

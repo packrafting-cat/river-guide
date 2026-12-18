@@ -12,7 +12,10 @@
     47.307755,
     7.048745
   ],
-  "end": null,
+  "end": [
+    47.33476,
+    7.13992
+  ],
   "km": 18,
   "duration": null,
   "transport": "Bikeraft",
@@ -93,7 +96,7 @@
     "before": 9.3,
     "after": 0,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 2,

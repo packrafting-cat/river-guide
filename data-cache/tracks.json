@@ -1195,6 +1195,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:09.928Z"
  },
+ "durance-t3-briancon-prelles-pont-du-villaret": {
+  "key": "0c6ed3e4b2ec",
+  "status": "ok",
+  "km": 4.08,
+  "matched": true,
+  "at": "2026-12-18T08:29:31.859Z"
+ },
  "durance-t4-gorge-de-prelles-prelles-l-argentiere": {
   "key": "785f64e03aa4",
   "status": "ok",
@@ -1208,6 +1215,27 @@
   "km": 3.23,
   "matched": true,
   "at": "2026-12-18T08:11:12.159Z"
+ },
+ "durance-t7-saint-crepin-saint-clement": {
+  "key": "44dd6be2d5c3",
+  "status": "ok",
+  "km": 7.26,
+  "matched": true,
+  "at": "2026-12-18T08:31:06.007Z"
+ },
+ "durance-t8-saint-clement-le-rabioux": {
+  "key": "e14d07dda9bc",
+  "status": "ok",
+  "km": 5.49,
+  "matched": true,
+  "at": "2026-12-18T08:31:53.998Z"
+ },
+ "durance-t9-le-rabioux-embrun": {
+  "key": "e97ea6fb3b4a",
+  "status": "ok",
+  "km": 10.87,
+  "matched": true,
+  "at": "2026-12-18T08:32:01.252Z"
  },
  "ebro-alto-ebro": {
   "key": "b420ab85f695",
@@ -3003,6 +3031,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:16:26.029Z"
+ },
+ "ousse-campo-eslalom-de-pau": {
+  "key": "cdcccbdd5293",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-18T08:35:31.451Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",

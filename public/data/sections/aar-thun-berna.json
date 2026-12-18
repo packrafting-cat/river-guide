@@ -12,7 +12,10 @@
     46.757987,
     7.627988
   ],
-  "end": null,
+  "end": [
+    46.94443,
+    7.44518
+  ],
   "km": 58,
   "duration": null,
   "transport": "Bikeraft",
@@ -95,16 +98,16 @@
     "src": "gpx"
   },
   "split": {
-    "river": 26.7,
+    "river": 27.2,
     "before": 0,
-    "after": 29.6,
+    "after": 29.1,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "durationEst": {
     "min": 8,
     "max": 11,
     "text": "8–11 h (varias jornadas)",
-    "basis": "pendiente media de 1,9 m/km y dificultad y 29,6 km en bici"
+    "basis": "pendiente media de 1,9 m/km y dificultad y 29,1 km en bici"
   }
 }
