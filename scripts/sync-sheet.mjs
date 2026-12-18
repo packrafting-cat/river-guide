@@ -401,6 +401,8 @@ function buildSection(get, id, sourceRow) {
     region: clean(get('Región 1')) || null,
     area: clean(get('Región 2')) || null,
     basin: clean(get('Cuenca Hidrográfica')) || null,
+    // Columna «Río principal › afluentes» (EP): de río principal a afluente.
+    basinChain: clean(get('Río principal › afluentes')) || null,
     putIn: clean(get('Inicio')) || null,
     takeOut: clean(get('Fin')) || null,
     start, end,
