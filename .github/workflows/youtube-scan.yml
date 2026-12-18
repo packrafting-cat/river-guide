@@ -22,9 +22,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q yt-dlp
       - name: Escanear
         run: python scripts/youtube/scan.py "${{ inputs.seeds }}"
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - name: Commit si hay cambios
         run: |
           if [ -n "$(git status --porcelain data-cache/external)" ]; then
