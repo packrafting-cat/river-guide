@@ -129,9 +129,12 @@ export function mountFlow(el, d) {
     }
     const L = x.last;
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
-    st.on ||= range?.on === 'h' && hasH ? 'h' : hasQ || L.q != null ? 'q' : 'h';
+    st.on ||= range?.on === 'h' && hasH ? 'h' : range?.on === 'q' && hasQ ? 'q' : hasQ || L.q != null ? 'q' : 'h';
     const main = st.on === 'q' ? L.q : L.h;
-    const tr = x.trend;
+    // Tendencia y hora de la magnitud que se está viendo (caudal o nivel), cada una con su última lectura.
+    const tr = x.trend && ('q' in x.trend || 'h' in x.trend) && !('dir' in x.trend) ? x.trend[st.on] : x.trend?.on === st.on ? x.trend : null;
+    const tMain = (st.on === 'q' ? L.tq : L.th) || L.t;
+    const other = st.on === 'q' ? { v: L.h, t: L.th, f: fmtH, n: 'nivel' } : { v: L.q, t: L.tq, f: fmtQ, n: 'caudal' };
     const arrow = !tr ? '' : tr.dir === 'up' ? '↗' : tr.dir === 'down' ? '↘' : '→';
     const trText = !tr ? '' : tr.dir === 'flat' ? `estable en las últimas ${nf(tr.hours, 0)} h`
       : `${tr.dir === 'up' ? 'subiendo' : 'bajando'} ${tr.on === 'q' ? (tr.pct != null ? `${tr.pct > 0 ? '+' : ''}${tr.pct} %` : fmtQ(Math.abs(tr.delta))) : `${tr.delta > 0 ? '+' : '−'}${cfs() ? nf(Math.abs(tr.delta) * 3.28084, 2) + ' ft' : Math.round(Math.abs(tr.delta) * 100) + ' cm'}`} en ${nf(tr.hours, 0)} h`;
@@ -139,11 +142,11 @@ export function mountFlow(el, d) {
     body.innerHTML = `
       <div class="fl-now">
         <div class="fl-val"><strong>${st.on === 'q' ? fmtQ(L.q) : fmtH(L.h)}</strong>${arrow ? `<span class="fl-arrow ${esc(tr.dir)}" title="${esc(trText)}">${arrow}</span>` : ''}
-          <small>${st.on === 'q' ? 'caudal' : 'nivel'}${st.on === 'q' && L.h != null ? ` · nivel ${fmtH(L.h)}` : st.on === 'h' && L.q != null ? ` · caudal ${fmtQ(L.q)}` : ''}</small></div>
+          <small>${st.on === 'q' ? 'caudal' : 'nivel'}${other.v != null ? ` · ${other.n} ${other.f(other.v)}${other.t && Math.abs(other.t - tMain) > 20 * 60e3 ? ` (${clock(other.t)})` : ''}` : ''}</small></div>
         <div class="fl-meta">
           ${trText ? `<span class="fl-trend ${esc(tr.dir)}">${arrow} ${esc(trText)}</span>` : ''}
           ${stt ? `<span class="fl-status ${stt[0]}">${esc(stt[1])}</span>` : ''}
-          <span class="fl-time${x.stale ? ' old' : ''}" title="${esc(new Date(L.t).toLocaleString('es-ES'))}">${x.stale ? '⚠️ Dato antiguo: ' : ''}${esc(ago(L.t))} (${esc(clock(L.t, Date.now() - L.t > 20 * 36e5))})</span>
+          <span class="fl-time${Date.now() - tMain > 6 * 36e5 ? ' old' : ''}" title="${esc(new Date(tMain).toLocaleString('es-ES'))}">${Date.now() - tMain > 6 * 36e5 ? '⚠️ Dato antiguo: ' : ''}${esc(ago(tMain))} (${esc(clock(tMain, Date.now() - tMain > 20 * 36e5))})</span>
         </div>
       </div>
       <div class="fl-tools">

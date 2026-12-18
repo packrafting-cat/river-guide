@@ -92,10 +92,9 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(()
  * Tendencia: compara la última lectura con la de unas 3 h antes (entre 1,5 y 6 h).
  * Caudal: cambio de más del 5 % (y más de 0,05 m³/s). Nivel: más de 2 cm.
  */
-function trend(series) {
-  const last = series.at(-1);
+function trend(series, metric) {
+  const last = [...series].reverse().find((p) => p[metric] != null);
   if (!last) return null;
-  const metric = last[1] != null ? 1 : 2;
   let prev = null;
   for (const p of series) {
     const dt = last[0] - p[0];
@@ -138,11 +137,15 @@ async function station(db, env, request, src, sid) {
   const series = seriesFor(results || [], days);
   const first = await db.prepare('SELECT MIN(t) AS t FROM flow_readings WHERE key = ?1').bind(key).first();
   const S = SOURCES[src];
-  const last = row?.last_t ? { t: row.last_t, q: row.last_q, h: row.last_h } : null;
+  // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
+  // nivel (SEPA, unos 45 min), así que la lectura más reciente puede traer solo uno de los dos.
+  const lq = await db.prepare('SELECT t, q FROM flow_readings WHERE key = ?1 AND q IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
+  const lh = await db.prepare('SELECT t, h FROM flow_readings WHERE key = ?1 AND h IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
+  const last = lq || lh ? { t: Math.max(lq?.t || 0, lh?.t || 0), q: lq?.q ?? null, tq: lq?.t ?? null, h: lh?.h ?? null, th: lh?.t ?? null } : null;
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home },
-    last, trend: trend(series), stale: last ? Date.now() - last.t > 6 * HOUR : null,
+    last, trend: { q: trend(series, 1), h: trend(series, 2) }, stale: last ? Date.now() - last.t > 6 * HOUR : null,
     series, days, since: first?.t || null,
     fetched: row?.fetched || null, error: row?.error || note || null,
   }, 200, 'public, max-age=300');
