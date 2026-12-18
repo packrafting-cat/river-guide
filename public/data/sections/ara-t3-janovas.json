@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A040",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A040",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040-ara-boltana",
         "label": "A040 Ara Boltana"

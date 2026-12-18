@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A062",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A062",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062-veral-binies",
         "label": "A062 - Veral Bienés"

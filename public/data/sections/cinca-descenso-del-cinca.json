@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A017",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A017",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
         "label": "Fraga"

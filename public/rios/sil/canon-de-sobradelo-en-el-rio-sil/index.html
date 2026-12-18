@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=6">
-  <link rel="stylesheet" href="/css/flow.css?v=1">
+  <link rel="stylesheet" href="/css/flow.css?v=2">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -76,7 +76,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#caudal">Caudal</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#galeria">Galería</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -97,11 +97,6 @@
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
-          <section id="caudal" class="tr-block"><h2>Caudal</h2>
-            
-            <p>Medidor: <a href="https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID" target="_blank" rel="noopener">A030 Sil en O Barco de Valdeorras ↗</a></p>
-            <div data-flow-live></div>
-          </section>
 
         </div>
         <aside class="tr-side">
@@ -117,6 +112,11 @@
       </div>
 
       <div class="tr-full">
+      <section id="caudal" class="tr-block"><h2>Caudal</h2>
+        
+        <p>Medidor: <a href="https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID" target="_blank" rel="noopener">A030 Sil en O Barco de Valdeorras ↗</a></p>
+        <div data-flow-live></div>
+      </section>
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
             <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
             <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
@@ -181,7 +181,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=9"></script>
+  <script type="module" src="/js/tramo.js?v=10"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

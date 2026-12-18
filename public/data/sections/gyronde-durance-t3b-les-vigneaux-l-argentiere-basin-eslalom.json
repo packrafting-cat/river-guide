@@ -84,7 +84,10 @@
     "trailCode": "https://thetrailcode.com/rios/gyronde/les-vigneaux-al-estadio-de-l-argentiere-la-bessee"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.36,
+    "matched": true
+  },
   "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
   "engagement": null,
   "profile": null,

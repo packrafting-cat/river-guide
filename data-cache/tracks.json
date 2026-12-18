@@ -1180,6 +1180,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:29.186Z"
  },
+ "durance-slalom-l-argentiere-la-bessee": {
+  "key": "915823355a66",
+  "status": "ok",
+  "km": 0.41,
+  "matched": true,
+  "at": "2026-12-18T07:56:37.319Z"
+ },
+ "durance-t1-malafosse-la-vachette-le-fontenil": {
+  "key": "bdb1f5dff772",
+  "status": "ok",
+  "km": 1.98,
+  "matched": true,
+  "at": "2026-12-18T07:53:57.054Z"
+ },
  "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon": {
   "key": "550a2ef1b794",
   "status": "ok",
@@ -1187,6 +1201,20 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:09.928Z"
+ },
+ "durance-t4-gorge-de-prelles-prelles-l-argentiere": {
+  "key": "785f64e03aa4",
+  "status": "ok",
+  "km": 7.61,
+  "matched": true,
+  "at": "2026-12-18T07:55:52.043Z"
+ },
+ "durance-t6-la-roche-de-rame-saint-crepin": {
+  "key": "82f4d0f76e50",
+  "status": "ok",
+  "km": 6.6,
+  "matched": true,
+  "at": "2026-12-18T07:58:09.437Z"
  },
  "ebro-alto-ebro": {
   "key": "b420ab85f695",
@@ -1430,6 +1458,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:34.082Z"
+ },
+ "fier-p3-dingy-a-naus-naves": {
+  "key": "240cc90e3834",
+  "status": "ok",
+  "km": 4.41,
+  "matched": true,
+  "at": "2026-12-18T07:49:59.626Z"
  },
  "fier-p4-naus-a-brogny": {
   "key": "85f771ecc65b",
@@ -1713,6 +1748,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:08.604Z"
+ },
+ "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom": {
+  "key": "ec73fdc8a59f",
+  "status": "ok",
+  "km": 5.36,
+  "matched": true,
+  "at": "2026-12-18T07:53:15.519Z"
  },
  "gyronde-t1-vallouise-les-vigneaux": {
   "key": "ef048dd4e9fe",
@@ -3342,8 +3384,8 @@
   "key": "11dcace551ed",
   "status": "fail",
   "error": "GPX sin puntos",
-  "tries": 4,
-  "at": "2026-12-17T15:37:04.244Z"
+  "tries": 5,
+  "at": "2026-12-18T07:45:43.225Z"
  },
  "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx": {
   "key": "422910b28bcb",
@@ -3788,8 +3830,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 4,
-  "at": "2026-12-17T15:37:05.703Z"
+  "tries": 5,
+  "at": "2026-12-18T07:45:44.673Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -3891,8 +3933,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 4,
-  "at": "2026-12-17T15:37:04.887Z"
+  "tries": 5,
+  "at": "2026-12-18T07:45:43.972Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
@@ -3924,6 +3966,13 @@
   "matched": true,
   "at": "2026-12-17T23:43:03.423Z"
  },
+ "ubaye-t3-ubaye-les-thuiles-la-fresquiere": {
+  "key": "15a76c621984",
+  "status": "ok",
+  "km": 4.89,
+  "matched": true,
+  "at": "2026-12-18T07:48:19.747Z"
+ },
  "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet": {
   "key": "10f63b208b48",
   "status": "ok",
@@ -3950,8 +3999,8 @@
   "key": "be3aeea8e085",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-17T17:02:59.629Z"
+  "tries": 4,
+  "at": "2026-12-18T07:47:35.644Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",

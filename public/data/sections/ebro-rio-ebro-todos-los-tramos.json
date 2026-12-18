@@ -48,13 +48,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A027",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A027",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A027",
         "label": "A027 Ebro en Tortosa"

@@ -65,10 +65,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.89,
+    "matched": true
+  },
   "page": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

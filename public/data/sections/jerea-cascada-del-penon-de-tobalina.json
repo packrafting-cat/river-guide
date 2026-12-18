@@ -48,13 +48,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A166",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A166",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166-jerea-virues",
         "label": "A166 jerea Virues"

@@ -81,11 +81,19 @@
     "trailCode": "https://thetrailcode.com/rios/durance/del-inicio-al-final-del-estadio-michel-baudry-en-l"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 0.41,
+    "matched": true
+  },
   "page": "/rios/durance/slalom-l-argentiere-la-bessee/",
   "engagement": null,
   "slalom": true,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

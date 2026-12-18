@@ -87,10 +87,18 @@
     "trailCode": "https://thetrailcode.com/rios/durance/aguas-abajo-del-azud-de-prelles-a-l-argentiere-la-bessee"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.61,
+    "matched": true
+  },
   "page": "/rios/durance/t4-gorge-de-prelles-prelles-l-argentiere/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

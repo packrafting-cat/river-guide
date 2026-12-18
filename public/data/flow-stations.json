@@ -5,13 +5,13 @@
     "name": "Kršovec",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
     "tramos": [
-      "soca-t0-upper-soca-bunkerji-koritnica-2",
-      "soca-t0-upper-soca-bunkerji-koritnica",
-      "soca-t0-upper-soca-gorge-2",
       "soca-t0-upper-soca-gorge",
-      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
-      "soca-t1-camping-liza-koritnica-sprenica-1",
       "soca-t1-koritnica-t2-soca-to-slap-boka",
+      "soca-t0-upper-soca-gorge-2",
+      "soca-t1-camping-liza-koritnica-sprenica-1",
+      "soca-t0-upper-soca-bunkerji-koritnica",
+      "soca-t0-upper-soca-bunkerji-koritnica-2",
+      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
       "soca-tramo-facil-con-dell-simancas-y-pareja"
     ]
   },
@@ -21,9 +21,9 @@
     "name": "Log Čezsoški",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
     "tramos": [
-      "soca-t2-sprenica-1-tronovo-1-2",
+      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
       "soca-t2-sprenica-1-tronovo-1",
-      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom"
+      "soca-t2-sprenica-1-tronovo-1-2"
     ]
   },
   {
@@ -145,8 +145,8 @@
     "name": "Estació d'Argentière-la-Bessee (Durance)",
     "url": "https://www.vigicrues.gouv.fr/station/X013001001",
     "tramos": [
-      "durance-slalom-l-argentiere-la-bessee",
-      "durance-t4-gorge-de-prelles-prelles-l-argentiere"
+      "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+      "durance-slalom-l-argentiere-la-bessee"
     ]
   },
   {
@@ -157,10 +157,10 @@
     "tramos": [
       "durance-clasico-confluencia-gil-a-embrun",
       "durance-clasico-tramo-final-gil-a-embrun",
-      "durance-slalom-st-clement",
       "durance-t5-l-argentiere-la-roche-de-rame",
       "durance-t6-la-roche-de-rame-saint-crepin",
       "durance-t7-saint-crepin-saint-clement",
+      "durance-slalom-st-clement",
       "durance-t8-saint-clement-le-rabioux",
       "durance-t9-le-rabioux-embrun",
       "guil-t7-vallee-des-masques-guillestre-saint-clement"
@@ -199,11 +199,216 @@
     "name": "Vieussan",
     "url": "https://www.vigicrues.gouv.fr/station/Y255001002",
     "tramos": [
+      "orb-tobogan-de-colombiers-aire-de-reals",
       "orb-t1-colombieres-tarassac",
       "orb-t2-tarassac-ceps",
       "orb-t3-ceps-cessenon",
-      "orb-t4-campo-eslalon-aire-de-reals",
-      "orb-tobogan-de-colombiers-aire-de-reals"
+      "orb-t4-campo-eslalon-aire-de-reals"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A017",
+    "name": "Fraga",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
+    "tramos": [
+      "cinca-descenso-del-cinca",
+      "cinca-fraga-a-las-pasarelas-del-segre",
+      "cinca-t2-de-monzon-a-albalate",
+      "cinca-t3-albalate-a-fraga",
+      "cinca-osso-de-cinca-a-fraga"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A026",
+    "name": "A026 Ebro Arroyo",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
+    "tramos": [
+      "ebro-alto-ebro"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A027",
+    "name": "Medidor Tortosa",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
+    "tramos": [
+      "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+      "ebro-rio-ebro-todos-los-tramos"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A040",
+    "name": "A040 Ara Boltana",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040-ara-boltana",
+    "tramos": [
+      "ara-t3-janovas",
+      "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A047",
+    "name": "Capella",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella",
+    "tramos": [
+      "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+      "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+      "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad",
+      "isabena-extension-del-tramo-bajo-capella-graus"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A059",
+    "name": "A059 Gállego Santa Eulalia",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+    "tramos": [
+      "gallego-murillo-puente-santa-eulalia-gallego",
+      "gallego-clasico-presa-pantano-pena-murillo-2",
+      "gallego-clasico-presa-pantano-pena-murillo-3",
+      "gallego-clasico-presa-pantano-pena-murillo-4",
+      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo",
+      "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+      "gallego-campo-eslalom-murillo",
+      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A061",
+    "name": "A061 Javierregay",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A061-javierregay",
+    "tramos": [
+      "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A062",
+    "name": "A062 - Veral Bienés",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062-veral-binies",
+    "tramos": [
+      "veral-3er-puente-des-de-anso-a-aforo-foz-bienes"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A070",
+    "name": "A070 Urederra Eraul",
+    "url": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
+    "tramos": [
+      "urederra-upper",
+      "urederra-lower"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A092",
+    "name": "A092 Nela en Trespaderne",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092-nela-trespaderne",
+    "tramos": [
+      "nela-tramo-final-hasta-el-rio-ebro-en-trespaderne"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A093",
+    "name": "A093 Oca en Oña",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093-oca-ona",
+    "tramos": [
+      "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A102",
+    "name": "A102 Collegats",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A102",
+    "tramos": [
+      "noguera-pallaresa-baro-collegats"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A163",
+    "name": "A163 Ebro Asco",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A163-ebro-asco",
+    "tramos": [
+      "ebro-garcia-benifallet-otonal"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A166",
+    "name": "A166 jerea Virues",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166-jerea-virues",
+    "tramos": [
+      "jerea-desfiladero-del-jerea",
+      "jerea-cascada-del-penon-de-tobalina"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A172",
+    "name": "A172 Cinca La fortunada",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A172-cinca-lafortunada",
+    "tramos": [
+      "cinca-congosto-de-las-devotas"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A252",
+    "name": "A252 Escaló",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+    "tramos": [
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+      "noguera-pallaresa-llavorsi-a-sort",
+      "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+      "noguera-pallaresa-llavorsi-a-rialp",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+      "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+      "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+      "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+      "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+      "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A381",
+    "name": "A381 Esera Congosto Olvena",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A381-esera-congosto-olvena",
+    "tramos": [
+      "esera-congosto-de-olvena"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A383",
+    "name": "A383 Ara Broto",
+    "url": "https://www.saihebro.com/tiempo-real/grafica-senal-A383K17NRIO1-nivel-ara-en-broto-r",
+    "tramos": [
+      "ara-t2-broto-a-fiscal"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "E051",
+    "name": "Cañelles",
+    "url": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
+    "tramos": [
+      "lago-finestres-muralla-china"
     ]
   },
   {
@@ -268,40 +473,40 @@
     "name": "Lees Ferry",
     "url": "https://waterdata.usgs.gov/monitoring-location/USGS-09380000/#dataTypeId=continuous-00065--1212571048&period=P7D&showFieldMeasurements=true",
     "tramos": [
-      "colorado-integral-grand-canyon-2",
-      "colorado-integral-grand-canyon",
-      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
       "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
-      "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
-      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
-      "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
-      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
-      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
-      "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
-      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
-      "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
-      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
-      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
-      "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
-      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
-      "colorado-t16-223-mile-camp-a-diamond-creek",
-      "colorado-t16-232-mile-camp-a-diamond-creek",
-      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
       "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
-      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
       "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
-      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
       "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
-      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
       "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
-      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
       "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
       "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
-      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
       "colorado-t8-boucher-camp-a-bass-camp",
+      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+      "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+      "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+      "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+      "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+      "colorado-t16-232-mile-camp-a-diamond-creek",
+      "colorado-integral-grand-canyon",
+      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
       "colorado-t8-crystal-camp-a-bass-camp",
       "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
-      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp"
+      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+      "colorado-t16-223-mile-camp-a-diamond-creek",
+      "colorado-integral-grand-canyon-2"
     ]
   }
 ]

@@ -51,13 +51,13 @@
     "station": {
       "src": "saih-ebro",
       "id": "A017",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-ebro",
         "id": "A017",
-        "api": false,
+        "api": true,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
         "label": "SAIH Ebro Cinca - Fraga"
