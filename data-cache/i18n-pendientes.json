@@ -1,51 +1,7 @@
 {
  "pages": 1487,
- "missing": 5,
+ "missing": 1,
  "list": [
-  {
-   "t": "E1 · Eaux-Vives",
-   "pages": 81,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
-  },
-  {
-   "t": "E2 · Eaux-Vives",
-   "pages": 23,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/t3-janovas/"
-  },
-  {
-   "t": "E3 · Eaux-Vives",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
-  },
-  {
-   "t": "E4 · Eaux-Vives",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/"
-  },
   {
    "t": "15 km · Tarragona, España. Rio Ebro. Visitar la Illa dels Bous, donde hay una dozena de Toros/Bous",
    "pages": 2,
