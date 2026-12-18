@@ -49,11 +49,171 @@
   },
   {
     "src": "hubeau",
+    "id": "K224082001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
+    "tramos": [
+      "allier-p6-monistrol-prades",
+      "allier-p7-prades-langeac",
+      "allier-p11-prades-chanteuges"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K230081001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K230081001/fiche",
+    "tramos": [
+      "allier-p8-langeac-lavoute-chilhac",
+      "allier-p12-chanteuges-langeac"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K233081001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K233081001/fiche",
+    "tramos": [
+      "allier-p9-lavoute-chilhac-vieille-brioude",
+      "allier-p10-vieille-brioude-auzon"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K270081010",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K270081010/fiche",
+    "tramos": [
+      "allier-p19-dallet-joze"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "L062061001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/L062061001/fiche",
+    "tramos": [
+      "vienne-aix-survienne-saint-victurnien",
+      "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "O014402001",
     "name": "VigiCrues - Station Arreau-Aure (Neste)",
     "url": "https://www.vigicrues.gouv.fr/station/O014402001",
     "tramos": [
       "neste-d-aure-st-lary-soulan-a-arreau"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O015431001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O015431001/fiche",
+    "tramos": [
+      "neste-du-louron-t1-adervielle-centrale-d-avajan"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O016434001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O016434001/fiche",
+    "tramos": [
+      "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O301552102",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O301552102/fiche",
+    "tramos": [
+      "tarn-p4-haut-tarn"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O303101001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O303101001/fiche",
+    "tramos": [
+      "tarn-p5-moyen-tarn-classique",
+      "tarn-p6-cocures-florac"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O312102002",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102002/fiche",
+    "tramos": [
+      "tarn-p7-florac-sainte-enimie"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O312102201",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102201/fiche",
+    "tramos": [
+      "tarn-p8a-sainte-enimie-la-malene"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O313000101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O313000101/fiche",
+    "tramos": [
+      "tarn-p8b-la-malene-pas-de-soucy"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O314101101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
+    "tramos": [
+      "tarn-les-vignes-le-rozier",
+      "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O560252001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O560252001/fiche",
+    "tramos": [
+      "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O711502001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O711502001/fiche",
+    "tramos": [
+      "lot-t1-de-st-laurent-a-st-genies"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "P238001001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/P238001001/fiche",
+    "tramos": [
+      "dordogne-packraft-en-rio-dordogne-en-francia"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "P416101001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/P416101001/fiche",
+    "tramos": [
+      "vezere-montignac-chateau-de-belcayre"
     ]
   },
   {
@@ -67,11 +227,96 @@
   },
   {
     "src": "hubeau",
+    "id": "Q515000201",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
+    "tramos": [
+      "ousse-campo-eslalom-de-pau"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Q910251001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Q910251001/fiche",
+    "tramos": [
+      "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+      "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Q931251001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Q931251001/fiche",
+    "tramos": [
+      "nive-irrobi-stade-d-eaux-vives-itxassou"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "U214201001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/U214201001/fiche",
+    "tramos": [
+      "doubs-soubey-camping-tariche"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "U222200501",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/U222200501/fiche",
+    "tramos": [
+      "doubs-presa-grobois-a-saint-hippolyte"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "V012000202",
     "name": "Station Samoëns [DREAL] (Giffre)",
     "url": "https://www.vigicrues.gouv.fr/station/V012000202",
     "tramos": [
       "giffre-gorges-tines-sixt-fer-a-cheval-samoens"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V121401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V121401001/fiche",
+    "tramos": [
+      "fier-p3-dingy-a-naus-naves",
+      "fier-p4-naus-a-brogny",
+      "fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V126402301",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V126402301/fiche",
+    "tramos": [
+      "fier-p6-lovagny-moye"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V421401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V421401001/fiche",
+    "tramos": [
+      "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii",
+      "drome-t1-drome-pont-de-quart-die-ii-iii"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V426401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V426401001/fiche",
+    "tramos": [
+      "drome-t3-drome-saillans-aouste-sur-sye-clase-ii"
     ]
   },
   {
@@ -86,11 +331,112 @@
   },
   {
     "src": "hubeau",
+    "id": "V500403001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V500403001/fiche",
+    "tramos": [
+      "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V501404001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V501404001/fiche",
+    "tramos": [
+      "fontauliere-ardeche-todo-ruta-domingo"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V506401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V506401001/fiche",
+    "tramos": [
+      "ardeche-tram-del-pont-d-arc",
+      "ardeche-clasico-gorgas-ardeche"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V615502001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V615502001/fiche",
+    "tramos": [
+      "sorgue-t1-sorgue-superior"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V615562101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V615562101/fiche",
+    "tramos": [
+      "sorgue-t2-de-isle-a-entraigues"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "V718401501",
     "name": "Estation Russan Gard en Vigicrues",
     "url": "https://www.vigicrues.gouv.fr/station/V718401501",
     "tramos": [
       "gardon-gorges-del-gardon"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V719401003",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/V719401003/fiche",
+    "tramos": [
+      "gardon-pont-du-gard"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W004000201",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W004000201/fiche",
+    "tramos": [
+      "isere-campo-slalom-bourg-de-sant-maurice"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W010000101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W010000101/fiche",
+    "tramos": [
+      "isere-clasico-bourg-de-saint-maurice-aime"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W201502001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W201502001/fiche",
+    "tramos": [
+      "drac-blanc-tramo-clasico"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W202203001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
+    "tramos": [
+      "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+      "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W221503001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W221503001/fiche",
+    "tramos": [
+      "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet"
     ]
   },
   {
@@ -142,11 +488,27 @@
   {
     "src": "hubeau",
     "id": "X013001001",
-    "name": "Estació d'Argentière-la-Bessee (Durance)",
-    "url": "https://www.vigicrues.gouv.fr/station/X013001001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X013001001/fiche",
     "tramos": [
+      "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+      "gyronde-durance-ruta-completa-porteando-el-infranqueable",
       "durance-t4-gorge-de-prelles-prelles-l-argentiere",
       "durance-slalom-l-argentiere-la-bessee"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X023000202",
+    "name": "Quey'raft",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
+    "tramos": [
+      "guil-t1-de-abries-a-aiguilles",
+      "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+      "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+      "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+      "guil-t5-la-grille-lac-de-la-maison-du-roy",
+      "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre"
     ]
   },
   {
@@ -168,11 +530,57 @@
   },
   {
     "src": "hubeau",
+    "id": "X043401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X043401001/fiche",
+    "tramos": [
+      "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+      "ubaye-t0-gorges-de-st-paul",
+      "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+      "ubaye-t2-ubaye-jausiers-les-thuiles",
+      "ubaye-t3-ubaye-les-thuiles-la-fresquiere"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "X045401001",
     "name": "Station Le Lauzet-Ubaye [Roche-Rousse] (Ubaye)",
     "url": "https://www.vigicrues.gouv.fr/station/X045401001",
     "tramos": [
-      "ubaye-tramo-clasico-de-le-martinet-le-lauzet"
+      "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+      "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X045631001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X045631001/fiche",
+    "tramos": [
+      "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+      "ubaye-t5-ubaye-classique-le-martinet-le-lauzet"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X220202201",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X220202201/fiche",
+    "tramos": [
+      "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
+      "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+      "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-",
+      "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+      "verdon-precanon-canon-del-verdon-hasta-estelliere"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X281121002",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X281121002/fiche",
+    "tramos": [
+      "verdon-eslalom-vinon-sur-verdon"
     ]
   },
   {
@@ -182,6 +590,62 @@
     "url": "https://www.vigicrues.gouv.fr/station/Y023401001Estaci%C3%B3%20de%20Pas-du-Loup%20(Tecnologia)",
     "tramos": [
       "tech-t1-alto-tech"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y024401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y024401001/fiche",
+    "tramos": [
+      "tech-t2-arles-amelie-pont-bernardo-tech-midle-1"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y024404001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y024404001/fiche",
+    "tramos": [
+      "tech-t3-centre-pont-bernardo-amelie-tech-midle-2"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y026401001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y026401001/fiche",
+    "tramos": [
+      "tech-t5-les-embulsades-tech-lower"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y111201001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y111201001/fiche",
+    "tramos": [
+      "aude-t4-gorges-de-saint-georges",
+      "aude-t5-l-entre-2-gorges",
+      "aude-t6-defile-de-pierre-lys"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y142201002",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y142201002/fiche",
+    "tramos": [
+      "aude-puicheric-tourozelle"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y210002001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y210002001/fiche",
+    "tramos": [
+      "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac"
     ]
   },
   {
@@ -204,6 +668,16 @@
       "orb-t2-tarassac-ceps",
       "orb-t3-ceps-cessenon",
       "orb-t4-campo-eslalon-aire-de-reals"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y600203601",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Y600203601/fiche",
+    "tramos": [
+      "var-gorges-daluis",
+      "var-gorges-daluis-2"
     ]
   },
   {

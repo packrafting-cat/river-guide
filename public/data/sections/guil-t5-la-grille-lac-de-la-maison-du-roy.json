@@ -12,7 +12,10 @@
     44.7047,
     6.7234
   ],
-  "end": null,
+  "end": [
+    44.68074,
+    6.69622
+  ],
   "km": 3.7,
   "duration": null,
   "transport": "Dos coches",
@@ -40,23 +43,23 @@
   },
   "flow": {
     "gauge": "Quey'raft",
-    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
     "min": "30",
     "good": "35-80",
     "max": "0",
     "units": null,
     "station": {
-      "src": "queyraft",
-      "id": "guil",
-      "api": false
+      "src": "hubeau",
+      "id": "X023000202",
+      "api": true
     },
     "stations": [
       {
-        "src": "queyraft",
-        "id": "guil",
-        "api": false,
-        "name": "Queyraft (nivel del Guil)",
-        "url": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+        "src": "hubeau",
+        "id": "X023000202",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
         "label": "Quey'raft"
       }
     ]

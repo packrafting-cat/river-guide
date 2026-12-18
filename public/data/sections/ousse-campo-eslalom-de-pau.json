@@ -41,7 +41,29 @@
     "sheet": "Rutas",
     "row": 581
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "Q515000201",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "Q515000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPqvtaKSzbCcXqBAP0Z-UUNF0comdvG50pyKBn4aCiBiUiDFxCeDWf2sy_DLz7j6-rrqdphagYgjSA0DdOYUvzkt9HAFCgqaEE5REAR2_uBiIV2v5r4yuz1-iF-EVcg3mep6e3Ls66pQ0cbx0QaTaxw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPqvtaKSzbCcXqBAP0Z-UUNF0comdvG50pyKBn4aCiBiUiDFxCeDWf2sy_DLz7j6-rrqdphagYgjSA0DdOYUvzkt9HAFCgqaEE5REAR2_uBiIV2v5r4yuz1-iF-EVcg3mep6e3Ls66pQ0cbx0QaTaxw=w2400-h2400-no-gm",

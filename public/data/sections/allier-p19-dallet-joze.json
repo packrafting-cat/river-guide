@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/fr/station/52a0ca02e4b03f58295e736e",
         "label": "Pont-du-Château (solo altura)"
+      },
+      {
+        "src": "hubeau",
+        "id": "K270081010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/K270081010/fiche",
+        "label": null
       }
     ]
   },

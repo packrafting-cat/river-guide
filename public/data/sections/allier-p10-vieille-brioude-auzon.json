@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",
         "label": "Vieille-Brioude"
+      },
+      {
+        "src": "hubeau",
+        "id": "K233081001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/K233081001/fiche",
+        "label": null
       }
     ]
   },

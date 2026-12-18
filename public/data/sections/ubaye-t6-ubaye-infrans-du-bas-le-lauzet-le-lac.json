@@ -43,11 +43,26 @@
   },
   "flow": {
     "gauge": null,
-    "gaugeUrl": null,
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X045401001/fiche",
     "min": "5",
     "good": "20",
     "max": "40",
-    "units": "m³/s"
+    "units": "m³/s",
+    "station": {
+      "src": "hubeau",
+      "id": "X045401001",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "X045401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/X045401001/fiche",
+        "label": null
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM4tOPFBJS76hAXrK5znSmxXgdX9fI0OIq3l_GANVKwOqPUnnseV3zF0-D7ERWh8OUE0qInd4_YQrgsHjDj-mZd9xQ3lmcOLhQ7povL34KZ61Pki7VSq0RcxG3WkIZKds91zRIhMl2-IH0n1LVJwNVMZg=w1600-h1600-no-gm",
@@ -71,10 +86,18 @@
     "trailCode": "https://thetrailcode.com/rios/ubaye/le-lauzet-al-puente-de-la-d954-en-serre-poncon-por-la-gorge"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.18,
+    "matched": true
+  },
   "page": "/rios/ubaye/t6-ubaye-infrans-du-bas-le-lauzet-le-lac/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

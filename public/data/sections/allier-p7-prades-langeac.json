@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
         "label": "Langeac"
+      },
+      {
+        "src": "hubeau",
+        "id": "K224082001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
+        "label": null
       }
     ]
   },

@@ -61,6 +61,14 @@
         "name": "Rivermap",
         "url": "https://visual.rivermap.org/?lang=fr&uuid=c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
         "label": "Pasarela del Infran"
+      },
+      {
+        "src": "hubeau",
+        "id": "W221503001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/W221503001/fiche",
+        "label": null
       }
     ]
   },

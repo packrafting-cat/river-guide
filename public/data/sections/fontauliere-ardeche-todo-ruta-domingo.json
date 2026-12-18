@@ -43,11 +43,26 @@
   },
   "flow": {
     "gauge": null,
-    "gaugeUrl": null,
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/V501404001/fiche",
     "min": "10",
     "good": "25-60",
     "max": "80",
-    "units": null
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "V501404001",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "V501404001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/V501404001/fiche",
+        "label": null
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",

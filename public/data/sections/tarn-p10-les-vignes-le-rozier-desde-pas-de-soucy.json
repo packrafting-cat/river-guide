@@ -61,6 +61,14 @@
         "name": "4-paddlers",
         "url": "https://4-paddlers.com/en/flussfuehrer/gewaesser/tarn/pegel/online/millau/",
         "label": "Millau · Tarn (SCHAPI / Vigicrues)"
+      },
+      {
+        "src": "hubeau",
+        "id": "O314101101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
+        "label": null
       }
     ]
   },

@@ -75,10 +75,18 @@
     "trailCode": "https://thetrailcode.com/rios/bukovica/sector-superior-hasta-el-inicio-del-bukovica-inferior"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.49,
+    "matched": true
+  },
   "page": "/rios/bukovica/upper/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

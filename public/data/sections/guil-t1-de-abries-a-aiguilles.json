@@ -43,23 +43,23 @@
   },
   "flow": {
     "gauge": "Quey'raft",
-    "gaugeUrl": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
-      "src": "queyraft",
-      "id": "guil",
-      "api": false
+      "src": "hubeau",
+      "id": "X023000202",
+      "api": true
     },
     "stations": [
       {
-        "src": "queyraft",
-        "id": "guil",
-        "api": false,
-        "name": "Queyraft (nivel del Guil)",
-        "url": "https://www.queyraft.com/en/water-levels-on-the-guil/",
+        "src": "hubeau",
+        "id": "X023000202",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
         "label": "Quey'raft"
       }
     ]

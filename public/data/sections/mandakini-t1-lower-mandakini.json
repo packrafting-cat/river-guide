@@ -9,12 +9,12 @@
   "putIn": "Templo hindú Suryaprayag",
   "takeOut": "Pedestrian Bridge on Mandakini River",
   "start": [
-    30.28848,
-    78.979576
-  ],
-  "end": [
     30.351253,
     78.975605
+  ],
+  "end": [
+    30.28848,
+    78.979576
   ],
   "km": 9.7,
   "duration": "2h30m",

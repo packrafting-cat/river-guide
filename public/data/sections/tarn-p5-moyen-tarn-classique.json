@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/fr/station/52a0c9ebe4b03f58295e7166",
         "label": "Cocurès"
+      },
+      {
+        "src": "hubeau",
+        "id": "O303101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/O303101001/fiche",
+        "label": null
       }
     ]
   },

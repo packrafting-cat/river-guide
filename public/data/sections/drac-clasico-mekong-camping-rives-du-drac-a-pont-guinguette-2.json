@@ -12,7 +12,10 @@
     44.668871,
     6.085916
   ],
-  "end": null,
+  "end": [
+    44.79526,
+    5.96817
+  ],
   "km": 20,
   "duration": null,
   "transport": "Dos coches",
@@ -38,7 +41,29 @@
     "sheet": "Rutas",
     "row": 172
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "W202203001",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "W202203001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
+        "label": null
+      }
+    ]
+  },
   "profileRef": {
     "drop": 115,
     "grad": 12,

@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
         "label": "Prades [Pont amont Seuges]"
+      },
+      {
+        "src": "hubeau",
+        "id": "K224082001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
+        "label": null
       }
     ]
   },

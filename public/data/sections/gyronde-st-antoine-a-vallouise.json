@@ -54,7 +54,10 @@
     "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 3.05,
+    "matched": true
+  },
   "page": "/rios/gyronde/st-antoine-a-vallouise/",
   "engagement": null,
   "profile": null,

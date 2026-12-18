@@ -61,6 +61,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/64904a99b122625fe12a8b48",
         "label": "Seuil de St Georges - Axat"
+      },
+      {
+        "src": "hubeau",
+        "id": "Y111201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/Y111201001/fiche",
+        "label": null
       }
     ]
   },

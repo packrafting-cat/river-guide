@@ -496,6 +496,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:51:50.931Z"
  },
+ "bukovica-upper": {
+  "key": "9abdce846c44",
+  "status": "ok",
+  "km": 7.49,
+  "matched": true,
+  "at": "2026-12-18T12:28:15.989Z"
+ },
  "burbia-paradaseca-villafranca-del-bierzo": {
   "key": "ee028c60d7a2",
   "status": "ok",
@@ -1187,6 +1194,13 @@
   "matched": true,
   "at": "2026-12-18T08:10:29.368Z"
  },
+ "durance-t12-monetier-allemont-sisteron": {
+  "key": "698548714562",
+  "status": "ok",
+  "km": 6.89,
+  "matched": true,
+  "at": "2026-12-18T12:25:59.749Z"
+ },
  "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon": {
   "key": "550a2ef1b794",
   "status": "ok",
@@ -1215,6 +1229,13 @@
   "km": 3.23,
   "matched": true,
   "at": "2026-12-18T08:11:12.159Z"
+ },
+ "durance-t6-la-roche-de-rame-saint-crepin": {
+  "key": "82f4d0f76e50",
+  "status": "ok",
+  "km": 6.6,
+  "matched": true,
+  "at": "2026-12-18T12:20:50.834Z"
  },
  "durance-t7-saint-crepin-saint-clement": {
   "key": "44dd6be2d5c3",
@@ -1783,6 +1804,13 @@
   "km": 5.36,
   "matched": true,
   "at": "2026-12-18T08:06:53.566Z"
+ },
+ "gyronde-st-antoine-a-vallouise": {
+  "key": "1690875d7e32",
+  "status": "ok",
+  "km": 3.05,
+  "matched": true,
+  "at": "2026-12-18T12:27:43.195Z"
  },
  "gyronde-t1-vallouise-les-vigneaux": {
   "key": "ef048dd4e9fe",
@@ -4021,6 +4049,13 @@
   "km": 7.97,
   "matched": true,
   "at": "2026-12-17T23:45:21.544Z"
+ },
+ "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac": {
+  "key": "a3a5e882c2a2",
+  "status": "ok",
+  "km": 4.18,
+  "matched": true,
+  "at": "2026-12-18T12:17:40.998Z"
  },
  "ubaye-tramo-clasico-de-le-martinet-le-lauzet": {
   "key": "6599b106379c",
