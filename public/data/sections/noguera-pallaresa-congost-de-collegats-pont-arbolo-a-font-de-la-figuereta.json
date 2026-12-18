@@ -145,7 +145,10 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 14.36,
+    "matched": true
+  },
   "page": "/rios/noguera-pallaresa/congost-de-collegats-pont-arbolo-a-font-de-la-figuereta/",
   "engagement": {
     "v": "E1",
@@ -154,9 +157,9 @@
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
   }
 }

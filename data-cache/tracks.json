@@ -1236,6 +1236,13 @@
   "matched": true,
   "at": "2026-12-18T13:21:11.706Z"
  },
+ "durance-t11-la-saulce-monetier-allemont": {
+  "key": "caf0038ba981",
+  "status": "ok",
+  "km": 7.78,
+  "matched": true,
+  "at": "2026-12-18T18:09:19.208Z"
+ },
  "durance-t12-monetier-allemont-sisteron": {
   "key": "698548714562",
   "status": "ok",
@@ -1549,6 +1556,20 @@
   "km": 1.85,
   "matched": true,
   "at": "2026-12-18T13:31:09.142Z"
+ },
+ "etive-t4-lower-entero-hasta-el-mar": {
+  "key": "8d4a0c18a095",
+  "status": "ok",
+  "km": 9.72,
+  "matched": true,
+  "at": "2026-12-18T18:16:53.532Z"
+ },
+ "falloch-falls-of-falloch": {
+  "key": "14012c66b55a",
+  "status": "ok",
+  "km": 2.23,
+  "matched": true,
+  "at": "2026-12-18T18:11:46.989Z"
  },
  "fier-p3-dingy-a-naus-naves": {
   "key": "240cc90e3834",
@@ -1999,6 +2020,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:07.082Z"
+ },
+ "isoba-de-isoba-al-porma": {
+  "key": "f809af008a41",
+  "status": "ok",
+  "km": 5.02,
+  "matched": true,
+  "at": "2026-12-18T18:11:06.293Z"
  },
  "jerte-alto-jerte": {
   "key": "5719ff95d37f",
@@ -2867,6 +2895,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:52.002Z"
  },
+ "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy": {
+  "key": "1b23b47f279b",
+  "status": "ok",
+  "km": 13.91,
+  "matched": true,
+  "at": "2026-12-18T18:19:06.189Z"
+ },
  "noguera-pallaresa-clasico-llavorsi-rialp-sort": {
   "key": "730b11111181",
   "status": "ok",
@@ -2891,6 +2926,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:44.072Z"
  },
+ "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta": {
+  "key": "02bc0f76a110",
+  "status": "ok",
+  "km": 15.85,
+  "matched": true,
+  "at": "2026-12-18T18:18:17.232Z"
+ },
  "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta": {
   "key": "2cd51ae03e23",
   "status": "ok",
@@ -2906,6 +2948,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:48.854Z"
+ },
+ "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta": {
+  "key": "84c65a1951ae",
+  "status": "ok",
+  "km": 14.36,
+  "matched": true,
+  "at": "2026-12-18T18:17:40.534Z"
  },
  "noguera-pallaresa-de-camping-montardit-a-la-figuereta": {
   "key": "d9b40d4160bc",
@@ -4074,6 +4123,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:00.699Z"
+ },
+ "tskhenitskhali-t1-upper": {
+  "key": "d1a23fa7ffdb",
+  "status": "ok",
+  "km": 7.4,
+  "matched": false,
+  "at": "2026-12-18T18:19:51.740Z"
  },
  "tskhenitskhali-t5-lower": {
   "key": "83bd49153938",

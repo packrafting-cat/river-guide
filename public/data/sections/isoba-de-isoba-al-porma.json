@@ -58,10 +58,18 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ec9d1a7bc9baa828d0e1e"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.02,
+    "matched": true
+  },
   "page": "/rios/isoba/de-isoba-al-porma/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }
