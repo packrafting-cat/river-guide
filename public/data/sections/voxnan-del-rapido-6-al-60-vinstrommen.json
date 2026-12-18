@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Hälsingland",
   "area": "Härjedalen y Dalarna",
-  "basin": "Voxnan",
+  "basin": "Ljusnan",
+  "basinChain": "Ljusnan › Voxnan",
   "putIn": "Parking Inicio Voxnan",
   "takeOut": "Vinströmmen",
   "start": [

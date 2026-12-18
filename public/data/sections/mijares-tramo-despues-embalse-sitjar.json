@@ -6,6 +6,7 @@
   "region": "Castellón",
   "area": "Onda",
   "basin": "Júcar",
+  "basinChain": "Mijares",
   "putIn": "Base embalse sitjar",
   "takeOut": "Presa Romana",
   "start": [

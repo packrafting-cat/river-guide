@@ -6,6 +6,7 @@
   "region": "Aragón",
   "area": "Murillo de Gállego",
   "basin": "Ebro",
+  "basinChain": "Ebro › Gallego",
   "putIn": "Playa de Murillo de Gállego",
   "takeOut": "Playa del Descenso de navatas del Gállego",
   "start": [

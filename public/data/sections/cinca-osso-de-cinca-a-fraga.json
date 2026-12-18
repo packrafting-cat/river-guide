@@ -6,6 +6,7 @@
   "region": "Zaragoza",
   "area": "Bajo Cinca",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Embarque en Osso de Cinca",
   "takeOut": "Presa de Fraga",
   "start": [

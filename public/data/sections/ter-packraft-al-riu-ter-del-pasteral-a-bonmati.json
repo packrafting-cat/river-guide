@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Girona",
   "area": "Cellera del Ter",
-  "basin": "Ter",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter",
   "putIn": "El pasteral",
   "takeOut": "Bonmatí després del Pont",
   "start": [

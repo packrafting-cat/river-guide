@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Santiago de Compostela",
-  "basin": "Miño-Sil",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla › Deza",
   "putIn": "Puente de Taboada",
   "takeOut": "Praia fluvial de A Carixa",
   "start": [

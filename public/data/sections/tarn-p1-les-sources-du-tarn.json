@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitanie",
   "area": "Lozère",
-  "basin": "Tarn",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn",
   "putIn": "Pont du Tarn — puente romano",
   "takeOut": "Bajo Villeneuve — Les Frangines",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Escocia",
   "area": "Grandtully",
   "basin": "Tay",
+  "basinChain": null,
   "putIn": "Grandtully Station Campsite",
   "takeOut": "Dunkeld Bridge",
   "start": [

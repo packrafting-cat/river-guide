@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": null,
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Zona de pícnic la Palanca",
   "takeOut": "Riu la platgeta",
   "start": [

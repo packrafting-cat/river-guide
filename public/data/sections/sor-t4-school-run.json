@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Coruña/Lugo",
-  "basin": "Cantábrico",
+  "basin": "Galicia-Costa",
+  "basinChain": "Sor",
   "putIn": "Refugio de Ullo",
   "takeOut": "Puente del Sor",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Gales",
   "area": "Llangollen",
   "basin": "Dee",
+  "basinChain": null,
   "putIn": "Horseshoe Falls",
   "takeOut": "Langollen Town Falls",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Sud de Albania",
   "area": "Delta de Vjosa",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": null,
   "putIn": "Campamento T4",
   "takeOut": "Campamento T5",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": "Parque Nacional Vikos Gorge",
-  "basin": "Aaos",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": "Vjosa › Voidomatis",
   "putIn": "Vikos",
   "takeOut": "Aristis Bridge (Papigo Bridge)",
   "start": [

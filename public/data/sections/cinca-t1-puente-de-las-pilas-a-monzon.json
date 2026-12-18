@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Somontano de Barbastro",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Barranco Del Rey",
   "putIn": "Puente de las Pilas",
   "takeOut": "Antiguo Embarcadero",
   "start": [

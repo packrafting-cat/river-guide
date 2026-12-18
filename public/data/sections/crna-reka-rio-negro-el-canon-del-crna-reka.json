@@ -5,7 +5,8 @@
   "country": "Macedonia del Norte",
   "region": "Bitola",
   "area": null,
-  "basin": "Crna Reka",
+  "basin": "Vardar",
+  "basinChain": "Vardar › Crna Reka",
   "putIn": "Puente de inicio",
   "takeOut": "Puente fin",
   "start": [

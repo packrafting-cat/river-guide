@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Kosterhavet NAtional Park",
   "area": "Bohusland Kosterhavet National Park",
-  "basin": null,
+  "basin": "Mar",
+  "basinChain": null,
   "putIn": "Parking de Salida",
   "takeOut": "Wild camping with fire in remote Island",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Hälsingland",
   "area": "Voxnabruck",
-  "basin": "Voxnan",
+  "basin": "Ljusnan",
+  "basinChain": "Ljusnan › Voxnan",
   "putIn": "Voxnabruk",
   "takeOut": "Puente de Edsbyn",
   "start": [

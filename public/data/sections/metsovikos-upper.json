@@ -6,6 +6,7 @@
   "region": "Epirus",
   "area": "Metsovo",
   "basin": "Arachthos",
+  "basinChain": "Arachthos › Metsovitikos",
   "putIn": "Puente de Mikro Peristeri",
   "takeOut": "Puente a Megalo Peristeri",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Scepan Polje",
   "area": "Frontera Bosnia / Montenegro",
-  "basin": "Tara",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Camping Grab",
   "takeOut": "Puente Montenegro a Bosnia Scepan Polje",
   "start": [

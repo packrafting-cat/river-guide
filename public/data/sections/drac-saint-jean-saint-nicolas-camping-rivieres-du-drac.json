@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Alpes",
   "area": "Gap",
-  "basin": "Drac",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère › Drac",
   "putIn": "Saint Jean Sain Nicolas",
   "takeOut": "Camping Les rives du drac",
   "start": [

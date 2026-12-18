@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Valle del Ésera",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Puente de los escaladores",
   "takeOut": "Medidor SAIH Ebro Congosto Olvena",
   "start": [

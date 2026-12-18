@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": null,
-  "basin": "Venetikos",
+  "basin": "Aliákmonas",
+  "basinChain": "Aliákmonas › Venetikos",
   "putIn": "Eleutheroxori bridge",
   "takeOut": "Area de picnic Agapi",
   "start": [

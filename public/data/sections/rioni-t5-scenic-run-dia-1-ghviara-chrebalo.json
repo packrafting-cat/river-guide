@@ -6,6 +6,7 @@
   "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Chrebalo",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Puente de Ghviara",
   "takeOut": "Puente de Chrebalo",
   "start": [

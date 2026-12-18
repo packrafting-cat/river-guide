@@ -6,6 +6,7 @@
   "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Alpana",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Confluencia río Sharaula .Puente entraga Gorga",
   "takeOut": "Embarque T7",
   "start": [

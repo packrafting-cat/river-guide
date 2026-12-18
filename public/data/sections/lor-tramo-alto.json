@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "Orense",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Lor",
   "putIn": "Área recreativa de Mogoxe",
   "takeOut": "Área recreativa de Froxán",
   "start": [

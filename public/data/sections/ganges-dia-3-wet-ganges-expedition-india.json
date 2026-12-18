@@ -6,6 +6,7 @@
   "region": "Uttarakhand",
   "area": "Rishikesh",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Campamento noche 2 cerca Kaudilaya",
   "takeOut": "Nim Beach",
   "start": [

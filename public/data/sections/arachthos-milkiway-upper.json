@@ -6,6 +6,7 @@
   "region": "Epirus",
   "area": "Tzourmerka",
   "basin": "Arachthos",
+  "basinChain": null,
   "putIn": "Puente del paso Tsimovou",
   "takeOut": "Politsa ancient stone bridge",
   "start": [

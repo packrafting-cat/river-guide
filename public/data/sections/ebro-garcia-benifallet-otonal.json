@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
+  "basinChain": "Ebro › De Siurana",
   "putIn": "Embarcador de Garcia",
   "takeOut": "Antiguo paso de barca",
   "start": [

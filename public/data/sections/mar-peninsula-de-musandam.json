@@ -5,7 +5,8 @@
   "country": "Omán",
   "region": "Musandam",
   "area": "Khasab",
-  "basin": null,
+  "basin": "Mar",
+  "basinChain": null,
   "putIn": "Puerto de Khasab",
   "takeOut": "Two Seas View",
   "start": [

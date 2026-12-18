@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitania",
   "area": "Sant Antonin",
-  "basin": "Aveyron",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn › Aveyron",
   "putIn": "Parque de San Antonin",
   "takeOut": "Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
   "start": [

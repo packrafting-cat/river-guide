@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Adrall",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Puente El Pla - Adrall",
   "takeOut": null,
   "start": [

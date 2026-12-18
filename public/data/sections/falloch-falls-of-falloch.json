@@ -5,7 +5,8 @@
   "country": "Reino Unido",
   "region": "Escocia",
   "area": "Stirling",
-  "basin": "Loch Lomond",
+  "basin": "Clyde",
+  "basinChain": "Clyde › Leven › Loch Lomond › Falloch",
   "putIn": null,
   "takeOut": null,
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Lavoûte-Chilhac – base de canoa (RES)",
   "takeOut": "Vieille-Brioude – antes puente D912, izquierda (guía; comprobar)",
   "start": [

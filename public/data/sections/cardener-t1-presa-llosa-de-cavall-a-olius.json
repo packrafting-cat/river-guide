@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Panta de la Llosa de Cavall",
-  "basin": "Llobregat",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Llobregat › Cardener",
   "putIn": "Primer Puente despues embalse",
   "takeOut": "Olius",
   "start": [

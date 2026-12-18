@@ -5,7 +5,8 @@
   "country": "Catalunya",
   "region": "Girona",
   "area": "Ter",
-  "basin": "ACA, conques internes",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter",
   "putIn": "Embarcador de la barca de Bescanó",
   "takeOut": "Pasera de Fontajau",
   "start": [

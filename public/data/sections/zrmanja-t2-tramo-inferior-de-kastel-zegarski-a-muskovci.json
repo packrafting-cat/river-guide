@@ -6,6 +6,7 @@
   "region": "Zadar",
   "area": "Muškovci",
   "basin": "Zrmanja",
+  "basinChain": null,
   "putIn": "Antiguo molino de Kastel Zegarski",
   "takeOut": "Puente de Muskovci",
   "start": [

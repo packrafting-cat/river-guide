@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Francia",
   "area": "Doubs",
-  "basin": "Doubs",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Saona › Doubs",
   "putIn": "Barrage hydroélectrique de Grosbois",
   "takeOut": "Parking Saint Hippolyte",
   "start": [

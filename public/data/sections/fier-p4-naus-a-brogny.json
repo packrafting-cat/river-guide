@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Annecy",
   "basin": "Ródano",
+  "basinChain": "Ródano › Fier",
   "putIn": "Pont de Naves",
   "takeOut": "Pont de Brogny",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Bujaruelo",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Puente de Santa Elena",
   "takeOut": "Desembarque Rampas de Bujaruelo",
   "start": [

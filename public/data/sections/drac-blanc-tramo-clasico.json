@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Alpes",
   "area": "Gap",
-  "basin": "Drac Blanc",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère › Drac",
   "putIn": "Puente de inicio",
   "takeOut": "Pont de Corbières",
   "start": [

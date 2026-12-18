@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Embalse de Sau",
-  "basin": "Cuencas internas de Cataluña",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter",
   "putIn": "Parking mirador campanario de Sant Romà de Sau",
   "takeOut": "Salt d'en Nara",
   "start": [

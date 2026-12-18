@@ -5,7 +5,8 @@
   "country": "México",
   "region": "Chiapas",
   "area": "Reserva Selva Ocoté",
-  "basin": "La Venta",
+  "basin": "Grijalva-Usumacinta",
+  "basinChain": "Grijalva › La Venta",
   "putIn": "Cañón Río La Venta, cascada El Aguacero",
   "takeOut": "Oficina de Guardaparques Biósfera de la Reserva del Ocote",
   "start": [

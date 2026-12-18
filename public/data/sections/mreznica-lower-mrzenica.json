@@ -5,7 +5,8 @@
   "country": "Croacia",
   "region": "Mrežnica",
   "area": "Mrežnica",
-  "basin": "Mrežnica",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Kupa › Korana › Mrežnica",
   "putIn": "Puente embarque inicial. Zona de festivales de verano",
   "takeOut": "Playa cerca del Puente del desembarque en Keići",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Hälsingland",
   "area": "Vinströmmen",
-  "basin": "Voxnan",
+  "basin": "Ljusnan",
+  "basinChain": "Ljusnan › Voxnan",
   "putIn": "Vinströmmen",
   "takeOut": "Voxnabruk",
   "start": [

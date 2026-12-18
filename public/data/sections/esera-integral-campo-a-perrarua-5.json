@@ -6,6 +6,7 @@
   "region": "Aragón",
   "area": "Pirineos",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Playa de Campo",
   "takeOut": "Puente Medieval de Perrarua",
   "start": [

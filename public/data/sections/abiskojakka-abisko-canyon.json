@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Abisko National Park",
   "area": "Abisko Canyon",
-  "basin": "Abiskojåkka",
+  "basin": "Torne",
+  "basinChain": "Torne › Torneträsk › Abiskojåkka",
   "putIn": "Cañon de Abisko",
   "takeOut": "Cañon de Abisko",
   "start": [

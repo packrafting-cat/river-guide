@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": null,
-  "basin": "Ahansal",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Parking inicio Gorgas",
   "takeOut": "Gîte D'étape La Cathédrale",
   "start": [

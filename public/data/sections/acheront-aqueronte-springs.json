@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": "Glyki",
-  "basin": "Acheront",
+  "basin": "Acheronte",
+  "basinChain": null,
   "putIn": "Dallas Bridge",
   "takeOut": "Parking i Park4Night de Salida",
   "start": [

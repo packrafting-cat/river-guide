@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Melloul",
-  "basin": "Melloul",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal › Melloul",
   "putIn": "Puente de Hierro Melloul",
   "takeOut": "Gîte D'étape La Cathédrale",
   "start": [

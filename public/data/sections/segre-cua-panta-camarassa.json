@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Camarasa",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Pallaresa",
   "putIn": "Confluencia Noguera Pallaresa i Segre",
   "takeOut": "Parking del Congost del Mu",
   "start": [

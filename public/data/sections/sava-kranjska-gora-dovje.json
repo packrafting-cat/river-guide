@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Triglav",
   "area": "Sava",
-  "basin": "Sava",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava",
   "putIn": "Kranjska Gora. Puente de Log",
   "takeOut": "Pantano de Jesenice",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Parque Nacional Durmitor",
   "area": "Tara",
-  "basin": "Tara",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Guesthouse Kapija Kanjona",
   "takeOut": "Casa tiquets Parque nacional",
   "start": [

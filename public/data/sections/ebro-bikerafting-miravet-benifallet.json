@@ -6,6 +6,7 @@
   "region": "Ebro",
   "area": "Miravet",
   "basin": "Ebro",
+  "basinChain": "Ebro › Barranc De Les Lloses",
   "putIn": "Antiguo paso de barca Benifallet",
   "takeOut": "Embarcadero de Miravet",
   "start": [

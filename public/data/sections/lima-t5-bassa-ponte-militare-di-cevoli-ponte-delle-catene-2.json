@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Apenins Toscano-Emilians",
   "area": "Cevoli",
-  "basin": "Lima",
+  "basin": "Serchio",
+  "basinChain": "Serchio › Lima",
   "putIn": "Ponte militare di Cevoli",
   "takeOut": "Ponte delle Catene",
   "start": [

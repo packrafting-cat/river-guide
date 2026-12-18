@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Saint-Paul-sur-Ubaye",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "Embarque T0",
   "takeOut": "Desembarque T0",
   "start": [

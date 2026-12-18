@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Oulankajoki",
-  "basin": "Kuusinkijoki",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": "Koutajoki › Kuusinkijoki",
   "putIn": "Myllykosken Voimalaitos",
   "takeOut": "Harrälv -Kuusinki vid ryska gränsen",
   "start": [

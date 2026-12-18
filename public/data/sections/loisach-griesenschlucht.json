@@ -5,7 +5,8 @@
   "country": "Alemania",
   "region": "Baviera",
   "area": "Garmisch-Partenkirchen",
-  "basin": "Isar",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Isar › Loisach",
   "putIn": "Parkplatz am Grieswald",
   "takeOut": "ParkPlatz",
   "start": [

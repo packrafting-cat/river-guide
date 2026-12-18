@@ -6,6 +6,7 @@
   "region": "Andalucía",
   "area": "Sierra de Cazorla",
   "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir",
   "putIn": "Guadalquivir River Bridge",
   "takeOut": "Puente Ortega",
   "start": [

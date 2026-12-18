@@ -6,6 +6,7 @@
   "region": "Zaragoza",
   "area": "Fraga",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Parque del Rio Cinca - Fraga",
   "takeOut": "Capri Club Mequinenza",
   "start": [

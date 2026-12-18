@@ -5,7 +5,8 @@
   "country": "Escocia",
   "region": "Glasgow",
   "area": "Ben Lomond",
-  "basin": null,
+  "basin": "Lago",
+  "basinChain": null,
   "putIn": "Rowardennan",
   "takeOut": "Rowardennan",
   "start": [

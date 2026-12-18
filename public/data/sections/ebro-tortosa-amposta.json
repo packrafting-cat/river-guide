@@ -6,6 +6,7 @@
   "region": "Tarragona",
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
+  "basinChain": "Ebro › Barranc Del Rastre",
   "putIn": "Moixonet Feixista",
   "takeOut": "Embarcadero d'Amposta",
   "start": [

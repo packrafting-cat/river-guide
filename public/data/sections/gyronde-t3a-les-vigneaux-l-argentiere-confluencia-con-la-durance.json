@@ -6,6 +6,7 @@
   "region": "Ecrins. Alps Franceses",
   "area": "Durance",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Gyronde",
   "putIn": "Embarque en puente despues del Infran",
   "takeOut": "Confluencia Durance y Gyronde",
   "start": [

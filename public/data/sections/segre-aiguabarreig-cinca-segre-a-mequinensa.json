@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Aiguabarreig Cinca-Segre",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Aiguabarreig Segre-Cinca",
   "takeOut": "Capri Club Mequinenza",
   "start": [

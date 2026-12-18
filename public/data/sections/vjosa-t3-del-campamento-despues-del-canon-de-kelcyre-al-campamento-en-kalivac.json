@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Sud de Albania",
   "area": "Tepelene",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": null,
   "putIn": "Campamento T2",
   "takeOut": "Campamento T3",
   "start": [

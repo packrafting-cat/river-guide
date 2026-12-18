@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Tarragona",
   "area": "Mar",
-  "basin": null,
+  "basin": "Ebro",
+  "basinChain": "Intercuenca Mediterraneo Norte",
   "putIn": "cementiri de barques",
   "takeOut": "Far del fangar",
   "start": [

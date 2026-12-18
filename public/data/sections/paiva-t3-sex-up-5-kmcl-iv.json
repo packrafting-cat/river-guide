@@ -5,7 +5,8 @@
   "country": "Portugal",
   "region": "Aveiro",
   "area": "Outeiro",
-  "basin": "Administração da Região Hidrográfica (ARH)",
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Paiva",
   "putIn": "Praia Fluvial do Outeiro",
   "takeOut": "Praya Heino",
   "start": [

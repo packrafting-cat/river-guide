@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "Melgacao",
   "basin": "Miño-Sil",
+  "basinChain": "Miño",
   "putIn": "Playa fluvial del Río Miño",
   "takeOut": "Praia Fluvial de Mourentão",
   "start": [

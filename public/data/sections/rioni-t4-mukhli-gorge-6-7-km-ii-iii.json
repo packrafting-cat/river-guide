@@ -6,6 +6,7 @@
   "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Sori",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Embarque T4",
   "takeOut": "Puente Torre de Khidikari",
   "start": [

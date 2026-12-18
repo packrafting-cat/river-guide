@@ -6,6 +6,7 @@
   "region": "Sud de Francia",
   "area": "Orb",
   "basin": "Orb",
+  "basinChain": null,
   "putIn": "Pont suspendu de Cessenon-sur-Orb",
   "takeOut": "Base de Reals",
   "start": [

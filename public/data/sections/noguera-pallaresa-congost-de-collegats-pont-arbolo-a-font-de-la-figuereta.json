@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Congost de Collegats",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Pallaresa",
   "putIn": "Pont Arboló",
   "takeOut": "Font de la Figuereta",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Aiguabarreig Cinca-Segre",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Observatorio ornitológico de la Presa de Torrres",
   "takeOut": "Aiguabarreig Segre-Cinca",
   "start": [

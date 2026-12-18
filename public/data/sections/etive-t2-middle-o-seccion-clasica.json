@@ -5,7 +5,8 @@
   "country": "Reino Unido",
   "region": "Escocia",
   "area": "Glencoe",
-  "basin": "Etive",
+  "basin": "Etive (Loch Etive)",
+  "basinChain": null,
   "putIn": "Put In",
   "takeOut": "Take out",
   "start": [

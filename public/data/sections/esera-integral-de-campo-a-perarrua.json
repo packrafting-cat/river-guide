@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Valle del Ésera",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Playa de campo",
   "takeOut": "Puente medieval de Perarrúa",
   "start": [

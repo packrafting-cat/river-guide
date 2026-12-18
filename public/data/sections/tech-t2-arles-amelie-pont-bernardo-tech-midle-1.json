@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Pirineos Orientales",
   "basin": "Tech",
+  "basinChain": null,
   "putIn": "Arles confluencia Tech y riuferrer",
   "takeOut": "Pont de la Petite Provence",
   "start": [

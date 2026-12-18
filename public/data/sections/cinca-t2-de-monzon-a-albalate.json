@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Cinca Medio y Bajo Martín",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Puente Monzón N-240",
   "takeOut": "Puente Albalate A-1235",
   "start": [

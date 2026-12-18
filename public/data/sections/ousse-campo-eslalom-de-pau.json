@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Pirineos Franceses",
   "area": "Pau",
-  "basin": "Ousse",
+  "basin": "Adour",
+  "basinChain": "Adour › Gave de Pau › Ousse",
   "putIn": "Inicio",
   "takeOut": "Fin",
   "start": [

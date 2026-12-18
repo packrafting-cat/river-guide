@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": null,
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Cinqueta",
   "putIn": "Puente de Vicien",
   "takeOut": null,
   "start": [

@@ -681,6 +681,211 @@
     ]
   },
   {
+    "src": "saih-ebro",
+    "id": "A017",
+    "name": "Fraga",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
+    "tramos": [
+      "cinca-descenso-del-cinca",
+      "cinca-fraga-a-las-pasarelas-del-segre",
+      "cinca-t2-de-monzon-a-albalate",
+      "cinca-t3-albalate-a-fraga",
+      "cinca-osso-de-cinca-a-fraga"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A026",
+    "name": "A026 Ebro Arroyo",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
+    "tramos": [
+      "ebro-alto-ebro"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A027",
+    "name": "Medidor Tortosa",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
+    "tramos": [
+      "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
+      "ebro-rio-ebro-todos-los-tramos"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A040",
+    "name": "A040 Ara Boltana",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040-ara-boltana",
+    "tramos": [
+      "ara-t3-janovas",
+      "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A047",
+    "name": "Capella",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047-isabena-capella",
+    "tramos": [
+      "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+      "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+      "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad",
+      "isabena-extension-del-tramo-bajo-capella-graus"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A059",
+    "name": "A059 Gállego Santa Eulalia",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
+    "tramos": [
+      "gallego-murillo-puente-santa-eulalia-gallego",
+      "gallego-clasico-presa-pantano-pena-murillo-2",
+      "gallego-clasico-presa-pantano-pena-murillo-3",
+      "gallego-clasico-presa-pantano-pena-murillo-4",
+      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo",
+      "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+      "gallego-campo-eslalom-murillo",
+      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A061",
+    "name": "A061 Javierregay",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A061-javierregay",
+    "tramos": [
+      "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A062",
+    "name": "A062 - Veral Bienés",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062-veral-binies",
+    "tramos": [
+      "veral-3er-puente-des-de-anso-a-aforo-foz-bienes"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A070",
+    "name": "A070 Urederra Eraul",
+    "url": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
+    "tramos": [
+      "urederra-upper",
+      "urederra-lower"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A092",
+    "name": "A092 Nela en Trespaderne",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092-nela-trespaderne",
+    "tramos": [
+      "nela-tramo-final-hasta-el-rio-ebro-en-trespaderne"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A093",
+    "name": "A093 Oca en Oña",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093-oca-ona",
+    "tramos": [
+      "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A102",
+    "name": "A102 Collegats",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A102",
+    "tramos": [
+      "noguera-pallaresa-baro-collegats"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A163",
+    "name": "A163 Ebro Asco",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A163-ebro-asco",
+    "tramos": [
+      "ebro-garcia-benifallet-otonal"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A166",
+    "name": "A166 jerea Virues",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166-jerea-virues",
+    "tramos": [
+      "jerea-desfiladero-del-jerea",
+      "jerea-cascada-del-penon-de-tobalina"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A172",
+    "name": "A172 Cinca La fortunada",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A172-cinca-lafortunada",
+    "tramos": [
+      "cinca-congosto-de-las-devotas"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A252",
+    "name": "A252 Escaló",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
+    "tramos": [
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+      "noguera-pallaresa-llavorsi-a-sort",
+      "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+      "noguera-pallaresa-llavorsi-a-rialp",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+      "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+      "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+      "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+      "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+      "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A381",
+    "name": "A381 Esera Congosto Olvena",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A381-esera-congosto-olvena",
+    "tramos": [
+      "esera-congosto-de-olvena"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A383",
+    "name": "A383 Ara Broto",
+    "url": "https://www.saihebro.com/tiempo-real/grafica-senal-A383K17NRIO1-nivel-ara-en-broto-r",
+    "tramos": [
+      "ara-t2-broto-a-fiscal"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "E051",
+    "name": "Cañelles",
+    "url": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
+    "tramos": [
+      "lago-finestres-muralla-china"
+    ]
+  },
+  {
     "src": "sepa",
     "id": "133131",
     "name": "Linne nam Beathach at Victoria Bridge",

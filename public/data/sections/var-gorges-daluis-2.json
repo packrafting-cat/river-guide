@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Daluis",
   "basin": "Var",
+  "basinChain": null,
   "putIn": "Embarque después del puente",
   "takeOut": "Desembarque antes de Daluis",
   "start": [

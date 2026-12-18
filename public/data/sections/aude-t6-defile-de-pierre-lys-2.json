@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Saint-Martin-Lys",
   "basin": "Aude",
+  "basinChain": null,
   "putIn": "Area Picnic Entrada Gorges Pierre Lys",
   "takeOut": "Cavirac",
   "start": [

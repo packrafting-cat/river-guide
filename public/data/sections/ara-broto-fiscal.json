@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Ara",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Parking Cascada Sorrosal",
   "takeOut": "Puente de Fiscal",
   "start": [

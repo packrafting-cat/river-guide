@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire / Lozère (límite)",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Saint-Étienne-du-Vigan",
   "takeOut": "Pont de Jonchères",
   "start": [

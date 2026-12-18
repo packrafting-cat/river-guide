@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Dunachale",
-  "basin": "Ahansal",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Gîte D'étape La Cathédrale",
   "takeOut": "Puente de Tilouguite",
   "start": [

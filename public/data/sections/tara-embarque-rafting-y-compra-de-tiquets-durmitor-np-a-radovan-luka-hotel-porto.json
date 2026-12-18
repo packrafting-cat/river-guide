@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Parque Nacional Durmitor",
   "area": "Tara Canyon",
-  "basin": "Tara",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Start point for Rafting",
   "takeOut": "Hotel Porto Tara",
   "start": [

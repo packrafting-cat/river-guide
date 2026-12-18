@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Pirineos Orientales",
   "basin": "Tech",
+  "basinChain": null,
   "putIn": "Passerelle.de.Can.Day",
   "takeOut": "Cerca intermarche Ceret",
   "start": [

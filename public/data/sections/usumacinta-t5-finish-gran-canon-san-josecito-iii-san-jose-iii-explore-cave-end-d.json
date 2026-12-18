@@ -5,7 +5,8 @@
   "country": "México",
   "region": "Chiapas",
   "area": "Grand Canyon Maya",
-  "basin": "Usumacinta",
+  "basin": "Grijalva-Usumacinta",
+  "basinChain": null,
   "putIn": "Francisco I. Madero Ríos",
   "takeOut": "Puente Boca del Cerro Tenosique",
   "start": [

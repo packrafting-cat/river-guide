@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Asturias",
   "area": "Ribadesella",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Sella › Piloña",
   "putIn": "Puente Peatonal sobre el rio Piloña",
   "takeOut": "Ribadesella",
   "start": [

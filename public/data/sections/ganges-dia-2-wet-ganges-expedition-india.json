@@ -6,6 +6,7 @@
   "region": "Uttarakhand",
   "area": "Kaudilaya",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Campamento noche 1 delante confluencia río Nayar",
   "takeOut": "Campamento noche 2 cerca Kaudilaya",
   "start": [

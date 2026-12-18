@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Duncachale",
-  "basin": "Dunachale",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Puente de Tilouguite",
   "takeOut": "Pont traditionnel sur oued ahensal",
   "start": [

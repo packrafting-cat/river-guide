@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Murillo de Gállego",
   "basin": "Ebro",
+  "basinChain": null,
   "putIn": "Parking Entrada Chorros presa Río Gállego",
   "takeOut": "Playa Murillo de Gállego",
   "start": [

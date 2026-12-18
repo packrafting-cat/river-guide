@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Costa Brava",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Norte › Riera De Sant Pol",
   "putIn": "Playa de Sant Pol",
   "takeOut": "Playa de Sant Pol",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "L'Ampolla",
-  "basin": null,
+  "basin": "Ebro",
+  "basinChain": "Intercuenca Mediterraneo Norte",
   "putIn": "Lo Goleró",
   "takeOut": "Far del fangar",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Castellón de la Plana",
   "area": "Onda",
-  "basin": "Ebro",
+  "basin": "Júcar",
+  "basinChain": "Sonella O Rio Seco › Barranc De Ratils › Barranc Del Salvador › Barranco De Beniparrel",
   "putIn": "Piscina Onda",
   "takeOut": "Piscina Onda",
   "start": [

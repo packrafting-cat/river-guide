@@ -5,7 +5,8 @@
   "country": "Bosnia y Herzegovina",
   "region": "Parque nacional río Una",
   "area": "Štrbaćki buk",
-  "basin": "Una",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una",
   "putIn": "Pie de la cascada Štrbaćki buk",
   "takeOut": "Playas de Lohovo",
   "start": [

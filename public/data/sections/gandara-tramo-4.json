@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cantabria",
   "area": "Casatablas",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Ason › Gandara",
   "putIn": "Embarque Tramo 4",
   "takeOut": "Desembarque Tramo 4",
   "start": [

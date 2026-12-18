@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Berat",
   "area": "Çorovodë",
-  "basin": "Osum",
+  "basin": "Seman",
+  "basinChain": "Seman › Osum",
   "putIn": "Rafting_star_point",
   "takeOut": "Puente antes de Corovode",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Broto",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Broto, Confluencia con el Sorrosal",
   "takeOut": "Puente Fiscal",
   "start": [

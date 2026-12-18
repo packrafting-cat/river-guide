@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Luchio",
   "basin": "Serchio",
+  "basinChain": "Serchio › Lima",
   "putIn": "Centrale di Lucchio",
   "takeOut": "Ponte Maggio",
   "start": [

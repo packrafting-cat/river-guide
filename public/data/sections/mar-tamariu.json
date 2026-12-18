@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Tamariu",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Norte › Riera De Mas Batllia",
   "putIn": "Tamariu",
   "takeOut": "Tamariu",
   "start": [

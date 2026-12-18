@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Valsesia",
-  "basin": "Sesia",
+  "basin": "Po",
+  "basinChain": "Po › Sesia › Sermenza › Egua",
   "putIn": "Puente aguas arriba de Ferrate",
   "takeOut": "Puente del tobogán final",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Zaragoza",
   "area": "Murillo de Gállego",
   "basin": "Ebro",
+  "basinChain": "Ebro › Gallego",
   "putIn": null,
   "takeOut": null,
   "start": [

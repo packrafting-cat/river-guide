@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Var Department",
   "area": "Gorges Verdon",
-  "basin": "Verdon",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Verdon",
   "putIn": "Point Sublime - Couloir Samson",
   "takeOut": "Passerelle de l’Estellier",
   "start": [

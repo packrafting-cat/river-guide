@@ -6,6 +6,7 @@
   "region": "Montes Calros",
   "area": "Aldea del Ebro",
   "basin": "Ebro",
+  "basinChain": "Ebro › Arroyo Morgado",
   "putIn": "Embarque",
   "takeOut": "Desembarque",
   "start": [

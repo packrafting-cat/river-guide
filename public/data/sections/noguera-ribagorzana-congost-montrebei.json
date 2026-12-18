@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Congost de Montrebei",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Ribagorçana › Torrent De La Font",
   "putIn": "Punto de salida después del chorro",
   "takeOut": "Pasarela Congost",
   "start": [

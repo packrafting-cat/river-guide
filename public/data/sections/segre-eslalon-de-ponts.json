@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Ponts",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Parc de la Roca del Call",
   "takeOut": "Parc de la Roca del Call",
   "start": [

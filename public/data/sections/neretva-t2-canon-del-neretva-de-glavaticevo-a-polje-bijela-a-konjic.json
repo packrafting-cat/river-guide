@@ -6,6 +6,7 @@
   "region": "Herzegovina",
   "area": "Konjic",
   "basin": "Neretva",
+  "basinChain": null,
   "putIn": "Embarque raftings",
   "takeOut": "Plaža Luke",
   "start": [

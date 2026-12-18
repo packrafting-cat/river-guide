@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Avignon",
   "area": "Fontaine de Vaucluse",
-  "basin": "Sorgue",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Sorgue",
   "putIn": "Fontaine de Vaucluse",
   "takeOut": "Isle sur la Sorgue",
   "start": [

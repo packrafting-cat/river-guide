@@ -6,6 +6,7 @@
   "region": "Córdoba",
   "area": "Sierra Morena",
   "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir › Guadiato",
   "putIn": "Puente de los Arenales",
   "takeOut": "Puente de los Boquerones",
   "start": [

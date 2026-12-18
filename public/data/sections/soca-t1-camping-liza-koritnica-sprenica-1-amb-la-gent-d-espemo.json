@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Triglav",
   "area": "Soča",
-  "basin": "Soča",
+  "basin": "Soča (Isonzo)",
+  "basinChain": null,
   "putIn": "Camping Liza",
   "takeOut": "Parking Sprenica 1",
   "start": [

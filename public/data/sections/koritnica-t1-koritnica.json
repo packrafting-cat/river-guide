@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Triglav",
   "area": "Soča",
-  "basin": "Soča",
+  "basin": "Soča (Isonzo)",
+  "basinChain": "Soča › Koritnica",
   "putIn": "Parking Koritnica",
   "takeOut": "Camping Liza",
   "start": [

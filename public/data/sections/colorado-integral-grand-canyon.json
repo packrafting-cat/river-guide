@@ -6,6 +6,7 @@
   "region": null,
   "area": null,
   "basin": "Colorado",
+  "basinChain": null,
   "putIn": "Lee's Ferry",
   "takeOut": "Diamond Creek",
   "start": [

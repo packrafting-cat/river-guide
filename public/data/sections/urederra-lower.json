@@ -6,6 +6,7 @@
   "region": "Navarra",
   "area": "Artavia",
   "basin": "Ebro",
+  "basinChain": "Ebro › Ega › Urederra",
   "putIn": "Puente a Eulz",
   "takeOut": "Pasarela de curtidores",
   "start": [

@@ -6,6 +6,7 @@
   "region": "León",
   "area": "Cabrera",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cabrera",
   "putIn": "Parking inicio Cabrera",
   "takeOut": "Salida río Cabrera",
   "start": [

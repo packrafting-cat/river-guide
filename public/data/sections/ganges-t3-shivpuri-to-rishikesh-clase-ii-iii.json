@@ -6,6 +6,7 @@
   "region": "Nueva Delhi",
   "area": "Rishikesh",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Neem Beach Rishikesh",
   "takeOut": "Sachcha Dham beach",
   "start": [

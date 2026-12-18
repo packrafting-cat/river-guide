@@ -6,6 +6,7 @@
   "region": "La Rioja",
   "area": "Las Cuevas",
   "basin": "Ebro",
+  "basinChain": "Ebro › Najerilla",
   "putIn": "Restaurante Venta del Goyo",
   "takeOut": "Puente de Hiedra",
   "start": [

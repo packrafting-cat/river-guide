@@ -6,6 +6,7 @@
   "region": "Andalucía",
   "area": "Sierra de Cazorla",
   "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir",
   "putIn": "Parking Charco del aceite",
   "takeOut": "Campo de Olivos",
   "start": [

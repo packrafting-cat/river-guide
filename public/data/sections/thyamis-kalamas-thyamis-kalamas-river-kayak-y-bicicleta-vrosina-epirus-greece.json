@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": "Kalamas",
-  "basin": "Thyamis/Kalamas",
+  "basin": "Thyamis (Kalamas)",
+  "basinChain": null,
   "putIn": "Parking inicio en Vrosina",
   "takeOut": "Puente final",
   "start": [

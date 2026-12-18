@@ -6,6 +6,7 @@
   "region": "Tarragona",
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Embarcador Tortosa",
   "takeOut": "Embarcadero d'Amposta",
   "start": [

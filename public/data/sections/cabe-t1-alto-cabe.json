@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "Lugo, Terra de Lemos",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cabe",
   "putIn": "Puente N-120 en Canaval",
   "takeOut": "Playa orilla izquierda puente Areas",
   "start": [

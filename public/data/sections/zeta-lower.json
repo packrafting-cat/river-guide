@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": null,
   "area": null,
-  "basin": "Morača",
+  "basin": "Bojana (Drin-Buna)",
+  "basinChain": "Bojana › Lago Skadar › Morača › Zeta",
   "putIn": "Spuž beach",
   "takeOut": "Confluencia con el Moraca",
   "start": [

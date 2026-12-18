@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": "Palioseli",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": null,
   "putIn": "Puente de Palioseli",
   "takeOut": "Puente de Konitsa",
   "start": [

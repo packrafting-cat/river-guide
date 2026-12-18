@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Alpes",
   "area": "Durance Valley",
-  "basin": "Durance",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "EVP Rafting Ubaye Barcelonnette",
   "takeOut": "Antes de los dos puentes de entrada al cañón",
   "start": [

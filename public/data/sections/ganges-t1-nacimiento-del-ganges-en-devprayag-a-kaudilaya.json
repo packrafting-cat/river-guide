@@ -6,6 +6,7 @@
   "region": "Nueva Delhi",
   "area": "Devprayag",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Suspension Bridge Devprayag",
   "takeOut": "Kaudilaya",
   "start": [

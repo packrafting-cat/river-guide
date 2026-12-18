@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Pirineos Orientales",
   "basin": "Tech",
+  "basinChain": null,
   "putIn": "Pont de la Petite Provence",
   "takeOut": "Passerelle.de.Can.Day",
   "start": [

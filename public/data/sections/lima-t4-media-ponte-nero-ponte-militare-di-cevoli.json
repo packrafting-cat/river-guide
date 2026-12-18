@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Casoli",
   "basin": "Serchio",
+  "basinChain": "Serchio › Lima",
   "putIn": "Ponte Nero",
   "takeOut": "Ponte militare di Cevoli",
   "start": [

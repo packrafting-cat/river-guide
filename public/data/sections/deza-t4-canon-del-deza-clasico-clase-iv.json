@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Santiago de Compostela",
-  "basin": "Galicia Costa",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla › Deza › De Orza",
   "putIn": "Area Recreativa do río Arnego",
   "takeOut": "Hidroeléctrica Merza",
   "start": [

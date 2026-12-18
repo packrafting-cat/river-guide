@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Embalse de Cañelles",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Embarcador de Corça",
   "takeOut": "Pareds abans finestres",
   "start": [

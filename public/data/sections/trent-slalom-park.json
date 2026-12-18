@@ -5,7 +5,8 @@
   "country": "Reino Unido",
   "region": "Nottingham",
   "area": "Holme Pierrepont",
-  "basin": "Trent",
+  "basin": "Humber",
+  "basinChain": "Humber › Trent",
   "putIn": "Holme Pierrepont Canoe Club",
   "takeOut": "Holme Pierrepont Canoe Club",
   "start": [

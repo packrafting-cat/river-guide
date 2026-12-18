@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Escala - Estartit",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": null,
   "putIn": "Cala Montgo",
   "takeOut": "Illes Medes",
   "start": [

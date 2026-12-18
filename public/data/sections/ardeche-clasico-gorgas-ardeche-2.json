@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Ardeche",
   "area": "Gorgas Ardeche",
-  "basin": "Ardèche",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Ardèche",
   "putIn": "Embarcadere Public Vallon",
   "takeOut": "Playa de Sauze",
   "start": [

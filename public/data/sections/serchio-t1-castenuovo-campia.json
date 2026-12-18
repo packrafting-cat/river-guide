@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Castenuovo",
   "basin": "Serchio",
+  "basinChain": null,
   "putIn": "Embarque",
   "takeOut": "Fiume Serchio River Bridge",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cantabria",
   "area": "Veguilla",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Ason › Gandara",
   "putIn": "Embarque Gándara tramo 3",
   "takeOut": "Desembarque Tramo 3",
   "start": [

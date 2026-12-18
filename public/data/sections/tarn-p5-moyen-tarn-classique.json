@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitanie",
   "area": "Lozère",
-  "basin": "Tarn",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn",
   "putIn": "La Vernède — embarcadero CK (templo)",
   "takeOut": "Cocurès — La Pontèse, margen derecha junto al puente",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Lugo",
-  "basin": "Galicia Costa",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla › Arnego",
   "putIn": "Area Recreativa do río Arnego",
   "takeOut": "Area Recreativa do río Arnego",
   "start": [

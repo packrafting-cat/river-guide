@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Hecho",
   "basin": "Ebro",
+  "basinChain": "Ebro › Aragon › Aragon Subordan › Barranco De Lenito",
   "putIn": "Puente de Santa Ana hacia el refugio de Gabarito",
   "takeOut": "Puente de la Reina",
   "start": [

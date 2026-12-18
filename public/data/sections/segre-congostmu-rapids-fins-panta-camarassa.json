@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Camarasa",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Barranc Del Prat",
   "putIn": "Playa Alòs de Balaguer",
   "takeOut": "Platja de Camarasa",
   "start": [

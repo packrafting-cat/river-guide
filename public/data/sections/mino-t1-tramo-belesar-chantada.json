@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "Chantada",
   "basin": "Miño-Sil",
+  "basinChain": "Miño",
   "putIn": "Presa de Belesar",
   "takeOut": "Puente de San Fiz",
   "start": [

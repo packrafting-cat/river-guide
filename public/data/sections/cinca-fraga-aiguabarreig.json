@@ -6,6 +6,7 @@
   "region": "La Franja",
   "area": "Fraga",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Parque del Rio Cinca - Fraga",
   "takeOut": "Aiguabarreig Segre-Cinca",
   "start": [

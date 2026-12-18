@@ -6,6 +6,7 @@
   "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Utsera",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Nainruli.Puente sobre el Rioni carretera SH16",
   "takeOut": "Puente Nigavzebi",
   "start": [

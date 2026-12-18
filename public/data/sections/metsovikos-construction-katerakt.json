@@ -6,6 +6,7 @@
   "region": "Epirus",
   "area": "Metsovo",
   "basin": "Arachthos",
+  "basinChain": "Arachthos › Metsovitikos",
   "putIn": "Puente Egnatia",
   "takeOut": "Puente a Sioutsos",
   "start": [

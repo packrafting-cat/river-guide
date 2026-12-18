@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Alpes Franceses",
   "area": "Val Isere",
-  "basin": "Isère",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère",
   "putIn": "Bourg de Sant Maurice Parque",
   "takeOut": "Aime",
   "start": [

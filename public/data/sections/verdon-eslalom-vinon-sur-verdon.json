@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Departamento de Var",
   "area": "Vinon de Verdon",
-  "basin": "Verdon",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Verdon",
   "putIn": "Pont Du Verdon a Vinon Sur Verdon",
   "takeOut": "Pont Du Verdon a Vinon Sur Verdon",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Roda Isábena",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Puente de Serraduy",
   "takeOut": "Puente doble desvio a Guel",
   "start": [

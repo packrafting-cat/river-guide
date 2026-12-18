@@ -6,6 +6,7 @@
   "region": "Uttarakhand",
   "area": "Devprayag",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Rampur",
   "takeOut": "Campamento noche 1 delante confluencia río Nayar",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Cuenca Ebro (CHE)",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Parc de la Roca del Call",
   "takeOut": "Parc de la Roca del Call",
   "start": [

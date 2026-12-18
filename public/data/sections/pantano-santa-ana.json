@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Embalse Santa Ana",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Ribagorçana",
   "putIn": "Embarque",
   "takeOut": "Trago de Noguera Pueblo abandonado",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Capella",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Puente doble desvio a Guel",
   "takeOut": "Puente Ermita de la Transfiguración o de San Salvador de Miralpeix",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Castilla y León",
   "area": "Burgohondo",
   "basin": "Tajo",
+  "basinChain": "Tajo",
   "putIn": "Puente Arco",
   "takeOut": "Puente Nueva",
   "start": [

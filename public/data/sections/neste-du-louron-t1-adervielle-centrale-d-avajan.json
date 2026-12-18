@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": null,
   "area": "Avajan",
-  "basin": "Neste",
+  "basin": "Garona",
+  "basinChain": "Garona › Neste",
   "putIn": "Embarque",
   "takeOut": "Desembarque",
   "start": [

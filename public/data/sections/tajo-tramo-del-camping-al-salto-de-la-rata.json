@@ -6,6 +6,7 @@
   "region": "Castilla-La Mancha",
   "area": "Peralejos de las Truchas",
   "basin": "Tajo",
+  "basinChain": "Tajo",
   "putIn": "Camping la serradora",
   "takeOut": "Salida",
   "start": [

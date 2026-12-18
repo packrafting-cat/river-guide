@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Melloul-Dunachale",
-  "basin": "Melloul-Dunachale",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal › Melloul",
   "putIn": "Puente de Hierro Melloul",
   "takeOut": "Puente de Tilouguite",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Pont d’Alleyras – margen derecha (guía)",
   "takeOut": "Monistrol – base aguas bravas, derecha antes puente (guía)",
   "start": [

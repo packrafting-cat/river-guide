@@ -6,6 +6,7 @@
   "region": "Lleida",
   "area": "Camarasa",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Central hidroeléctrica de Alós",
   "takeOut": "Central hidroeléctrica de Alós",
   "start": [

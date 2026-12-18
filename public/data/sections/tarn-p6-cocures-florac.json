@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitanie",
   "area": "Lozère",
-  "basin": "Tarn",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn",
   "putIn": "Cocurès — La Pontèse, margen derecha junto al puente",
   "takeOut": "Florac — Pont du Tarn, acceso CK",
   "start": [

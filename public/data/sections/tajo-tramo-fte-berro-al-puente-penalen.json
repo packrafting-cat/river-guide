@@ -6,6 +6,7 @@
   "region": "Castilla-La Mancha",
   "area": null,
   "basin": "Tajo",
+  "basinChain": "Tajo",
   "putIn": "Campamento de fuente del Berro",
   "takeOut": "Puente de Peñalén",
   "start": [

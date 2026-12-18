@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Isola",
   "basin": "Serchio",
+  "basinChain": "Serchio › Lima",
   "putIn": "Diga di Giardinetto",
   "takeOut": "Ponte Nero",
   "start": [

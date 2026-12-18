@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Prades – playa izquierda antes puente D48 (guía)",
   "takeOut": "Langeac",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Puy-de-Dôme",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Vieux pont de Dallet – referencia; acceso pendiente",
   "takeOut": "Pont de Joze – referencia; salida pendiente",
   "start": [

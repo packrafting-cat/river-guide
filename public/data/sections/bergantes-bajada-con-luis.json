@@ -6,6 +6,7 @@
   "region": "Valencia",
   "area": "Castelló",
   "basin": "Ebro",
+  "basinChain": "Ebro › Guadalope › Bergantes › Calders",
   "putIn": "Pont del Forcall",
   "takeOut": "Frontera Castelló - Teruel",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Hautes-Alpes",
   "area": "Saint Bonnet",
-  "basin": "Drac",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère › Drac",
   "putIn": "Camping les Rives du Drac",
   "takeOut": "Salida en puente",
   "start": [

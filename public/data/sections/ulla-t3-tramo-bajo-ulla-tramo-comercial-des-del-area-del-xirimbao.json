@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Padrón",
-  "basin": "Galicia Costa",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla",
   "putIn": "Xirimbao",
   "takeOut": "Convento y Fuente de San Antonio de Herbón",
   "start": [

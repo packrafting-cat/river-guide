@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Valsesia",
-  "basin": "Sesia",
+  "basin": "Po",
+  "basinChain": "Po › Sesia › Sorba",
   "putIn": "Pueblo de Rassa",
   "takeOut": "ültimo tobogán al final del pueblo",
   "start": [

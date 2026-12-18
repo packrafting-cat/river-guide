@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Hautes-Alpes",
   "area": "Gap",
-  "basin": "Drac",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère › Drac",
   "putIn": "Camping Les Rives du Drac",
   "takeOut": "Puente de Salida",
   "start": [

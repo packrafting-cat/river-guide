@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Var Department",
   "area": "Gorges Verdon",
-  "basin": "Verdon",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Verdon",
   "putIn": "Pont de Carejuan",
   "takeOut": "Point Sublime - Couloir Samson",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": null,
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Puente después de la gorga de las Salinas",
   "takeOut": "Puente de la Fortunada",
   "start": [

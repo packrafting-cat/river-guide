@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Girona",
   "area": "Cellera del Ter",
-  "basin": "Cuencas internas de Cataluña",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter",
   "putIn": "Embarque base presa Susqueda",
   "takeOut": "Inicio de la presa del Pasteral",
   "start": [

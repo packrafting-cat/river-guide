@@ -5,7 +5,8 @@
   "country": "Egipto",
   "region": "Siwa",
   "area": "Lago de Siwa",
-  "basin": "Lago",
+  "basin": "Lago (Siwa)",
+  "basinChain": null,
   "putIn": "Mbiama Hostel",
   "takeOut": "Mbiama Hostel",
   "start": [

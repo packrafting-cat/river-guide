@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "La Seu d’Urgell",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Isovol",
   "takeOut": null,
   "start": [

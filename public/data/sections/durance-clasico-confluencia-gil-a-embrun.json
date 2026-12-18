@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Hautes-Alpes",
   "area": "Embrun",
-  "basin": "Durance",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance",
   "putIn": "Confluencia Durance y río Guil",
   "takeOut": "Embrun - Pont de la Route de Saint-André",
   "start": [

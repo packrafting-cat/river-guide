@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Barcelonnette",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye › Bachelard",
   "putIn": "Le Grand Pont",
   "takeOut": "Pont Rouge",
   "start": [

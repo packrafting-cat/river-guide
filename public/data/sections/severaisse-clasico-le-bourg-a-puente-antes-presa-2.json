@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Hautes-Alpes",
   "area": "Lac du Sautet",
-  "basin": "Séveraisse",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Isère › Drac › Séveraisse",
   "putIn": "Playa de piedra salida en puente Le Bourg",
   "takeOut": "Salida Severaisse",
   "start": [

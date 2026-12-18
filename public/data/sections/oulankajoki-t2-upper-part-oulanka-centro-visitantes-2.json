@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Oulankajoki",
-  "basin": "Oulankajoki",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": "Koutajoki › Oulankajoki",
   "putIn": "Parking inicio pueblo Oulanka",
   "takeOut": "Oulanka Visitor Center",
   "start": [

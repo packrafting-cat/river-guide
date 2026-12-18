@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Panta de Sant Ponç",
-  "basin": "Llobregat",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Llobregat › Cardener › Rasa De Font Salada",
   "putIn": "Camping la Ribera",
   "takeOut": "Presa",
   "start": [

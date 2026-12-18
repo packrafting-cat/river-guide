@@ -6,6 +6,7 @@
   "region": "Escocia",
   "area": "Killin",
   "basin": "Tay",
+  "basinChain": "Tay › Loch Tay › Dochart",
   "putIn": "Embarque",
   "takeOut": "Desembarque Dochart Viaduct",
   "start": [

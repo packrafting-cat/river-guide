@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Tarn",
   "area": "Tarn",
-  "basin": "Tarn",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn",
   "putIn": "Embarque en las Vignes",
   "takeOut": "Canoe le Rozier",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Epirus",
   "area": "Vikos",
-  "basin": "Voidomatis",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": "Vjosa › Voidomatis",
   "putIn": "Vikos gorge hiking trail",
   "takeOut": "Camping Via Natura",
   "start": [

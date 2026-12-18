@@ -6,6 +6,7 @@
   "region": "Castellón",
   "area": "Pantano de Arenoso",
   "basin": "Júcar",
+  "basinChain": "Mijares",
   "putIn": "Poza de la Palomas",
   "takeOut": "Salida Embalse de Arenoso",
   "start": [

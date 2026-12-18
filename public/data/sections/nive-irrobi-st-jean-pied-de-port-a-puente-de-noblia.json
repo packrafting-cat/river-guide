@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Pais Vasco Frances",
   "area": "Nive",
-  "basin": "Nive/Irrobi",
+  "basin": "Adour",
+  "basinChain": "Adour › Nive",
   "putIn": "Saint-Jean-Pied-De-Port",
   "takeOut": "Packrafting Rio Nive (Errobi) - Ascarat - Paso de Roland - Campo Slalom",
   "start": [

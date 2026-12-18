@@ -6,6 +6,7 @@
   "region": "Split",
   "area": "Omiš",
   "basin": "Cetina",
+  "basinChain": null,
   "putIn": "Puente Čikotina Lađa",
   "takeOut": "Caffe bar RESTAURANT \"Zlatna dolina\"",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Vall Aran",
-  "basin": "Garona",
+  "basin": "Ebro",
+  "basinChain": "Garona",
   "putIn": "Pont des Bordes",
   "takeOut": "Parking Rotonda de Bossost",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Berga",
-  "basin": "Cuencas internas de Cataluña",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Llobregat › De Saldes",
   "putIn": "Central Guardiola de Berguedà - Hidrodata",
   "takeOut": "Pont BV-4022. Pantà de la Baells",
   "start": [

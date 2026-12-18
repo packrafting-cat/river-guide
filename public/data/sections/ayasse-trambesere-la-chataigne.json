@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Valsesia",
-  "basin": "Ayasse",
+  "basin": "Po",
+  "basinChain": "Po › Dora Baltea › Ayasse",
   "putIn": null,
   "takeOut": null,
   "start": [

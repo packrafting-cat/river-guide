@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Valsesia",
-  "basin": "Sesia",
+  "basin": "Po",
+  "basinChain": "Po › Sesia",
   "putIn": "Embarque empresas rafting tramo clásico Sesia",
   "takeOut": "Presa de Varallo",
   "start": [

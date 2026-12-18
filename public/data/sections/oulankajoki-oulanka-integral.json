@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Kuusamo",
-  "basin": "Oulanka",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": "Koutajoki › Oulankajoki",
   "putIn": "Karkunhierros start trail",
   "takeOut": "Karkunhierros start trail",
   "start": [

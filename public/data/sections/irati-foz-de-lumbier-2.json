@@ -6,6 +6,7 @@
   "region": "Navarra",
   "area": "Lumbier",
   "basin": "Ebro",
+  "basinChain": "Ebro › Aragon › Irati › Salazar",
   "putIn": "Area de descanso Puente Lumbier",
   "takeOut": "Liedena",
   "start": [

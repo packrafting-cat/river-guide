@@ -5,7 +5,8 @@
   "country": "Reino Unido",
   "region": "Gales",
   "area": "Bala",
-  "basin": "Tryweryn",
+  "basin": "Dee",
+  "basinChain": "Dee › Tryweryn",
   "putIn": "National Whitewater Center",
   "takeOut": "Lower Tryweryn Get Off Car Park",
   "start": [

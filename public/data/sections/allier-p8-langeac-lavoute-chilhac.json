@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Langeac – base de canoa (RES; comprobar acceso)",
   "takeOut": "Lavoûte-Chilhac – base de canoa (RES)",
   "start": [

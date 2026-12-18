@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Janovas",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Ara",
   "putIn": "Puente de Ligüerre de Ara",
   "takeOut": "La Gorga de Boltaña Pozas",
   "start": [

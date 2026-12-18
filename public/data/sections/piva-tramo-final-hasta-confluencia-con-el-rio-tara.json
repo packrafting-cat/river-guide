@@ -6,6 +6,7 @@
   "region": "Parque Nacional Durmitor",
   "area": "Scepan Polje",
   "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Piva",
   "putIn": "Embarque",
   "takeOut": "Confluencia con el Tara",
   "start": [

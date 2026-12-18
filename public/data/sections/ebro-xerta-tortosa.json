@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Tortosa",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Embarcador de Xerta",
   "takeOut": "Moixonet Feixista",
   "start": [

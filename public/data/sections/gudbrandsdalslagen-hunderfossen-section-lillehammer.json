@@ -5,7 +5,8 @@
   "country": "Noruega",
   "region": "Cerca parque atracciones",
   "area": "Lillehammer",
-  "basin": "Gudbrandsdalslågen",
+  "basin": "Glomma",
+  "basinChain": "Glomma › Gudbrandsdalslågen",
   "putIn": "Punto embarque tras cruzar des del parking por una via de tren con paso de viandantes",
   "takeOut": "Punto de salida después puente",
   "start": [

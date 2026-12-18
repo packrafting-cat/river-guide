@@ -6,6 +6,7 @@
   "region": "Bukistsikhe / Chokhatauri",
   "area": "Guria",
   "basin": "Supsa",
+  "basinChain": null,
   "putIn": "Embarque",
   "takeOut": "Desembarque zona de baño y puente",
   "start": [

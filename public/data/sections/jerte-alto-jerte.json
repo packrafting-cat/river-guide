@@ -6,6 +6,7 @@
   "region": "Extremadura",
   "area": "Valle del Jerte",
   "basin": "Tajo",
+  "basinChain": "Tajo › Alagon › Jerte",
   "putIn": "Piscina Natural La Pesquerona",
   "takeOut": "Iglesia Santisimo Cristo del Valle",
   "start": [

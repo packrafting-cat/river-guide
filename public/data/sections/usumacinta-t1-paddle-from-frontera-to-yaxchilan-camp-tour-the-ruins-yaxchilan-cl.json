@@ -5,7 +5,8 @@
   "country": "México",
   "region": "Chiapas",
   "area": "Frontera y Yaxchilán",
-  "basin": "Usumacinta",
+  "basin": "Grijalva-Usumacinta",
+  "basinChain": null,
   "putIn": "Embarcadero Corazal - La Técnica",
   "takeOut": "Zona Arqueológica de Yaxchilán",
   "start": [

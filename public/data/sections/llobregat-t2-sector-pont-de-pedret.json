@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Berga",
-  "basin": "Cuencas internas de Cataluña",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Llobregat",
   "putIn": "Embarque",
   "takeOut": "Desembarque",
   "start": [

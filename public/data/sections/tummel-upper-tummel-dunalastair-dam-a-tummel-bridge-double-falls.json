@@ -5,7 +5,8 @@
   "country": "Reino Unido",
   "region": "Escocia",
   "area": "Tummel Bridge / Perthshire",
-  "basin": "Tummel",
+  "basin": "Tay",
+  "basinChain": "Tay › Tummel",
   "putIn": "Dunalastair Dam — aguas abajo de la presa",
   "takeOut": "Tummel Bridge",
   "start": [

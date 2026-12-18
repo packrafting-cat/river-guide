@@ -6,6 +6,7 @@
   "region": "León",
   "area": "Trespaderne",
   "basin": "Ebro",
+  "basinChain": "Ebro › Nela",
   "putIn": "Puente de Mijangos",
   "takeOut": "Afluencia río Nela al Ebro",
   "start": [

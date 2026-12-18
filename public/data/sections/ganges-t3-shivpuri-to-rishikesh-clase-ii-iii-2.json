@@ -6,6 +6,7 @@
   "region": "Uttarakhand",
   "area": "Rishikesh",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Goa Beach Shivpuri Uttarakhand",
   "takeOut": "Nim Beach",
   "start": [

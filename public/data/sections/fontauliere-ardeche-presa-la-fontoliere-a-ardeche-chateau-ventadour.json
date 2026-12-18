@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Afluente Ardecheº",
   "area": "Fontosliere",
-  "basin": "Fontoseliere-Ardeche Fontaulière",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Ardèche › Fontaulière",
   "putIn": "Salida después de la Presa",
   "takeOut": "Pont de Labeaume sur l'Ardèche",
   "start": [

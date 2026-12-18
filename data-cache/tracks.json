@@ -488,6 +488,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:54:01.250Z"
  },
+ "bijela-bijela": {
+  "key": "39a75334970d",
+  "status": "ok",
+  "km": 8.86,
+  "matched": true,
+  "at": "2026-12-18T12:46:20.993Z"
+ },
  "bregava-de-do-a-stolac": {
   "key": "5548f4cfdf39",
   "status": "ok",
@@ -495,6 +502,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:51:50.931Z"
+ },
+ "bukovica-lower": {
+  "key": "0e6bfcbdd5f8",
+  "status": "ok",
+  "km": 7.96,
+  "matched": false,
+  "at": "2026-12-18T12:45:38.185Z"
  },
  "bukovica-upper": {
   "key": "9abdce846c44",
@@ -1194,6 +1208,27 @@
   "matched": true,
   "at": "2026-12-18T08:10:29.368Z"
  },
+ "durance-slalom-st-clement": {
+  "key": "87dc7bfa6636",
+  "status": "ok",
+  "km": 0.38,
+  "matched": true,
+  "at": "2026-12-18T12:43:01.756Z"
+ },
+ "durance-t10-pont-de-rochebrune-tallard": {
+  "key": "9f5ad1abc627",
+  "status": "ok",
+  "km": 13.81,
+  "matched": true,
+  "at": "2026-12-18T12:43:43.561Z"
+ },
+ "durance-t11-la-saulce-monetier-allemont": {
+  "key": "caf0038ba981",
+  "status": "ok",
+  "km": 7.78,
+  "matched": true,
+  "at": "2026-12-18T12:44:09.947Z"
+ },
  "durance-t12-monetier-allemont-sisteron": {
   "key": "698548714562",
   "status": "ok",
@@ -1789,6 +1824,20 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:31.396Z"
+ },
+ "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre": {
+  "key": "f14d0b4932df",
+  "status": "ok",
+  "km": 3.95,
+  "matched": true,
+  "at": "2026-12-18T12:51:20.621Z"
+ },
+ "guil-t7-vallee-des-masques-guillestre-saint-clement": {
+  "key": "ef3987de1e98",
+  "status": "ok",
+  "km": 7.01,
+  "matched": false,
+  "at": "2026-12-18T12:52:08.635Z"
  },
  "gyronde-durance-ruta-completa-porteando-el-infranqueable": {
   "key": "c72cace8e4c2",
@@ -3064,8 +3113,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-18T08:35:31.451Z"
+  "tries": 2,
+  "at": "2026-12-18T12:44:54.489Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",

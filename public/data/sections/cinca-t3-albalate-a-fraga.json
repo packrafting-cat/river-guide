@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Bajo Cinca",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Puente Albalate A-1235",
   "takeOut": "Parque del río Cinca",
   "start": [

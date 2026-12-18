@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Oulankajoki",
-  "basin": "Kitkajoki",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": "Koutajoki › Kitkajoki",
   "putIn": "Käylänkoski Rapids",
   "takeOut": "Basecamp Oulanka",
   "start": [

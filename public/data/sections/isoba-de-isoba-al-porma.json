@@ -6,6 +6,7 @@
   "region": "Norte",
   "area": "León",
   "basin": "Duero",
+  "basinChain": "Duero › Esla › Porma › Arroyo De Pinzon",
   "putIn": "Isoba",
   "takeOut": "Desembarque",
   "start": [

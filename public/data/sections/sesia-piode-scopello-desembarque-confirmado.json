@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Valsesia",
   "area": null,
-  "basin": "Sesia",
+  "basin": "Po",
+  "basinChain": "Po › Sesia",
   "putIn": "Justo debajo del salto de Piode",
   "takeOut": "Desembarque confirmado 45.792487, 8.117066",
   "start": [

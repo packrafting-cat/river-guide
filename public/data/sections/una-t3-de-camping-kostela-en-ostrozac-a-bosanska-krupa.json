@@ -5,7 +5,8 @@
   "country": "Bosnia y Herzegovina",
   "region": "Parque nacional río Una",
   "area": "Bosanska Krupa",
-  "basin": "Una",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una",
   "putIn": "Odmaraliste ,,Plandiste\"",
   "takeOut": "Drenova Glavica",
   "start": [

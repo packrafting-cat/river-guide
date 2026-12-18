@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Sud de Albania",
   "area": "Çarçovë",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": null,
   "putIn": "Campamento Park4Night",
   "takeOut": "Campamento T1",
   "start": [

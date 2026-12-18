@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Costa Daurada",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Norte",
   "putIn": "Platja de l'Arenal Hospitalet",
   "takeOut": "Playa del Baconé",
   "start": [

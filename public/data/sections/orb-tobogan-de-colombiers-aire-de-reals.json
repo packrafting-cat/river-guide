@@ -6,6 +6,7 @@
   "region": "Sud de Francia",
   "area": "Orb",
   "basin": "Orb",
+  "basinChain": null,
   "putIn": "Barrage de Colombiers",
   "takeOut": "Réals",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Coruña/Lugo",
-  "basin": "Cantábrico",
+  "basin": "Galicia-Costa",
+  "basinChain": "Sor",
   "putIn": "Ponte de pedra sobre o rio Sor",
   "takeOut": "Refugio de Ullo",
   "start": [

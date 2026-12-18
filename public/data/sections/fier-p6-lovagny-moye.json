@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Annecy",
   "basin": "Ródano",
+  "basinChain": "Ródano › Fier",
   "putIn": "Salida de las Gorgues du Fier",
   "takeOut": "Desembarque",
   "start": [

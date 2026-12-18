@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Tossa de Mar",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Norte",
   "putIn": "Tossa de Mar",
   "takeOut": "Tossa de Mar",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Girona",
   "area": "Susqueda",
-  "basin": "Ter",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter › Sot Del Clascar",
   "putIn": "Puente pie del pantano",
   "takeOut": "Desembarque",
   "start": [

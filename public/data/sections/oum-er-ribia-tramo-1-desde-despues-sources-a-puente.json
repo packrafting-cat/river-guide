@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Beni Mellal",
-  "basin": "Oum Er Ribia",
+  "basin": "Oum Er-Rbia",
+  "basinChain": null,
   "putIn": "Parking Confluencia rios",
   "takeOut": "Puente con pista de salida a la carretera",
   "start": [

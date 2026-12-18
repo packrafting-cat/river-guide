@@ -6,6 +6,7 @@
   "region": "Ecrins. Alps Franceses",
   "area": "Rochebrune",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance",
   "putIn": null,
   "takeOut": null,
   "start": [
@@ -81,10 +82,18 @@
     "trailCode": "https://thetrailcode.com/rios/durance/del-puente-de-rochebrune-a-tallard"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.81,
+    "matched": true
+  },
   "page": "/rios/durance/t10-pont-de-rochebrune-tallard/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

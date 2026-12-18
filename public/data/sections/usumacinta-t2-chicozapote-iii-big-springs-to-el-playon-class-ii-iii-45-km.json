@@ -5,7 +5,8 @@
   "country": "México",
   "region": "Chiapas",
   "area": "Usumacinta",
-  "basin": "Usumacinta",
+  "basin": "Grijalva-Usumacinta",
+  "basinChain": null,
   "putIn": "Zona Arqueológica de Yaxchilán",
   "takeOut": "Desempeño",
   "start": [

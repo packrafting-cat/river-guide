@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Ahansal",
-  "basin": "Ahansal Integral",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Zaouiat Ahansal",
   "takeOut": "Pont traditionnel sur oued ahensal",
   "start": [

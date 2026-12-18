@@ -6,6 +6,7 @@
   "region": "Coconino County, Arizona",
   "area": "Granite Gorge",
   "basin": "Colorado",
+  "basinChain": null,
   "putIn": "Boucher Camp",
   "takeOut": "Bass Camp",
   "start": [

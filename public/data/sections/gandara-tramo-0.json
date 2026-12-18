@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cantabria",
   "area": "La Gandara",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Ason › Gandara",
   "putIn": "Puente de la Gandara",
   "takeOut": "Las Fuentes del Gándara",
   "start": [

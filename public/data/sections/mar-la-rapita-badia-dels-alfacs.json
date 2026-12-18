@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Sant Carles de la Rápita",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Medio",
   "putIn": "Montsià Mar",
   "takeOut": "Far de la Punta Corballera",
   "start": [

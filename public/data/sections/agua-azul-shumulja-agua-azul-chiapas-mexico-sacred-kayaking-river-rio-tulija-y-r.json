@@ -5,7 +5,8 @@
   "country": "México",
   "region": "Chiapas",
   "area": "Arroyo Agua Azul",
-  "basin": "Usumacinta",
+  "basin": "Grijalva-Usumacinta",
+  "basinChain": "Usumacinta › Tulijá › Shumulja",
   "putIn": "Cascadas de Agua Azul",
   "takeOut": "Desembarque",
   "start": [

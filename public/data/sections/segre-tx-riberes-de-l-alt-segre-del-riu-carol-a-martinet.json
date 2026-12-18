@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Alp",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre",
   "putIn": "Puente de Soler",
   "takeOut": "Pasarela Martinet",
   "start": [

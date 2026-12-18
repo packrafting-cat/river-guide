@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Hälsingland",
   "area": "Sveg",
-  "basin": "Voxnan",
+  "basin": "Ljusnan",
+  "basinChain": "Ljusnan › Voxnan",
   "putIn": "Embarque T1",
   "takeOut": "Embarque T2",
   "start": [

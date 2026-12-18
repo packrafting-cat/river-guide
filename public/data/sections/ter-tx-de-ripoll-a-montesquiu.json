@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Ripoll",
-  "basin": "Ter",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Ter",
   "putIn": null,
   "takeOut": null,
   "start": [

@@ -6,6 +6,7 @@
   "region": "Gales",
   "area": "Glyndyfrdwy",
   "basin": "Dee",
+  "basinChain": null,
   "putIn": "Puente A5 Corwen",
   "takeOut": "Horseshoe Falls Parking",
   "start": [

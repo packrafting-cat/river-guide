@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "Sil",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil",
   "putIn": "Piscinas fluviales",
   "takeOut": "Parking paseo fluvial el Barco de Valdeorras",
   "start": [

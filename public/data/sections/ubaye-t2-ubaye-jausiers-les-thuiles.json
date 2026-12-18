@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Jausiers-Barcelonette",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "Embarque T2 en Jausiers",
   "takeOut": "Puente las Thullies",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Asturias",
   "area": "Picos de Europa",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Deva › Cares",
   "putIn": null,
   "takeOut": null,
   "start": [

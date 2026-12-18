@@ -6,6 +6,7 @@
   "region": "Savnik",
   "area": "Komarnica",
   "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Piva",
   "putIn": null,
   "takeOut": null,
   "start": [

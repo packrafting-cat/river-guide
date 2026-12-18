@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Vezere",
   "area": "Montinhac",
-  "basin": "Vézère",
+  "basin": "Dordoña",
+  "basinChain": "Dordoña › Vézère",
   "putIn": "Montignac",
   "takeOut": "Chateau de Belcayre",
   "start": [

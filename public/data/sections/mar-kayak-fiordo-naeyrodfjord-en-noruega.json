@@ -5,7 +5,8 @@
   "country": "Noruega",
   "region": "Bakka",
   "area": "Fjord",
-  "basin": null,
+  "basin": "Mar",
+  "basinChain": null,
   "putIn": "Nærøyfjorden Camping",
   "takeOut": "Odnesfossen",
   "start": [

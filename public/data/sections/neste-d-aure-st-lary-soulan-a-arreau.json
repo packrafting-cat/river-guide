@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Pirineos centrales",
   "area": "Neste",
-  "basin": "Neste",
+  "basin": "Garona",
+  "basinChain": "Garona › Neste",
   "putIn": "St Lary Soulan",
   "takeOut": "Arreau",
   "start": [

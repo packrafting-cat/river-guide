@@ -5,7 +5,8 @@
   "country": "Portugal",
   "region": "Aveiro",
   "area": "Arouca",
-  "basin": "Administração da Região Hidrográfica (ARH)",
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Paiva",
   "putIn": "Praia Fluvial do Areinho",
   "takeOut": "Praia Fluvial do Spiunca",
   "start": [

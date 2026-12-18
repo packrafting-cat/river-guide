@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Puichéric",
   "basin": "Aude",
+  "basinChain": null,
   "putIn": "Puichéric | Eaurizon (Base Nautique)se Nautique)",
   "takeOut": "Tourozelle",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Vall del riu Isábena",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Area de pícnic Puente San pablo / Ferrara Obarra",
   "takeOut": "Puente de Pardinella",
   "start": [

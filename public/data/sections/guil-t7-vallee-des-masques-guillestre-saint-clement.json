@@ -6,6 +6,7 @@
   "region": "Ecrins",
   "area": "Parque Natural Regional de Queyras",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Guil",
   "putIn": "Pont du Simoust",
   "takeOut": "SND Kayak Shop",
   "start": [
@@ -113,7 +114,10 @@
     "trailCode": "https://thetrailcode.com/rios/guil/del-pont-du-simoust-al-estadio-de-aguas-vivas-de-saint"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.01,
+    "matched": false
+  },
   "page": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",
   "engagement": {
     "v": "E1",
@@ -121,5 +125,10 @@
   },
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 2,
+    "text": "1–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

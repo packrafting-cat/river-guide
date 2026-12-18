@@ -5,7 +5,8 @@
   "country": "Bosnia y Herzegovina",
   "region": null,
   "area": null,
-  "basin": "Vrbas",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Vrbas",
   "putIn": "Krivace",
   "takeOut": "Jajce",
   "start": [

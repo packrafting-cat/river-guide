@@ -5,7 +5,8 @@
   "country": "Austria",
   "region": "Tirol Austriaco",
   "area": "Salzbourg",
-  "basin": "Saalach",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Inn › Salzach › Saalach",
   "putIn": "Puente de Euring",
   "takeOut": "Schneizlreuth (Alemania)",
   "start": [

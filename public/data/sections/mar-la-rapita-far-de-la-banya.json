@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Delta del Ebro",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Medio",
   "putIn": "Montsià Mar",
   "takeOut": "Far de la Banya",
   "start": [

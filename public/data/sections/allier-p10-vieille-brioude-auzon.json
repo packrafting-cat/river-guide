@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Vieille-Brioude – puente (referencia; playa pendiente)",
   "takeOut": "Pont d’Auzon – referencia; margen pendiente",
   "start": [

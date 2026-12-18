@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Parque Nacional Durmitor",
   "area": "Tara",
-  "basin": "Tara",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Fin parque nacional Durmitor",
   "takeOut": "Confluencia con el río Piva",
   "start": [

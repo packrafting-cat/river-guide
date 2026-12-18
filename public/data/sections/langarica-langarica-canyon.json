@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Vjosa",
   "area": "Permet",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": "Vjosa › Langarica",
   "putIn": "Hidrocentrali i Lengaricës",
   "takeOut": "Parking Langarica Canyon",
   "start": [

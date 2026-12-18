@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Nueva Aquitania",
   "area": "Haute Vienne",
-  "basin": "Vienne",
+  "basin": "Loira",
+  "basinChain": "Loira › Vienne",
   "putIn": "Parking Estación Tren Aix Sur Vienne",
   "takeOut": "CKC Canoë Kayak Club",
   "start": [

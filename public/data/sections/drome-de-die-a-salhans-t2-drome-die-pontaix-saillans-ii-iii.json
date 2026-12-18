@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Alpes Franceses",
   "area": "Drôme",
-  "basin": "Drôme",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Drôme",
   "putIn": "Pont de la Griotte",
   "takeOut": "Salhans Puente",
   "start": [

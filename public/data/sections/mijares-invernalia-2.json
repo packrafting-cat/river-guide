@@ -6,6 +6,7 @@
   "region": "Teruel",
   "area": "Olbia",
   "basin": "Júcar",
+  "basinChain": "Mijares",
   "putIn": "Central Hidroelectrica Albentosa",
   "takeOut": "Puente y parking de salida",
   "start": [

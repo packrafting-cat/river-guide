@@ -6,6 +6,7 @@
   "region": "Herault",
   "area": "Ganges",
   "basin": "Hérault",
+  "basinChain": null,
   "putIn": "Ganges",
   "takeOut": "Parque despues del puente Pont de Saint-Étienne d'Issensac",
   "start": [

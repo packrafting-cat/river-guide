@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cantabria",
   "area": "Valle del Saja",
-  "basin": "Cantábrico",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Saja",
   "putIn": "Puente de Saja",
   "takeOut": "Puente a los Tojos",
   "start": [

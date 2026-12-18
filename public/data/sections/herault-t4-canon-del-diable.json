@@ -6,6 +6,7 @@
   "region": "Departamento Herault",
   "area": "Saint-Guilhem-le-Désert",
   "basin": "Hérault",
+  "basinChain": null,
   "putIn": "Embarque des del barranco afluente",
   "takeOut": "Plage du Pont du Diable",
   "start": [

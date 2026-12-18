@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Valsesia",
-  "basin": "Sesia",
+  "basin": "Po",
+  "basinChain": "Po › Sesia › Sermenza",
   "putIn": "Boccioleto",
   "takeOut": "Cerva",
   "start": [

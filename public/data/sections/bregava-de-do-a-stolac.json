@@ -6,6 +6,7 @@
   "region": "Herzegovina-Neretva",
   "area": "Stolac",
   "basin": "Neretva",
+  "basinChain": "Neretva › Bregava",
   "putIn": null,
   "takeOut": null,
   "start": [

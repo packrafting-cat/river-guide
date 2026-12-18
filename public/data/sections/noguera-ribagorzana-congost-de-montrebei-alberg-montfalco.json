@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Pont De Montañana",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Ribagorçana › Torrent De La Font",
   "putIn": "Punto de salida después del chorro",
   "takeOut": "Albergue de Montfalcó",
   "start": [

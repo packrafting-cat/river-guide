@@ -6,6 +6,7 @@
   "region": "Herzegovina",
   "area": "Mostar",
   "basin": "Neretva",
+  "basinChain": null,
   "putIn": "Plaža Pijesak Carina",
   "takeOut": "Konoba Narenta bar en Žitomislići",
   "start": [

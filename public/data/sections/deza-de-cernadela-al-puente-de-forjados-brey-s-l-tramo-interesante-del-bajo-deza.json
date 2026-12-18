@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Deza",
-  "basin": "Galicia Costa",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla › Deza",
   "putIn": "Embarque Rio Deza",
   "takeOut": "Forjador Brey puente CP2017",
   "start": [

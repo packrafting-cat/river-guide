@@ -6,6 +6,7 @@
   "region": "Savnik",
   "area": "Komarnica",
   "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Piva",
   "putIn": null,
   "takeOut": null,
   "start": [
@@ -92,10 +93,18 @@
     "trailCode": "https://thetrailcode.com/rios/bukovica/sector-inferior-desde-la-union-con-la-etapa-alta"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.96,
+    "matched": false
+  },
   "page": "/rios/bukovica/lower/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

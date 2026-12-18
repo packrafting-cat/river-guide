@@ -5,7 +5,8 @@
   "country": "Italia",
   "region": "Alpes Italianos",
   "area": "Montblanc",
-  "basin": "Dora Baltea",
+  "basin": "Po",
+  "basinChain": "Po › Dora Baltea",
   "putIn": "Puente autopista cerca de Pre-Sint-Didier",
   "takeOut": "Salida en el pantano despues de Morgex",
   "start": [

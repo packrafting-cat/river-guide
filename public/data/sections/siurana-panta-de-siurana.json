@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Siurana",
   "basin": "Ebro",
+  "basinChain": "Ebro › De Siurana › Barranc De L'argentera",
   "putIn": "Embalse de Siurana",
   "takeOut": "Embalse de Siurana",
   "start": [

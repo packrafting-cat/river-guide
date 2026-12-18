@@ -6,6 +6,7 @@
   "region": "Norte",
   "area": null,
   "basin": "Ebro",
+  "basinChain": "Ebro › Iregua › Arroyo De Los Albercos",
   "putIn": "Villanueva de Cameros",
   "takeOut": null,
   "start": [

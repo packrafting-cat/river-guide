@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Galicia",
   "area": "Santiago de Compostela",
-  "basin": "Galicia Costa",
+  "basin": "Galicia-Costa",
+  "basinChain": "Ulla",
   "putIn": "Área Recreativa O Liño",
   "takeOut": "Ponte Sobre O Ulla",
   "start": [

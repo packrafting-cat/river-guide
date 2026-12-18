@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Var Department",
   "area": "Castellane",
-  "basin": "Verdon",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Verdon",
   "putIn": "Pont castellane",
   "takeOut": "Gorges del Verdon y Gorgas del Loup",
   "start": [

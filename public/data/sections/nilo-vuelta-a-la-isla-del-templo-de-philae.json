@@ -6,6 +6,7 @@
   "region": "Aswan",
   "area": "Templo de Philae",
   "basin": "Nilo",
+  "basinChain": null,
   "putIn": "kayak club GN",
   "takeOut": "kayak club GN",
   "start": [

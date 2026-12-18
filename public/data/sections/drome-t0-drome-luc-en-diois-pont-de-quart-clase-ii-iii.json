@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Drôme",
   "basin": "Ródano",
+  "basinChain": "Ródano › Drôme",
   "putIn": null,
   "takeOut": null,
   "start": [

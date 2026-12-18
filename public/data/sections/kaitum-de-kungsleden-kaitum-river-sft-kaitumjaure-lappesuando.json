@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Abisko National Park",
   "area": "Kungsleden",
-  "basin": "Kaitum",
+  "basin": "Kalix",
+  "basinChain": "Kalix › Kaitum",
   "putIn": "STF Kaitumjaure",
   "takeOut": "Lappesuando Lodge",
   "start": [

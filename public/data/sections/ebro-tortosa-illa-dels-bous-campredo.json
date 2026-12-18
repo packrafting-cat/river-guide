@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
+  "basinChain": "Ebro",
   "putIn": "Embarcador Tortosa",
   "takeOut": "Club de Rem Tortosa",
   "start": [

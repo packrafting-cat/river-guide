@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Cevennes",
   "area": "Gard",
-  "basin": "Gard",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Gardon",
   "putIn": "Pont de russan",
   "takeOut": "Plage de Collias",
   "start": [

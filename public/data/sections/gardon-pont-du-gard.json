@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Gard",
   "area": "Pont Du Gard",
-  "basin": "Gard",
+  "basin": "Ródano",
+  "basinChain": "Ródano › Gardon",
   "putIn": "Canoe Collias",
   "takeOut": "Pont Du Gard",
   "start": [

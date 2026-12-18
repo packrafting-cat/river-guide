@@ -6,6 +6,7 @@
   "region": "Galicia",
   "area": "O Barco de Valdeorras. Sobradelo",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Regueiro De Pumares",
   "putIn": "Pie presa Encoro Pumares",
   "takeOut": "Piscinas fluviales del río Sil en Sobradelo",
   "start": [

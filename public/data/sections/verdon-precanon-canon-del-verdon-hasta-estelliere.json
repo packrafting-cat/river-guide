@@ -6,6 +6,7 @@
   "region": "Alpes Marítimos",
   "area": "Palud Sur Verdon",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Verdon",
   "putIn": "Embarque Puente Carajuan",
   "takeOut": "Pasarelle de l'Estellier",
   "start": [

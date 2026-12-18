@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Annecy",
   "basin": "Ródano",
+  "basinChain": "Ródano › Fier",
   "putIn": "Parking de la voie romaine",
   "takeOut": "Pont de Naves",
   "start": [

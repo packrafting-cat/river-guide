@@ -6,6 +6,7 @@
   "region": "Bihac",
   "area": null,
   "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una",
   "putIn": "Odmaraliste ,,Plandiste\"",
   "takeOut": "Desembarque",
   "start": [

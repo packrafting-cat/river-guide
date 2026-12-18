@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Oulankajoki",
-  "basin": "Savinajoki/Koutajoki",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": null,
   "putIn": "Parking inicio Koutajoki",
   "takeOut": "Kanjonin Kurkkaus",
   "start": [

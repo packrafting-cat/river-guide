@@ -6,6 +6,7 @@
   "region": "Huesca",
   "area": "Bujaruelo",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Ara",
   "putIn": "Puente de los Navarros",
   "takeOut": "Puente de la Glera",
   "start": [

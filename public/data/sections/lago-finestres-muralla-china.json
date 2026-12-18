@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Embalse de Cañelles",
-  "basin": "Ebro",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Francoli › D'anguera › Rasa Dels Prats › Barranc Del Tossal Gros",
   "putIn": "Embarcador de Blancafort",
   "takeOut": "Castillo de Finestras",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Pont d'Alies",
   "basin": "Aude",
+  "basinChain": null,
   "putIn": "Axat",
   "takeOut": "Area Picnic Entrada Gorges Pierre Lys",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Dordogne",
   "area": "Rocher de Caudon",
-  "basin": "Dordogne",
+  "basin": "Dordoña",
+  "basinChain": null,
   "putIn": "Rocher de Caudon",
   "takeOut": "Rocher de Caudon",
   "start": [

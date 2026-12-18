@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Le Lauzet-Ubaye",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "Entrada Gorgas",
   "takeOut": "Puente cola del pantano",
   "start": [

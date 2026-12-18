@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Mammiano Basso",
   "basin": "Serchio",
+  "basinChain": "Serchio › Lima",
   "putIn": "Ponte Sospeso aguas abajo del",
   "takeOut": "Centrale di Lucchio",
   "start": [

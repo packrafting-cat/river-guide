@@ -6,6 +6,7 @@
   "region": "Navarra",
   "area": "Artavia",
   "basin": "Ebro",
+  "basinChain": "Ebro › Ega › Urederra",
   "putIn": "Embarque",
   "takeOut": "Puente medieval de Artavia.",
   "start": [

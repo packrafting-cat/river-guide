@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Laponia",
   "area": "Ivalo",
-  "basin": "Juutuanjoki",
+  "basin": "Paatsjoki (Pasvik)",
+  "basinChain": "Paatsjoki › lago Inari › Juutuanjoki",
   "putIn": "Hut de salida",
   "takeOut": "Playa de Inari en el lago Ivalo",
   "start": [

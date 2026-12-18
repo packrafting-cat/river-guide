@@ -6,6 +6,7 @@
   "region": "Racha / Imereti",
   "area": "s",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Embarque T7",
   "takeOut": "Puente de desembarque T7 – Tvishi Lower",
   "start": [

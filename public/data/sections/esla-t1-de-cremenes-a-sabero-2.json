@@ -6,6 +6,7 @@
   "region": "León",
   "area": "Valle alto Esla",
   "basin": "Duero",
+  "basinChain": "Duero › Esla",
   "putIn": "Crémenes",
   "takeOut": "Playa fluvial de Sabero",
   "start": [

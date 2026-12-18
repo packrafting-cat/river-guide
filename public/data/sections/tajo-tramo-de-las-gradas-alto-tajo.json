@@ -6,6 +6,7 @@
   "region": "Castilla-La Mancha",
   "area": "Poveda de la Sierra",
   "basin": "Tajo",
+  "basinChain": "Tajo",
   "putIn": "Inicio después Salto de Poveda",
   "takeOut": "Campamento de fuente del Berro",
   "start": [

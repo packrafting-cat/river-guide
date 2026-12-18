@@ -6,6 +6,7 @@
   "region": "Las Merindades",
   "area": "Valdenoceda",
   "basin": "Ebro",
+  "basinChain": "Ebro › Arroyo De La Coladera",
   "putIn": "Embarque",
   "takeOut": "Puente del Aire",
   "start": [

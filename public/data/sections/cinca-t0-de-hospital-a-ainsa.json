@@ -6,6 +6,7 @@
   "region": null,
   "area": null,
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Hospital",
   "takeOut": "Ainsa",
   "start": [

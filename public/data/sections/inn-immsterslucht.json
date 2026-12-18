@@ -5,7 +5,8 @@
   "country": "Austria",
   "region": "Tirol Austriaco",
   "area": "Imster",
-  "basin": "Inn",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Inn",
   "putIn": "Afluente Pigerbach",
   "takeOut": "Outdoorplanet Rafting + Canyoning",
   "start": [

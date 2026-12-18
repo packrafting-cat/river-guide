@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Alpes Julianos",
   "area": "Triglav National Park",
-  "basin": "Soča",
+  "basin": "Soča (Isonzo)",
+  "basinChain": null,
   "putIn": "Parking inicio Upper Soca",
   "takeOut": "Salida en puente Slap Boka",
   "start": [

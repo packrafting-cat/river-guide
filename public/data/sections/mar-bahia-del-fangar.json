@@ -6,6 +6,7 @@
   "region": "Tarragona",
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
+  "basinChain": "Intercuenca Mediterraneo Norte",
   "putIn": "cementiri de barques",
   "takeOut": "Far del fangar",
   "start": [

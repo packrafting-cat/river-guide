@@ -6,6 +6,7 @@
   "region": "Apenins Toscano-Emilians",
   "area": "Campia",
   "basin": "Serchio",
+  "basinChain": null,
   "putIn": "Fiume Serchio River Bridge",
   "takeOut": "Ponte del Diavolo o della Maddalena",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Bosnia y Herzegovina",
   "region": "Parque nacional río Una",
   "area": "Martin Brod",
-  "basin": "Una",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una",
   "putIn": "Camping & picnic place Lucica",
   "takeOut": "Kulen Vakuf River Access",
   "start": [

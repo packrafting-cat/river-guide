@@ -6,6 +6,7 @@
   "region": "Francia",
   "area": null,
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "Salida de las Gorges de Saint-Paul",
   "takeOut": "Después del siguiente rápido, aguas abajo de Les Thuiles",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Vjosa",
   "area": "Këlcïre",
-  "basin": "Vjosa",
+  "basin": "Vjosa (Aoos)",
+  "basinChain": null,
   "putIn": "Parking y playa de inicio",
   "takeOut": "Dragoti beach",
   "start": [

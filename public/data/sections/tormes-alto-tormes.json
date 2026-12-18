@@ -6,6 +6,7 @@
   "region": "Castilla y León",
   "area": "Sierra de Gredos",
   "basin": "Duero",
+  "basinChain": "Duero › Tormes",
   "putIn": "Charco de los Molinos",
   "takeOut": "Base Govin Kayak Gredos",
   "start": [

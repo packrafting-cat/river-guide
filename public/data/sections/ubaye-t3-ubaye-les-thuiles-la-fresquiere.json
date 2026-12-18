@@ -6,6 +6,7 @@
   "region": "Alpes Franceses",
   "area": "Les Thuiles",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance › Ubaye",
   "putIn": "Puente Les Thuiles",
   "takeOut": "La Fresquiere cerca del puente",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Uttarakhand",
   "area": "Devprayag",
   "basin": "Ganges",
+  "basinChain": "Ganges › Bhagirathi",
   "putIn": "Bhagirathi river raft starting Point",
   "takeOut": "Suspension Bridge Devprayag",
   "start": [

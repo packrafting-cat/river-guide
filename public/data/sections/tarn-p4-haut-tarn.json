@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitanie",
   "area": "Lozère",
-  "basin": "Tarn",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn",
   "putIn": "Pont-de-Montvert — acceso CK (Chemin de l’Hermet)",
   "takeOut": "Retenue de La Vernède — desembarcadero CK",
   "start": [

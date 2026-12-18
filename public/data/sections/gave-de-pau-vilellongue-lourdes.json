@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Pirineos centrales",
   "area": "Gave",
-  "basin": "Gave",
+  "basin": "Adour",
+  "basinChain": "Adour › Gave de Pau",
   "putIn": "Parking de Tom Rafting",
   "takeOut": "Lourdes -Empresa autobuses",
   "start": [

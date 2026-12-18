@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Sopeira",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Noguera Ribagorçana",
   "putIn": "Presa de Sopeira",
   "takeOut": "Central hidroeléctrica de Montañana",
   "start": [

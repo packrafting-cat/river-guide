@@ -6,6 +6,7 @@
   "region": "Aragón",
   "area": "Santaliestra",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca › Esera",
   "putIn": "Playa de Campo",
   "takeOut": "Puente Medieval de Perrarua",
   "start": [

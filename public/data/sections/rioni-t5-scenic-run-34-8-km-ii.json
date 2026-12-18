@@ -6,6 +6,7 @@
   "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Chrebalo",
   "basin": "Rioni",
+  "basinChain": null,
   "putIn": "Puente Torre de Khidikari",
   "takeOut": "Confluencia río Sharaula .Puente entraga Gorga",
   "start": [

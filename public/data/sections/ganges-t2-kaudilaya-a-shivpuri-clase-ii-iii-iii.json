@@ -6,6 +6,7 @@
   "region": "Nueva Delhi",
   "area": "Kaudilaya",
   "basin": "Ganges",
+  "basinChain": null,
   "putIn": "Kaudilaya",
   "takeOut": "Neem Beach Rishikesh",
   "start": [

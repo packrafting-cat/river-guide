@@ -6,6 +6,7 @@
   "region": "León",
   "area": "Burbia",
   "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cua › Burbia",
   "putIn": "Inicio Río Burbia",
   "takeOut": "Parking Area Autocaravanas Vilafranca del Bierzo",
   "start": [

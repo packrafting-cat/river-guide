@@ -6,6 +6,7 @@
   "region": "Ecrins. Alps Franceses",
   "area": "Saint Clément",
   "basin": "Ródano",
+  "basinChain": "Ródano › Durance",
   "putIn": null,
   "takeOut": null,
   "start": [
@@ -80,11 +81,19 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 0.38,
+    "matched": true
+  },
   "page": "/rios/durance/slalom-st-clement/",
   "engagement": null,
   "slalom": true,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

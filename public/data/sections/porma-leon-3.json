@@ -6,6 +6,7 @@
   "region": "León",
   "area": "Valle del Porma",
   "basin": "Duero",
+  "basinChain": "Duero › Esla › Porma",
   "putIn": "Casa de la CH Duero",
   "takeOut": "Puente Viejo S XVII",
   "start": [

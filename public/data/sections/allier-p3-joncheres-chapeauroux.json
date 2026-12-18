@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire / Lozère (límite)",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Pont de Jonchères",
   "takeOut": "Chapeauroux – margen izquierda, 200 m después puente (guía)",
   "start": [
@@ -19,7 +20,7 @@
   "km": 11,
   "duration": "1 h 30 (EVO)",
   "transport": "Dos coches",
-  "grade": "III-IV (V O X)",
+  "grade": "III-IV (V o X)",
   "gmin": 3,
   "gmax": 4,
   "category": "Kayak",

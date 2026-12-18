@@ -6,6 +6,7 @@
   "region": "Alpes Marítimos",
   "area": "Daluis",
   "basin": "Var",
+  "basinChain": null,
   "putIn": "Embarque Gorges de Daluis",
   "takeOut": "Desembarque antes de Daluis",
   "start": [

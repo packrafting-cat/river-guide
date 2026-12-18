@@ -6,6 +6,7 @@
   "region": "Castilla y León",
   "area": "Burgos",
   "basin": "Ebro",
+  "basinChain": "Ebro › Jerea › Arroyo Grande",
   "putIn": "Cascada del Peñón de Tobalina",
   "takeOut": "Cascada del Peñón de Tobalina",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Georgia",
   "region": "Mukhuri / Chkhorotsqu",
   "area": "Samegrelo-Zemo Svaneti",
-  "basin": "Khobistskali",
+  "basin": "Khobi",
+  "basinChain": "Khobi › Khobistskali",
   "putIn": "Embarque Gvalashara Canyon",
   "takeOut": "Puente Mukhuri",
   "start": [

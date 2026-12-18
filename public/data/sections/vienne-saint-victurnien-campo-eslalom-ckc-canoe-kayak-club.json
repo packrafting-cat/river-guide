@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Nueva Aquitania",
   "area": "Haute Vienne",
-  "basin": "Vienne",
+  "basin": "Loira",
+  "basinChain": "Loira › Vienne",
   "putIn": "CKC Canoë Kayak Club",
   "takeOut": "CKC Canoë Kayak Club",
   "start": [

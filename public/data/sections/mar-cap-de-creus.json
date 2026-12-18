@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Portlligat",
-  "basin": null,
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": "Intercuenca Mediterraneo Norte › Rec D'en Barral",
   "putIn": "Cala de Portlligat",
   "takeOut": "Isla Encalladora",
   "start": [

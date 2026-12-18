@@ -5,7 +5,8 @@
   "country": "Bosnia y Herzegovina",
   "region": null,
   "area": "Parque Nacional Una",
-  "basin": "Una",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una › Unac",
   "putIn": "Posible puente embarque",
   "takeOut": "Camping & picnic place Lucica",
   "start": [

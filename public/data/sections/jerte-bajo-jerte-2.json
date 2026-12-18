@@ -6,6 +6,7 @@
   "region": "Extremadura",
   "area": "Valle del Jerte",
   "basin": "Tajo",
+  "basinChain": "Tajo",
   "putIn": "Hotel Balneario Valle del Jerte",
   "takeOut": "Piscina Natural Charco Del Puente Del Torno",
   "start": [

@@ -6,6 +6,7 @@
   "region": "Savnik",
   "area": "Komarnica",
   "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Piva",
   "putIn": "Vodopad Crnjak",
   "takeOut": "Savnik",
   "start": [
@@ -89,10 +90,18 @@
     "riverApp": "https://www.riverapp.net/en/river/647f504b0c31075056bc77f5"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.86,
+    "matched": true
+  },
   "page": "/rios/bijela/bijela/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -5,7 +5,8 @@
   "country": "Suiza",
   "region": "Berna",
   "area": "Thun",
-  "basin": "Aar",
+  "basin": "Rin",
+  "basinChain": "Rin › Aar",
   "putIn": "Thun",
   "takeOut": "Berna",
   "start": [

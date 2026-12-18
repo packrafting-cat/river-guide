@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Lago Bled",
   "area": "Lago Bled",
-  "basin": "Sava",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Sava Bohinjka",
   "putIn": "Embarque después de Presa",
   "takeOut": "Bohinjska Bela",
   "start": [

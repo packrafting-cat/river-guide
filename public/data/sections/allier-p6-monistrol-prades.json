@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Auvergne-Rhône-Alpes",
   "area": "Haute-Loire",
-  "basin": "Loire",
+  "basin": "Loira",
+  "basinChain": "Loira › Allier",
   "putIn": "Monistrol-d’Allier",
   "takeOut": "Prades – playa izquierda antes puente D48 (guía)",
   "start": [

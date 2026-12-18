@@ -5,7 +5,8 @@
   "country": "Suecia",
   "region": "Hälsingland",
   "area": "Rullbo",
-  "basin": "Voxnan",
+  "basin": "Ljusnan",
+  "basinChain": "Ljusnan › Voxnan",
   "putIn": "Embarque T2",
   "takeOut": "Embarque T3 - Carretera 310",
   "start": [

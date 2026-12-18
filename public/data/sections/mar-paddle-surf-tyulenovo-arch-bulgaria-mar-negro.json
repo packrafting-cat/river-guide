@@ -5,7 +5,8 @@
   "country": "Bulgaria",
   "region": "Mar negro",
   "area": "Tyulenovo",
-  "basin": null,
+  "basin": "Mar",
+  "basinChain": null,
   "putIn": "The Tyulenovo Arch",
   "takeOut": "The Tyulenovo Arch",
   "start": [

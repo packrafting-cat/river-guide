@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Parque Nacional Durmitor",
   "area": "Tara",
-  "basin": "Tara",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Casa tiquets Parque nacional",
   "takeOut": "Fin parque nacional Durmitor",
   "start": [

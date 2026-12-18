@@ -6,6 +6,7 @@
   "region": "Samegrelo-Zemo Svaneti",
   "area": "Tsalenjikha",
   "basin": "Rioni",
+  "basinChain": "Rioni › Tskhenitskhali",
   "putIn": "Mele bridge",
   "takeOut": "Puente Sasashi",
   "start": [

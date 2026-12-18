@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Cataluña",
   "area": "Lles",
-  "basin": "Garona",
+  "basin": "Ebro",
+  "basinChain": "Garona",
   "putIn": "Parking Rotonda de Bossost",
   "takeOut": "Pont del Rei",
   "start": [

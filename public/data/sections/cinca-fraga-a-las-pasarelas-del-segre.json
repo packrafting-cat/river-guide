@@ -6,6 +6,7 @@
   "region": "Cataluña",
   "area": "Cinca",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Paruqe del río Cinca. Fraga",
   "takeOut": "Pasarela del Segre",
   "start": [

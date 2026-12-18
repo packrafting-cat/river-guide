@@ -5,7 +5,8 @@
   "country": "Eslovenia",
   "region": "Triglav",
   "area": "Kobarid",
-  "basin": "Soča",
+  "basin": "Soča (Isonzo)",
+  "basinChain": null,
   "putIn": "Parking",
   "takeOut": "Parking bar Vanja",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Albania",
   "region": "Parque Nacional de Theth",
   "area": "Valle de Lumi i Shales",
-  "basin": "Río Drin",
+  "basin": "Drin",
+  "basinChain": "Drin › Shala",
   "putIn": "Ura e Re",
   "takeOut": "Lumi i Shales",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Francia",
   "region": "Occitania",
   "area": "Homps",
-  "basin": null,
+  "basin": "Lago",
+  "basinChain": null,
   "putIn": "Club Nàutic de Jouarres",
   "takeOut": "Club Nàutic de Jouarres",
   "start": [

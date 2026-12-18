@@ -5,7 +5,8 @@
   "country": "Montenegro",
   "region": "Podgorica",
   "area": "Cañón del río Moraca",
-  "basin": "Morača",
+  "basin": "Bojana (Drin-Buna)",
+  "basinChain": "Bojana › Lago Skadar › Morača",
   "putIn": "Elvedelta",
   "takeOut": "Auto kamp Titograd",
   "start": [

@@ -5,7 +5,8 @@
   "country": "Finlandia",
   "region": "Oulanka NP",
   "area": "Kuusamo",
-  "basin": "Kitkajoki",
+  "basin": "Koutajoki (Kovda)",
+  "basinChain": "Koutajoki › Kitkajoki",
   "putIn": "Puente de Juuma",
   "takeOut": "Caseta pescadores con acceso al parking",
   "start": [

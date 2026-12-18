@@ -6,6 +6,7 @@
   "region": "Split",
   "area": "Omiš",
   "basin": "Cetina",
+  "basinChain": null,
   "putIn": "Embarque isla después presa. Orilla izquierda",
   "takeOut": "Kanjon Cetine",
   "start": [

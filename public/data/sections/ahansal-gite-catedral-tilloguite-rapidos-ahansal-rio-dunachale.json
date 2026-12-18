@@ -5,7 +5,8 @@
   "country": "Marruecos",
   "region": "Atlas Medio",
   "area": "Rapidos Ahansal",
-  "basin": "Ahansal-Dunachale",
+  "basin": "Oum Er-Rbia",
+  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Puente de Tilouguite",
   "takeOut": "Puente Bereber acceso pista salida",
   "start": [

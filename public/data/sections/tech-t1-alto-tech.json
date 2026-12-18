@@ -6,6 +6,7 @@
   "region": "Occitania",
   "area": "Pirineos Orientales",
   "basin": "Tech",
+  "basinChain": null,
   "putIn": "Pont de la Vierge",
   "takeOut": "Pont del Pas del Llop",
   "start": [

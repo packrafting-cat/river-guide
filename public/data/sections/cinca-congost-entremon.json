@@ -6,6 +6,7 @@
   "region": "Aragón",
   "area": "Congost Entremon",
   "basin": "Ebro",
+  "basinChain": "Ebro › Segre › Cinca",
   "putIn": "Zona de baño de Entremon",
   "takeOut": "Desfiladero de lo Entremón",
   "start": [

@@ -5,7 +5,8 @@
   "country": "España",
   "region": "Norte",
   "area": "León",
-  "basin": "Duero",
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Sella › Ponga",
   "putIn": "Embarque",
   "takeOut": "Santillán",
   "start": [

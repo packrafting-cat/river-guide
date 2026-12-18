@@ -5,7 +5,8 @@
   "country": "Grecia",
   "region": "Tzourmerka NP",
   "area": "Plaka",
-  "basin": "Kalarritikos + Arachthos",
+  "basin": "Arachthos",
+  "basinChain": "Arachthos › Kalarritikos",
   "putIn": "Puente de inicio",
   "takeOut": "Via Natura Rafting Kayak Camping",
   "start": [

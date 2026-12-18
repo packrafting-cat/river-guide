@@ -6,6 +6,7 @@
   "region": "Tzourmerka NP",
   "area": "Plaka",
   "basin": "Arachthos",
+  "basinChain": null,
   "putIn": "Politsa ancient stone bridge",
   "takeOut": "Via Natura Rafting Kayak Camping",
   "start": [
