@@ -47,7 +47,33 @@
     "min": "200",
     "good": "250-350",
     "max": "400",
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 200,
+        "gmin": 250,
+        "gmax": 350,
+        "max": 400
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 200,
+        "max": 480,
+        "gmin": 275,
+        "gmax": 415
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 155,
+        "max": 400,
+        "gmin": 227.5,
+        "gmax": 350
+      }
+    ]
   },
   "profileRef": {
     "drop": 55,

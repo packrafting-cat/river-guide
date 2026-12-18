@@ -48,6 +48,32 @@
     "good": "0-200",
     "max": "270",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": null,
+        "gmin": 0,
+        "gmax": 200,
+        "max": 270
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": null,
+        "max": 2,
+        "gmin": 1,
+        "gmax": 1.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.01,
+        "max": 2,
+        "gmin": 0.505,
+        "gmax": 1.5
+      }
+    ],
     "station": {
       "src": "sepa",
       "id": "14937",

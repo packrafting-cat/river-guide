@@ -48,6 +48,16 @@
     "good": null,
     "max": "600",
     "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.5,
+        "gmin": 2,
+        "gmax": 4.5,
+        "max": 6
+      }
+    ],
     "station": {
       "src": "jadran-ba",
       "id": "Mostar",

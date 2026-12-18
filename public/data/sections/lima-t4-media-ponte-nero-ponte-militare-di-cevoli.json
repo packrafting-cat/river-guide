@@ -48,6 +48,24 @@
     "good": "140-180",
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 125,
+        "gmin": 140,
+        "gmax": 180,
+        "max": null
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 1.25,
+        "max": 1.8,
+        "gmin": 1.375,
+        "gmax": 1.65
+      }
+    ],
     "station": {
       "src": "cfr-toscana",
       "id": "TOS02004231",

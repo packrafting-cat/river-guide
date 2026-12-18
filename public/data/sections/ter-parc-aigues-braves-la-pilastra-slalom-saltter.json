@@ -45,6 +45,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "max": 30,
+        "gmin": 8,
+        "gmax": 20
+      }
+    ],
     "station": {
       "src": "aca",
       "id": null,

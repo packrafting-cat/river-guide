@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 35,
+        "max": 150,
+        "gmin": 52.5,
+        "gmax": 110
+      }
+    ],
     "station": {
       "src": "meteo-me",
       "id": "10PERN10",

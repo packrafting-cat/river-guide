@@ -48,6 +48,32 @@
     "good": "20-70",
     "max": "200",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 18,
+        "max": 400,
+        "gmin": 24,
+        "gmax": 215
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 14,
+        "max": 25,
+        "gmin": null,
+        "gmax": null
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A102",

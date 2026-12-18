@@ -41,7 +41,24 @@
     "sheet": "Rutas",
     "row": 156
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "max": 100,
+        "gmin": 22.5,
+        "gmax": 65
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMiojNomNd_KykjpK921dnjM-qqPMoY6ztdHMdmGo8us2rlwJfLEzm1Gpdeyk98N5SKSq1vIC1BvOdFny0NZPDIl4PcgNG2N0T1u8nVruKB5G_AbmRU",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMiojNomNd_KykjpK921dnjM-qqPMoY6ztdHMdmGo8us2rlwJfLEzm1Gpdeyk98N5SKSq1vIC1BvOdFny0NZPDIl4PcgNG2N0T1u8nVruKB5G_AbmRU",

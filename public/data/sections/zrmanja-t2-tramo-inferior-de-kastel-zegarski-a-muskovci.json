@@ -41,7 +41,24 @@
     "sheet": "Rutas",
     "row": 359
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 50,
+        "max": 130,
+        "gmin": 70,
+        "gmax": 110
+      }
+    ]
+  },
   "profileRef": {
     "drop": 40,
     "grad": 4,

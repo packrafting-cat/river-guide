@@ -48,6 +48,24 @@
     "good": "20",
     "max": "40",
     "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "K208082001",

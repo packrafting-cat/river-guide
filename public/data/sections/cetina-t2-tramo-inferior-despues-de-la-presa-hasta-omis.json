@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 108,
+        "max": null,
+        "gmin": null,
+        "gmax": null
+      }
+    ],
     "station": {
       "src": "voda-hr",
       "id": "584",

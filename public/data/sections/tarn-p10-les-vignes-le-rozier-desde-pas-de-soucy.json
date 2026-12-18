@@ -48,6 +48,16 @@
     "good": "50",
     "max": "150",
     "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 50,
+        "gmax": 50,
+        "max": 150
+      }
+    ],
     "station": {
       "src": "4-paddlers",
       "id": "millau",

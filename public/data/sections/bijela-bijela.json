@@ -41,7 +41,24 @@
     "sheet": "Rutas",
     "row": 596
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 40,
+        "max": 60,
+        "gmin": 45,
+        "gmax": 55
+      }
+    ]
+  },
   "profileRef": {
     "drop": 207,
     "grad": 24,

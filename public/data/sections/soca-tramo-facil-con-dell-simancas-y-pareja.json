@@ -48,6 +48,32 @@
     "good": "18-65",
     "max": "100",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 18,
+        "gmax": 65,
+        "max": 100
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "max": 80,
+        "gmin": 22.5,
+        "gmax": 60
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "max": 80,
+        "gmin": 24.5,
+        "gmax": 60
+      }
+    ],
     "station": {
       "src": "arso",
       "id": "H8031",

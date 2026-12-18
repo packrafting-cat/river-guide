@@ -48,6 +48,16 @@
     "good": "230",
     "max": null,
     "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.3,
+        "gmax": 2.3,
+        "max": null
+      }
+    ],
     "station": {
       "src": "riverapp",
       "id": "52a0c9ebe4b03f58295e7166",

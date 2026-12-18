@@ -47,7 +47,25 @@
     "min": "25",
     "good": "35",
     "max": "45",
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 25,
+        "gmin": 35,
+        "gmax": 35,
+        "max": 45
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "max": 45,
+        "gmin": 30,
+        "gmax": 40
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94",

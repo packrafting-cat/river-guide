@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "max": 30,
+        "gmin": 15,
+        "gmax": 25
+      }
+    ],
     "station": {
       "src": "augas-galicia",
       "id": "30546",

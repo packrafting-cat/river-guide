@@ -48,6 +48,32 @@
     "good": "50-90",
     "max": "100",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 40,
+        "gmin": 50,
+        "gmax": 90,
+        "max": 100
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 20,
+        "max": 85,
+        "gmin": 35,
+        "gmax": 67.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.4,
+        "max": 1,
+        "gmin": 0.55,
+        "gmax": 0.85
+      }
+    ],
     "station": {
       "src": "arpa-piemonte",
       "id": "002025900",

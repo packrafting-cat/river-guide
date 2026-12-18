@@ -48,6 +48,24 @@
     "good": "20-50",
     "max": "70",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": 70
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "max": null,
+        "gmin": 22.5,
+        "gmax": 35
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": null,

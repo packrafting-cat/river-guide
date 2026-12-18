@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 1.2,
+        "max": 1.7,
+        "gmin": 1.275,
+        "gmax": 1.525
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "W201502001",

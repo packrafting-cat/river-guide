@@ -48,6 +48,16 @@
     "good": "200-450",
     "max": "600",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 150,
+        "gmin": 200,
+        "gmax": 450,
+        "max": 600
+      }
+    ],
     "station": {
       "src": "jadran-ba",
       "id": "Mostar",

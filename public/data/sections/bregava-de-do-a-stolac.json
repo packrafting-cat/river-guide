@@ -47,7 +47,17 @@
     "min": "20",
     "good": null,
     "max": "90",
-    "units": "cm"
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.4,
+        "gmax": 0.8,
+        "max": 0.9
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

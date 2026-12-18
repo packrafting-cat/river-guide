@@ -48,6 +48,16 @@
     "good": "25-60",
     "max": "80",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 25,
+        "gmax": 60,
+        "max": 80
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "V501404001",

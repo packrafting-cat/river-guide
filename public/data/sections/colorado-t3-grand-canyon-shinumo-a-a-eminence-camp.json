@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "max": 707,
+        "gmin": 283,
+        "gmax": 565.5
+      }
+    ],
     "station": {
       "src": "usgs",
       "id": "09380000",

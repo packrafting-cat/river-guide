@@ -48,6 +48,24 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "max": 200,
+        "gmin": 18.5,
+        "gmax": 112.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 22,
+        "max": 100,
+        "gmin": 41,
+        "gmax": 80
+      }
+    ],
     "station": {
       "src": "aca",
       "id": null,

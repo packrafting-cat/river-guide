@@ -47,7 +47,25 @@
     "min": "50",
     "good": "130-240",
     "max": "280",
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 50,
+        "gmin": 130,
+        "gmax": 240,
+        "max": 280
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 50,
+        "max": 280,
+        "gmin": 125,
+        "gmax": 240
+      }
+    ]
   },
   "profileRef": {
     "drop": 48.8,

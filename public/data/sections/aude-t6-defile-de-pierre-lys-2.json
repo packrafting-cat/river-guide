@@ -48,6 +48,32 @@
     "good": "6",
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "max": 80,
+        "gmin": 10.5,
+        "gmax": 47.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "max": 20,
+        "gmin": null,
+        "gmax": null
+      }
+    ],
     "station": {
       "src": "riverapp",
       "id": "64904a99b122625fe12a8b48",

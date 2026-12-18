@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "max": 80,
+        "gmin": 13,
+        "gmax": 50
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "Y255001002",

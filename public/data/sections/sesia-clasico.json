@@ -48,6 +48,16 @@
     "good": "50-100",
     "max": "130",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 35,
+        "gmin": 50,
+        "gmax": 100,
+        "max": 130
+      }
+    ],
     "station": {
       "src": "arpa-piemonte",
       "id": "002025900",

@@ -48,6 +48,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 11,
+        "max": null,
+        "gmin": null,
+        "gmax": null
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A040",

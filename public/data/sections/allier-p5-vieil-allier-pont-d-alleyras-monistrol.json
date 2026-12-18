@@ -48,6 +48,16 @@
     "good": "20–50",
     "max": null,
     "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": null
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "K221084301",

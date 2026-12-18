@@ -47,7 +47,17 @@
     "min": "10",
     "good": "15-35",
     "max": "50",
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 35,
+        "max": 50
+      }
+    ]
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNUCxeYZVB8u4uSGderQQHTf00AxEoIBS6QSgKZ9E-7uwypMDtNYTaf5gGa7neqRWigb4ZMzOtnNOTderz_HlsQPz-W4YgdvHnQBOrUCdp_QiWXM4mm",

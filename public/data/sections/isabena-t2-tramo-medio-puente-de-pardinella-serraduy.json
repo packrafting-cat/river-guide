@@ -48,6 +48,24 @@
     "good": "18-26",
     "max": "30",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 14,
+        "gmin": 18,
+        "gmax": 26,
+        "max": 30
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 20,
+        "max": 60,
+        "gmin": 25,
+        "gmax": 45
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A047",
