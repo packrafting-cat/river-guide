@@ -107,6 +107,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
+      "title": "Packrafting sur l'Orb avec un débit de juste 1m³/s."
+    },
+    {
+      "url": "https://youtu.be/IL7_4Q01rrc?si=ynoWMKVr6tfcAd3o",
+      "title": "Packraft río Orb Rápido del Molino clase III"
+    },
+    {
+      "url": "https://youtu.be/xtU7jyBSuOw?si=GGWhm3fjxUatIlvO",
+      "title": "Packrafting río Orb francia Segundo Tobogán presa de Maynard"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-campo-de-eslalom-reals-rio-orb",
     "wikiloc": "https://loc.wiki/t/263297856?wa=sc",

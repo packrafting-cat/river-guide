@@ -147,6 +147,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/user/carlosizquie",
+      "title": "Topoguia video Carlos Izquierdo"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rafting-en-la-hoces-del-cabriel",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-cabriel-merendero-de-los-carceles-tamayo-el-retorno-area-recreativa-del-tete-180460272",

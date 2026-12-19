@@ -69,6 +69,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/tarn",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:1512",

@@ -50,6 +50,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca",
     "trailCode": "https://thetrailcode.com/rios/zeta/spuz-a-la-confluencia-con-el-moraca"

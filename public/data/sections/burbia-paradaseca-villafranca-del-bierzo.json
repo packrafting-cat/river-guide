@@ -56,6 +56,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+      "title": "Rowild PlayList Galicia Packraft Tour"
+    },
+    {
+      "url": "https://youtu.be/7Vy3HC6ivFA?si=jjB5ZFbfroqsDAMb",
+      "title": "Packraft rio Burbia Galicia"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-burbia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-burbia-paradaseca-villafranca-del-bierzo-164088523",

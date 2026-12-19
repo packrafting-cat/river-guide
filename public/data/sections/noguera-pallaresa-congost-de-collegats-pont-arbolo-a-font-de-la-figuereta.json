@@ -131,6 +131,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
+      "title": "Iteribai Youtube meeting video"
+    },
+    {
+      "url": "https://youtu.be/5WlRIoKQvqI?si=9UekMrBWlrH5sAXi",
+      "title": "Cinematic Media. Carlos Zarco"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",

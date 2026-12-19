@@ -112,6 +112,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bPu31Kjof9Q?si=DPOntpfnPtDlfGWE",
+      "title": "Kayak - Les Gorges de Daluis (Rivière le Var - Alpes de Hte-Provence)"
+    },
+    {
+      "url": "https://youtube.com/shorts/hyYeUmnvfo4?si=UiAGajT39qPmJIXb",
+      "title": "Secret River Exp"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=PlidFNa32Iw",
+      "title": "Kayak raft dans les Gorges de Daluis proche de Valberg Guillaumes Nice Cannes Antibes & Monaco"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-garganta-de-daluis-var-river-packrafting-gorgas",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-var-gorges-de-daluis-178497582",

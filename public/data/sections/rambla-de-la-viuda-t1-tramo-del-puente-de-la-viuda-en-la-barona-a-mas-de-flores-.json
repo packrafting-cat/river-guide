@@ -85,6 +85,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/JqnnysaZ_Ik?si=sVu8VVe8UyWHEle1",
+      "title": null
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rambla-de-la-viuda",
     "wikiloc": "https://loc.wiki/t/253951525?wa=sc",

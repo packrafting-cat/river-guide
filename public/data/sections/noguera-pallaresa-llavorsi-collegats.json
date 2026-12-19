@@ -173,6 +173,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
+      "title": "A tocar de l'aigua. La noguera Pallaresa"
+    },
+    {
+      "url": "https://youtu.be/5WlRIoKQvqI?si=9UekMrBWlrH5sAXi",
+      "title": "Cinematic Media. Carlos Zarco"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packaft-en-el-rio-noguera-pallaresa",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-kayak-llavorsi-pont-de-gulleri-santuari-darbolo-monestir-de-santa-maria-de-gerri-ortone-146116606",

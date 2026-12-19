@@ -107,6 +107,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
+      "title": "Iteribai Youtube meeting video"
+    },
+    {
+      "url": "https://youtu.be/5WlRIoKQvqI?si=9UekMrBWlrH5sAXi",
+      "title": "Cinematic Media. Carlos Zarco"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-noguera-pallaresa-tramo-inferior-en-packraft-de-sort-al-congost-de-collegats",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-noguera-pallaresa-pont-de-baena-congost-de-collegats-font-de-la-figuereta-121577575",

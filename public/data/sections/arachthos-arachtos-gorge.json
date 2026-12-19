@@ -84,6 +84,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=qCN3RJWxfDc",
+      "title": "Garganta del río Arachtos Packrafting Tzourmerka Plaka Grecia"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VHQkInUCKg8",
+      "title": "Garganta del río Arachtos Packrafting Tzourmerka Plaka Grecia"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=w8S2skN5-Ps",
+      "title": "Plaka Bridge Arachtos river Packraft"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-arachtos-potamos-grecia-epirus",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-arachthos-river-and-gorges-politsa-katarraktes-kliphkes-plaka-bridge-frasta-178583653",

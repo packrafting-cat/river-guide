@@ -47,6 +47,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://drive.google.com/file/d/1goaYO5r-m1Pm-qGAdwu7tzYKa0FVrBfu/view?usp=sharing",
+      "title": "PDF guia"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-in-kaitum-river",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/kaitum-river-sft-kaitumjaure-lappesuando-124768430",

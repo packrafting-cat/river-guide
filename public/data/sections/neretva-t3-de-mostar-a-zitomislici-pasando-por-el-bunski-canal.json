@@ -170,6 +170,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=4M8ehb-dlnU",
+      "title": "Rowild Packraft · PACKRAFT NERETVA RIVER MOSTAR - ŽITOMISLIĆI"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-neretva-de-mostar-a-a-itomislii-pasando-por-el-bunski-canal",
     "wikiloc": "https://loc.wiki/t/236648822?wa=sc",

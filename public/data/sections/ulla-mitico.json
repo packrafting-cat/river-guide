@@ -118,6 +118,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=6zJ3SkJcGKM",
+      "title": "Packraft Río Ulla Mítico"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1gWq7S1fPnE",
+      "title": "Packraft Río Dexa"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-rio-ulla-mitico",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-rio-ulla-tramo-mitico-de-mourazos-agra-203418586",

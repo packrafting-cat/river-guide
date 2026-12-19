@@ -85,6 +85,20 @@
   ],
   "imageCaption": "Gorga de l'Infernet. Río Souloise",
   "imageAlt": "Gorga de l'Infernet. Río Souloise",
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+      "title": "Rowild playlist Mekong"
+    },
+    {
+      "url": "https://youtu.be/UddEhRO9HdM?si=Aiv1GTM_llrpGdM7",
+      "title": "Souloise parte 1"
+    },
+    {
+      "url": "https://youtu.be/7gz2AVyaEqo?si=5eQqkx_6bfV8JqoK",
+      "title": "Souloise parte 2"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-souloise",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/mekong-packraft-festival-souloise-167409745",

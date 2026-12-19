@@ -188,6 +188,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=uD-xxKhFTpA",
+      "title": "Andoni Put · Kayak Ubaye [ Les Thuiles - Ex-Infrans - Classic - Ex-Infrans du bas ]"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/el-clasico-del-rio-ubaye-en-packraft-de-le-martinet-a-le-lauzet",
     "wikiloc": "https://loc.wiki/t/230084819?wa=sc",

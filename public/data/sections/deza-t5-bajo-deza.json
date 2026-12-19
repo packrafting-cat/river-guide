@@ -119,6 +119,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bnT2bUikZNg?si=fO3RWYDHDHVxzUMh",
+      "title": "Packraft Bajo Deza a 63 cumecs"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RRHRaqEl_X8&list=PLZWieCaqSYW1UEfqGkEuy5CwnyQQ4jD-M&index=9",
+      "title": "Boof Ivan Packraft Kayak Río Arnego Galicia"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6700071",
     "wikiloc": "https://loc.wiki/t/204588832?wa=sc",

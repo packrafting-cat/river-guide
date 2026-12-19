@@ -287,6 +287,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
+      "title": "A tocar de l'aigua. La noguera Pallaresa"
+    },
+    {
+      "url": "https://youtu.be/5WlRIoKQvqI?si=9UekMrBWlrH5sAXi",
+      "title": "Cinematic Media. Carlos Zarco"
+    }
+  ],
   "links": {
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-campo-de-regatas-aiguerola-sort-178705392",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",

@@ -95,6 +95,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/gWedgbxqKvM?si=3kpiKx4xlfOGXxqj",
+      "title": "ISÈRE 2021, Bellentre - Aime, classique kayak 30 m3"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isere-clasico-de-bourg-de-saint-maurice-a-aime",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-val-isere-tramo-clasico-177913996",

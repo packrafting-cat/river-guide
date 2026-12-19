@@ -101,6 +101,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+      "title": "Rowild playlist Mekong"
+    },
+    {
+      "url": "https://youtu.be/A_DJV6CIkYo?si=cPCVdYIrThcz0FH_",
+      "title": "Packraft Gil + Durance 2024"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-durance-riviere-gil-a-embrun-rabioux",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-durance-mekong-packraft-festival-2024-178692510",

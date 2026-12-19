@@ -82,6 +82,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/shorts/L3-wyIAxseg",
+      "title": "Kayak tram final del riu Segre"
+    },
+    {
+      "url": "https://youtu.be/ODc8-38ojyc",
+      "title": "Kayak tram final del riu Segre"
+    },
+    {
+      "url": "https://youtu.be/0GKUaW4mM-c",
+      "title": "Kayak tram final del riu Segre"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/tram-final-del-riu-segre-de-torres-de-segre-al-aiguabarreig",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikepacking-segre-torres-de-segre-aiguabarreig-101057610",

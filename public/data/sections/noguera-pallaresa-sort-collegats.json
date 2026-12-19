@@ -88,6 +88,16 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.ccma.cat/3cat/la-noguera-pallaresa-1a-part/video/6276600/",
+      "title": "A tocar de l'aigua. La noguera Pallaresa"
+    },
+    {
+      "url": "https://youtu.be/5WlRIoKQvqI?si=9UekMrBWlrH5sAXi",
+      "title": "Cinematic Media. Carlos Zarco"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-noguera-pallaresa-sort-pont-darcalis-pont-darbolo-parking-font-de-la-font-de-la-figuere-180591342",

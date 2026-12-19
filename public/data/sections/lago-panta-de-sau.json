@@ -132,6 +132,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/hjWRk9k6Wfc?si=e6C7ckPv0gcG2LzP",
+      "title": "Voltant al pantà de Sau en Kayak"
+    },
+    {
+      "url": "https://youtu.be/t9DSlUgBK64?si=Q6ydcJ2nD8DhEnYt",
+      "title": "4 por el mundo - Kayak por el Pantano de Sau | Barcelona"
+    },
+    {
+      "url": "https://youtu.be/1cwtTWDmov0?si=uCisyhbQE-6Yj8Hr",
+      "title": "Packraft Tavertet"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-panta-de-sau-serra-de-les-guilleries-riu-ter",
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kakak-panta-de-sau-salt-del-cabrit-i-salt-den-nara-des-de-mirador-del-campanar-181210760",

@@ -121,6 +121,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=QCfYqoiC5Hg",
+      "title": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]"
+    },
+    {
+      "url": "https://youtu.be/lMRyGqSRsDU?si=eJ5ujXbzHjTJcRLK",
+      "title": null
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-ro-guil-t5-la-grille-lac-de-la-maison-du-roy",
     "wikiloc": "https://loc.wiki/t/269473898?wa=sc",

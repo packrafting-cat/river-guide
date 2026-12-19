@@ -225,6 +225,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/shorts/DXgQcDbyJOg?si=iWCPvYuWjD39WSXE",
+      "title": "Packraft gorges Ardeche Rainbow Arco Iris Arc de Sant Martí"
+    },
+    {
+      "url": "https://youtu.be/wEzmAmYKiQs?si=9xkPZv5gR-6NfRHv",
+      "title": "Packraft surfing a las gorgas del Ardeche"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-gorgas-rio-ardeche-free",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-ardeche-integral-vallon-pont-darc-aigueze-177910642",

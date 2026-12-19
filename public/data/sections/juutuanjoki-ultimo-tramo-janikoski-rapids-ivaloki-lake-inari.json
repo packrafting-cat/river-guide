@@ -58,6 +58,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/JmYgjGVgN-g",
+      "title": null
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ov2sy4pHAXA",
+      "title": "Caide youtube Juutuanajoki"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-juutuanjoki-finlandia-laponia-sweden-suecia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-bici-juutuanjoki-river-janikoski-rapids-145718222",

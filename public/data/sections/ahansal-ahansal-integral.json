@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
+      "title": "Rowild packraft Playlist Marruecos 2024"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-marruecos-rios-ah0ansal-melloul-y-dunachale",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-integral-riu-ahansal-zaouiat-ahansal-catedral-imsfrane-tilouguite-bin-el-ouidane-151754417",

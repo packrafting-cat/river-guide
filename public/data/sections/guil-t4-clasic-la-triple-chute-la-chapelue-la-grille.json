@@ -129,6 +129,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=QCfYqoiC5Hg",
+      "title": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]"
+    },
+    {
+      "url": "https://youtu.be/Oe7RfixqnuI?si=g-fnlp-6IO2DT-5N",
+      "title": null
+    },
+    {
+      "url": "https://youtu.be/lMRyGqSRsDU?si=eJ5ujXbzHjTJcRLK",
+      "title": null
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil-ecrins-t4-clasic-la-triple-chute-la-chapelue-al-rapido-de-la-grille",
     "wikiloc": "https://loc.wiki/t/269451250?wa=sc",

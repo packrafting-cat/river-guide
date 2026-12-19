@@ -87,6 +87,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+      "title": "Rowild PlayList Galicia Packraft Tour"
+    },
+    {
+      "url": "https://youtu.be/JsyyqU3hucU?si=rPbjbOd-_qUg6wVx",
+      "title": "Packraft Rio Lor Tramo Alto Mañana"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-lor-frojan-ponte-de-barxa-barxa-de-lor-164086649",

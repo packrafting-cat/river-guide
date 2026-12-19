@@ -108,6 +108,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/eoe3efBf90s?si=CGLpk85Dd2Kvhz0e",
+      "title": "Packraft down the Giffre"
+    },
+    {
+      "url": "https://youtu.be/y_3oJK7dJyY?si=ZgSYiwxQBlnCrilf",
+      "title": "Nunayak - Packraft Haute-Savoie - Vallée du Giffre - Sixt-Fer-à-Cheval"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kgN4u0yVCik",
+      "title": "Kayak Giffre 15 juillet 2018"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-a-les-gorges-tines-rio-le-giffre-de-sixt-fer-a-cheval-a-samoens",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-le-guifre-an-gorges-de-tignes-september-2022-121121607",

@@ -86,6 +86,16 @@
   ],
   "imageCaption": null,
   "imageAlt": "El salto de la Cañas",
+  "videos": [
+    {
+      "url": "https://wwsup06.regepe.com/es/node/73",
+      "title": null
+    },
+    {
+      "url": "https://github.com/acacha/packrafting",
+      "title": "KayakingSpainGuides"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-la-rioja-rio-najerilla",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-najerilla-tramo-clasico-venta-de-goyo-paso-de-los-troncos-salto-de-la-manta-154027678",

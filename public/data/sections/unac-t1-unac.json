@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://vimeo.com/178814877?fl=pl&fe=sh",
+      "title": "Bosnia Herzegovina Hobo Trip"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",

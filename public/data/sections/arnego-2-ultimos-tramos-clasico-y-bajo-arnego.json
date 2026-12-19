@@ -142,6 +142,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/tkIuDOey7q4?si=BodDO8Fxb2HlTJ6w",
+      "title": "David en el Boof en el río Arnego. Packrafting Galicia 2025. Packraft kayak en el río Arnego"
+    },
+    {
+      "url": "https://youtu.be/SU6LifBNrx4?si=xM9kAdznKD_OlRsz",
+      "title": "El impresionante del río Arnego"
+    },
+    {
+      "url": "https://youtube.com/shorts/pWLaGLl0Oss?si=FwL9Q_ZYaXEkVKwc",
+      "title": "El impresionante del río Arnego"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-rio-arnego-galicia",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-kayak-rio-arnego-tramo-clasico-y-parte-del-arnego-bajo-de-cadron-tuiriz-203703691",

@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=6582i-C5lLg",
+      "title": "Rowild Packraft · PACKRAFT UNA RIVER KOSTELA - PLANDISTE"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-una-la-joya-del-kayak-en-los-balcanes-packraft-en-bosnia-herzegovina",
     "wikiloc": "https://loc.wiki/t/232302766?wa=sc",

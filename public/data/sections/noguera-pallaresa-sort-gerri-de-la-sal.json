@@ -85,6 +85,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",

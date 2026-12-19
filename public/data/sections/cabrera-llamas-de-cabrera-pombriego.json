@@ -77,6 +77,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+      "title": "Rowild PlayList Galicia Packraft Tour"
+    },
+    {
+      "url": "https://youtu.be/TMu9iRQmw6U?si=jpqgwAz2YP5mmdpR",
+      "title": "Packraft Rio Cabrera"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-rio-cabrera",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraf-galicia-rio-cabrera-llamas-de-cabrera-pombriego-163975303",

@@ -100,6 +100,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=lcA3AXTtxrs",
+      "title": "Andoni Put · Kayak Durance [ Briançon Gorge - L'Argentière - Sunshine Run ]"
+    },
+    {
+      "url": "https://youtu.be/NNlcIU6fOu0?si=L3NaOyWtomrDwNn3",
+      "title": "briancon gorge wckc"
+    },
+    {
+      "url": "https://youtu.be/6pwKrae6hEA?si=YDNSYx3cgdjou5W_",
+      "title": "Kayaking the Briançon Gorge - GoPro RAW 4K"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/gorgas-de-asfeld-packraft-rio-durance-francia",
     "wikiloc": "https://loc.wiki/t/268961464?wa=sc",

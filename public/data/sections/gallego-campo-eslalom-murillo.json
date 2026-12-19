@@ -87,6 +87,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UeI4dDLNEdnInghi7DfLOhxOy_D7Qtc",
     "rivermap": "https://rivermap.org/map/?inf=5013#mKw---XUCQA1kLwbrjUMF19XSNSS",

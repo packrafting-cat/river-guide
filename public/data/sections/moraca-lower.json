@@ -97,6 +97,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=Y9x9SrZMPwM",
+      "title": "Rowild Packraft · PACKRAFT MORAČA RIVER LOWER SECTION"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-moraca-packraft-montenegro",
     "wikiloc": "https://loc.wiki/t/267418933?wa=sc",

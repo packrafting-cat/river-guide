@@ -86,6 +86,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.google.com/maps/d/u/0/viewer?mid=14wnonos74M9eI0_ClyOfVe7_BT8&hl=sv&ll=61.58949160847136%2C15.148902000000007&z=10",
+      "title": "Google map"
+    },
+    {
+      "url": "https://kanotcamping.se/wp-content/uploads/2021/08/KANOTKARTA_2018.pdf",
+      "title": "KANOTKARTA_2018.pdf"
+    },
+    {
+      "url": "https://www.songofthepaddle.co.uk/a-white-water-trip-on-river-voxnan-in-sweden-t8211.html",
+      "title": "blog"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-suecia-rio-voxnan-packrafting-en-un-rio-de-65-rapidos",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-bike-rafting-voxnan-river-de-rullbo-a-camp-vinstrommen-180375448",

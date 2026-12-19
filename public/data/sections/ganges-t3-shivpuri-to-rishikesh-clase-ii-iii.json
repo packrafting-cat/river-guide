@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=5Y2bbW4wr1k",
+      "title": "Andoni Put · Kayak Ganges"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ganges-india",
     "wikiloc": "https://loc.wiki/t/294786254?wa=sc",

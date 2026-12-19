@@ -120,6 +120,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=BVnUfvVg1WU",
+      "title": "Andoni Put · Kayak Dora Baltea [ Pré-Saint-Didier - Morgex & Leverogne - Chavonne ]"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-la-dora-baltea",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",

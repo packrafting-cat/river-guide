@@ -50,6 +50,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-al-riu-cardener",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1srYdToH-_UDFCr6gzaJn4CQ_3ISDkRs",

@@ -129,6 +129,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/tuvgGaQZrVo?si=oiDL0XuH5oS157y8",
+      "title": "Packraft Cañón del Deza"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1gWq7S1fPnE",
+      "title": "Packraft Río Deza"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0KlrARtiqEY&t=4s",
+      "title": "Packrafting Galícia Río Deza GX010062 1709880660378"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-kayak-rio-deza-en-galicia#section-6700070",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/merza-pasarela-do-deza-pazos-de-borden-164085405",

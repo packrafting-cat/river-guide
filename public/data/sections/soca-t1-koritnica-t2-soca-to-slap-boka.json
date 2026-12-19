@@ -102,6 +102,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",
+      "title": "Youtube Packraft explorers"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://www.wikiloc.com/hiking-trails/packrafting-rio-soca-camping-liza-ultimo-tramo-koritnica-log-cezsoski-slap-boka-bridge-179376394",

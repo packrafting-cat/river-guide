@@ -123,6 +123,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=gKp2osaTzfw",
+      "title": "Packraft rio NIve/Errobi"
+    }
+  ],
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-campo-slalom-ditxassou-itsasu-180823403",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",

@@ -76,6 +76,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/XrlI6oIaE8I?si=NWSsabbg9xERYQl8",
+      "title": "Packrafting Spain - Montrebei"
+    },
+    {
+      "url": "https://youtu.be/bYSQ7NR5tm8?si=t4zrjYVlZQRTygV1",
+      "title": "Bikerafting Montrebei - David Casalprim"
+    },
+    {
+      "url": "https://youtu.be/CstqEN-n-cI?si=H5xrv5hAFRoYoJqF",
+      "title": "Bikerafting Finestres Montrebei"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-congost-de-fet-embalse-de-canyelles-serra-del-montsec",
     "wikiloc": "https://www.wikiloc.com/rowing-trails/kayak-packraft-congost-de-montrebei-embarcador-albergue-y-pasarelas-de-montfalco-183337278",

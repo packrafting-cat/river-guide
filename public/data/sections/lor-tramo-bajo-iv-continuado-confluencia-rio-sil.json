@@ -87,6 +87,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
+      "title": "Rowild PlayList Galicia Packraft Tour"
+    },
+    {
+      "url": "https://youtu.be/qQ8SCiRR5uY?si=Mdqki7Gypputgo8J",
+      "title": "Rio Lor tramo bajo tarde"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-tramo-bajo-rio-lor-barxa-de-lor-augasmestas-164059426",

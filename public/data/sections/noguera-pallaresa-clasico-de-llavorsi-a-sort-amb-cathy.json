@@ -131,6 +131,12 @@
   ],
   "imageCaption": "Ivan en la Lavadora",
   "imageAlt": "Ivan en la Lavadora",
+  "videos": [
+    {
+      "url": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
+      "title": "Packraft Río Noguera Pallaresa día 1"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",

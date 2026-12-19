@@ -106,6 +106,12 @@
   ],
   "imageCaption": "El rápido ven ven!",
   "imageAlt": "Sergi en el rápido Ven Ven!",
+  "videos": [
+    {
+      "url": "https://youtu.be/NULggPMvffI?si=6wJE12UR7gUjUq7G",
+      "title": "kayak Rio Ara (Torla-Broto) 5km III+ -IV."
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-ro-ara-de-torla-a-broto",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-ara-torla-puente-de-la-glera-puente-del-gualar-ermita-san-clemente-broto-180796218",

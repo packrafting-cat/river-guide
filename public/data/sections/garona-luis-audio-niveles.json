@@ -67,6 +67,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/7EoZs0eF3MY?si=JzS2ZtdfwYmk_ECb",
+      "title": "Packraft Río Garona"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-garona",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-garona-bordes-bossost-182714964",

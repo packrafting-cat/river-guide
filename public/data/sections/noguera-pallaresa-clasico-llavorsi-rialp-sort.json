@@ -140,6 +140,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
+      "title": "Iteribai Youtube meeting video"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-llavorsi-pont-de-gulleri-pont-de-santa-caterina-pont-de-les-vernedes-sort-179386736",

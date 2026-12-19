@@ -109,6 +109,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/@Packraftexplorers/search?query=soca",
+      "title": "Youtube packraft Explorers"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-tramo-slap-boka-tronovo-2-justo-antes-campo-eslalom-178507641",

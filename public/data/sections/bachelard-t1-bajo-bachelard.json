@@ -47,6 +47,7 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-bachelard",
     "rivermap": "https://rivermap.org/map/?inf=392",

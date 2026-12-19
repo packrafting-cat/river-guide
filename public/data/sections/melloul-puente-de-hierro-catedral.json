@@ -76,6 +76,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
+      "title": "Rowild packraft Playlist Marruecos 2024"
+    },
+    {
+      "url": "https://youtu.be/y5h2knZRmJI?si=dT_koR1KbSLExqD2",
+      "title": "Rowild Video Melloul"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/t5-packraft-en-el-rio-melloul-marruecos-del-puente-de-hierro-a-la-catedral-rio-ahansal",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/tramo-1-puente-de-hierro-catedral-imsfrane-packrafting-marruecos-151606303",

@@ -131,6 +131,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/jdj8vpQe1ZQ?si=1heiAlWoIrbPuP_f",
+      "title": "Kayak Cabe Upper and Lower Andoni Put"
+    },
+    {
+      "url": "https://youtu.be/hyzQDpGFuSc?si=LktxToDrsSGX6a_E",
+      "title": "Río Cabe a 0.85"
+    },
+    {
+      "url": "https://youtu.be/xdibnKY_43w?si=Wxsk-rmpp2TTxctY",
+      "title": "Río Cabe"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-rio-cabe",
     "wikiloc": "https://loc.wiki/t/257963925?wa=sc",

@@ -66,6 +66,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=JI9w8aU-Mn0",
+      "title": "Andoni Put · Kayak Bhagirathi"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-rio-bhagirathi-india",
     "wikiloc": "https://loc.wiki/t/297961019?wa=sc",

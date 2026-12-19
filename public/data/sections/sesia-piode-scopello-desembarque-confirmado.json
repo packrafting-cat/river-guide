@@ -72,6 +72,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=QfxPzKzVN3s",
+      "title": "Rowild Packraft · PACKRAFT SESIA RIVER PIODE - SCOPA"
+    }
+  ],
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/sesia",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/sesia/parcours:848",

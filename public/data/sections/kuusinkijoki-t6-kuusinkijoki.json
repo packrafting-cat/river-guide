@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/jX3srnzD5rw",
+      "title": "Caide Youtube"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/t6-packrafting-kuusinkijoki-oulanka-national-park",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-kuusinkijoki-vuotunki-paljakka-180920633",

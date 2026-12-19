@@ -89,6 +89,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=AmNF5HrF3z8",
+      "title": "Andoni Put · Kayak Middle Pindar"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-pindar-india",
     "wikiloc": "https://loc.wiki/t/298087518?wa=sc",

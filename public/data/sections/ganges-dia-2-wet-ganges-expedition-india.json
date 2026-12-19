@@ -63,6 +63,12 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=5Y2bbW4wr1k",
+      "title": "Andoni Put · Kayak Ganges"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/namasteji-river-trips-expediciones-kayak-packraft-india-rio-ganges-withewater-expedition-travel-wet",
     "wikiloc": "https://loc.wiki/t/298068579?wa=sc",

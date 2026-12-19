@@ -81,6 +81,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+      "title": "Rowild playlist Mekong"
+    },
+    {
+      "url": "https://youtu.be/ImrM6sSe0Qo?si=8JzBdcD3vK3perv3",
+      "title": "Packraft Le drac"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-le-drac-packraft-en-el-mekong-packraft-festival",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/mekong-packraft-festival-camping-rivieres-le-drac-lac-du-sautet-168910380",

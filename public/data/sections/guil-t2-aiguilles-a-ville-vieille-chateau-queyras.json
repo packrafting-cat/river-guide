@@ -129,6 +129,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=yXoo46fBzBc",
+      "title": "Rowild Packraft · GUIL RIVER AIGUILLES - L'ANGE GARDIEN"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QCfYqoiC5Hg",
+      "title": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-guil",
     "wikiloc": "https://loc.wiki/t/269319644?wa=sc",

@@ -1,7 +1,18 @@
 {
  "pages": 1546,
- "missing": 147,
+ "missing": 209,
  "list": [
+  {
+   "t": "Vídeos",
+   "pages": 186,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
   {
    "t": "Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro",
    "pages": 141,
@@ -12,6 +23,39 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "Vídeos (1)",
+   "pages": 93,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Vídeos (2)",
+   "pages": 47,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "Vídeos (3)",
+   "pages": 45,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arachthos/arachtos-gorge/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Júcar (ES080): Confederación Hidrográfica del Júcar",
@@ -102,6 +146,17 @@
    "example": "/cuencas/loira/"
   },
   {
+   "t": "Packraft Río Noguera Pallaresa día 1",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Miño-Sil (ES010): Confederación Hidrográfica del Miño-Sil",
    "pages": 12,
    "langs": [
@@ -168,6 +223,17 @@
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
   },
   {
+   "t": "Rowild playlist Mekong",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drac/clasico-mekong-camping-a-puente/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Duero (ES020): Confederación Hidrográfica del Duero",
    "pages": 9,
    "langs": [
@@ -177,6 +243,17 @@
     "it"
    ],
    "example": "/rios/esla/classic-comercial-eslalom/"
+  },
+  {
+   "t": "Cinematic Media. Carlos Zarco",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/baro-collegats/"
   },
   {
    "t": "Danubio › Sava › Drina › Tara",
@@ -278,6 +355,17 @@
    "example": "/cuencas/soca-isonzo/"
   },
   {
+   "t": "Iteribai Youtube meeting video",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/baro-collegats/"
+  },
+  {
    "t": "Ulla › Deza",
    "pages": 6,
    "langs": [
@@ -331,6 +419,50 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "Rowild packraft Playlist Marruecos 2024",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/ahansal-integral/"
+  },
+  {
+   "t": "Rowild PlayList Galicia Packraft Tour",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
+  },
+  {
+   "t": "Andoni Put · Kayak Ganges",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
+  },
+  {
+   "t": "Youtube packraft Explorers",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
   },
   {
    "t": "Bojana › Lago Skadar › Morača",
@@ -443,6 +575,39 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "Koritnica Packraft Europe Meetup",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
+   "t": "Dominik Szmajda",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
+   "t": "Caide Youtube",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/kuusinkijoki/t6-kuusinkijoki/"
+  },
+  {
    "t": "Intercuenca Mediterraneo Norte",
    "pages": 5,
    "langs": [
@@ -452,6 +617,50 @@
     "it"
    ],
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
+  },
+  {
+   "t": "Packrafting sur l'Orb avec un débit de juste 1m³/s.",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/orb/t1-colombieres-tarassac/"
+  },
+  {
+   "t": "Packraft río Orb Rápido del Molino clase III",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/orb/t1-colombieres-tarassac/"
+  },
+  {
+   "t": "Packrafting río Orb francia Segundo Tobogán presa de Maynard",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/orb/t1-colombieres-tarassac/"
+  },
+  {
+   "t": "Andoni Put · Kayak Ubaye [ Les Thuiles - Ex-Infrans - Classic - Ex-Infrans du bas ]",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/"
   },
   {
    "t": "Adour › Nive",
@@ -608,6 +817,50 @@
    "example": "/rios/bergantes/bajada-con-carlos/"
   },
   {
+   "t": "Topoguia video Carlos Izquierdo",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/"
+  },
+  {
+   "t": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"
+  },
+  {
+   "t": "Descenso Río Jerte piraguas",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/jerte/alto-jerte/"
+  },
+  {
+   "t": "Rafting en Gredos. Gecko Turismo Activo aventura jerte",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/jerte/alto-jerte/"
+  },
+  {
    "t": "Ebro › Segre › Noguera Pallaresa › Llau De Comalga",
    "pages": 4,
    "langs": [
@@ -617,6 +870,39 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
+  },
+  {
+   "t": "A tocar de l'aigua. La noguera Pallaresa",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
+  },
+  {
+   "t": "Upper Soca, Koritnica, ...erste Versuche im neuen Alpacka Valkyrie, European Packraft MeetUp 2023",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
+  },
+  {
+   "t": "Kajaking in Slovenia (upper soca) at different water level",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
   },
   {
    "t": "Bojana › Lago Skadar › Cijevna/Cem",
@@ -883,6 +1169,50 @@
    "example": "/cuencas/vjosa-aoos/"
   },
   {
+   "t": "Andoni Put · Kayak Alaknanda [ Middle & Lower ]",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
+  },
+  {
+   "t": "Packraft gorges Ardeche Rainbow Arco Iris Arc de Sant Martí",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
+  },
+  {
+   "t": "Carlos Izquierdo Cabriel en Vimeo",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cabriel/contreras-presa-de-miralsol-a-puente-de-vadocanas/"
+  },
+  {
+   "t": "Andoni Put · Kayak Durance [ Briançon Gorge - L'Argentière - Sunshine Run ]",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/durance/slalom-l-argentiere-la-bessee/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Guadalquivir (ES050): Confederación Hidrográfica del Guadalquivir",
    "pages": 3,
    "langs": [
@@ -892,6 +1222,17 @@
     "it"
    ],
    "example": "/rios/guadalquivir/clasico-despues-embalse-del-tranco/"
+  },
+  {
+   "t": "Packraft rio NIve/Errobi",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/"
   },
   {
    "t": "Adour › Gave de Pau",
@@ -1521,6 +1862,127 @@
    "example": "/cuencas/vjosa-aoos/"
   },
   {
+   "t": "Pacraft surfing a las gorgas del Ardeche",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
+  },
+  {
+   "t": "Packraft río Ardèche",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
+  },
+  {
+   "t": "El impresionante del río Arnego",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Andoni Put · Kayak Bhagirathi",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges/"
+  },
+  {
+   "t": "Kayak Cabe Upper and Lower Andoni Put",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cabe/t1-alto-cabe/"
+  },
+  {
+   "t": "Kayaking in Galicia | Deza | Upper + Classic 3&4 @ 48m³",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/deza/t2-alto-deza/"
+  },
+  {
+   "t": "Andoni Put · Kayak Dora Baltea [ Pré-Saint-Didier - Morgex & Leverogne - Chavonne ]",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dora-baltea/t4-pre-saint-didier-morgex-clase-iii-iv/"
+  },
+  {
+   "t": "Drac Packraft Mekong Festival",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drac/clasico-mekong-camping-a-puente/"
+  },
+  {
+   "t": "France 2020-07-25: Packrafting / Kayaking Drôme",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
+  },
+  {
+   "t": "On descend la Drôme en Brompton et Packraft !!",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
+  },
+  {
+   "t": "50km en Packraft sur la Drôme",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
+  },
+  {
    "t": "Ebro › Barranc Del Rastre",
    "pages": 2,
    "langs": [
@@ -1543,6 +2005,17 @@
    "example": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/"
   },
   {
+   "t": "Rowild Packraft · GUIL RIVER AIGUILLES - L'ANGE GARDIEN",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/"
+  },
+  {
    "t": "Ebro › Aragon › Irati › Salazar",
    "pages": 2,
    "langs": [
@@ -1552,6 +2025,39 @@
     "it"
    ],
    "example": "/rios/irati/foz-de-lumbier/"
+  },
+  {
+   "t": "Packraft Foz de Lumbier, la Ola",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/irati/foz-de-lumbier/"
+  },
+  {
+   "t": "Kutkajoki Upper Caide Youtube",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/kitkajoki/t4-kaila-camping-juuma/"
+  },
+  {
+   "t": "Caide yOUTUBE",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/"
   },
   {
    "t": "Miño › Sil › Lor › Regueiro Do Val",
@@ -1587,6 +2093,28 @@
    "example": "/rios/mar/sol-de-riu/"
   },
   {
+   "t": "Rowild Video Melloul",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/melloul/puente-de-hierro-catedral/"
+  },
+  {
+   "t": "Packraft Rio NIve",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/"
+  },
+  {
    "t": "Ebro › Segre › Noguera Ribagorçana › Torrent De La Font",
    "pages": 2,
    "langs": [
@@ -1598,6 +2126,28 @@
    "example": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"
   },
   {
+   "t": "Bikerafting Finestres Montrebei",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"
+  },
+  {
+   "t": "Andoni Put · Kayak Middle Pindar",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/pindar/t1-upper-pindar/"
+  },
+  {
    "t": "Danubio › Sava › Sava Bohinjka",
    "pages": 2,
    "langs": [
@@ -1607,6 +2157,138 @@
     "it"
    ],
    "example": "/rios/sava-bohinjka/lago-bohinj-a-presa/"
+  },
+  {
+   "t": "Caide youtube Savinajoki",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki/"
+  },
+  {
+   "t": "Kayak tram final del riu Segre",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/"
+  },
+  {
+   "t": "Rowild Packraft Sermenza",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/"
+  },
+  {
+   "t": "Packraft Severaisse",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/"
+  },
+  {
+   "t": "Packraft Explorers",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-gorge/"
+  },
+  {
+   "t": "Souloise parte 1",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/"
+  },
+  {
+   "t": "Souloise parte 2",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/"
+  },
+  {
+   "t": "Alfredo (Fredy), Javi y Elia pasando por el puente del pueblo de Aliseda. Kayak Río Tormes. Gredos",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/tormes/alto-tormes/"
+  },
+  {
+   "t": "Rowild Packraft · PACKRAFT UNA RIVER KOSTELA - PLANDISTE",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/una/kostel-to-bosanska-krupa/"
+  },
+  {
+   "t": "Kayak - Les Gorges de Daluis (Rivière le Var - Alpes de Hte-Provence)",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/var/gorges-daluis/"
+  },
+  {
+   "t": "Secret River Exp",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/var/gorges-daluis/"
+  },
+  {
+   "t": "Kayak raft dans les Gorges de Daluis proche de Valberg Guillaumes Nice Cannes Antibes & Monaco",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/var/gorges-daluis/"
   },
   {
    "t": "15 km · Tarragona, España. Rio Ebro. Visitar la Illa dels Bous, donde hay una dozena de Toros/Bous",

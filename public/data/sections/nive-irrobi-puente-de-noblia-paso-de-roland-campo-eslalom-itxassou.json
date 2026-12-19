@@ -123,6 +123,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=gKp2osaTzfw",
+      "title": "Packraft rio NIve/Errobi"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4XbWUeCRlJQ",
+      "title": "Packraft Rio NIve"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nive-o-errobi-pais-vasco-frances",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-ascarat-paso-de-roland-campo-slalom-178909867",

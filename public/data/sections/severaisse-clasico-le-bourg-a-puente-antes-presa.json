@@ -66,6 +66,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+      "title": "Rowild playlist Mekong"
+    },
+    {
+      "url": "https://youtu.be/yiNb1DHY3Dc?si=YXVAXRVMf8AmfBOl",
+      "title": "Packraft Severaisse"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-la-severaisse-el-pequeno-himalaya-en-los-alpes",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-severaisse-ruta-rio-caminata-mekong-packraft-festival-2023-y-2024-178388070",

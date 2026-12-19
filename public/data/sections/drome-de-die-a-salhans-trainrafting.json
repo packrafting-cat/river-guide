@@ -113,6 +113,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=027R8vU-RA8",
+      "title": "France 2020-07-25: Packrafting / Kayaking Drôme"
+    },
+    {
+      "url": "https://youtu.be/h4E3Rly_Wio?si=ckLxKO8wkjUdgcXn",
+      "title": "On descend la Drôme en Brompton et Packraft !!"
+    },
+    {
+      "url": "https://youtu.be/W3MKBlb_Ijk?si=iFejpLieAzTCpc0X",
+      "title": "50km en Packraft sur la Drôme"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans",
     "wikiloc": "https://loc.wiki/t/263037881?wa=sc",

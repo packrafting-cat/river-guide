@@ -101,6 +101,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
+      "title": "Rowild playlist Mekong"
+    },
+    {
+      "url": "https://youtu.be/A_DJV6CIkYo?si=WuSkiryujw9mcdmk",
+      "title": "Packraft Durance"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-durance-riviere-gil-a-embrun-rabioux",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-durance-river-combinacion-un-coche-y-tren-tramo-de-afluente-del-gil-a-puente-mas-cercano-e-178393214",

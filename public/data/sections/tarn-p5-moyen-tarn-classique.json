@@ -90,6 +90,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=YmbJM6qj1EI",
+      "title": "Andoni Put · Kayak Moyen Tarn"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-tarn-tramo-5-moyen-tarn-classique",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-tarn-p5-moyen-tarn-classique-299407050",

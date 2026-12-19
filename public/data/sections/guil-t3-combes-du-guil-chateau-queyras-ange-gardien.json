@@ -129,6 +129,28 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/Oe7RfixqnuI?si=g-fnlp-6IO2DT-5N",
+      "title": null
+    },
+    {
+      "url": "https://youtu.be/cEmghFYqwMs?si=fF-NyVMke3sq0QRK",
+      "title": "Kayaking Middle Guil (Château Queyras - Millenium, Part 1)"
+    },
+    {
+      "url": "https://youtu.be/lMRyGqSRsDU?si=eJ5ujXbzHjTJcRLK",
+      "title": null
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yXoo46fBzBc",
+      "title": "Rowild Packraft · GUIL RIVER AIGUILLES - L'ANGE GARDIEN"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QCfYqoiC5Hg",
+      "title": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/t3-combes-du-guil-chateau-queyras-ange-gardien",
     "wikiloc": "https://loc.wiki/t/269322422?wa=sc",

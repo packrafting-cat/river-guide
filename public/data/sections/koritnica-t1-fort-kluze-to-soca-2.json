@@ -120,6 +120,20 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/@Packraftexplorers/search?query=soca",
+      "title": "Youtube packraft Explorers"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=u5MPHibMPVI",
+      "title": "Koritnica Packraft Europe Meetup"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nObnrN4GO2g",
+      "title": "Dominik Szmajda"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-koritnica-afluente-del-soca-178505718",

@@ -190,6 +190,16 @@
   ],
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/3vd2HPsZaMI",
+      "title": "Togoban de la presa de Cadeac en el Neste Aure"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4P_i77whX8w",
+      "title": "SDR-VII - NESTE D'AURE - AVRIL 2024"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-neste-aure-france-packrafting",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-rafting-neste-aure-de-st-lary-soulan-a-arreau-197217874",

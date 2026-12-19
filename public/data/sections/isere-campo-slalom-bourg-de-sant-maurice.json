@@ -87,6 +87,16 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://youtu.be/bB6sUfYozgE?si=udfS3x1lPvrFwnqE",
+      "title": "Kayak in campo slalom sull'Isere (Borg Saint-Maurice)"
+    },
+    {
+      "url": "https://youtu.be/BqPRPRLxzRc?si=QdgGTAdsiHwClS5E",
+      "title": "Isere Slalom Packraft Packrafting current-raft Robfin Kayak Bourg Saint Maurice Slalomstrecke"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/campo-de-eslalon-kayak-packraft-en-el-rio-isere-bourg-de-sant-maurice",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/campo-slalom-bourg-de-saint-maurice-montrigon-orbassy-177912038",

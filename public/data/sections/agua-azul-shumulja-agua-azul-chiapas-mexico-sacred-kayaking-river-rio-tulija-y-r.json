@@ -50,6 +50,12 @@
   "albums": null,
   "imageCaption": null,
   "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=4bt5OWZ0mgo",
+      "title": "Agua Azul"
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-rio-shumulja",
     "wikiloc": "https://loc.wiki/t/259734826?wa=sc",
