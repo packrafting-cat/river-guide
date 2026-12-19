@@ -240,7 +240,9 @@ export async function onRequest({ request, env, params }) {
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'status') return await status(env.DB, env, request);
-    if (parts.length === 2 && /^[a-z0-9-]{2,30}$/.test(parts[0]) && /^[A-Za-z0-9_.-]{1,40}$/.test(parts[1])) return await station(env.DB, env, request, parts[0], parts[1]);
+    // El código puede llevar «/» (ACA: «<provider>/<sensor>»), venga codificado o no.
+    const sid = parts.slice(1).join('/');
+    if (parts.length >= 2 && /^[a-z0-9-]{2,30}$/.test(parts[0]) && /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?$/.test(sid) && sid.length <= 60) return await station(env.DB, env, request, parts[0], sid);
     return json({ error: 'Ruta desconocida' }, 404);
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);
