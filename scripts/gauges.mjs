@@ -31,6 +31,9 @@ const SOURCES = [
   // Fuentes que aparecen en la hoja (17/12). Algunas solo dan un mapa o una portada: sin código de estación.
   ['saih-tajo', 'SAIH Tajo', false, /saihtajo\.chtajo\.es/, /estacion:([A-Z]{2}\d{2,3})/i],
   ['saih-cantabrico', 'SAIH Cantábrico', false, /saichcantabrico\.es/, /estacion[=:/]([A-Z0-9]+)/i],
+  // ACA: API REST abierta (plataforma Sentilo). El enlace es el de la API del sensor de caudal:
+  // https://aplicacions.aca.gencat.cat/sdim2/apirest/data/<provider>/<sensor> (lo propone scripts/gauge-suggest-aca.mjs).
+  ['aca', 'ACA (Catalunya)', true, /aplicacions\.aca\.gencat\.cat\/sdim2\/apirest\/data\//, /apirest\/data\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/],
   ['aca', 'ACA (Catalunya)', false, /aca\.gencat\.cat/, /(?:estacio|station|sensor)[=:/]([A-Z0-9]+)/i],
   ['embalses', 'embalses.net (embalse)', false, /embalses\.net/, /pantano-(\d+)/i],
   ['queyraft', 'Queyraft (nivel del Guil)', false, /queyraft\.com/, /water-levels-on-the-(guil)/i],

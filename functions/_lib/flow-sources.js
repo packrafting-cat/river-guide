@@ -171,6 +171,43 @@ export const SOURCES = {
       return { points: [...pts.values()].sort((a, b) => a.t - b.t) };
     },
   },
+  // ------------------------------------------------------------------ España · Cuencas Internas de Cataluña (ACA)
+  aca: {
+    name: 'ACA · Aigua en temps real', country: 'España',
+    license: 'Dades obertes de l’Agència Catalana de l’Aigua (plataforma Sentilo; dades en temps real no validades)', credit: 'Agència Catalana de l’Aigua (ACA)', home: 'https://aca.gencat.cat/ca/laigua/consulta-de-dades/dades-obertes/dades-obertes-temps-real/',
+    page: () => 'https://aplicacions.aca.gencat.cat/aetr/vishid/',
+    // id = «<provider>/<sensor>» de Sentilo. La unidad (m³/s, m o cm) sale del catálogo y se guarda en meta.
+    async fetch(id, since, env, meta) {
+      const B = 'https://aplicacions.aca.gencat.cat/sdim2/apirest';
+      const [provider, sensor] = String(id).split('/');
+      let unit = meta?.unit;
+      if (!unit) {
+        const cat = await getJson(`${B}/catalog`);
+        for (const p of cat.providers || []) {
+          if (p.provider !== provider) continue;
+          const s = (p.sensors || []).find((x) => x.sensor === sensor);
+          if (s) unit = String(s.unit || s.type || '').trim() || 'm3/s';
+        }
+        unit = unit || 'm3/s';
+      }
+      // Sentilo: fechas «dd/MM/yyyyTHH:mm:ss» en UTC; como mucho 7 días por llamada.
+      const p2 = (n) => String(n).padStart(2, '0');
+      const d = new Date(Math.max(since, Date.now() - 7 * DAY));
+      const from = `${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}T${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:00`;
+      const j = await getJson(`${B}/data/${encodeURIComponent(provider)}/${encodeURIComponent(sensor)}?limit=2000&from=${encodeURIComponent(from)}`);
+      const t = (o) => {
+        if (o.time) return Number(o.time);
+        const m = String(o.timestamp || '').match(/(\d{2})\/(\d{2})\/(\d{4})T(\d{2}):(\d{2}):(\d{2})/);
+        return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +m[6]) : Date.parse(o.timestamp);
+      };
+      const u = unit.toLowerCase();
+      const isQ = /m3|m³|l\/s|cabal/.test(u);
+      const k = /l\/s/.test(u) ? 1000 : /cm/.test(u) ? 100 : /mm/.test(u) ? 1000 : 1;
+      const rows = (j.observations || []).map((o) => [t(o), num(o.value) == null ? null : num(o.value) / k]).filter(([x]) => Number.isFinite(x));
+      if (!rows.length && !(j.observations || []).length) throw new Error(`ACA: sin lecturas recientes del sensor ${id}`);
+      return { points: isQ ? merge(rows, []) : merge([], rows), meta: { unit } };
+    },
+  },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',
