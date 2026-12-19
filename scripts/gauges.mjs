@@ -14,10 +14,12 @@ const SOURCES = [
   // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare (HTTP 401/522), así que las lecturas las trae
   // scripts/saih-ebro.mjs desde GitHub Actions con la API Open Data (clave SAIH_EBRO_API_KEY). Se pasa a true cuando el recolector traiga datos.
   ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
-  ['saih-minosil', 'SAIH Miño-Sil', false, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
+  // Miño-Sil: último nivel de la tabla resumen de su web (flow-sources.js, «saih-minosil»).
+  ['saih-minosil', 'SAIH Miño-Sil', true, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
   ['saih-duero', 'SAIH Duero', false, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
-  ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /Nest=(\d+)/i],
+  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY). Pasar a true cuando esté la clave.
+  ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
   ['smhi', 'SMHI (Suecia)', true, /smhi\.se/, /stationid=(\d+)/i],
   ['arpa-piemonte', 'ARPA Piemonte', false, /arpa\.piemonte\.it/, /CODTOT=(\d+)/i],

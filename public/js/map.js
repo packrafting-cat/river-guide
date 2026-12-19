@@ -3,7 +3,7 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact } from './tramo-info.js?v=6';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=5';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=6';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { hit } from './hit.js';
