@@ -595,7 +595,7 @@ async function main() {
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
-  const acaSuggest = await suggestAcaGauges(sections, path.join(CACHE, 'aca-catalog.json')).catch((e) => { console.warn(`Sugerencias de medidores ACA: ${e.message}`); return []; });
+  const acaSuggest = await suggestAcaGauges(sections, path.join(CACHE, 'aca-catalog-v2.json')).catch((e) => { console.warn(`Sugerencias de medidores ACA: ${e.message}`); return []; });
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);

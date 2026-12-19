@@ -40,14 +40,15 @@ async function catalog(cacheFile) {
       const key = `${s.componentType || '?'} · ${s.type || '?'} · ${s.unit || '?'}`;
       types.set(key, (types.get(key) || 0) + 1);
       const ll = loc(s.location);
-      if (!ll || !isFlow(s)) continue;
-      sensors.push([p.provider, s.sensor, s.description || s.componentDesc || s.component || '', s.unit || '', ll[0], ll[1]]);
+      // Solo caudal del río (no de canales ni conducciones).
+      if (!ll || !isFlow(s) || /canal|conducci|derivaci/i.test(`${s.description || ''} ${s.componentDesc || ''}`)) continue;
+      sensors.push([p.provider, s.sensor, s.componentDesc || s.component || s.description || '', s.unit || '', ll[0], ll[1], s.description || '']);
     }
   }
   // En el registro de la Action, para revisar qué hay en el catálogo.
   console.log(`ACA: catálogo con ${(j.providers || []).length} proveedores; ${sensors.length} sensores de caudal con ubicación.`);
   console.log(`ACA: tipos más frecuentes: ${[...types].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `${k} (${n})`).join(' | ')}`);
-  if (sensors[0]) console.log(`ACA: ejemplo de sensor: ${JSON.stringify(sensors[0])}`);
+  console.log(`ACA: ejemplos: ${sensors.slice(0, 6).map((x) => JSON.stringify(x)).join(' ')}`);
   await writeFile(cacheFile, `${JSON.stringify({ t: Date.now(), sensors })}\n`);
   return sensors;
 }
@@ -75,7 +76,7 @@ export async function suggestAcaGauges(sections, cacheFile) {
     out.push({
       id: s.id, r: s.river, s: s.section, row: s.source?.row || null, now: s.flow?.gaugeUrl || null, nowSrc: st?.src || null,
       code: `${best.provider}/${best.sensor}`, name: best.desc, river: best.desc, km: best.km,
-      conf: best.same && best.km <= 10 ? 'alta' : best.same ? 'media' : 'baja',
+      conf: best.same && best.km <= 10 ? 'alta' : best.same || best.km <= 3 ? 'media' : 'baja',
       url: `${API}/data/${best.provider}/${best.sensor}`,
       alt: cands.slice(1, 3).map((x) => ({ code: `${x.provider}/${x.sensor}`, name: x.desc, km: x.km })),
     });
