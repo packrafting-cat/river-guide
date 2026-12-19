@@ -155,7 +155,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
       : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
-    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, station: f.station || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,
+    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live || f.ranges?.length ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, station: f.station || null, ranges: f.ranges || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
     title, url, km: s.track?.km || s.km || null,
   };
@@ -298,32 +298,186 @@ const mainBasin = (list) => {
   return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
 };
 
-function riverPage(name, list, t, site) {
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const GRADE_LEGEND = [['I-II', gradeColor(2)], ['III', gradeColor(3)], ['IV', gradeColor(4)], ['V+', gradeColor(5)], ['Aguas tranquilas', AT], ['Sin grado', gradeColor(0)]];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+
+/**
+ * Página de un río (backlog 99): tramos, estadísticas, mapa con los tramos coloreados por clase,
+ * estado del caudal ahora por tramo, temporada (descensos por mes), blog, Google My Maps, fuentes y vídeos.
+ * `days` = descensos del río sacados del calendario ({ d, id }).
+ */
+function riverPage(name, list, t, site, days = []) {
   const r = riverSlug(list[0]);
   const label = list[0].kind === 'river' ? `Río ${name}` : name;
   const url = `${site}/rios/${r}/`;
   const countries = [...new Set(list.map((s) => s.country).filter(Boolean))];
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
-  const img = list.find((s) => s.image);
+  const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
   const verified = list.some((s) => s.verified);
   const bn = mainBasin(list);
+  const h = heroPic(img);
+  // Cadena de afluentes más repetida (cortada en el propio río).
+  const chain = (() => {
+    const nz = (v) => norm(v).replace(/c/g, 'z');
+    const rn = nz(name), n = new Map();
+    for (const s of list) {
+      const parts = String(s.basinChain || '').split('›').map((x) => x.trim()).filter(Boolean);
+      const i = parts.findIndex((x) => nz(x) === rn || nz(x).includes(rn) || (rn.includes(nz(x)) && nz(x).length > 3));
+      const c = (i >= 0 ? parts.slice(0, i + 1) : parts).join(' › ');
+      if (c.includes('›')) n.set(c, (n.get(c) || 0) + 1);
+    }
+    return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  })();
+
+  // --- Estadísticas
+  const rivers = list.filter((s) => !s.flatwater);
+  const gmins = rivers.map((s) => s.gmin || s.gmax).filter(Boolean), gmaxs = rivers.map((s) => s.gmax).filter(Boolean);
+  const gradeRange = gmins.length ? (Math.min(...gmins) === Math.max(...gmaxs) ? ROMAN[Math.min(...gmins)] : `${ROMAN[Math.min(...gmins)]} a ${ROMAN[Math.max(...gmaxs)]}`) : '';
+  const prof = list.filter((s) => s.profile?.drop != null && s.profile?.km);
+  const drop = prof.reduce((a, s) => a + s.profile.drop, 0);
+  const pkm = prof.reduce((a, s) => a + s.profile.km, 0);
+  const steep = prof.filter((s) => s.profile.grad != null).sort((a, b) => b.profile.grad - a.profile.grad)[0];
+  const ratings = list.map((s) => s.rating).filter(Boolean);
+  const dates = [...new Set(days.map((x) => x.d))].sort();
+  const yrs = new Set(dates.map((d) => d.slice(0, 4)));
+  const stats = [
+    ['Tramos', `${list.length}`],
+    km && ['Kilómetros', `<span data-km="${km}">${fmtKm(km)} km</span><small>suma de los tramos</small>`],
+    gradeRange && ['Dificultad', `Clase ${esc(gradeRange)}`],
+    pkm >= 1 && ['Desnivel', `${Math.round(drop)} m<small>en ${fmtKm(pkm)} km con perfil</small>`],
+    pkm >= 1 && ['Pendiente media', `${String(Math.round((drop / pkm) * 10) / 10).replace('.', ',')} m/km`],
+    steep && ['Tramo más empinado', `<a href="${esc(steep.page)}">${esc(steep.section)}</a><small>${String(steep.profile.grad).replace('.', ',')} m/km</small>`],
+    dates.length && ['Días en el río', `${dates.length}<small>${yrs.size > 1 ? `en ${yrs.size} años` : `en ${[...yrs][0]}`}</small>`],
+    dates.length && ['Último descenso', `<a href="/calendario/?dia=${dates.at(-1)}">${esc(fmtDate(dates.at(-1)))}</a>`],
+    ratings.length && ['Valoración media', `<span class="stars">${stars(Math.round(avg(ratings)))}</span>`],
+  ].filter(Boolean);
+
+  // --- Tramos (con descensos de cada uno)
+  const nDays = new Map();
+  for (const x of days) nDays.set(x.id, (nDays.get(x.id) || 0) + 1);
+  const items = list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}${nDays.get(x.id) ? ` · <span>${nDays.get(x.id)} descenso${nDays.get(x.id) > 1 ? 's' : ''}</span>` : ''}${x.rating ? ` · ${stars(x.rating)}` : ''}</small>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</span></a></li>`).join('');
+
+  // --- Caudal ahora: tramos de río con estación, enlace de medidor, Rivermap o rango
+  const flowList = list.filter((s) => s.kind === 'river' && (s.flow?.stations?.length || s.flow?.gaugeUrl || s.links?.rivermap || s.flow?.ranges?.length));
+  const withApi = flowList.filter((s) => s.flow?.stations?.some((x) => x.api));
+  const flowOrder = [...withApi, ...flowList.filter((s) => !withApi.includes(s))];
+  const stations = new Map();
+  for (const s of list) for (const x of s.flow?.stations || []) {
+    const k = x.api ? `${x.src}:${x.id}` : x.url;
+    if (!stations.has(k)) stations.set(k, { ...x, n: 0 });
+    stations.get(k).n++;
+  }
+  const stList = [...stations.values()].sort((a, b) => Number(b.api) - Number(a.api) || b.n - a.n);
+
+  // --- Temporada (descensos por mes)
+  const perMonth = Array(12).fill(0);
+  for (const d of dates) perMonth[Number(d.slice(5, 7)) - 1]++;
+  const maxM = Math.max(...perMonth);
+
+  // --- Blog: artículos sin repetir; si varios tramos comparten artículo, es el del río.
+  const blogs = new Map();
+  for (const s of list) if (s.links?.blog) {
+    const u = s.links.blog;
+    if (!blogs.has(u)) blogs.set(u, { url: u, draft: s.blogState === 'draft', secs: [] });
+    blogs.get(u).secs.push(s);
+  }
+  const blogList = [...blogs.values()].sort((a, b) => Number(a.draft) - Number(b.draft) || b.secs.length - a.secs.length);
+  const riverBlog = blogList.find((b) => !b.draft && b.secs.length > 1) || (blogList.length === 1 && !blogList[0].draft ? blogList[0] : null);
+  const blogTitle = (u) => decodeURIComponent(u.replace(/\/+$/, '').split('/').pop() || u).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+  // --- Google My Maps: el más repetido incrustado; los demás, enlace.
+  const mm = new Map();
+  for (const s of list) {
+    const mid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
+    if (mid) { if (!mm.has(mid)) mm.set(mid, { mid, url: s.links.myMaps, secs: [] }); mm.get(mid).secs.push(s); }
+  }
+  const mmList = [...mm.values()].sort((a, b) => b.secs.length - a.secs.length);
+
+  // --- Fuentes del río (una por río) y por tramo
+  const riverLinks = [];
+  const seenU = new Set();
+  for (const [k, lbl] of [['eauxVives', 'Eaux-Vives · río'], ['riverApp', 'RiverApp · río']]) {
+    for (const s of list) { const u = s.links?.[k]; if (u && !seenU.has(u)) { seenU.add(u); riverLinks.push(`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${srcIcon(k)}${lbl}</a>`); } }
+  }
+  const SRC_COLS = [['rivermap', 'Rivermap'], ['eauxVivesSection', 'Eaux-Vives'], ['wwGuide', 'whitewater.guide'], ['trailCode', 'The Trail Code'], ['kayakingSpain', 'Kayaking Spain'], ['wikiloc', 'Wikiloc']];
+  const usedCols = SRC_COLS.filter(([k]) => list.some((s) => s.links?.[k]));
+
+  // --- Vídeos sin repetir
+  const vids = [];
+  const seenV = new Set();
+  for (const s of list) for (const v of s.videos || []) { const k = ytId(v.url) || v.url; if (!seenV.has(k)) { seenV.add(k); vids.push(v); } }
+
+  const mapData = list.map((s) => ({ id: s.id, n: s.section, p: s.page, g: s.grade || null, c: colorFor(s), s: s.start || null, e: s.end || null, t: !!s.track, k: s.km || null }));
+  const flowData = flowOrder.map((s) => ({ id: s.id, kind: s.kind, grade: s.grade || null, flow: s.flow || null, links: s.links?.rivermap ? { rivermap: s.links.rivermap } : null }));
+  const nav = [['#tramos', 'Tramos'], ['#mapa', 'Mapa'], flowList.length && ['#caudal', 'Caudal ahora'], dates.length && ['#temporada', 'Temporada'], blogList.length && ['#blog', 'Blog'], mmList.length && ['#mymaps', 'My Maps'], (riverLinks.length || usedCols.length || stList.length) && ['#fuentes', 'Fuentes y medidores'], vids.length && ['#videos', 'Vídeos']].filter(Boolean);
+
   return withMeta(t.head, {
     title: `${label} en packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=1">',
   }) + `
-  <main class="tramo">
-    <section class="hero-guide hero-index${img && /^https:\/\/lh3\./.test(img.image) ? ' hero-pic' : ''}"${img && /^https:\/\/lh3\./.test(img.image) ? ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` : ''}><div class="wrap">
+  <main class="tramo rio">
+    <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>${esc(label)}</h1>
       <p class="lead">${esc(countries.join(' · '))} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${bn ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
-      <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a></div>
+      ${chain ? `<p class="basin-chain">${esc(chain)}</p>` : ''}
+      <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a>${riverBlog ? `<a class="btn big ghost" href="${esc(riverBlog.url)}" target="_blank" rel="noopener">📖 Artículo en el blog</a>` : ''}</div>
     </div></section>
     <div class="wrap idx">
-      <ol class="sections tr-river-list">${list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('')}</ol>
+      ${verified ? '' : '<p class="warn">Río con tramos pendientes de revisar por Packrafting.cat: datos orientativos.</p>'}
+      <nav class="tr-jump" aria-label="En esta página">${nav.map(([hh, l]) => `<a href="${hh}">${l}</a>`).join('')}</nav>
+      <dl class="facts tr-facts rio-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+
+      <section id="tramos" class="tr-block"><h2>Tramos <small>${list.length}</small></h2>
+        <ol class="sections tr-river-list">${items}</ol>
+      </section>
+
+      <section id="mapa" class="tr-block"><h2>Mapa del río</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa con los tramos del río"></div>
+        <p class="rio-legend">${GRADE_LEGEND.filter(([, c]) => list.some((s) => colorFor(s) === c)).map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}<span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+
+      ${flowList.length ? `<section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación de cada tramo según el último dato de su estación y el rango recomendado.</p>
+        <ul class="rio-flow">${flowOrder.map((s, i) => `<li><a class="rio-flow-name" href="${esc(s.page)}"><i class="gb" style="background:${colorFor(s)}">${esc(s.grade || '–')}</i>${esc(s.section)}</a><div data-rio-flow="${i}"></div></li>`).join('')}</ul>
+      </section>` : ''}
+
+      ${dates.length ? `<section id="temporada" class="tr-block"><h2>Temporada <small>cuándo lo hemos bajado</small></h2>
+        <div class="rio-months" role="img" aria-label="Días en el río por mes">${perMonth.map((n, i) => `<div title="${n} día${n === 1 ? '' : 's'}"><span style="height:${maxM ? Math.round((n / maxM) * 100) : 0}%"></span><b>${n || ''}</b><small>${MONTHS[i]}</small></div>`).join('')}</div>
+        <p class="note">${dates.length} día${dates.length > 1 ? 's' : ''} en el río entre ${esc(fmtDate(dates[0]))} y ${esc(fmtDate(dates.at(-1)))}. <a href="/calendario/?${new URLSearchParams({ q: name, ambito: 'todos' })}">Ver en el calendario →</a></p>
+      </section>` : ''}
+
+      ${blogList.length ? `<section id="blog" class="tr-block"><h2>En el blog</h2>
+        <ul class="rio-blog">${blogList.map((b) => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(blogTitle(b.url))}</b>${b.draft ? ' <span class="bm draft">en construcción</span>' : ''}<small>${b.secs.length > 1 && b.secs.length === list.length ? 'Todo el río' : esc(b.secs.map((s) => s.section).join(' · '))}</small></a></li>`).join('')}</ul>
+      </section>` : ''}
+
+      ${mmList.length ? `<section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
+        <iframe class="tr-embed rio-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(mmList[0].mid)}" allowfullscreen></iframe>
+        <p class="note">${mmList[0].secs.length === list.length ? 'Mapa de todo el río.' : `Mapa de ${esc(mmList[0].secs.map((s) => s.section).join(' · '))}.`} <a href="${esc(mmList[0].url)}" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a></p>
+        ${mmList.length > 1 ? `<p class="links">${mmList.slice(1).map((m) => `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${srcIcon('myMaps')}${esc(m.secs.map((s) => s.section).join(' · '))}</a>`).join('')}</p>` : ''}
+      </section>` : ''}
+
+      ${riverLinks.length || usedCols.length || stList.length ? `<section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        ${riverLinks.length ? `<div class="links">${riverLinks.join('')}</div>` : ''}
+        ${usedCols.length ? `<div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th>${usedCols.map(([k, l]) => `<th>${srcIcon(k)}${l}</th>`).join('')}</tr></thead>
+          <tbody>${list.map((s) => `<tr><td><a href="${esc(s.page)}">${esc(s.section)}</a></td>${usedCols.map(([k, l]) => `<td>${s.links?.[k] ? `<a href="${esc(s.links[k])}" target="_blank" rel="noopener" title="${esc(l)} · ${esc(s.section)}">↗</a>` : '<span class="na">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+        ${stList.length ? `<h3>Estaciones de aforo</h3><ul class="rio-stations">${stList.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.id || x.name)} ↗</a><small>${esc(x.name || x.src || '')}${x.api ? ' · con gráfica en la ficha' : ' · solo enlace'} · ${x.n} tramo${x.n > 1 ? 's' : ''}</small></li>`).join('')}</ul>` : ''}
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>` : ''}
+
+      ${vids.length ? `<section id="videos" class="tr-block"><h2>Vídeos <small>${vids.length}</small></h2>${videosHtml(vids)}</section>` : ''}
+
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+  <script type="application/json" id="rio-data">${JSON.stringify({ river: name, map: mapData, flow: flowData }).replace(/</g, '\\u003c')}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=1"></script>');
 }
 
 // Lista de tramos (misma tarjeta que la página del río).
@@ -451,6 +605,12 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
       byKey.get(k).add(e.d);
     }
   }
+  // Días en el río (todas las entradas del calendario de sus tramos, por id o por nombre de río).
+  const calAll = existsSync(calFile) ? JSON.parse(await readFile(calFile, 'utf8')) : [];
+  const daysOf = (list) => {
+    const ids = new Set(list.map((x) => x.id)), rn = norm(list[0].river);
+    return calAll.filter((e) => ids.has(e.id) || norm(e.r) === rn).map((e) => ({ d: e.d, id: ids.has(e.id) ? e.id : null }));
+  };
   const descentsOf = (x) => [...(byKey.get(descentKey(x.river, x.section)) || [])].sort().reverse();
   const byRiver = new Map();
   for (const s of sections) {
@@ -464,7 +624,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   for (const [r, list] of byRiver) {
     list.sort((a, b) => coll.compare(a.section || '', b.section || ''));
     keep.add(r);
-    if (await writeIfChanged(path.join(publicDir, 'rios', r, 'index.html'), riverPage(list[0].river, list, t, site))) n++;
+    if (await writeIfChanged(path.join(publicDir, 'rios', r, 'index.html'), riverPage(list[0].river, list, t, site, daysOf(list)))) n++;
     for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site, descentsOf(s)))) n++;
   }
   // Borra páginas de ríos y tramos que ya no existen.
