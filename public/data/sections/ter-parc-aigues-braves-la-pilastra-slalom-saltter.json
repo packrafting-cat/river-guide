@@ -64,10 +64,10 @@
     "stations": [
       {
         "src": "aca",
-        "id": null,
-        "api": false,
+        "id": "AFORAMENT-EST/CALC001218",
+        "api": true,
         "name": "ACA (Catalunya)",
-        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid//?lang=es#riverChartModal",
+        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
         "label": null
       }
     ]

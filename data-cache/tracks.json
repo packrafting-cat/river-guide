@@ -2407,6 +2407,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:19.751Z"
  },
+ "lukhunistkali-tx-lower-lukhunistkali": {
+  "key": "c42e9f577499",
+  "status": "ok",
+  "km": 9.95,
+  "matched": true,
+  "at": "2026-12-19T06:58:25.939Z"
+ },
  "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re": {
   "key": "6ed70e4b7e93",
   "status": "ok",
@@ -4356,8 +4363,8 @@
   "key": "be3aeea8e085",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-18T08:00:26.002Z"
+  "tries": 5,
+  "at": "2026-12-19T06:57:48.423Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
   "key": "58995a4441a4",
@@ -4427,6 +4434,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:19:08.357Z"
+ },
+ "usumacinta-t2-chicozapote-iii-big-springs-to-el-playon-class-ii-iii-45-km": {
+  "key": "b958be889318",
+  "status": "ok",
+  "km": 43.94,
+  "matched": true,
+  "at": "2026-12-19T06:59:07.722Z"
  },
  "usumacinta-t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras": {
   "key": "33102ab0ffb4",

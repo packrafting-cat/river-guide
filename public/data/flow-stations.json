@@ -1,5 +1,79 @@
 [
   {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC000166",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+      "ter-kab-sprint-giant-slalom"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC000719",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "cardener-t1-presa-llosa-de-cavall-a-olius"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC000737",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "cardener-t2-presa-de-san-ponc-a-presa"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC001130",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "ter-tx-de-ripoll-a-montesquiu"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC001218",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+      "ter-bescano-girona"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC001228",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC001304",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "llobregat-t2-sector-pont-de-pedret"
+    ]
+  },
+  {
+    "src": "aca",
+    "id": "AFORAMENT-EST/CALC001543",
+    "name": null,
+    "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+    "tramos": [
+      "ter-packraft-al-riu-ter-del-pasteral-a-bonmati"
+    ]
+  },
+  {
     "src": "arso",
     "id": "H8031",
     "name": "Kršovec",

@@ -57,15 +57,18 @@
     "trailCode": "https://thetrailcode.com/rios/lukhunistkali/aguas-arriba-de-abari-al-enlace-con-la-ultima-seccion"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.95,
+    "matched": true
+  },
   "page": "/rios/lukhunistkali/tx-lower-lukhunistkali/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

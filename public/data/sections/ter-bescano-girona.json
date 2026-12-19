@@ -42,7 +42,29 @@
     "sheet": "Rutas",
     "row": 44
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://aplicacions.aca.gencat.cat/sdim2/apirest/data/AFORAMENT-EST/CALC001218",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "aca",
+      "id": "AFORAMENT-EST/CALC001218",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "aca",
+        "id": "AFORAMENT-EST/CALC001218",
+        "api": true,
+        "name": "ACA (Catalunya)",
+        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczONiQnCEy_AyfbSzap5ttZPI7AeI9G1CH8KeQEDTJEpGe6bZKyPpfWtNQdc_Xv5x8_XFGZYjZrHWwx5Alc8Vg1lfFAk9AkyBDK1-nLEl3q2L3zgaBUE",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczONiQnCEy_AyfbSzap5ttZPI7AeI9G1CH8KeQEDTJEpGe6bZKyPpfWtNQdc_Xv5x8_XFGZYjZrHWwx5Alc8Vg1lfFAk9AkyBDK1-nLEl3q2L3zgaBUE",

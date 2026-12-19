@@ -67,11 +67,11 @@
     "stations": [
       {
         "src": "aca",
-        "id": null,
-        "api": false,
+        "id": "AFORAMENT-EST/CALC001304",
+        "api": true,
         "name": "ACA (Catalunya)",
-        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/?lang=es#riverChartModal",
-        "label": "Conques Internet"
+        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+        "label": null
       }
     ]
   },

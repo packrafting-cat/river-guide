@@ -44,7 +44,7 @@
   },
   "flow": {
     "gauge": null,
-    "gaugeUrl": null,
+    "gaugeUrl": "https://aplicacions.aca.gencat.cat/sdim2/apirest/data/AFORAMENT-EST/CALC001543",
     "min": null,
     "good": null,
     "max": null,
@@ -57,6 +57,21 @@
         "max": 80,
         "gmin": 35,
         "gmax": 65
+      }
+    ],
+    "station": {
+      "src": "aca",
+      "id": "AFORAMENT-EST/CALC001543",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "aca",
+        "id": "AFORAMENT-EST/CALC001543",
+        "api": true,
+        "name": "ACA (Catalunya)",
+        "url": "https://aplicacions.aca.gencat.cat/aetr/vishid/",
+        "label": null
       }
     ]
   },
