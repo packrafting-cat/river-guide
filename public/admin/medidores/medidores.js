@@ -15,7 +15,7 @@ $('#kpis').innerHTML = [
   [withId, 'estaciones distintas identificadas'],
   [(g.generic?.length || 0) + (g.unknown?.length || 0), 'enlaces sin estación concreta'],
   [g.missing, 'tramos verificados de río sin medidor'],
-  [g.suggest?.length ?? '–', 'estaciones propuestas (Francia)'],
+  [g.suggest?.length ?? '–', 'estaciones propuestas (Francia, Cataluña, Eslovenia)'],
 ].map(([n, t]) => `<div class="kpi"><b>${esc(n ?? 0)}</b><small>${esc(t)}</small></div>`).join('');
 
 const sug = g.suggest || [];

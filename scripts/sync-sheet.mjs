@@ -36,6 +36,7 @@ import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation, gaugeStations, flowStationList } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
+import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesOf } from './countries.mjs';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { writeGradientStats } from './gradients.mjs';
@@ -597,6 +598,8 @@ async function main() {
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
   const acaSuggest = await suggestAcaGauges(sections, path.join(CACHE, 'aca-catalog-v2.json')).catch((e) => { console.warn(`Sugerencias de medidores ACA: ${e.message}`); return []; });
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
+  const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
+  if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
