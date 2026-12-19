@@ -52,13 +52,13 @@
     "station": {
       "src": "saih-duero",
       "id": "EA085",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-duero",
         "id": "EA085",
-        "api": false,
+        "api": true,
         "name": "SAIH Duero",
         "url": "https://www.saihduero.es/risr/EA085",
         "label": null

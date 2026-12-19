@@ -755,6 +755,46 @@
     ]
   },
   {
+    "src": "saih-duero",
+    "id": "EA011",
+    "name": "Porma en la salida embalse de Porma",
+    "url": "https://www.saihduero.es/risr/EA011",
+    "tramos": [
+      "porma-leon",
+      "porma-leon-2",
+      "porma-leon-3"
+    ]
+  },
+  {
+    "src": "saih-duero",
+    "id": "EA085",
+    "name": null,
+    "url": "https://www.saihduero.es/risr/EA085",
+    "tramos": [
+      "tormes-alto-tormes",
+      "tormes-alto-tormes-2"
+    ]
+  },
+  {
+    "src": "saih-duero",
+    "id": "EA102",
+    "name": "EA102. Caudal en Esla en Las Salas",
+    "url": "https://www.saihduero.es/risr/EA102",
+    "tramos": [
+      "esla-t1-de-cremenes-a-sabero",
+      "esla-t1-de-cremenes-a-sabero-2"
+    ]
+  },
+  {
+    "src": "saih-duero",
+    "id": "EA710",
+    "name": "Esla en Villalobar",
+    "url": "https://www.saihduero.es/risr/EA710",
+    "tramos": [
+      "esla-classic-comercial-eslalom"
+    ]
+  },
+  {
     "src": "saih-ebro",
     "id": "A017",
     "name": "Fraga",

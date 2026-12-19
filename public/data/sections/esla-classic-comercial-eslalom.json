@@ -52,13 +52,13 @@
     "station": {
       "src": "saih-duero",
       "id": "EA710",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-duero",
         "id": "EA710",
-        "api": false,
+        "api": true,
         "name": "SAIH Duero",
         "url": "https://www.saihduero.es/risr/EA710",
         "label": "Esla en Villalobar"
