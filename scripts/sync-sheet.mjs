@@ -279,6 +279,9 @@ async function readSheet(token) {
   const values = (await r.json()).values;
   await addLinkColumn(token, values, 'KayakingSpain PDF', '__ksPdf');
   // Sitios de Google Maps de las columnas Inicio y Fin (solo para la auditoría de /admin/trazados/).
+  await addLinkColumn(token, values, 'Vídeos', '__vid1');
+  await addLinkColumn(token, values, 'Vídeos 2', '__vid2');
+  await addLinkColumn(token, values, 'Vídeos 3', '__vid3');
   await addLinkColumn(token, values, 'Eaux Vives Topo', '__ev1');
   await addLinkColumn(token, values, 'Eaux Vives Topo 2', '__ev2');
   await addLinkColumn(token, values, 'Inicio', '__inicioLink');
@@ -442,6 +445,7 @@ function buildSection(get, id, sourceRow) {
     albums: pick?.gallery?.length ? [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u)) : null,
     imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
+    videos: videoList(get),
     links: Object.fromEntries(Object.entries({
       blog: hasPost ? blogLink : null,
       wikiloc: url(get('wikilocUrl')),
@@ -461,6 +465,31 @@ function buildSection(get, id, sourceRow) {
       trailCode: url(get('trailCodeUrl')),
     }).filter(([, v]) => v)),
   };
+}
+
+/**
+ * Vídeos del tramo: columnas «Vídeos», «Vídeos 2», «Vídeos 3» (texto = título, hipervínculo = enlace),
+ * «Vídeos más» (una línea por vídeo: «título enlace») y videoUrl. Sin repetidos (mismo vídeo de YouTube).
+ */
+function videoList(get) {
+  const out = [];
+  const key = (u) => (u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1] || u.replace(/[?#].*$/, '');
+  const add = (u, title) => {
+    u = url(u);
+    if (!u || out.some((v) => key(v.url) === key(u))) return;
+    const t = clean(String(title || '').replace(/https?:\/\/\S+/g, '')).trim();
+    out.push({ url: u, title: t || null });
+  };
+  for (const [c, l] of [['Vídeos', '__vid1'], ['Vídeos 2', '__vid2'], ['Vídeos 3', '__vid3']]) {
+    const text = get(c) || '';
+    add(get(l) || (text.match(/https?:\/\/\S+/) || [])[0], text);
+  }
+  for (const line of String(get('Vídeos más') || '').split(/\n+/)) {
+    const m = line.match(/https?:\/\/\S+/);
+    if (m) add(m[0], line);
+  }
+  add(get('videoUrl'), null);
+  return out.length ? out : null;
 }
 
 // Cuenca para el filtro del mapa (nombre oficial en España; «Mar» y «Lago» no son cuencas).

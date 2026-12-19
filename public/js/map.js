@@ -316,6 +316,12 @@ function bindSearch() {
 /** Fotos del tramo para el visor. Hoy solo la destacada; preparado para d.gallery = [{src, alt, caption}]. */
 const galleryItems = tramoPhotos;
 
+const ytId = (u) => (String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+/** Lista de vídeos del tramo (columnas Vídeos, Vídeos 2, Vídeos 3, Vídeos más y videoUrl). */
+const videosHtml = (list) => (list?.length ? `<ul class="videos">${list.map((v) => {
+  const id = ytId(v.url);
+  return `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : '<span class="v-ico">🎬</span>'}<span>${esc(v.title || 'Vídeo')}</span></a></li>`;
+}).join('')}</ul>` : '');
 const SRC_ICON = {"rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
 const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
@@ -394,7 +400,7 @@ function detailHtml(d) {
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';
-  const links = LINKS.filter(([k]) => d.links?.[k]).map(([k, label, cls]) =>
+  const links = LINKS.filter(([k]) => d.links?.[k] && !(k === 'video' && d.videos?.length)).map(([k, label, cls]) =>
     k === 'blog' && draft
       ? `<a class="btn draft" href="${esc(d.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
       : `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
@@ -424,6 +430,7 @@ function detailHtml(d) {
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
       ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
       ${flow}
+      ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}

@@ -153,3 +153,8 @@
 .basin-rivers ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .basin-rivers small { color: var(--muted, #667); }
 .basin-river .basin-chain { margin: -.2em 0 .6em; }
+.videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.videos a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; font-size: .9em; line-height: 1.3; }
+.videos img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #e3e7ea; }
+.videos .v-ico { display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 6px; background: #e3e7ea; font-size: 1.6em; }
+.videos a:hover span { text-decoration: underline; }

@@ -53,6 +53,12 @@ const LINKS = [
   ['photos', 'Fotos'],
   ['photos2', 'Más fotos'],
 ];
+const ytId = (u) => (String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+/** Lista de vídeos del tramo (columnas Vídeos, Vídeos 2, Vídeos 3, Vídeos más y videoUrl). */
+const videosHtml = (list) => (list?.length ? `<ul class="videos">${list.map((v) => {
+  const id = ytId(v.url);
+  return `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : '<span class="v-ico">🎬</span>'}<span>${esc(v.title || 'Vídeo')}</span></a></li>`;
+}).join('')}</ul>` : '');
 const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228';
 const gPoint = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}`;
 const gRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
@@ -88,7 +94,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=8">
+  <link rel="stylesheet" href="/css/tramo.css?v=9">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -143,7 +149,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const live = (f.stations || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
   const hasFlow = f.min || f.good || f.max || f.gauge || live;
   const draft = s.blogState === 'draft';
-  const links = LINKS.filter(([k]) => s.links?.[k]).map(([k, label, cls]) =>
+  const links = LINKS.filter(([k]) => s.links?.[k] && !(k === 'video' && s.videos?.length)).map(([k, label, cls]) =>
     k === 'blog' && draft
       ? `<a class="btn draft" href="${esc(s.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
       : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
@@ -155,7 +161,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], links && ['#enlaces', 'Enlaces'],
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -269,6 +275,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
           ${descents.length ? `<section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${descents.length}</small></h2>
             <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>
           </section>` : ''}
+          ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
       </div>
 
