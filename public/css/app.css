@@ -444,3 +444,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .videos img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #e3e7ea; }
 .videos .v-ico { display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 6px; background: #e3e7ea; font-size: 1.6em; }
 .videos a:hover span { text-decoration: underline; }
+
+/* Flechas del sentido de la corriente en el tramo seleccionado */
+.flow-arrow { background: none; border: 0; }
+.flow-arrow svg { display: block; filter: drop-shadow(0 0 1px rgba(0,0,0,.35)); }

@@ -1,6 +1,7 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
+import { flowArrows } from './flow-arrows.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
@@ -39,7 +40,10 @@ if (el && window.L && data.start) {
     pts.push(data.end);
     L.circleMarker(data.end, { radius: 7, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
       .bindTooltip('Fin (desembarque)').addTo(map);
-    L.polyline([data.start, data.end], { color: '#0b2230', weight: 4, opacity: 0.75, dashArray: '10 8' }).addTo(map);
+    const straight = L.polyline([data.start, data.end], { color: '#0b2230', weight: 4, opacity: 0.75, dashArray: '10 8' }).addTo(map);
+    // Sin track, una flecha a mitad de la línea recta; con track, se quita al dibujar las del track.
+    var straightArrow = flowArrows(L, [data.start, data.end], { color: '#0b2230', count: 1 }).addTo(map);
+    straight.bindTooltip('Línea recta de embarque a desembarque (no es el recorrido)', { sticky: true });
   }
   if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
   else map.setView(data.start, 12);
@@ -53,6 +57,8 @@ if (el && window.L && data.start) {
       L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(map);
       const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
         .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true }).addTo(map);
+      if (typeof straightArrow !== 'undefined' && straightArrow) map.removeLayer(straightArrow);
+      flowArrows(L, t.coords).addTo(map);
       map.fitBounds(line.getBounds(), { padding: [30, 30], maxZoom: 15 });
     }).catch(() => {});
   }
@@ -65,6 +71,19 @@ document.querySelector('[data-gallery]')?.addEventListener('click', () => openGa
 document.querySelector('.tr-gal')?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-i]');
   if (b) openGallery(photos, Number(b.dataset.i), { albums });
+});
+// Galería: 3 fotos y el resto con «Ver más».
+document.querySelector('[data-gal-more]')?.addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('.tr-gal .gal-more').forEach((x) => { x.hidden = !open; });
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? 'Ver menos fotos' : `Ver más fotos (${document.querySelectorAll('.tr-gal .gal-more').length})`;
+});
+// «¿Tienes información?»: abre el formulario de corrección de la comunidad si está; si no, el correo.
+document.querySelector('[data-share-info]')?.addEventListener('click', (e) => {
+  const fix = document.querySelector('[data-fix]');
+  if (fix) { e.preventDefault(); fix.click(); }
 });
 document.querySelectorAll('[data-mosaic]').forEach((b) => b.addEventListener('click', () => openGallery(photos, 0, { mosaic: true, albums })));
 

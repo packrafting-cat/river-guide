@@ -158,3 +158,18 @@
 .videos img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #e3e7ea; }
 .videos .v-ico { display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 6px; background: #e3e7ea; font-size: 1.6em; }
 .videos a:hover span { text-decoration: underline; }
+
+/* Leyenda del mapa y flechas del sentido de la corriente */
+.tr-legend { list-style: none; margin: 8px 0 0; padding: 0 6px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.tr-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.tr-legend .lg-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.tr-legend .lg-line { width: 22px; height: 0; border-top: 4px solid #1e6fd9; border-radius: 2px; }
+.tr-legend .lg-dash { border-top: 4px dashed #0b2230; }
+.tr-legend .lg-arrow { color: #1e6fd9; font-style: normal; font-size: 13px; transform: rotate(-90deg); }
+.flow-arrow { background: none; border: 0; }
+.flow-arrow svg { display: block; filter: drop-shadow(0 0 1px rgba(0,0,0,.35)); }
+
+/* Descensos y galería reducida */
+.tr-none { margin: 0 0 6px; color: var(--muted); }
+.tr-share-info { margin: 10px 0 0; font-size: 14px; }
+.gal-actions { margin: 10px 0 0; }

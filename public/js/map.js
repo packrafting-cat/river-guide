@@ -1,3 +1,4 @@
+import { flowArrows } from './flow-arrows.js';
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
@@ -447,7 +448,9 @@ async function select(id, { fly = true } = {}) {
   selectionLayer.clearLayers();
   L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
   if (s.e) {
-    L.polyline([s.p, s.e], { color: '#ffd400', weight: 4, opacity: 0.9, dashArray: '10 8' }).addTo(selectionLayer);
+    L.polyline([s.p, s.e], { color: '#ffd400', weight: 4, opacity: 0.9, dashArray: '10 8' })
+      .bindTooltip('Línea recta de embarque a desembarque (no es el recorrido)', { sticky: true }).addTo(selectionLayer);
+    if (!s.tr) flowArrows(L, [s.p, s.e], { color: '#b38f00', count: 1 }).addTo(selectionLayer);
     L.circleMarker(s.e, { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
       .bindTooltip('Fin del tramo').addTo(selectionLayer);
   }
@@ -512,6 +515,7 @@ async function drawTrack(s, fly) {
   const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
     .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true });
   selectionLayer.addLayer(casing); selectionLayer.addLayer(line);
+  selectionLayer.addLayer(flowArrows(L, t.coords));
   casing.bringToBack();
   if (fly) {
     const mobile = window.innerWidth < 720;

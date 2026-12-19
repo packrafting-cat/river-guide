@@ -94,7 +94,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -118,6 +118,8 @@ const fmtCoord = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
 const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function sectionPage(s, siblings, t, site, descents = []) {
+  // Días en el río: los del calendario o, si no hay ninguno, la fecha de la hoja.
+  const days = descents.length ? descents : (/^\d{4}-\d{2}-\d{2}$/.test(s.date || '') ? [s.date] : []);
   const url = `${site}${s.page}`;
   const title = `${s.river} · ${s.section}`;
   const place = [s.area, s.region, s.country].filter(Boolean).join(', ');
@@ -142,8 +144,8 @@ function sectionPage(s, siblings, t, site, descents = []) {
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
     s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
-    descents.length ? ['Descensos', `${descents.length}`] : null,
-    descents.length ? ['Último descenso', esc(fmtDate(descents[0]))] : s.date && ['Descendido', esc(fmtDate(s.date))],
+    ['Descensos', `${days.length}`],
+    days.length ? ['Último descenso', esc(fmtDate(days[0]))] : null,
   ].filter(Boolean);
   const f = s.flow || {};
   const live = (f.stations || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
@@ -160,8 +162,8 @@ function sectionPage(s, siblings, t, site, descents = []) {
     title, url, km: s.track?.km || s.km || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], s.gallery?.length && ['#galeria', 'Galería'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], ['#tracks', 'Tracks'], descents.length && ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'],
+  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -228,7 +230,14 @@ function sectionPage(s, siblings, t, site, descents = []) {
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">${s.track ? (s.track.source === 'gpx' ? 'La línea azul es el track GPS grabado durante el descenso. ' : 'La línea azul sigue el cauce según OpenStreetMap; es orientativa. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:${colorFor(s)}"></i>Embarque</li>
+              ${s.end ? '<li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>' : ''}
+              ${s.track ? `<li><i class="lg-line"></i>${s.track.source === 'gpx' ? 'Track GPS del descenso' : 'Cauce (OpenStreetMap, orientativo)'}</li>` : ''}
+              ${s.end && !s.track ? '<li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>' : ''}
+              ${s.end || s.track ? '<li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>' : ''}
+            </ul>
+            <p class="note">${s.track?.source === 'gpx' ? 'El track es el grabado durante el descenso: si incluye aproximación o vuelta a pie, también se dibuja. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
             <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
@@ -249,19 +258,20 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             ${s.start ? `<p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>` : ''}
           </section>
-      ${(() => {
-        if (!s.gallery?.length) return '';
-        const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
-        const all = [...(s.image ? [base(s.image)] : []), ...s.gallery.filter((u) => u !== base(s.image))];
-        return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
-          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(u)}=w400-h300-c" alt="${esc(title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
-          <p class="note">Fotos de Packrafting.cat en Google Fotos.${(s.albums || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver el álbum completo${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
-        </section>`;
-      })()}
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>` : ''}
             ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe></div>` : ''}</div>
           </section>` : ''}
+          ${(() => {
+        if (!s.gallery?.length) return '';
+        const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
+        const all = [...(s.image ? [base(s.image)] : []), ...s.gallery.filter((u) => u !== base(s.image))];
+        return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
+          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u)}=w400-h300-c" alt="${esc(title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
+          ${all.length > 3 ? `<p class="gal-actions"><button type="button" class="btn" data-gal-more aria-expanded="false">Ver más fotos (${all.length - 3})</button></p>` : ''}
+          <p class="note">Fotos de Packrafting.cat en Google Fotos.${(s.albums || []).map((u, i) => ` <a class="gphotos" href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum en Google Fotos${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
+        </section>`;
+      })()}
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               ${s.links?.gpx ? `<a class="btn primary" href="${esc(s.links.gpx)}" target="_blank" rel="noopener">Descargar GPX del descenso</a>` : ''}
@@ -272,9 +282,11 @@ function sectionPage(s, siblings, t, site, descents = []) {
             </div>
             <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
-          ${descents.length ? `<section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${descents.length}</small></h2>
-            <ul class="tr-dates">${descents.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>
-          </section>` : ''}
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
+            ${days.length ? `<ul class="tr-dates">${days.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>`
+              : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>
+          </section>
           ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
       </div>
@@ -289,7 +301,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=15"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=16"></script>');
 }
 
 const mainBasin = (list) => {
@@ -611,7 +623,10 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     const ids = new Set(list.map((x) => x.id)), rn = norm(list[0].river);
     return calAll.filter((e) => ids.has(e.id) || norm(e.r) === rn).map((e) => ({ d: e.d, id: ids.has(e.id) ? e.id : null }));
   };
-  const descentsOf = (x) => [...(byKey.get(descentKey(x.river, x.section)) || [])].sort().reverse();
+  // Por nombre de río y tramo y, además, por id (el calendario lo trae desde el 18/12).
+  const byId = new Map();
+  for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e.d); }
+  const descentsOf = (x) => [...new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])].sort().reverse();
   const byRiver = new Map();
   for (const s of sections) {
     s.page = s.page || pagePath(s);
