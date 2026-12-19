@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/tramo.css?v=9">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -58,17 +59,48 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>Río Sjevernica</h1>
       <p class="lead">Montenegro · 1 tramo · cuenca: <a href="/cuencas/bojana-drin-buna/">Bojana (Drin-Buna)</a></p>
+      <p class="basin-chain">Bojana › Lago Skadar › Morača › Mrtvica › Sjevernica (por confirmar)</p>
       <div class="cta"><a class="btn primary big" href="/?q=Sjevernica">Ver en el mapa</a></div>
     </div></section>
     <div class="wrap idx">
-      <ol class="sections tr-river-list"><li><a href="/rios/sjevernica/classic/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Classic</b><small>Montenegro</small></span><span class="bm draft">en construcción</span></a></li></ol>
+      
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#blog">Blog</a></nav>
+      <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Dificultad</dt><dd>Clase III a IV</dd></div></dl>
+
+      <section id="tramos" class="tr-block"><h2>Tramos <small>1</small></h2>
+        <ol class="sections tr-river-list"><li><a href="/rios/sjevernica/classic/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Classic</b><small>Montenegro</small><span class="bm draft">en construcción</span></span></a></li></ol>
+      </section>
+
+      <section id="mapa" class="tr-block"><h2>Mapa del río</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa con los tramos del río"></div>
+        <p class="rio-legend"><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+
+      
+
+      
+
+      <section id="blog" class="tr-block"><h2>En el blog</h2>
+        <ul class="rio-blog"><li><a href="https://blog.packrafting.cat/packraft-en-el-rio-sjevernica-montenegro" target="_blank" rel="noopener"><b>Packraft en el rio sjevernica montenegro</b> <span class="bm draft">en construcción</span><small>Classic</small></a></li></ul>
+      </section>
+
+      
+
+      
+
+      
+
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"river":"Sjevernica","map":[{"id":"sjevernica-classic","n":"Classic","p":"/rios/sjevernica/classic/","g":"III-IV","c":"#e0671f","s":[42.703283,19.377213],"e":null,"t":false,"k":null}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -93,7 +125,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=1"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

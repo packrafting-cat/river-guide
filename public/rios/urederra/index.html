@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/tramo.css?v=9">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -58,17 +59,61 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczOpa_KWXktD3yx8Aqessrfy-rO0kFB_U4_U8zlLp0zqfUCJjvsgSJmikzCCEeRS9PX2ufCGJ0W8x0NoAsUF0RuH_qu-sxEjWmLJjY-ecgARuVgRkyN8=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>Río Urederra</h1>
       <p class="lead">España · 2 tramos · cuenca: <a href="/cuencas/ebro/">Ebro</a></p>
+      <p class="basin-chain">Ebro › Ega › Urederra</p>
       <div class="cta"><a class="btn primary big" href="/?q=Urederra">Ver en el mapa</a></div>
     </div></section>
     <div class="wrap idx">
-      <ol class="sections tr-river-list"><li><a href="/rios/urederra/lower/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczOpa_KWXktD3yx8Aqessrfy-rO0kFB_U4_U8zlLp0zqfUCJjvsgSJmikzCCEeRS9PX2ufCGJ0W8x0NoAsUF0RuH_qu-sxEjWmLJjY-ecgARuVgRkyN8=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">II</i><span><b>Lower</b><small>Navarra, España</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/urederra/upper/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPcYbPJif1fU5_ZLrMsw74wflY9Bu15J9EEhpGzrqiMbPkZqcQRTe2NpKghd_D38pCR2z8feQ_u9kn5UtOJSp-HnPtNeg8O-YQhoKU0l_TZ2afH52NT=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Upper</b><small>Navarra, España</small></span><span class="bm draft">en construcción</span></a></li></ol>
+      
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>2</dd></div><div><dt>Dificultad</dt><dd>Clase II a IV</dd></div></dl>
+
+      <section id="tramos" class="tr-block"><h2>Tramos <small>2</small></h2>
+        <ol class="sections tr-river-list"><li><a href="/rios/urederra/lower/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczOpa_KWXktD3yx8Aqessrfy-rO0kFB_U4_U8zlLp0zqfUCJjvsgSJmikzCCEeRS9PX2ufCGJ0W8x0NoAsUF0RuH_qu-sxEjWmLJjY-ecgARuVgRkyN8=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">II</i><span><b>Lower</b><small>Navarra, España</small><span class="bm draft">en construcción</span></span></a></li><li><a href="/rios/urederra/upper/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPcYbPJif1fU5_ZLrMsw74wflY9Bu15J9EEhpGzrqiMbPkZqcQRTe2NpKghd_D38pCR2z8feQ_u9kn5UtOJSp-HnPtNeg8O-YQhoKU0l_TZ2afH52NT=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Upper</b><small>Navarra, España</small><span class="bm draft">en construcción</span></span></a></li></ol>
+      </section>
+
+      <section id="mapa" class="tr-block"><h2>Mapa del río</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa con los tramos del río"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación de cada tramo según el último dato de su estación y el rango recomendado.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/urederra/lower/"><i class="gb" style="background:#2f9e5b">II</i>Lower</a><div data-rio-flow="0"></div></li><li><a class="rio-flow-name" href="/rios/urederra/upper/"><i class="gb" style="background:#e0671f">III-IV</i>Upper</a><div data-rio-flow="1"></div></li></ul>
+      </section>
+
+      
+
+      <section id="blog" class="tr-block"><h2>En el blog</h2>
+        <ul class="rio-blog"><li><a href="https://blog.packrafting.cat/packraft-en-el-rio-urederra-navarra" target="_blank" rel="noopener"><b>Packraft en el rio urederra navarra</b> <span class="bm draft">en construcción</span><small>Todo el río</small></a></li></ul>
+      </section>
+
+      <section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
+        <iframe class="tr-embed rio-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0" allowfullscreen></iframe>
+        <p class="note">Mapa de todo el río. <a href="https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a></p>
+        
+      </section>
+
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        <div class="links"><a class="btn" href="https://www.eauxvives.org/fr/rivieres/voir/Urederra" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn" href="https://www.riverapp.net/en/river/5c54396d5782af3c9c9aa9a7" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a></div>
+        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th><th><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives</th><th><img class="src-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</th></tr></thead>
+          <tbody><tr><td><a href="/rios/urederra/lower/">Lower</a></td><td><span class="na">–</span></td><td><a href="https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2758" target="_blank" rel="noopener" title="Eaux-Vives · Lower">↗</a></td><td><span class="na">–</span></td></tr><tr><td><a href="/rios/urederra/upper/">Upper</a></td><td><a href="https://rivermap.org/map/?inf=1496" target="_blank" rel="noopener" title="Rivermap · Upper">↗</a></td><td><a href="https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2754" target="_blank" rel="noopener" title="Eaux-Vives · Upper">↗</a></td><td><a href="https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/da0a6676-2925-11e9-b3c9-130d1169320e" target="_blank" rel="noopener" title="whitewater.guide · Upper">↗</a></td></tr></tbody></table></div>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070" target="_blank" rel="noopener">A070 Urederra Eraul ↗</a><small>SAIH Ebro · solo enlace · 2 tramos</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
+
+      
+
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"river":"Urederra","map":[{"id":"urederra-lower","n":"Lower","p":"/rios/urederra/lower/","g":"II","c":"#2f9e5b","s":[42.702153,-2.067752],"e":[42.670175,-2.024629],"t":true,"k":null},{"id":"urederra-upper","n":"Upper","p":"/rios/urederra/upper/","g":"III-IV","c":"#e0671f","s":[42.744713,-2.089507],"e":[42.734857,-2.081543],"t":true,"k":null}],"flow":[{"id":"urederra-lower","kind":"river","grade":"II","flow":{"gauge":"A070 Urederra Eraul","gaugeUrl":"http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070","min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"RiverApp","on":"q","min":0.8,"max":1.7,"gmin":1,"gmax":1.45}],"station":{"src":"saih-ebro","id":"A070","api":false},"stations":[{"src":"saih-ebro","id":"A070","api":false,"name":"SAIH Ebro","url":"http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070","label":"A070 Urederra Eraul"}]},"links":null},{"id":"urederra-upper","kind":"river","grade":"III-IV","flow":{"gauge":"A070 Urederra Eraul","gaugeUrl":"http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070","min":"90","good":"125","max":"180","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.9,"gmin":1.2,"gmax":1.7,"max":1.8},{"src":"whitewater.guide","on":"q","min":90,"max":180,"gmin":120,"gmax":165},{"src":"RiverApp","on":"q","min":0.9,"max":1.8,"gmin":1.175,"gmax":1.625}],"station":{"src":"saih-ebro","id":"A070","api":false},"stations":[{"src":"saih-ebro","id":"A070","api":false,"name":"SAIH Ebro","url":"http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070","label":"A070 Urederra Eraul"}]},"links":{"rivermap":"https://rivermap.org/map/?inf=1496"}}]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -93,7 +138,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=1"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>
