@@ -62,13 +62,13 @@
     "station": {
       "src": "saih-minosil",
       "id": "A031",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-minosil",
         "id": "A031",
-        "api": false,
+        "api": true,
         "name": "SAIH Miño-Sil",
         "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A031/area:HID",
         "label": "A031 Lor Parada"

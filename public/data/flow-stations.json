@@ -960,6 +960,47 @@
     ]
   },
   {
+    "src": "saih-minosil",
+    "id": "A029",
+    "name": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A029/area:HID",
+    "tramos": [
+      "cabrera-llamas-de-cabrera-pombriego"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "A030",
+    "name": "RÍO SIL EN BARCO DE VALDEORRAS A030 (1739)",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A030/area:HID",
+    "tramos": [
+      "sil-sobradelo-o-barco-de-valdeorras",
+      "sil-canon-de-sobradelo-en-el-rio-sil"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "A031",
+    "name": "A031 Lor Parada",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A031/area:HID",
+    "tramos": [
+      "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
+      "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+      "lor-tramo-bajo-del-lor-2-veces",
+      "lor-tramo-alto"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "A033",
+    "name": "A022 Cabe Montforte de Lemos",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
+    "tramos": [
+      "cabe-t1-alto-cabe",
+      "cabe-t2-bajo-cabe"
+    ]
+  },
+  {
     "src": "sepa",
     "id": "133131",
     "name": "Linne nam Beathach at Victoria Bridge",
