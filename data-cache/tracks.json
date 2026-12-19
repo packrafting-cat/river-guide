@@ -581,6 +581,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:21.634Z"
  },
+ "cardener-t1-presa-llosa-de-cavall-a-olius": {
+  "key": "b548cc5e2521",
+  "status": "ok",
+  "km": 10.06,
+  "matched": true,
+  "at": "2026-12-19T01:28:23.249Z"
+ },
+ "cardener-t2-presa-de-san-ponc-a-presa": {
+  "key": "699f1453cbe4",
+  "status": "ok",
+  "km": 7.26,
+  "matched": true,
+  "at": "2026-12-19T01:29:07.662Z"
+ },
  "cares-t1-alto-cares": {
   "key": "05d2e467f8af",
   "status": "ok",
@@ -1557,6 +1571,13 @@
   "matched": true,
   "at": "2026-12-18T13:31:09.142Z"
  },
+ "etive-t2-middle-o-seccion-clasica": {
+  "key": "15b12e421912",
+  "status": "ok",
+  "km": 2.79,
+  "matched": true,
+  "at": "2026-12-19T01:23:46.737Z"
+ },
  "etive-t3-dalness-falls": {
   "key": "450b35395cb6",
   "status": "ok",
@@ -2106,6 +2127,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:51.432Z"
  },
+ "kintrishi-t1-upper": {
+  "key": "eb1af727b41f",
+  "status": "ok",
+  "km": 7.32,
+  "matched": true,
+  "at": "2026-12-19T01:25:17.220Z"
+ },
  "kitkajoki-t4-kaila-camping-juuma": {
   "key": "5610ccaadec7",
   "status": "ok",
@@ -2395,6 +2423,13 @@
   "km": 5.19,
   "matched": false,
   "at": "2026-12-18T22:10:48.734Z"
+ },
+ "machakhela-t3-lower": {
+  "key": "04de473b1409",
+  "status": "ok",
+  "km": 7.83,
+  "matched": false,
+  "at": "2026-12-19T01:24:30.748Z"
  },
  "mala-rijeka-mala-rijeka": {
   "key": "8ac5f0b0c423",
@@ -3859,8 +3894,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 3,
-  "at": "2026-12-18T07:32:25.460Z"
+  "tries": 4,
+  "at": "2026-12-19T01:22:09.823Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",

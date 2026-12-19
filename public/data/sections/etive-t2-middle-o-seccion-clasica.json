@@ -168,7 +168,10 @@
     "Reino Unido",
     "Escocia"
   ],
-  "track": null,
+  "track": {
+    "km": 2.79,
+    "matched": true
+  },
   "page": "/rios/etive/t2-middle-o-seccion-clasica/",
   "engagement": null,
   "profile": null,

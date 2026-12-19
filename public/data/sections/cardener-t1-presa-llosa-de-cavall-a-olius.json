@@ -60,7 +60,10 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 10.06,
+    "matched": true
+  },
   "page": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/",
   "engagement": null,
   "profile": null,
