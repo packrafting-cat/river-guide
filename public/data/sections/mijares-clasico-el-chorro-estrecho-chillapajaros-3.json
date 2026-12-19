@@ -42,7 +42,29 @@
     "sheet": "Rutas",
     "row": 143
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://saih.chj.es/aforos/2726/chart",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-jucar",
+      "id": "2726",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-jucar",
+        "id": "2726",
+        "api": false,
+        "name": "SAIH Júcar",
+        "url": "https://saih.chj.es/aforos/2726/chart",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOTtMhfZ-wUJZXY1jyx5FGMDzZVs78_2vYSLsu5gGBQzsfSyxjA18YeJYAsB6x6cyHWNAOflCmK23TcwjrjnZAi5zPqw5fCdqAmuCLXCkH1mvSyyjov",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOTtMhfZ-wUJZXY1jyx5FGMDzZVs78_2vYSLsu5gGBQzsfSyxjA18YeJYAsB6x6cyHWNAOflCmK23TcwjrjnZAi5zPqw5fCdqAmuCLXCkH1mvSyyjov",

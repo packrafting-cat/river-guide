@@ -56,15 +56,18 @@
     "trailCode": "https://thetrailcode.com/rios/usumacinta/piedras-negras-a-francisco-i-madero"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 38.12,
+    "matched": true
+  },
   "page": "/rios/usumacinta/t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 6.5,
+    "min": 7,
     "max": 9.5,
-    "text": "6,5–9,5 h (varias jornadas)",
+    "text": "7–9,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

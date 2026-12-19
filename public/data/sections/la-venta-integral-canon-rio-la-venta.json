@@ -55,15 +55,18 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1pbTbmsHqKJMr165xuXoPboUZLpxGajY"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 61.27,
+    "matched": true
+  },
   "page": "/rios/la-venta/integral-canon-rio-la-venta/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 14,
-    "max": 20,
-    "text": "14–20 h (varias jornadas)",
+    "min": 14.5,
+    "max": 20.5,
+    "text": "14,5–20,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

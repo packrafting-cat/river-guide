@@ -1089,8 +1089,8 @@
   "key": "dd7753807dbe",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-18T07:31:44.060Z"
+  "tries": 5,
+  "at": "2026-12-19T06:37:36.803Z"
  },
  "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
   "key": "083c1dd3ea41",
@@ -1847,6 +1847,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:44.190Z"
  },
+ "guadiato": {
+  "key": "9de884c5093b",
+  "status": "ok",
+  "km": 13.45,
+  "matched": true,
+  "at": "2026-12-19T06:41:44.477Z"
+ },
  "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
   "key": "9b4d18e93141",
   "status": "ok",
@@ -2139,7 +2146,7 @@
   "status": "ok",
   "km": 6.38,
   "matched": true,
-  "at": "2026-12-19T06:28:29.298Z"
+  "at": "2026-12-19T06:40:05.707Z"
  },
  "kitkajoki-t4-kaila-camping-juuma": {
   "key": "5610ccaadec7",
@@ -2235,6 +2242,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:53.763Z"
+ },
+ "la-venta-integral-canon-rio-la-venta": {
+  "key": "ac808e6bc2e2",
+  "status": "ok",
+  "km": 61.27,
+  "matched": true,
+  "at": "2026-12-19T06:45:08.388Z"
  },
  "lago-congost-de-fet": {
   "key": "f1fba6aa4a64",
@@ -3268,7 +3282,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 4,
-  "at": "2026-12-19T06:28:10.136Z"
+  "at": "2026-12-19T06:38:29.594Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",
@@ -4108,7 +4122,7 @@
   "status": "ok",
   "km": 0.6,
   "matched": true,
-  "at": "2026-12-19T06:28:19.741Z"
+  "at": "2026-12-19T06:39:20.357Z"
  },
  "tay-grandtully-to-dunkeld": {
   "key": "895489db2b9a",
@@ -4413,6 +4427,27 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:19:08.357Z"
+ },
+ "usumacinta-t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras": {
+  "key": "33102ab0ffb4",
+  "status": "ok",
+  "km": 17.3,
+  "matched": true,
+  "at": "2026-12-19T06:43:17.830Z"
+ },
+ "usumacinta-t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-": {
+  "key": "08fe3a0aee42",
+  "status": "ok",
+  "km": 38.12,
+  "matched": true,
+  "at": "2026-12-19T06:43:59.606Z"
+ },
+ "usumacinta-t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d": {
+  "key": "4b01740fb2a7",
+  "status": "ok",
+  "km": 25.13,
+  "matched": true,
+  "at": "2026-12-19T06:44:33.431Z"
  },
  "var-gorges-daluis": {
   "key": "71fc39eede8a",

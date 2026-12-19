@@ -56,15 +56,18 @@
     "trailCode": "https://thetrailcode.com/rios/usumacinta/desempeno-a-piedras-negras"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 17.3,
+    "matched": true
+  },
   "page": "/rios/usumacinta/t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
     "basis": "distancia y dificultad"
   }
 }

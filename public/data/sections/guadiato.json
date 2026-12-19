@@ -54,10 +54,18 @@
     "trailCode": "https://thetrailcode.com/rios/guadiato/del-puente-de-los-arenales-al-puente-de-los-boquerones"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.45,
+    "matched": true
+  },
   "page": "/rios/guadiato/guadiato/",
   "engagement": null,
   "profile": null,
   "split": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }
