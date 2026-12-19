@@ -1,0 +1,37 @@
+# Diagnóstico (solo a mano): ¿responden a GitHub Actions los servidores de caudal en tiempo real que hoy
+# solo enlazamos? Hace un GET a la portada de cada servicio (sin claves, sin raspar datos) y anota el código
+# HTTP, el tiempo y el tipo de contenido. Sirve para decidir dónde vale la pena escribir un adaptador.
+name: Diagnóstico de acceso a confederaciones
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Desde dónde salimos
+        run: curl -s --max-time 10 https://ipinfo.io/json | grep -E '"(ip|org|country)"' || true
+      - name: Probar servicios
+        run: |
+          probe() {
+            r=$(curl -s -o /dev/null -L --connect-timeout 15 --max-time 30 -A 'river-guide (packrafting.cat)' \
+                -w '%{http_code} %{time_total}s %{content_type}' "$2" 2>&1) || r="FALLO $r"
+            printf '%-18s %-40s %s\n' "$1" "$r" "$2"
+          }
+          probe saih-jucar       https://saih.chj.es/
+          probe saih-tajo        https://saihtajo.chtajo.es/
+          probe saih-duero       https://www.saihduero.es/
+          probe saih-minosil     https://saih.chminosil.es/
+          probe chminosil        https://www.chminosil.es/
+          probe saih-cantabrico  https://www.saichcantabrico.es/
+          probe saih-guadalq     https://www.chguadalquivir.es/saih/
+          probe meteogalicia     https://servizos.meteogalicia.gal/mgafos/estacions/estacions.action
+          probe aca-api          https://aplicacions.aca.gencat.cat/sdim2/apirest/catalog
+          probe saih-ebro        https://www.saihebro.com/
+          probe arpa-piemonte    https://www.arpa.piemonte.it/
+          probe cfr-toscana      https://www.cfr.toscana.it/
+          probe meteo-me         https://www.meteo.co.me/
+          probe voda-hr          https://hidro.voda.hr/
+          probe riverlevels-uk   https://riverlevels.uk/
+          probe bafu-ch          https://www.hydrodaten.admin.ch/
