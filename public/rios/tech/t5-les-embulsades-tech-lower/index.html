@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=16">
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
@@ -78,12 +78,12 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">III</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="7.65">7,7 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/tech/" title="Todos los tramos de la cuenca">Tech</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">III</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="7.65">7,7 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/tech/" title="Todos los tramos de la cuenca">Tech</a></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -104,7 +104,14 @@
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">La línea azul sigue el cauce según OpenStreetMap; es orientativa. <a href="/?t=tech-t5-les-embulsades-tech-lower" data-to-map>Abrir en el mapa completo →</a></p>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:#2378c8"></i>Embarque</li>
+              <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              
+              <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
+            </ul>
+            <p class="note"><a href="/?t=tech-t5-les-embulsades-tech-lower" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Tech <small>4</small></h2>
             <ol><li><a href="/rios/tech/t1-alto-tech/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span>T1 Alto Tech <small>6,7 km</small></span></a></li><li><a href="/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNp3JQe_OqBogTEeW9GwPWkTlaeJ-g1T-nd7UmFBEZq_Qw34I9FB3Zrt0FQKrjrjPfqNnC-lLrIW6nJ32NWFABnPrYuU-W9rNKzfwK0JNJ0ZCV4YVf8=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span>T2- Arles-Amèlie (pont Bernardo). Tech Midle 1</span></a></li><li><a href="/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczO1FwuuqYE3RiPfAMhMBgUN5NX3kuhl5_rpayq2OH5hKyIlF1Kf7bwCtUykk5gbNOluK7f1Y-eTF-f8sEziXT8bqgJGyCcBi268dkSNra8MnsDP2eN_=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III (3+)</i><span>T3 - Centre pont Bernardo-Amélie. Tech Midle 2</span></a></li><li class="cur" aria-current="page"><a href="/rios/tech/t5-les-embulsades-tech-lower/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span>T5 - Les embulsades. Tech Lower</span></a></li></ol>
@@ -125,11 +132,11 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/42.484/2.683?42.484,2.683,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-      
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">
             <div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=17vu3HT_myQztWvABLnT1wHDecZ2RM28" allowfullscreen></iframe></div></div>
           </section>
+          
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               
@@ -140,7 +147,10 @@
             </div>
             <p class="note">El GPX del cauce sale de OpenStreetMap y es orientativo. </p>
           </section>
-          
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
+            <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Tech%20%C2%B7%20T5%20-%20Les%20embulsades.%20Tech%20Lower" data-share-info>Compártela con nosotros →</a></p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-tech" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/tech/parcours:1264" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · recorrido</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/tech" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a7021556-27e2-11e9-90ed-5f93a7f5ebc8" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</a><a class="btn " href="https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/tech/la-pasarela-de-can-day-a-ceret" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=17vu3HT_myQztWvABLnT1wHDecZ2RM28" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
       </div>
@@ -179,7 +189,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=15"></script>
+  <script type="module" src="/js/tramo.js?v=16"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

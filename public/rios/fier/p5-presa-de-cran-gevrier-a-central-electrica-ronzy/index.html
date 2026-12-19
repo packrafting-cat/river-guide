@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=16">
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
@@ -78,12 +78,12 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="8.71">8,7 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/rodano/" title="Todos los tramos de la cuenca">Ródano</a><span class="basin-chain" title="Del río principal al afluente">Ródano › Fier</span></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="8.71">8,7 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/rodano/" title="Todos los tramos de la cuenca">Ródano</a><span class="basin-chain" title="Del río principal al afluente">Ródano › Fier</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -104,7 +104,14 @@
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">La línea azul sigue el cauce según OpenStreetMap; es orientativa. <a href="/?t=fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy" data-to-map>Abrir en el mapa completo →</a></p>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:#2378c8"></i>Embarque</li>
+              <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              
+              <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
+            </ul>
+            <p class="note"><a href="/?t=fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Fier <small>4</small></h2>
             <ol><li><a href="/rios/fier/p3-dingy-a-naus-naves/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span>P3 Dingy a Naus (Naves)</span></a></li><li><a href="/rios/fier/p4-naus-a-brogny/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span>P4 Naus a Brogny</span></a></li><li class="cur" aria-current="page"><a href="/rios/fier/p5-presa-de-cran-gevrier-a-central-electrica-ronzy/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span>P5 Presa de Cran-Gevrier a central Electrica Ronzy</span></a></li><li><a href="/rios/fier/p6-lovagny-moye/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span>P6 Lovagny - Moye <small>12,4 km</small></span></a></li></ol>
@@ -125,11 +132,11 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/45.933/6.128?45.933,6.128,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-      
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">
             <div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1D0ua1wodzUTu6XEeZhk_KH2QG_K9XV4" allowfullscreen></iframe></div></div>
           </section>
+          
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               
@@ -140,7 +147,10 @@
             </div>
             <p class="note">El GPX del cauce sale de OpenStreetMap y es orientativo. </p>
           </section>
-          
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
+            <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Fier%20%C2%B7%20P5%20Presa%20de%20Cran-Gevrier%20a%20central%20Electrica%20Ronzy" data-share-info>Compártela con nosotros →</a></p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-fier-alpes-franceses-cerca-de-annecy" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/fier/parcours:2832" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · recorrido</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/fier" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/52a0ca21e4b03f58295e7730" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1D0ua1wodzUTu6XEeZhk_KH2QG_K9XV4" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
       </div>
@@ -179,7 +189,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=15"></script>
+  <script type="module" src="/js/tramo.js?v=16"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

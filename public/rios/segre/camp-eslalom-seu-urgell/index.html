@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=16">
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
@@ -78,12 +78,12 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Track</dt><dd><span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>· SAIH Ebro ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Ebro › Segre</span></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Track</dt><dd><span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>· SAIH Ebro ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Ebro › Segre</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -104,6 +104,13 @@
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:#8a97a0"></i>Embarque</li>
+              
+              
+              
+              
+            </ul>
             <p class="note"><a href="/?t=segre-camp-eslalom-seu-urgell" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Segre <small>17</small></h2>
@@ -121,11 +128,11 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/42.355/1.463?42.355,1.463,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-      
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">
             <div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE" allowfullscreen></iframe></div></div>
           </section>
+          
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               
@@ -136,7 +143,10 @@
             </div>
             <p class="note"></p>
           </section>
-          
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
+            <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Segre%20%C2%B7%20Camp%20Eslalom%20Seu%20Urgell" data-share-info>Compártela con nosotros →</a></p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-kayak-alt-segre" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/rio-segre" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/52dab838e4b083961d4633c8" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
       </div>
@@ -175,7 +185,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=15"></script>
+  <script type="module" src="/js/tramo.js?v=16"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

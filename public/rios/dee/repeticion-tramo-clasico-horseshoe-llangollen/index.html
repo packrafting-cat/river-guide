@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=16">
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <meta name="robots" content="noindex">
@@ -105,7 +105,14 @@
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">La línea azul sigue el cauce según OpenStreetMap; es orientativa. <a href="/?t=dee-repeticion-tramo-clasico-horseshoe-llangollen" data-to-map>Abrir en el mapa completo →</a></p>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:#e0671f"></i>Embarque</li>
+              <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              
+              <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
+            </ul>
+            <p class="note"><a href="/?t=dee-repeticion-tramo-clasico-horseshoe-llangollen" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Dee <small>3</small></h2>
             <ol><li><a href="/rios/dee/horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span>HorseShoe - Llangollen <small>7 km</small></span></a></li><li class="cur" aria-current="page"><a href="/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span>Repetición Tramo clásico HorseShoe - Llangollen <small>7 km</small></span></a></li><li><a href="/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span>Tramo Superior de Corwen a HorseShoe falls <small>35 km</small></span></a></li></ol>
@@ -122,11 +129,11 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/52.981/-3.200?52.981,-3.200,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-      
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds"><div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=123247360&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>
             </div>
           </section>
+          
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
               <a class="btn primary" href="https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/123247360.gpx" target="_blank" rel="noopener">Descargar GPX del descenso</a>
@@ -139,6 +146,7 @@
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
             <ul class="tr-dates"><li><a href="/calendario/?dia=2022-08-06">6 de agosto de 2022</a></li></ul>
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Dee%20%C2%B7%20Repetici%C3%B3n%20Tramo%20cl%C3%A1sico%20HorseShoe%20-%20Llangollen" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn primary" href="https://blog.packrafting.cat/packrafting-in-wales-river-dee-langollen" target="_blank" rel="noopener">Artículo en el blog</a><a class="btn " href="https://ca.wikiloc.com/rutes-kaiac/packraft-river-dee-wales-gales-horseshoe-falls-serpent-falls-town-falls-canal-123247360" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/wikiloc.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Track en Wikiloc</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/Dee" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/559ba5d884821f077403c5c5" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/dee/horseshoe-falls-a-llangollen-town-falls" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a></div></section>
@@ -178,7 +186,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=15"></script>
+  <script type="module" src="/js/tramo.js?v=16"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

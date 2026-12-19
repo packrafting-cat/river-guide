@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=16">
   <link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=9">
+  <link rel="stylesheet" href="/css/tramo.css?v=10">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
@@ -78,12 +78,12 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="14.39">14,4 km</span></dd></div><div><dt>Duración</dt><dd>≈ 3,5–5 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/cantabrico-occidental/" title="Todos los tramos de la cuenca">Cantábrico Occidental</a> <a class="basin-link" href="https://visor.saichcantabrico.es/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Cantábrico Occidental (ES018): Confederación Hidrográfica del Cantábrico"><small>· SAI CH Cantábrico ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Sella › Ponga</span></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">IV</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="14.39">14,4 km</span></dd></div><div><dt>Duración</dt><dd>≈ 3,5–5 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/cantabrico-occidental/" title="Todos los tramos de la cuenca">Cantábrico Occidental</a> <a class="basin-link" href="https://visor.saichcantabrico.es/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Cantábrico Occidental (ES018): Confederación Hidrográfica del Cantábrico"><small>· SAI CH Cantábrico ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Sella › Ponga</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
           </section>
           <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
@@ -104,7 +104,14 @@
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
-            <p class="note">La línea azul sigue el cauce según OpenStreetMap; es orientativa. <a href="/?t=ponga-de-cadenaba-a-santillan-confluencia-con-el-sella" data-to-map>Abrir en el mapa completo →</a></p>
+            <ul class="tr-legend" aria-label="Leyenda del mapa">
+              <li><i class="lg-dot" style="background:#e0671f"></i>Embarque</li>
+              <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              
+              <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
+            </ul>
+            <p class="note"><a href="/?t=ponga-de-cadenaba-a-santillan-confluencia-con-el-sella" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Ponga <small>1</small></h2>
             <ol><li class="cur" aria-current="page"><a href="/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span>De Cadenaba a Santillan confluencia con el Sella</span></a></li></ol>
@@ -121,7 +128,7 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/43.203/-5.187?43.203,-5.187,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-      
+          
           
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
@@ -133,7 +140,10 @@
             </div>
             <p class="note">El GPX del cauce sale de OpenStreetMap y es orientativo. </p>
           </section>
-          
+          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
+            <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
+            <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Ponga%20%C2%B7%20De%20Cadenaba%20a%20Santillan%20confluencia%20con%20el%20Sella" data-share-info>Compártela con nosotros →</a></p>
+          </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/kayak-en-el-rio-ponga" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://www.kayakingspain.com/noticias/rio-ponga-cadenaba-santillan" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/kayaking-spain.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">River Guru · Kayaking Spain</a><a class="btn " href="https://wwsup06.regepe.com/sites/default/files/KayakGuideSpain/KayakSpainGuide-Asturias-y-Le%C3%B3n-1.0-4-Enero-2012.pdf" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/kayaking-spain.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Guía Kayaking Spain (PDF)</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
       </div>
@@ -172,7 +182,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=15"></script>
+  <script type="module" src="/js/tramo.js?v=16"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>
