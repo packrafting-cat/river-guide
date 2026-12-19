@@ -16,6 +16,8 @@ const SOURCES = [
   ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
   // Miño-Sil: último nivel de la tabla resumen de su web (flow-sources.js, «saih-minosil»).
   ['saih-minosil', 'SAIH Miño-Sil', true, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
+  // Duero: JSON abierto «Estado aforos» de la CHD (flow-sources.js, «saih-duero»). Desactivado hasta tener el
+  // consentimiento escrito que pide su aviso legal (ver claude/correos-pendientes.md); con él, pasar a true.
   ['saih-duero', 'SAIH Duero', false, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
   // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY). Pasar a true cuando esté la clave.

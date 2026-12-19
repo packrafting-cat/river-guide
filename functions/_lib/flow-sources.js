@@ -234,6 +234,24 @@ export const SOURCES = {
       return { points: [{ t, q: null, h }] };
     },
   },
+  // ------------------------------------------------------------------ España · Confederación Hidrográfica del Duero
+  'saih-duero': {
+    name: 'SAIH Duero (SIRCA)', country: 'España',
+    license: 'Conjunto «Estado aforos» del portal de datos abiertos de la CHD (datos.chduero.es; datos en tiempo real sujetos a revisión). Su aviso legal pide consentimiento escrito para reproducirlos', credit: 'SIRCA Duero · Confederación Hidrográfica del Duero', home: 'https://datos.gob.es/es/catalogo/ea0043420-estado-aforos',
+    page: (id) => `https://www.saihduero.es/risr/${id}`,
+    // JSON con el último nivel (m) y caudal (m³/s) de las 187 estaciones, cada 10 min, hora UTC. Sin histórico:
+    // la serie se forma con nuestras lecturas. Código del enlace de la hoja «EA011» → «2011» (2000 + número).
+    async fetch(id) {
+      const n = String(id).match(/\d+/)?.[0];
+      if (!n) throw new Error(`SAIH Duero: código de estación no válido (${id})`);
+      const code = /^EA/i.test(id) ? String(2000 + Number(n)) : n;
+      const list = await getJson('https://datos.chduero.es/dataset/3bc3143d-bd3a-4344-870a-2a9f0b3494db/resource/ae2e72f4-9bb7-4933-b10b-71fdd71ec4b4/download/estado_aforos.json');
+      const e = (Array.isArray(list) ? list : []).find((x) => String(x.codigo) === code);
+      if (!e) throw new Error(`SAIH Duero: la estación ${code} no sale en «Estado aforos»`);
+      const t = Date.parse(`${String(e.actualizacion).replace(' ', 'T')}Z`);
+      return { points: [{ t, q: num(e.q_m3s), h: num(e.h_m) }] };
+    },
+  },
   // ------------------------------------------------------------------ España · Galicia-Costa (Augas de Galicia / MeteoGalicia)
   'augas-galicia': {
     name: 'Augas de Galicia · MeteoGalicia', country: 'España',
