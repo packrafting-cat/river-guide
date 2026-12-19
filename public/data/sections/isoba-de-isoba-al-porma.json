@@ -42,7 +42,29 @@
     "sheet": "Rutas",
     "row": 627
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://www.saihduero.es/risr/EA078",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-duero",
+      "id": "EA078",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-duero",
+        "id": "EA078",
+        "api": true,
+        "name": "SAIH Duero",
+        "url": "https://www.saihduero.es/risr/EA078",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

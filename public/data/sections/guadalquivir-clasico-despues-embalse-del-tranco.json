@@ -42,7 +42,29 @@
     "sheet": "Rutas",
     "row": 665
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://www.chguadalquivir.es/saih/EmbalJA.aspx#E01",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-guadalquivir",
+      "id": "EmbalJA.aspx#E01",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-guadalquivir",
+        "id": "EmbalJA.aspx#E01",
+        "api": true,
+        "name": "SAIH Guadalquivir",
+        "url": "https://www.chguadalquivir.es/saih/EmbalJA.aspx#E01",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNBc230VhNkL6leYQJJuPDkMXR23X8aOAPjJzIJgnWMvkosG-GGnHm7j84dHgKs1lkg6fJMiE6Ok2Tafsw1oYg37uQG4wUt3WXtxtAGqOYZvVFgqn0nPsrtU48UdDCBSXgRCbJPqDe4y6ZqK2IeLPT-KA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNBc230VhNkL6leYQJJuPDkMXR23X8aOAPjJzIJgnWMvkosG-GGnHm7j84dHgKs1lkg6fJMiE6Ok2Tafsw1oYg37uQG4wUt3WXtxtAGqOYZvVFgqn0nPsrtU48UdDCBSXgRCbJPqDe4y6ZqK2IeLPT-KA=w2400-h2400-no-gm",

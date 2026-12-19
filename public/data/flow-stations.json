@@ -767,6 +767,15 @@
   },
   {
     "src": "saih-duero",
+    "id": "EA078",
+    "name": null,
+    "url": "https://www.saihduero.es/risr/EA078",
+    "tramos": [
+      "isoba-de-isoba-al-porma"
+    ]
+  },
+  {
+    "src": "saih-duero",
     "id": "EA085",
     "name": null,
     "url": "https://www.saihduero.es/risr/EA085",
@@ -997,6 +1006,16 @@
     "url": "http://saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:E051",
     "tramos": [
       "lago-finestres-muralla-china"
+    ]
+  },
+  {
+    "src": "saih-guadalquivir",
+    "id": "EmbalJA.aspx#E01",
+    "name": null,
+    "url": "https://www.chguadalquivir.es/saih/EmbalJA.aspx#E01",
+    "tramos": [
+      "guadalquivir-clasico-despues-embalse-del-tranco",
+      "guadalquivir-clasico-despues-embalse-del-tranco-variante"
     ]
   },
   {

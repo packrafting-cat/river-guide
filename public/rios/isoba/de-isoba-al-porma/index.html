@@ -78,7 +78,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -114,7 +114,11 @@
       </div>
 
       <div class="tr-full">
-      
+      <section id="caudal" class="tr-block"><h2>Caudal</h2>
+        
+        
+        <div data-flow-live></div>
+      </section>
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
             <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
             <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
@@ -146,7 +150,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"isoba-de-isoba-al-porma","start":[43.055448,-5.325792],"end":[43.045796,-5.279711],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Isoba · De Isoba al Porma","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/kayak-en-el-rio-isoba","draft":true,"blogState":"draft","river":"Isoba","section":"De Isoba al Porma","title":"Isoba · De Isoba al Porma","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/isoba/de-isoba-al-porma/","km":5.02}</script>
+  <script type="application/json" id="tramo-data">{"id":"isoba-de-isoba-al-porma","start":[43.055448,-5.325792],"end":[43.045796,-5.279711],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":null,"gaugeUrl":"https://www.saihduero.es/risr/EA078","stations":[{"src":"saih-duero","id":"EA078","api":true,"name":"SAIH Duero","url":"https://www.saihduero.es/risr/EA078","label":null}],"station":{"src":"saih-duero","id":"EA078","api":true}},"links":null,"image":null,"imageFull":null,"imageAlt":"Isoba · De Isoba al Porma","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/kayak-en-el-rio-isoba","draft":true,"blogState":"draft","river":"Isoba","section":"De Isoba al Porma","title":"Isoba · De Isoba al Porma","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/isoba/de-isoba-al-porma/","km":5.02}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
