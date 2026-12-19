@@ -1,0 +1,27 @@
+# Diagnóstico de red hacia el SAIH Ebro (solo a mano). Mira si el cortafuegos descarta o rechaza las
+# conexiones desde GitHub y hasta dónde llegan los paquetes. Solo toca los puertos web (80 y 443).
+name: Diagnóstico de red SAIH Ebro
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Herramientas
+        run: sudo apt-get install -y -qq nmap mtr-tiny dnsutils traceroute >/dev/null
+      - name: Desde dónde salimos
+        run: curl -s --max-time 10 https://ipinfo.io/json || true
+      - name: DNS
+        run: dig +short www.saihebro.com A; dig +short www.saihebro.com AAAA; dig +short saihebro.com A
+      - name: nmap (80 y 443, con motivo)
+        run: sudo nmap -Pn -p 80,443 --reason -n www.saihebro.com || true
+      - name: Ping (ICMP)
+        run: ping -c 4 -W 3 www.saihebro.com || true
+      - name: Ruta TCP hasta el 443 (dónde se pierden los paquetes)
+        run: sudo mtr -T -P 443 -r -c 5 -n www.saihebro.com || sudo traceroute -T -p 443 -n www.saihebro.com || true
+      - name: HTTP y HTTPS
+        run: |
+          curl -sv -o /dev/null --connect-timeout 15 http://www.saihebro.com/ 2>&1 | tail -5 || true
+          curl -sv -o /dev/null --connect-timeout 15 https://www.saihebro.com/ 2>&1 | tail -5 || true
