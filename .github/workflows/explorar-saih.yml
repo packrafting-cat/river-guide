@@ -41,13 +41,13 @@ jobs:
       - name: Extractos
         run: |
           cd out
-          echo '=== jucar.html'; cat jucar.html; echo
-          echo '=== cant-descarga.html (variables)'; grep -oE 'var [A-Za-z_]+ = \{[^;]{0,600}' cant-descarga.html | head -20
-          echo '=== descarga-datos-historicos.js'; grep -noE '.{0,120}(ajax|fetch\(|action|url|servicio_web)[^;]{0,200}' js_*descarga-datos-historicos.js | head -60
-          echo '=== formulario-comparativa.js'; grep -noE '.{0,80}(servicio_web|fetch\(|\$\.(get|post|ajax))[^;]{0,200}' js_*formulario-comparativa.js | head -30
-          echo '=== tajo js.js'; grep -oE '.{0,100}(\.php|/api/|fetch\(|\$\.(get|post|getJSON|ajax)|XMLHttpRequest)[^;]{0,160}' js_*_js.js | sort -u | head -60
-          echo '=== tajo.html enlaces'; grep -oE 'href="[^"]+"' tajo.html | sort -u | head -60
-          echo '=== tajo aviso legal'; grep -oiE '.{0,200}reutiliza.{0,300}' tajo-avisolegal.html | sed 's/<[^>]*>//g' | head -5
+          echo '=== tajo export'; grep -oE '.{0,250}(urlexportarjson|urlexportarexcel|url10dias|exportar)[^;]{0,250}' js_*_js.js | sort -u | head -20
+          echo '=== tajo getJSON'; grep -oE '.{0,200}getJSON.{0,200}' js_*_js.js | head -10
+          echo '=== cant servicio_web en scripts'; grep -ohE "servicio_web[^;]{0,200}" js_* cant*.html | sort -u | head -20
+          UA='river-guide (packrafting.cat; contacto info@packrafting.cat)'
+          for u in https://serviciovisor.saichcantabrico.es/saiRestService https://serviciovisor.saichcantabrico.es/saiRestService/ https://serviciovisor.saichcantabrico.es/saiRestService/swagger-ui/index.html https://serviciovisor.saichcantabrico.es/saiRestService/v3/api-docs https://serviciovisor.saichcantabrico.es/saiRestService/application.wadl; do
+            echo "=== $u"; curl -s --max-time 20 -A "$UA" -w '\n[HTTP %{http_code} %{content_type}]\n' "$u" | head -c 1500; echo; sleep 2
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: saih-web
