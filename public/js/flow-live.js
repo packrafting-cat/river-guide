@@ -9,7 +9,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
 const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días']];
 const cache = new Map();
-const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', riverapp: 'RiverApp', rivermap: 'Rivermap' };
+const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 
 const cfs = () => getSettings().units.flow === 'cfs';
 const nf = (n, d) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });

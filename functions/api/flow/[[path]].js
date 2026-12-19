@@ -242,7 +242,7 @@ export async function onRequest({ request, env, params }) {
     if (parts[0] === 'status') return await status(env.DB, env, request);
     // El código puede llevar «/» (ACA: «<provider>/<sensor>»), venga codificado o no.
     const sid = parts.slice(1).join('/');
-    if (parts.length >= 2 && /^[a-z0-9-]{2,30}$/.test(parts[0]) && /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?$/.test(sid) && sid.length <= 60) return await station(env.DB, env, request, parts[0], sid);
+    if (parts.length >= 2 && /^[a-z0-9-]{2,30}$/.test(parts[0]) && /^[A-Za-z0-9_.#:-]+(?:\/[A-Za-z0-9_.-]+)?$/.test(sid) && sid.length <= 60) return await station(env.DB, env, request, parts[0], sid);
     return json({ error: 'Ruta desconocida' }, 404);
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);

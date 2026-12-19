@@ -19,6 +19,8 @@ const SOURCES = [
   // Duero: JSON abierto «Estado aforos» de la CHD (flow-sources.js, «saih-duero»). Activado por decisión de Sergi
   // (19/12) mientras se pide el consentimiento escrito que menciona su aviso legal (claude/correos-pendientes.md).
   ['saih-duero', 'SAIH Duero', true, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
+  // Guadalquivir: enlace a su página de tiempo real con el punto tras «#» (p. ej. EmbalJA.aspx#E01 → «EmbalJA:E01»).
+  ['saih-guadalquivir', 'SAIH Guadalquivir', true, /chguadalquivir\.es\/saih/, /saih\/([A-Za-z]+\.aspx#[A-Z]\d{2,3})/],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
   // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY). Pasar a true cuando esté la clave.
   ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],

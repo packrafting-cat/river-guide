@@ -252,6 +252,28 @@ export const SOURCES = {
       return { points: [{ t, q: num(e.q_m3s), h: num(e.h_m) }] };
     },
   },
+  // ------------------------------------------------------------------ España · Confederación Hidrográfica del Guadalquivir
+  'saih-guadalquivir': {
+    name: 'SAIH Guadalquivir', country: 'España',
+    license: 'Datos en tiempo real del SAIH de la Confederación Hidrográfica del Guadalquivir (no contrastados)', credit: 'SAIH Guadalquivir · Confederación Hidrográfica del Guadalquivir', home: 'https://www.chguadalquivir.es/saih/',
+    // id «<página>.aspx#<punto>» (o «<página>:<punto>»), p. ej. «EmbalJA.aspx#E01»: Tranco de Beas en la página de embalses de Jaén.
+    page: (id) => `https://www.chguadalquivir.es/saih/${String(id).split(/\.aspx#|:/)[0]}.aspx`,
+    // Sus páginas de tiempo real son tablas HTML con el último valor (se actualizan cada minuto) y la hora
+    // «Actualizados: dd/mm/aaaa h:mm:ss» (hora de España). Sin histórico: la serie se forma con nuestras lecturas.
+    async fetch(id) {
+      const [pg, code] = String(id).split(/\.aspx#|:/);
+      if (!/^[A-Za-z]+$/.test(pg || '') || !code) throw new Error(`SAIH Guadalquivir: código no válido (${id})`);
+      const html = await getText(`https://www.chguadalquivir.es/saih/${pg}.aspx`);
+      const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+      const at = text.match(/Actualizados:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
+      const t = at ? localToUtc(`${at[3]}-${at[2].padStart(2, '0')}-${at[1].padStart(2, '0')} ${at[4].padStart(2, '0')}:${at[5]}`, 'Europe/Madrid') : null;
+      const i = text.search(new RegExp(`\\b${code}\\b`));
+      if (i < 0) throw new Error(`SAIH Guadalquivir: el punto ${code} no sale en ${pg}`);
+      const m = text.slice(i, i + 400).match(/Caudal\D{0,30}?(-?\d+(?:[.,]\d+)?)\s*m/);
+      if (!m || !t) throw new Error(`SAIH Guadalquivir: sin caudal reciente en ${code}`);
+      return { points: [{ t, q: num(m[1]), h: null }] };
+    },
+  },
   // ------------------------------------------------------------------ España · Galicia-Costa (Augas de Galicia / MeteoGalicia)
   'augas-galicia': {
     name: 'Augas de Galicia · MeteoGalicia', country: 'España',
