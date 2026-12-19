@@ -38,6 +38,16 @@ jobs:
         run: |
           cd out
           grep -HnoE '("|'"'"')(/?[A-Za-z0-9_./-]*(api|Api|API|ajax|json|datos|Datos|servicio|Service|svc|ws)[A-Za-z0-9_./?=&-]*)("|'"'"')' *.html js_* 2>/dev/null | sort -u | head -200 || true
+      - name: Extractos
+        run: |
+          cd out
+          echo '=== jucar.html'; cat jucar.html; echo
+          echo '=== cant-descarga.html (variables)'; grep -oE 'var [A-Za-z_]+ = \{[^;]{0,600}' cant-descarga.html | head -20
+          echo '=== descarga-datos-historicos.js'; grep -noE '.{0,120}(ajax|fetch\(|action|url|servicio_web)[^;]{0,200}' js_*descarga-datos-historicos.js | head -60
+          echo '=== formulario-comparativa.js'; grep -noE '.{0,80}(servicio_web|fetch\(|\$\.(get|post|ajax))[^;]{0,200}' js_*formulario-comparativa.js | head -30
+          echo '=== tajo js.js'; grep -oE '.{0,100}(\.php|/api/|fetch\(|\$\.(get|post|getJSON|ajax)|XMLHttpRequest)[^;]{0,160}' js_*_js.js | sort -u | head -60
+          echo '=== tajo.html enlaces'; grep -oE 'href="[^"]+"' tajo.html | sort -u | head -60
+          echo '=== tajo aviso legal'; grep -oiE '.{0,200}reutiliza.{0,300}' tajo-avisolegal.html | sed 's/<[^>]*>//g' | head -5
       - uses: actions/upload-artifact@v4
         with:
           name: saih-web
