@@ -66,12 +66,15 @@ export function gaugeStations(cell, label) {
     const st = gaugeStation(u);
     if (out.some((x) => x.url === u || (st?.id && x.src === st.src && x.id === st.id))) continue;
     out.push({
-      src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: u,
+      // La API de la ACA devuelve JSON: para «ver en la fuente original», su visor público.
+      src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: st?.src === 'aca' && st?.id ? ACA_VIEWER : u,
       label: i === 0 && label && !/^https?:/i.test(label) ? label : null,
     });
   }
-  return out;
+  // Si hay sensor de la ACA con API, sobra el enlace genérico a su visor.
+  return out.some((x) => x.src === 'aca' && x.api) ? out.filter((x) => !(x.src === 'aca' && !x.id)) : out;
 }
+const ACA_VIEWER = 'https://aplicacions.aca.gencat.cat/aetr/vishid/';
 const hostName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
 
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
