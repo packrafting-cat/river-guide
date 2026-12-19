@@ -56,7 +56,10 @@
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/34f9e87a-4242-11e8-aa0e-43696a25e5f2"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.38,
+    "matched": true
+  },
   "page": "/rios/kintrishi/t2-lower/",
   "engagement": null,
   "profile": null,

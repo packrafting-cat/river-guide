@@ -2134,6 +2134,13 @@
   "matched": true,
   "at": "2026-12-19T01:25:17.220Z"
  },
+ "kintrishi-t2-lower": {
+  "key": "b1426af39295",
+  "status": "ok",
+  "km": 6.38,
+  "matched": true,
+  "at": "2026-12-19T06:28:29.298Z"
+ },
  "kitkajoki-t4-kaila-camping-juuma": {
   "key": "5610ccaadec7",
   "status": "ok",
@@ -3260,8 +3267,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-18T21:59:57.266Z"
+  "tries": 4,
+  "at": "2026-12-19T06:28:10.136Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",
@@ -4095,6 +4102,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:54:20.574Z"
+ },
+ "tay-campo-slalom-grandtully": {
+  "key": "f1cf4a5bd20b",
+  "status": "ok",
+  "km": 0.6,
+  "matched": true,
+  "at": "2026-12-19T06:28:19.741Z"
  },
  "tay-grandtully-to-dunkeld": {
   "key": "895489db2b9a",
