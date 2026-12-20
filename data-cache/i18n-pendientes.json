@@ -333,6 +333,17 @@
    "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
   },
   {
+   "t": "5 compañeros",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t2-broto-a-fiscal/"
+  },
+  {
    "t": "Ebro › Segre › Cinca › Esera",
    "pages": 24,
    "langs": [
@@ -342,17 +353,6 @@
     "it"
    ],
    "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "5 compañeros",
-   "pages": 23,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/t2-broto-a-fiscal/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Júcar (ES080): Confederación Hidrográfica del Júcar",
@@ -487,17 +487,6 @@
    "example": "/rios/aude/puicheric-tourozelle/"
   },
   {
-   "t": "4 compañeros",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
-  },
-  {
    "t": "Ver más fotos (8)",
    "pages": 16,
    "langs": [
@@ -529,6 +518,17 @@
     "it"
    ],
    "example": "/rios/allier/p19-dallet-joze/"
+  },
+  {
+   "t": "4 compañeros",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
   },
   {
    "t": "Packraft Río Noguera Pallaresa día 1",
