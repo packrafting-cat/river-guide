@@ -421,8 +421,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta una ruta', desc: 'Comparte un descenso en packraft o kayak con tu GPX: calculamos la ficha y la publicamos en The River Guide tras revisarla.',
     h1: 'Aporta una ruta', lead: 'Sube el GPX de un descenso y te preparamos la ficha. Tú la completas (con ayuda de la IA si quieres) y, tras revisarla, la publicamos en la guía con tu nombre.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=1',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=1">\n  <link rel="stylesheet" href="/css/app.css')
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=2',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=2">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   if (srcList?.length && await writeIfChanged(path.join(publicDir, 'fuentes', 'index.html'), withPic(sourcesPage(srcList, await template(publicDir, 'fuentes'), site), pic(8)))) n++;

@@ -1,7 +1,7 @@
 // /proponer/: aportar una ruta nueva a partir de un GPX. Se calcula todo lo posible, se completa la
 // ficha editándola directamente (o con ayuda de la IA) y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=1';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -69,7 +69,7 @@ function editor(fields) {
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
     ${editing && state.status !== 'pending' ? `<p class="pp-msg">Esta propuesta ya se ha revisado (${esc({ approved: 'aprobada', rejected: 'descartada', imported: 'publicada' }[state.status] || state.status)}). Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>` : ''}
-    <p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío. ¿Prefieres contarlo con tus palabras? Escríbelo en «Texto original» (al final) y pulsa <b>✨ Ayúdame con la IA</b>.</p>
+    <p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío. ¿Prefieres contarlo con tus palabras? Escríbelo en «Texto original» (al final) y pulsa <b>✨ Ayúdame con la IA</b> (el texto lo procesa la IA de Cloudflare y solo rellena lo que esté vacío).</p>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
       <h2>${editing ? 'Tus datos' : '2 · Tus datos'}</h2>

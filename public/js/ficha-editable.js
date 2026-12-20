@@ -89,7 +89,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
 
   const read = () => {
     root.querySelectorAll('[data-f]').forEach((el) => {
-      const v = el.matches('input, select') ? el.value : el.innerText.replace(/\u00a0/g, ' ').trim();
+      const v = el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
       if (v) f[el.dataset.f] = v; else delete f[el.dataset.f];
     });
     return f;
