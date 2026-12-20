@@ -42,7 +42,7 @@ import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
-import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
+import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
 
@@ -417,6 +417,8 @@ function buildSection(get, id, sourceRow) {
     duration: clean(get('Duración')) || null,
     // Columna «Transporte» (V): cómo se hace la lanzadera o el acceso.
     transport: cleanTransport(get('Transporte')),
+    // Información práctica (tarea 40): contacto local, alojamiento, comer, Park4Night, actividades.
+    extra: cleanExtra(get),
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
     kind,

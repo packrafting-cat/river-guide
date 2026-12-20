@@ -448,3 +448,17 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 /* Flechas del sentido de la corriente en el tramo seleccionado */
 .flow-arrow { background: none; border: 0; }
 .flow-arrow svg { display: block; filter: drop-shadow(0 0 1px rgba(0,0,0,.35)); }
+
+/* Información práctica (tarea 40): bloque plegable en la ficha del mapa y en la ficha completa */
+.tr-extra { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf6; }
+.tr-extra summary { cursor: pointer; padding: 10px 14px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.tr-extra summary::-webkit-details-marker { display: none; }
+.tr-extra summary::after { content: '▾'; color: var(--muted); }
+.tr-extra[open] summary::after { content: '▴'; }
+.tr-extra summary small { margin-left: auto; font-weight: 400; letter-spacing: 2px; }
+.tr-extra dl { margin: 0; padding: 0 14px 4px; display: grid; gap: 8px; }
+.tr-extra dl div { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; }
+.tr-extra dt { color: var(--muted); font-size: 14px; }
+.tr-extra dd { margin: 0; }
+.tr-extra .note { margin: 6px 14px 12px; }
+@media (max-width: 600px) { .tr-extra dl div { grid-template-columns: 1fr; gap: 2px; } }

@@ -107,3 +107,71 @@ export function durationHtml(s) {
   if (!e) return '';
   return `≈ ${esc(e.text)} <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de ${esc(e.basis)}. Depende mucho del caudal y del grupo.">estimada</small>`;
 }
+
+// ------------------------------------------------- información práctica (tarea 40)
+// Columnas de «Rutas»: «Club o contacto local o posibles guías», «Alojamiento recomendado»,
+// «Donde comer?», «Park4Night», «Actividades complementarias».
+const URL_RE = /https?:\/\/[^\s|,]+/i;
+// «Logis hotel BellevueLogis Hotel Bellevue» → «Logis hotel Bellevue» (texto pegado dos veces).
+const undouble = (t) => { const h = t.length / 2; return Number.isInteger(h) && t.slice(0, h).toLowerCase() === t.slice(h).toLowerCase() ? t.slice(0, h) : t; };
+const tidy = (v) => undouble(String(v ?? '').replace(/\s+/g, ' ').trim());
+// Solo se publican contactos que son entidades (club, guías, empresa, camping…) o llevan web:
+// los nombres de particulares y las notas internas de la hoja no salen en la web.
+const ORG_RE = /club|kayak|caiac|cano[eë]|rafting|guide|gu[ií]as|camping|packraft|adventure|aventura|cent(re|er|ro)|base ?camp|escuela|school|rowild|river ?guru|eaurizon|totem|whitewater|n[aà]utic|\bck\b|\bckc\b|hike2river|kanot|gite|g[iî]te|albergue|refugi|outdoor/i;
+
+/** Lee las cinco columnas y devuelve un objeto limpio (o null si no hay nada publicable). */
+export function cleanExtra(get) {
+  const out = {};
+  const raw = tidy(get('Club o contacto local o posibles guías'));
+  if (raw && !/\?\s*$/.test(raw)) {
+    const u = raw.match(URL_RE)?.[0];
+    if (/sergi tur|packrafting\.cat/i.test(raw)) out.contact = { name: 'Packrafting.cat', url: 'mailto:info@packrafting.cat' };
+    else if (u) {
+      const name = tidy(raw.replace(URL_RE, '').replace(/[|·\-–]+\s*$/, '').replace(/^\s*[|·\-–]+/, ''));
+      let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch {}
+      out.contact = { name: name || host, url: u };
+    } else if (ORG_RE.test(raw)) out.contact = { name: raw };
+  }
+  for (const [k, col] of [['stay', 'Alojamiento recomendado'], ['eat', 'Donde comer?'], ['park', 'Park4Night'], ['do', 'Actividades complementarias']]) {
+    const t = tidy(get(col));
+    if (t) out[k] = t;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+const mapsQuery = (q, near) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(near ? `${q} ${near}` : q)}`;
+function placeLink(text, near) {
+  const u = text.match(URL_RE)?.[0];
+  if (u) {
+    const label = tidy(text.replace(URL_RE, '')) || (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } })();
+    return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  }
+  return `<a href="${esc(mapsQuery(text, near))}" target="_blank" rel="noopener" title="Buscar en Google Maps">${esc(text)} ↗</a>`;
+}
+
+/**
+ * Bloque plegable «Información práctica»: contacto local, dormir, comer, furgo (Park4Night) y qué más hacer,
+ * siempre con el enlace al artículo del blog si lo hay.
+ * @param {object} s  ficha del tramo (s.extra, s.area, s.region, s.links.blog)
+ * @param {{open?: boolean}} [o]
+ */
+export function extraHtml(s, o = {}) {
+  const e = s.extra;
+  if (!e) return '';
+  const near = [s.area, s.region].filter(Boolean).join(' ');
+  const c = e.contact;
+  const rows = [
+    c && ['🤝', 'Club, guías o contacto local', c.url ? `<a href="${esc(c.url)}"${/^mailto:/.test(c.url) ? '' : ' target="_blank" rel="noopener"'}>${esc(c.name)}${/^mailto:/.test(c.url) ? '' : ' ↗'}</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${c.name} ${near}`)}" target="_blank" rel="noopener" title="Buscar en la web">${esc(c.name)} ↗</a>`],
+    e.stay && ['🏕️', 'Dónde dormir', placeLink(e.stay, near)],
+    e.eat && ['🍽️', 'Dónde comer', placeLink(e.eat, near)],
+    e.park && ['🚐', 'Furgo / autocaravana', /park4night\.com/i.test(e.park) ? `<a href="${esc(e.park.match(URL_RE)[0])}" target="_blank" rel="noopener">Ver en Park4Night ↗</a>` : placeLink(e.park, near)],
+    e.do && ['🧭', 'Qué más hacer', esc(e.do)],
+  ].filter(Boolean);
+  if (!rows.length) return '';
+  const blog = s.links?.blog;
+  return `<details class="tr-extra"${o.open ? ' open' : ''}>
+    <summary>📍 Información práctica <small>${rows.map((r) => r[0]).join(' ')}</small></summary>
+    <dl>${rows.map(([i, k, v]) => `<div><dt><span aria-hidden="true">${i}</span> ${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <p class="note">Recomendaciones de Packrafting.cat.${blog ? ` Más detalles en <a href="${esc(blog)}" target="_blank" rel="noopener">el artículo del blog</a>.` : ''}</p>
+  </details>`;
+}
