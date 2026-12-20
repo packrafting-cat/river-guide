@@ -467,9 +467,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .tr-extra .expert small { color: var(--muted); }
 .ex-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
 .ex-ini { display: inline-grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; }
-<<<<<<< Updated upstream
 a.cm-btn { text-decoration: none; }
-=======
 
 /* /material/ */
 .mat-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 14px; }
@@ -483,4 +481,3 @@ a.cm-btn { text-decoration: none; }
 .mat-pc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .mat-group { margin: 18px 0 8px; }
 .mat-card:target { outline: 3px solid var(--accent); }
->>>>>>> Stashed changes
