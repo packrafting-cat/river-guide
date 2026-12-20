@@ -27,6 +27,12 @@
     "park": "Jouarres l'Étang",
     "do": "Lago de Jouarres y via verde del Canal de Midi"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

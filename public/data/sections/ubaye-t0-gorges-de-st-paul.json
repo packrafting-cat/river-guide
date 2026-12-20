@@ -18,6 +18,12 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": null,
   "gmin": null,
   "gmax": null,

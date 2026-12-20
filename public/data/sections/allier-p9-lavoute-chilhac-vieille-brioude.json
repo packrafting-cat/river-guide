@@ -26,6 +26,13 @@
     },
     "stay": "Camping La Vialette (Villeneuve-d’Allier) — guía, comprobar apertura"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Gorges de l’Allier (pp. 48–52)"
+    }
+  ],
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

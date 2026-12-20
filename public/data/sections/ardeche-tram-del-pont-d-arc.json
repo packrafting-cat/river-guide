@@ -23,6 +23,12 @@
   "extra": {
     "eat": "Logis hotel Bellevue"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

@@ -21,6 +21,13 @@
   "duration": "1 h 30 (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

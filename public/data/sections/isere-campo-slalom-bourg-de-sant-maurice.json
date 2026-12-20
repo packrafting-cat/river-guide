@@ -23,6 +23,12 @@
     },
     "do": "Club Kayak Haut Isere"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

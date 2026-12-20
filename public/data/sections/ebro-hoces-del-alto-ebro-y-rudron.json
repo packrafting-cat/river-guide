@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 88, p. 195"
+    }
+  ],
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

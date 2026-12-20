@@ -18,6 +18,12 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

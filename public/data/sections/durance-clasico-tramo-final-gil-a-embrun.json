@@ -23,6 +23,12 @@
     },
     "stay": "Les Rives du Drac"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

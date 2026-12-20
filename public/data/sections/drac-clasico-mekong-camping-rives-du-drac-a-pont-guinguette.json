@@ -23,6 +23,12 @@
     },
     "stay": "Camping Les Rives Du Drac"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

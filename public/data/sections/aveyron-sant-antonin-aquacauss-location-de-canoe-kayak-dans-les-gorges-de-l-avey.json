@@ -23,6 +23,12 @@
       "url": "https://www.facebook.com/CDCK12/"
     }
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

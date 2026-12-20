@@ -21,6 +21,12 @@
   "duration": "6",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

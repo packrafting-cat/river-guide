@@ -23,6 +23,13 @@
   "extra": {
     "stay": "Camping Les Eaux Vives (Chapeauroux) — guía, comprobar apertura"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
   "grade": "III-IV (V o X)",
   "gmin": 3,
   "gmax": 4,

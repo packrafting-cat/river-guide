@@ -25,6 +25,13 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 10, p. 77"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

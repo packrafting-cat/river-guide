@@ -23,6 +23,13 @@
   "extra": {
     "stay": "Camping Les Escargots Bleus (Prades) — guía, comprobar apertura"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -26,6 +26,13 @@
     },
     "stay": "Base de Govin Kayak Gredos"
   },
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 183, p. 311"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

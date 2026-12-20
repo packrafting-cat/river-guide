@@ -23,6 +23,12 @@
   "extra": {
     "park": "Se puede dormir cerca del puente de embarque"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -1,10 +1,65 @@
 {
- "pages": 1554,
- "missing": 425,
+ "pages": 1557,
+ "missing": 447,
  "list": [
   {
    "t": "Material",
-   "pages": 908,
+   "pages": 911,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Eventos",
+   "pages": 911,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Colaboradores",
+   "pages": 911,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Libros",
+   "pages": 911,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "App antigua (AppSheet)",
+   "pages": 911,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Comunidad de WhatsApp",
+   "pages": 911,
    "langs": [
     "en",
     "ca",
@@ -70,7 +125,7 @@
   },
   {
    "t": "Con",
-   "pages": 290,
+   "pages": 291,
    "langs": [
     "en",
     "ca",
@@ -212,6 +267,17 @@
    "example": "/rios/ara/broto-fiscal/"
   },
   {
+   "t": "Bibliografía",
+   "pages": 113,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
    "t": "Track GPS del descenso",
    "pages": 112,
    "langs": [
@@ -243,6 +309,17 @@
     "it"
    ],
    "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
+   "t": "📚 Rivières nature en France",
+   "pages": 104,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Vídeos (1)",
@@ -762,6 +839,17 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "📚 Al sur del Pirineo",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Tajo (ES030): Confederación Hidrográfica del Tajo",
    "pages": 9,
    "langs": [
@@ -1026,6 +1114,17 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "e · Haut Allier (pp. 41–46)",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "13 compañeros",
    "pages": 7,
    "langs": [
@@ -1244,6 +1343,17 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "e · Gorges de l’Allier (pp. 48–52)",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "Ver más fotos (12)",
@@ -2126,6 +2236,17 @@
    "example": "/borradores/"
   },
   {
+   "t": "Rowild Packraft",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/colaboradores/"
+  },
+  {
    "t": "Adour › Gave de Pau",
    "pages": 3,
    "langs": [
@@ -2753,6 +2874,17 @@
    "example": "/cuencas/vjosa-aoos/"
   },
   {
+   "t": "recorrido 36, p. 105",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Ver más fotos (42)",
    "pages": 3,
    "langs": [
@@ -3169,138 +3301,6 @@
     "it"
    ],
    "example": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/"
-  },
-  {
-   "t": "Packraft Explorers",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/soca/"
-  },
-  {
-   "t": "Souloise parte 1",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/"
-  },
-  {
-   "t": "Souloise parte 2",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/"
-  },
-  {
-   "t": "Alfredo (Fredy), Javi y Elia pasando por el puente del pueblo de Aliseda. Kayak Río Tormes. Gredos",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/tormes/alto-tormes/"
-  },
-  {
-   "t": "Rowild Packraft · PACKRAFT UNA RIVER KOSTELA - PLANDISTE",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/una/"
-  },
-  {
-   "t": "Kayak - Les Gorges de Daluis (Rivière le Var - Alpes de Hte-Provence)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/var/gorges-daluis/"
-  },
-  {
-   "t": "Secret River Exp",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/var/gorges-daluis/"
-  },
-  {
-   "t": "Kayak raft dans les Gorges de Daluis proche de Valberg Guillaumes Nice Cannes Antibes & Monaco",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/var/gorges-daluis/"
-  },
-  {
-   "t": "Ver más fotos (41)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/"
-  },
-  {
-   "t": "Ebro › Guadalope › Bergantes",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Aragon › Irati",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Aragon",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
   }
  ]
 }

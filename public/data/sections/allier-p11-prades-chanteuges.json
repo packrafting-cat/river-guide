@@ -21,6 +21,13 @@
   "duration": "1–1 h 30 (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Gorges de l’Allier (pp. 48–52)"
+    }
+  ],
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

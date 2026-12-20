@@ -1,0 +1,825 @@
+[
+  {
+    "id": "rivieres-nature",
+    "title": "Rivières nature en France",
+    "author": null,
+    "publisher": null,
+    "year": null,
+    "lang": "Francés",
+    "isbn": null,
+    "zone": "Francia",
+    "url": null,
+    "cover": null,
+    "description": null,
+    "ours": true,
+    "tramos": [
+      {
+        "id": "allier-p1-allier-superieur",
+        "r": "Allier",
+        "s": "P1 – Allier Supérieur",
+        "page": "/rios/allier/p1-allier-superieur/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p11-prades-chanteuges",
+        "r": "Allier",
+        "s": "P11 – Prades – Chanteuges",
+        "page": "/rios/allier/p11-prades-chanteuges/",
+        "note": "e · Gorges de l’Allier (pp. 48–52)"
+      },
+      {
+        "id": "allier-p12-chanteuges-langeac",
+        "r": "Allier",
+        "s": "P12 – Chanteuges – Langeac",
+        "page": "/rios/allier/p12-chanteuges-langeac/",
+        "note": "e · Gorges de l’Allier (pp. 48–52)"
+      },
+      {
+        "id": "allier-p2-saint-etienne-du-vigan-joncheres",
+        "r": "Allier",
+        "s": "P2 – Saint-Étienne-du-Vigan – Jonchères",
+        "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p3-joncheres-chapeauroux",
+        "r": "Allier",
+        "s": "P3 – Jonchères – Chapeauroux",
+        "page": "/rios/allier/p3-joncheres-chapeauroux/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p4-chapeauroux-pont-d-alleyras",
+        "r": "Allier",
+        "s": "P4 – Chapeauroux – Pont d’Alleyras",
+        "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
+        "r": "Allier",
+        "s": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
+        "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p6-monistrol-prades",
+        "r": "Allier",
+        "s": "P6 – Monistrol – Prades",
+        "page": "/rios/allier/p6-monistrol-prades/",
+        "note": "e · Haut Allier (pp. 41–46)"
+      },
+      {
+        "id": "allier-p7-prades-langeac",
+        "r": "Allier",
+        "s": "P7 – Prades – Langeac",
+        "page": "/rios/allier/p7-prades-langeac/",
+        "note": "e · Gorges de l’Allier (pp. 48–52)"
+      },
+      {
+        "id": "allier-p8-langeac-lavoute-chilhac",
+        "r": "Allier",
+        "s": "P8 – Langeac – Lavoûte-Chilhac",
+        "page": "/rios/allier/p8-langeac-lavoute-chilhac/",
+        "note": "e · Gorges de l’Allier (pp. 48–52)"
+      },
+      {
+        "id": "allier-p9-lavoute-chilhac-vieille-brioude",
+        "r": "Allier",
+        "s": "P9 – Lavoûte-Chilhac – Vieille-Brioude",
+        "page": "/rios/allier/p9-lavoute-chilhac-vieille-brioude/",
+        "note": "e · Gorges de l’Allier (pp. 48–52)"
+      },
+      {
+        "id": "ardeche-clasico-gorgas-ardeche",
+        "r": "Ardèche",
+        "s": "Clásico Gorgas Ardeche",
+        "page": "/rios/ardeche/clasico-gorgas-ardeche/",
+        "note": null
+      },
+      {
+        "id": "ardeche-clasico-gorgas-ardeche-2",
+        "r": "Ardèche",
+        "s": "Clásico Gorgas Ardeche",
+        "page": "/rios/ardeche/clasico-gorgas-ardeche-2/",
+        "note": null
+      },
+      {
+        "id": "ardeche-tram-del-pont-d-arc",
+        "r": "Ardèche",
+        "s": "Tram del Pont d'Arc",
+        "page": "/rios/ardeche/tram-del-pont-d-arc/",
+        "note": null
+      },
+      {
+        "id": "aude-puicheric-tourozelle",
+        "r": "Aude",
+        "s": "Puichéric - Tourozelle",
+        "page": "/rios/aude/puicheric-tourozelle/",
+        "note": null
+      },
+      {
+        "id": "aude-t4-gorges-de-saint-georges",
+        "r": "Aude",
+        "s": "T4 Gorges de Saint Georges",
+        "page": "/rios/aude/t4-gorges-de-saint-georges/",
+        "note": null
+      },
+      {
+        "id": "aude-t4-gorges-de-saint-georges-2",
+        "r": "Aude",
+        "s": "T4 Gorges de Saint Georges",
+        "page": "/rios/aude/t4-gorges-de-saint-georges-2/",
+        "note": null
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges",
+        "page": "/rios/aude/t5-l-entre-2-gorges/",
+        "note": null
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges-2",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges",
+        "page": "/rios/aude/t5-l-entre-2-gorges-2/",
+        "note": null
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges-amb-xiquets",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges amb xiquets",
+        "page": "/rios/aude/t5-l-entre-2-gorges-amb-xiquets/",
+        "note": null
+      },
+      {
+        "id": "aude-t6-defile-de-pierre-lys",
+        "r": "Aude",
+        "s": "T6 Défile de Pierre Lys",
+        "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null
+      },
+      {
+        "id": "aude-t6-defile-de-pierre-lys-2",
+        "r": "Aude",
+        "s": "T6 Défile de Pierre Lys",
+        "page": "/rios/aude/t6-defile-de-pierre-lys-2/",
+        "note": null
+      },
+      {
+        "id": "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey",
+        "r": "Aveyron",
+        "s": "Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
+        "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/",
+        "note": null
+      },
+      {
+        "id": "dordogne-packraft-en-rio-dordogne-en-francia",
+        "r": "Dordogne",
+        "s": "Packraft en río Dordogne en Francia",
+        "page": "/rios/dordogne/packraft-en-rio-dordogne-en-francia/",
+        "note": null
+      },
+      {
+        "id": "doubs-presa-grobois-a-saint-hippolyte",
+        "r": "Doubs",
+        "s": "Presa Grobois a Saint- Hippolyte",
+        "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
+        "note": null
+      },
+      {
+        "id": "doubs-soubey-camping-tariche",
+        "r": "Doubs",
+        "s": "Soubey- Camping Tariche",
+        "page": "/rios/doubs/soubey-camping-tariche/",
+        "note": null
+      },
+      {
+        "id": "drac-clasico-mekong-camping-a-puente",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping a Puente",
+        "page": "/rios/drac/clasico-mekong-camping-a-puente/",
+        "note": null
+      },
+      {
+        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+        "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/",
+        "note": null
+      },
+      {
+        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+        "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/",
+        "note": null
+      },
+      {
+        "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
+        "r": "Drac",
+        "s": "Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac",
+        "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
+        "note": null
+      },
+      {
+        "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+        "r": "Drôme",
+        "s": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
+        "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
+        "note": null
+      },
+      {
+        "id": "drome-de-die-a-salhans-trainrafting",
+        "r": "Drôme",
+        "s": "De Die a Salhans. Trainrafting",
+        "page": "/rios/drome/de-die-a-salhans-trainrafting/",
+        "note": null
+      },
+      {
+        "id": "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii",
+        "r": "Drôme",
+        "s": "T0 Drôme. Luc en Diois - Pont de Quart. Clase II-III",
+        "page": "/rios/drome/t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii/",
+        "note": null
+      },
+      {
+        "id": "drome-t1-drome-pont-de-quart-die-ii-iii",
+        "r": "Drôme",
+        "s": "T1 Drôme Pont de Quart - Die II (III)",
+        "page": "/rios/drome/t1-drome-pont-de-quart-die-ii-iii/",
+        "note": null
+      },
+      {
+        "id": "drome-t3-drome-saillans-aouste-sur-sye-clase-ii",
+        "r": "Drôme",
+        "s": "T3 Drôme Saillans - Aouste sur Sye. Clase II",
+        "page": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/",
+        "note": null
+      },
+      {
+        "id": "durance-clasico-confluencia-gil-a-embrun",
+        "r": "Durance",
+        "s": "Clásico Confluencia Gil a Embrun",
+        "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
+        "note": null
+      },
+      {
+        "id": "durance-clasico-tramo-final-gil-a-embrun",
+        "r": "Durance",
+        "s": "Clásico tramo final Gil a Embrun",
+        "page": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
+        "note": null
+      },
+      {
+        "id": "durance-slalom-l-argentiere-la-bessee",
+        "r": "Durance",
+        "s": "Slalom L'Argentière la Bessée",
+        "page": "/rios/durance/slalom-l-argentiere-la-bessee/",
+        "note": null
+      },
+      {
+        "id": "durance-slalom-st-clement",
+        "r": "Durance",
+        "s": "Slalom St.Clément",
+        "page": "/rios/durance/slalom-st-clement/",
+        "note": null
+      },
+      {
+        "id": "durance-t1-malafosse-la-vachette-le-fontenil",
+        "r": "Durance",
+        "s": "T1 Malafosse (La Vachette - Le Fontenil)",
+        "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",
+        "note": null
+      },
+      {
+        "id": "durance-t10-pont-de-rochebrune-tallard",
+        "r": "Durance",
+        "s": "T10 Pont de Rochebrune - Tallard",
+        "page": "/rios/durance/t10-pont-de-rochebrune-tallard/",
+        "note": null
+      },
+      {
+        "id": "durance-t11-la-saulce-monetier-allemont",
+        "r": "Durance",
+        "s": "T11 La Saulce - Monetier Allemont",
+        "page": "/rios/durance/t11-la-saulce-monetier-allemont/",
+        "note": null
+      },
+      {
+        "id": "durance-t12-monetier-allemont-sisteron",
+        "r": "Durance",
+        "s": "T12 Monetier Allemont - Sisteron",
+        "page": "/rios/durance/t12-monetier-allemont-sisteron/",
+        "note": null
+      },
+      {
+        "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+        "r": "Durance",
+        "s": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",
+        "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+        "note": null
+      },
+      {
+        "id": "durance-t3-briancon-prelles-pont-du-villaret",
+        "r": "Durance",
+        "s": "T3 Briançon - Prelles (Pont du Villaret)",
+        "page": "/rios/durance/t3-briancon-prelles-pont-du-villaret/",
+        "note": null
+      },
+      {
+        "id": "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+        "r": "Durance",
+        "s": "T4 Gorge de Prelles (Prelles - L'Argentière)",
+        "page": "/rios/durance/t4-gorge-de-prelles-prelles-l-argentiere/",
+        "note": null
+      },
+      {
+        "id": "durance-t5-l-argentiere-la-roche-de-rame",
+        "r": "Durance",
+        "s": "T5 L'Argentière - La Roche de Rame",
+        "page": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
+        "note": null
+      },
+      {
+        "id": "durance-t6-la-roche-de-rame-saint-crepin",
+        "r": "Durance",
+        "s": "T6 La Roche de Rame - Saint Crépin",
+        "page": "/rios/durance/t6-la-roche-de-rame-saint-crepin/",
+        "note": null
+      },
+      {
+        "id": "durance-t7-saint-crepin-saint-clement",
+        "r": "Durance",
+        "s": "T7 Saint Crépin - Saint Clément",
+        "page": "/rios/durance/t7-saint-crepin-saint-clement/",
+        "note": null
+      },
+      {
+        "id": "durance-t8-saint-clement-le-rabioux",
+        "r": "Durance",
+        "s": "T8 Saint Clément - Le Rabioux",
+        "page": "/rios/durance/t8-saint-clement-le-rabioux/",
+        "note": null
+      },
+      {
+        "id": "durance-t9-le-rabioux-embrun",
+        "r": "Durance",
+        "s": "T9 Le Rabioux - Embrun",
+        "page": "/rios/durance/t9-le-rabioux-embrun/",
+        "note": null
+      },
+      {
+        "id": "fier-p3-dingy-a-naus-naves",
+        "r": "Fier",
+        "s": "P3 Dingy a Naus (Naves)",
+        "page": "/rios/fier/p3-dingy-a-naus-naves/",
+        "note": null
+      },
+      {
+        "id": "fier-p4-naus-a-brogny",
+        "r": "Fier",
+        "s": "P4 Naus a Brogny",
+        "page": "/rios/fier/p4-naus-a-brogny/",
+        "note": null
+      },
+      {
+        "id": "fier-p5-presa-de-cran-gevrier-a-central-electrica-ronzy",
+        "r": "Fier",
+        "s": "P5 Presa de Cran-Gevrier a central Electrica Ronzy",
+        "page": "/rios/fier/p5-presa-de-cran-gevrier-a-central-electrica-ronzy/",
+        "note": null
+      },
+      {
+        "id": "fier-p6-lovagny-moye",
+        "r": "Fier",
+        "s": "P6 Lovagny - Moye",
+        "page": "/rios/fier/p6-lovagny-moye/",
+        "note": null
+      },
+      {
+        "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+        "r": "Fontaulière + Ardèche",
+        "s": "Presa La Fontolière a Ardeche Chateau Ventadour",
+        "page": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
+        "note": null
+      },
+      {
+        "id": "fontauliere-ardeche-todo-ruta-domingo",
+        "r": "Fontaulière + Ardèche",
+        "s": "TODO RUTA DOMINGO",
+        "page": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
+        "note": null
+      },
+      {
+        "id": "gardon-gorges-del-gardon",
+        "r": "Gardon",
+        "s": "Gorges del Gardon.",
+        "page": "/rios/gardon/gorges-del-gardon/",
+        "note": null
+      },
+      {
+        "id": "gardon-pont-du-gard",
+        "r": "Gardon",
+        "s": "Pont Du Gard",
+        "page": "/rios/gardon/pont-du-gard/",
+        "note": null
+      },
+      {
+        "id": "guil-t1-de-abries-a-aiguilles",
+        "r": "Guil",
+        "s": "T1 De Abriés a Aiguilles",
+        "page": "/rios/guil/t1-de-abries-a-aiguilles/",
+        "note": null
+      },
+      {
+        "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+        "r": "Guil",
+        "s": "T2 Aiguilles a Ville Vieille (Château Queyras)",
+        "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/",
+        "note": null
+      },
+      {
+        "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+        "r": "Guil",
+        "s": "T3 Combes du guil (Château Queyras + Ange Gardien)",
+        "page": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/",
+        "note": null
+      },
+      {
+        "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+        "r": "Guil",
+        "s": "T4 Clasic La Triple Chute (La Chapelue) - La Grille",
+        "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/",
+        "note": null
+      },
+      {
+        "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+        "r": "Guil",
+        "s": "T5 La Grille - Lac de la Maison du Roy",
+        "page": "/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/",
+        "note": null
+      },
+      {
+        "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
+        "r": "Guil",
+        "s": "T6 Combe Chauve (Barrage Maison du Roy - Guillestre)",
+        "page": "/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/",
+        "note": null
+      },
+      {
+        "id": "guil-t7-vallee-des-masques-guillestre-saint-clement",
+        "r": "Guil",
+        "s": "T7 Vallée des Masques (Guillestre - Saint Clément)",
+        "page": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",
+        "note": null
+      },
+      {
+        "id": "gyronde-durance-ruta-completa-porteando-el-infranqueable",
+        "r": "Gyronde + Durance",
+        "s": "Ruta completa porteando el infranqueable",
+        "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/",
+        "note": null
+      },
+      {
+        "id": "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+        "r": "Gyronde + Durance",
+        "s": "T3B Les Vigneaux - L'Argentière basin eslalom",
+        "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
+        "note": null
+      },
+      {
+        "id": "herault-t4-canon-del-diable",
+        "r": "Hérault",
+        "s": "T4 Cañón del Diable",
+        "page": "/rios/herault/t4-canon-del-diable/",
+        "note": null
+      },
+      {
+        "id": "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac",
+        "r": "Hérault",
+        "s": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
+        "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",
+        "note": null
+      },
+      {
+        "id": "isere-campo-slalom-bourg-de-sant-maurice",
+        "r": "Isère",
+        "s": "Campo Slalom Bourg de Sant Maurice",
+        "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
+        "note": null
+      },
+      {
+        "id": "isere-clasico-bourg-de-saint-maurice-aime",
+        "r": "Isère",
+        "s": "Clàsico - Bourg de Saint Maurice - Aime",
+        "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+        "note": null
+      },
+      {
+        "id": "lot-t1-de-st-laurent-a-st-genies",
+        "r": "Lot",
+        "s": "T1 de St Laurent a St Genies",
+        "page": "/rios/lot/t1-de-st-laurent-a-st-genies/",
+        "note": null
+      },
+      {
+        "id": "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+        "r": "Nive/Irrobi",
+        "s": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
+        "page": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/",
+        "note": null
+      },
+      {
+        "id": "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+        "r": "Nive/Irrobi",
+        "s": "St-Jean-Pied-de-Port a puente de Noblia",
+        "page": "/rios/nive-irrobi/st-jean-pied-de-port-a-puente-de-noblia/",
+        "note": null
+      },
+      {
+        "id": "nive-irrobi-stade-d-eaux-vives-itxassou",
+        "r": "Nive/Irrobi",
+        "s": "Stade d'Eaux Vives Itxassou",
+        "page": "/rios/nive-irrobi/stade-d-eaux-vives-itxassou/",
+        "note": null
+      },
+      {
+        "id": "orb-t1-colombieres-tarassac",
+        "r": "Orb",
+        "s": "T1 - Colombières-Tarassac",
+        "page": "/rios/orb/t1-colombieres-tarassac/",
+        "note": null
+      },
+      {
+        "id": "orb-t2-tarassac-ceps",
+        "r": "Orb",
+        "s": "T2- Tarassac-Ceps",
+        "page": "/rios/orb/t2-tarassac-ceps/",
+        "note": null
+      },
+      {
+        "id": "orb-t3-ceps-cessenon",
+        "r": "Orb",
+        "s": "T3- CEPS - CESSENON",
+        "page": "/rios/orb/t3-ceps-cessenon/",
+        "note": null
+      },
+      {
+        "id": "orb-t4-campo-eslalon-aire-de-reals",
+        "r": "Orb",
+        "s": "T4 Campo Eslalón Aire de Reals",
+        "page": "/rios/orb/t4-campo-eslalon-aire-de-reals/",
+        "note": null
+      },
+      {
+        "id": "orb-tobogan-de-colombiers-aire-de-reals",
+        "r": "Orb",
+        "s": "Tobogan de Colombiers - Aire de Reals",
+        "page": "/rios/orb/tobogan-de-colombiers-aire-de-reals/",
+        "note": null
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
+        "note": null
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa-2",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
+        "note": null
+      },
+      {
+        "id": "tarn-les-vignes-le-rozier",
+        "r": "Tarn",
+        "s": "Les Vignes - Le rozier",
+        "page": "/rios/tarn/les-vignes-le-rozier/",
+        "note": null
+      },
+      {
+        "id": "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy",
+        "r": "Tarn",
+        "s": "P10 – Les Vignes – Le Rozier (desde Pas de Soucy)",
+        "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
+        "note": null
+      },
+      {
+        "id": "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+        "r": "Ubaye",
+        "s": "De la salida de la Gorga de St Paul a Thuiles",
+        "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
+        "note": null
+      },
+      {
+        "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+        "r": "Ubaye",
+        "s": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
+        "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t0-gorges-de-st-paul",
+        "r": "Ubaye",
+        "s": "T0 Gorges de St.Paul",
+        "page": "/rios/ubaye/t0-gorges-de-st-paul/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+        "r": "Ubaye",
+        "s": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
+        "page": "/rios/ubaye/t1-ubaye-sortie-des-gorges-de-st-paul-jausiers/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t2-ubaye-jausiers-les-thuiles",
+        "r": "Ubaye",
+        "s": "T2 Ubaye Jausiers - Les Thuiles",
+        "page": "/rios/ubaye/t2-ubaye-jausiers-les-thuiles/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+        "r": "Ubaye",
+        "s": "T3 Ubaye Les Thuiles - La Fresquière",
+        "page": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+        "r": "Ubaye",
+        "s": "T4 Ubaye Ex-infrans (La Fresquière - Le Martinet)",
+        "page": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
+        "r": "Ubaye",
+        "s": "T5 Ubaye Classique (Le Martinet - Le Lauzet)",
+        "page": "/rios/ubaye/t5-ubaye-classique-le-martinet-le-lauzet/",
+        "note": null
+      },
+      {
+        "id": "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+        "r": "Ubaye",
+        "s": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
+        "page": "/rios/ubaye/t6-ubaye-infrans-du-bas-le-lauzet-le-lac/",
+        "note": null
+      },
+      {
+        "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+        "r": "Ubaye",
+        "s": "Tramo clásico de Le Martinet - Le Lauzet",
+        "page": "/rios/ubaye/tramo-clasico-de-le-martinet-le-lauzet/",
+        "note": null
+      },
+      {
+        "id": "var-gorges-daluis",
+        "r": "Var",
+        "s": "Gorges Daluis",
+        "page": "/rios/var/gorges-daluis/",
+        "note": null
+      },
+      {
+        "id": "var-gorges-daluis-2",
+        "r": "Var",
+        "s": "Gorges Daluis",
+        "page": "/rios/var/gorges-daluis-2/",
+        "note": null
+      },
+      {
+        "id": "verdon-eslalom-vinon-sur-verdon",
+        "r": "Verdon",
+        "s": "Eslalom Vinon-sur-Verdon",
+        "page": "/rios/verdon/eslalom-vinon-sur-verdon/",
+        "note": null
+      },
+      {
+        "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
+        "r": "Verdon",
+        "s": "Precañón + Cañón del Verdón hasta Estelliere",
+        "page": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/",
+        "note": null
+      },
+      {
+        "id": "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
+        "r": "Verdon",
+        "s": "T4 Castellane - Pont de Carejuan. Clase II-III (IV)",
+        "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
+        "note": null
+      },
+      {
+        "id": "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+        "r": "Verdon",
+        "s": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
+        "page": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/",
+        "note": null
+      },
+      {
+        "id": "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+        "r": "Verdon",
+        "s": "T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
+        "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
+        "note": null
+      },
+      {
+        "id": "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-",
+        "r": "Verdon",
+        "s": "T6a Verdon Grand Canyon de Point Sublime a Puente peatonal Passarelle de l'Estellier y salida por Blanc Martel",
+        "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/",
+        "note": null
+      },
+      {
+        "id": "vezere-montignac-chateau-de-belcayre",
+        "r": "Vézère",
+        "s": "Montignac- Chateau de Belcayre",
+        "page": "/rios/vezere/montignac-chateau-de-belcayre/",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "al-sur-del-pirineo",
+    "title": "Al sur del Pirineo",
+    "author": null,
+    "publisher": null,
+    "year": "2013",
+    "lang": "Castellano",
+    "isbn": null,
+    "zone": "Pirineo sur",
+    "url": null,
+    "cover": null,
+    "description": null,
+    "ours": true,
+    "tramos": [
+      {
+        "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+        "r": "Alberche",
+        "s": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
+        "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
+        "note": "recorrido 183, p. 311"
+      },
+      {
+        "id": "cabe-t1-alto-cabe",
+        "r": "Cabe",
+        "s": "T1 Alto Cabe",
+        "page": "/rios/cabe/t1-alto-cabe/",
+        "note": "recorrido 10, p. 77"
+      },
+      {
+        "id": "ebro-hoces-del-alto-ebro-y-rudron",
+        "r": "Ebro",
+        "s": "Hoces del Alto Ebro y Rudrón",
+        "page": "/rios/ebro/hoces-del-alto-ebro-y-rudron/",
+        "note": "recorrido 88, p. 195"
+      },
+      {
+        "id": "esla-t1-de-cremenes-a-sabero",
+        "r": "Esla",
+        "s": "T1 de Crémenes a Sabero",
+        "page": "/rios/esla/t1-de-cremenes-a-sabero/",
+        "note": "recorrido 36, p. 105"
+      },
+      {
+        "id": "esla-t1-de-cremenes-a-sabero-2",
+        "r": "Esla",
+        "s": "T1 de Crémenes a Sabero",
+        "page": "/rios/esla/t1-de-cremenes-a-sabero-2/",
+        "note": "recorrido 36, p. 105"
+      },
+      {
+        "id": "jucar-tramo-dos-aguas-8km",
+        "r": "Júcar",
+        "s": "Tramo dos aguas 8km",
+        "page": "/rios/jucar/tramo-dos-aguas-8km/",
+        "note": "recorrido 238, p. 368"
+      },
+      {
+        "id": "saja-t1-de-pozo-del-amo-a-saja",
+        "r": "Saja",
+        "s": "T1 de Pozo del Amo a Saja",
+        "page": "/rios/saja/t1-de-pozo-del-amo-a-saja/",
+        "note": "recorrido 63, p. 151"
+      },
+      {
+        "id": "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+        "r": "Saja",
+        "s": "T2 Canón del Saja de Saja al puente hacia los Tojos",
+        "page": "/rios/saja/t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos/",
+        "note": "recorrido 64, p. 153"
+      },
+      {
+        "id": "saja-t3-de-correpoco-a-renedo",
+        "r": "Saja",
+        "s": "T3 de Correpoco a Renedo",
+        "page": "/rios/saja/t3-de-correpoco-a-renedo/",
+        "note": "recorrido 65, p. 174"
+      }
+    ]
+  }
+]
