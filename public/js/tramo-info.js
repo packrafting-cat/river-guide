@@ -195,3 +195,8 @@ function expertHtml(x, s) {
 export function boatsHtml(list) {
   return (list || []).map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">🛶 ${esc(b.name)}</a>` : `🛶 ${esc(b.name)}`)).join(', ');
 }
+
+// Bibliografía (33): libros donde aparece el tramo, con el recorrido o la página si la hoja los da.
+export function booksHtml(list) {
+  return (list || []).map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">📚 ${esc(b.title)}</a>${b.note ? ` <small>${esc(b.note)}</small>` : ''}`).join('<br>');
+}

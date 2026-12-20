@@ -421,6 +421,8 @@ function buildSection(get, id, sourceRow) {
     extra: cleanExtra(get),
     // Packrafts usados en el tramo (35/70): desplegable múltiple con los nombres de la pestaña «Packrafts».
     boatNames: clean(get('Packrafts')) || undefined,
+    // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
+    books: bookRefs(get),
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
     kind,
@@ -543,6 +545,7 @@ async function main() {
       rows = await readSheet(token);
       await loadCompanions(token);
       await loadGear(token);
+      await loadExtras(token);
     }
   }
 
@@ -609,6 +612,7 @@ async function main() {
 
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
+  if (rows) await writeExtras(sections);
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
@@ -867,6 +871,70 @@ async function writeGear(sections) {
   const gear = [...GEAR].sort((a, b) => a.order - b.order || a.cat.localeCompare(b.cat, 'es') || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'material.json'), { boats, gear });
   console.log(`Material: ${boats.length} packrafts y ${gear.length} piezas en /data/material.json.`);
+}
+
+// ------------------------------------------------ eventos, colaboradores y libros (tareas 63, 69 y 33)
+/**
+ * «Eventos»: IMPORTRANGE de «Packrafting.cat – Calendario de eventos» (pestaña «Eventos 2027»); se publican los que
+ * tienen «Publicar Calendar» = Sí. No se publican las notas de «Verificación» ni los ids del calendario.
+ * «Colaboradores»: lista pública (Publicar = s). «Libros»: un libro por fila con la columna de «Rutas» donde se cita.
+ */
+let EVENTS = null; // null = no se pudo leer (se conserva el eventos.json anterior)
+let COLABS = [];
+let BOOKS = [];
+const SI = /^(s|si|sí|y|yes|1|x|true)$/i;
+async function loadExtras(token) {
+  try {
+    const ev = await readTab(token, 'Eventos');
+    if (ev.length && Object.keys(ev[0]).some((k) => /^#REF/i.test(k))) console.log('Eventos: la pestaña muestra #REF! (falta «Permitir acceso» en el IMPORTRANGE): se conserva el eventos.json anterior.');
+    else if (ev.length) {
+      EVENTS = ev.filter((r) => r.Evento && SI.test(r['Publicar Calendar'] || '') && /^\d{4}-\d{2}-\d{2}$/.test(r['Inicio ISO'] || '')).map((r) => ({
+        id: r.ID || slugify(r.Evento), name: r.Evento, country: (r['País ISO'] || '').toUpperCase() || null,
+        start: r['Inicio ISO'], end: /^\d{4}-\d{2}-\d{2}$/.test(r['Fin inclusivo ISO'] || '') ? r['Fin inclusivo ISO'] : r['Inicio ISO'],
+        when: r['Fecha anunciada / orientativa'] || null, status: r.Estado || null, org: r.Organizador || null,
+        featured: SI.test(r.Destacado || ''), url: url(r.Fuente),
+      })).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name, 'es'));
+    }
+    COLABS = (await readTab(token, 'Colaboradores')).filter((r) => r.Nombre && SI.test(r['Publicar (s/n)'] || '')).map((r) => ({
+      id: slugify(r.id || r.Nombre), name: r.Nombre, type: r.Tipo || null, featured: SI.test(r['Destacado (s/n)'] || ''),
+      description: r['Descripción'] || null, together: r['Qué hacemos juntos'] || null, web: url(r.Web),
+      instagram: url(r.Instagram) || (/^@[\w.]+$/.test(r.Instagram || '') ? `https://www.instagram.com/${r.Instagram.slice(1)}/` : null),
+      logo: url(r['Logo (URL)']), zone: r.Zona || null, order: numG(r.Orden) ?? 999,
+    })).sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order || a.name.localeCompare(b.name, 'es'));
+    BOOKS = (await readTab(token, 'Libros')).filter((r) => r['Título']).map((r) => ({
+      id: slugify(r.id || r['Título']), title: r['Título'], author: r.Autor || null, publisher: r.Editorial || null, year: r['Año'] || null,
+      lang: r.Idioma || null, isbn: r.ISBN || null, zone: r.Zona || null, col: r['Columna en Rutas'] || null,
+      names: (r['Nombres en la hoja'] || r['Título']).split(/\s*;\s*/).filter(Boolean), url: url(r.Enlace), cover: url(r['Portada (URL)']),
+      description: r['Descripción'] || null, ours: SI.test(r['Lo tenemos (s/n)'] || ''), publish: SI.test(r['Publicar (s/n)'] || 's'),
+    }));
+    console.log(`Eventos: ${EVENTS ? EVENTS.length : 'sin leer'}. Colaboradores: ${COLABS.length}. Libros: ${BOOKS.length}.`);
+  } catch (e) { console.log(`Eventos/Colaboradores/Libros: ${e.message}`); }
+}
+/** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
+function bookRefs(get) {
+  const out = [];
+  for (const b of BOOKS) {
+    if (!b.col || !b.publish) continue;
+    const v = clean(get(b.col));
+    if (!hasValue(v) || /^\d+$/.test(v)) continue; // «1» suelto: no se sabe qué libro es
+    const name = b.names.find((n) => nameKey(v).includes(nameKey(n)));
+    if (!name) continue;
+    const note = v.slice(v.toLowerCase().indexOf(name.toLowerCase()) + name.length).replace(/^\s*\(\d{4}\)\s*/, '').replace(/^[\s,.:;–-]+/, '').trim();
+    out.push({ id: b.id, title: b.title, ...(note ? { note } : {}) });
+  }
+  return out.length ? out : undefined;
+}
+async function writeExtras(sections) {
+  if (EVENTS) await writeIfChanged(path.join(OUT, 'eventos.json'), EVENTS);
+  await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
+  const cites = new Map();
+  for (const s of sections) for (const r of s.books || []) {
+    if (!cites.has(r.id)) cites.set(r.id, []);
+    cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.note || null });
+  }
+  const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
+  await writeIfChanged(path.join(OUT, 'libros.json'), books);
+  console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
 
 async function writeCompanions(sections) {
