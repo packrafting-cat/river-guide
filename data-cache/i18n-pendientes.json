@@ -1,6 +1,6 @@
 {
- "pages": 1546,
- "missing": 388,
+ "pages": 1547,
+ "missing": 400,
  "list": [
   {
    "t": "¿Has bajado este tramo o tienes información?",
@@ -56,6 +56,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Con",
+   "pages": 290,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/borradores/"
   },
   {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
@@ -146,6 +157,28 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
+   "t": "1 compañero",
+   "pages": 71,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "2 compañeros",
+   "pages": 62,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/"
+  },
+  {
    "t": "Vídeos (2)",
    "pages": 47,
    "langs": [
@@ -168,6 +201,28 @@
    "example": "/rios/arachthos/arachtos-gorge/"
   },
   {
+   "t": "3 compañeros",
+   "pages": 43,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/torla-broto/"
+  },
+  {
+   "t": "15 compañeros",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
+  },
+  {
    "t": "Ebro › Segre › Cinca › Esera",
    "pages": 24,
    "langs": [
@@ -177,6 +232,17 @@
     "it"
    ],
    "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "5 compañeros",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t2-broto-a-fiscal/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Júcar (ES080): Confederación Hidrográfica del Júcar",
@@ -234,6 +300,17 @@
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
   },
   {
+   "t": "6 compañeros",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
+  },
+  {
    "t": "Ver más fotos (7)",
    "pages": 18,
    "langs": [
@@ -287,6 +364,17 @@
     "it"
    ],
    "example": "/rios/aude/puicheric-tourozelle/"
+  },
+  {
+   "t": "4 compañeros",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
   },
   {
    "t": "Ver más fotos (8)",
@@ -375,6 +463,17 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "7 compañeros",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Ver más fotos (5)",
@@ -782,6 +881,17 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "13 compañeros",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
    "t": "Ver más fotos (17)",
@@ -1827,6 +1937,17 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
+  },
+  {
+   "t": "cualquier compañero",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/borradores/"
   },
   {
    "t": "Adour › Gave de Pau",
@@ -3180,127 +3301,6 @@
     "it"
    ],
    "example": "/rios/arnego/bajo-arnego/"
-  },
-  {
-   "t": "Kayak río Arnego 29 11 2014",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/"
-  },
-  {
-   "t": "Packraft Kayak Río Arnego Galicia Boof Luis",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/"
-  },
-  {
-   "t": "Wikiloc · Tramo clásico",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/"
-  },
-  {
-   "t": "Rivermap · Lower",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bukovica/"
-  },
-  {
-   "t": "Packraft rio Burbia Galicia",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/burbia/"
-  },
-  {
-   "t": "Steven Río Cabe",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabe/"
-  },
-  {
-   "t": "Packraft Rio Cabrera",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabrera/"
-  },
-  {
-   "t": "Packraft Cetina River",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cetina/"
-  },
-  {
-   "t": "Ver más fotos (59)",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/"
-  },
-  {
-   "t": "Ver más fotos (78)",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cinca/descenso-del-cinca/"
-  },
-  {
-   "t": "Ver más fotos (91)",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/"
   }
  ]
 }

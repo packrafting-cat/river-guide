@@ -157,6 +157,8 @@
     "kml": "https://drive.google.com/uc?export=download&id=1754Q6HsY3TJjAupo5k914EmfZYZv7Riq",
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
+  "companions": [],
+  "companionsOthers": 15,
   "countries": null,
   "track": {
     "km": 19.14,

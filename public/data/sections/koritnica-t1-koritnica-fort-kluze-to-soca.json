@@ -109,6 +109,8 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d42",
     "trailCode": "https://thetrailcode.com/rios/koritnica/kluze-a-vodenca"
   },
+  "companions": [],
+  "companionsOthers": 5,
   "countries": null,
   "track": {
     "km": 5.29,

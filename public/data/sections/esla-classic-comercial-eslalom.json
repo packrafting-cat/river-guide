@@ -87,6 +87,8 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2e23a43c-d5bf-11f0-8f3b-7bdc64b72e7b",
     "riverApp": "https://www.riverapp.net/en/river/6b1ebec4a7bc9baa828d0e0c"
   },
+  "companions": [],
+  "companionsOthers": 5,
   "countries": null,
   "track": {
     "km": 7.04,

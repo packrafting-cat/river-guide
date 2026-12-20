@@ -111,6 +111,8 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40",
     "trailCode": "https://thetrailcode.com/rios/lor/froxan-a-la-pension-pacita"
   },
+  "companions": [],
+  "companionsOthers": 4,
   "countries": null,
   "track": {
     "km": 11.52,

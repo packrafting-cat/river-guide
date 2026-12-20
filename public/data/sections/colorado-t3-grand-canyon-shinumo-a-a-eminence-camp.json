@@ -303,6 +303,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963",
     "trailCode": "https://thetrailcode.com/rios/colorado/shinumo-wash-camp-a-eminence-camp"
   },
+  "companions": [],
+  "companionsOthers": 15,
   "countries": null,
   "track": {
     "km": 23.68,

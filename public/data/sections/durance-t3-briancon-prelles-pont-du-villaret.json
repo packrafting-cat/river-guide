@@ -102,6 +102,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
     "trailCode": "https://thetrailcode.com/rios/durance/briancon-al-azud-de-prelles"
   },
+  "companions": [],
+  "companionsOthers": 3,
   "countries": null,
   "track": {
     "km": 4.08,

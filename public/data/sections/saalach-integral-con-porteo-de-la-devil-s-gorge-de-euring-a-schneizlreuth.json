@@ -128,6 +128,7 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/223540716.kml",
     "riverApp": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9cfaa"
   },
+  "companions": [],
   "countries": null,
   "track": {
     "km": 37.69,

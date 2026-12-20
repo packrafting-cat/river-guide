@@ -128,6 +128,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "trailCode": "https://thetrailcode.com/rios/ara/la-poza-del-molino-en-torla-a-broto"
   },
+  "companions": [],
+  "companionsOthers": 3,
   "countries": null,
   "track": {
     "km": 4.64,

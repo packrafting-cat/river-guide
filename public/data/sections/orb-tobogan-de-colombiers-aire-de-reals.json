@@ -262,6 +262,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9c9e4b03f58295e6f4c",
     "trailCode": "https://thetrailcode.com/rios/orb/la-presa-de-colombieres-al-area-de-reals"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 35.17,

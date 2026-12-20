@@ -96,6 +96,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "trailCode": "https://thetrailcode.com/rios/ara/del-puente-viejo-de-fiscal-al-puente-de-la-guarguera-por-el"
   },
+  "companions": [],
+  "companionsOthers": 7,
   "countries": null,
   "track": {
     "km": 20.56,

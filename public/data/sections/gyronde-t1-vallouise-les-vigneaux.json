@@ -89,6 +89,8 @@
     "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f",
     "trailCode": "https://thetrailcode.com/rios/gyronde/vallouise-a-la-pasarela-de-les-vigneaux"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 3.63,

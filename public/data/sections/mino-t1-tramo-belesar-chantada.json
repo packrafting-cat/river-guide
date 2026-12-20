@@ -95,6 +95,8 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
     "trailCode": "https://thetrailcode.com/rios/mino/de-la-presa-de-belesar-a-san-fiz"
   },
+  "companions": [],
+  "companionsOthers": 6,
   "countries": null,
   "track": {
     "km": 2.43,

@@ -131,6 +131,8 @@
     "riverApp": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62",
     "trailCode": "https://thetrailcode.com/rios/dora-baltea/la-salle-a-equilivaz"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 4.13,

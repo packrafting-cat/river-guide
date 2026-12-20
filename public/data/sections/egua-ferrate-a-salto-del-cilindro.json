@@ -164,6 +164,8 @@
     "riverApp": "https://www.riverapp.net/en/river/55132b1ef13b2b4422ea8a44",
     "trailCode": "https://thetrailcode.com/rios/egua/ferrate-al-siguiente-puente"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 1.5,

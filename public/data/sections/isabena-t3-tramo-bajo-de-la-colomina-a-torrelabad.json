@@ -101,6 +101,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-viejo-de-la-colomina-al-puente-de-la-a-1605"
   },
+  "companions": [],
+  "companionsOthers": 3,
   "countries": null,
   "track": {
     "km": 1,

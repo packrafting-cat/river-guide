@@ -152,6 +152,8 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1icsSRRBx4UEoV4pMAUAcicMigbUTX74q",
     "kml": "https://drive.google.com/uc?export=download&id=1lZa2M9gscrchozcZ1_MBmGd9_t5xHvgT"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 15.97,

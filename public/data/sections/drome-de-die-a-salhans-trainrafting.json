@@ -141,6 +141,8 @@
     "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
     "trailCode": "https://thetrailcode.com/rios/drome/die-a-saillans-por-pontaix"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 23.37,

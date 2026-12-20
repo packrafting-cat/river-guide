@@ -131,6 +131,8 @@
     "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
     "trailCode": "https://thetrailcode.com/rios/drome/del-pont-de-la-griotte-en-die-al-pont-martial-algoud-en"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 25.29,

@@ -101,6 +101,8 @@
     "kml": "https://drive.google.com/uc?export=download&id=1eeB4cuKcGTADjFck9i2or7UClo3YqFTH",
     "trailCode": "https://thetrailcode.com/rios/alaknanda/rampur-a-ramkund-snan-ghat"
   },
+  "companions": [],
+  "companionsOthers": 13,
   "countries": null,
   "track": {
     "km": 17.02,

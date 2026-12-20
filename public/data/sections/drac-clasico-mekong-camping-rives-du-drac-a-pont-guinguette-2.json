@@ -123,6 +123,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a5e4b09e9f7f03a5b5",
     "trailCode": "https://thetrailcode.com/rios/drac/del-camping-les-rives-du-drac-al-pont-de-la-guinguette"
   },
+  "companions": [],
+  "companionsOthers": 6,
   "countries": null,
   "track": {
     "km": 19.38,

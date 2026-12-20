@@ -102,6 +102,8 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de17ca1e241bce1d7fdde",
     "trailCode": "https://thetrailcode.com/rios/sil/del-pie-de-la-presa-de-pumares-a-sobradelo"
   },
+  "companions": [],
+  "companionsOthers": 6,
   "countries": null,
   "track": {
     "km": 4.89,

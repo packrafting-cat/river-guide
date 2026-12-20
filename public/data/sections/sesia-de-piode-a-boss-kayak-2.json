@@ -119,6 +119,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
     "trailCode": "https://thetrailcode.com/rios/sesia/debajo-del-salto-de-piode-a-scopello"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 6.95,

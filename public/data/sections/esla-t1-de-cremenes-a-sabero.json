@@ -152,6 +152,8 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ebec4a7bc9baa828d0e0c",
     "trailCode": "https://thetrailcode.com/rios/esla/cremenes"
   },
+  "companions": [],
+  "companionsOthers": 5,
   "countries": null,
   "track": {
     "km": 12.82,

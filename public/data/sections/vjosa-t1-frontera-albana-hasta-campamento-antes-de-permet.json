@@ -131,6 +131,8 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236317878.kml",
     "trailCode": "https://thetrailcode.com/rios/vjosa/la-frontera-greco-albanesa-al-campamento-anterior-a-permet"
   },
+  "companions": [],
+  "companionsOthers": 3,
   "countries": null,
   "track": {
     "km": 38.52,

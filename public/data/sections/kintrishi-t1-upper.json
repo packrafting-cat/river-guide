@@ -56,6 +56,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1cMR7-c2d-IhtwRHZV3W9lmQ91NHqLHY",
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/34664390-4242-11e8-aa0e-abf3e8619b67"
   },
+  "companions": [],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 7.32,

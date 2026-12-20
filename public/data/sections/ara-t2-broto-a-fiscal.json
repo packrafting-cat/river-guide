@@ -136,6 +136,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "trailCode": "https://thetrailcode.com/rios/ara/broto-al-puente-de-fiscal"
   },
+  "companions": [],
+  "companionsOthers": 5,
   "countries": null,
   "track": {
     "km": 14.43,

@@ -100,6 +100,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9c4e4b03f58295e6f04",
     "trailCode": "https://thetrailcode.com/rios/gardon/la-playa-de-collias-al-pont-du-gard"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 5.65,

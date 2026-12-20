@@ -150,6 +150,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437745782af3c9c9aa8c3",
     "trailCode": "https://thetrailcode.com/rios/bergantes/forcall-a-la-poza-de-las-dos-rocas"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 39.73,

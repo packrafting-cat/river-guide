@@ -98,6 +98,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a5e4b09e9f7f03a5b5",
     "trailCode": "https://thetrailcode.com/rios/drac/saint-jean-saint-nicolas-al-camping-les-rives-du-drac"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 14.41,

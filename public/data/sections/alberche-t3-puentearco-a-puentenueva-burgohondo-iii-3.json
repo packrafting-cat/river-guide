@@ -119,6 +119,8 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a83c1f68-2e37-11f0-8e02-dbc7d7811bd9",
     "trailCode": "https://thetrailcode.com/rios/alberche/tramo-clasico-de-puente-del-arco-a-puente-nuevo"
   },
+  "companions": [],
+  "companionsOthers": 7,
   "countries": null,
   "track": {
     "km": 4.15,

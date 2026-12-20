@@ -94,6 +94,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963",
     "trailCode": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp"
   },
+  "companions": [],
+  "companionsOthers": 15,
   "countries": null,
   "track": {
     "km": 362.67,

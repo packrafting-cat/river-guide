@@ -104,6 +104,8 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
     "trailCode": "https://thetrailcode.com/rios/esera/la-central-de-san-jose-al-area-de-los-cinco-caballos"
   },
+  "companions": [],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 7.55,

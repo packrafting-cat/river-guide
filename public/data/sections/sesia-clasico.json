@@ -102,6 +102,8 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
     "trailCode": "https://thetrailcode.com/rios/sesia/la-pasarela-de-balmuccia-a-la-doble-pasarela-de-varallo"
   },
+  "companions": [],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 5.47,
