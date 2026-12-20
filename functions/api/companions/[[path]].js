@@ -12,14 +12,14 @@
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-const tokenOf = (request) => (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+const tokenOf = (request) => (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
 function same(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
   return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : a === b;
 }
-const isAdmin = (request, env) => same(tokenOf(request), env.ADMIN_TOKEN || '');
-const isIngest = (request, env) => isAdmin(request, env) || same(tokenOf(request), env.FLOW_INGEST_TOKEN || '');
+const isAdmin = (request, env) => same(tokenOf(request), String(env.ADMIN_TOKEN || '').trim());
+const isIngest = (request, env) => isAdmin(request, env) || same(tokenOf(request), String(env.FLOW_INGEST_TOKEN || '').trim());
 
 async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)').run();
@@ -34,7 +34,8 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
-    if (!isIngest(request, env)) return json({ error: 'no autorizado' }, 401);
+    // Sin revelar la clave: solo si la variable existe en Cloudflare, para diagnosticar desde el registro de la Action.
+    if (!isIngest(request, env)) return json({ error: 'no autorizado', ingestConfigured: !!env.FLOW_INGEST_TOKEN, adminConfigured: !!env.ADMIN_TOKEN }, 401);
     const text = await request.text();
     if (text.length > 4_000_000) return json({ error: 'demasiado grande' }, 413);
     try { JSON.parse(text); } catch { return json({ error: 'JSON no válido' }, 400); }

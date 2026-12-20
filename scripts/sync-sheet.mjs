@@ -762,13 +762,13 @@ async function writeCompanions(sections) {
     }),
     rows: rows.map((x) => ({ ...x, pub: undefined, grade: byId.get(x.id)?.grade || null, page: byId.get(x.id)?.page || null })),
   };
-  const tok = process.env.COMPANIONS_TOKEN || process.env.FLOW_INGEST_TOKEN;
+  const tok = (process.env.COMPANIONS_TOKEN || process.env.FLOW_INGEST_TOKEN || '').trim();
   const base = process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat';
   if (!tok) { console.log('Compañeros: sin FLOW_INGEST_TOKEN, no se envían los datos de /admin/companeros/.'); }
   else {
     try {
       const r = await fetch(`${base}/api/companions/data`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify(priv) });
-      console.log(`Compañeros: datos de administración enviados (${r.status}).`);
+      console.log(`Compañeros: datos de administración enviados (${r.status}${r.ok ? '' : ` ${(await r.text()).slice(0, 160)}`}).`);
     } catch (e) { console.log(`Compañeros: no se pudieron enviar los datos de administración (${e.message}).`); }
   }
   console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
