@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rutas propuestas · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/propuesta.css?v=1">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    header a { color: #cfe8f2; }
+    main { max-width: 1180px; margin: 0 auto; padding: 14px 20px 60px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; background: #e3ebef; }
+    .on { background: #2e8b57; color: #fff; } .off { background: #c0392b; color: #fff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .tabs button[aria-pressed="true"] { background: #0d4f6c; color: #fff; }
+    .list { display: flex; flex-direction: column; gap: 6px; }
+    .li { background: #fff; border-radius: 8px; padding: 8px 10px; box-shadow: 0 1px 2px #0002; cursor: pointer; text-align: left; }
+    .li.sel { outline: 2px solid #19a7a0; }
+    .li b { display: block; }
+    .li small { color: #5b6b76; }
+    .tag { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: #e3ebef; margin-left: 4px; }
+    .t-pending { background: #fff1c2; } .t-approved { background: #d6f0e0; } .t-rejected { background: #f6dcd8; } .t-imported { background: #d7e8ff; }
+    .help { background: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+    .meta { background: #fff; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .acts { position: sticky; bottom: 0; z-index: 600; display: flex; flex-wrap: wrap; gap: 6px; background: #0b2230; padding: 10px 12px; border-radius: 12px 12px 0 0; margin-top: 14px; align-items: center; }
+    .acts .grow { flex: 1; color: #cfe8f2; font-size: 13px; min-width: 160px; }
+    .ok { background: #2e8b57; color: #fff; } .no { background: #c0392b; color: #fff; } .ai { background: linear-gradient(135deg, #7b4dff, #19a7a0); color: #fff; }
+    .empty { color: #5b6b76; font-style: italic; }
+    .msg { padding: 8px 12px; border-radius: 8px; background: #e9f6f5; margin-bottom: 10px; }
+    .msg.err { background: #fdeeee; }
+    textarea.out { width: 100%; min-height: 240px; font: 12px/1.4 ui-monospace, monospace; }
+    label.chk { display: inline-flex; gap: 6px; align-items: center; color: #fff; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header><h1>Rutas propuestas · The River Guide</h1>
+    <a href="/admin/">← Admin</a> <a href="/proponer/" target="_blank" rel="noopener">Página pública ↗</a>
+    <button type="button" id="conn" class="off">○ Sin conectar</button></header>
+  <main>
+    <aside>
+      <p class="help">Rutas que han subido colaboradores en <a href="/proponer/">/proponer/</a> (GPX + ficha). <b>Nada se publica sin tu validación.</b> Revisa y corrige la ficha pulsando sobre cada apartado, <b>Guarda</b>, y al <b>Aprobar</b> copia las instrucciones para que Claude añada la fila a la hoja. Cuando esté en la hoja, márcala como «En la hoja».</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="list" id="list"><p class="empty">Conéctate con la clave de administración.</p></div>
+    </aside>
+    <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
+  </main>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+// Ficha de tramo editable «en sitio»: se ve como quedará y cada apartado se edita directamente
+// (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+export const CATEGORIES = ['Packraft WW I-II', 'Packraft WW II', 'Packraft WW II-III', 'Packraft WW III', 'Packraft WW III-IV', 'Packraft WW IV', 'Packraft V', 'Packraft AT', 'Packraft Mar', 'Kayak'];
+export const TRANSPORTS = {
+  'Dos coches': 'Dos coches (lanzadera)', 'Packraft Solo': 'Solo packraft (vuelta a pie u otros medios)', 'Packraft trek': 'Packraft + trekking',
+  'Packraft MultiDay': 'Travesía de varios días', Bikeraft: 'Bikerafting (la bici en el bote)', 'Raft+Bike': 'Packraft + bici (la bici hace la lanzadera)',
+  BusRafting: 'Autobús', Trainrafting: 'Tren', Autostop: 'Autostop', 'Patinete-Packraft': 'Patinete',
+};
+export const GRADES = ['I', 'I-II', 'II', 'II-III', 'III', 'III-IV', 'IV', 'IV-V', 'V', 'AT (aguas tranquilas)'];
+const WATER = { river: 'Río', lake: 'Lago o embalse', sea: 'Mar' };
+
+// Apartados de texto: [campo, título, ayuda (lo que se ve cuando está vacío)]
+const BLOCKS = [
+  ['description', 'Descripción', 'Cómo es el tramo en 2–4 frases: el río, el paisaje, el carácter, para quién es…'],
+  ['highlights', '⚠️ Rápidos, peligros y puntos de interés', 'Rápidos con nombre, pasos a portear, presas, sifones, árboles, puntos de interés… separados por «;»'],
+  ['logistics', '🚐 Logística y cómo llegar', 'Lanzadera, aparcamiento, permisos, alquiler, transporte público…'],
+  ['lodging', '⛺ Dónde dormir', 'Camping, refugio, zona de acampada…'],
+  ['food', '🍽️ Dónde comer', 'Bares o restaurantes cerca del embarque o del desembarque'],
+  ['activities', '🥾 Actividades complementarias', 'Rutas a pie, cuevas, baños, visitas…'],
+];
+const LINKS = [['wikilocUrl', 'Wikiloc'], ['photosUrl', 'Álbum de fotos'], ['videoUrl', 'Vídeo'], ['blogUrl', 'Artículo o crónica']];
+
+const stars = (n) => [1, 2, 3, 4, 5].map((i) => `<button type="button" class="pf-star${i <= n ? ' on' : ''}" data-star="${i}" aria-label="${i} estrellas">★</button>`).join('');
+
+function editable(field, value, ph, { tag = 'span', cls = '', multi = false } = {}) {
+  return `<${tag} class="pf-ed${multi ? ' multi' : ''} ${cls}" data-f="${field}" data-ph="${esc(ph)}" contenteditable="plaintext-only" spellcheck="true">${esc(value || '')}</${tag}>`;
+}
+function select(field, value, options, ph) {
+  const opts = Array.isArray(options) ? options.map((o) => [o, o]) : Object.entries(options);
+  const known = opts.some(([v]) => v === value);
+  return `<select class="pf-sel" data-f="${field}"><option value="">${esc(ph)}</option>${opts.map(([v, l]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(l)}</option>`).join('')}${value && !known ? `<option selected>${esc(value)}</option>` : ''}</select>`;
+}
+
+function profileSvg(track) {
+  const pts = track.filter((p) => p[2] != null);
+  if (pts.length < 10) return '';
+  let km = 0; const xs = [0];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const dla = (b[0] - a[0]) * 111.2, dlo = (b[1] - a[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180);
+    km += Math.hypot(dla, dlo); xs.push(km);
+  }
+  const es = pts.map((p) => p[2]);
+  const lo = Math.min(...es), hi = Math.max(...es), W = 600, H = 110;
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${((xs[i] / km) * W).toFixed(1)},${(H - 8 - ((p[2] - lo) / Math.max(1, hi - lo)) * (H - 20)).toFixed(1)}`).join('');
+  return `<svg class="pf-prof" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Perfil de altitud de ${Math.round(hi)} a ${Math.round(lo)} m"><path d="${d}L${W},${H}L0,${H}Z" class="pf-prof-a"/><path d="${d}" class="pf-prof-l"/></svg>
+  <p class="pf-prof-t"><span>${Math.round(es[0])} m</span><span>${km.toFixed(1)} km</span><span>${Math.round(es[es.length - 1])} m</span></p>`;
+}
+
+const fmtH = (h) => (h == null ? '–' : `${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')} min`);
+
+/** Pinta la ficha en root. Devuelve { get() → campos, set(campos), completeness() }. */
+export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {} } = {}) {
+  const f = { ...fields };
+  const days = stats?.days?.length > 1 ? stats.days : null;
+  root.innerHTML = `<article class="pf">
+    <p class="pf-crumbs">${editable('country', f.country, 'País')} › ${editable('region', f.region, 'Región')} › ${editable('area', f.area, 'Zona o comarca')}</p>
+    <h2 class="pf-title">${editable('river', f.river, 'Río')} <span class="pf-dot">·</span> ${editable('section', f.section, 'Embarque – Desembarque')}</h2>
+    <div class="pf-facts">
+      <label><span>Dificultad</span>${select('difficulty', f.difficulty, GRADES, 'Elige…')}</label>
+      <label><span>Distancia</span><span class="pf-num">${editable('km', f.km, 'km')} km</span></label>
+      <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
+      <label><span>Tipo de ruta</span>${select('category', f.category, CATEGORIES, 'Elige…')}</label>
+      <label><span>Lanzadera / logística</span>${select('transport', f.transport, TRANSPORTS, 'Elige…')}</label>
+      <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
+      <label><span>Fecha del descenso</span><input class="pf-in" type="date" data-f="date" value="${esc(f.date || '')}"></label>
+      <label><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></label>
+      <label><span>Paisaje</span><span class="pf-stars" data-stars="ratingScenery">${stars(Number(f.ratingScenery) || 0)}</span></label>
+    </div>
+    <div class="pf-mapwrap"><div class="pf-map" id="pf-map"></div>${profileSvg(track)}</div>
+    ${stats ? `<p class="pf-calc">Calculado del GPX: <b>${stats.km} km</b>${stats.ele ? ` · de ${stats.ele.start ?? '–'} m a ${stats.ele.end ?? '–'} m` : ''}${stats.drop != null && !stats.loop ? ` · desnivel ${stats.drop} m` : ''}${stats.gradient != null ? ` · pendiente media ${stats.gradient} m/km` : ''}${stats.movingHours ? ` · ${fmtH(stats.movingHours)} en movimiento` : ''}${stats.speed ? ` · ${stats.speed} km/h` : ''}${stats.loop ? ' · <b>ruta circular</b>' : ''}</p>` : ''}
+    <div class="pf-points">
+      <div><b>🟢 Embarque</b>${editable('putIn', f.putIn, 'Nombre del embarque')}<small>${esc(f.startLat || '')}${f.startLat ? ', ' : ''}${esc(f.startLon || '')}</small></div>
+      <div><b>🔴 Desembarque</b>${editable('takeOut', f.takeOut, 'Nombre del desembarque')}<small>${esc(f.endLat || '')}${f.endLat ? ', ' : ''}${esc(f.endLon || '')}</small></div>
+    </div>
+    ${days ? `<section class="pf-block"><h3>🗓️ Etapas (del GPX)</h3><table class="pf-days"><thead><tr><th>Día</th><th>Fecha</th><th>Km</th><th>En movimiento</th><th>Total</th></tr></thead><tbody>${days.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.date)}</td><td>${d.km}</td><td>${fmtH(d.movingHours)}</td><td>${fmtH(d.hours)}</td></tr>`).join('')}</tbody></table></section>` : ''}
+    ${BLOCKS.map(([k, t, ph]) => `<section class="pf-block"><h3>${t}</h3>${editable(k, f[k], ph, { tag: 'div', multi: true })}</section>`).join('')}
+    <section class="pf-block"><h3>💧 Caudal</h3><div class="pf-grid">
+      <label><span>Medidor o estación</span>${editable('gauge', f.gauge, 'Nombre o enlace de la estación de aforo')}</label>
+      <label><span>Mínimo</span>${editable('flowMin', f.flowMin, 'm³/s')}</label>
+      <label><span>Máximo</span>${editable('flowMax', f.flowMax, 'm³/s')}</label></div></section>
+    <section class="pf-block"><h3>🔗 Enlaces</h3><div class="pf-grid">${LINKS.map(([k, l]) => `<label><span>${l}</span>${editable(k, f[k], 'https://…')}</label>`).join('')}</div></section>
+    ${stats?.wpts?.length ? `<section class="pf-block"><h3>📍 Puntos del GPX</h3><p class="pf-wpts">${stats.wpts.map((w) => esc(w.name)).join(' · ')}</p></section>` : ''}
+    <section class="pf-block pf-story"><h3>📝 Texto original de quien aporta la ruta</h3>${editable('story', f.story, 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', { tag: 'div', multi: true })}</section>
+    ${admin ? `<section class="pf-block pf-private"><h3>🔒 Notas privadas (no se publican)</h3>${editable('privateNotes', f.privateNotes, 'Notas solo para el equipo')}</section>` : ''}
+  </article>`;
+
+  const read = () => {
+    root.querySelectorAll('[data-f]').forEach((el) => {
+      const v = el.matches('input, select') ? el.value : el.innerText.replace(/\u00a0/g, ' ').trim();
+      if (v) f[el.dataset.f] = v; else delete f[el.dataset.f];
+    });
+    return f;
+  };
+  root.addEventListener('input', () => { read(); onChange(f); });
+  root.addEventListener('change', () => { read(); onChange(f); });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('.pf-star');
+    if (!b) return;
+    const box = b.closest('[data-stars]');
+    const n = Number(b.dataset.star);
+    const cur = Number(f[box.dataset.stars]) || 0;
+    const v = cur === n ? 0 : n;
+    if (v) f[box.dataset.stars] = String(v); else delete f[box.dataset.stars];
+    box.innerHTML = stars(v);
+    onChange(f);
+  });
+
+  // Mapa con el track y los puntos de embarque y desembarque (se pueden arrastrar).
+  if (window.L && track.length) {
+    const map = L.map(root.querySelector('#pf-map'), { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' }).addTo(map);
+    const line = L.polyline(track.map((p) => [p[0], p[1]]), { color: '#1565c0', weight: 4 }).addTo(map);
+    map.fitBounds(line.getBounds(), { padding: [20, 20] });
+    const mk = (lat, lon, color, kl, kn) => {
+      if (!Number.isFinite(+lat)) return;
+      const m = L.circleMarker([+lat, +lon], { radius: 8, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
+      m.bindTooltip(kl === 'startLat' ? 'Embarque' : 'Desembarque');
+      return m;
+    };
+    mk(f.startLat, f.startLon, '#2e7d32', 'startLat');
+    mk(f.endLat, f.endLon, '#c62828', 'endLat');
+    for (const w of stats?.wpts || []) L.circleMarker([w.lat, w.lon], { radius: 4, color: '#f9a825' }).bindTooltip(w.name).addTo(map);
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+  return {
+    get: read,
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; } onChange(f); },
+    completeness() {
+      const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'category', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
+      const ok = need.filter((k) => f[k]);
+      return { ok: ok.length, total: need.length, missing: need.filter((k) => !f[k]) };
+    },
+  };
+}
+
+/** Campos iniciales a partir de lo calculado del GPX. */
+export function fieldsFromStats(stats, extra = {}) {
+  const days = stats.days?.length || 0;
+  return {
+    km: String(stats.km).replace('.', ','),
+    startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]),
+    date: stats.dateStart || '',
+    duration: days > 1 ? `${days} días` : stats.movingHours ? `${Math.max(1, Math.round(stats.movingHours))} h` : '',
+    transport: days > 1 ? 'Packraft MultiDay' : '',
+    days: days > 1 ? String(days) : '',
+    ...extra,
+  };
+}
+
+/** Nombres legibles de los campos (para avisos de lo que falta). */
+export const LABELS = { river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };

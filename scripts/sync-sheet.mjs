@@ -434,6 +434,8 @@ function buildSection(get, id, sourceRow) {
     // GPX propio en Google Drive (columna «GPX»): track grabado, mejor que el cauce de OpenStreetMap.
     gpxId: (clean(get('GPX')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
     kmlId: (clean(get('KML')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
+    // GPX de una ruta aportada por un colaborador (/admin/propuestas/): la columna GPX apunta a /api/gpx/p<n>.gpx.
+    storeGpx: (clean(get('GPX')).match(/\/api\/gpx\/(p\d+)\.gpx/) || [])[1] || null,
     flatwater,
     verified: clean(get('Map')) === '1',
     blogState,
@@ -545,7 +547,13 @@ async function main() {
 
   // Trazados por el cauce (solo se calculan los nuevos o los que cambian de coordenadas).
   if (!Object.keys(WLGPX).length) await loadWikilocGpx();
-  for (const s of sections) s.wlGpx = !s.gpxId && s.wikilocId && WLGPX[s.wikilocId] ? WLGPX[s.wikilocId].updated : null;
+  // Clave del GPX guardado en /api/gpx: el de la propuesta («p<n>») o el de Wikiloc.
+  for (const s of sections) {
+    if (!s.gpxId && s.storeGpx && WLGPX[s.storeGpx]) s.wikilocGpxKey = s.storeGpx;
+    else if (!s.gpxId && s.wikilocId && WLGPX[s.wikilocId]) s.wikilocGpxKey = s.wikilocId;
+    s.wlGpx = s.wikilocGpxKey ? WLGPX[s.wikilocGpxKey].updated : null;
+    if (!s.storeGpx) delete s.storeGpx; // solo se guarda en la ficha cuando existe
+  }
   let tracks = new Map();
   if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
@@ -563,9 +571,9 @@ async function main() {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
     if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
-    else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocId}.gpx` };
+    else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocGpxKey}.gpx` };
     if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
-    else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocId}.kml` };
+    else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocGpxKey}.kml` };
     delete s.kmlId;
     // whitewater.guide: la columna wwGuideUrl manda; si no, el emparejado de confianza alta (embarque y
     // desembarque a menos de 1,5 km y mismo río).
@@ -579,6 +587,7 @@ async function main() {
     s.engagement = ev?.e ? { v: ev.e, src: 'Eaux-Vives' } : null;
     if (s.links?.__rgGeneric) { riverGuruGeneric.push({ id: s.id, r: s.river, s: s.section, row: s.source?.row || null }); delete s.links.__rgGeneric; }
     delete s.wlGpx;
+    delete s.wikilocGpxKey;
   }
   // Duración: la de la hoja manda; si falta, se estima con la distancia, la dificultad y,
   // si hay track GPS con altitud, su pendiente media (más pendiente = más corriente).

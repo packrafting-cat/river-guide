@@ -55,11 +55,14 @@ function parseGpx(t) {
 }
 
 const xmlEsc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+// Ids numéricos = Wikiloc; «p<n>» = ruta aportada por un colaborador (/api/propuestas).
+const srcUrl = (wid) => (/^p\d+$/.test(wid) ? 'https://kayak-whitewater-river-guide.packrafting.cat' : `https://www.wikiloc.com/wikiloc/view.do?id=${wid}`);
+const srcLink = (wid) => `<link href="${srcUrl(wid)}"><text>${/^p\d+$/.test(wid) ? 'The River Guide' : 'Wikiloc'}</text></link>`;
 function toGpx(wid, name, pts) {
   const seg = pts.map(([la, lo, e]) => `<trkpt lat="${la}" lon="${lo}">${e == null ? '' : `<ele>${e}</ele>`}</trkpt>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="The River Guide by Packrafting.cat" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>${xmlEsc(name || `Wikiloc ${wid}`)}</name><link href="https://www.wikiloc.com/wikiloc/view.do?id=${wid}"><text>Wikiloc</text></link></metadata>
+<metadata><name>${xmlEsc(name || `Wikiloc ${wid}`)}</name>${srcLink(wid)}</metadata>
 <trk><name>${xmlEsc(name || `Wikiloc ${wid}`)}</name><trkseg>
 ${seg}
 </trkseg></trk>
@@ -74,7 +77,7 @@ function toKml(wid, name, pts) {
   const [a, b] = [pts[0], pts[pts.length - 1]];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${n}</name>
-<description>The River Guide by Packrafting.cat · https://www.wikiloc.com/wikiloc/view.do?id=${wid}</description>
+<description>The River Guide by Packrafting.cat · ${srcUrl(wid)}</description>
 <Style id="track"><LineStyle><color>ffd9a71e</color><width>4</width></LineStyle></Style>
 <Placemark><name>${n}</name><styleUrl>#track</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${coords}</coordinates></LineString></Placemark>
 <Placemark><name>Embarque</name><Point><coordinates>${a[1]},${a[0]},0</coordinates></Point></Placemark>
@@ -96,8 +99,8 @@ export async function onRequest({ request, env, params }) {
     for (const r of results) gpx[r.wid] = { n: r.n, km: r.km, updated: r.updated };
     return json({ gpx });
   }
-  const [, wid, ext] = raw.match(/^(\d{3,12})(?:\.(json|gpx|kml))?$/) || [];
-  if (!wid) return json({ error: 'id de Wikiloc no válido' }, 400);
+  const [, wid, ext] = raw.match(/^(\d{3,12}|p\d{1,9})(?:\.(json|gpx|kml))?$/) || [];
+  if (!wid) return json({ error: 'id de Wikiloc (o de propuesta «p<n>») no válido' }, 400);
 
   if (m === 'GET') {
     const r = await db.prepare(`SELECT name, pts${ext === 'gpx' ? ', raw' : ''} FROM gpx WHERE wid = ?`).bind(wid).first();
@@ -107,7 +110,7 @@ export async function onRequest({ request, env, params }) {
       return new Response(toKml(wid, r.name, pts), {
         headers: {
           'content-type': 'application/vnd.google-earth.kml+xml; charset=utf-8',
-          'content-disposition': `attachment; filename="wikiloc-${wid}.kml"`,
+          'content-disposition': `attachment; filename="${/^p\d+$/.test(wid) ? 'river-guide' : 'wikiloc'}-${wid}.kml"`,
           'cache-control': 'public, max-age=3600',
         },
       });
@@ -116,7 +119,7 @@ export async function onRequest({ request, env, params }) {
       return new Response(r.raw || toGpx(wid, r.name, pts), {
         headers: {
           'content-type': 'application/gpx+xml; charset=utf-8',
-          'content-disposition': `attachment; filename="wikiloc-${wid}.gpx"`,
+          'content-disposition': `attachment; filename="${/^p\d+$/.test(wid) ? 'river-guide' : 'wikiloc'}-${wid}.gpx"`,
           'cache-control': 'public, max-age=3600',
         },
       });

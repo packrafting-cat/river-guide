@@ -1,0 +1,234 @@
+/**
+ * Rutas nuevas aportadas por colaboradores (GPX + ficha). Nada se publica solo: el administrador
+ * revisa cada propuesta en /admin/propuestas/ y, al aprobarla, pasa a la hoja de rutas.
+ *
+ *   POST /api/propuestas                 → crea { gpx, fields, stats, contact }  → { id, key }      (público)
+ *   GET  /api/propuestas/<id>?key=…      → la propuesta (para que su autor la vea o la edite)       (clave o admin)
+ *   PUT  /api/propuestas/<id>?key=…      → cambia los campos (el autor, mientras está pendiente)   (clave o admin)
+ *   POST /api/propuestas/ai              → { text, stats, fields } → campos sugeridos por la IA     (público, limitado)
+ *   GET  /api/propuestas                 → lista                                                  (admin)
+ *   POST /api/propuestas/<id>/status     → { status: pending|approved|rejected|imported, note }   (admin)
+ *   DELETE /api/propuestas/<id>          → borra la propuesta y su GPX                            (admin)
+ *
+ * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml, y la
+ * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
+ */
+import { notifyAdmins } from '../../_lib/push.js';
+import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
+
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+});
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+const now = () => new Date().toISOString();
+const STATUSES = ['pending', 'approved', 'rejected', 'imported'];
+const RAW_MAX = 1.5e6;
+const MAX_PTS = 20000;
+const AI_PER_HOUR = 12;
+
+function authorized(request, env) {
+  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!env.ADMIN_TOKEN || !tok || tok.length !== env.ADMIN_TOKEN.length) return false;
+  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(enc.encode(tok), enc.encode(env.ADMIN_TOKEN)) : tok === env.ADMIN_TOKEN;
+}
+
+let ready = false;
+async function ensure(db) {
+  if (ready) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, updated TEXT,
+      status TEXT DEFAULT 'pending', keyhash TEXT, name TEXT, email TEXT, fields TEXT, stats TEXT, note TEXT, iph TEXT, ai INTEGER DEFAULT 0)`),
+    db.prepare('CREATE TABLE IF NOT EXISTS gpx (wid TEXT PRIMARY KEY, name TEXT, pts TEXT, n INTEGER, km REAL, updated TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS ai_use (iph TEXT, ts INTEGER)'),
+  ]);
+  try { await db.prepare('ALTER TABLE gpx ADD COLUMN raw TEXT').run(); } catch { /* ya existe */ }
+  ready = true;
+}
+
+// Campos que acepta una propuesta (todos texto). El email y las notas privadas nunca se publican.
+const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
+  'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
+  'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowMax', 'wikilocUrl', 'photosUrl', 'videoUrl',
+  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days'];
+function cleanFields(f) {
+  const out = {};
+  for (const k of FIELDS) {
+    const v = f?.[k];
+    if (v == null || v === '') continue;
+    out[k] = String(v).slice(0, k === 'story' ? 12000 : k === 'description' || k === 'highlights' || k === 'privateNotes' ? 4000 : 600).trim();
+  }
+  return out;
+}
+const cleanStats = (s) => (s && typeof s === 'object' ? JSON.parse(JSON.stringify(s).slice(0, 20000)) : null);
+
+async function ipHash(request) {
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  return (await sha(`rg-ip:${ip}:${new Date().toISOString().slice(0, 10)}`)).slice(0, 24);
+}
+
+async function storeGpx(db, wid, text, fallbackName) {
+  let pts = parseGpx(text);
+  if (pts.length < 2) return null;
+  if (pts.length > MAX_PTS) pts = simplifyPts(pts, MAX_PTS);
+  let km = 0;
+  for (let i = 1; i < pts.length; i++) km += distKm(pts[i - 1], pts[i]);
+  const name = trackName(text) || fallbackName || wid;
+  await db.prepare('INSERT INTO gpx (wid, name, pts, n, km, updated, raw) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(wid) DO UPDATE SET name = excluded.name, pts = excluded.pts, n = excluded.n, km = excluded.km, updated = excluded.updated, raw = excluded.raw')
+    .bind(wid, name, JSON.stringify(pts), pts.length, Math.round(km * 100) / 100, now(), text.length <= RAW_MAX ? text : null).run();
+  return { n: pts.length, km: Math.round(km * 10) / 10 };
+}
+const rad = (d) => (d * Math.PI) / 180;
+function distKm(a, b) {
+  const dla = rad(b[0] - a[0]), dlo = rad(b[1] - a[1]);
+  const h = Math.sin(dla / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dlo / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+function view(r, admin) {
+  const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name, note: r.note,
+    fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: `p${r.id}`, ai: !!r.ai };
+  if (admin) v.email = r.email;
+  else delete v.fields.privateNotes;
+  return v;
+}
+
+async function canEdit(db, request, env, id, url) {
+  if (authorized(request, env)) return { admin: true };
+  const key = url.searchParams.get('key') || '';
+  if (!key) return null;
+  const r = await db.prepare('SELECT keyhash FROM proposals WHERE id = ?').bind(id).first();
+  return r && r.keyhash === await sha(`rg-prop:${key}`) ? { admin: false } : null;
+}
+
+// ---------- IA (Workers AI, binding «AI»; si no está configurado, se dice y ya) ----------
+const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const AI_SYSTEM = `Eres el editor de The River Guide by Packrafting.cat, una guía de ríos para packraft y kayak.
+Con los datos calculados del GPX y el texto libre de quien aporta la ruta, rellena una ficha en castellano.
+Reglas:
+- Responde SOLO con un objeto JSON con estas claves (cadena vacía si no lo sabes, no inventes):
+  river, section, putIn, takeOut, country, region, area, difficulty, category, transport, duration, description, highlights, logistics, lodging, food, activities, privateNotes.
+- river: nombre del río sin la palabra «río». section: «Embarque – Desembarque» y, si es de varios días, «(N días)».
+- difficulty: clase internacional (I, II, II-III, III, III-IV, IV, V) según lo que diga el texto.
+- category: una de «Packraft WW I-II», «Packraft WW II», «Packraft WW II-III», «Packraft WW III», «Packraft WW III-IV», «Packraft WW IV», «Packraft V», «Packraft AT» (aguas tranquilas), «Packraft Mar», «Kayak».
+- transport: una de «Dos coches», «Packraft Solo», «Packraft trek», «Packraft MultiDay», «Bikeraft», «Raft+Bike», «BusRafting», «Trainrafting», «Autostop».
+- description: 2 a 4 frases neutras en tercera persona para la guía (sin «yo», sin anécdotas personales). Nunca nombres de otras personas ni datos personales.
+- highlights: rápidos, peligros y puntos de interés, separados por «; ».
+- logistics: cómo se organiza (alquiler, lanzadera, permisos, refugios…). Precios solo si son útiles, como orientación.
+- privateNotes: lo que sea personal o no deba publicarse (nombres de acompañantes, anécdotas), resumido.`;
+
+function parseAiJson(t) {
+  if (!t) return null;
+  if (typeof t === 'object') return t;
+  const m = String(t).match(/\{[\s\S]*\}/);
+  try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
+}
+
+async function aiFill(request, env, db) {
+  if (!env.AI) return json({ error: 'La ayuda con IA aún no está activada (falta enlazar Workers AI con el nombre «AI» en Cloudflare).', code: 'no-ai' }, 501);
+  const admin = authorized(request, env);
+  const iph = await ipHash(request);
+  if (!admin) {
+    const since = Date.now() - 3600e3;
+    const c = await db.prepare('SELECT COUNT(*) AS n FROM ai_use WHERE iph = ? AND ts > ?').bind(iph, since).first();
+    if ((c?.n || 0) >= AI_PER_HOUR) return json({ error: 'Has usado la IA muchas veces en la última hora. Prueba más tarde.' }, 429);
+  }
+  await db.prepare('INSERT INTO ai_use (iph, ts) VALUES (?, ?)').bind(iph, Date.now()).run();
+  await db.prepare('DELETE FROM ai_use WHERE ts < ?').bind(Date.now() - 86400e3).run();
+  const b = await request.json().catch(() => ({}));
+  const text = String(b.text || '').slice(0, 8000);
+  const stats = JSON.stringify(cleanStats(b.stats) || {}).slice(0, 3000);
+  const fields = JSON.stringify(cleanFields(b.fields || {})).slice(0, 3000);
+  if (!text.trim() && fields === '{}') return json({ error: 'Escribe algo sobre la ruta para que la IA pueda ayudarte.' }, 400);
+  try {
+    const r = await env.AI.run(AI_MODEL, {
+      messages: [
+        { role: 'system', content: AI_SYSTEM },
+        { role: 'user', content: `Datos del GPX: ${stats}\nCampos ya rellenados: ${fields}\nTexto de quien aporta la ruta:\n${text}` },
+      ],
+      max_tokens: 1200, temperature: 0.2, response_format: { type: 'json_object' },
+    });
+    const out = parseAiJson(r?.response);
+    if (!out) return json({ error: 'La IA no ha devuelto una respuesta válida. Prueba otra vez.' }, 502);
+    return json({ fields: cleanFields(out), model: AI_MODEL });
+  } catch (e) {
+    return json({ error: `La IA no ha podido responder ahora mismo (${String(e?.message || e).slice(0, 120)}).` }, 502);
+  }
+}
+
+export async function onRequest({ request, env, params }) {
+  const db = env.DB;
+  if (!db) return json({ error: 'Base de datos no configurada' }, 500);
+  await ensure(db);
+  const url = new URL(request.url);
+  const parts = [].concat(params.path || []).filter(Boolean);
+  const m = request.method;
+
+  if (parts[0] === 'ai' && m === 'POST') return aiFill(request, env, db);
+
+  // Crear
+  if (!parts.length && m === 'POST') {
+    const b = await request.json().catch(() => null);
+    if (!b || typeof b.gpx !== 'string' || !b.gpx.includes('<')) return json({ error: 'Falta el GPX' }, 400);
+    if (b.gpx.length > 8e6) return json({ error: 'El GPX es demasiado grande (máximo 8 MB).' }, 413);
+    const iph = await ipHash(request);
+    const recent = await db.prepare('SELECT COUNT(*) AS n FROM proposals WHERE iph = ? AND created > ?').bind(iph, new Date(Date.now() - 3600e3).toISOString()).first();
+    if (!authorized(request, env) && (recent?.n || 0) >= 10) return json({ error: 'Demasiadas propuestas en poco tiempo. Prueba más tarde.' }, 429);
+    const key = hex(crypto.getRandomValues(new Uint8Array(16)));
+    const fields = cleanFields(b.fields);
+    const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
+    const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
+    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+      .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0).first();
+    const g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · '));
+    if (!g) { await db.prepare('DELETE FROM proposals WHERE id = ?').bind(row.id).run(); return json({ error: 'El GPX no tiene puntos de track.' }, 400); }
+    try {
+      await notifyAdmins(db, { title: 'Nueva ruta propuesta', body: `${[fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}`, url: `/admin/propuestas/#${row.id}` });
+    } catch { /* sin avisos */ }
+    return json({ id: row.id, key, gpx: `p${row.id}`, km: g.km });
+  }
+
+  // Lista (admin)
+  if (!parts.length && m === 'GET') {
+    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const { results } = await db.prepare('SELECT * FROM proposals ORDER BY id DESC LIMIT 300').all();
+    return json({ proposals: results.map((r) => view(r, true)) });
+  }
+
+  const id = Number(parts[0]);
+  if (!Number.isInteger(id) || id < 1) return json({ error: 'Propuesta no válida' }, 400);
+
+  if (parts[1] === 'status' && m === 'POST') {
+    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const b = await request.json().catch(() => ({}));
+    if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
+    await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ?').bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id).run();
+    return json({ ok: true });
+  }
+
+  if (m === 'DELETE') {
+    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`)]);
+    return json({ ok: true });
+  }
+
+  const who = await canEdit(db, request, env, id, url);
+  if (!who) return json({ error: 'No autorizado' }, 401);
+  const r = await db.prepare('SELECT * FROM proposals WHERE id = ?').bind(id).first();
+  if (!r) return json({ error: 'No existe' }, 404);
+
+  if (m === 'GET') return json(view(r, who.admin));
+
+  if (m === 'PUT') {
+    if (!who.admin && r.status !== 'pending') return json({ error: 'Esta propuesta ya se ha revisado y no se puede cambiar.' }, 409);
+    const b = await request.json().catch(() => ({}));
+    const prev = JSON.parse(r.fields || '{}');
+    const fields = cleanFields({ ...prev, ...(b.fields || {}), ...(who.admin ? {} : { privateNotes: prev.privateNotes }) });
+    await db.prepare('UPDATE proposals SET fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?) WHERE id = ?')
+      .bind(JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, id).run();
+    if (typeof b.gpx === 'string' && b.gpx.includes('<')) await storeGpx(db, `p${id}`, b.gpx);
+    return json({ ok: true });
+  }
+  return json({ error: 'Método no permitido' }, 405);
+}

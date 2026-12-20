@@ -12,6 +12,7 @@ const SECTIONS = [
   ['Herramientas de la River Guide', [
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
+    { href: '/admin/propuestas/', t: 'Rutas propuestas', d: 'Validar las rutas que aportan colaboradores (GPX + ficha) y pasarlas a la hoja', k: 'propuestas' },
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores' },
@@ -62,10 +63,15 @@ async function load() {
     j('/api/picks'), j('/data/meta.json', { cache: 'no-store' }), j('/data/fotos.json', { cache: 'no-store' }), j('/data/auditoria.json', { cache: 'no-store' }),
     j('/api/stats?days=7', { headers: auth() }),
   ]);
+  const props = await j('/api/propuestas', { headers: auth() });
   const stats = {};
   if (com) {
     const p = com.comments.length + com.corrections.length;
     stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
+  }
+  if (props) {
+    const by = (st) => props.proposals.filter((x) => x.status === st).length;
+    stats.propuestas = { n: by('pending'), alert: by('pending') > 0, sub: `${by('pending')} por revisar · ${by('approved')} aprobadas sin pasar a la hoja · ${by('imported')} en la hoja` };
   }
   if (gpx && wl) {
     const saved = Object.keys(gpx.gpx || {});

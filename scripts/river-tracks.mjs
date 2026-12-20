@@ -193,7 +193,7 @@ async function overpass(bbox) {
 }
 
 const ownGpx = (s) => !!(s.gpxId || s.wlGpx);
-const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
+const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocGpxKey || s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
 
 /** Descarga un GPX público de Google Drive y devuelve sus puntos [lat, lon, ele]. */
 async function driveGpx(id) {
@@ -273,7 +273,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     const k = keyOf(s);
     if (ownGpx(s)) {
       try {
-        const pts = s.gpxId ? await driveGpx(s.gpxId) : await storedGpx(gpxBase, s.wikilocId);
+        const pts = s.gpxId ? await driveGpx(s.gpxId) : await storedGpx(gpxBase, s.wikilocGpxKey || s.wikilocId);
         let km = 0;
         for (let i = 1; i < pts.length; i++) km += dist(pts[i - 1], pts[i]);
         const coords = simplifyWithEle(pts);
