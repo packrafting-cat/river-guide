@@ -2,6 +2,8 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { flowArrows } from './flow-arrows.js';
+import { drawTrack } from './track-draw.js';
+import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
@@ -20,6 +22,8 @@ const trackPromise = data.track
   : Promise.resolve(null);
 
 // ------------------------------------------------------------------ mapa
+// Mismas capas que el mapa general: fondo (topográfico, callejero, satélite; por defecto el de /ajustes/),
+// «Este tramo» y, opcionales, los puntos de inicio y los trazados de los demás tramos.
 const el = document.getElementById('tr-map');
 if (el && window.L && data.start) {
   const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
@@ -31,37 +35,109 @@ if (el && window.L && data.start) {
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, attribution: 'Imágenes &copy; Esri',
   });
-  const map = L.map(el, { layers: [topo], scrollWheelZoom: false });
-  L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat }, null, { position: 'topright' }).addTo(map);
+  const base = ({ topo, osm, sat })[getSettings().base] || topo;
+  const map = L.map(el, { layers: [base], scrollWheelZoom: false, preferCanvas: true });
+  L.control.scale({ imperial: getSettings().units?.dist === 'mi', metric: getSettings().units?.dist !== 'mi', position: 'bottomleft' }).addTo(map);
+  const own = L.layerGroup().addTo(map);
+  const others = L.layerGroup();
+  const otherTracks = L.layerGroup();
+  L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
+    { 'Este tramo': own, 'Puntos de inicio (otros tramos)': others, 'Trazados (otros tramos)': otherTracks }, { position: 'topright' }).addTo(map);
+
   const pts = [data.start];
-  L.circleMarker(data.start, { radius: 9, color: '#fff', weight: 2, fillColor: data.color || '#19a7a0', fillOpacity: 1 })
-    .bindTooltip('Inicio (embarque)').addTo(map);
+  let straightArrow = null;
   if (data.end) {
     pts.push(data.end);
-    L.circleMarker(data.end, { radius: 7, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
-      .bindTooltip('Fin (desembarque)').addTo(map);
-    const straight = L.polyline([data.start, data.end], { color: '#0b2230', weight: 4, opacity: 0.75, dashArray: '10 8' }).addTo(map);
+    const straight = L.polyline([data.start, data.end], { color: '#0b2230', weight: 4, opacity: 0.75, dashArray: '10 8' }).addTo(own);
     // Sin track, una flecha a mitad de la línea recta; con track, se quita al dibujar las del track.
-    var straightArrow = flowArrows(L, [data.start, data.end], { color: '#0b2230', count: 1 }).addTo(map);
+    straightArrow = flowArrows(L, [data.start, data.end], { color: '#0b2230', count: 1 }).addTo(own);
     straight.bindTooltip('Línea recta de embarque a desembarque (no es el recorrido)', { sticky: true });
   }
-  if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
+  const startMk = L.circleMarker(data.start, { radius: 9, color: '#fff', weight: 2, fillColor: data.color || '#19a7a0', fillOpacity: 1 })
+    .bindTooltip('Inicio (embarque)').addTo(own);
+  const endMk = data.end && L.circleMarker(data.end, { radius: 7, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
+    .bindTooltip('Fin (desembarque)').addTo(own);
+  // El tramo siempre por encima de los demás; los puntos de embarque y desembarque, arriba del todo.
+  const ownToFront = () => {
+    own.eachLayer((l) => { if (l instanceof L.Path && !(l instanceof L.CircleMarker)) l.bringToFront(); });
+    startMk.bringToFront(); endMk?.bringToFront();
+  };
+  if (pts.length > 1) map.fitBounds(pts, { paddingTopLeft: [50, 56], paddingBottomRight: [50, 40], maxZoom: 14 });
   else map.setView(data.start, 12);
   // Rueda del ratón solo cuando el mapa tiene el foco (para no atrapar el scroll de la página).
   map.on('focus click', () => map.scrollWheelZoom.enable());
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());
 
   if (data.track) {
-    trackPromise.then((t) => {
+    const splitP = data.split !== undefined ? Promise.resolve(data.split)
+      : fetch(CONFIG.sectionUrl(data.id)).then((r) => (r.ok ? r.json() : null)).then((d) => d?.split || null).catch(() => null);
+    Promise.all([trackPromise, splitP]).then(([t, split]) => {
       if (!t?.coords?.length) return;
-      L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(map);
-      const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
-        .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true }).addTo(map);
-      if (typeof straightArrow !== 'undefined' && straightArrow) map.removeLayer(straightArrow);
-      flowArrows(L, t.coords).addTo(map);
-      map.fitBounds(line.getBounds(), { padding: [30, 30], maxZoom: 15 });
+      if (straightArrow) own.removeLayer(straightArrow);
+      const { split: hasSplit, canal, how } = drawTrack(L, own, t, split);
+      ownToFront();
+      // La leyenda sale de la sincronización, que no siempre sabe si el track es un GPX (los de Wikiloc): se corrige aquí.
+      const lgTrack = [...document.querySelectorAll('.tr-legend .lg-line')].find((i) => !i.classList.length || i.className === 'lg-line');
+      if (lgTrack) lgTrack.parentElement.lastChild.textContent = t.source === 'GPX' ? 'Track GPS del descenso' : 'Cauce (OpenStreetMap, orientativo)';
+      if (hasSplit) legendLand(canal, how);
+      map.invalidateSize();
+      map.fitBounds(L.latLngBounds(t.coords).extend(pts), { paddingTopLeft: [50, 56], paddingBottomRight: [50, 40], maxZoom: 15 });
     }).catch(() => {});
   }
+
+  // Capas de los demás tramos: se cargan la primera vez que se activan; la elección se recuerda.
+  const KEY = 'rg-capa-ficha';
+  let index = null, tracksAll = null;
+  const goTo = async (id) => {
+    const d = await fetch(CONFIG.sectionUrl(id)).then((r) => r.json()).catch(() => null);
+    if (d?.page) location.href = window.rgPath ? window.rgPath(d.page) : d.page;
+  };
+  async function fillOthers() {
+    if (others.getLayers().length) return;
+    index ||= await fetch(CONFIG.dataUrl).then((r) => r.json()).catch(() => []);
+    for (const s of index) {
+      if (s.id === data.id || !s.p) continue;
+      L.circleMarker(s.p, { radius: 6, weight: 1.5, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.9 : 0.5 })
+        .bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}`, { direction: 'top', offset: [0, -4] })
+        .on('click', () => goTo(s.id)).addTo(others);
+    }
+  }
+  async function fillTracks() {
+    if (otherTracks.getLayers().length) return;
+    index ||= await fetch(CONFIG.dataUrl).then((r) => r.json()).catch(() => []);
+    tracksAll ||= await fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({}));
+    for (const s of index) {
+      const t = tracksAll[s.id];
+      if (!t || s.id === data.id) continue;
+      L.polyline(t.c, { color: colorFor(s), weight: 3.5, opacity: s.ok ? 0.85 : 0.5, dashArray: t.g ? null : '7 6' })
+        .bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)'}</small>`, { sticky: true })
+        .on('click', () => goTo(s.id)).addTo(otherTracks);
+    }
+  }
+  const saved = (() => { try { return (localStorage.getItem(KEY) || '').split(',').filter(Boolean); } catch { return []; } })();
+  const on = new Set(saved);
+  const save = () => { try { localStorage.setItem(KEY, [...on].join(',')); } catch { /* sin almacenamiento */ } };
+  map.on('overlayadd overlayremove', async (e) => {
+    const k = e.layer === others ? 'puntos' : e.layer === otherTracks ? 'trazados' : null;
+    if (!k) return;
+    if (e.type === 'overlayadd') { on.add(k); if (k === 'puntos') await fillOthers(); else await fillTracks(); ownToFront(); }
+    else on.delete(k);
+    save();
+  });
+  if (on.has('trazados')) map.addLayer(otherTracks);
+  if (on.has('puntos')) map.addLayer(others);
+}
+
+/** Añade a la leyenda la línea de la parte en tierra (o por el canal). */
+function legendLand(canal, how) {
+  const ul = document.querySelector('.tr-legend');
+  if (!ul || ul.querySelector('.lg-land')) return;
+  const li = document.createElement('li');
+  li.innerHTML = canal
+    ? '<i class="lg-line lg-canal"></i>Vuelta por el canal (en el agua)'
+    : `<i class="lg-line lg-land"></i>Aproximación o vuelta ${how} (fuera del río)`;
+  const arrow = ul.querySelector('.lg-arrow')?.closest('li');
+  ul.insertBefore(li, arrow || null);
 }
 
 // ------------------------------------------------------------------ fotos

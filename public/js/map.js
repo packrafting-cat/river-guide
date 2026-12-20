@@ -1,4 +1,5 @@
 import { flowArrows } from './flow-arrows.js';
+import { drawTrack as drawTrackParts } from './track-draw.js';
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
@@ -511,17 +512,15 @@ async function select(id, { fly = true } = {}) {
 async function drawTrack(s, fly) {
   const t = await loadTrack(s.id);
   if (!t || state.selected !== s.id) return;
-  const casing = L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.9, interactive: false });
-  const line = L.polyline(t.coords, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
-    .bindTooltip(t.source === 'GPX' ? `Track GPS: ${t.km.toFixed(1).replace('.', ',')} km` : `Por el cauce: ${t.km.toFixed(1).replace('.', ',')} km (OpenStreetMap)`, { sticky: true });
-  selectionLayer.addLayer(casing); selectionLayer.addLayer(line);
-  selectionLayer.addLayer(flowArrows(L, t.coords));
-  casing.bringToBack();
+  const d = await loadSection(s.id).catch(() => null);
+  if (state.selected !== s.id) return;
+  drawTrackParts(L, selectionLayer, t, d?.split || null);
+  const whole = L.polyline(t.coords);
   if (fly) {
     const mobile = window.innerWidth < 720;
     const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
                        : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
-    map.flyToBounds(line.getBounds(), { ...pad, maxZoom: 14, duration: 0.6 });
+    map.flyToBounds(whole.getBounds(), { ...pad, maxZoom: 14, duration: 0.6 });
   }
 }
 

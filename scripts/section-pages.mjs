@@ -94,7 +94,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${esc(image)}`)
     .replace('<link rel="stylesheet" href="/css/guia.css?v=4">', `<link rel="stylesheet" href="/css/guia.css?v=4">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=10">
+  <link rel="stylesheet" href="/css/tramo.css?v=11">
   <link rel="stylesheet" href="/css/flow.css?v=3">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -159,7 +159,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   const data = {
     id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live || f.ranges?.length ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, station: f.station || null, ranges: f.ranges || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
-    title, url, km: s.track?.km || s.km || null,
+    title, url, km: s.track?.km || s.km || null, split: s.split || null,
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
@@ -237,7 +237,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
               ${s.end && !s.track ? '<li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>' : ''}
               ${s.end || s.track ? '<li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>' : ''}
             </ul>
-            <p class="note">${s.track?.source === 'gpx' ? 'El track es el grabado durante el descenso: si incluye aproximación o vuelta a pie, también se dibuja. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">${s.track?.source === 'gpx' ? 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
             <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
@@ -301,7 +301,7 @@ function sectionPage(s, siblings, t, site, descents = []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=16"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=17"></script>');
 }
 
 const mainBasin = (list) => {
