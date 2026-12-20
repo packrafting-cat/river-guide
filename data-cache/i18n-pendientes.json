@@ -1,7 +1,29 @@
 {
- "pages": 1547,
- "missing": 422,
+ "pages": 1548,
+ "missing": 424,
  "list": [
+  {
+   "t": "➕ Aporta",
+   "pages": 904,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Aporta una ruta con tu GPX",
+   "pages": 904,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
   {
    "t": "¿Has bajado este tramo o tienes información?",
    "pages": 644,
@@ -3271,28 +3293,6 @@
   },
   {
    "t": "Ebro › Aragon › Irati",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Aragon",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Iregua",
    "pages": 2,
    "langs": [
     "en",
