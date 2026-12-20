@@ -20,6 +20,9 @@
   "km": 17.9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "park": "Merendero de Aldea de los Carceles"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

@@ -20,6 +20,13 @@
   "km": 10.4,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "Albergue de Xagoaza",
+    "eat": "Guigurri"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

@@ -20,6 +20,11 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "Club Kayak Espadà Millars"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

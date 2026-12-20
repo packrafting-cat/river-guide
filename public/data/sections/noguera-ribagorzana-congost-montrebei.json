@@ -20,6 +20,13 @@
   "km": 27,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Rowild | Guias del Montsec"
+    },
+    "park": "Parking en la salida",
+    "do": "Pasarelas camino natural de Montfalco"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

@@ -20,6 +20,14 @@
   "km": 5.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Boss Kayak"
+    },
+    "stay": "Boss Kayak",
+    "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
+    "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

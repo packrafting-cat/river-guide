@@ -20,6 +20,12 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Rowild"
+    },
+    "park": "Camping Noguera Pallaresa"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

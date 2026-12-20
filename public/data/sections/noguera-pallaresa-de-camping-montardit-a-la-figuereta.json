@@ -20,6 +20,14 @@
   "km": 17.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Rowild"
+    },
+    "stay": "Camping Llavorsí",
+    "eat": "La pizzeria del riuet",
+    "park": "Camping Llavorsí"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

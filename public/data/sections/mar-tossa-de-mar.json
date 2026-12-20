@@ -17,6 +17,9 @@
   "km": null,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "do": "Visita al castell de Tossa, la pequeña Dubrovnick"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

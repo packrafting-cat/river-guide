@@ -20,6 +20,9 @@
   "km": 27,
   "duration": null,
   "transport": "Bikeraft",
+  "extra": {
+    "park": "Área Autocaravanas la Granga d'Escarp"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

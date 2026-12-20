@@ -20,6 +20,12 @@
   "km": 42,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "contact": {
+      "name": "clubkayakmitjana.es",
+      "url": "http://clubkayakmitjana.es/"
+    }
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

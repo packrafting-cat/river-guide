@@ -20,6 +20,9 @@
   "km": 16,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "do": "Arrions y Ribadellas"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

@@ -20,6 +20,10 @@
   "km": 16,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "stay": "Basecamp Oulanka",
+    "eat": "Basecamp Oulanka"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

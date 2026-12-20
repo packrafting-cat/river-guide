@@ -20,6 +20,11 @@
   "km": 5.8,
   "duration": null,
   "transport": null,
+  "extra": {
+    "contact": {
+      "name": "Whitewater Bosnia"
+    }
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

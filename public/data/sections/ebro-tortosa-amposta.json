@@ -17,6 +17,12 @@
   "km": 15,
   "duration": null,
   "transport": "BusRafting",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    }
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

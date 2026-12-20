@@ -20,6 +20,15 @@
   "km": 14,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Rowild packraft"
+    },
+    "stay": "Camping Liza",
+    "eat": "Pizzeria - Gostilna pod Lipco Veselin Vujačić",
+    "park": "Camping Liza",
+    "do": "Ascenso al Triglav"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

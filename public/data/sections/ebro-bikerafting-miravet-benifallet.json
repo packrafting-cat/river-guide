@@ -20,6 +20,15 @@
   "km": 25,
   "duration": null,
   "transport": "Bikeraft",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    },
+    "stay": "https://camping-elsports.es/",
+    "park": "Coves de Benifallet",
+    "do": "Via ferrata Penyaflor"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

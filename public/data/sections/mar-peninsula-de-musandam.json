@@ -17,6 +17,9 @@
   "km": 57,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "do": "Musandam Tours"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

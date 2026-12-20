@@ -17,6 +17,10 @@
   "km": 0,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "stay": "Camping la Serradora",
+    "do": "Montañas Vacias"
+  },
   "grade": "I-III",
   "gmin": 1,
   "gmax": 3,

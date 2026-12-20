@@ -17,6 +17,12 @@
   "km": 8,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Guias del Montsec"
+    },
+    "do": "Via Ferrata del Pas de la Savina, ruta kayak en Trago de noguera embalse Santa Ana"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

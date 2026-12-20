@@ -20,6 +20,13 @@
   "km": 5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Freddy de Rafting Esera"
+    },
+    "stay": "Camping Oto",
+    "do": "Cascada del Sorrosal y via Ferrata"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

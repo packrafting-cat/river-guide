@@ -20,6 +20,15 @@
   "km": 12,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Packraft Europe"
+    },
+    "stay": "Camping Liza",
+    "eat": "Pizzeria - Gostilna pod Lipco Veselin Vujačić",
+    "park": "Camping Liza",
+    "do": "Excursión a Slap Boka"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

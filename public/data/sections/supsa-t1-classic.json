@@ -20,6 +20,7 @@
   "km": 6,
   "duration": "1h30",
   "transport": "Autostop",
+  "extra": null,
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

@@ -20,6 +20,9 @@
   "km": 15,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "do": "Gorges de cians"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

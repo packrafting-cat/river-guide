@@ -17,6 +17,12 @@
   "km": 18,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Kayak Sau"
+    },
+    "do": "La zona esta llena de sitios top para visitar como el MIrador de l'Abellà, Tavertet, el mirador de Ter"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

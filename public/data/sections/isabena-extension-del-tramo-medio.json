@@ -20,6 +20,7 @@
   "km": 0,
   "duration": null,
   "transport": null,
+  "extra": null,
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

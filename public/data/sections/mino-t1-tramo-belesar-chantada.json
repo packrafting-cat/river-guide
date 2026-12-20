@@ -20,6 +20,11 @@
   "km": 2.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Govin Kayak Galicia"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

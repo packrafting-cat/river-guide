@@ -20,6 +20,11 @@
   "km": 34,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "RiverGuru"
+    }
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

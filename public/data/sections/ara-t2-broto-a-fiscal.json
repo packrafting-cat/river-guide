@@ -20,6 +20,10 @@
   "km": 14.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Oto, 12€ la furgoneta en el parking exterior de furgo",
+    "do": "Cascada del Sorrosal, Parque Nacional de Ordesa Monte Perdido"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

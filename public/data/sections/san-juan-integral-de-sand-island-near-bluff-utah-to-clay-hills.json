@@ -20,6 +20,9 @@
   "km": 133,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "do": "Monument Valley"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

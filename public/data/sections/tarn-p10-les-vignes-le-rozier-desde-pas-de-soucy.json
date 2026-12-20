@@ -20,6 +20,10 @@
   "km": 12,
   "duration": "2-3 horas (estimación)",
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Les Peupliers - Le Rozier",
+    "park": "Camping Les Peupliers - Le Rozier"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

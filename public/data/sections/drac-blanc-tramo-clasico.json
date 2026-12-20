@@ -20,6 +20,12 @@
   "km": 5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "hike2river Guides"
+    },
+    "stay": "Les Rives du Drac"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

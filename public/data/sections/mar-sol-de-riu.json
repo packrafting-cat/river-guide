@@ -20,6 +20,12 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    }
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

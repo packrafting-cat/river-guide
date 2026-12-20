@@ -20,6 +20,12 @@
   "km": 10,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Freddy Govinda Govin Kayak"
+    },
+    "stay": "Albergue de Xagoaza"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

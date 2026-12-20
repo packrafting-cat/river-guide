@@ -20,6 +20,7 @@
   "km": 38,
   "duration": null,
   "transport": "BusRafting",
+  "extra": null,
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

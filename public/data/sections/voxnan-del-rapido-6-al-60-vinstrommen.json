@@ -20,6 +20,13 @@
   "km": 118,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "contact": {
+      "name": "Urban packrafter"
+    },
+    "stay": "Voxnabrucks Kanot",
+    "park": "Voxnabruk - 125 VINSTRÖMMEN"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

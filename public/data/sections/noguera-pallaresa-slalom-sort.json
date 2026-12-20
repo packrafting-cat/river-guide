@@ -17,6 +17,12 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Rowild"
+    },
+    "park": "(25560) Sort - 21 Camí de la Cabanera"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

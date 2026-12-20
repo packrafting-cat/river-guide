@@ -20,6 +20,13 @@
   "km": 6,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Canore Collias - Canoë Collias Collias - Gorges du Gardon - Pont du Gard"
+    },
+    "park": "Aire Camping Car",
+    "do": "Pont Du Gard"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

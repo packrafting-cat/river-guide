@@ -20,6 +20,11 @@
   "km": 7.3,
   "duration": null,
   "transport": "Trainrafting",
+  "extra": {
+    "contact": {
+      "name": "Govin Kayak Galicia"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

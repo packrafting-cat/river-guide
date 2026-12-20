@@ -17,6 +17,7 @@
   "km": 0,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": null,
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

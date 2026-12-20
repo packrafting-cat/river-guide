@@ -17,6 +17,12 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "riu.sort.cat",
+      "url": "https://riu.sort.cat/el-riu/"
+    }
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

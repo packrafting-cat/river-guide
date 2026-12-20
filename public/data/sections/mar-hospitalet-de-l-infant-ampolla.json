@@ -20,6 +20,13 @@
   "km": 28,
   "duration": null,
   "transport": "Trainrafting",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    },
+    "do": "Kayak al far"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

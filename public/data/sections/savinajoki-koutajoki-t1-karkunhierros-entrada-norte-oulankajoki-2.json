@@ -17,6 +17,11 @@
   "km": 18,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Basecamp Oulanka",
+    "eat": "Basecamp Oulanka",
+    "park": "(98995) - Carretera sense nom"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

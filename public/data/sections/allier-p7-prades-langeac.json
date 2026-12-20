@@ -20,6 +20,9 @@
   "km": 13.5,
   "duration": "1 h 30–2 h (EVO)",
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping des Gorges de l’Allier (Langeac) — guía, comprobar apertura"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

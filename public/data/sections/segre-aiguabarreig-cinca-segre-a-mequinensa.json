@@ -20,6 +20,9 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "park": "Aiguabarreig"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

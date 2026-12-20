@@ -20,6 +20,13 @@
   "km": 239,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "contact": {
+      "name": "basecampoulanka.fi",
+      "url": "https://basecampoulanka.fi/en"
+    },
+    "stay": "Basecamp Oulanka"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

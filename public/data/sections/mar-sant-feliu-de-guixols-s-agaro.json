@@ -17,6 +17,12 @@
   "km": 15,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "Club vela y kayak San Pol"
+    },
+    "do": "Via Ferrata Cala del molí y cami de Ronda"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

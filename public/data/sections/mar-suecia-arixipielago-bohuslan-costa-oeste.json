@@ -20,6 +20,12 @@
   "km": 28,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "contact": {
+      "name": "Tjörns Kayak Club",
+      "url": "https://tjornkajak.se/"
+    }
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

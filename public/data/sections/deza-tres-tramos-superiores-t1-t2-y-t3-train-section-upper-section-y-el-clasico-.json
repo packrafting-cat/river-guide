@@ -20,6 +20,13 @@
   "km": 17.3,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "Casa con Encanto",
+    "eat": "Pulpería Rubio en Silleda"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

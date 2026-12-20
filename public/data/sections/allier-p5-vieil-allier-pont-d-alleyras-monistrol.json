@@ -20,6 +20,9 @@
   "km": 13,
   "duration": "3–4 h (estimación; porteo)",
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Le Vivier (Monistrol) — guía, comprobar apertura"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

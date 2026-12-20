@@ -17,6 +17,12 @@
   "km": 0.5,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "salt-ter.net",
+      "url": "http://www.salt-ter.net/"
+    }
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

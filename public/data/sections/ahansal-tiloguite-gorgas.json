@@ -20,6 +20,11 @@
   "km": 32,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Chrif Abdoo de la gite_la_cathedrale"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

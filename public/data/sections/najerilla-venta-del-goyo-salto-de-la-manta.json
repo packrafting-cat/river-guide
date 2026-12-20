@@ -20,6 +20,11 @@
   "km": 7,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Club kayak rioja"
+    }
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

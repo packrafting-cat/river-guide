@@ -20,6 +20,12 @@
   "km": 5.1,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "Club Kayak Espadà Millars"
+    },
+    "do": "Escalada y excursiones por el Mijares. Montanejos"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

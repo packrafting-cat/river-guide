@@ -17,6 +17,12 @@
   "km": 15,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Kayaking Costa Brava"
+    },
+    "do": "Visita al cap de creus, Cadaques i Portlligat"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

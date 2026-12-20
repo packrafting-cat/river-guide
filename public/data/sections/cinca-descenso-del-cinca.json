@@ -20,6 +20,12 @@
   "km": 19,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Club Caiac Baix Cinca"
+    },
+    "do": "Descenso del Cinca"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

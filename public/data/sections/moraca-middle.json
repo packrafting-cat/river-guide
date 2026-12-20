@@ -20,6 +20,12 @@
   "km": 9.4,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

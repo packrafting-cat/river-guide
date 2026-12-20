@@ -20,6 +20,9 @@
   "km": 25,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "stay": "Basecamp Oulanka"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

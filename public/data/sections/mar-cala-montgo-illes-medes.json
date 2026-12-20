@@ -17,6 +17,12 @@
   "km": 28,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "contact": {
+      "name": "Kayaking Costa Brava"
+    },
+    "do": "Camí de ronda"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

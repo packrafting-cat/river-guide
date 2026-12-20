@@ -20,6 +20,11 @@
   "km": 0,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Totem Adventure"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

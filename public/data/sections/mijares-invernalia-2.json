@@ -20,6 +20,9 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "park": "Parking delante pantano"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -20,6 +20,7 @@
   "km": 2,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": null,
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

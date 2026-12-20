@@ -20,6 +20,7 @@
   "km": 14,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": null,
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

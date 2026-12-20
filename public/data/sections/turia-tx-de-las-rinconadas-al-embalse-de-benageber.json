@@ -17,6 +17,7 @@
   "km": null,
   "duration": null,
   "transport": null,
+  "extra": null,
   "grade": null,
   "gmin": null,
   "gmax": null,

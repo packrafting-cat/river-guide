@@ -20,6 +20,11 @@
   "km": 13,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Kamp Kestenovac",
+    "eat": "Eko Selo Natura Art",
+    "do": "Visita a la cascada Strbacki Bu y otros lugares del parque nacional del río Una como Martin Brod o Kulen Vakuf."
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

@@ -20,6 +20,9 @@
   "km": 15.97,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "stay": "Bar caffe camping “NATYRA”"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

@@ -20,6 +20,15 @@
   "km": 10,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Chrif Abdoo de la gite_la_cathedrale"
+    },
+    "stay": "Gîte D'étape La Cathédrale",
+    "eat": "Gîte D'étape La Cathédrale",
+    "park": "Gite la Cathedrale",
+    "do": "Subir a la Cathedrale y visitar Taghia"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

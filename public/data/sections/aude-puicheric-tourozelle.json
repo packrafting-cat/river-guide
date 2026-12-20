@@ -20,6 +20,13 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Eaurizon"
+    },
+    "park": "Jouarres l'Étang",
+    "do": "Lago de Jouarres y via verde del Canal de Midi"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

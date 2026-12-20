@@ -20,6 +20,14 @@
   "km": 9.1,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    },
+    "stay": "Campings de la confluencia con el Tara",
+    "eat": "andela Tavern"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

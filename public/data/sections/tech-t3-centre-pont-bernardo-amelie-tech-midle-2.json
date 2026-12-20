@@ -20,6 +20,7 @@
   "km": 0,
   "duration": null,
   "transport": "Dos coches",
+  "extra": null,
   "grade": "II-III (3+)",
   "gmin": 2,
   "gmax": 3,

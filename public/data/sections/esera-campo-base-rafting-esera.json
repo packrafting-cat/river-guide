@@ -20,6 +20,11 @@
   "km": 16,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Freddy de Rafting Esera"
+    }
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

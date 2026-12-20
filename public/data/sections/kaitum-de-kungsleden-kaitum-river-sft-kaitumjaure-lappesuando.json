@@ -17,6 +17,13 @@
   "km": 151,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    },
+    "do": "Picos cerca del Kungsleden"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -20,6 +20,10 @@
   "km": 11.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "park": "(65240) Arreau - 12 Chemin de Fréchet",
+    "do": "Esquí en St Lary, Spas de la zona como Balnea"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

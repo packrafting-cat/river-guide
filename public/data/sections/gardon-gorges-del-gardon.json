@@ -20,6 +20,10 @@
   "km": 22,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "park": "30190 Sainte-Anastasie - 6 Rue de la Place - Russan",
+    "do": "Pont Du Gard"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

@@ -20,6 +20,12 @@
   "km": 25,
   "duration": null,
   "transport": "Bikeraft",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    }
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

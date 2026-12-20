@@ -20,6 +20,9 @@
   "km": 6,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "eat": "Restaurante Venta de Remellán"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

@@ -20,6 +20,9 @@
   "km": 3,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "park": "Se puede dormir cerca del puente de embarque"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

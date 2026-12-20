@@ -20,6 +20,13 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Via Natura Rafting Tzoumerka"
+    },
+    "stay": "Via Natura Rafting Tzoumerka",
+    "park": "Via Natura Rafting Tzoumerka"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

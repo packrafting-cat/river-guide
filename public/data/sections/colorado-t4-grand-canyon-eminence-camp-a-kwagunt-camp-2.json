@@ -20,6 +20,7 @@
   "km": 15.2,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "extra": null,
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

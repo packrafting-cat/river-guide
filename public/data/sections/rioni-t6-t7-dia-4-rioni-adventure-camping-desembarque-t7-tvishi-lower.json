@@ -20,6 +20,9 @@
   "km": 19,
   "duration": null,
   "transport": null,
+  "extra": {
+    "stay": "Rioni Adventure Camping"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

@@ -20,6 +20,12 @@
   "km": 17,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Whitewater Bosnia"
+    },
+    "eat": "Dva Ribara"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

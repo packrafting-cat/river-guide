@@ -1,6 +1,6 @@
 {
  "pages": 1547,
- "missing": 400,
+ "missing": 422,
  "list": [
   {
    "t": "¿Has bajado este tramo o tienes información?",
@@ -69,6 +69,50 @@
    "example": "/borradores/"
   },
   {
+   "t": "📍 Información práctica",
+   "pages": 289,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "Recomendaciones de Packrafting.cat. Más detalles en",
+   "pages": 270,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "el artículo del blog",
+   "pages": 270,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "Club, guías o contacto local",
+   "pages": 225,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
    "pages": 211,
    "langs": [
@@ -80,6 +124,17 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
+   "t": "Buscar en Google Maps",
+   "pages": 190,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
    "t": "Mapa con los tramos del río",
    "pages": 189,
    "langs": [
@@ -89,6 +144,28 @@
     "it"
    ],
    "example": "/rios/aar/"
+  },
+  {
+   "t": "Buscar en la web",
+   "pages": 175,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
+   "t": "Dónde dormir",
+   "pages": 157,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "My Maps",
@@ -146,6 +223,17 @@
    "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
+   "t": "Furgo / autocaravana",
+   "pages": 107,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
    "t": "Vídeos (1)",
    "pages": 93,
    "langs": [
@@ -155,6 +243,28 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Dónde comer",
+   "pages": 86,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "Qué más hacer",
+   "pages": 73,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "1 compañero",
@@ -309,6 +419,17 @@
     "it"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
+  },
+  {
+   "t": "Recomendaciones de Packrafting.cat.",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p3-joncheres-chapeauroux/"
   },
   {
    "t": "Ver más fotos (7)",
@@ -806,6 +927,17 @@
    "example": "/rios/koritnica/"
   },
   {
+   "t": "Ascenso al Triglav",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
    "t": "Ver más fotos (27)",
    "pages": 8,
    "langs": [
@@ -969,6 +1101,17 @@
     "it"
    ],
    "example": "/rios/kuusinkijoki/"
+  },
+  {
+   "t": "Excursión a Slap Boka",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/"
   },
   {
    "t": "Bojana › Lago Skadar › Morača",
@@ -1332,6 +1475,17 @@
     "it"
    ],
    "example": "/cuencas/po/"
+  },
+  {
+   "t": "Subir a la Cathedrale y visitar Taghia",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Andoni Put · Kayak Alaknanda [ Middle & Lower ]",
@@ -1893,6 +2047,17 @@
     "it"
    ],
    "example": "/rios/jerea/cascada-del-penon-de-tobalina/"
+  },
+  {
+   "t": "Gargantas del Infierno",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/jerte/alto-jerte/"
   },
   {
    "t": "Ver más fotos (16)",
@@ -3136,171 +3301,6 @@
     "it"
    ],
    "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Aragon › Veral",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Agua Azul",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Ahansal Dunachale Tramo hasta Tiloguite",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
-  },
-  {
-   "t": "Packraft Gorgas Dunachale",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/"
-  },
-  {
-   "t": "Ver más fotos (26)",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
-   "t": "Namasteji river trips expediciones kayak packraft india rio ganges withewater expedition travel wet",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda-ganges/"
-  },
-  {
-   "t": "Fiume Aoos in Grecia con il Kayak.",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aoos/"
-  },
-  {
-   "t": "Kayak Aguas Bravas: Rio Ara: Tramo Broto - Fiscal (III/4)",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/"
-  },
-  {
-   "t": "kayak Rio Ara (Torla-Broto) 5km III+ -IV.",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/"
-  },
-  {
-   "t": "Garganta del río Arachtos Packrafting Tzourmerka Plaka Grecia",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arachthos/arachtos-gorge/"
-  },
-  {
-   "t": "Plaka Bridge Arachtos river Packraft",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arachthos/arachtos-gorge/"
-  },
-  {
-   "t": "David en el Boof en el río Arnego. Packrafting Galicia 2025. Packraft kayak en el río Arnego",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Packraft río Arnego rápido más destacable",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/bajo-arnego/"
-  },
-  {
-   "t": "Packraft Kayak Río Arnego Galicia tramo rápido sucio",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/bajo-arnego/"
-  },
-  {
-   "t": "El rápido sucio del río Arnego. Packraft en Galicia. Packrafting Kayak río Arnego",
-   "pages": 2,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/bajo-arnego/"
   }
  ]
 }

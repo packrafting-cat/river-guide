@@ -20,6 +20,12 @@
   "km": 18,
   "duration": "2 h 30 (EVO)",
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Canoë Kayak Val d’Allier"
+    },
+    "stay": "Camping La Vialette (Villeneuve-d’Allier) — guía, comprobar apertura"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

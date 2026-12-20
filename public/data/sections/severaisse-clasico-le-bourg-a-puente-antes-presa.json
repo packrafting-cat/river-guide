@@ -20,6 +20,12 @@
   "km": 14,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "hike2river Guides"
+    },
+    "stay": "Camping Les Rives Du Drac"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

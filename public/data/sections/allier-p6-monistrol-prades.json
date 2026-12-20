@@ -20,6 +20,9 @@
   "km": 12,
   "duration": "3 h (EVO)",
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Les Escargots Bleus (Prades) — guía, comprobar apertura"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

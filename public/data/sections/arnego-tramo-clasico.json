@@ -20,6 +20,13 @@
   "km": 9.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "ALBERGUE SANTA OLAIA",
+    "eat": "Cafeteria MaryPepa"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

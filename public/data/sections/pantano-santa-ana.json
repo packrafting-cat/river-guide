@@ -20,6 +20,14 @@
   "km": 9,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    },
+    "park": "Embarque",
+    "do": "Via ferrata de la Savina"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

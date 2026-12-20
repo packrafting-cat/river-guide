@@ -20,6 +20,13 @@
   "km": 17.4,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Urban packrafter"
+    },
+    "stay": "Voxnabrucks Kanot",
+    "park": "Voxnabruk - 125 VINSTRÖMMEN"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

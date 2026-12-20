@@ -17,6 +17,12 @@
   "km": 16,
   "duration": null,
   "transport": "Bikeraft",
+  "extra": {
+    "contact": {
+      "name": "facebook.com",
+      "url": "https://www.facebook.com/CDCK12/"
+    }
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

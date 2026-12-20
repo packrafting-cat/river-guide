@@ -20,6 +20,12 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "RiverGuru"
+    },
+    "stay": "Camping Armalygal"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

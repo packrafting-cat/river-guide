@@ -20,6 +20,13 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "Albergue Peregrinos Santa Olaia en Silleda",
+    "eat": "Pulpería Rubio en Silleda"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

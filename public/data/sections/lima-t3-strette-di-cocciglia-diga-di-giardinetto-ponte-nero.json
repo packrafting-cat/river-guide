@@ -20,6 +20,11 @@
   "km": 1.5,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Rafting Rockonda"
+    }
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,

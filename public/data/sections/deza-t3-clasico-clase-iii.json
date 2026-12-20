@@ -20,6 +20,14 @@
   "km": 2,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "ALBERGUE SANTA OLAIA",
+    "eat": "Refuxio Merza",
+    "park": "Capilla de San Paio de Merza"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

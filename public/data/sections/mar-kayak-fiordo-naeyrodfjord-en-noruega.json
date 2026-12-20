@@ -20,6 +20,12 @@
   "km": 5,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Nærøyfjorden Camping"
+    },
+    "stay": "Nærøyfjorden Camping"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

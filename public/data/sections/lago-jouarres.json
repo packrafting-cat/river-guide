@@ -17,6 +17,10 @@
   "km": 4,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "park": "Jouarres l'Étang",
+    "do": "Kayak rio Aude y la via verde del Canal Du Midi"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

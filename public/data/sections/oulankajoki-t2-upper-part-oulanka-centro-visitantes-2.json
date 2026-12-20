@@ -20,6 +20,11 @@
   "km": 23,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Basecamp Oulanka",
+    "eat": "Basecamp Oulanka",
+    "park": "(98995) Salla - 61 Oulangantie"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

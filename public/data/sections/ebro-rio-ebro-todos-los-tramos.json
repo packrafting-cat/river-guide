@@ -17,6 +17,12 @@
   "km": 0,
   "duration": null,
   "transport": null,
+  "extra": {
+    "contact": {
+      "name": "Packrafting.cat",
+      "url": "mailto:info@packrafting.cat"
+    }
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

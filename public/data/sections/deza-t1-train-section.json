@@ -20,6 +20,14 @@
   "km": 9.8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "Casa con Encanto",
+    "eat": "Casa SAN MARTIN",
+    "park": "Capilla de San Paio de Merza"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

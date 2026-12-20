@@ -20,6 +20,9 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Noguera Pallaresa"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

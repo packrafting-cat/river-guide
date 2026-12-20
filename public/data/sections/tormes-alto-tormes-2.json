@@ -20,6 +20,12 @@
   "km": 14.2,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Freddy de Govin Kayak Gredos"
+    },
+    "stay": "Base de Govin Kayak Gredos"
+  },
   "grade": "III (IV)",
   "gmin": 3,
   "gmax": 3,

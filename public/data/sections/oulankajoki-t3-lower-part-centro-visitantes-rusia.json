@@ -20,6 +20,14 @@
   "km": 26,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Oulanka base camp"
+    },
+    "stay": "Basecamp Oulanka",
+    "eat": "Basecamp Oulanka",
+    "park": "(93850) Kuusamo - 115 Jäkälämutkantie"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

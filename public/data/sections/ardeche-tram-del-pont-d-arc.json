@@ -20,6 +20,9 @@
   "km": 6,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "eat": "Logis hotel Bellevue"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

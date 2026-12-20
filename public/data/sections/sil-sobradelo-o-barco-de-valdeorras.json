@@ -20,6 +20,14 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Freddy Govinda Govin Kayak"
+    },
+    "stay": "Albergue de Xagoaza",
+    "eat": "Guigurri",
+    "do": "Cañon del río Dil"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

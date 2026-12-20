@@ -20,6 +20,13 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Fredy de Govin Kayak Galicia"
+    },
+    "stay": "Casa con Encanto",
+    "eat": "A de Rafael (Casa Lodeiro) - Cociña tradicional"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

@@ -20,6 +20,9 @@
   "km": 11,
   "duration": "1 h 30 (EVO)",
   "transport": "Dos coches",
+  "extra": {
+    "stay": "Camping Les Eaux Vives (Chapeauroux) — guía, comprobar apertura"
+  },
   "grade": "III-IV (V o X)",
   "gmin": 3,
   "gmax": 4,

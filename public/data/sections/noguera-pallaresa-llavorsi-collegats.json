@@ -20,6 +20,12 @@
   "km": 37,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "riu.sort.cat",
+      "url": "https://riu.sort.cat/el-riu/"
+    }
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

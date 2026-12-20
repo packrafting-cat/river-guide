@@ -20,6 +20,12 @@
   "km": 15.5,
   "duration": "2 h (EVO)",
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Canoë Kayak Val d’Allier"
+    },
+    "stay": "Camping Au Fil de l’Eau (Chilhac); municipal Lavoûte-Chilhac — guía, comprobar apertura"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

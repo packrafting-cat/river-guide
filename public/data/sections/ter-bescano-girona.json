@@ -20,6 +20,11 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Club Kayak Salt-Ter"
+    }
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

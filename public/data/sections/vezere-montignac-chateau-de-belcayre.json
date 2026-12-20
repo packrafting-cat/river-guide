@@ -20,6 +20,11 @@
   "km": 18,
   "duration": null,
   "transport": "Bikeraft",
+  "extra": {
+    "contact": {
+      "name": "Canoe le 7 rives"
+    }
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

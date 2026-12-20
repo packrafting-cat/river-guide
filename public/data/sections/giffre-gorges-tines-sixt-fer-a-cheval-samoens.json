@@ -20,6 +20,14 @@
   "km": 7,
   "duration": null,
   "transport": "Raft+Bike",
+  "extra": {
+    "contact": {
+      "name": "Ecolorado rafting Gifre Gorges Tines"
+    },
+    "eat": "Bar Pizzeria le nunabar",
+    "park": "https://park4night.com/es/place/668",
+    "do": "Via Ferrata de les Gorges de Tines"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

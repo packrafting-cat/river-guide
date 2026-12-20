@@ -17,6 +17,11 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "Canoe Loisirs"
+    }
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

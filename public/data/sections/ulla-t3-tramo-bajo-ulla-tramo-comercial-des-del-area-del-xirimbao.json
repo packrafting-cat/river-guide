@@ -20,6 +20,14 @@
   "km": 7.9,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Govin Kayak Galicia"
+    },
+    "eat": "BAR MANOLO a taberna da Matanza",
+    "park": "(15883) Teo -",
+    "do": "Visitar el entorno del área recreativa con las Sequoias y el puente colgante"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

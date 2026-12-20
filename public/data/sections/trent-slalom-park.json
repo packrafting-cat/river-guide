@@ -17,6 +17,11 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "National Water sports Centre"
+    }
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

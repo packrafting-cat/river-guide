@@ -20,6 +20,12 @@
   "km": 5,
   "duration": null,
   "transport": "Packraft trek",
+  "extra": {
+    "contact": {
+      "name": "Via Natura Rafting Tzoumerka"
+    },
+    "park": "Parking i Park4Night de Salida"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

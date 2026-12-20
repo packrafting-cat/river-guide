@@ -17,6 +17,11 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "extra": {
+    "contact": {
+      "name": "CKC Canoë Kayak Club"
+    }
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

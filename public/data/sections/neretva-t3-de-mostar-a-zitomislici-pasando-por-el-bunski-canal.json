@@ -20,6 +20,11 @@
   "km": 20,
   "duration": null,
   "transport": "Trainrafting",
+  "extra": {
+    "contact": {
+      "name": "Whitewater Bosnia"
+    }
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

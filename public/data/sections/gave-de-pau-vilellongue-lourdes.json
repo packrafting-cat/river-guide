@@ -20,6 +20,9 @@
   "km": 18.3,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "park": "(65100) Lourdes - 32 D921B"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

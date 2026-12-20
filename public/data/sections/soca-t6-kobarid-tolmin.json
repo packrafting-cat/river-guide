@@ -20,6 +20,16 @@
   "km": 14,
   "duration": null,
   "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Tjörns Kayak Club",
+      "url": "https://tjornkajak.se/"
+    },
+    "stay": "Camping Liza",
+    "eat": "Pizzeria - Gostilna pod Lipco Veselin Vujačić",
+    "park": "Camping Liza",
+    "do": "Excursión a Slap Boka"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
