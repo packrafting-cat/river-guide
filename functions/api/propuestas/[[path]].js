@@ -3,6 +3,7 @@
  * revisa cada propuesta en /admin/propuestas/ y, al aprobarla, pasa a la hoja de rutas.
  *
  *   POST /api/propuestas                 → crea { gpx, fields, stats, contact }  → { id, key }      (público)
+ *                                          o, para mejorar una ficha publicada, { kind: 'edit', sid, fields (solo lo cambiado), orig, gpx? }
  *   GET  /api/propuestas/<id>?key=…      → la propuesta (para que su autor la vea o la edite)       (clave o admin)
  *   PUT  /api/propuestas/<id>?key=…      → cambia los campos (el autor, mientras está pendiente)   (clave o admin)
  *   POST /api/propuestas/ai              → { text, stats, fields } → campos sugeridos por la IA     (público, limitado)
@@ -43,7 +44,9 @@ async function ensure(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS gpx (wid TEXT PRIMARY KEY, name TEXT, pts TEXT, n INTEGER, km REAL, updated TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS ai_use (iph TEXT, ts INTEGER)'),
   ]);
-  try { await db.prepare('ALTER TABLE gpx ADD COLUMN raw TEXT').run(); } catch { /* ya existe */ }
+  for (const sql of ['ALTER TABLE gpx ADD COLUMN raw TEXT', "ALTER TABLE proposals ADD COLUMN kind TEXT DEFAULT 'new'", 'ALTER TABLE proposals ADD COLUMN sid TEXT', 'ALTER TABLE proposals ADD COLUMN orig TEXT']) {
+    try { await db.prepare(sql).run(); } catch { /* ya existe */ }
+  }
   ready = true;
 }
 
@@ -51,7 +54,7 @@ async function ensure(db) {
 const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
   'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
   'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowMax', 'wikilocUrl', 'photosUrl', 'videoUrl',
-  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days'];
+  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park'];
 function cleanFields(f) {
   const out = {};
   for (const k of FIELDS) {
@@ -88,7 +91,8 @@ function distKm(a, b) {
 
 function view(r, admin) {
   const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name, note: r.note,
-    fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: `p${r.id}`, ai: !!r.ai };
+    fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
+    kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
   if (admin) v.email = r.email;
   else delete v.fields.privateNotes;
   return v;
@@ -167,32 +171,47 @@ export async function onRequest({ request, env, params }) {
 
   if (parts[0] === 'ai' && m === 'POST') return aiFill(request, env, db);
 
-  // Crear
+  // Crear: ruta nueva (con GPX) o mejora de una ficha publicada (kind = edit, sid; el GPX es opcional)
   if (!parts.length && m === 'POST') {
     const b = await request.json().catch(() => null);
-    if (!b || typeof b.gpx !== 'string' || !b.gpx.includes('<')) return json({ error: 'Falta el GPX' }, 400);
-    if (b.gpx.length > 8e6) return json({ error: 'El GPX es demasiado grande (máximo 8 MB).' }, 413);
+    if (!b) return json({ error: 'Petición no válida' }, 400);
+    const edit = b.kind === 'edit';
+    const hasGpx = typeof b.gpx === 'string' && b.gpx.includes('<');
+    if (!edit && !hasGpx) return json({ error: 'Falta el GPX' }, 400);
+    if (hasGpx && b.gpx.length > 8e6) return json({ error: 'El GPX es demasiado grande (máximo 8 MB).' }, 413);
+    let sid = null;
+    if (edit) {
+      sid = String(b.sid || '').slice(0, 120);
+      const ok = sid && /^[a-z0-9-]+$/.test(sid) && env.ASSETS && (await env.ASSETS.fetch(new URL(`/data/sections/${sid}.json`, url)).then((r) => r.ok).catch(() => false));
+      if (!ok) return json({ error: 'Tramo no encontrado' }, 404);
+    }
     const iph = await ipHash(request);
     const recent = await db.prepare('SELECT COUNT(*) AS n FROM proposals WHERE iph = ? AND created > ?').bind(iph, new Date(Date.now() - 3600e3).toISOString()).first();
     if (!authorized(request, env) && (recent?.n || 0) >= 10) return json({ error: 'Demasiadas propuestas en poco tiempo. Prueba más tarde.' }, 429);
     const key = hex(crypto.getRandomValues(new Uint8Array(16)));
     const fields = cleanFields(b.fields);
+    if (edit && !Object.keys(fields).length && !hasGpx) return json({ error: 'No has cambiado nada.' }, 400);
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
-    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
-      .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0).first();
-    const g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · '));
-    if (!g) { await db.prepare('DELETE FROM proposals WHERE id = ?').bind(row.id).run(); return json({ error: 'El GPX no tiene puntos de track.' }, 400); }
+    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+      .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
+        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null).first();
+    let g = null;
+    if (hasGpx) {
+      g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · ') || sid);
+      if (!g && !edit) { await db.prepare('DELETE FROM proposals WHERE id = ?').bind(row.id).run(); return json({ error: 'El GPX no tiene puntos de track.' }, 400); }
+    }
     try {
-      await notifyAdmins(db, { title: 'Nueva ruta propuesta', body: `${[fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}`, url: `/admin/propuestas/#${row.id}` });
+      const what = edit ? `Mejora de ${sid}` : 'Nueva ruta propuesta';
+      await notifyAdmins(db, { title: what, body: `${edit ? `${Object.keys(fields).length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}`, url: `/admin/propuestas/#${row.id}` });
     } catch { /* sin avisos */ }
-    return json({ id: row.id, key, gpx: `p${row.id}`, km: g.km });
+    return json({ id: row.id, key, gpx: g ? `p${row.id}` : null, km: g?.km ?? null });
   }
 
   // Lista (admin)
   if (!parts.length && m === 'GET') {
     if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
-    const { results } = await db.prepare('SELECT * FROM proposals ORDER BY id DESC LIMIT 300').all();
+    const { results } = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx FROM proposals p ORDER BY p.id DESC LIMIT 300").all();
     return json({ proposals: results.map((r) => view(r, true)) });
   }
 
@@ -215,7 +234,7 @@ export async function onRequest({ request, env, params }) {
 
   const who = await canEdit(db, request, env, id, url);
   if (!who) return json({ error: 'No autorizado' }, 401);
-  const r = await db.prepare('SELECT * FROM proposals WHERE id = ?').bind(id).first();
+  const r = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx FROM proposals p WHERE p.id = ?").bind(id).first();
   if (!r) return json({ error: 'No existe' }, 404);
 
   if (m === 'GET') return json(view(r, who.admin));
@@ -224,7 +243,8 @@ export async function onRequest({ request, env, params }) {
     if (!who.admin && r.status !== 'pending') return json({ error: 'Esta propuesta ya se ha revisado y no se puede cambiar.' }, 409);
     const b = await request.json().catch(() => ({}));
     const prev = JSON.parse(r.fields || '{}');
-    const fields = cleanFields({ ...prev, ...(b.fields || {}), ...(who.admin ? {} : { privateNotes: prev.privateNotes }) });
+    // El administrador puede sustituir todos los campos (replace); el autor solo añade o cambia.
+    const fields = who.admin && b.replace ? cleanFields(b.fields || {}) : cleanFields({ ...prev, ...(b.fields || {}), ...(who.admin ? {} : { privateNotes: prev.privateNotes }) });
     await db.prepare('UPDATE proposals SET fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?) WHERE id = ?')
       .bind(JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, id).run();
     if (typeof b.gpx === 'string' && b.gpx.includes('<')) await storeGpx(db, `p${id}`, b.gpx);

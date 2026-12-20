@@ -19,6 +19,8 @@ const BLOCKS = [
   ['lodging', '⛺ Dónde dormir', 'Camping, refugio, zona de acampada…'],
   ['food', '🍽️ Dónde comer', 'Bares o restaurantes cerca del embarque o del desembarque'],
   ['activities', '🥾 Actividades complementarias', 'Rutas a pie, cuevas, baños, visitas…'],
+  ['park', '🅿️ Furgo o autocaravana', 'Dónde dormir en furgo (Park4Night u otros)'],
+  ['localContact', '🤝 Club, guías o contacto local', 'Clubs, empresas o guías de la zona (no pongas datos de particulares)'],
 ];
 const LINKS = [['wikilocUrl', 'Wikiloc'], ['photosUrl', 'Álbum de fotos'], ['videoUrl', 'Vídeo'], ['blogUrl', 'Artículo o crónica']];
 
@@ -52,7 +54,7 @@ function profileSvg(track) {
 const fmtH = (h) => (h == null ? '–' : `${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')} min`);
 
 /** Pinta la ficha en root. Devuelve { get() → campos, set(campos), completeness() }. */
-export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {} } = {}) {
+export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null } = {}) {
   const f = { ...fields };
   const days = stats?.days?.length > 1 ? stats.days : null;
   root.innerHTML = `<article class="pf">
@@ -83,7 +85,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Máximo</span>${editable('flowMax', f.flowMax, 'm³/s')}</label></div></section>
     <section class="pf-block"><h3>🔗 Enlaces</h3><div class="pf-grid">${LINKS.map(([k, l]) => `<label><span>${l}</span>${editable(k, f[k], 'https://…')}</label>`).join('')}</div></section>
     ${stats?.wpts?.length ? `<section class="pf-block"><h3>📍 Puntos del GPX</h3><p class="pf-wpts">${stats.wpts.map((w) => esc(w.name)).join(' · ')}</p></section>` : ''}
-    <section class="pf-block pf-story"><h3>📝 Texto original de quien aporta la ruta</h3>${editable('story', f.story, 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', { tag: 'div', multi: true })}</section>
+    <section class="pf-block pf-story"><h3>${esc(storyTitle)}</h3>${editable('story', f.story, storyPh, { tag: 'div', multi: true })}</section>
     ${admin ? `<section class="pf-block pf-private"><h3>🔒 Notas privadas (no se publican)</h3>${editable('privateNotes', f.privateNotes, 'Notas solo para el equipo')}</section>` : ''}
   </article>`;
 
@@ -94,8 +96,13 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     });
     return f;
   };
-  root.addEventListener('input', () => { read(); onChange(f); });
-  root.addEventListener('change', () => { read(); onChange(f); });
+  const mark = () => {
+    if (!changed) return;
+    root.querySelectorAll('[data-f]').forEach((el) => { const box = el.closest('label, .pf-block, .pf-points > div') || el; box.classList.toggle('pf-changed', changed(el.dataset.f, f)); });
+    root.querySelectorAll('[data-stars]').forEach((el) => el.closest('label')?.classList.toggle('pf-changed', changed(el.dataset.stars, f)));
+  };
+  root.addEventListener('input', () => { read(); mark(); onChange(f); });
+  root.addEventListener('change', () => { read(); mark(); onChange(f); });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('.pf-star');
     if (!b) return;
@@ -105,6 +112,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     const v = cur === n ? 0 : n;
     if (v) f[box.dataset.stars] = String(v); else delete f[box.dataset.stars];
     box.innerHTML = stars(v);
+    mark();
     onChange(f);
   });
 
@@ -125,9 +133,10 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     for (const w of stats?.wpts || []) L.circleMarker([w.lat, w.lon], { radius: 4, color: '#f9a825' }).bindTooltip(w.name).addTo(map);
     setTimeout(() => map.invalidateSize(), 50);
   }
+  setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; } onChange(f); },
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; } mark(); onChange(f); },
     completeness() {
       const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'category', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
       const ok = need.filter((k) => f[k]);
@@ -151,4 +160,49 @@ export function fieldsFromStats(stats, extra = {}) {
 }
 
 /** Nombres legibles de los campos (para avisos de lo que falta). */
-export const LABELS = { river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowMax: 'caudal máximo', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+
+/** Campos editables a partir de la ficha publicada (/data/sections/<id>.json). */
+export function sectionToFields(s) {
+  const ex = s.extra || {}, l = s.links || {}, fl = s.flow || {};
+  const num = (v) => (v == null || v === '' ? '' : String(v).replace('.', ','));
+  const f = {
+    river: s.river, section: s.section, country: s.country, region: s.region, area: s.area, basin: s.basin,
+    putIn: s.putIn, takeOut: s.takeOut, km: num(s.km), duration: s.duration, difficulty: s.grade, category: s.category, transport: s.transport,
+    water: s.kind === 'lake' ? 'lake' : s.kind === 'sea' ? 'sea' : 'river',
+    ratingWW: s.ratingWW ? String(Math.round(s.ratingWW)) : '', ratingScenery: s.ratingScenery ? String(Math.round(s.ratingScenery)) : '',
+    description: s.description, highlights: s.highlights,
+    lodging: ex.stay, food: ex.eat, activities: ex.do, park: ex.park, localContact: ex.contact,
+    gauge: fl.gauge, flowMin: fl.min, flowMax: fl.max,
+    wikilocUrl: l.wikiloc, photosUrl: l.photos, videoUrl: (s.videos || [])[0]?.url || l.video, blogUrl: l.blog,
+    startLat: s.start?.[0] != null ? String(s.start[0]) : '', startLon: s.start?.[1] != null ? String(s.start[1]) : '',
+    endLat: s.end?.[0] != null ? String(s.end[0]) : '', endLon: s.end?.[1] != null ? String(s.end[1]) : '',
+  };
+  for (const k of Object.keys(f)) if (f[k] == null || f[k] === '' || typeof f[k] === 'object') delete f[k];
+  return f;
+}
+
+/** Cabecera de la pestaña «Rutas» que corresponde a cada campo (para pasar los cambios a la hoja). */
+export const FIELD_HEADERS = {
+  river: 'Río', section: 'Tramo', country: 'País', region: 'Región 1', area: 'Región 2', basin: 'Cuenca Hidrográfica',
+  putIn: 'Inicio', takeOut: 'Fin', place: 'Ubicación', km: 'km', duration: 'Duración', difficulty: 'river_class', category: 'Categoría',
+  transport: 'Transporte', ratingWW: 'WW', ratingScenery: 'Paisaje', highlights: 'Rapidos, peligros o otros sitios de interés principal',
+  description: 'Descripción', lodging: 'Alojamiento recomendado', food: 'Donde comer?', activities: 'Actividades complementarias',
+  park: 'Park4Night', localContact: 'Club o contacto local o posibles guías', gauge: 'Medidor', flowMin: 'Caudal Min', flowMax: 'Caudal Max',
+  wikilocUrl: 'wikilocUrl', photosUrl: 'photosUrl', videoUrl: 'videoUrl', blogUrl: 'blogURL',
+  startLat: 'Latitud_inicio', startLon: 'Longitud_inicio', endLat: 'LatitudFin', endLon: 'LongitudFin',
+};
+
+/** Valor tal como va en la hoja (estrellas como ⭐, agua como Riu/Lake/Mar). */
+export function sheetValue(k, v) {
+  if (k === 'ratingWW' || k === 'ratingScenery') return '⭐'.repeat(Math.max(0, Math.min(5, Number(v) || 0)));
+  return v ?? '';
+}
+
+/** Campos que cambian entre dos versiones (texto normalizado). */
+export function diffFields(before, after, keys = Object.keys(FIELD_HEADERS).concat(['water'])) {
+  const n = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
+  const out = {};
+  for (const k of keys) if (n(before[k]) !== n(after[k])) out[k] = after[k] ?? '';
+  return out;
+}

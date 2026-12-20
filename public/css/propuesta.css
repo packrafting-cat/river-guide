@@ -58,3 +58,12 @@
 .pp-done { text-align: center; padding: 30px 20px; }
 .pp-done code { display: block; word-break: break-all; background: #f6f8f9; padding: 10px; border-radius: 8px; margin: 10px 0; }
 .pp-steps-list { margin: 0; padding-left: 20px; }
+
+/* Edición de una ficha publicada: lo cambiado se marca */
+.pf-changed { box-shadow: inset 4px 0 0 #f0a500; background-color: #fff8e1 !important; }
+.pf-block.pf-changed { padding-left: 10px; border-radius: 8px; }
+.pf-diff { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.pf-diff th, .pf-diff td { padding: 6px 10px; border-bottom: 1px solid #e3ebef; text-align: left; vertical-align: top; white-space: pre-wrap; }
+.pf-diff .old { color: #8a3b2f; text-decoration: line-through; } .pf-diff .new { color: #1f6b3d; }
+.pf .pf-star, .pf .pf-star.on { background: none; }
+.pf .pf-star.on { color: #e7a400; }

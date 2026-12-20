@@ -1,6 +1,6 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS } from '/js/ficha-editable.js?v=2';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=3';
 import { thin } from '/js/gpx-stats.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -12,7 +12,7 @@ let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token |
 const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const api = (p, opts = {}) => fetch(`/api/propuestas${p}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
 const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada', imported: 'En la hoja' };
-let all = [], filter = 'pending', cur = null, ficha = null;
+let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
 
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
 $('#conn').addEventListener('click', () => {
@@ -35,8 +35,8 @@ function renderList() {
   const counts = Object.fromEntries(Object.keys(ST).map((k) => [k, all.filter((p) => p.status === k).length]));
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
-  $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
-    <small>#${p.id} · ${esc(p.fields.country || '¿país?')} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+  $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
+    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story').length} cambios` : esc(p.fields.country || '¿país?')} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -49,15 +49,24 @@ async function open(id) {
   cur = await r.json();
   location.hash = String(id);
   renderList();
-  const t = await fetch(`/api/gpx/${cur.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] }));
+  const edit = cur.kind === 'edit';
+  sec = edit ? await fetch(`/data/sections/${cur.sid}.json`, { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
+  base = edit && sec ? sectionToFields(sec) : {};
+  let t = cur.gpx ? await fetch(`/api/gpx/${cur.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
+  if (edit && !t.pts?.length) {
+    const tr = await fetch(`/data/tracks/${cur.sid}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    t = { pts: tr?.coords ? tr.coords.map((c, i) => [c[0], c[1], tr.ele?.[i] ?? null]) : [] };
+  }
   const s = cur.stats || {};
   $('#detail').innerHTML = `
     <p class="msg" id="msg" hidden></p>
     <div class="meta"><span><b>#${cur.id}</b> <span class="tag t-${cur.status}">${ST[cur.status]}</span></span>
       <span>Autor: <b>${esc(cur.name || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
       <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
-      <span>GPX: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>
+      ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : ''}
+      ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
+    ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
     <div id="ficha"></div>
     <div class="acts">
       <span class="grow" id="meter"></span>
@@ -72,7 +81,11 @@ async function open(id) {
       <button type="button" id="del" title="Borra la propuesta y su GPX">🗑</button>
     </div>
     <div id="out"></div>`;
-  ficha = mountFicha($('#ficha'), { fields: cur.fields, stats: cur.stats, track: thin(t.pts || []), admin: true, onChange: meter });
+  const startFields = edit ? { ...base, ...cur.fields } : cur.fields;
+  for (const [k, v] of Object.entries(startFields)) if (v === '(vacío)') delete startFields[k];
+  ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, onChange: meter,
+    ...(edit ? { storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
+  if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
   $('#save').onclick = save;
   $('#ai').onclick = ai;
@@ -84,13 +97,28 @@ async function open(id) {
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };
 }
 
+function renderDiff() {
+  const el = $('#diff');
+  if (!el) return;
+  const d = diffFields(base, ficha.get());
+  el.innerHTML = Object.keys(d).length ? `<table class="pf-diff"><thead><tr><th>Apartado</th><th>Ahora en la guía</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(base[k] || '—')}</td><td class="new">${esc(d[k] || '(vacío)')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
+}
 function meter() {
+  renderDiff();
+  if (cur?.kind === 'edit') { const n = Object.keys(diffFields(base, ficha.get())).length + (cur.gpx ? 1 : 0); $('#meter').textContent = `${n} cambio${n === 1 ? '' : 's'} respecto a la ficha publicada`; return; }
   const c = ficha.completeness();
   $('#meter').textContent = c.missing.length ? `Falta: ${c.missing.map((k) => LABELS[k]).join(', ')}` : '✓ Ficha completa';
 }
 
 async function save() {
-  const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields: ficha.get() }) });
+  let fields = ficha.get();
+  if (cur.kind === 'edit') {
+    const d = diffFields(base, fields);
+    // Para el servidor, un campo borrado se guarda como «(vacío)» para no confundirlo con «sin cambios».
+    for (const k of Object.keys(d)) if (!d[k]) d[k] = '(vacío)';
+    fields = { ...d, ...(fields.story ? { story: fields.story } : {}), ...(fields.privateNotes ? { privateNotes: fields.privateNotes } : {}) };
+  }
+  const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields, replace: cur.kind === 'edit' }) });
   if (!r.ok) { msg('No se ha podido guardar.', true); return false; }
   msg('✓ Guardado.');
   return true;
@@ -132,7 +160,7 @@ function rowValues() {
     'Río': f.river, 'Tramo': f.section, 'Dia': ours ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
     'Cuenca Hidrográfica': f.basin, 'Inicio': f.putIn, 'Fin': f.takeOut, 'Ubicación': f.place || f.putIn, 'km': f.km, 'Duración': f.duration,
     'WW': starsTxt(f.ratingWW), 'Paisaje': starsTxt(f.ratingScenery), 'Rapidos, peligros o otros sitios de interés principal': f.highlights,
-    'Categoría': f.category, 'Transporte': f.transport, 'Dificultad': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
+    'Categoría': f.category, 'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
     'Persona': cur.name || '', 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
@@ -142,7 +170,30 @@ function rowValues() {
   };
 }
 
+function editInstructions() {
+  const d = diffFields(base, ficha.get());
+  const lines = Object.entries(d).map(([k, v]) => {
+    if (k === 'water') return `- «Riu» / «Lake» / «Mar»: ${v === 'lake' ? 'n / s / n' : v === 'sea' ? 'n / n / s' : 's / n / n'}`;
+    // La web toma la descripción de «custom_excerpt» si tiene texto, y la dificultad de «river_class».
+    const h = k === 'description' ? 'Descripción» (o «custom_excerpt», si esa celda tiene texto: la web usa esa primero' : k === 'difficulty' ? 'river_class» (y también «Dificultad»' : FIELD_HEADERS[k] || k;
+    const nv = v === '(vacío)' ? '' : v;
+    return `- «${h}»: «${String(sheetValue(k, base[k]) || '').replace(/\n/g, ' ⏎ ')}» → «${String(sheetValue(k, nv) || '(dejar vacía)').replace(/\n/g, ' ⏎ ')}»`;
+  });
+  if (cur.gpx) lines.push(`- «GPX»: ${SITE}/api/gpx/${cur.gpx}.gpx y «KML»: ${SITE}/api/gpx/${cur.gpx}.kml (GPX nuevo aportado)`);
+  return [
+    `Claude: aplica en la hoja de The River Guide la mejora aprobada #${cur.id} de la ficha «${sec ? `${sec.river} · ${sec.section}` : cur.sid}» (propuesta por ${cur.name || 'un colaborador'}).`,
+    `Hoja: https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit — pestaña «Rutas», fila con id «${cur.sid}» (columna «id»)${sec?.source?.row ? `, ahora la fila ${sec.source.row}` : ''}.`,
+    'Reglas:',
+    '- Cambia solo estas celdas, buscando la columna por su cabecera exacta (fila 1). Antes de escribir, comprueba que el valor actual coincide con el de la izquierda; si no coincide, no lo cambies y dímelo.',
+    '- No toques columnas con fórmulas ni ninguna otra celda. Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
+    'Cambios:',
+    ...lines,
+    `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
+  ].join('\n');
+}
+
 function instructions() {
+  if (cur.kind === 'edit') return editInstructions();
   const v = rowValues();
   const lines = Object.entries(v).filter(([, x]) => x !== '' && x != null).map(([k, x]) => `- «${k}»: ${String(x).replace(/\n/g, ' ⏎ ')}`);
   return [

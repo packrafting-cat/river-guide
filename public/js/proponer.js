@@ -1,7 +1,7 @@
 // /proponer/: aportar una ruta nueva a partir de un GPX. Se calcula todo lo posible, se completa la
 // ficha editándola directamente (o con ayuda de la IA) y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
