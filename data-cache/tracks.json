@@ -4703,6 +4703,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:11.178Z"
  },
+ "whanganui-whakahoro-pipiriki-3-dias": {
+  "key": "314014c2cef4",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-20T07:14:04.627Z"
+ },
  "zeta-lower": {
   "key": "6979c4744c4c",
   "status": "ok",

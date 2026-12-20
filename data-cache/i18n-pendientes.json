@@ -1,32 +1,10 @@
 {
- "pages": 1548,
- "missing": 424,
+ "pages": 1552,
+ "missing": 423,
  "list": [
   {
-   "t": "➕ Aporta",
-   "pages": 904,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/ajustes/"
-  },
-  {
-   "t": "Aporta una ruta con tu GPX",
-   "pages": 904,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/ajustes/"
-  },
-  {
    "t": "¿Has bajado este tramo o tienes información?",
-   "pages": 644,
+   "pages": 645,
    "langs": [
     "en",
     "ca",
@@ -37,7 +15,7 @@
   },
   {
    "t": "Compártela con nosotros →",
-   "pages": 644,
+   "pages": 645,
    "langs": [
     "en",
     "ca",
@@ -48,7 +26,7 @@
   },
   {
    "t": "Leyenda del mapa",
-   "pages": 644,
+   "pages": 645,
    "langs": [
     "en",
     "ca",
@@ -59,7 +37,7 @@
   },
   {
    "t": "Sentido de la corriente",
-   "pages": 609,
+   "pages": 610,
    "langs": [
     "en",
     "ca",
@@ -92,7 +70,7 @@
   },
   {
    "t": "📍 Información práctica",
-   "pages": 289,
+   "pages": 290,
    "langs": [
     "en",
     "ca",
@@ -136,7 +114,7 @@
   },
   {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
-   "pages": 211,
+   "pages": 212,
    "langs": [
     "en",
     "ca",
@@ -147,7 +125,7 @@
   },
   {
    "t": "Buscar en Google Maps",
-   "pages": 190,
+   "pages": 191,
    "langs": [
     "en",
     "ca",
@@ -158,7 +136,7 @@
   },
   {
    "t": "Mapa con los tramos del río",
-   "pages": 189,
+   "pages": 190,
    "langs": [
     "en",
     "ca",
@@ -180,7 +158,7 @@
   },
   {
    "t": "Dónde dormir",
-   "pages": 157,
+   "pages": 158,
    "langs": [
     "en",
     "ca",
@@ -279,7 +257,7 @@
   },
   {
    "t": "Qué más hacer",
-   "pages": 73,
+   "pages": 74,
    "langs": [
     "en",
     "ca",
@@ -421,6 +399,17 @@
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
   },
   {
+   "t": "Recomendaciones de Packrafting.cat.",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p3-joncheres-chapeauroux/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Cuencas Internas de Cataluña (ES100): Agència Catalana de l’Aigua",
    "pages": 20,
    "langs": [
@@ -441,17 +430,6 @@
     "it"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
-  },
-  {
-   "t": "Recomendaciones de Packrafting.cat.",
-   "pages": 19,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p3-joncheres-chapeauroux/"
   },
   {
    "t": "Ver más fotos (7)",
@@ -696,6 +674,17 @@
    "example": "/rios/cabe/t1-alto-cabe/"
   },
   {
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
+  },
+  {
    "t": "Ver más fotos (47)",
    "pages": 10,
    "langs": [
@@ -804,17 +793,6 @@
     "it"
    ],
    "example": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/"
-  },
-  {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Duero (ES020): Confederación Hidrográfica del Duero",
@@ -3293,6 +3271,28 @@
   },
   {
    "t": "Ebro › Aragon › Irati",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Ebro › Aragon",
+   "pages": 2,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Ebro › Iregua",
    "pages": 2,
    "langs": [
     "en",

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T07:02:53.442Z",
-  "sourceModified": "2026-12-20T07:05:48.756Z",
+  "generatedAt": "2026-12-20T07:14:10.779Z",
+  "sourceModified": "2026-12-20T07:12:22.093Z",
   "picksHash": "01b32f4d2afa",
-  "version": "0a4c550fee1ab163",
+  "version": "f8100830fb0ae6dd",
   "counts": {
-    "sections": 644,
-    "rivers": 198,
-    "countries": 29,
+    "sections": 645,
+    "rivers": 199,
+    "countries": 30,
     "km": 6569
   },
   "hashes": {
@@ -653,6 +653,7 @@
     "la-venta-integral-canon-rio-la-venta": "25987a6dfdddce30",
     "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills": "929ee2ca82ce1b0a",
     "tajo-rio-tajo-todos-los-tramos-alto-tajo": "a9ec6528fd8e4fb7",
-    "ebro-rio-ebro-todos-los-tramos": "407fbe4e9ec28763"
+    "ebro-rio-ebro-todos-los-tramos": "407fbe4e9ec28763",
+    "whanganui-whakahoro-pipiriki-3-dias": "2ddeeefc3b63201a"
   }
 }
