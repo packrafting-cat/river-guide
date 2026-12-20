@@ -54,6 +54,17 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - Para corregir una traducción automática: añadir la buena en `i18n/content/` (manda sobre la caché).
 - Prueba sin gastar: `node scripts/translate-auto.mjs --dry`.
 
+## Uso sin conexión (PWA)
+
+- **Service worker** `public/sw.js` (también gestiona los avisos push). Guarda la estructura de la web al instalarse y, después, lo que se va visitando:
+  - Páginas: red primero (4 s de margen con mala cobertura) y, sin red, la copia guardada; si no hay copia, `/sin-conexion/`. El mapa (`/?t=…`) sirve para cualquier tramo.
+  - `/data/*`, `/api/flow` y `/api/gpx/*`: red primero, copia de respaldo (máx. 400 respuestas; `index.json`, `meta.json` y `tracks-all.json` no se recortan).
+  - JS, CSS e i18n: red primero (se mantiene el versionado `?v=`); sin red, la última copia aunque cambie la versión.
+  - Mosaicos de mapa (OSM, OpenTopoMap, satélite) y fotos: se guardan al verlos (máx. 3.000 mosaicos y 250 fotos). **No se descargan zonas por adelantado**: las políticas de uso de OpenStreetMap y OpenTopoMap lo prohíben.
+- **«⬇ Guardar sin conexión»** en la ficha completa (`public/js/pwa.js`): copia la página, su ficha y trazado JSON, el GPX y la foto principal en la caché `rg-saved`, que no se recorta nunca. La lista está en `/sin-conexion/` (quitar tramos, espacio usado).
+- Aviso flotante «Sin conexión» en todas las páginas públicas. `pwa.js` se carga desde `push.js`, así que no hace falta tocar las plantillas.
+- Para publicar un cambio que afecte a lo precargado, sube `VERSION` en `sw.js` (la caché `rg-shell-<versión>` anterior se borra sola).
+
 ## Estadísticas de visitas (/admin/estadisticas/)
 
 - **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, filtra por el dominio).
@@ -116,5 +127,5 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
 - [ ] Catalán e inglés
 - [ ] Caudales en tiempo real (Rivermap / SAIH)
-- [ ] PWA con uso sin conexión
+- [x] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)

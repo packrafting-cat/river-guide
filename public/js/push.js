@@ -1,4 +1,5 @@
 // Avisos de rutas nuevas (Web Push). Se usa en el mapa y en la guía.
+import './pwa.js'; // uso sin conexión: registra el service worker en todas las páginas
 const API = '/api/push';
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
