@@ -175,3 +175,9 @@
 .tr-none { margin: 0 0 6px; color: var(--muted); }
 .tr-share-info { margin: 10px 0 0; font-size: 14px; }
 .gal-actions { margin: 10px 0 0; }
+
+/* Compañeros del descenso */
+.tr-crew { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; }
+.cp-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #dfe7eb; }
+.cp-ini { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: #0d4f6c; background: #d9ecf4; }
+.cp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13.5px; }

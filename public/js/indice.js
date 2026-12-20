@@ -122,20 +122,22 @@ function apply() {
   const words = norm(input.value).split(/\s+/).filter(Boolean);
   const img = $('#idx-img')?.value ?? '';
   const fav = $('#idx-fav')?.value === '1';
+  const cp = $('#idx-cp')?.value || '';
   const favs = fav ? favSet() : null;
   let n = 0;
   for (const el of $$('[data-q]')) {
-    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id));
+    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp));
     el.hidden = !ok;
     if (ok) n++;
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
   for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
   if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length || img !== '' || fav ? `${n} de ${total}` : total;
+  if (out) out.textContent = words.length || img !== '' || fav || cp ? `${n} de ${total}` : total;
   if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : 'No hay tramos que coincidan con la búsqueda.';
   setParam('q', words.length ? input.value : '');
   setParam('fav', fav ? '1' : '');
+  setParam('con', cp);
   setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
 }
 
@@ -175,3 +177,20 @@ if (input) {
   if (q || imgSel?.value || favSel?.value) apply();
   input.addEventListener('input', apply);
 }
+
+// ------------------------------------------------------------- filtro por compañero
+// Solo los compañeros que han aceptado salir en la web (/data/companeros.json). Se oculta si no hay ninguno.
+(async () => {
+  const sel = $('#idx-cp');
+  if (!sel || !input) return;
+  const list = await fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const present = new Set($$('[data-cp]').flatMap((el) => el.dataset.cp.split(' ')));
+  const opts = list.filter((c) => present.has(c.id));
+  if (!opts.length) return;
+  sel.insertAdjacentHTML('beforeend', opts.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join(''));
+  sel.closest('label').hidden = false;
+  const want = params.get('con');
+  if (want && opts.some((c) => c.id === want)) sel.value = want;
+  sel.addEventListener('change', apply);
+  if (sel.value) apply();
+})();

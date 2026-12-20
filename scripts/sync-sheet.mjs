@@ -44,6 +44,7 @@ import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
+import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -501,7 +502,7 @@ const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
-  pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}),
+  pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
@@ -534,6 +535,7 @@ async function main() {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
       rows = await readSheet(token);
+      await loadCompanions(token);
     }
   }
 
@@ -602,7 +604,7 @@ async function main() {
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -684,7 +686,7 @@ async function writeExpeditions(sections) {
     list.push({
       id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
       countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
-      days, descents: desc.length, km, blog: url(g('u')), description: g('d'), image: img, posts: blogs,
+      days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, posts: blogs,
       sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
     });
   }
@@ -692,6 +694,84 @@ async function writeExpeditions(sections) {
   list.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.start || '').localeCompare(a.start || '') || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'expediciones.json'), list);
   console.log(`Expediciones: ${list.length}.`);
+}
+
+// ------------------------------------------------ compañeros de ruta (pestaña «Compañeros»)
+/**
+ * Lista en la pestaña «Compañeros» (id · Nombre · Variantes · Tramos · Socio · Publicar · Avatar · Álbum avatar · Notas privadas)
+ * y, por fila de «Rutas», la columna «Compañeros lista» (desplegable múltiple) o, si está vacía, el texto libre de «Compañeros».
+ * Privacidad: en la web solo salen los compañeros con Publicar = s. Los demás datos (todos los nombres, el texto libre,
+ * las notas) van solo a /admin/companeros/ a través de /api/companions/data, protegido con ADMIN_TOKEN.
+ */
+let COMP = companionIndex([]);
+let COMP_ROWS = [];
+const ROWCOMP = new Map(); // fila → { ids, pub, unknown, … }
+async function loadCompanions(token) {
+  try {
+    const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Compañeros')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
+    if (!r.ok) { console.log(`Compañeros: no se pudo leer la pestaña (${r.status}).`); return; }
+    const rows = (await r.json()).values || [];
+    const H = (rows[0] || []).map((h) => clean(h));
+    COMP_ROWS = rows.slice(1).map((row, i) => ({ ...Object.fromEntries(H.map((h, j) => [h, clean(row[j] || '')])), __row: i + 2 }));
+    COMP = companionIndex(COMP_ROWS);
+    console.log(`Compañeros: ${COMP.list.length} en la lista, ${COMP.list.filter((c) => c.publish).length} públicos.`);
+  } catch (e) { console.log(`Compañeros: ${e.message}`); }
+}
+function companionRow(get, s, row) {
+  const list = clean(get('Compañeros lista'));
+  const text = clean(get('Compañeros'));
+  if (!list && !text) return;
+  const names = list ? list.split(/\s*,\s*/).filter(Boolean) : parseCompanions(text);
+  const found = [], unknown = [];
+  for (const n of names) { const c = COMP.find(n); if (c) { if (!found.includes(c)) found.push(c); } else unknown.push(n); }
+  const pub = found.filter((c) => c.publish).map((c) => c.id);
+  ROWCOMP.set(row, {
+    row, id: s?.id || null, r: clean(get('Río')), s: clean(get('Tramo')), d: parseDate(clean(get('Dia'))) || null,
+    text, list, ids: found.map((c) => c.id), pub, unknown, review: !list && needsReview(text),
+    albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
+  });
+  if (s) {
+    s.companions = pub;
+    const others = found.length - pub.length + unknown.length;
+    if (others > 0) s.companionsOthers = others;
+  }
+}
+async function writeCompanions(sections) {
+  const byId = new Map(sections.map((s) => [s.id, s]));
+  const rows = [...ROWCOMP.values()];
+  const stats = (id) => {
+    const mine = rows.filter((x) => x.ids.includes(id));
+    const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
+    const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
+    return {
+      descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
+      rivers: new Set(secs.map((x) => x.river)).size, km: Math.round(mine.reduce((t, x) => t + (byId.get(x.id)?.km || 0), 0)),
+      countries: [...new Set(secs.map((x) => x.country).filter(Boolean))],
+    };
+  };
+  // Público: solo quien ha aceptado.
+  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, ...stats(c.id) }))
+    .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
+  await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
+  // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).
+  const priv = {
+    updated: new Date().toISOString(),
+    companions: COMP_ROWS.filter((r) => r.Nombre).map((r) => {
+      const c = COMP.find(r.Nombre);
+      return { row: r.__row, id: c?.id, name: r.Nombre, variants: c?.variants || [], socio: c?.socio || false, publish: c?.publish || false, avatar: c?.avatar || null, album: c?.album || null, notes: r['Notas privadas'] || '', ...stats(c?.id) };
+    }),
+    rows: rows.map((x) => ({ ...x, pub: undefined, grade: byId.get(x.id)?.grade || null, page: byId.get(x.id)?.page || null })),
+  };
+  const tok = process.env.COMPANIONS_TOKEN || process.env.FLOW_INGEST_TOKEN;
+  const base = process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat';
+  if (!tok) { console.log('Compañeros: sin FLOW_INGEST_TOKEN, no se envían los datos de /admin/companeros/.'); }
+  else {
+    try {
+      const r = await fetch(`${base}/api/companions/data`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify(priv) });
+      console.log(`Compañeros: datos de administración enviados (${r.status}).`);
+    } catch (e) { console.log(`Compañeros: no se pudieron enviar los datos de administración (${e.message}).`); }
+  }
+  console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }
 
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)
@@ -874,6 +954,7 @@ function sectionsFromRows(rows) {
         loopSheet: clean(get('Circular')).toLowerCase().slice(0, 1) || null,
       };
     }
+    companionRow(get, s, sourceRow);
     calendarRow(get, s, sourceRow);
     photoPickRow(get, s, sourceRow);
   }
@@ -882,7 +963,7 @@ function sectionsFromRows(rows) {
 
 // --------------------------------------------------------------- calendario de descensos
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
-// nunca personas, compañeros ni notas.
+// nunca notas ni personas, salvo los compañeros que han aceptado salir (Publicar = s en «Compañeros», campo «p»).
 const calendar = { entries: [], invalid: [] };
 /** Página del río de Eaux-Vives a partir de un enlace que puede ser de un recorrido o de la descripción. */
 const evRiver = (u) => (u ? u.replace(/\/(parcours:\d+|description)\/?$/, '') : null);
@@ -923,6 +1004,7 @@ function calendarRow(get, s, row) {
     // Ficha en el mapa (solo si el tramo tiene coordenadas)
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
+    ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
   });
 }
 

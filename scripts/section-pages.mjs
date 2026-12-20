@@ -117,7 +117,7 @@ const waze = (p) => `https://waze.com/ul?ll=${p[0]},${p[1]}&navigate=yes`;
 const fmtCoord = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
 const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-function sectionPage(s, siblings, t, site, descents = []) {
+function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   // Días en el río: los del calendario o, si no hay ninguno, la fecha de la hoja.
   const days = descents.length ? descents : (/^\d{4}-\d{2}-\d{2}$/.test(s.date || '') ? [s.date] : []);
   const url = `${site}${s.page}`;
@@ -283,7 +283,12 @@ function sectionPage(s, siblings, t, site, descents = []) {
             <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
-            ${days.length ? `<ul class="tr-dates">${days.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>`
+            ${days.length ? `<ul class="tr-dates">${days.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>${(() => {
+              const crew = crewOf(s);
+              if (!crew.length && !s.companionsOthers) return '';
+              const av = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w48-h48-p' : c.avatar)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
+              return `<p class="tr-crew"><span class="muted">Con</span> ${crew.map((c) => `<a class="cp-chip" href="/companeros/?c=${encodeURIComponent(c.id)}">${av(c)}${esc(c.name)}</a>`).join('')}${s.companionsOthers ? ` <span class="muted">${crew.length ? 'y ' : ''}${s.companionsOthers} ${s.companionsOthers === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : ''}</p>`;
+            })()}`
               : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>
           </section>
@@ -626,6 +631,8 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   // Por nombre de río y tramo y, además, por id (el calendario lo trae desde el 18/12).
   const byId = new Map();
   for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e.d); }
+  const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
+  const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   const descentsOf = (x) => [...new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])].sort().reverse();
   const byRiver = new Map();
   for (const s of sections) {
@@ -640,7 +647,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     list.sort((a, b) => coll.compare(a.section || '', b.section || ''));
     keep.add(r);
     if (await writeIfChanged(path.join(publicDir, 'rios', r, 'index.html'), riverPage(list[0].river, list, t, site, daysOf(list)))) n++;
-    for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site, descentsOf(s)))) n++;
+    for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site, descentsOf(s), crewOf))) n++;
   }
   // Borra páginas de ríos y tramos que ya no existen.
   const rios = path.join(publicDir, 'rios');

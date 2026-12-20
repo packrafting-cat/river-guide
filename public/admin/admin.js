@@ -16,11 +16,12 @@ const SECTIONS = [
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores' },
     { href: '/admin/fuentes/', t: 'Fuentes externas', d: 'Eaux-Vives, whitewater.guide…: ríos que faltan y enlaces propuestos', k: 'externos' },
+    { href: '/admin/companeros/', t: 'Compañeros de ruta', d: 'Lista de compañeros, quién fue en cada descenso, quién sale en la web y avatares' },
     { href: '/admin/estadisticas/', t: 'Estadísticas de visitas', d: 'Visitas, páginas y tramos más vistos, países y procedencia', k: 'stats' },
   ]],
   ['Páginas públicas para revisar', [
     { href: '/', t: 'Mapa' }, { href: '/tramos/', t: 'Índice de tramos' }, { href: '/rios/', t: 'Ríos A–Z' },
-    { href: '/calendario/', t: 'Calendario' }, { href: '/expediciones/', t: 'Expediciones' }, { href: '/borradores/', t: 'Vota los próximos artículos' },
+    { href: '/calendario/', t: 'Calendario' }, { href: '/expediciones/', t: 'Expediciones' }, { href: '/companeros/', t: 'Compañeros' }, { href: '/borradores/', t: 'Vota los próximos artículos' },
   ]],
   ['Datos', [
     { href: SHEET + '#gid=198795228', t: 'Hoja de rutas · pestaña Rutas', d: 'La base de datos de la guía', ext: 1 },
