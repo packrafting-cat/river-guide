@@ -190,3 +190,8 @@ function expertHtml(x, s) {
     : `<a href="${esc(via)}" title="Te ponemos en contacto">Contactar a través de Packrafting.cat</a>`;
   return `<span class="expert">${pic}<span><a href="/companeros/?c=${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a>${x.why ? `<small>${esc(x.why)}</small>` : ''}<small>${contact}</small></span></span>`;
 }
+
+// Packrafts usados en el tramo (35/70): enlazan a su ficha en /material/.
+export function boatsHtml(list) {
+  return (list || []).map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">🛶 ${esc(b.name)}</a>` : `🛶 ${esc(b.name)}`)).join(', ');
+}

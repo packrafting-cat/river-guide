@@ -3,7 +3,7 @@
 // estado frente al rango orientativo, gráfico del histórico (24 h · 7 días · 30 días) y enlaces a la fuente.
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
-import { getSettings, fmtFlow } from './settings.js?v=2';
+import { getSettings, fmtFlow } from './settings.js?v=3';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)

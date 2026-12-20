@@ -311,6 +311,69 @@ function gradientSection() {
   </section>`;
 }
 
+/** /material/: packrafts (pestaña «Packrafts») y resto del equipo (pestaña «Material»), con filtros en /js/material.js. */
+function materialPage(data, t, site) {
+  const { boats = [], gear = [] } = data;
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const kg = (g) => (g >= 1000 ? `${String(Math.round(g / 100) / 10).replace('.', ',')} kg` : `${g} g`);
+  const eur = (n) => `${Math.round(n).toLocaleString('es-ES')} €`;
+  const chip = (t, cls = '') => `<span class="src-chip ${cls}">${t}</span>`;
+  const boatCard = (b) => `<article class="src-card mat-card" id="${esc(b.id)}" data-kind="boat" data-type="${esc(b.type || '')}" data-ours="${b.ours ? 1 : 0}">
+      ${b.image ? `<img class="mat-img" src="${esc(b.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+      <h3>${esc(b.name)}${b.version ? ` <small>${esc(b.version)}</small>` : ''}</h3>
+      ${b.description ? `<p>${esc(b.description)}</p>` : ''}
+      <p class="src-chips">${[b.ours && chip('⭐ Lo usamos', 'flow'), b.type && chip(esc(b.type)), b.use && b.use !== b.type && chip(esc(b.use)), b.seats && chip(`${b.seats} ${b.seats > 1 ? 'plazas' : 'plaza'}`), b.weight && chip(`⚖️ ${kg(b.weight)}`), b.load && chip(`carga ${b.load} kg`), b.length && chip(`${b.length} cm`), b.material && chip(esc(b.material)), b.deck && chip(esc(b.deck)), b.price && chip(`≈ ${eur(b.price)}`)].filter(Boolean).join('')}</p>
+      ${b.owners?.length ? `<p class="muted">Lo tienen: ${b.owners.map((o) => `<a href="/companeros/?c=${encodeURIComponent(o.id)}">${esc(o.name)}</a>`).join(', ')}</p>` : ''}
+      <p class="src-foot">${b.tramos ? `<span>🛶 Usado en <b>${b.tramos}</b> ${b.tramos === 1 ? 'tramo' : 'tramos'}</span>` : '<span></span>'}${b.web ? `<a href="${esc(b.web)}" target="_blank" rel="noopener">${esc(host(b.web))} ↗</a>` : ''}</p>
+    </article>`;
+  const gearCard = (g) => `<article class="src-card mat-card" id="${esc(g.id)}" data-kind="gear" data-cat="${esc(g.cat)}" data-brand="${esc(g.brand || '')}" data-use="${esc(g.use || '')}" data-used="${g.used ? 1 : 0}" data-list="${esc(g.list || '')}" data-price="${g.price ?? ''}" data-weight="${g.weight ?? ''}" data-rating="${g.rating ?? ''}" data-qty="${g.qty ?? 1}" data-order="${g.order}">
+      ${g.image ? `<img class="mat-img" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+      <h3>${esc([g.brand, g.name].filter(Boolean).join(' '))}${g.size ? ` <small>${esc(g.size)}</small>` : ''}</h3>
+      ${g.key ? `<p>${esc(g.key)}</p>` : ''}
+      <p class="src-chips">${[g.used && chip('⭐ Lo usamos', 'flow'), chip(esc(g.cat)), g.sub && chip(esc(g.sub)), g.use && chip(esc(g.use)), g.level && chip(esc(g.level)), g.weight && chip(`⚖️ ${kg(g.weight)}`), g.volume && chip(esc(g.volume)), g.season && chip(esc(g.season)), g.price && chip(`≈ ${eur(g.price)}`), g.rating && chip('★'.repeat(Math.round(g.rating)))].filter(Boolean).join('')}</p>
+      ${g.pros || g.cons ? `<p class="mat-pc">${g.pros ? `<span>👍 ${esc(g.pros)}</span>` : ''}${g.cons ? `<span>👎 ${esc(g.cons)}</span>` : ''}</p>` : ''}
+      <p class="src-foot"><span>${g.blog ? `<a href="${esc(g.blog)}" target="_blank" rel="noopener">📖 En el blog</a>` : ''}</span><span>${g.buy ? `<a href="${esc(g.buy)}" target="_blank" rel="noopener${g.affiliate ? ' sponsored' : ''}">${esc(g.shop || host(g.buy))} ↗</a>` : g.maker ? `<a href="${esc(g.maker)}" target="_blank" rel="noopener">${esc(host(g.maker))} ↗</a>` : ''}${g.affiliate ? ' <small title="Enlace con código de descuento o de afiliado">· afiliado</small>' : ''}</span></p>
+    </article>`;
+  const types = [...new Set(boats.map((b) => b.type).filter(Boolean))];
+  const cats = [...new Set(gear.map((g) => g.cat))];
+  const uses = [...new Set(gear.map((g) => g.use).filter(Boolean))];
+  const lists = [...new Set(gear.map((g) => g.list).filter(Boolean))];
+  const opt = (v, l = v) => `<option value="${esc(v)}">${esc(l)}</option>`;
+  return meta(t.head, {
+    title: 'Material de packraft · The River Guide by Packrafting.cat',
+    desc: `Packrafts y material que usamos en Packrafting.cat: ${boats.length} modelos de packraft${gear.length ? ` y ${gear.length} piezas de equipo` : ''}, con peso, precio y nuestra experiencia.`,
+    url: `${site}/material/`,
+  }) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Material</h1>
+      <p class="lead">Los packrafts y el equipo que usamos en nuestros descensos, con lo que pesan, lo que cuestan y lo que nos parecen.</p>
+      <nav class="src-jump"><a href="#packrafts">🛶 Packrafts <small>${boats.length}</small></a><a href="#equipo">🎒 Equipo <small>${gear.length}</small></a></nav>
+    </div>
+  </section>
+  <main class="wrap idx" id="material">
+    <section class="sect" id="packrafts"><h2>Packrafts <small>${boats.length}</small></h2>
+      <p class="mat-bar" data-boat-filter><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="ours">⭐ Los nuestros</button>${types.map((x) => `<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</p>
+      <div class="src-grid">${boats.map(boatCard).join('')}</div>
+      <p class="muted">¿Qué packraft tienes tú? Indícalo en <a href="/ajustes/#mis-packrafts">Ajustes</a>.</p>
+    </section>
+    <section class="sect" id="equipo"><h2>Equipo <small>${gear.length}</small></h2>
+      ${gear.length ? `<form class="mat-bar mat-form" data-gear-form>
+        <label>Categoría <select name="cat"><option value="">Todas</option>${cats.map((c) => opt(c)).join('')}</select></label>
+        ${uses.length ? `<label>Uso <select name="use"><option value="">Todos</option>${uses.map((c) => opt(c)).join('')}</select></label>` : ''}
+        ${lists.length ? `<label>Lista de viaje <select name="list"><option value="">—</option>${lists.map((c) => opt(c)).join('')}</select></label>` : ''}
+        <label><input type="checkbox" name="used"> Solo lo que usamos</label>
+        <label>Ordenar <select name="sort">${opt('order', 'Recomendado')}${opt('price', 'Precio')}${opt('weight', 'Peso')}${opt('rating', 'Valoración')}${opt('ratio', 'Peso × precio')}</select></label>
+        <label>Agrupar <select name="group">${opt('cat', 'Por categoría')}${opt('brand', 'Por marca')}${opt('', 'Sin agrupar')}</select></label>
+      </form>
+      <p class="mat-total" data-gear-total></p>
+      <div data-gear-list><div class="src-grid">${gear.map(gearCard).join('')}</div></div>` : '<p class="muted">Estamos preparando la lista del equipo que usamos (palas, seguridad, ropa, campamento…). Muy pronto aquí.</p>'}
+    </section>
+  </main>
+  <script type="module" src="/js/material.js?v=1"></script>
+  ` + t.foot;
+}
+
 function sourcesPage(list, t, site) {
   const groupOf = (x) => (SOURCE_GROUPS.find(([, , re]) => re.test(x.type)) || SOURCE_GROUPS[0])[0];
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -398,7 +461,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
     h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales.', tabs: 'ajustes',
-    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=3',
+    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=4',
   }), pic(4)))) n++;
   const tMi = await template(publicDir, 'mi');
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
@@ -414,7 +477,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Con quién hemos bajado cada río. Elige un compañero para ver su cronología, sus ríos y el mapa de sus tramos. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=1',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=2',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)))) n++;
   // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.
   const tPr = await template(publicDir, 'proponer');
@@ -433,6 +496,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=3">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
+  const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (matData && await writeIfChanged(path.join(publicDir, 'material', 'index.html'), withPic(materialPage(matData, await template(publicDir, 'material'), site), pic(9)))) n++;
   if (srcList?.length && await writeIfChanged(path.join(publicDir, 'fuentes', 'index.html'), withPic(sourcesPage(srcList, await template(publicDir, 'fuentes'), site), pic(8)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), withPic(draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site), pic(7)))) n++;
   return n;

@@ -419,6 +419,8 @@ function buildSection(get, id, sourceRow) {
     transport: cleanTransport(get('Transporte')),
     // Información práctica (tarea 40): contacto local, alojamiento, comer, Park4Night, actividades.
     extra: cleanExtra(get),
+    // Packrafts usados en el tramo (35/70): desplegable múltiple con los nombres de la pestaña «Packrafts».
+    boatNames: clean(get('Packrafts')) || undefined,
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
     kind,
@@ -540,6 +542,7 @@ async function main() {
     } else {
       rows = await readSheet(token);
       await loadCompanions(token);
+      await loadGear(token);
     }
   }
 
@@ -599,6 +602,7 @@ async function main() {
   }
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);
+  if (rows) applyPackrafts(sections);
   const gradStats = await writeGradientStats(sections, OUT);
   await writeWikilocList(sections);
   await writeTracksLayer(tracks);
@@ -617,7 +621,7 @@ async function main() {
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeGear(sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -788,6 +792,81 @@ function applyExperts(sections) {
   console.log(`Expertos locales: ${[...new Set([...byRiver.values()].flat().map((e) => e.id))].length} con permiso, en ${n} tramos.`);
 }
 
+// ------------------------------------------------ packrafts y material (tareas 70, 35 y 62)
+/**
+ * Pestaña «Packrafts»: un modelo por fila (id · Nombre · Marca · Modelo · … · Nuestro (s/n) · Publicar (s/n) · Notas privadas).
+ * El «Nombre» es lo que se elige en los desplegables de «Rutas» (columna Packrafts) y «Compañeros» (columna Packrafts).
+ * Pestaña «Material»: resto del equipo (columnas de la tarea 62). Las notas privadas nunca se publican.
+ */
+let BOATS = [];
+let GEAR = [];
+const BOATS_BY = new Map();
+async function readTab(token, name) {
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(name)}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
+  if (!r.ok) { console.log(`${name}: no se pudo leer la pestaña (${r.status}).`); return []; }
+  const rows = (await r.json()).values || [];
+  const H = (rows[0] || []).map((h) => clean(h));
+  return rows.slice(1).map((row) => Object.fromEntries(H.map((h, j) => [h, clean(row[j] || '')])));
+}
+const numG = (v) => { const n = Number(String(v || '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) && String(v || '').trim() !== '' ? n : null; };
+const isNo = (v) => /^(n|no|0|false)$/i.test(String(v || '').trim());
+async function loadGear(token) {
+  try {
+    BOATS = (await readTab(token, 'Packrafts')).filter((r) => r.Nombre).map((r) => ({
+      id: slugify(r.id || r.Nombre), name: r.Nombre, brand: r.Marca || null, model: r.Modelo || null, version: r['Versión / año'] || null,
+      type: r.Tipo || null, use: r.Uso || null, seats: numG(r.Plazas), weight: numG(r['Peso (g)']), load: numG(r['Carga máx. (kg)']),
+      length: numG(r['Longitud (cm)']), material: r.Material || null, deck: r['Cubierta / autovaciable'] || null, price: numG(r['Precio (€)']),
+      web: url(r.Web), image: url(r['Imagen (URL)']), description: r['Descripción'] || null, ours: YES.test(r['Nuestro (s/n)'] || ''),
+      publish: !isNo(r['Publicar (s/n)']),
+    }));
+    BOATS_BY.clear();
+    for (const b of BOATS) { BOATS_BY.set(nameKey(b.name), b); BOATS_BY.set(b.id, b); }
+    GEAR = (await readTab(token, 'Material')).filter((r) => r.Nombre && !isNo(r['Publicar (s/n)'])).map((r) => ({
+      id: slugify(r.id || [r.Marca, r.Nombre].filter(Boolean).join(' ')), name: r.Nombre, brand: r.Marca || null, model: r.Modelo || null, size: r['Versión o talla'] || null,
+      cat: r['Categoría'] || 'Otros', sub: r['Subcategoría'] || null, use: r.Uso || null, level: r.Nivel || null,
+      weight: numG(r['Peso (g)']), volume: r['Medidas plegado / volumen (l)'] || null, material: r.Material || null, load: numG(r['Carga máx. (kg)']),
+      seats: numG(r.Plazas), season: r['Temporada / temperatura'] || null, key: r['Características clave'] || null,
+      price: numG(r['Precio (€)']), currency: r['Moneda original'] || null, priceDate: r['Fecha del precio'] || null, shop: r.Tienda || null,
+      buy: url(r['Enlace de compra']), maker: url(r['Enlace del fabricante']), affiliate: YES.test(r['Código descuento o afiliado (s/n)'] || ''),
+      used: YES.test(r['¿Lo usamos? (s/n)'] || ''), rating: numG(r['Valoración (1-5)']), pros: r.Pros || null, cons: r.Contras || null, since: r['Desde (año)'] || null,
+      trips: (r['Expediciones o tramos (ids)'] || '').split(/\s*[,;]\s*/).filter(Boolean), blog: url(r['Artículo del blog']), image: url(r['Imagen (URL)']),
+      list: r['Lista de viaje'] || null, qty: numG(r.Cantidad), order: numG(r.Orden) ?? 999,
+    }));
+    console.log(`Packrafts: ${BOATS.length} modelos (${BOATS.filter((b) => b.ours).length} nuestros). Material: ${GEAR.length} piezas publicables.`);
+  } catch (e) { console.log(`Packrafts/Material: ${e.message}`); }
+}
+/** «Alpacka Gnarwhal, Mekong …» → [{ id, name }] (los que no están en la pestaña salen sin enlace). */
+function boatRefs(v) {
+  return String(v || '').split(/\s*,\s*/).filter(Boolean).map((n) => {
+    const b = BOATS_BY.get(nameKey(n));
+    return b ? { id: b.id, name: b.name, ...(b.publish ? {} : { hidden: true }) } : { id: null, name: n };
+  });
+}
+function applyPackrafts(sections) {
+  let n = 0;
+  for (const s of sections) {
+    const refs = boatRefs(s.boatNames);
+    delete s.boatNames;
+    if (refs.length) { s.packrafts = refs.map(({ hidden, ...r }) => (hidden ? { ...r, id: null } : r)); n++; } else delete s.packrafts;
+  }
+  console.log(`Packrafts por tramo: ${n} tramos con bote indicado.`);
+}
+async function writeGear(sections) {
+  const count = new Map();
+  for (const s of sections) for (const b of s.packrafts || []) if (b.id) count.set(b.id, (count.get(b.id) || 0) + 1);
+  const owners = new Map();
+  for (const r of COMP_ROWS) {
+    const c = COMP.find(r.Nombre);
+    if (!c?.publish) continue;
+    for (const b of boatRefs(r.Packrafts)) if (b.id) owners.set(b.id, [...(owners.get(b.id) || []), { id: c.id, name: c.name }]);
+  }
+  const boats = BOATS.filter((b) => b.publish).map(({ publish, ...b }) => ({ ...b, tramos: count.get(b.id) || 0, owners: owners.get(b.id) || [] }));
+  boats.sort((a, b) => Number(b.ours) - Number(a.ours) || b.tramos - a.tramos || a.name.localeCompare(b.name, 'es'));
+  const gear = [...GEAR].sort((a, b) => a.order - b.order || a.cat.localeCompare(b.cat, 'es') || a.name.localeCompare(b.name, 'es'));
+  await writeIfChanged(path.join(OUT, 'material.json'), { boats, gear });
+  console.log(`Material: ${boats.length} packrafts y ${gear.length} piezas en /data/material.json.`);
+}
+
 async function writeCompanions(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const rows = [...ROWCOMP.values()];
@@ -803,7 +882,8 @@ async function writeCompanions(sections) {
   };
   // Público: solo quien ha aceptado.
   const expertIn = (c) => { const r = COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id); return r && YES.test(r['Permiso experto'] || '') ? String(r['Experto en'] || '').split(/\s*[,;]\s*/).filter(Boolean) : undefined; };
-  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, expert: expertIn(c), ...stats(c.id) }))
+  const boatsOf = (c) => { const r = COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id); const b = boatRefs(r?.Packrafts); return b.length ? b : undefined; };
+  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, expert: expertIn(c), boats: boatsOf(c), ...stats(c.id) }))
     .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
   // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).

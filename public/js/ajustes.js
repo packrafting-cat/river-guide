@@ -1,5 +1,5 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
-import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=2';
+import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=3';
 import { pushState, enable, setFollow, pushSupport } from './push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -48,6 +48,8 @@ function render() {
 
     <section class="aj-card"><h2>💬 Comunidad</h2>
       <label class="aj-opt aj-col">Nombre o alias para tus valoraciones <input name="alias" maxlength="60" value="${esc(s.alias)}" placeholder="Opcional"></label>
+      <h3 id="mis-packrafts">🛶 Mis packrafts</h3><div class="aj-row aj-boats" id="aj-boats">Cargando…</div>
+      <small>Solo se guarda en este navegador. <a href="/material/#packrafts">Ver los modelos</a> · ¿Falta el tuyo? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · falta mi packraft')}">Avísanos</a>.</small>
     </section>
   </form>
 
@@ -60,6 +62,19 @@ function render() {
   </section>`;
   bind();
   renderPush();
+  renderBoats(s.boats || []);
+}
+
+// «Mis packrafts»: casillas con los modelos de /data/material.json (pestaña «Packrafts» de la hoja).
+async function renderBoats(mine) {
+  const box = $('#aj-boats');
+  if (!box) return;
+  try {
+    const { boats = [] } = await (await fetch('/data/material.json')).json();
+    box.innerHTML = boats.length
+      ? boats.map((b) => `<label class="aj-opt"><input type="checkbox" name="boat" value="${esc(b.id)}"${mine.includes(b.id) ? ' checked' : ''}> ${esc(b.name)}</label>`).join('')
+      : 'Todavía no hay modelos en la lista.';
+  } catch { box.textContent = 'No se pudo cargar la lista de packrafts.'; }
 }
 
 function read(f) {
@@ -79,6 +94,7 @@ function read(f) {
     units: { dist: fd.get('dist') || 'km', temp: fd.get('temp') || 'c', flow: fd.get('flow') || 'm3' },
     theme: fd.get('theme') || 'light',
     alias: (fd.get('alias') || '').toString().trim(),
+    boats: f.querySelector('[name=boat]') ? fd.getAll('boat') : (s.boats || []),
   };
 }
 

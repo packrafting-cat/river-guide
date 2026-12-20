@@ -5,7 +5,7 @@ import { flowArrows } from './flow-arrows.js';
 import { drawTrack } from './track-draw.js';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
-import { getSettings, toTemp, fmtDist } from './settings.js?v=2';
+import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';

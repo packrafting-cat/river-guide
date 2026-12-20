@@ -147,7 +147,7 @@ function sitemap(sections, site, lastmod) {
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
   const all = newest(verified);
   const pages = [
-    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/expediciones/', '/borradores/', '/fuentes/'].map((p) => ({ p, t: all })),
+    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/expediciones/', '/borradores/', '/fuentes/', '/material/'].map((p) => ({ p, t: all })),
   ];
   const byRiver = new Map();
   for (const s of verified) {

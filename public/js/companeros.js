@@ -49,6 +49,8 @@ async function main() {
         <div><h2>${esc(cur.name)}</h2>
           <dl class="stats cp-stats"><div><dt>Descensos</dt><dd>${days.length}</dd></div><div><dt>Días en el río</dt><dd>${new Set(days.map((e) => e.d)).size}</dd></div><div><dt>Ríos</dt><dd>${rivers.length}</dd></div><div><dt>Km juntos</dt><dd>${fmtKm(km)}</dd></div><div><dt>Países</dt><dd>${countries.length}</dd></div></dl>
           ${days.length ? `<p class="muted">De ${fmtDate(days.at(-1).d)} a ${fmtDate(days[0].d)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
+          ${cur.expert?.length ? `<p>🧭 <b>Experto local</b> en ${cur.expert.map((r) => `<a href="/?${new URLSearchParams({ q: r })}">${esc(r)}</a>`).join(', ')}</p>` : ''}
+          ${cur.boats?.length ? `<p>🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
           <p><a class="btn" href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice</a> <a class="btn" href="/rios/?con=${encodeURIComponent(cur.id)}">Sus ríos</a></p>
         </div>
       </section>
