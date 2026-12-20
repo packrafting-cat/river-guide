@@ -355,17 +355,6 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "1 compañero",
-   "pages": 71,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/abiskojakka/abisko-canyon/"
-  },
-  {
    "t": "2 compañeros",
    "pages": 62,
    "langs": [
@@ -375,6 +364,17 @@
     "it"
    ],
    "example": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/"
+  },
+  {
+   "t": "1 compañero",
+   "pages": 60,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "Vídeos (2)",
@@ -419,6 +419,17 @@
     "it"
    ],
    "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
+  },
+  {
+   "t": "4 compañeros",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
   },
   {
    "t": "Ebro › Segre › Cinca › Esera",
@@ -509,17 +520,6 @@
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
   },
   {
-   "t": "6 compañeros",
-   "pages": 19,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
-  },
-  {
    "t": "Ver más fotos (7)",
    "pages": 18,
    "langs": [
@@ -529,6 +529,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "6 compañeros",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
   },
   {
    "t": "Ebro › Segre",
@@ -597,6 +608,17 @@
    "example": "/cuencas/loira/"
   },
   {
+   "t": "7 compañeros",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
    "t": "Ver más fotos (1)",
    "pages": 14,
    "langs": [
@@ -608,17 +630,6 @@
    "example": "/rios/allier/p19-dallet-joze/"
   },
   {
-   "t": "4 compañeros",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
-  },
-  {
    "t": "Packraft Río Noguera Pallaresa día 1",
    "pages": 14,
    "langs": [
@@ -628,17 +639,6 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
-  },
-  {
-   "t": "7 compañeros",
-   "pages": 13,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Ver más fotos (23)",
@@ -1125,7 +1125,7 @@
    "example": "/libros/"
   },
   {
-   "t": "13 compañeros",
+   "t": "16 compañeros",
    "pages": 7,
    "langs": [
     "en",
