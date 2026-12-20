@@ -597,6 +597,8 @@ async function main() {
     s.split = gpsSplit(s);
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
+  // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
+  if (rows) applyExperts(sections);
   const gradStats = await writeGradientStats(sections, OUT);
   await writeWikilocList(sections);
   await writeTracksLayer(tracks);
@@ -747,6 +749,45 @@ function companionRow(get, s, row) {
     if (others > 0) s.companionsOthers = others;
   }
 }
+// ------------------------------------------------ expertos locales del río
+/**
+ * Columnas de «Compañeros»: «Experto en» (ríos separados por comas, como en la columna Río de «Rutas»),
+ * «Por qué es referencia», «Cómo contactar» y «Permiso experto». Solo sale en la web quien tiene
+ * Publicar = s y Permiso experto = s. Del contacto solo se publica una web o un @usuario de Instagram;
+ * si no hay (o es un correo o un teléfono), el contacto va a través de Packrafting.cat.
+ */
+const YES = /^(s|si|sí|y|yes|1|x|true)$/i;
+const riverKey = (t) => clean(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function expertContact(v) {
+  const t = clean(v || '');
+  const u = t.match(/https?:\/\/[^\s|,]+/i)?.[0];
+  if (u) {
+    let host = 'Web'; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch {}
+    return { url: u, label: /instagram\.com/i.test(u) ? 'Instagram' : host };
+  }
+  const ig = t.match(/^@([\w.]{2,30})$/);
+  if (ig) return { url: `https://www.instagram.com/${ig[1]}/`, label: `@${ig[1]}` };
+  return null;
+}
+function applyExperts(sections) {
+  const byRiver = new Map();
+  for (const r of COMP_ROWS) {
+    if (!r.Nombre || !YES.test(r.Publicar || '') || !YES.test(r['Permiso experto'] || '')) continue;
+    const rivers = String(r['Experto en'] || '').split(/\s*[,;]\s*/).map(riverKey).filter(Boolean);
+    const c = COMP.find(r.Nombre);
+    const e = { id: c?.id || slugify(r.Nombre), name: r.Nombre, avatar: c?.avatar || null, why: r['Por qué es referencia'] || null, contact: expertContact(r['Cómo contactar']) };
+    for (const k of rivers) { if (!byRiver.has(k)) byRiver.set(k, []); byRiver.get(k).push(e); }
+  }
+  let n = 0;
+  for (const s of sections) {
+    // «Fontaulière + Ardèche», «Nive/Irrobi»: vale cualquiera de los ríos del nombre.
+    const keys = [riverKey(s.river), ...String(s.river || '').split(/\s*[+/]\s*/).map(riverKey)];
+    const found = [...new Map(keys.flatMap((k) => byRiver.get(k) || []).map((e) => [e.id, e])).values()];
+    if (found.length) { s.experts = found; n++; } else delete s.experts;
+  }
+  console.log(`Expertos locales: ${[...new Set([...byRiver.values()].flat().map((e) => e.id))].length} con permiso, en ${n} tramos.`);
+}
+
 async function writeCompanions(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const rows = [...ROWCOMP.values()];
@@ -761,7 +802,8 @@ async function writeCompanions(sections) {
     };
   };
   // Público: solo quien ha aceptado.
-  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, ...stats(c.id) }))
+  const expertIn = (c) => { const r = COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id); return r && YES.test(r['Permiso experto'] || '') ? String(r['Experto en'] || '').split(/\s*[,;]\s*/).filter(Boolean) : undefined; };
+  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, expert: expertIn(c), ...stats(c.id) }))
     .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
   // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).

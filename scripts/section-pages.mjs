@@ -449,6 +449,7 @@ function riverPage(name, list, t, site, days = []) {
       ${verified ? '' : '<p class="warn">Río con tramos pendientes de revisar por Packrafting.cat: datos orientativos.</p>'}
       <nav class="tr-jump" aria-label="En esta página">${nav.map(([hh, l]) => `<a href="${hh}">${l}</a>`).join('')}</nav>
       <dl class="facts tr-facts rio-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${(() => { const ex = [...new Map(list.flatMap((x) => x.experts || []).map((e) => [e.id, e])).values()]; return ex.length ? extraHtml({ experts: ex, river: name }, { open: true }) : ''; })()}
 
       <section id="tramos" class="tr-block"><h2>Tramos <small>${list.length}</small></h2>
         <ol class="sections tr-river-list">${items}</ol>

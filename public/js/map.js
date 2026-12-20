@@ -4,7 +4,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml } from './tramo-info.js?v=7';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml } from './tramo-info.js?v=8';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=6';
 import { getSettings, fmtDist } from './settings.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';

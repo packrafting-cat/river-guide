@@ -156,22 +156,37 @@ function placeLink(text, near) {
  * @param {{open?: boolean}} [o]
  */
 export function extraHtml(s, o = {}) {
-  const e = s.extra;
-  if (!e) return '';
+  const e = s.extra || {};
+  if (!s.extra && !s.experts?.length) return '';
   const near = [s.area, s.region].filter(Boolean).join(' ');
   const c = e.contact;
   const rows = [
+    ...(s.experts || []).map((x) => ['🧭', 'Experto local', expertHtml(x, s)]),
     c && ['🤝', 'Club, guías o contacto local', c.url ? `<a href="${esc(c.url)}"${/^mailto:/.test(c.url) ? '' : ' target="_blank" rel="noopener"'}>${esc(c.name)}${/^mailto:/.test(c.url) ? '' : ' ↗'}</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${c.name} ${near}`)}" target="_blank" rel="noopener" title="Buscar en la web">${esc(c.name)} ↗</a>`],
     e.stay && ['🏕️', 'Dónde dormir', placeLink(e.stay, near)],
     e.eat && ['🍽️', 'Dónde comer', placeLink(e.eat, near)],
     e.park && ['🚐', 'Furgo / autocaravana', /park4night\.com/i.test(e.park) ? `<a href="${esc(e.park.match(URL_RE)[0])}" target="_blank" rel="noopener">Ver en Park4Night ↗</a>` : placeLink(e.park, near)],
-    e.do && ['🧭', 'Qué más hacer', esc(e.do)],
+    e.do && ['🗺️', 'Qué más hacer', esc(e.do)],
   ].filter(Boolean);
   if (!rows.length) return '';
   const blog = s.links?.blog;
   return `<details class="tr-extra"${o.open ? ' open' : ''}>
-    <summary>📍 Información práctica <small>${rows.map((r) => r[0]).join(' ')}</small></summary>
+    <summary>📍 Información práctica <small>${[...new Set(rows.map((r) => r[0]))].join(' ')}</small></summary>
     <dl>${rows.map(([i, k, v]) => `<div><dt><span aria-hidden="true">${i}</span> ${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <p class="note">Recomendaciones de Packrafting.cat.${blog ? ` Más detalles en <a href="${esc(blog)}" target="_blank" rel="noopener">el artículo del blog</a>.` : ''}</p>
   </details>`;
+}
+
+// Experto local del río: packrafter o kayakista de referencia que ha dado permiso para salir aquí.
+const avatarSrc = (u, px) => (/googleusercontent\.com/.test(u) ? `${u.replace(/=[^/=]*$/, '')}=w${px}-h${px}-p` : u);
+function expertHtml(x, s) {
+  const pic = x.avatar
+    ? `<img class="ex-av" src="${esc(avatarSrc(x.avatar, 96))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`
+    : `<span class="ex-av ex-ini">${esc(x.name.charAt(0))}</span>`;
+  const subject = `The River Guide · contacto con ${x.name} (experto local, ${s.river})`;
+  const via = `mailto:info@packrafting.cat?subject=${encodeURIComponent(subject)}`;
+  const contact = x.contact
+    ? `<a href="${esc(x.contact.url)}" target="_blank" rel="noopener">${esc(x.contact.label)} ↗</a>`
+    : `<a href="${esc(via)}" title="Te ponemos en contacto">Contactar a través de Packrafting.cat</a>`;
+  return `<span class="expert">${pic}<span><a href="/companeros/?c=${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a>${x.why ? `<small>${esc(x.why)}</small>` : ''}<small>${contact}</small></span></span>`;
 }
