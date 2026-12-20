@@ -124,7 +124,7 @@
    "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
-   "t": "El track es el grabado durante el descenso: si incluye aproximación o vuelta a pie, también se dibuja.",
+   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
    "pages": 112,
    "langs": [
     "en",
