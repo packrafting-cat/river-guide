@@ -496,20 +496,30 @@ function colabsPage(list, t, site) {
 }
 
 /** /libros/ (33): bibliografía con los tramos donde se cita cada libro (pestaña «Libros»). */
-function booksPage(list, t, site) {
-  const total = list.reduce((a, b) => a + b.tramos.length, 0);
+function booksPage(all, t, site) {
+  const total = all.reduce((a, b) => a + b.tramos.length, 0);
+  // Primero los libros citados en tramos de la guía (más citas antes); después el resto por título.
+  const list = [...all].sort((a, b) => (b.tramos.length > 0) - (a.tramos.length > 0) || b.tramos.length - a.tramos.length || a.title.localeCompare(b.title, 'es'));
+  const cited = list.filter((b) => b.tramos.length);
+  const idxLinks = (arr) => arr.map((b) => `<a class="src-chip" href="#${esc(b.id)}">${esc(b.title)}${b.zone ? ` · ${esc(b.zone)}` : ''}</a>`).join('');
   return meta(t.head, {
     title: 'Libros y bibliografía · The River Guide by Packrafting.cat',
     desc: `Guías y libros de ríos que usamos en The River Guide, con los ${total} tramos donde se citan.`,
     url: `${site}/libros/`,
   }) + heroX('Libros y bibliografía', 'Las guías en papel que usamos para preparar los descensos y en qué tramos de la guía aparece cada una.') + `
   <main class="wrap idx">
+    <style>.book-index .src-chip{text-decoration:none}.book-index .src-chip:hover{color:#1d6fa5}.book-index-h{font-weight:700;margin:10px 0 6px}</style>
+    <nav class="sect book-index" aria-label="Índice de libros">
+      <p class="muted">${list.length} libros y guías${cited.length ? `, ${cited.length} citados en tramos de la guía` : ''}.</p>
+      ${cited.length ? `<p class="book-index-h">📍 Citados en la guía</p><p class="src-chips">${idxLinks(cited)}</p><p class="book-index-h">📚 Otras guías de referencia</p>` : ''}
+      <p class="src-chips">${idxLinks(list.filter((b) => !b.tramos.length))}</p>
+    </nav>
     ${list.map((b) => `<section class="sect book" id="${esc(b.id)}">
       <div class="book-head">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="book-cover book-ph">📚</span>'}
         <div><h2>${esc(b.title)}</h2>
           <p class="muted">${[b.author, b.publisher, b.year, b.lang, b.isbn && `ISBN ${b.isbn}`].filter(Boolean).map(esc).join(' · ')}</p>
           ${b.description ? `<p>${esc(b.description)}</p>` : ''}
-          <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
+          <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', b.tramos.length && `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
         </div></div>
       ${b.tramos.length ? `<details${b.tramos.length <= 12 ? ' open' : ''}><summary>Tramos de la guía que aparecen en el libro</summary><ul class="book-list">${b.tramos.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
     </section>`).join('')}
