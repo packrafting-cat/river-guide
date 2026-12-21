@@ -30,7 +30,14 @@
       "id": "kayak-en-galicia",
       "title": "Kayak en Galicia",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Andrés Sio González",
+      "publisher": "Le Canotier",
+      "year": "1996",
+      "lang": "Castellano y francés",
+      "cover": "/img/libros/kayak-en-galicia.jpg",
+      "url": "https://www.canotier.com/fr/kayak-en-galicia",
+      "ours": true
     }
   ],
   "grade": "III-IV",

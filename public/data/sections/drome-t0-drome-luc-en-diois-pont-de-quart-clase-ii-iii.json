@@ -24,7 +24,11 @@
   "books": [
     {
       "id": "rivieres-nature",
-      "title": "Rivières nature en France"
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     }
   ],
   "grade": "II-III",

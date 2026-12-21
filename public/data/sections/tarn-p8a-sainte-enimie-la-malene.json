@@ -26,7 +26,12 @@
       "id": "kayak-cevennes",
       "title": "Kayak Cévennes",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Henri Denis",
+      "year": "2007",
+      "lang": "Francés",
+      "cover": "/img/libros/kayak-cevennes.jpg",
+      "url": "https://www.canotier.com/fr/kayak-cevennes"
     }
   ],
   "author": {

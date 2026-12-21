@@ -30,7 +30,11 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France",
-      "note": "e · Gorges de l’Allier (pp. 48–52)"
+      "note": "e · Gorges de l’Allier (pp. 48–52)",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     }
   ],
   "author": {

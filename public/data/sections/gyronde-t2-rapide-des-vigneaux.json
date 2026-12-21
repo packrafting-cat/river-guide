@@ -30,13 +30,25 @@
       "id": "alpes-dauphine-caskaboulons",
       "title": "Alpes-Dauphiné, guide Caskaboulons",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
+      "year": "1999",
+      "lang": "Francés",
+      "cover": "/img/libros/alpes-dauphine-caskaboulons.jpg",
+      "url": "https://www.canotier.com/fr/alpes-dauphine-guide-caskaboulons"
     },
     {
       "id": "white-water-south-alps",
       "title": "White Water South Alps",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Peter Knowles e Ian Beecroft",
+      "publisher": "Rivers Publishing",
+      "year": "2011",
+      "lang": "Inglés",
+      "isbn": "9780955061448",
+      "cover": "/img/libros/white-water-south-alps.jpg",
+      "url": "https://www.cotswoldoutdoor.ie/p/rivers-publishing-white-water-south-alps-S3314058.html"
     }
   ],
   "author": {

@@ -29,13 +29,24 @@
   "books": [
     {
       "id": "rivieres-nature",
-      "title": "Rivières nature en France"
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     },
     {
       "id": "white-water-south-alps",
       "title": "White Water South Alps",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Peter Knowles e Ian Beecroft",
+      "publisher": "Rivers Publishing",
+      "year": "2011",
+      "lang": "Inglés",
+      "isbn": "9780955061448",
+      "cover": "/img/libros/white-water-south-alps.jpg",
+      "url": "https://www.cotswoldoutdoor.ie/p/rivers-publishing-white-water-south-alps-S3314058.html"
     }
   ],
   "author": {

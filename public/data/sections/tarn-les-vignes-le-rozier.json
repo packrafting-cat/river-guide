@@ -27,13 +27,22 @@
   "books": [
     {
       "id": "rivieres-nature",
-      "title": "Rivières nature en France"
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     },
     {
       "id": "kayak-cevennes",
       "title": "Kayak Cévennes",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Henri Denis",
+      "year": "2007",
+      "lang": "Francés",
+      "cover": "/img/libros/kayak-cevennes.jpg",
+      "url": "https://www.canotier.com/fr/kayak-cevennes"
     }
   ],
   "author": {

@@ -27,7 +27,11 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France",
-      "note": "e · Haut Allier (pp. 41–46)"
+      "note": "e · Haut Allier (pp. 41–46)",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     }
   ],
   "author": {

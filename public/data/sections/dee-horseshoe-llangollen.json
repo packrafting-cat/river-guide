@@ -34,7 +34,14 @@
       "id": "welsh-rivers",
       "title": "The Welsh Rivers",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Chris Sladden",
+      "publisher": "Chris Sladden Books",
+      "year": "2012",
+      "lang": "Inglés",
+      "isbn": "9780951614730",
+      "cover": "/img/libros/welsh-rivers.jpg",
+      "url": "https://www.nhbs.com/en/the-welsh-rivers-book"
     }
   ],
   "author": {

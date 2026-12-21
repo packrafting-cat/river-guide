@@ -26,7 +26,13 @@
       "id": "grand-canyon-rivermaps-8",
       "title": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Tom Martin y Duwain Whitis",
+      "publisher": "RiverMaps",
+      "year": "2021",
+      "lang": "Inglés",
+      "cover": "https://dx0dyd9jru7i3.cloudfront.net/66204_05_na_na_cover_051821_1000x1000.jpg",
+      "url": "https://www.nrs.com/colorado-river-in-grand-canyon-8th-ed/pcbi"
     }
   ],
   "author": {

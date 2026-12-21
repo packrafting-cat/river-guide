@@ -26,7 +26,15 @@
       "id": "mayan-whitewater-chiapas-belize",
       "title": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Greg Schwendinger y James «Rocky» Contos",
+      "publisher": "Mayan White Water",
+      "year": "2015",
+      "lang": "Inglés",
+      "isbn": "9781450723251",
+      "cover": "/img/libros/mayan-whitewater-chiapas-belize.jpg",
+      "url": "https://www.amazon.es/dp/145072325X",
+      "ours": true
     }
   ],
   "grade": "III",

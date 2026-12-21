@@ -1,6 +1,6 @@
 {
  "pages": 1579,
- "missing": 1085,
+ "missing": 1113,
  "list": [
   {
    "t": "Material",
@@ -399,17 +399,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Bibliografía",
-   "pages": 304,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Bibliografía:",
    "pages": 304,
    "langs": [
@@ -652,6 +641,17 @@
    "example": "/rios/aar/"
   },
   {
+   "t": "Inglés",
+   "pages": 196,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Puente",
    "pages": 191,
    "langs": [
@@ -661,6 +661,17 @@
     "it"
    ],
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "ISBN",
+   "pages": 188,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "Rutas de packraft y kayak en España",
@@ -727,6 +738,17 @@
     "it"
    ],
    "example": "/paises/albania/berat/"
+  },
+  {
+   "t": "Rivers Publishing",
+   "pages": 154,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "My Maps",
@@ -894,6 +916,17 @@
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
+   "t": "Francés",
+   "pages": 105,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro",
    "pages": 94,
    "langs": [
@@ -916,7 +949,7 @@
    "example": "/libros/"
   },
   {
-   "t": "📚 Rivières nature en France",
+   "t": "Laurent Nicolet",
    "pages": 92,
    "langs": [
     "en",
@@ -960,7 +993,18 @@
    "example": "/libros/"
   },
   {
-   "t": "📚 White Water Pyrenees",
+   "t": "Versión en inglés de «Pyrénées Rivières Sauvages»: unos 1.000 km de ríos clásicos de aguas bravas a ambos lados del Pirineo. 208 páginas.",
+   "pages": 86,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Patrick Santal (Association Rivières Sauvages)",
    "pages": 85,
    "langs": [
     "en",
@@ -1048,6 +1092,17 @@
    "example": "/libros/"
   },
   {
+   "t": "65 recorridos clásicos de kayak y rafting en Francia, Italia y Suiza (Sesia, Aosta, Ródano alto, Isère, Séveraisse, Briançon, Guillestre, Ubaye, Verdon), con más de 450 km de descripciones y consejos de viaje. 3.ª edición, a color. 224 páginas.",
+   "pages": 65,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Con crónica en el blog",
    "pages": 65,
    "langs": [
@@ -1059,7 +1114,7 @@
    "example": "/paises/albania/berat/"
   },
   {
-   "t": "📚 White Water South Alps",
+   "t": "Peter Knowles e Ian Beecroft",
    "pages": 64,
    "langs": [
     "en",
@@ -1400,6 +1455,17 @@
    "example": "/libros/"
   },
   {
+   "t": "La primera guía de aguas bravas de Galicia: 23 ríos gallegos y 5 del norte de Portugal, con tramos de clase IV–V+ y recorridos más fáciles. Accesos, dificultad, mapas, perfiles de pendiente y fotos. 144 páginas.",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Rutas de packraft y kayak en Huesca",
    "pages": 27,
    "langs": [
@@ -1433,7 +1499,29 @@
    "example": "/paises/albania/vjosa/"
   },
   {
-   "t": "📚 Kayak en Galicia",
+   "t": "Andrés Sio González",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Le Canotier",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Castellano y francés",
    "pages": 26,
    "langs": [
     "en",
@@ -1752,6 +1840,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Guía de espiral en papel impermeable: 297 millas del Colorado en 51 mapas topográficos a color con rápidos, campamentos, geología e historia. 119 páginas. NRS ya vende la 9.ª edición.",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Rutas de packraft y kayak en Alpes Italianos",
    "pages": 18,
    "langs": [
@@ -1818,6 +1917,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Henri Denis",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Galicia-Costa (ES014): Augas de Galicia",
    "pages": 17,
    "langs": [
@@ -1840,7 +1950,18 @@
    "example": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/"
   },
   {
-   "t": "📚 RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+   "t": "Tom Martin y Duwain Whitis",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "RiverMaps",
    "pages": 17,
    "langs": [
     "en",
@@ -1950,6 +2071,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Guía de ríos salvajes de Grecia y Turquía (volumen 2 de la serie de guías de canoa de Franz Bettinger). Completar editorial, año e ISBN.",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "4 tramos aquí",
    "pages": 15,
    "langs": [
@@ -2016,7 +2148,29 @@
    "example": "/libros/"
   },
   {
-   "t": "📚 GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
+   "t": "97 recorridos de nivel experto (clase IV, V y más) alrededor de Grenoble, Briançon y La Grave, de los clásicos a los menos conocidos, con alternativas de clase II–III e información práctica. 280 páginas.",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Franz Bettinger",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
+   "t": "Alemán e inglés",
    "pages": 14,
    "langs": [
     "en",
@@ -2104,6 +2258,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Topo de las gargantas y valles de las Cévennes: unos 44 ríos de clase 3 a 6 y más de 60 recorridos, con acceso, longitud, duración, peligros, puntos GPS, alojamiento y rescate. 288 páginas.",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "7 tramos aquí",
    "pages": 13,
    "langs": [
@@ -2137,7 +2302,7 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "📚 Alpes-Dauphiné, guide Caskaboulons",
+   "t": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
    "pages": 13,
    "langs": [
     "en",
@@ -2203,6 +2368,17 @@
    "example": "/libros/"
   },
   {
+   "t": "La guía de la Scottish Canoe Association a los ríos de aguas bravas de Escocia (1.ª edición, 2001). Hay 2.ª edición (2004, ISBN 9780954706111) y 3.ª edición revisada y en color (2018, ISBN 9781906095604, 400 páginas, 318 recorridos). Los beneficios van al fondo de acceso a los ríos de la SCA.",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Ver más fotos (14)",
    "pages": 12,
    "langs": [
@@ -2225,17 +2401,6 @@
    "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
-   "t": "📚 Kayak Cévennes",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
    "t": "Ver más fotos (10)",
    "pages": 12,
    "langs": [
@@ -2256,6 +2421,17 @@
     "it"
    ],
    "example": "/rios/cares/t1-alto-cares/"
+  },
+  {
+   "t": "Pesda Press",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Rutas de packraft y kayak en Escocia",
@@ -2401,7 +2577,7 @@
    "example": "/rios/cinca/osso-de-cinca-a-fraga/"
   },
   {
-   "t": "📚 Scottish White Water: The SCA Guidebook",
+   "t": "Scottish Canoe Association",
    "pages": 11,
    "langs": [
     "en",
@@ -2457,6 +2633,17 @@
   },
   {
    "t": "Soča from Source to Sea – Paddling Guidebook",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Todo el Soča desde su fuente en los Alpes Julianos hasta el Adriático, para kayak, canoa, packraft, SUP y rafting, con ecología del río, normas y un mapa desplegable del Katarakt. 216 páginas.",
    "pages": 10,
    "langs": [
     "en",
@@ -2698,7 +2885,29 @@
    "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
   },
   {
-   "t": "📚 Soča from Source to Sea – Paddling Guidebook",
+   "t": "Rok Rozman",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
+  },
+  {
+   "t": "Leeway Collective / Balkan River Defence",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
+  },
+  {
+   "t": "Inglés, italiano y esloveno",
    "pages": 9,
    "langs": [
     "en",
@@ -2819,6 +3028,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Guía de ríos y barrancos de Chiapas y Belice: un centenar de recorridos, de las cascadas de Agua Azul (clase V) al Usumacinta entre ruinas mayas. 2.ª edición a color, 272 páginas. Vol. 1 de la colección Central America River Guidebooks (web: mayanwhitewater.com).",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Rowild packraft Playlist Marruecos 2024",
    "pages": 8,
    "langs": [
@@ -2852,7 +3072,18 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
-   "t": "📚 Al sur del Pirineo",
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
+   "t": "Castellano",
    "pages": 8,
    "langs": [
     "en",
@@ -3039,7 +3270,18 @@
    "example": "/paises/bosnia-y-herzegovina/bihac/"
   },
   {
-   "t": "📚 Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+   "t": "Greg Schwendinger y James «Rocky» Contos",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Mayan White Water",
    "pages": 7,
    "langs": [
     "en",
@@ -3059,248 +3301,6 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Chiapas",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rapido",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Valencia",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
-  },
-  {
-   "t": ", bh-white-water. Solo enlazamos: el contenido es de cada fuente.",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bregava/de-do-a-stolac/"
-  },
-  {
-   "t": "Ver más fotos (4)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bukovica/lower/"
-  },
-  {
-   "t": "Ver más fotos (23)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t16-232-mile-camp-a-diamond-creek/"
-  },
-  {
-   "t": "· Station Embrun [La Clapière] (Durance)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
-  },
-  {
-   "t": "Ver más fotos (31)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/xerta-tortosa/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Cantabria",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gandara/tramo-0/"
-  },
-  {
-   "t": "Ver más fotos (21)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Ecrins",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Oulanka NP",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/kitkajoki/t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Apenins Toscano-Emilians",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Parque Nacional Durmitor",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Triglav",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/sava/kranjska-gora-dovje/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Occitanie",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/tarn/p1-les-sources-du-tarn/"
-  },
-  {
-   "t": "Only happy whent it rains - Garbage",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
-  },
-  {
-   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Hälsingland",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
-  },
-  {
-   "t": "Canción del tramo: Only happy whent it rains - Garbage",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
-  },
-  {
-   "t": "Manawatū-Whanganui, Nueva Zelanda · 92,4 km",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/borradores/"
-  },
-  {
-   "t": "Daniel Velilla",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/daniel-velilla/"
   }
  ]
 }

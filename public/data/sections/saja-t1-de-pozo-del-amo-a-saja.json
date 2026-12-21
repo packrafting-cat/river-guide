@@ -25,7 +25,12 @@
     {
       "id": "al-sur-del-pirineo",
       "title": "Al sur del Pirineo",
-      "note": "recorrido 63, p. 151"
+      "note": "recorrido 63, p. 151",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
     }
   ],
   "grade": "IV",

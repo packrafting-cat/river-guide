@@ -26,13 +26,26 @@
       "id": "deutschland-sudost",
       "title": "Deutschland Südost (mapa de canoa)",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Jübermann",
+      "publisher": "Jübermann",
+      "year": "2002",
+      "lang": "Alemán",
+      "cover": "/img/libros/deutschland-sudost.jpg",
+      "url": "https://www.canotier.com/fr/deutschland-sudost"
     },
     {
       "id": "white-water-north-alps",
       "title": "White Water North Alps",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Peter Knowles y Pete Bandtock",
+      "publisher": "Rivers Publishing",
+      "year": "2004",
+      "lang": "Inglés",
+      "isbn": "9780951941393",
+      "cover": "/img/libros/white-water-north-alps.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-north-alps"
     }
   ],
   "author": {

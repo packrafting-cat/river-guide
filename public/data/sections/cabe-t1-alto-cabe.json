@@ -29,13 +29,25 @@
     {
       "id": "al-sur-del-pirineo",
       "title": "Al sur del Pirineo",
-      "note": "recorrido 10, p. 77"
+      "note": "recorrido 10, p. 77",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
     },
     {
       "id": "kayak-en-galicia",
       "title": "Kayak en Galicia",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Andrés Sio González",
+      "publisher": "Le Canotier",
+      "year": "1996",
+      "lang": "Castellano y francés",
+      "cover": "/img/libros/kayak-en-galicia.jpg",
+      "url": "https://www.canotier.com/fr/kayak-en-galicia",
+      "ours": true
     }
   ],
   "author": {

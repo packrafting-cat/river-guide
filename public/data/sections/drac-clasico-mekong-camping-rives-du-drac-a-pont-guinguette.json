@@ -29,13 +29,22 @@
   "books": [
     {
       "id": "rivieres-nature",
-      "title": "Rivières nature en France"
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
     },
     {
       "id": "alpes-dauphine-caskaboulons",
       "title": "Alpes-Dauphiné, guide Caskaboulons",
       "river": true,
-      "note": "trata este río"
+      "note": "trata este río",
+      "author": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
+      "year": "1999",
+      "lang": "Francés",
+      "cover": "/img/libros/alpes-dauphine-caskaboulons.jpg",
+      "url": "https://www.canotier.com/fr/alpes-dauphine-guide-caskaboulons"
     }
   ],
   "author": {
