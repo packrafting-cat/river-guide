@@ -217,13 +217,6 @@
         "note": null
       },
       {
-        "id": "durance-clasico-tramo-final-gil-a-embrun",
-        "r": "Durance",
-        "s": "Clásico tramo final Gil a Embrun",
-        "page": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
-        "note": null
-      },
-      {
         "id": "durance-slalom-l-argentiere-la-bessee",
         "r": "Durance",
         "s": "Slalom L'Argentière la Bessée",
@@ -1952,14 +1945,6 @@
         "r": "Durance",
         "s": "Clásico Confluencia Gil a Embrun",
         "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "durance-clasico-tramo-final-gil-a-embrun",
-        "r": "Durance",
-        "s": "Clásico tramo final Gil a Embrun",
-        "page": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
         "note": null,
         "byRiver": true
       },

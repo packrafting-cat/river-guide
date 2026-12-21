@@ -912,34 +912,6 @@
     ]
   },
   {
-    "id": "durance-clasico-tramo-final-gil-a-embrun",
-    "river": "Durance",
-    "section": "Clásico tramo final Gil a Embrun",
-    "grade": "III-IV",
-    "url": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
-    "stations": [
-      "hubeau:X031001001"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 22,
-        "gmin": 70,
-        "gmax": 210,
-        "max": 300
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 10,
-        "gmin": 30,
-        "gmax": 85,
-        "max": 120
-      }
-    ]
-  },
-  {
     "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
     "river": "Durance",
     "section": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",

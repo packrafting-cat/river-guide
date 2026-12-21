@@ -154,8 +154,13 @@
   "companions": [
     "edu-porras",
     "josep-vilella",
-    "sam"
+    "sam",
+    "luis-mora",
+    "jules-galende",
+    "alex-carmona",
+    "javi"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "rapid",

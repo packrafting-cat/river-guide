@@ -586,7 +586,6 @@
     "url": "https://www.vigicrues.gouv.fr/station/X031001001",
     "tramos": [
       "durance-clasico-confluencia-gil-a-embrun",
-      "durance-clasico-tramo-final-gil-a-embrun",
       "durance-t5-l-argentiere-la-roche-de-rame",
       "durance-t6-la-roche-de-rame-saint-crepin",
       "durance-t7-saint-crepin-saint-clement",
@@ -819,8 +818,7 @@
     "name": "Medidor Tortosa",
     "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
     "tramos": [
-      "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera",
-      "ebro-rio-ebro-todos-los-tramos"
+      "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera"
     ]
   },
   {

@@ -493,12 +493,11 @@
   "at": "2026-12-17T09:16:06.369Z"
  },
  "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
-  "key": "aee4bddae814",
+  "key": "ad2a1b265049",
   "status": "ok",
-  "km": 25.72,
+  "km": 9.03,
   "matched": true,
-  "source": "wikiloc",
-  "at": "2026-12-17T09:18:42.643Z"
+  "at": "2026-12-21T18:06:42.954Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
   "key": "aee4bddae814",
@@ -1001,14 +1000,6 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:26.062Z"
- },
- "durance-clasico-tramo-final-gil-a-embrun": {
-  "key": "7e13cfe34c9e",
-  "status": "ok",
-  "km": 23.2,
-  "matched": true,
-  "source": "wikiloc",
-  "at": "2026-12-17T09:16:29.186Z"
  },
  "durance-slalom-l-argentiere-la-bessee": {
   "key": "915823355a66",

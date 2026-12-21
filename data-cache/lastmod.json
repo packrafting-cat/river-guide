@@ -260,12 +260,12 @@
   "t": "2026-12-21T15:21:37.256Z"
  },
  "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
-  "h": "1a0b3b89e349e1b7",
-  "t": "2026-12-21T15:21:37.256Z"
+  "h": "ca79c43a666f364e",
+  "t": "2026-12-21T18:06:53.477Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
-  "h": "6d8f45d86e7738f4",
-  "t": "2026-12-21T17:48:08.793Z"
+  "h": "e39fda8babeed2d9",
+  "t": "2026-12-21T18:06:53.477Z"
  },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "h": "e77826191244251c",
@@ -552,12 +552,8 @@
   "t": "2026-12-21T17:51:10.867Z"
  },
  "durance-clasico-confluencia-gil-a-embrun": {
-  "h": "d6e4f98fdd7b8704",
-  "t": "2026-12-21T16:51:15.665Z"
- },
- "durance-clasico-tramo-final-gil-a-embrun": {
-  "h": "57d5c31c4278be1d",
-  "t": "2026-12-21T18:02:56.589Z"
+  "h": "e41f9439f674288b",
+  "t": "2026-12-21T18:06:53.477Z"
  },
  "durance-slalom-l-argentiere-la-bessee": {
   "h": "af67a384ba86aa31",
@@ -643,17 +639,13 @@
   "h": "a357ceca93ad06a0",
   "t": "2026-12-21T07:10:12.081Z"
  },
- "ebro-rio-ebro-todos-los-tramos": {
-  "h": "1d637304249525d7",
-  "t": "2026-12-21T17:51:10.867Z"
- },
  "ebro-tortosa-amposta": {
   "h": "d36379451330f685",
   "t": "2026-12-21T17:48:08.793Z"
  },
  "ebro-tortosa-illa-dels-bous-campredo": {
-  "h": "d619dec60ebfc2a5",
-  "t": "2026-12-21T16:51:15.665Z"
+  "h": "d0eab9bfc56c0c98",
+  "t": "2026-12-21T18:06:53.477Z"
  },
  "ebro-xerta-tortosa": {
   "h": "1f13711fe5f357ce",
@@ -1786,10 +1778,6 @@
  "supsa-t1-classic": {
   "h": "446519877b778df4",
   "t": "2026-12-21T07:10:12.081Z"
- },
- "tajo-rio-tajo-todos-los-tramos-alto-tajo": {
-  "h": "09d0a67cb5103699",
-  "t": "2026-12-21T17:51:10.867Z"
  },
  "tajo-tramo-de-las-gradas-alto-tajo": {
   "h": "c0e756ff815e83d1",

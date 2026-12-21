@@ -45,10 +45,10 @@
   "description": "Un rio y un entorno top, uno de los mejores cañones de España y segurament unas de las agua de mas calidad de ESpaña y Europa",
   "year": 2026,
   "date": "2026-08-18",
-  "wikilocId": "180436769",
+  "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
@@ -158,15 +158,12 @@
   ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rafting-en-la-hoces-del-cabriel",
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-cabriel-contreras-puente-de-hierro-puente-fonseca-puente-vadocanas-santa-barbara-180436769",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1H61_Xs8hq5OmiJtqsoA4g_24mmMTvKo",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cabriel-2",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Cabriel-2/parcours:3234",
     "video": "https://www.youtube.com/user/carlosizquie",
     "photos": "https://photos.app.goo.gl/HFct41CxyiucJ5S48",
-    "photos2": "https://photos.app.goo.gl/T39JYv7g8mu8RUWh8",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180436769.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180436769.kml"
+    "photos2": "https://photos.app.goo.gl/T39JYv7g8mu8RUWh8"
   },
   "companions": [
     "borja-ramos",
@@ -174,23 +171,17 @@
   ],
   "countries": null,
   "track": {
-    "km": 25.72,
+    "km": 9.03,
     "matched": true
   },
   "page": "/rios/cabriel/contreras-presa-de-miralsol-a-puente-de-vadocanas/",
   "engagement": null,
-  "profile": {
-    "km": 25.7,
-    "drop": 96,
-    "grad": 3.7,
-    "top": 17.1,
-    "src": "gpx"
-  },
+  "profile": null,
   "split": null,
   "durationEst": {
-    "min": 4.5,
-    "max": 6.5,
-    "text": "4,5–6,5 h",
-    "basis": "pendiente media de 3,7 m/km y dificultad"
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }
