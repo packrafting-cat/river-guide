@@ -13,14 +13,18 @@
 .event-card .event-actions{margin-top:auto}.event-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 .ev-tag{display:inline-block;font-size:.78rem;padding:.3rem .55rem;border-radius:6px;white-space:normal;background:#e6e9ec;color:#334155;align-self:start}
 .ev-confirmed{background:#d7eee3;color:#07563a}.ev-estimated,.ev-pending,.ev-window{background:#fff0c2;color:#684500}.ev-cancelled{background:#fce0e0;color:#8e2020}
-.event-month h3{text-transform:capitalize;margin:1.1rem 0 .4rem}.event-month ul{padding:0;list-style:none;margin:0}
+.event-month h3{margin:1.1rem 0 .4rem}.event-month ul{padding:0;list-style:none;margin:0}
 .event-row{display:grid;grid-template-columns:minmax(105px,155px) minmax(0,1fr) auto;gap:.8rem;align-items:start;padding:.8rem 0;border-bottom:1px solid var(--line,#ccd5d9)}
 .event-row time{font-weight:650;color:var(--muted);font-size:.85rem}.event-row h3{margin:0;text-transform:none;font-size:1rem}
 .event-row small{display:block;color:var(--muted);margin:.2rem 0}.event-links{display:flex;gap:.65rem;flex-wrap:wrap;font-size:.87rem}
-.event-month-head{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}.event-month-head h3{text-transform:capitalize}
+.event-month-head{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}.event-month-head h3{margin:0}
 .event-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;max-width:760px;margin:auto}
 .event-weekday{text-align:center;color:var(--muted);font-size:.85rem}
 .event-day{min-height:44px;background:var(--panel,transparent);color:inherit;border:1px solid var(--line,#ccd5d9);border-radius:7px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:.25rem}
 .event-day.has-events{background:#d7eee3;color:#07563a;font-weight:700}.event-day.selected{outline:2px solid #16898a;outline-offset:1px}.event-day small{font-size:.7rem}
 .events-hub #cal-stats{color:inherit;display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
 @media(max-width:600px){.event-row{grid-template-columns:1fr auto;gap:.3rem .7rem}.event-row time{grid-column:1/-1}.event-row h3{font-size:.95rem}.event-nav a{flex:1 1 43%;text-align:center}.event-card-body{padding:.85rem}.event-day{min-height:38px}}
+/* Pestañas Calendario / Estadísticas dentro de la vista de descensos (fondo claro, no en la cabecera oscura) */
+#descents-panel .me-tabs { margin: 0 0 14px; background: var(--bg, #f3f5f6); border-color: rgba(0,0,0,.08); }
+#descents-panel .me-tabs a { color: var(--deep, #0d3b4a); }
+#descents-panel .me-tabs a:hover { background: rgba(0,0,0,.06); }

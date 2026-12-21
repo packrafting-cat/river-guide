@@ -190,7 +190,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=1">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=2">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -205,7 +205,7 @@ function calendarPage(t, site) {
   <main class="wrap idx cal events-hub">
     <nav class="event-nav" aria-label="Vistas del calendario">
       <a href="/calendario/?vista=proximos" data-view="proximos">Próximos eventos</a>
-      <a href="/calendario/?vista=calendario" data-view="calendario">Calendario y eventos</a>
+      <a href="/calendario/?vista=calendario" data-view="calendario">Calendario mensual</a>
       <a href="/calendario/?vista=descensos" data-view="descensos">Descensos realizados</a>
       <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
     </nav>
@@ -267,7 +267,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=1');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=2');
 }
 
 function draftsPage(list, t, site) {

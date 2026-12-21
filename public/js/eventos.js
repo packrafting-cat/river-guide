@@ -14,7 +14,7 @@ const today = iso(new Date());
 const fmt = d => new Date(d+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'});
 const status = {confirmed:'Confirmado',estimated:'Fecha estimada',pending:'Pendiente de confirmar',window:'Periodo orientativo',cancelled:'Cancelado',postponed:'Aplazado',announced:'Anunciado en su día'};
 const types = {expedicion:'Expedición / tour',encuentro:'Encuentro',festival:'Festival',curso:'Curso',competicion:'Competición',descenso:'Descenso popular',cine:'Cine'};
-const monthName = m => new Date(m+'-01T12:00:00').toLocaleDateString(locale,{month:'long',year:'numeric'});
+const monthName = m => { const t = new Date(m+'-01T12:00:00').toLocaleDateString(locale,{month:'long',year:'numeric'}); return t.charAt(0).toLocaleUpperCase(locale)+t.slice(1); }; // «Diciembre de 2026» (no «Diciembre De»)
 const href = v => { try { const u = new URL(v,location.origin); return /^https?:$/.test(u.protocol) && (u.origin===location.origin || /^https?:\/\//i.test(v)) ? esc(u.href) : ''; } catch { return ''; } };
 const link = (url,label,cls='') => url && href(url) ? '<a class="'+cls+'" href="'+href(url)+'">'+esc(label)+'</a>' : '';
 const period = e => e.status==='window' ? (e.when || monthName(e.start.slice(0,7))) : fmt(e.start)+(e.end && e.end!==e.start ? ' – '+fmt(e.end)+(e.endApprox?' (fin orientativo)':''):'');
