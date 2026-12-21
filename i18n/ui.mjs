@@ -220,6 +220,8 @@ export default [
   ['próximamente', 'coming soon', 'properament', 'bientôt', 'prossimamente'],
   ['Puntos de inicio', 'Start points', "Punts d'inici", 'Points de départ', 'Punti di partenza'],
   ['Mostrar también los tramos sin verificar', 'Also show unverified sections', 'Mostra també els trams sense verificar', 'Afficher aussi les tronçons non vérifiés', 'Mostra anche i tratti non verificati'],
+  ['Agrupar tramos cercanos en un número', 'Group nearby sections into a number', 'Agrupa els trams propers en un número', 'Regrouper les tronçons proches en un nombre', 'Raggruppa i tratti vicini in un numero'],
+  ['con el mapa alejado', 'when zoomed out', 'amb el mapa allunyat', 'quand la carte est dézoomée', 'con la mappa rimpicciolita'],
   ['Agrupar los marcadores cercanos', 'Cluster nearby markers', 'Agrupa els marcadors propers', 'Regrouper les marqueurs proches', 'Raggruppa i marcatori vicini'],
   ['Copia este código:', 'Copy this code:', 'Copia aquest codi:', 'Copiez ce code :', 'Copia questo codice:'],
   ['Pega aquí tu código:', 'Paste your code here:', 'Enganxa aquí el teu codi:', 'Collez votre code ici :', 'Incolla qui il tuo codice:'],

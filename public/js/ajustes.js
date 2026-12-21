@@ -28,7 +28,7 @@ function render() {
         <label class="aj-opt">Dificultad máxima <select name="maxGrade"><option value="0"${s.maxGrade == 0 ? ' selected' : ''}>Todas</option><option value="4"${s.maxGrade == 4 ? ' selected' : ''}>Hasta grado IV (ocultar V o más)</option><option value="3"${s.maxGrade == 3 ? ' selected' : ''}>Hasta grado III</option><option value="2"${s.maxGrade == 2 ? ' selected' : ''}>Hasta grado II</option></select></label>
         ${check('onlyAT', 'Ver solo aguas tranquilas (AT)', s.onlyAT)}
         ${check('showUnverified', 'Mostrar también los tramos sin verificar', s.showUnverified)}
-        ${check('cluster', 'Agrupar los marcadores cercanos', s.cluster)}
+        ${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster, 'con el mapa alejado')}
       </div>
     </section>
 

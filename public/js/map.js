@@ -6,7 +6,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=15';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
-import { getSettings, fmtDist } from './settings.js?v=3';
+import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
@@ -86,16 +86,37 @@ const Locate = L.Control.extend({
 new Locate().addTo(map);
 map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map));
 
+// Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
+// los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ven todos los puntos.
+// La capa «Puntos de inicio» (pointsLayer) contiene una de las dos: el grupo con agrupación o el simple.
+let clusterOn = SET.cluster !== false;
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
   maxClusterRadius: 45,
-  disableClusteringAtZoom: SET.cluster ? 11 : 1,
+  disableClusteringAtZoom: 11,
   iconCreateFunction: (c) => {
     const n = c.getChildCount();
     const size = n < 10 ? 32 : n < 50 ? 38 : 46;
     return L.divIcon({ html: `<span>${n}</span>`, className: 'rg-cluster', iconSize: [size, size] });
   },
 });
+const plainPoints = L.layerGroup();
+const pointsLayer = L.layerGroup([clusterOn ? cluster : plainPoints]);
+function fillPoints(list) {
+  cluster.clearLayers();
+  plainPoints.clearLayers();
+  const ms = list.map((s) => markers.get(s.id)).filter(Boolean);
+  if (clusterOn) cluster.addLayers(ms); else ms.forEach((m) => plainPoints.addLayer(m));
+}
+/** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
+function setClustering(on) {
+  if (on === clusterOn) return;
+  clusterOn = on;
+  pointsLayer.clearLayers();
+  pointsLayer.addLayer(on ? cluster : plainPoints);
+  fillPoints(filtered());
+  setSettings({ cluster: on });
+}
 
 // Capa «Trazados»: todos los recorridos (track GPS o cauce de OpenStreetMap), coloreados por dificultad.
 // Se carga la primera vez que se activa. Se recuerda en el enlace (?capa=…) y en el navegador.
@@ -195,7 +216,7 @@ map.on('overlayadd overlayremove', async (e) => {
     saveLayers();
     return;
   }
-  const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : null;
+  const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : null;
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
   saveLayers();
@@ -204,8 +225,18 @@ map.on('overlayadd overlayremove', async (e) => {
     renderTracks(filtered());
   }
 });
-L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
+const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
+// Casilla «Agrupar…» al pie del selector de capas (fuera de las listas que Leaflet regenera).
+{
+  const sec = layersControl.getContainer().querySelector('.leaflet-control-layers-list');
+  const row = L.DomUtil.create('div', 'rg-cluster-opt', sec);
+  row.innerHTML = '<div class="leaflet-control-layers-separator"></div>'
+    + `<label title="Cuando el mapa está alejado, los tramos muy cercanos se muestran como un círculo con el número de tramos. Se recuerda en este navegador (también en Ajustes)."><input type="checkbox" class="leaflet-control-layers-selector"${clusterOn ? ' checked' : ''}> <span>Agrupar tramos cercanos en un número</span></label>`;
+  const box = row.querySelector('input');
+  L.DomEvent.disableClickPropagation(row);
+  box.addEventListener('change', () => setClustering(box.checked));
+}
 
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
@@ -257,8 +288,7 @@ function activeFilterCount() {
 let firstRender = true;
 function render({ fit = false } = {}) {
   const list = filtered();
-  cluster.clearLayers();
-  cluster.addLayers(list.map((s) => markers.get(s.id)));
+  fillPoints(list);
   renderTracks(list);
   $('#count').textContent = `${list.length} tramos`;
   const n = activeFilterCount();
@@ -688,7 +718,7 @@ function initialView() {
       firstRender = true;
     } else state.exp = '';
   }
-  if (layersOn.has('puntos')) map.addLayer(cluster);
+  if (layersOn.has('puntos')) map.addLayer(pointsLayer);
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);
