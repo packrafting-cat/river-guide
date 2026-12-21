@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/tramo.css?v=14">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -59,7 +60,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Khobi</h1>
@@ -68,10 +69,17 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2378c8"></i>III</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Khobi">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-khobistskali">Khobistskali</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-khobistskali"><h2><a href="/rios/khobistskali/">Khobistskali</a></h2><ol class="sections tr-river-list"><li><a href="/rios/khobistskali/t2-lower-2/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>T2 Lower</b><small>Mukhuri / Chkhorotsqu, Georgia · 7,2 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"khobistskali-t2-lower-2","n":"Khobistskali · T2 Lower","p":"/rios/khobistskali/t2-lower-2/","g":"II-III","c":"#2378c8","s":[42.654589,42.233425],"e":[42.636698,42.1758],"t":true,"k":7.2}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -103,7 +111,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

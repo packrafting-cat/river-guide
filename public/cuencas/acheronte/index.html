@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/tramo.css?v=14">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -59,7 +60,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczOHt15Is5ND0ObH0j5tH655eAm-K3kZ20Sr93Gh8nqwNvi3p3mDmB63wY2DgjdSV_5GydvnvEShPj2-to3sw36-lM3Le2WiTe5l-4ar33nJqBGEH7MH-EEndRxSAgjrjqQ_hL_7PZzNZoM3Rk45ihKcTg=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Acheronte</h1>
@@ -68,10 +69,17 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Acheronte">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-acheront">Acheront</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-acheront"><h2><a href="/rios/acheront/">Acheront</a></h2><ol class="sections tr-river-list"><li><a href="/rios/acheront/aqueronte-springs/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczOHt15Is5ND0ObH0j5tH655eAm-K3kZ20Sr93Gh8nqwNvi3p3mDmB63wY2DgjdSV_5GydvnvEShPj2-to3sw36-lM3Le2WiTe5l-4ar33nJqBGEH7MH-EEndRxSAgjrjqQ_hL_7PZzNZoM3Rk45ihKcTg=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>Aqueronte Springs</b><small>Epirus, Grecia · 5 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"acheront-aqueronte-springs","n":"Acheront · Aqueronte Springs","p":"/rios/acheront/aqueronte-springs/","g":"IV","c":"#e0671f","s":[39.331865,20.636919],"e":[39.32658,20.61717],"t":true,"k":5}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -103,7 +111,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

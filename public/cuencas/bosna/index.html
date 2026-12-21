@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -60,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Bosna</h1>
@@ -69,12 +70,19 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Bosna">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-fojnicka-rijeka">Fojnička rijeka</a> <small>2</small></li><li><a href="#r-biostica">Bioštica</a> <small>1</small></li><li><a href="#r-krivaja">Krivaja</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-fojnicka-rijeka"><h2><a href="/rios/fojnicka-rijeka/">Fojnička rijeka</a></h2><p class="basin-chain">Danubio › Sava › Bosna › Fojnička rijeka</p><ol class="sections tr-river-list"><li><a href="/rios/fojnicka-rijeka/buci-visoko/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>Buci - Visoko</b><small>Bosnia y Herzegovina · 3,3 km</small></span></a></li><li><a href="/rios/fojnicka-rijeka/kiseljak-buci/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II (III+)</i><span><b>Kiseljak - Buci</b><small>Bosnia y Herzegovina · 9,8 km</small></span></a></li></ol></section>
       <section class="basin-river" id="r-biostica"><h2><a href="/rios/biostica/">Bioštica</a></h2><p class="basin-chain">Danubio › Sava › Bosna › Krivaja › Bioštica</p><ol class="sections tr-river-list"><li><a href="/rios/biostica/biostica/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">II-IV</i><span><b>Žunovi – Olovo</b><small>Bosnia y Herzegovina · 13 km</small></span></a></li></ol></section>
       <section class="basin-river" id="r-krivaja"><h2><a href="/rios/krivaja/">Krivaja</a></h2><p class="basin-chain">Danubio › Sava › Bosna › Krivaja</p><ol class="sections tr-river-list"><li><a href="/rios/krivaja/krivaja/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>Olovo – desembarque del GPX BH White Water</b><small>Bosnia y Herzegovina · 37 km</small></span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"fojnicka-rijeka-buci-visoko","n":"Fojnička rijeka · Buci - Visoko","p":"/rios/fojnicka-rijeka/buci-visoko/","g":"I-II","c":"#2f9e5b","s":[43.962635,18.183824],"e":[43.984903,18.182191],"t":true,"k":3.3},{"id":"fojnicka-rijeka-kiseljak-buci","n":"Fojnička rijeka · Kiseljak - Buci","p":"/rios/fojnicka-rijeka/kiseljak-buci/","g":"I-II (III+)","c":"#2f9e5b","s":[43.950336,18.085225],"e":[43.962635,18.183824],"t":true,"k":9.8},{"id":"biostica","n":"Bioštica · Žunovi – Olovo","p":"/rios/biostica/biostica/","g":"II-IV","c":"#e0671f","s":[44.055124,18.646476],"e":[44.126022,18.575887],"t":true,"k":13},{"id":"krivaja","n":"Krivaja · Olovo – desembarque del GPX BH White Water","p":"/rios/krivaja/krivaja/","g":"III","c":"#2378c8","s":[44.126026,18.575736],"e":[44.323095,18.421816],"t":true,"k":37}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -106,7 +114,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

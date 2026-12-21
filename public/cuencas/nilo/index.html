@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/tramo.css?v=14">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -59,7 +60,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczNGqX1p5U-5WZhH0XVqGoNvs_ow40TtXtRLlUOXN_HT8sRmEzCVyPijgDrgfW5PIFMb23fLGj4g7RshLPvetg68IoRKX_8yquxRpVhLm_-dME3t1fiI=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Nilo</h1>
@@ -68,10 +69,17 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Nilo">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-nilo">Nilo</a> <small>2</small></li></ul></nav>
       <section class="basin-river" id="r-nilo"><h2><a href="/rios/nilo/">Nilo</a></h2><ol class="sections tr-river-list"><li><a href="/rios/nilo/islas-de-aswan/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczO04368J04hBAyvw2LL-QuhlRj-JSLtKUo0mhuyWfuneeG-R5soI9h5LoViOQw9_Y0YKCsiimqkicqQk-gQqeWObVPcw8AHKaz4k1vBKPbFYXj2lGO8=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I</i><span><b>Islas de Aswan</b><small>Aswan, Egipto · 9 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNGqX1p5U-5WZhH0XVqGoNvs_ow40TtXtRLlUOXN_HT8sRmEzCVyPijgDrgfW5PIFMb23fLGj4g7RshLPvetg68IoRKX_8yquxRpVhLm_-dME3t1fiI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I</i><span><b>Vuelta a la isla del templo de Philae</b><small>Aswan, Egipto · 3,5 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"nilo-vuelta-a-la-isla-del-templo-de-philae","n":"Nilo · Vuelta a la isla del templo de Philae","p":"/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/","g":"I","c":"#2f9e5b","s":[24.036608,32.882955],"e":[24.01266,32.87754],"t":true,"k":3.5},{"id":"nilo-islas-de-aswan","n":"Nilo · Islas de Aswan","p":"/rios/nilo/islas-de-aswan/","g":"I","c":"#2f9e5b","s":[24.060334,32.876184],"e":[24.061354,32.871902],"t":true,"k":9}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -103,7 +111,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>
