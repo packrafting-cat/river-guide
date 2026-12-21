@@ -1,0 +1,29 @@
+/* Directorio de compañeros: conserva la tira de avatares y añade una lista compacta. */
+.cp-tools { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 14px; margin:0 0 8px; }
+.cp-tools label { display:grid; gap:4px; font-size:13px; font-weight:600; color:var(--muted,#5b6b76); }
+.cp-tools input,.cp-tools select,.cp-cal-head select { font:inherit; color:var(--text,#1d2b33); background:var(--bg,#fff); border:1px solid var(--line,#cdd8dd); border-radius:7px; padding:7px 10px; min-height:36px; box-sizing:border-box; max-width:100%; }
+.cp-search { flex:1 1 190px; min-width:0; } .cp-search input { width:100%; }
+.cp-views { display:inline-flex; border:1px solid var(--line,#cdd8dd); border-radius:7px; overflow:hidden; min-height:36px; }
+.cp-views button,.cp-cal-head button { font:inherit; color:inherit; background:var(--bg,#fff); border:0; cursor:pointer; padding:7px 11px; }
+.cp-views button[aria-pressed=true] { color:#fff; background:#0d4f6c; font-weight:600; }
+#cp-count { color:var(--muted,#5b6b76); font-size:12px; align-self:center; }
+.cp-pick.cp-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:4px 12px; max-height:310px; overflow:auto; scroll-snap-type:none; }
+.cp-pick.cp-list a { display:flex; flex-direction:row; min-width:0; max-width:none; gap:8px; padding:5px 7px; border-bottom:1px solid var(--line,#e3ebef); text-align:left; font-size:14px; opacity:1; }
+.cp-list a small { margin-left:auto; color:var(--muted,#5b6b76); white-space:nowrap; font-size:11px; }
+.cp-list a[aria-current] { background:var(--bg,#eaf4f5); border-radius:6px; }
+.cp-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.cp-actions button { font:inherit; cursor:pointer; }
+.cp-cal-head { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
+.cp-cal-head button { border:1px solid var(--line,#cdd8dd); border-radius:6px; font-size:21px; line-height:1; min-width:36px; min-height:36px; }
+.cp-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; max-width:540px; }
+.cp-weekday { text-align:center; font-size:12px; color:var(--muted,#5b6b76); font-weight:600; }
+.cp-cal-day { min-height:37px; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:3px; font-size:13px; color:var(--muted,#5b6b76); border:1px solid var(--line,#e3ebef); }
+.cp-cal-day.has-rides { font:inherit; font-size:13px; font-weight:700; color:#064457; background:#d7eef1; border-color:#a1cbd2; cursor:pointer; }
+.cp-cal-day.has-rides[aria-pressed=true] { background:#0d4f6c; color:#fff; border-color:#0d4f6c; }
+.cp-cal-day small { font-size:10px; }
+.cp-cal-detail h3 { margin:12px 0 5px; }
+.cp-cal-detail ul { margin:5px 0; padding-left:20px; }
+.cp-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.cp-tools :focus-visible,.cp-pick a:focus-visible,.cp-cal-head :focus-visible,.cp-cal-day:focus-visible { outline:2px solid var(--accent,#19a7a0); outline-offset:2px; }
+.cp-select[hidden] { display:none !important; }
+@media (max-width:640px) { .cp-pick.cp-avatars { display:flex; } .cp-pick.cp-list { display:grid; grid-template-columns:1fr; max-height:340px; } .cp-tools { gap:8px; } .cp-sort { flex:1 1 145px; } .cp-views button { padding:7px 8px; } }

@@ -335,7 +335,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
               const crew = crewOf(s);
               if (!crew.length && !s.companionsOthers) return '';
               const av = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w48-h48-p' : c.avatar)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
-              return `<p class="tr-crew"><span class="muted">Con</span> ${crew.map((c) => `<a class="cp-chip" href="/companeros/?c=${encodeURIComponent(c.id)}">${av(c)}${esc(c.name)}</a>`).join('')}${s.companionsOthers ? ` <span class="muted">${crew.length ? 'y ' : ''}${s.companionsOthers} ${s.companionsOthers === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : ''}</p>`;
+              return `<p class="tr-crew"><span class="muted">Con</span> ${crew.map((c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${av(c)}${esc(c.name)}</a>`).join('')}${s.companionsOthers ? ` <span class="muted">${crew.length ? 'y ' : ''}${s.companionsOthers} ${s.companionsOthers === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : ''}</p>`;
             })()}`
               : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>

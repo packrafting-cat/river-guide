@@ -2,9 +2,16 @@
 // Solo salen los compañeros que han aceptado aparecer (Publicar = s en la pestaña «Compañeros»; /data/companeros.json).
 import { gradeColor } from './config.js';
 import { loadIndex, esc } from './data.js';
+import { companionPath, companionRoute, directoryResults, monthGrid, shiftMonth } from './companion-directory.js';
 
 const box = document.getElementById('cp');
 const params = new URLSearchParams(location.search);
+const route = companionRoute(location.pathname);
+const profileHref = (id) => companionPath(id, route.lang);
+const ORDERS = [['descents','Más descensos'],['surname','Apellido (A–Z)'],['name','Nombre (A–Z)'],['recent','Último descenso juntos'],['km','Más kilómetros juntos']];
+const PREF_KEY = 'rg-companeros-directory';
+function readPrefs() { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; } }
+function savePrefs(prefs) { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fmtDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 const fmtKm = (k) => (Math.round(k * 10) / 10).toLocaleString('es-ES');
@@ -29,7 +36,29 @@ async function main() {
     return;
   }
   const byId = new Map(index.map((s) => [s.id, s]));
-  let cur = people.find((c) => c.id === params.get('c')) || people[0];
+  const requested = route.id || params.get('c');
+  const cur = requested ? people.find((c) => c.id === requested) : people[0];
+  if (!cur) {
+    box.innerHTML = `<p class="muted">Este perfil no está disponible. <a href="${route.lang === 'es' ? '' : '/' + route.lang}/companeros/">Ver compañeros de ruta</a>.</p>`;
+    return;
+  }
+  // Enlaces antiguos siguen funcionando y pasan a la URL canónica, también en otros idiomas.
+  if (!route.id && params.has('c')) { location.replace(profileHref(cur.id) + location.hash); return; }
+  const prefs = readPrefs();
+  let view = prefs.view === 'list' ? 'list' : 'avatars';
+  let order = ORDERS.some(([id]) => id === prefs.order) ? prefs.order : 'descents';
+  let query = '';
+  function renderPicker() {
+    const list = directoryResults(people, query, order);
+    const picker = document.getElementById('cp-results');
+    picker.className = `cp-pick${view === 'list' ? ' cp-list' : ' cp-avatars'}`;
+    picker.innerHTML = list.map((c) => `<a href="${profileHref(c.id)}"${c.id === cur.id ? ' aria-current="page"' : ''} title="${esc(c.name)}">${avatar(c, 44)}<span>${esc(c.name)}</span>${view === 'list' ? `<small>${c.descents || 0} descensos</small>` : ''}</a>`).join('');
+    document.getElementById('cp-count').textContent = `${list.length} de ${people.length} compañeros`;
+    document.getElementById('cp-empty').hidden = !!list.length;
+    document.getElementById('cp-sel').innerHTML = `<option value="">Elegir compañero…</option>` + list.map((c) => `<option value="${esc(c.id)}"${c.id === cur.id ? ' selected' : ''}>${esc(c.name)} (${c.descents || 0})</option>`).join('');
+    document.getElementById('cp-select-label').hidden = view === 'list' || !list.length;
+    document.querySelectorAll('[data-cp-view]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.cpView === view)));
+  }
   const render = () => {
     const days = cal.filter((e) => !e.v && (e.p || []).includes(cur.id)).sort((a, b) => b.d.localeCompare(a.d));
     const secs = [...new Map(days.filter((e) => e.id && byId.has(e.id)).map((e) => [e.id, byId.get(e.id)])).values()];
@@ -42,8 +71,15 @@ async function main() {
     for (const e of days) for (const o of e.p || []) if (o !== cur.id) mates.set(o, (mates.get(o) || 0) + 1);
     const pById = new Map(people.map((c) => [c.id, c]));
     box.innerHTML = `
-      <nav class="cp-pick" aria-label="Elegir compañero">${people.map((c) => `<a href="?c=${encodeURIComponent(c.id)}" data-c="${esc(c.id)}"${c.id === cur.id ? ' aria-current="page"' : ''} title="${esc(c.name)}">${avatar(c, 44)}<span>${esc(c.name)}</span></a>`).join('')}</nav>
-      <label class="cp-select">Compañero <select id="cp-sel">${people.map((c) => `<option value="${esc(c.id)}"${c.id === cur.id ? ' selected' : ''}>${esc(c.name)} (${c.descents})</option>`).join('')}</select></label>
+      <div class="cp-tools">
+        <label class="cp-search"><span>Buscar compañero</span><input id="cp-q" type="search" placeholder="Nombre o apellido…" autocomplete="off"></label>
+        <label class="cp-sort"><span>Ordenar por</span><select id="cp-sort">${ORDERS.map(([id,label]) => `<option value="${id}"${id===order?' selected':''}>${label}</option>`).join('')}</select></label>
+        <div class="cp-views" role="group" aria-label="Vista de compañeros"><button type="button" data-cp-view="avatars" aria-pressed="${view==='avatars'}">Avatares</button><button type="button" data-cp-view="list" aria-pressed="${view==='list'}">Lista</button></div>
+        <output id="cp-count" aria-live="polite"></output>
+      </div>
+      <nav id="cp-results" class="cp-pick" aria-label="Elegir compañero"></nav>
+      <p class="muted" id="cp-empty" hidden>No se han encontrado compañeros.</p>
+      <label id="cp-select-label" class="cp-select">Compañero <select id="cp-sel"></select></label>
       <section class="sect cp-head">
         ${avatar(cur, 112, 'cp-av cp-big')}
         <div><h2>${esc(cur.name)}</h2>
@@ -51,38 +87,75 @@ async function main() {
           ${days.length ? `<p class="muted">De ${fmtDate(days.at(-1).d)} a ${fmtDate(days[0].d)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
           ${cur.expert?.length ? `<p>🧭 <b>Experto local</b> en ${cur.expert.map((r) => `<a href="/?${new URLSearchParams({ q: r })}">${esc(r)}</a>`).join(', ')}</p>` : ''}
           ${cur.boats?.length ? `<p>🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
-          <p><a class="btn" href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice</a> <a class="btn" href="/rios/?con=${encodeURIComponent(cur.id)}">Sus ríos</a></p>
+          <p class="cp-actions"><button type="button" class="btn" id="cp-share">Compartir perfil</button> <a class="btn" href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice</a> <a class="btn" href="/rios/?con=${encodeURIComponent(cur.id)}">Sus ríos</a></p><p id="cp-share-status" role="status" class="muted" hidden></p>
         </div>
       </section>
       <section class="sect"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div></section>
-      ${mates.size ? `<section class="sect"><h2>Con quién más ha remado</h2><p class="cp-mates">${[...mates].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, n]) => pById.get(id) && `<a class="cp-chip" href="?c=${encodeURIComponent(id)}" data-c="${esc(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).filter(Boolean).join('')}</p></section>` : ''}
+      ${mates.size ? `<section class="sect"><h2>Con quién más ha remado</h2><p class="cp-mates">${[...mates].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, n]) => pById.get(id) && `<a class="cp-chip" href="${profileHref(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).filter(Boolean).join('')}</p></section>` : ''}
+      <section class="sect" id="cp-calendar"><h2>Calendario de descensos</h2><div id="cp-calendar-body"></div></section>
       <section class="sect"><h2>Cronología</h2>
         ${years.map((y) => `<h3>${y}</h3><ol class="cp-tl">${days.filter((e) => e.d.startsWith(y)).map((e) => {
           const s = e.id && byId.get(e.id);
           const others = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);
           return `<li><time datetime="${e.d}">${fmtDate(e.d)}</time> <i class="gb" style="background:${e.at ? '#4fb3d9' : gradeColor(e.g1)}">${esc(e.g || '–')}</i>
             ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)} · ${esc(e.s || '')}</a>` : `${esc(e.r)} · ${esc(e.s || '')}`}${(e.kp ?? e.k) ? ` <small>${fmtKm(e.kp ?? e.k)} km</small>` : ''}
-            ${others.length ? `<span class="muted"> · con ${others.map((o) => `<a href="?c=${encodeURIComponent(o.id)}" data-c="${esc(o.id)}">${esc(o.name)}</a>`).join(', ')}</span>` : ''}
+            ${others.length ? `<span class="muted"> · con ${others.map((o) => `<a href="${profileHref(o.id)}">${esc(o.name)}</a>`).join(', ')}</span>` : ''}
             ${e.u && e.b === 1 ? ` <a class="bm pub" href="${esc(e.u)}" target="_blank" rel="noopener">blog</a>` : ''}</li>`;
         }).join('')}</ol>`).join('')}
       </section>
       <section class="sect"><h2>Ríos <small>${rivers.length}</small></h2><p>${rivers.map((r) => esc(r)).join(' · ')}</p></section>`;
-    document.title = `${cur.name} · Compañeros de ruta · The River Guide`;
-    drawMap(secs);
+    if (!route.id) document.title = `${cur.name} · Compañeros de ruta · The River Guide`;
+    renderPicker();
+    renderCalendar(days);
+    drawMap(secs).catch(() => { const el = document.getElementById('cp-map'); if (el) el.textContent = 'No se pudo cargar el mapa.'; });
   };
-  const go = (id) => {
-    cur = people.find((c) => c.id === id) || cur;
-    history.replaceState(null, '', `?c=${encodeURIComponent(cur.id)}`);
-    render();
-    window.scrollTo({ top: box.offsetTop - 80, behavior: 'smooth' });
-  };
-  box.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-c]');
-    if (!a || e.ctrlKey || e.metaKey) return;
-    e.preventDefault(); go(a.dataset.c);
+  box.addEventListener('input', (e) => { if (e.target.id === 'cp-q') { query = e.target.value; renderPicker(); } });
+  box.addEventListener('change', (e) => {
+    if (e.target.id === 'cp-sort') { order = e.target.value; savePrefs({view,order}); renderPicker(); }
+    if (e.target.id === 'cp-sel' && e.target.value) location.href = profileHref(e.target.value);
   });
-  box.addEventListener('change', (e) => { if (e.target.id === 'cp-sel') go(e.target.value); });
+  box.addEventListener('click', async (e) => {
+    const viewButton = e.target.closest('[data-cp-view]');
+    if (viewButton) { view = viewButton.dataset.cpView; savePrefs({view,order}); renderPicker(); return; }
+    if (!e.target.closest('#cp-share')) return;
+    const url = new URL(profileHref(cur.id), location.origin).href;
+    const status = document.getElementById('cp-share-status');
+    try {
+      if (navigator.share) { await navigator.share({ title: `${cur.name} · The River Guide`, url }); return; }
+      if (!navigator.clipboard) throw new Error('clipboard');
+      await navigator.clipboard.writeText(url); status.textContent = 'Enlace copiado';
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      status.innerHTML = `Enlace del perfil: <a href="${esc(url)}">${esc(url)}</a>`;
+    }
+    status.hidden = false;
+  });
   render();
+
+}
+
+// Calendario mensual (solo fechas de descensos reales del calendario público).
+const monthLabel = (month) => new Date(`${month}-01T12:00:00Z`).toLocaleDateString('es-ES', {month:'long',year:'numeric',timeZone:'UTC'});
+function renderCalendar(days) {
+  const body = document.getElementById('cp-calendar-body');
+  const dated = days.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.d || ''));
+  const groups = new Map();
+  for (const e of dated) { if (!groups.has(e.d)) groups.set(e.d,[]); groups.get(e.d).push(e); }
+  const dates = [...groups.keys()].sort();
+  if (!dates.length) { body.innerHTML = '<p class="muted">Aún no hay fechas registradas.</p>'; return; }
+  const months = [...new Set(dates.map(d=>d.slice(0,7)))].reverse();
+  let month = months[0], selected = dates.at(-1);
+  const draw = () => {
+    const choices = [...new Set([month,...months])].sort().reverse();
+    const monthlyDates = dates.filter(d=>d.startsWith(month));
+    body.innerHTML = `<div class="cp-cal-head"><button type="button" data-shift="-1" aria-label="Mes anterior">‹</button><label><span class="cp-sr">Mes de descensos</span><select id="cp-month">${choices.map(m=>`<option value="${m}"${m===month?' selected':''}>${esc(monthLabel(m))}</option>`).join('')}</select></label><button type="button" data-shift="1" aria-label="Mes siguiente">›</button><span class="muted">${monthlyDates.length} días con descensos</span></div>
+      <div class="cp-cal-grid" aria-label="${esc(monthLabel(month))}">${['L','M','X','J','V','S','D'].map(d=>`<span class="cp-weekday">${d}</span>`).join('')}${monthGrid(month).map(d=>{ if (!d) return '<span></span>'; const n=groups.get(d)?.length||0; return n ? `<button type="button" class="cp-cal-day has-rides" aria-pressed="${d===selected}" data-day="${d}" aria-label="${fmtDate(d)}: ${n} descensos">${Number(d.slice(-2))}${n>1?`<small>${n}</small>`:''}</button>` : `<span class="cp-cal-day">${Number(d.slice(-2))}</span>`; }).join('')}</div>
+      <div class="cp-cal-detail" aria-live="polite">${selected && groups.has(selected) ? `<h3>${fmtDate(selected)}</h3><ul>${groups.get(selected).map(e=>`<li>${e.id ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)} · ${esc(e.s || '')}</a>` : `${esc(e.r)} · ${esc(e.s || '')}`}</li>`).join('')}</ul>` : '<p class="muted">Selecciona un día resaltado para ver sus descensos.</p>'}</div>`;
+  };
+  const setMonth = m => { month=m; selected=dates.filter(d=>d.startsWith(month)).at(-1)||null; draw(); };
+  body.addEventListener('click', e=>{ const shift=e.target.closest('[data-shift]'); if(shift) { setMonth(shiftMonth(month,Number(shift.dataset.shift))); return; } const day=e.target.closest('[data-day]'); if(day){ selected=day.dataset.day;draw();body.querySelector(`[data-day="${selected}"]`)?.focus(); } });
+  body.addEventListener('change', e=>{ if(e.target.id==='cp-month') setMonth(e.target.value); });
+  draw();
 }
 
 let map = null;
@@ -103,8 +176,9 @@ async function drawMap(secs) {
     if (s.e) L.polyline([s.p, s.e], { color, weight: 3, opacity: 0.8 }).addTo(map);
     pts.push(s.p);
   }
-  if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 }); else map.setView(pts[0], 10);
+  if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 }); else if (pts.length) map.setView(pts[0], 10); else map.setView([40, 0], 4);
   map.on('focus click', () => map.scrollWheelZoom.enable());
 }
 
 main().catch((e) => { box.innerHTML = `<p class="muted">No se pudo cargar (${esc(e.message)}).</p>`; });
+
