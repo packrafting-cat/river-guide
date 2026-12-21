@@ -103,9 +103,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1FBVhPTn3YsSg96rQK22PpTcOSu8AqZA",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/garona",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/garona/parcours:1180",
+    "riverApp": "https://www.riverapp.net/en/river/5c5438105782af3c9c9aa90e",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182722460.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182722460.kml",
-    "riverApp": "https://www.riverapp.net/en/river/5c5438105782af3c9c9aa90e"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182722460.kml"
   },
   "companions": [
     "luis-mora",

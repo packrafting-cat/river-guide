@@ -84,9 +84,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19enw0dutT5VGwi5cC3wvi-H9LQxtco8",
     "photos": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
     "photos2": "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8",
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml"
   },
   "companions": [
     "curro",

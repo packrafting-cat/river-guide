@@ -96,9 +96,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=1563#mKu---XFdzRq_cpfmZlf-tZguuiq",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.kml",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.kml"
   },
   "companions": [],
   "points": [

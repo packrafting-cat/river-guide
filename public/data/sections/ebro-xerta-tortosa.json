@@ -110,9 +110,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/7SuqrogVJ1wMs7Z67",
     "photos2": "https://photos.app.goo.gl/FmkUhhBKrzrzYpLj9",
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178012287.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178012287.kml",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178012287.kml"
   },
   "companions": [],
   "points": [

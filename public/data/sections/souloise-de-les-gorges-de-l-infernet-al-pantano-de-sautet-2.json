@@ -124,9 +124,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/souloise/parcours:939",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/5psECnVg6NSfwsiG9",
+    "riverApp": "https://www.riverapp.net/en/river/64904c30b122625fe12a8b49",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/167409745.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/167409745.kml",
-    "riverApp": "https://www.riverapp.net/en/river/64904c30b122625fe12a8b49"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/167409745.kml"
   },
   "companions": [
     "edu-porras"

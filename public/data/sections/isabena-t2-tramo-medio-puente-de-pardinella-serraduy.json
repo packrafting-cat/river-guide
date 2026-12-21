@@ -110,10 +110,10 @@
     "wikiloc": "https://loc.wiki/t/250928898?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
     "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO",
+    "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928898.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928898.kml",
-    "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/2a8193f2-4d7e-11f1-8290-ab67ec64e45c",
-    "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926"
+    "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/2a8193f2-4d7e-11f1-8290-ab67ec64e45c"
   },
   "companions": [
     "dirk-howing"

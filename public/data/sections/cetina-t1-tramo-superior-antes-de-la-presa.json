@@ -104,9 +104,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WUB1PElq7BWWZ9bBJ-TIve8dqEmcVsE",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Cetina",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Cetina/parcours:3245",
+    "riverApp": "https://www.riverapp.net/en/river/59e4cda55782af5bfb6eaf06",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.kml",
-    "riverApp": "https://www.riverapp.net/en/river/59e4cda55782af5bfb6eaf06"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237304457.kml"
   },
   "companions": [],
   "points": [

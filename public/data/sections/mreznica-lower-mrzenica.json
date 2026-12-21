@@ -194,9 +194,9 @@
     "rivermap": "https://rivermap.org/map/?inf=1499",
     "photos": "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8",
     "photos2": "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9",
+    "riverApp": "https://www.riverapp.net/en/river/59e4d15d5782af5bfb6edcda",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.kml",
-    "riverApp": "https://www.riverapp.net/en/river/59e4d15d5782af5bfb6edcda"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.kml"
   },
   "companions": [
     "borja-ramos",

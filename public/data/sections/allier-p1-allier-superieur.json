@@ -107,10 +107,10 @@
     "rivermap": "https://rivermap.org/map/?inf=716",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2706",
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59a24c8-2925-11e9-b3c9-43846239a78c",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324"
+    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59a24c8-2925-11e9-b3c9-43846239a78c"
   },
   "countries": null,
   "track": {
