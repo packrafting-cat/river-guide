@@ -1,5 +1,5 @@
 {
-  "_info": "Descensos repetidos con otro nombre de tramo: «Río|Tramo de la fila repetida» → «Río|Tramo de la ficha que queda». Las filas con el mismo río y tramo se unen solas. «ignorarPlanificados»: ríos cuyas filas con Map distinto de 1 y sin descensos ni km (# y Km1 vacíos o 0) son planificación guardada como histórico en la hoja; no generan ficha ni salen en el calendario. Lo lee scripts/sync-sheet.mjs.",
+  "_info": "Descensos repetidos con otro nombre de tramo: «Río|Tramo de la fila repetida» → «Río|Tramo de la ficha que queda». Las filas con el mismo río y tramo se unen solas. «ignorarPlanificados»: ríos cuyas filas con Map distinto de 1 y sin descensos ni km (# y Km1 vacíos o 0) son planificación guardada como histórico en la hoja; no generan ficha ni salen en el calendario. Lo lee scripts/sync-sheet.mjs. «ignorarTramos»: textos que, si aparecen en el nombre del tramo, indican una fila general del río (p. ej. «Río Ebro. Todos los tramos»): no genera ficha ni sale en el calendario.",
   "unir": {
     "Gállego|Entrada frontera Zaragoza - Huesca a Playa de Murillo": "Gállego|Clásico -Presa Pantano Peña - Murillo",
     "Ésera|Integral de Campo a Perarrua": "Ésera|Integral- Campo a Perrarua",
@@ -31,7 +31,13 @@
     "Ubaye|T5 Ubaye Classique (Le Martinet - Le Lauzet)": "Ubaye|Tramo clásico de Le Martinet - Le Lauzet",
     "Tarn|P10 – Les Vignes – Le Rozier (desde Pas de Soucy)": "Tarn|Les Vignes - Le rozier",
     "Sesia|Piode – Scopello (desembarque confirmado)": "Sesia|De Piode a Boss Kayak",
-    "Una|T3 De camping Kostela en Ostrozac a Bosanska Krupa.": "Una|Kostel to Bosanska Krupa"
+    "Una|T3 De camping Kostela en Ostrozac a Bosanska Krupa.": "Una|Kostel to Bosanska Krupa",
+    "Durance|Clásico tramo final Gil a Embrun": "Durance|Clásico Confluencia Gil a Embrun"
   },
-  "ignorarPlanificados": ["Colorado"]
+  "ignorarPlanificados": [
+    "Colorado"
+  ],
+  "ignorarTramos": [
+    "Todos los tramos"
+  ]
 }
