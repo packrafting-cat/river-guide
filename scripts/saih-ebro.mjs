@@ -22,7 +22,7 @@
  *      y, como último recurso, los candidatos habituales ({id}{L|T|K|Y}17NRIO1, {id}{L|T|K|Y}65QRIO1).
  *   Condición de uso: citar en lugar visible el origen «SAIH Ebro» (el pie del bloque Caudal de la ficha lo hace).
  *
- * Variables: SAIH_EBRO_API_KEY (secreto de GitHub), FLOW_INGEST_TOKEN (secreto de GitHub y de Cloudflare),
+ * Variables: SAIH_EBRO_API_KEY (secreto de GitHub), OIDC del workflow (sin secreto de ingestión),
  * SITE (por defecto la web), SAIH_EBRO_SENALES (opcional, códigos extra separados por comas),
  * SAIH_EBRO_FECHA (formato de `inicio` para días anteriores: «iso» AAAA-MM-DD, por defecto, o «es» DD/MM/AAAA).
  * Opciones: --dry (no envía nada, solo muestra lo leído) · --dias N (recupera N días, máx. 3) · --sin-tipo
@@ -32,10 +32,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = process.env.SAIH_EBRO_API_KEY;
-const INGEST = process.env.FLOW_INGEST_TOKEN;
 const SITE = process.env.SITE || 'https://kayak-whitewater-river-guide.packrafting.cat';
 const BASE = process.env.SAIH_EBRO_BASE || 'https://www.saihebro.com/datos/apiopendata';
 const DRY = process.argv.includes('--dry');
@@ -49,8 +49,10 @@ const TYPES = { QRIO: 'q', NRIO: 'h' };
 const TAG = /^([A-Z]\d{3})[A-Z0-9]*?(QRIO|NRIO)(\d?)$/;
 const TAG_IN_URL = /([A-Z]\d{3}[A-Z]\d{2}(?:QRIO|NRIO)\d)/gi;
 
-if (!KEY) { console.log('SAIH Ebro: falta SAIH_EBRO_API_KEY, no se lee nada.'); process.exit(0); }
-if (!INGEST && !DRY) { console.log('SAIH Ebro: falta FLOW_INGEST_TOKEN, no se puede guardar nada.'); process.exit(0); }
+if (!KEY) { console.error('SAIH Ebro: falta SAIH_EBRO_API_KEY, no se lee nada.'); process.exit(1); }
+const ingestURL = SITE.replace(/\/$/, '') + '/api/flow/ingest';
+const audience = 'river-guide-saih-ebro';
+if (!DRY) await waitForIngest(ingestURL, audience);
 
 const stations = JSON.parse(await readFile(path.join(ROOT, 'public/data/flow-stations.json'), 'utf8')).filter((s) => s.src === 'saih-ebro' && s.id);
 const wanted = new Set(stations.map((s) => s.id));
@@ -231,6 +233,23 @@ console.log(`Con datos: ${ok.length}/${wanted.size} estaciones` + (ok.length ? `
 for (const id of ok) { const l = payload.stations[id].at(-1); console.log(`  ${id}: ${payload.stations[id].length} lecturas, última ${new Date(l.t).toISOString()} q=${l.q} h=${l.h}`); }
 
 if (DRY) process.exit(errors.length && !ok.length ? 1 : 0);
-const r = await fetch(`${SITE}/api/flow/ingest`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${INGEST}` }, body: JSON.stringify(payload) });
-console.log(`Guardado en la guía: HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
-if (!r.ok || (errors.length && !ok.length)) process.exit(1);
+// Lotes pequeños para no agotar el límite de subpeticiones de Cloudflare/D1.
+const allIds = [...wanted];
+let stored = 0, readings = 0, failed = 0;
+for (let i = 0; i < allIds.length; i += 6) {
+  const ids = allIds.slice(i, i + 6);
+  const batch = { src: 'saih-ebro', stations: {}, errors: {} };
+  for (const id of ids) {
+    if (payload.stations[id]) batch.stations[id] = payload.stations[id];
+    else if (payload.errors[id]) batch.errors[id] = payload.errors[id];
+  }
+  const result = await ingestPost(ingestURL, audience, batch);
+  for (const id of Object.keys(batch.stations)) {
+    const r = result.out?.[id];
+    if (r?.ok && r.n > 0) { stored++; readings += r.n; }
+    else { failed++; console.error('SAIH Ebro: estación sin confirmación de lecturas: ' + id); }
+  }
+  console.log(`Guardado en la guía: HTTP 200 (OIDC), lote ${Math.floor(i / 6) + 1}, ${result.stations} estaciones.`);
+}
+console.log(`SAIH Ebro: D1 confirmada, ${stored}/${wanted.size} estaciones, ${readings} lecturas guardadas.`);
+if (failed || !stored) process.exit(1);

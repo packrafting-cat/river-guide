@@ -46,6 +46,7 @@ import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
 import { applyPoints } from './points.mjs';
+import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -560,7 +561,7 @@ async function main() {
     await loadPicks();
     await loadWikilocGpx();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
     if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
@@ -766,13 +767,14 @@ const ROWCOMP = new Map(); // fila → { ids, pub, unknown, … }
 async function loadCompanions(token) {
   try {
     const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Compañeros')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
-    if (!r.ok) { console.log(`Compañeros: no se pudo leer la pestaña (${r.status}).`); return; }
+    if (!r.ok) throw Error(`no se pudo leer la pestaña (${r.status})`);
     const rows = (await r.json()).values || [];
     const H = (rows[0] || []).map((h) => clean(h));
     COMP_ROWS = rows.slice(1).map((row, i) => ({ ...Object.fromEntries(H.map((h, j) => [h, clean(row[j] || '')])), __row: i + 2 }));
     COMP = companionIndex(COMP_ROWS);
+    if (!COMP.list.length) throw Error('lista vacía; no se sustituirán los datos anteriores');
     console.log(`Compañeros: ${COMP.list.length} en la lista, ${COMP.list.filter((c) => c.publish).length} públicos.`);
-  } catch (e) { console.log(`Compañeros: ${e.message}`); }
+  } catch (e) { throw Error(`Compañeros: ${e.message}`); }
 }
 function companionRow(get, s, row) {
   const list = clean(get('Compañeros lista'));
@@ -1060,15 +1062,15 @@ async function writeCompanions(sections) {
     }),
     rows: rows.map((x) => ({ ...x, pub: undefined, grade: byId.get(x.id)?.grade || null, page: byId.get(x.id)?.page || null })),
   };
-  const tok = (process.env.COMPANIONS_TOKEN || process.env.FLOW_INGEST_TOKEN || '').trim();
-  const base = process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat';
-  if (!tok) { console.log('Compañeros: sin FLOW_INGEST_TOKEN, no se envían los datos de /admin/companeros/.'); }
-  else {
-    try {
-      const r = await fetch(`${base}/api/companions/data`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify(priv) });
-      console.log(`Compañeros: datos de administración enviados (${r.status}${r.ok ? '' : ` ${(await r.text()).slice(0, 160)}`}).`);
-    } catch (e) { console.log(`Compañeros: no se pudieron enviar los datos de administración (${e.message}).`); }
-  }
+  // Solo el workflow de producción puede escribir datos privados; el CSV local nunca los envía.
+  if (!csvPath && (hasActionsOIDC() || process.env.GITHUB_ACTIONS === 'true')) {
+    const url = (process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '') + '/api/companions/data';
+    const audience = 'river-guide-companions';
+    await waitForIngest(url, audience);
+    const result = await ingestPost(url, audience, priv);
+    if (result.companions !== priv.companions.length || result.rows !== priv.rows.length) throw Error('Compañeros: confirmación D1 no coincide');
+    console.log(`Compañeros: OIDC HTTP 200; D1 verificada: ${result.companions} compañeros, ${result.rows} filas; ${result.updated}.`);
+  } else console.log('Compañeros: ejecución local; no se envían datos privados.');
   console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }
 

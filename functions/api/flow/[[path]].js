@@ -17,6 +17,7 @@
  * rangos «3 años» y «Todo»).
  */
 import { SOURCES } from '../../_lib/flow-sources.js';
+import { verifyIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
@@ -379,15 +380,17 @@ async function refreshAll(db, env, request) {
 /**
  * Lecturas que trae un recolector externo (fuentes con `pushed`, p. ej. el SAIH Ebro, que no acepta
  * peticiones desde Cloudflare y se lee desde GitHub Actions con scripts/saih-ebro.mjs).
- *   POST /api/flow/ingest   Authorization: Bearer FLOW_INGEST_TOKEN
+ *   POST /api/flow/ingest   Authorization: Bearer OIDC del workflow flow-collect.yml
  *   { src: 'saih-ebro', stations: { A017: [{ t, q, h }, …], … } }
  */
 async function ingest(db, env, request) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.FLOW_INGEST_TOKEN || tok !== env.FLOW_INGEST_TOKEN) return json({ error: 'No autorizado' }, 401);
+  if (!await verifyIngestOIDC(request, 'saih')) return json({ error: 'No autorizado' }, 401);
   const body = await request.json().catch(() => null);
+  if (body?.probe === true) return json({ ok: true, auth: 'oidc' });
   const src = body?.src;
-  if (!SOURCES[src]?.pushed || !body.stations || typeof body.stations !== 'object') return json({ error: 'Datos no válidos' }, 400);
+  if (src !== 'saih-ebro' || !SOURCES[src]?.pushed || !body.stations || typeof body.stations !== 'object') return json({ error: 'Datos no válidos' }, 400);
+  if (Object.keys(body.stations).length + Object.keys(body.errors || {}).length > 6) return json({ error: 'Máximo 6 estaciones por lote' }, 400);
+  await ensure(db);
   const list = await stationList(env, request);
   const out = {};
   for (const [sid, points] of Object.entries(body.stations)) {
@@ -401,7 +404,7 @@ async function ingest(db, env, request) {
     await db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
       .bind(`${src}:${sid}`, src, sid, Date.now(), String(msg).slice(0, 280)).run();
   }
-  return json({ ok: true, stations: Object.keys(out).length, out });
+  return json({ ok: true, auth: 'oidc', stations: Object.keys(out).length, out });
 }
 
 async function status(db, env, request) {
@@ -424,8 +427,8 @@ export async function onRequest({ request, env, params }) {
   if (request.method !== 'GET' && !isIngest) return json({ error: 'Método no permitido' }, 405);
   if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   try {
-    await ensure(env.DB);
     if (isIngest) return await ingest(env.DB, env, request);
+    await ensure(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'status') return await status(env.DB, env, request);
