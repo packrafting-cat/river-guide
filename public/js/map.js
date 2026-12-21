@@ -4,7 +4,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=12';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=13';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -484,7 +484,7 @@ function detailHtml(d) {
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
-      ${d.page || d.author ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && d.author ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}</p>` : ''}
+      ${d.page || d.author || d.reviewed ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && (d.author || d.reviewed) ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}${d.author && d.reviewed ? ' · ' : ''}${d.reviewed ? `<span>Revisado por</span> ${reviewedHtml(d.reviewed)}` : ''}</p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}

@@ -8,7 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
@@ -74,7 +74,7 @@ function creditsHtml(s) {
   const li = [];
   const lic = (id) => { const f = FUENTES.get(id); return f?.license && f.license.length < 60 && f.license !== '©' ? ` <small>(${esc(f.license)})</small>` : ''; };
   const src = (id, fallback) => { const f = FUENTES.get(id); return f ? `<a href="/fuentes/#${esc(id)}">${esc(f.name)}</a>${lic(id)}` : esc(fallback || id); };
-  li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}.`);
+  li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
   const ext = [...new Set(Object.keys(s.links || {}).map((k) => LINK_SRC[k]).filter((id) => id && id !== 'wikiloc'))];

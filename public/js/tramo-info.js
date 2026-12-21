@@ -241,6 +241,18 @@ export function authorHtml(a) {
   return `${who}${a.org ? ` <small>· ${esc(a.org)}</small>` : ''}`;
 }
 
+/** 55 · «Revisado por»: personas (como en la autoría), colaboradores sin nombre público y fecha. */
+const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
+export function reviewedHtml(r) {
+  if (!r || (!r.people?.length && !r.anon)) return '';
+  const who = (r.people || []).map(authorHtml);
+  if (r.anon) who.push(r.anon > 1 || who.length ? (r.anon > 1 ? `${r.anon} colaboradores de Packrafting.cat` : 'otro colaborador de Packrafting.cat') : 'un colaborador de Packrafting.cat');
+  const list = who.length > 1 ? `${who.slice(0, -1).join(', ')} y ${who[who.length - 1]}` : who[0];
+  const [y, m, d] = String(r.date || '').split('-');
+  const when = !y ? '' : d ? `${+d}/${+m}/${y}` : m ? `${MES[+m - 1]} ${y}` : y;
+  return `${list}${when ? ` <small>· <time datetime="${esc(r.date)}">${esc(when)}</time></small>` : ''}`;
+}
+
 // ---------------------------------------------------------------- 39 · canción de Spotify
 export function spotifyHtml(sp, { lazy = true } = {}) {
   if (!sp?.id) return '';

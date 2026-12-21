@@ -437,6 +437,8 @@ function buildSection(get, id, sourceRow) {
     // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
     books: bookRefs(get),
     author: routeAuthor && !/@/.test(routeAuthor) ? { name: routeAuthor, org: 'Packrafting.cat' } : authorOf(get('Persona')) || undefined,
+    // 55 · «Revisado por» (nombres separados por comas) y «Fecha revisión».
+    reviewed: reviewedOf(get('Revisado por'), get('Fecha revisión')) || undefined,
     spotify: spotifyOf(get('Spotify')) || undefined,
     // 41 · Topos Dirk©: «Topo Dirk» (nombre en su índice) y «Topo Dirk disponible» (1/0).
     topo: /^1$/.test(clean(get('Topo Dirk disponible'))) || url(get('Topo Dirk URL'))
@@ -939,6 +941,32 @@ function authorOf(v) {
   if (/@/.test(t)) return { name: null };
   const c = COMP.find(t);
   return c?.publish ? { name: c.name, id: c.id, avatar: c.avatar || null } : { name: null };
+}
+/**
+ * 55 · Revisión de la ficha: columna «Revisado por» (uno o varios nombres separados por comas, «;» o « y »)
+ * y «Fecha revisión» (dd/mm/aaaa, mm/aaaa, aaaa o ISO). Mismas reglas que la autoría: solo salen con nombre
+ * Sergi y los compañeros con Publicar = s; el resto cuenta como «colaborador de Packrafting.cat».
+ */
+function reviewedOf(v, d) {
+  const names = clean(v).split(/\s*(?:[,;\n]|\s+y\s+|\s+i\s+|\s*&\s*)\s*/).filter(Boolean);
+  if (!names.length) return null;
+  const people = [];
+  let anon = 0;
+  for (const n of names) {
+    const a = authorOf(n);
+    if (!a?.name) { anon++; continue; }
+    if (!people.some((p) => (p.id && p.id === a.id) || p.name === a.name)) people.push(a);
+  }
+  return { people, anon, date: reviewDate(d) };
+}
+function reviewDate(v) {
+  const t = clean(v);
+  let m;
+  if ((m = t.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/))) return m[3] ? `${m[1]}-${m[2]}-${m[3]}` : `${m[1]}-${m[2]}`;
+  if ((m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if ((m = t.match(/^(\d{1,2})\/(\d{4})$/))) return `${m[2]}-${m[1].padStart(2, '0')}`;
+  if ((m = t.match(/^(\d{4})$/))) return m[1];
+  return null;
 }
 let COLABS = [];
 let BOOKS = [];
