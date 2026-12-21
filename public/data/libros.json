@@ -1279,7 +1279,7 @@
     "isbn": "9788299910613",
     "zone": "Oppdal (Noruega)",
     "url": "https://www.libreriadesnivel.com/libros/whitewater-oppdal-surrounding-area/9788299910613/",
-    "cover": "https://pictures.abebooks.com/isbn/9788299910613-us.jpg",
+    "cover": null,
     "description": "Guía de aguas bravas de Oppdal y alrededores (Trøndelag, Noruega), con mapas, fotos a color e información práctica para visitantes. 146 páginas.",
     "ours": false,
     "tramos": []
@@ -2771,7 +2771,7 @@
   {
     "id": "white-water-pyrenees",
     "title": "White Water Pyrenees",
-    "author": null,
+    "author": "Patrick Santal (Association Rivières Sauvages)",
     "publisher": "Rivers Publishing",
     "year": "2000",
     "lang": "Inglés",
@@ -3944,7 +3944,7 @@
     "isbn": "9789619580226",
     "zone": "Soča / Isonzo (Eslovenia e Italia)",
     "url": "https://balkanriverdefence.org/product-category/books/",
-    "cover": "https://pictures.abebooks.com/isbn/9789619580226-us.jpg",
+    "cover": null,
     "description": "Todo el Soča desde su fuente en los Alpes Julianos hasta el Adriático, para kayak, canoa, packraft, SUP y rafting, con ecología del río, normas y un mapa desplegable del Katarakt. 216 páginas.",
     "ours": false,
     "tramos": [
