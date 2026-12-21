@@ -1,10 +1,10 @@
 {
- "pages": 1595,
- "missing": 1591,
+ "pages": 1596,
+ "missing": 1595,
  "list": [
   {
    "t": "Material",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -15,7 +15,7 @@
   },
   {
    "t": "Eventos",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Colaboradores",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,18 @@
   },
   {
    "t": "Libros",
-   "pages": 937,
+   "pages": 938,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Estadísticas",
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -48,7 +59,7 @@
   },
   {
    "t": "App antigua (AppSheet)",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -59,7 +70,7 @@
   },
   {
    "t": "Comunidad de WhatsApp",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -70,7 +81,7 @@
   },
   {
    "t": "Unirse al grupo de WhatsApp",
-   "pages": 937,
+   "pages": 938,
    "langs": [
     "en",
     "ca",
@@ -609,7 +620,7 @@
   },
   {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
-   "pages": 223,
+   "pages": 224,
    "langs": [
     "en",
     "ca",
@@ -707,17 +718,6 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "Días en el río por mes",
-   "pages": 144,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/"
-  },
-  {
    "t": "hoja de rutas de Packrafting.cat.",
    "pages": 141,
    "langs": [
@@ -771,6 +771,17 @@
     "it"
    ],
    "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
+   "t": "Días en el río por mes",
+   "pages": 132,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/"
   },
   {
    "t": "(Licence Ouverte (Etalab))",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/esera/integral-campo-a-perrarua/"
-  },
-  {
-   "t": "Ver más fotos (45)",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/etive/t2-middle-o-seccion-clasica/"
   }
  ]
 }
