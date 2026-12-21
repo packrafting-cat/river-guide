@@ -7,6 +7,7 @@ import { shareProfile } from './companion-share.js';
 import { gradeColor } from './config.js';
 import { loadIndex, esc } from './data.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
+import { getMe, setMe, descentsOf } from './me.js';
 
 const box = document.getElementById('cp');
 const params = new URLSearchParams(location.search);
@@ -152,7 +153,7 @@ function renderProfile(cur, people, cal, index) {
   const byId = new Map(index.map((s) => [s.id, s]));
   const pById = new Map(people.map((c) => [c.id, c]));
   const fn = firstName(cur.name);
-  const days = cal.filter((e) => !e.v && (e.p || []).includes(cur.id)).sort((a, b) => b.d.localeCompare(a.d));
+  const days = descentsOf(cal, cur).sort((a, b) => b.d.localeCompare(a.d));
   const secs = [...new Map(days.filter((e) => e.id && byId.has(e.id)).map((e) => [e.id, byId.get(e.id)])).values()];
   const knownRivers = new Set(index.map((s) => riverSlug(s.r)));
   const riverHref = (r) => (knownRivers.has(riverSlug(r)) ? '/rios/' + riverSlug(r) + '/' : '/?' + new URLSearchParams({ q: r }));
@@ -204,20 +205,20 @@ function renderProfile(cur, people, cal, index) {
         ${cur.boats?.length ? `<p class="cp-boats">🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
         ${linksHTML(cur)}
         ${days.length ? `<p class="muted cp-since">Remando con Packrafting.cat desde ${MONTHS_L[Number(days.at(-1).d.slice(5, 7)) - 1]} de ${days.at(-1).d.slice(0, 4)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
-        <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button><button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
+        <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button>${getMe() === cur.id ? '<a class="btn" href="/mi/#yo">👤 Es mi ficha · Mi guía</a>' : `<button type="button" class="btn btn-ghost" data-soy-yo title="Se guarda solo en este navegador">🙋 Soy ${esc(fn)}</button>`}<button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
       </div>
       <dl class="cp-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
     </section>
     ${hasCard ? '' : `<aside class="cp-nudge"><span aria-hidden="true">👋</span><p><b>¿Eres ${esc(fn)}?</b> Añade una presentación corta y tus redes (Instagram, Wikiloc, YouTube…) para que la gente que rema contigo te encuentre.</p><button type="button" class="btn cp-btn-main" data-wizard>Completar mi ficha</button></aside>`}
     ${hl.length ? `<section class="sect"><h2>Lo más destacado</h2><div class="cp-hl">${hl.map(([i, t, v, s]) => `<div class="cp-hl-item"><span class="cp-hl-ico" aria-hidden="true">${i}</span><span class="cp-hl-t">${t}</span><span class="cp-hl-v">${v}</span><span class="cp-hl-s">${s}</span></div>`).join('')}</div></section>` : ''}
     <nav class="cp-jump" aria-label="En esta ficha">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>
-    <section class="sect" id="cp-mapa"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div><p class="cp-more"><a href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice →</a></p></section>
+    <section class="sect" id="cp-mapa"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div>${cur.owner ? '' : `<p class="cp-more"><a href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice →</a></p>`}</section>
     <section class="sect" id="cp-calendar"><h2>Cuándo rema</h2><div id="cp-calendar-body"></div></section>
     ${mates.size ? `<section class="sect" id="cp-mates"><h2>Con quién más ha remado</h2><p class="cp-mates">${topMates.slice(0, 12).map(([id, n]) => `<a class="cp-chip" href="${profileHref(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).join('')}</p></section>` : ''}
     <section class="sect" id="cp-crono"><h2>Cronología <small>${days.length}</small></h2>
       ${years.map((y, yi) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="cp-year"${yi === 0 ? ' open' : ''} data-y="${y}"><summary><b>${y}</b><span>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km · ${new Set(ds.map((e) => e.r)).size} ríos</span></summary><ol class="cp-tl">${ds.map((e) => ride(e, cur, byId, pById, riverHref)).join('')}</ol></details>`; }).join('')}
     </section>
-    <section class="sect" id="cp-rios"><h2>Ríos <small>${rivers.length}</small></h2><div class="cp-river-tags">${topRivers.map(([r, n]) => `<a href="${esc(riverHref(r))}">${esc(r)}${n > 1 ? ` <small>×${n}</small>` : ''}</a>`).join('')}</div><p class="cp-more"><a href="/rios/?con=${encodeURIComponent(cur.id)}">Ver sus ríos en el índice A–Z →</a></p></section>
+    <section class="sect" id="cp-rios"><h2>Ríos <small>${rivers.length}</small></h2><div class="cp-river-tags">${topRivers.map(([r, n]) => `<a href="${esc(riverHref(r))}">${esc(r)}${n > 1 ? ` <small>×${n}</small>` : ''}</a>`).join('')}</div>${cur.owner ? '' : `<p class="cp-more"><a href="/rios/?con=${encodeURIComponent(cur.id)}">Ver sus ríos en el índice A–Z →</a></p>`}</section>
     <section class="sect cp-gallery" id="cp-galeria"><div class="cp-gallery-head"><h2>Galería${cur.gallery.length ? ` <small>${cur.gallery.length}</small>` : ''}</h2><div class="cp-actions"><button class="btn" type="button" data-propose="add-photo">+ Proponer foto</button>${cur.gallery.length ? '<button class="btn btn-ghost" type="button" data-propose="remove-photo">Solicitar retirar foto</button>' : ''}</div></div>${cur.gallery.length ? `<div class="cp-gallery-grid">${cur.gallery.filter((p) => safePhoto(p.url)).map((p) => `<figure><a href="${esc(photothumb(safePhoto(p.url), 1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url), 650))}" alt="${esc(p.title || cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title || p.credit ? `<figcaption>${esc(p.title || '')}${p.credit && p.credit !== p.title ? `<small>${esc(p.credit)}</small>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : `<p class="muted">Todavía no hay fotos de ${esc(fn)}. ¿Tienes alguna de un descenso juntos? Propónla.</p>`}</section>
     ${ctaBlock(cur)}`;
 
@@ -228,6 +229,7 @@ function renderProfile(cur, people, cal, index) {
   box.addEventListener('click', (e) => {
     const proposal = e.target.closest('[data-propose]'); if (proposal) { proposeCompanion(cur, proposal.dataset.propose); return; }
     if (e.target.closest('[data-wizard]')) { profileWizard(cur); return; }
+    if (e.target.closest('[data-soy-yo]')) { setMe(cur.id); location.href = '/mi/#yo'; return; }
     const y = e.target.closest('.cp-hl [data-year]'); if (y) document.dispatchEvent(new CustomEvent('cp-year', { detail: y.dataset.year }));
     if (!e.target.closest('#cp-share')) return;
     shareProfile({

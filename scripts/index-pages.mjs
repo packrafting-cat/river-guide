@@ -644,8 +644,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=2',
-  }), pic(5)))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=3',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   const people = new Map((await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8').then(JSON.parse).catch(() => [])).map((c) => [c.id, c]));
@@ -654,7 +654,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=5',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=6',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.

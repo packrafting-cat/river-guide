@@ -3,6 +3,8 @@ import { realImage, PLACEHOLDER_LOGO } from './config.js?v=2';
 import { labels as companionLabels } from './companion-proposals.js';
 import { cid, favorites, toggleFav } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
+import { getMe, setMe, descentsOf } from './me.js';
+import { profileWizard } from './companion-wizard.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -25,6 +27,90 @@ async function loadImages(ids) {
   for (const [id, im] of imgs) { const s = index.get(id); if (s) s.im = im; }
 }
 
+
+// ------------------------------------------------------------------ «Quién eres» y «Mi paddle log»
+// Opcional y solo en este navegador (rg-me): une /mi/ con la ficha del compañero en /companeros/<id>/.
+let people = [], cal = [];
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fmtDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
+const fmtKm = (k) => (Math.round(k * 10) / 10).toLocaleString('es-ES');
+const kmOf = (e) => e.kp ?? e.k ?? 0;
+const plain = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const avUrl = (u, px) => (/googleusercontent\.com/.test(u) ? `${u.replace(/=[^/=]*$/, '')}=w${px}-h${px}-p` : u);
+const av = (c, px) => (c.avatar
+  ? `<img class="mi-av" src="${esc(avUrl(c.avatar, px * 2))}" alt="" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer">`
+  : `<span class="mi-av mi-av-ini" style="width:${px}px;height:${px}px;font-size:${Math.round(px / 2.4)}px">${esc(c.name.charAt(0))}</span>`);
+
+async function loadPeople() {
+  const [roster, calendar, photos] = await Promise.all([
+    fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch('/data/calendar.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch('/api/companions/public-photos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]);
+  people = roster.map((c) => { const p = photos[c.id] || {}; return Object.hasOwn(p, 'avatar') ? { ...c, avatar: p.avatar?.url || null } : c; });
+  cal = calendar;
+}
+
+function meSection() {
+  const id = getMe();
+  const cur = id && people.find((c) => c.id === id);
+  if (!people.length) return '';
+  if (id && !cur) {
+    return `<section class="mi-me" id="yo"><p>Habías indicado que eres <b>${esc(id)}</b>, pero esa ficha ya no es pública. <button type="button" class="btn-link" data-me-clear>Elegir otra vez</button></p></section>`;
+  }
+  if (!cur) {
+    return `<section class="mi-me mi-me-pick" id="yo">
+      <h2>🙋 ¿Remas con Packrafting.cat?</h2>
+      <p>Si sales en <a href="/companeros/">Compañeros de ruta</a>, dinos quién eres y aquí verás tu ficha y tu paddle log. Es opcional.</p>
+      <label class="mi-me-search"><span class="sr-only">Busca tu nombre</span><input type="search" id="mi-me-q" placeholder="Busca tu nombre…" autocomplete="off"></label>
+      <div class="mi-me-results" id="mi-me-results"></div>
+      <p class="muted"><small>Solo se guarda en este navegador (pasa a otros con tu código de <a href="/ajustes/">Ajustes → Tus datos</a>). ¿No sales en la lista? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('Quiero aparecer en Compañeros de ruta')}">Escríbenos</a>.</small></p>
+    </section>`;
+  }
+  const days = descentsOf(cal, cur).sort((a, b) => b.d.localeCompare(a.d));
+  const km = Math.max(days.reduce((t, e) => t + kmOf(e), 0), Number(cur.km) || 0);
+  const years = [...new Set(days.map((e) => e.d.slice(0, 4)))];
+  const thisYear = String(new Date().getFullYear());
+  const yDays = days.filter((e) => e.d.startsWith(thisYear));
+  const pById = new Map(people.map((c) => [c.id, c]));
+  const kpis = [['Descensos', Math.max(days.length, cur.descents || 0)], ['Km', Math.round(km).toLocaleString('es-ES')], ['Días de río', new Set(days.map((e) => e.d)).size], ['Ríos', new Set(days.map((e) => plain(e.r))).size], ['Países', new Set(days.map((e) => e.c).filter(Boolean)).size]];
+  const ride = (e) => {
+    const s = e.id && index.get(e.id);
+    const mates = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);
+    return `<li><time datetime="${e.d}">${fmtDate(e.d)}</time> ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}</a>` : `${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}`}${kmOf(e) ? ` <small>${fmtKm(kmOf(e))} km</small>` : ''}${mates.length ? ` <small class="muted">con ${mates.map((o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`).join(', ')}</small>` : ''}</li>`;
+  };
+  return `<section class="mi-me" id="yo">
+      <div class="mi-me-head">${av(cur, 72)}<div><h2>${esc(cur.name)}</h2>
+        <p class="muted">${cur.socio || cur.role === 'socio' ? '🤝 Socio de Packrafting.cat · ' : ''}${cur.first ? `remando desde ${cur.first.slice(0, 4)}` : ''}${cur.last ? ` · último descenso el ${fmtDate(cur.last)}` : ''}</p>
+        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> <button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button></p></div></div>
+      <dl class="mi-me-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${yDays.length ? `<p class="mi-me-year">${thisYear}: <b>${yDays.length}</b> descensos · <b>${fmtKm(yDays.reduce((t, e) => t + kmOf(e), 0))}</b> km · <b>${new Set(yDays.map((e) => plain(e.r))).size}</b> ríos</p>` : ''}
+      <h3>🛶 Mi paddle log <small>${days.length}</small></h3>
+      ${days.length ? years.map((y, i) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="mi-log"${i === 0 ? ' open' : ''}><summary><b>${y}</b> <small>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km</small></summary><ol>${ds.map(ride).join('')}</ol></details>`; }).join('') : '<p class="muted">Todavía no hay descensos con fecha a tu nombre.</p>'}
+      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/">Apórtalo con tu GPX</a>. Lo de «quién eres» solo se guarda en este navegador.</small></p>
+    </section>`;
+}
+
+function bindMe() {
+  const root = $('#yo');
+  if (!root) return;
+  const q = $('#mi-me-q');
+  if (q) {
+    const paint = () => {
+      const words = plain(q.value).split(/\s+/).filter(Boolean);
+      const list = words.length ? people.filter((c) => words.every((w) => plain(c.name).includes(w))).slice(0, 8) : [];
+      $('#mi-me-results').innerHTML = list.map((c) => `<button type="button" class="mi-me-opt" data-me="${esc(c.id)}">${av(c, 32)}<span>${esc(c.name)}</span><small>${c.descents || 0} descensos</small></button>`).join('') || (words.length ? '<p class="muted">No hay nadie con ese nombre.</p>' : '');
+    };
+    q.addEventListener('input', paint);
+  }
+  root.addEventListener('click', (e) => {
+    const pick = e.target.closest('[data-me]');
+    if (pick) { setMe(pick.dataset.me); render(); return; }
+    if (e.target.closest('[data-me-clear]')) { setMe(''); render(); return; }
+    if (e.target.closest('[data-me-wizard]')) { const c = people.find((x) => x.id === getMe()); if (c) profileWizard(c); }
+  });
+}
+
 async function render() {
   const favs = [...favorites()];
   const [mine, st] = await Promise.all([
@@ -41,6 +127,7 @@ async function render() {
   const comments = r.filter((x) => x.text);
   await loadImages([...new Set([...favs, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
+    ${meSection()}
     <div class="mi-stats">
       <a href="#favoritos"><b>${favs.length}</b>favoritos</a><a href="#sigo"><b>${follows.length}</b>tramos que sigo</a>
       <a href="#valoraciones"><b>${r.length}</b>valoraciones${comments.length ? ` · ${comments.length} con comentario` : ''}</a>
@@ -53,12 +140,15 @@ async function render() {
     ${section('correcciones', '✎ Mis correcciones propuestas', c.length, `<ul class="mi-list">${c.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>`)).join('')}</ul>`, 'No has propuesto ninguna corrección.')}
     ${section('companeros','Propuestas de compañeros',cp.length,`<ul class="mi-list mi-props">${cp.map(p=>`<li><a href="/companeros/${encodeURIComponent(p.companion)}/">${esc(p.label)}</a> · ${esc(companionLabels[p.kind]||p.kind)} ${tag(p.status)} <small>${date(p.date)}</small></li>`).join('')}</ul>`,'No has propuesto cambios en compañeros.')}
     ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
-    <p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador. Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`;
+    <p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`;
+  bindMe();
+  if (location.hash === '#yo') $('#yo')?.scrollIntoView();
   $('#mi').querySelectorAll('[data-unfav]').forEach((b) => { b.onclick = () => { toggleFav(b.dataset.unfav); render(); }; });
   $('#mi').querySelectorAll('[data-unfollow]').forEach((b) => { b.onclick = async () => { b.disabled = true; await setFollow(b.dataset.unfollow, false).catch(() => {}); render(); }; });
 }
 
-fetch('/data/index.json').then((r) => r.json()).then((list) => {
-  index = new Map(list.map((s) => [s.id, s]));
-}).catch(() => {}).finally(render);
+Promise.all([
+  fetch('/data/index.json').then((r) => r.json()).then((list) => { index = new Map(list.map((s) => [s.id, s])); }).catch(() => {}),
+  loadPeople(),
+]).finally(render);
 
