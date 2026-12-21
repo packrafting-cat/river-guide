@@ -4707,8 +4707,8 @@
   "key": "314014c2cef4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-20T23:35:20.631Z"
+  "tries": 4,
+  "at": "2026-12-21T08:01:43.427Z"
  },
  "zeta-lower": {
   "key": "6979c4744c4c",
