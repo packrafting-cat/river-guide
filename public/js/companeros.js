@@ -15,6 +15,9 @@ function savePrefs(prefs) { try { localStorage.setItem(PREF_KEY, JSON.stringify(
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fmtDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 const fmtKm = (k) => (Math.round(k * 10) / 10).toLocaleString('es-ES');
+const safePhoto = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
+const riverSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || 'rio';
+const photothumb = (url, width=320) => /^https:\/\/lh3\.googleusercontent\.com\//.test(url) ? url.replace(/=[^/=]*$/,'')+'=w'+width : url;
 const avatarUrl = (u, px) => (/googleusercontent\.com/.test(u) ? `${u.replace(/=[^/=]*$/, '')}=w${px}-h${px}-p` : u);
 const avatar = (c, px = 96, cls = 'cp-av') => (c.avatar
   ? `<img class="${cls}" src="${esc(avatarUrl(c.avatar, px * 2))}" alt="" width="${px}" height="${px}" referrerpolicy="no-referrer">`
@@ -26,11 +29,13 @@ function loadLeaflet() {
 }
 
 async function main() {
-  const [people, cal, index] = await Promise.all([
+  const [roster, cal, index, photos] = await Promise.all([
     fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     fetch('/data/calendar.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     loadIndex().catch(() => []),
+    fetch('/api/companions/public-photos', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
+  const people = roster.map(c => { const p=photos[c.id]||{}; return {...c,...(Object.hasOwn(p,'avatar') ? {avatar:p.avatar?.url||null} : {}),gallery:Array.isArray(p.gallery)?p.gallery:[]}; });
   if (!people.length) {
     box.innerHTML = '<p class="muted">Todavía no hay compañeros públicos. Cada compañero sale aquí cuando acepta aparecer en la guía.</p>';
     return;
@@ -62,7 +67,9 @@ async function main() {
   const render = () => {
     const days = cal.filter((e) => !e.v && (e.p || []).includes(cur.id)).sort((a, b) => b.d.localeCompare(a.d));
     const secs = [...new Map(days.filter((e) => e.id && byId.has(e.id)).map((e) => [e.id, byId.get(e.id)])).values()];
-    const rivers = [...new Set(days.map((e) => e.r))].sort((a, b) => a.localeCompare(b, 'es'));
+    const knownRivers = new Set(index.map(s=>riverSlug(s.r)));
+    const riverHref = r => knownRivers.has(riverSlug(r)) ? '/rios/'+riverSlug(r)+'/' : '/?'+new URLSearchParams({q:r});
+    const rivers = [...new Set(days.map((e) => e.r).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
     const years = [...new Set(days.map((e) => e.d.slice(0, 4)))];
     const km = days.reduce((t, e) => t + (e.kp ?? e.k ?? 0), 0);
     const countries = [...new Set(days.map((e) => e.c).filter(Boolean))];
@@ -92,18 +99,23 @@ async function main() {
       </section>
       <section class="sect"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div></section>
       ${mates.size ? `<section class="sect"><h2>Con quién más ha remado</h2><p class="cp-mates">${[...mates].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, n]) => pById.get(id) && `<a class="cp-chip" href="${profileHref(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).filter(Boolean).join('')}</p></section>` : ''}
+      <section class="sect cp-gallery"><h2>Galería${cur.gallery.length ? ` <small>${cur.gallery.length}</small>` : ''}</h2>${cur.gallery.length ? `<div class="cp-gallery-grid">${cur.gallery.filter(p=>safePhoto(p.url)).map(p=>`<figure><a href="${esc(photothumb(safePhoto(p.url),1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url),650))}" alt="${esc(p.title||cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title||p.credit?`<figcaption>${esc(p.title||'')}${p.credit&&p.credit!==p.title?`<small>${esc(p.credit)}</small>`:''}</figcaption>`:''}</figure>`).join('')}</div>` : '<p class="muted">Todavía no hay fotos destacadas.</p>'}</section>
       <section class="sect" id="cp-calendar"><h2>Calendario de descensos</h2><div id="cp-calendar-body"></div></section>
       <section class="sect"><h2>Cronología</h2>
         ${years.map((y) => `<h3>${y}</h3><ol class="cp-tl">${days.filter((e) => e.d.startsWith(y)).map((e) => {
           const s = e.id && byId.get(e.id);
           const others = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);
-          return `<li><time datetime="${e.d}">${fmtDate(e.d)}</time> <i class="gb" style="background:${e.at ? '#4fb3d9' : gradeColor(e.g1)}">${esc(e.g || '–')}</i>
-            ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)} · ${esc(e.s || '')}</a>` : `${esc(e.r)} · ${esc(e.s || '')}`}${(e.kp ?? e.k) ? ` <small>${fmtKm(e.kp ?? e.k)} km</small>` : ''}
-            ${others.length ? `<span class="muted"> · con ${others.map((o) => `<a href="${profileHref(o.id)}">${esc(o.name)}</a>`).join(', ')}</span>` : ''}
-            ${e.u && e.b === 1 ? ` <a class="bm pub" href="${esc(e.u)}" target="_blank" rel="noopener">blog</a>` : ''}</li>`;
+          const image=safePhoto(e.im||s?.im);
+          const href=s ? '/?t='+encodeURIComponent(e.id) : null;
+          return `<li class="cp-ride"><div class="cp-ride-photo">${image ? (href ? `<a href="${href}" tabindex="-1">` : '')+`<img src="${esc(photothumb(image,360))}" alt="" loading="lazy" referrerpolicy="no-referrer">`+(href?'</a>':'') : '<span aria-hidden="true">≈</span>'}</div>
+            <div class="cp-ride-content"><div class="cp-ride-meta"><time datetime="${e.d}">${fmtDate(e.d)}</time>${e.c ? `<span>${esc(e.c)}</span>`:''}${e.g?`<i class="gb" style="background:${e.at ? '#4fb3d9' : gradeColor(e.g1)}">${esc(e.g)}</i>`:''}${(e.kp ?? e.k)?`<span>${fmtKm(e.kp ?? e.k)} km</span>`:''}</div>
+            <a class="cp-ride-river" href="${esc(riverHref(e.r))}">${esc(e.r)}</a>
+            <div class="cp-ride-title">${href?`<a href="${href}">${esc(e.s || e.r)}</a>`:esc(e.s || e.r)}</div>
+            ${others.length ? `<div class="cp-ride-mates">Con ${others.map(o=>`<a href="${profileHref(o.id)}">${esc(o.name)}</a>`).join(', ')}</div>` : ''}
+            ${e.u && e.b === 1 ? `<a class="cp-ride-blog" href="${esc(e.u)}" target="_blank" rel="noopener">Leer crónica ↗</a>` : ''}</div></li>`;
         }).join('')}</ol>`).join('')}
       </section>
-      <section class="sect"><h2>Ríos <small>${rivers.length}</small></h2><p>${rivers.map((r) => esc(r)).join(' · ')}</p></section>`;
+      <section class="sect"><h2>Ríos <small>${rivers.length}</small></h2><div class="cp-river-tags">${rivers.map(r=>`<a href="${esc(riverHref(r))}">${esc(r)}</a>`).join('')}</div></section>`;
     if (!route.id) document.title = `${cur.name} · Compañeros de ruta · The River Guide`;
     renderPicker();
     renderCalendar(days);
