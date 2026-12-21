@@ -192,7 +192,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], s.spotify && ['#musica', '🎵 Música'], ['#creditos', 'Créditos'],
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], ['#creditos', 'Créditos'], s.spotify && ['#musica', '🎵 Música'],
     siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -337,8 +337,8 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
           </section>
           ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
-          ${s.spotify ? `<section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2>${spotifyHtml(s.spotify)}<p class="note">La canción que elegimos para este descenso${s.spotify.title ? `: <b>${esc(s.spotify.title)}</b>` : ''}.</p></section>` : ''}
           ${creditsHtml(s)}
+          ${s.spotify ? `<section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2>${spotifyHtml(s.spotify)}<p class="note">La canción que elegimos para este descenso${s.spotify.title ? `: <b>${esc(s.spotify.title)}</b>` : ''}.</p></section>` : ''}
       </div>
 
 
