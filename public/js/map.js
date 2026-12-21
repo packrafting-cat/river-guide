@@ -17,7 +17,7 @@ const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const SET = getSettings();
 // Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
-const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'exp'].some((k) => params.has(k));
+const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'realizados', 'exp'].some((k) => params.has(k));
 const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
@@ -32,6 +32,7 @@ const state = {
   blog: params.get('blog') === '1',
   all: params.get('todos') === '1' || (!urlHasFilters && SET.showUnverified),
   pending: params.get('pendientes') === '1', // solo tramos pendientes de revisar (Map = 0)
+  done: params.get('realizados') === '1', // solo tramos que hemos bajado (sin los de guía)
   selected: params.get('t') || '',
   exp: params.get('exp') || '',
 };
@@ -49,6 +50,7 @@ function syncUrl() {
   if (state.blog) p.set('blog', '1');
   if (state.all) p.set('todos', '1');
   if (state.pending) p.set('pendientes', '1');
+  if (state.done) p.set('realizados', '1');
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
   if (!(layersOn.size === 1 && layersOn.has('puntos'))) p.set('capa', [...layersOn].join(',') || 'ninguna');
@@ -255,11 +257,11 @@ async function openTramo(id) {
 }
 
 function markerFor(s) {
-  const m = L.circleMarker(s.p, {
-    radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55,
-    dashArray: s.ok ? null : '2 3',
-  });
-  m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -6] });
+  // Tramo de guía aún no realizado: anillo del color de la dificultad con el centro blanco.
+  const m = L.circleMarker(s.p, s.nr
+    ? { radius: 7, weight: 3.5, color: colorFor(s), fillColor: '#fff', fillOpacity: s.ok ? 0.95 : 0.6, dashArray: s.ok ? null : '3 3' }
+    : { radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55, dashArray: s.ok ? null : '2 3' });
+  m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.nr ? '<br>🧭 Tramo de guía: aún no lo hemos bajado' : ''}${s.va ? `<br>↔ ${s.va} ${s.va === 1 ? 'variante' : 'variantes'}` : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -6] });
   m.on('click', () => openTramo(s.id));
   return m;
 }
@@ -271,6 +273,7 @@ function filtered() {
   return all.filter((s) =>
     (!expIds || expIds.has(s.id)) &&
     byStatus(s) &&
+    (!state.done || !s.nr) &&
     (!state.country || inCountry(s, state.country)) &&
     (!state.region || s.rg === state.region) &&
     (!state.basin || s.cu === state.basin) &&
@@ -282,7 +285,7 @@ function filtered() {
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all || state.pending].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all || state.pending, state.done].filter(Boolean).length;
 }
 
 let firstRender = true;
@@ -334,7 +337,8 @@ function buildChips() {
     `<button type="button" class="chip" data-grade="${g.id}" title="${g.title || ''}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
   $('#f-kinds').innerHTML = Object.entries(KINDS).map(([k, l]) =>
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
-  $('#legend').innerHTML = GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('');
+  $('#legend').innerHTML = GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
+    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>';
 }
 
 function bindFilters() {
@@ -355,6 +359,8 @@ function bindFilters() {
     if (state.all && state.pending) { state.pending = false; $('#f-pending').checked = false; }
     refreshSelects(); render();
   });
+  $('#f-done').checked = state.done;
+  $('#f-done').addEventListener('change', (e) => { state.done = e.target.checked; render(); });
   $('#f-pending').checked = state.pending;
   $('#f-pending').addEventListener('change', (e) => {
     state.pending = e.target.checked;
@@ -375,9 +381,9 @@ function bindFilters() {
     b.setAttribute('aria-pressed', state.kinds.has(k)); render();
   });
   $('#btn-reset').addEventListener('click', () => {
-    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false });
+    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false, done: false });
     state.grades.clear(); state.kinds.clear();
-    $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false;
+    $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false; $('#f-done').checked = false;
     buildChips(); refreshSelects(); render();
     map.setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
   });
@@ -546,6 +552,8 @@ function detailHtml(d) {
       ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.links?.blog ? `<a class="btn primary blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a> ` : ''}${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${communityBar(d)}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
+      ${d.done === false ? '<p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Datos de otras fuentes, sin comprobar en el río.</p>' : ''}
+      ${d.variants?.length ? `<p class="variants-note">↔ ${d.variants.length} ${d.variants.length === 1 ? 'variante' : 'variantes'} con otros embarques o desembarques: ${d.variants.slice(0, 3).map((v) => esc(v.name)).join(' · ')}${d.variants.length > 3 ? '…' : ''}${d.page ? ` · <a href="${esc(d.page)}#variantes">ver variantes, GPX y perfiles →</a>` : ''}</p>` : ''}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>
         <p><b>Inicio:</b> ${esc(d.putIn || '—')} ${pointLinks(d.start)}</p>

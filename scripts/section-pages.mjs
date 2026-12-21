@@ -128,7 +128,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=16">
+  <link rel="stylesheet" href="/css/tramo.css?v=17">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -196,9 +196,11 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
     title, url, km: s.track?.km || s.km || null, split: s.split || null,
     points: (s.points || []).filter((p) => p.lat != null).map((p) => ({ t: p.type, n: p.name, g: p.grade, pk: p.pk, la: p.lat, lo: p.lon })),
+    variants: (s.variants || []).map((v) => ({ id: v.id, n: v.name, km: v.km, start: v.start, end: v.end, track: v.track, loop: v.loop, kind: s.kind || null })),
   };
+  const vars = s.variants || [];
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
+  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -242,6 +244,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
       </header>
       <div id="cm-bar-slot"></div>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
+      ${s.done === false ? '<p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>' : ''}
       <nav class="tr-jump" aria-label="En esta página">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</nav>
 
       <div class="tr-grid">
@@ -271,9 +274,20 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
             ${s.end ? '' : '<p class="note">Falta la coordenada del desembarque en la hoja.</p>'}
             <p class="note">${s.points?.length ? 'PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. ' : 'Aún no tenemos rápidos ni peligros situados en este tramo. '}Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Rápidos y peligros · ${s.river} · ${s.section}`)}">avísanos de cualquier cambio →</a></p>
           </section>
+          ${vars.length ? `<section id="variantes" class="tr-block"><h2>↔ Variantes y GPX <small>${vars.length}</small></h2>
+            <p class="note">Otras formas de hacer este tramo: embarques y desembarques alternativos, y descensos más cortos o más largos. Sus embarques y desembarques también están en la tabla de puntos, con su PK.</p>
+            <ul class="tr-variants">${vars.map((v) => `<li data-v="${esc(v.id)}">
+              <div class="vt"><b>${esc(v.name)}</b>${v.putIn || v.takeOut ? `<small>${esc(v.putIn || '¿?')} → ${esc(v.takeOut || '¿?')}</small>` : ''}</div>
+              <div class="vm">${[v.km && `${fmtKm(v.km)} km`, v.grade && `Grado ${esc(v.grade)}`, v.drop != null && v.grad != null && `${Math.round(v.drop)} m de desnivel · ${String(v.grad).replace('.', ',')} m/km`,
+                v.days.length ? `${v.days.length} ${v.days.length === 1 ? 'descenso' : 'descensos'}: ${v.days.slice(-3).reverse().map((d) => `<a href="/calendario/?dia=${d}">${fmtDate(d)}</a>`).join(', ')}${v.days.length > 3 ? '…' : ''}` : (v.done ? '' : 'sin descenso registrado'),
+                v.track ? (v.gps ? 'track GPS' : 'trazado por el cauce') : 'sin trazado'].filter(Boolean).join(' · ')}</div>
+              <div class="vb">${v.track || v.start ? `<button type="button" class="btn mini" data-vmap="${esc(v.id)}">Ver en el mapa</button>` : ''}${v.track ? `<button type="button" class="btn mini" data-vprof="${esc(v.id)}">Perfil</button>` : ''}${v.links.gpx ? `<a class="btn mini" href="${esc(v.links.gpx)}" download>⬇ GPX</a>` : ''}${v.links.kml ? `<a class="btn mini" href="${esc(v.links.kml)}">KML</a>` : ''}${v.links.wikiloc ? `<a class="btn mini" href="${esc(v.links.wikiloc)}" target="_blank" rel="noopener">Wikiloc</a>` : ''}${v.links.blog ? `<a class="btn mini" href="${esc(v.links.blog)}" target="_blank" rel="noopener">📖 Blog</a>` : ''}</div>
+            </li>`).join('')}</ul>
+          </section>` : ''}
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
           ${s.highlights ? `<section id="peligros" class="tr-block tr-hazard"><h2>⚠️ Rápidos, peligros y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            ${vars.some((v) => v.track) ? `<div class="tr-pvar" role="group" aria-label="Perfil de"><button type="button" class="chip" data-vprof="" aria-pressed="true">Este tramo</button>${vars.filter((v) => v.track).map((v) => `<button type="button" class="chip" data-vprof="${esc(v.id)}" aria-pressed="false">${esc(v.name)}</button>`).join('')}</div>` : ''}
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
@@ -360,7 +374,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=23"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=24"></script>');
 }
 
 const mainBasin = (list) => {

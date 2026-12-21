@@ -224,3 +224,18 @@
 /* Logo de relleno en la cabecera de la página del tramo */
 .tr-hero-logo { display: grid; place-items: center; }
 .tr-hero-logo img { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 18px; padding: 7px; opacity: .92; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+
+/* ↔ Variantes del tramo (otros embarques y desembarques, GPX y perfil) */
+.tr-variants { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.tr-variants li { border: 1px solid #e3d6ec; border-left: 4px solid #7b3fa0; border-radius: 10px; padding: 9px 12px; background: #fbf8fd; }
+.tr-variants li.on { background: #f1e7f7; box-shadow: 0 0 0 2px #7b3fa0 inset; }
+.tr-variants .vt b { color: #4a2163; }
+.tr-variants .vt small { display: block; color: #6b5a76; margin-top: 2px; }
+.tr-variants .vm { font-size: 13px; color: #555; margin: 4px 0 6px; }
+.tr-variants .vb { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-variants .btn.mini { padding: 4px 10px; font-size: 13px; }
+.tr-pvar { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.tr-pvar .chip { border: 1px solid #cdb8dc; background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 13px; cursor: pointer; }
+.tr-pvar .chip[aria-pressed="true"] { background: #7b3fa0; border-color: #7b3fa0; color: #fff; }
+/* 🧭 Tramo de guía aún no realizado */
+.warn.nr-warn { background: #eef4fb; color: #1d4e7a; border-left: 4px solid #2f6fae; }

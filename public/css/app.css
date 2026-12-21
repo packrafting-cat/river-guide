@@ -565,3 +565,8 @@ a.cm-btn { text-decoration: none; }
 
 /* Casilla «Agrupar tramos cercanos en un número» al pie del selector de capas del mapa */
 .rg-cluster-opt label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* 🧭 Tramos de guía aún no realizados y ↔ variantes */
+.legend i.nr-ring { background: #fff; border: 2.5px solid #2f6fae; box-shadow: none; }
+.warn.nr-warn { background: #eef4fb; color: #1d4e7a; border-left: 4px solid #2f6fae; }
+.variants-note { font-size: 13px; background: #fbf8fd; border-left: 4px solid #7b3fa0; padding: 7px 10px; border-radius: 8px; color: #4a2163; }
