@@ -50,7 +50,19 @@ if (el && window.L && secs.length) {
       }).catch(() => {});
     }
   }
-  if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
+  // Encuadre sin puntos perdidos: una coordenada mal puesta en la hoja (p. ej. al otro lado del mundo)
+  // no debe aplastar el resto. Con 5 o más tramos, se ignoran los embarques a más de 800 km de la mediana.
+  let fit = bounds;
+  if (secs.length >= 5) {
+    const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+    const c = L.latLng(med(secs.map((s) => s.s[0])), med(secs.map((s) => s.s[1])));
+    const near = secs.filter((s) => c.distanceTo(s.s) < 800000);
+    if (near.length && near.length < secs.length) {
+      fit = L.latLngBounds([]);
+      for (const s of near) { fit.extend(s.s); if (s.e && c.distanceTo(s.e) < 800000) fit.extend(s.e); }
+    }
+  }
+  if (fit.isValid()) map.fitBounds(fit, { padding: [30, 30], maxZoom: 13 });
 } else if (el) {
   el.closest('section')?.remove();
   document.querySelector('.tr-jump a[href="#mapa"]')?.remove();
