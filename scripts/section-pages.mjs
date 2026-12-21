@@ -8,7 +8,8 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge } from '../public/js/tramo-info.js';
+import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
@@ -171,7 +172,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
     s.books?.length && ['Bibliografía', booksHtml(s.books)],
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
-    !s.slalom && s.track?.loop && ['Track', s.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
+    !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
     s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
@@ -286,7 +287,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
               ${s.end && !s.track ? '<li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>' : ''}
               ${s.end || s.track ? '<li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>' : ''}
             </ul>
-            <p class="note">${s.track?.source === 'gpx' ? 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ' : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">${s.track?.source === 'gpx' ? (s.split && s.split.mode !== 'canal' ? 'El track es el grabado durante el descenso. El mapa muestra solo el tramo por el río; con el botón «Ver en el mapa toda la ruta» de la ficha se añade la aproximación o la vuelta fuera del río (en naranja punteado). ' : 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
             <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
@@ -356,7 +357,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=20"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=21"></script>');
 }
 
 const mainBasin = (list) => {

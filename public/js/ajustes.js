@@ -18,7 +18,7 @@ function render() {
   <form id="aj-form">
     <section class="aj-card"><h2>🗺️ Mapa</h2>
       <h3>Tipo de mapa</h3><div class="aj-row">${radio('base', '', [['topo', 'Topográfico'], ['osm', 'Callejero'], ['sat', 'Satélite']], s.base)}</div>
-      <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}</div>
+      <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}${check('layer-vueltas', '↻ Vueltas de las rutas circulares', s.layers.includes('vueltas'))}</div>
       <h3>Vista al abrir el mapa</h3><div class="aj-row">${radio('view', '', [['default', 'La de siempre (Europa)'], ['last', 'La última que miré'], ['location', 'Mi ubicación'], ['place', 'Un país o región']], s.view)}</div>
       <div class="aj-row aj-place"${s.view === 'place' ? '' : ' hidden'}>
         <label>País <select name="pais"><option value="">—</option>${countries.map((c) => `<option${c === s.place.pais ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
@@ -80,7 +80,7 @@ async function renderBoats(mine) {
 function read(f) {
   const s = getSettings();
   const fd = new FormData(f);
-  const layers = ['puntos', 'trazados'].filter((l) => f[`layer-${l}`].checked);
+  const layers = ['puntos', 'trazados', 'vueltas'].filter((l) => f[`layer-${l}`].checked);
   return {
     base: fd.get('base') || s.base,
     layers: layers.length ? layers : ['puntos'],
