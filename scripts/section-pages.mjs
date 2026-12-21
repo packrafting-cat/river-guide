@@ -9,6 +9,7 @@ import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
+import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
 
@@ -83,7 +84,7 @@ function creditsHtml(s) {
   if (s.flow?.min || s.flow?.good || s.flow?.max) li.push('<b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.');
   if (s.start) li.push(`<b>Meteo:</b> ${src('open-meteo', 'Open-Meteo')} y ${src('windy', 'Windy')}. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).`);
   li.push('<b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.');
-  if (s.gallery?.length || s.image) li.push('<b>Fotos:</b> Packrafting.cat (Google Fotos), salvo que se indique otra cosa.');
+  if (s.gallery?.length || s.image) li.push('<b>Fotos:</b> crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.');
   if (s.spotify) li.push('<b>Música:</b> reproductor de Spotify.');
   return `<section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul>${li.map((x) => `<li>${x}</li>`).join('')}</ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>`;
 }
@@ -306,12 +307,11 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
           </section>` : ''}
           ${(() => {
         if (!s.gallery?.length) return '';
-        const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
-        const all = [...(s.image ? [base(s.image)] : []), ...s.gallery.filter((u) => u !== base(s.image))];
+        const all = tramoPhotos(s);
         return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
-          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u)}=w400-h300-c" alt="${esc(title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
+          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u.mosaic || u.thumb || u.src)}" alt="${esc(u.alt || title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
           ${all.length > 3 ? `<p class="gal-actions"><button type="button" class="btn" data-gal-more aria-expanded="false">Ver más fotos (${all.length - 3})</button></p>` : ''}
-          <p class="note">Fotos de Packrafting.cat en Google Fotos.${(s.albums || []).map((u, i) => ` <a class="gphotos" href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum en Google Fotos${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
+          <p class="note">${s.gallery.some(u => typeof u === 'object' && u.url) ? 'Fotos aportadas por el autor de la ruta · originales en Wikiloc disponibles en el visor.' : 'Fotos de Packrafting.cat en Google Fotos.'}${(s.albums || []).map((u, i) => ` <a class="gphotos" href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum en Google Fotos${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
         </section>`;
       })()}
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
@@ -322,7 +322,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
               ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
               ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}
             </div>
-            <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track grabado por Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
+            <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track registrado y aportado a Packrafting.cat. ' : s.track ? 'El GPX del cauce sale de OpenStreetMap y es orientativo. ' : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
             ${days.length ? `<ul class="tr-dates">${days.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>${(() => {

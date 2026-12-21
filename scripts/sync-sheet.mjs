@@ -367,10 +367,21 @@ function buildSection(get, id, sourceRow) {
   const publishFlag = clean(get('Publish')).toLowerCase();
   const blogState = blogLink && /^https:\/\/blog\.packrafting\.cat\//.test(blogLink) ? (publishFlag === 's' ? 'published' : 'draft') : null;
   const published = blogState === 'published';
+  // Crédito autorizado solo para esta ruta; no publica la ficha privada del socio.
+  const routeAuthor = publishFlag === 's' ? clean(get('Autor público de ruta')) : '';
+  const publicAsset = (header, ext) => {
+    const expected = `${SITE}/data/gpx/${id}.${ext}`;
+    return /^[a-z0-9-]+$/.test(id) && url(get(header)) === expected ? expected : null;
+  };
+  let externalGallery = [];
+  if (routeAuthor) try {
+    const list = JSON.parse(get('Galería Wikiloc') || '[]');
+    if (Array.isArray(list)) externalGallery = list.filter(p => p && /^https:\/\/(?:s\d+\.wklcdn\.com|www\.wikiloc\.com)\/image_/.test(p.src || '') && /^https:\/\/www\.wikiloc\.com\/[^\s]+\/photo-\d+$/.test(p.url || '')).slice(0, 100).map(p => ({ src: p.src, url: p.url, caption: clean(p.caption), credit: clean(p.credit) || routeAuthor }));
+  } catch {}
   const hasPost = !!blogState;
   // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
   const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature
-    : hasPost && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
+    : (hasPost || (routeAuthor && !sheetIsPlaceholder)) && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -424,7 +435,7 @@ function buildSection(get, id, sourceRow) {
     boatNames: clean(get('Packrafts')) || undefined,
     // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
     books: bookRefs(get),
-    author: authorOf(get('Persona')) || undefined,
+    author: routeAuthor && !/@/.test(routeAuthor) ? { name: routeAuthor, org: 'Packrafting.cat' } : authorOf(get('Persona')) || undefined,
     spotify: spotifyOf(get('Spotify')) || undefined,
     // 41 · Topos Dirk©: «Topo Dirk» (nombre en su índice) y «Topo Dirk disponible» (1/0).
     topo: /^1$/.test(clean(get('Topo Dirk disponible'))) || url(get('Topo Dirk URL'))
@@ -445,6 +456,8 @@ function buildSection(get, id, sourceRow) {
     // GPX propio en Google Drive (columna «GPX»): track grabado, mejor que el cauce de OpenStreetMap.
     gpxId: (clean(get('GPX')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
     kmlId: (clean(get('KML')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
+    publicGpx: publicAsset('GPX público', 'gpx') || undefined,
+    publicKml: publicAsset('KML público', 'kml') || undefined,
     // GPX de una ruta aportada por un colaborador (/admin/propuestas/): la columna GPX apunta a /api/gpx/p<n>.gpx.
     storeGpx: (clean(get('GPX')).match(/\/api\/gpx\/(p\d+)\.gpx/) || [])[1] || null,
     flatwater,
@@ -457,10 +470,10 @@ function buildSection(get, id, sourceRow) {
     // Foto entera (sin recortar) para la ficha y versión grande para el visor.
     image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
     imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
-    gallery: pick?.gallery?.length ? pick.gallery : null,
+    gallery: [...(pick?.gallery || []), ...externalGallery].length ? [...(pick?.gallery || []), ...externalGallery] : null,
     // Álbumes completos de Google Fotos (para el enlace desde la galería).
     albums: pick?.gallery?.length ? [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u)) : null,
-    imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
+    imageCaption: (hasPost || routeAuthor) ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     videos: videoList(get),
     links: Object.fromEntries(Object.entries({
@@ -547,7 +560,7 @@ async function main() {
     await loadPicks();
     await loadWikilocGpx();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1'])).digest('hex').slice(0, 12);
     if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
@@ -592,9 +605,11 @@ async function main() {
   for (const s of sections) {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
-    if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
+    if (s.publicGpx) s.links = { ...s.links, gpx: s.publicGpx };
+    else if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
     else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocGpxKey}.gpx` };
-    if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
+    if (s.publicKml) s.links = { ...s.links, kml: s.publicKml };
+    else if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
     else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocGpxKey}.kml` };
     delete s.kmlId;
     // whitewater.guide: la columna wwGuideUrl manda; si no, el emparejado de confianza alta (embarque y
