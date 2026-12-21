@@ -10,9 +10,16 @@ const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, head
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
-const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',other:'Otros ajustes'};
+const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',other:'Otros ajustes'};
 const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo']);
 const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+// «Completa tu ficha»: campos propuestos y fila lista para pegar en «Compañeros» (Qué aporta · … · Instagram · Web / blog · YouTube · Wikiloc).
+const PF=[['who','Quién lo envía'],['about','Presentación (→ Qué aporta)'],['zone','Dónde rema'],['boat','Packraft o kayak (→ Packrafts)'],['instagram','Instagram'],['web','Web / blog'],['youtube','YouTube'],['wikiloc','Wikiloc'],['strava','Strava (sin columna: va en notas)']];
+function profileBlock(pf){
+ const val=(k,v)=>k==='who'?(v==='self'?'La propia persona':'Otra persona'):/^https:/.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v);
+ const row=['instagram','web','youtube','wikiloc'].map(k=>pf[k]||'').join('\t');
+ return `<dl class="cp-profile-prop">${PF.filter(([k])=>pf[k]).map(([k,l])=>`<dt>${l}</dt><dd>${val(k,pf[k])}</dd>`).join('')}</dl><p class="meta">Fila para «Compañeros» (columnas Instagram → Wikiloc): <button type="button" onclick="navigator.clipboard.writeText(this.dataset.row).then(()=>this.textContent='¡Copiado!')" data-row="${esc(row)}">Copiar</button> · la presentación va en «Qué aporta».</p>`;
+}
 function cpItem(c,closed=false){
  const p=c.payload?.photo, image=https(p?.url||c.payload?.url), source=https(p?.source);
  const automatic=autoKinds.has(c.kind);
@@ -23,6 +30,7 @@ function cpItem(c,closed=false){
  ${c.text?`<p>${esc(c.text)}</p>`:''}
  ${image?`<p><a href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a> ${source?`· <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}</p>`:''}
  ${p?.title||p?.credit?`<p class="meta">${esc(p.title||'')} ${esc(p.credit||'')}</p>`:''}
+ ${c.kind==='profile'&&c.payload?.profile?profileBlock(c.payload.profile):''}
  ${!closed?`<p class="meta">${isPrivacy?'Verifica que la petición corresponde a la persona interesada. ':''}${note}</p><div class="acts"><button class="ok" onclick="rgSet('companion',${c.id},'done')">${automatic?'Aprobar y aplicar':c.kind==='noindex'?'Confirmar preferencia':'Marcar como hecho'}</button><button class="no" onclick="rgSet('companion',${c.id},'rejected')">Descartar</button><a href="/admin/companeros/fotos/?c=${encodeURIComponent(c.companion)}" target="_blank" rel="noopener">Selector de fotos ↗</a></div>`:''}</div>`;
 }
 const goto = (sid) => `<a class="goto" href="/?t=${encodeURIComponent(sid)}" target="_blank" rel="noopener">Abrir el tramo ↗</a>`;

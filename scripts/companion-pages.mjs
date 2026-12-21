@@ -7,14 +7,31 @@ import { validCompanionId, companionPath } from '../public/js/companion-director
 const marker = '<!-- generated companion profile -->';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const set = (html, pattern, value) => html.replace(pattern, (_, prefix) => prefix + esc(value));
+const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const since = (d) => (/^\d{4}-\d{2}/.test(d || '') ? `${MONTHS[Number(d.slice(5, 7)) - 1]} de ${d.slice(0, 4)}` : '');
+const ROLE = { honor: 'Colaborador de honor de Packrafting.cat', destacado: 'Colaborador destacado de Packrafting.cat' };
+/** Antetítulo del perfil: rol o pertenencia a la asociación. */
+export const eyebrow = (c) => ROLE[c.role] || (c.socio || c.role === 'socio' ? 'Socio de la Asociación Packrafting.cat' : 'Compañero de ruta de Packrafting.cat');
+/** Entradilla del perfil: lo que ha remado con nosotros, en una frase. */
+export function lead(c) {
+  const n = Number(c.descents) || 0, km = Number(c.km) || 0, p = (c.countries || []).length;
+  if (!n) return 'Su ficha en The River Guide: ríos, mapa de tramos y calendario de descensos.';
+  const parts = [`${n} descenso${n === 1 ? '' : 's'}`];
+  if (km) parts.push(`${km.toLocaleString('es-ES')} km`);
+  if (p > 1) parts.push(`${p} países`);
+  const tail = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}` : parts[0];
+  return `${tail} remando con Packrafting.cat${c.first ? ` desde ${since(c.first)}` : ''}. Sus ríos, su mapa y su calendario.`;
+}
 export function profileHTML(root, c, site) {
   const url = `${site.replace(/\/$/,'')}${companionPath(c.id)}`;
   const title = `${c.name} · Compañeros de ruta · The River Guide by Packrafting.cat`;
-  const desc = `${c.name}: sus descensos, ríos, calendario y mapa de tramos compartidos con Packrafting.cat.`;
+  const desc = `${c.name}: ${lead(c)}`;
   let html = root.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n${marker}`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/<p class="eyebrow">[^<]*<\/p>/, () => `<p class="eyebrow">${esc(eyebrow(c))}</p>`)
     .replace(/<h1>Compañeros de ruta<\/h1>/, () => `<h1>${esc(c.name)}</h1>`)
-    .replace('<div id="cp"><p class="loading">Cargando…</p></div>', () => `<div id="cp"><p>${esc(c.name)} · ${Number(c.descents)||0} descensos. <a href="/companeros/">Todos los compañeros de ruta</a>.</p><p class="loading">Cargando…</p></div>`);
+    .replace(/<p class="lead">[^<]*<\/p>/, () => `<p class="lead">${esc(lead(c))}</p>`)
+    .replace('<div id="cp"><p class="loading">Cargando…</p></div>', () => `<div id="cp" data-profile="${esc(c.id)}"><p>${esc(c.name)} · ${Number(c.descents)||0} descensos. <a href="/companeros/">Todos los compañeros de ruta</a>.</p><p class="loading">Cargando…</p></div>`);
   for (const [pattern,val] of [[/(<meta name="description" content=")[^"]*/,desc],[/(<link rel="canonical" href=")[^"]*/,url],[/(<meta property="og:title" content=")[^"]*/,title],[/(<meta name="twitter:title" content=")[^"]*/,title],[/(<meta property="og:description" content=")[^"]*/,desc],[/(<meta name="twitter:description" content=")[^"]*/,desc],[/(<meta property="og:url" content=")[^"]*/,url]]) html=set(html,pattern,val);
   if (/^https:\/\//.test(c.avatar||'')) {
     html=set(html,/(<meta property="og:image" content=")[^"]*/,c.avatar);

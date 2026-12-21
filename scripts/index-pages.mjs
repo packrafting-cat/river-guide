@@ -653,9 +653,9 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   const tCp = await template(publicDir, 'companeros');
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
-    h1: 'Compañeros de ruta', lead: 'Con quién hemos bajado cada río. Elige un compañero para ver su cronología, sus ríos y el mapa de sus tramos. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=4',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=1">\n</head>'))) n++;
+    h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=5',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.
   const tPr = await template(publicDir, 'proponer');

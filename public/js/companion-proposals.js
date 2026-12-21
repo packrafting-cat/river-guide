@@ -1,9 +1,9 @@
 import { cid } from './comunidad.js?v=6';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
-export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','other':'Otros ajustes'};
+export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','profile':'Completar la ficha (presentación y redes)','other':'Otros ajustes'};
 export function proposeCompanion(person, initial='avatar') {
   const d=document.createElement('dialog');d.className='cp-proposal';
-  const options=Object.entries(labels).filter(([k])=>k!=='remove-photo'||person.gallery?.length).filter(([k])=>k!=='remove-avatar'||person.avatar);
+  const options=Object.entries(labels).filter(([k])=>k!=='profile').filter(([k])=>k!=='remove-photo'||person.gallery?.length).filter(([k])=>k!=='remove-avatar'||person.avatar);
   if(!options.some(([k])=>k===initial))initial='avatar';
   d.innerHTML=`<div class="cp-proposal-header"><h2>Proponer un cambio</h2><form method="dialog"><button aria-label="Cerrar">×</button></form></div><p class="cp-proposal-person">${esc(person.name)}</p><p class="muted">Revisaremos la propuesta antes de modificar la ficha.</p>
   <form id="cp-proposal-form"><label>¿Qué quieres cambiar?<select name="kind">${options.map(([k,l])=>`<option value="${k}"${k===initial?' selected':''}>${esc(l)}</option>`).join('')}</select></label>

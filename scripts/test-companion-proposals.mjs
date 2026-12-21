@@ -18,3 +18,12 @@ test('photo approvals patch only the relevant slot; deduplicate and remove by UR
  assert.equal(photoProposalPatch('add-photo',{photo:q},current).gallery.length,2);
  assert.throws(()=>photoProposalPatch('noindex',{},current));
 });
+test('ficha: asistente «Completa tu ficha» (presentación y redes)', async () => {
+  const { normalizeProposal, normalizeProfile } = await import('../functions/_lib/companion-proposals.js');
+  const ok = normalizeProposal({ id: 'vanessa-boldu', kind: 'profile', permission: true, profile: { about: 'Remo en packraft', instagram: 'https://www.instagram.com/vane.rios/', web: 'http://vanessa.blog' } });
+  assert.deepEqual(ok.data.profile, { about: 'Remo en packraft', instagram: '@vane.rios', web: 'https://vanessa.blog/' });
+  assert.ok(normalizeProposal({ id: 'vanessa-boldu', kind: 'profile', profile: { about: 'x' } }).error, 'sin consentimiento');
+  assert.ok(normalizeProfile({ youtube: 'htp:/ mal' }).error);
+  assert.ok(normalizeProfile({ instagram: 'no vale!' }).error);
+  assert.ok(normalizeProfile({ who: 'self' }).error, 'vacío');
+});

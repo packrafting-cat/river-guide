@@ -45,7 +45,7 @@ import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
-import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
+import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints } from './points.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -792,6 +792,8 @@ function companionRow(get, s, row) {
     row, id: s?.id || null, r: clean(get('Río')), s: clean(get('Tramo')), d: parseDate(clean(get('Dia'))) || null,
     text, list, ids: found.map((c) => c.id), pub, unknown, review: !list && needsReview(text),
     albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
+    // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
+    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1 }; })(),
   });
   if (s) {
     s.companions = pub;
@@ -1076,19 +1078,29 @@ async function writeCompanions(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const rows = [...ROWCOMP.values()];
   const stats = (id) => {
-    const mine = rows.filter((x) => x.ids.includes(id));
+    const mine = rows.filter((x) => x.ids.includes(id) && !x.v); // las visitas no cuentan como descensos
     const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
     const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
     return {
       descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
-      rivers: new Set(secs.map((x) => x.river)).size, km: Math.round(mine.reduce((t, x) => t + (byId.get(x.id)?.km || 0), 0)),
+      rivers: new Set(secs.map((x) => x.river)).size, km: Math.round(mine.reduce((t, x) => t + (x.kp ?? byId.get(x.id)?.km ?? 0), 0)),
       countries: [...new Set(secs.map((x) => x.country).filter(Boolean))],
     };
   };
   // Público: solo quien ha aceptado.
   const expertIn = (c) => { const r = COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id); return r && YES.test(r['Permiso experto'] || '') ? String(r['Experto en'] || '').split(/\s*[,;]\s*/).filter(Boolean) : undefined; };
   const boatsOf = (c) => { const r = COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id); const b = boatRefs(r?.Packrafts); return b.length ? b : undefined; };
-  const pub = COMP.list.filter((c) => c.publish).map((c) => ({ id: c.id, name: c.name, avatar: c.avatar, expert: expertIn(c), boats: boatsOf(c), ...stats(c.id) }))
+  // Ficha pública (Publicar = s): socio, rol, presentación y enlaces que la persona ha aceptado publicar.
+  const rowOf = (c) => COMP_ROWS.find((x) => COMP.find(x.Nombre)?.id === c.id) || {};
+  const httpsUrl = (v) => { try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`); return u.protocol === 'https:' && !u.username ? u.href : null; } catch { return null; } };
+  const igUrl = (v) => { const h = String(v || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, ''); return /^[A-Za-z0-9._]{1,30}$/.test(h) ? `https://www.instagram.com/${h}/` : null; };
+  const linksOf = (r) => {
+    const l = { instagram: igUrl(r.Instagram), web: r['Web / blog'] ? httpsUrl(r['Web / blog']) : null, youtube: r.YouTube ? httpsUrl(r.YouTube) : null, wikiloc: r.Wikiloc ? httpsUrl(r.Wikiloc) : null };
+    const out = Object.fromEntries(Object.entries(l).filter(([, v]) => v));
+    return Object.keys(out).length ? out : undefined;
+  };
+  const roleOf = (c, r) => { const v = normName(r.Rol || ''); return /honor/.test(v) ? 'honor' : /destacad/.test(v) ? 'destacado' : /socio/.test(v) || c.socio ? 'socio' : undefined; };
+  const pub = COMP.list.filter((c) => c.publish).map((c) => { const r = rowOf(c); return { id: c.id, name: c.name, avatar: c.avatar, socio: c.socio || undefined, role: roleOf(c, r), about: String(r['Qué aporta'] || '').trim().slice(0, 400) || undefined, links: linksOf(r), expert: expertIn(c), boats: boatsOf(c), ...stats(c.id) }; })
     .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
   // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).
