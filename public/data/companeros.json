@@ -310,6 +310,24 @@
     ]
   },
   {
+    "id": "sergi-tur",
+    "name": "Sergi Tur",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 24,
+    "days": 21,
+    "first": "2025-03-18",
+    "last": "2026-07-06",
+    "rivers": 5,
+    "km": 445,
+    "countries": [
+      "España",
+      "Finlandia",
+      "Estados Unidos"
+    ]
+  },
+  {
     "id": "curro",
     "name": "Curro",
     "avatar": null,

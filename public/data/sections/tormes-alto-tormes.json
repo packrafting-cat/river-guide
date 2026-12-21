@@ -29,7 +29,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "spotify": {
     "id": "1bhKFWkQ4cQtk9GOgx7jb5",
@@ -158,10 +158,11 @@
   },
   "companions": [
     "miguel-angel-hernandez",
+    "sergi-tur",
     "fredy",
     "chris-cuozzo"
   ],
-  "companionsOthers": 3,
+  "companionsOthers": 2,
   "repeats": 2,
   "points": [
     {

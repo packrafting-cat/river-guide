@@ -31,7 +31,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "spotify": {
     "id": "7Al0ADUt8SCPiQIBbTcNdR",
@@ -165,9 +165,10 @@
     "trailCode": "https://thetrailcode.com/rios/jerte/del-puente-del-balneario-al-charco-del-puente-de-el-torno"
   },
   "companions": [
-    "fredy"
+    "fredy",
+    "sergi-tur"
   ],
-  "companionsOthers": 2,
+  "companionsOthers": 1,
   "repeats": 2,
   "points": [
     {

@@ -39,7 +39,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "grade": "III",
   "gmin": 3,
@@ -55,9 +55,9 @@
   "year": 2026,
   "date": "2026-02-15",
   "wikilocId": "250833874",
-  "gpxId": "1gKndyOdJarJ__MTmTVyKDwCodwdzJTno",
+  "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "done": true,
   "blogState": "draft",
   "source": {
@@ -119,8 +119,6 @@
     "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO",
     "photos": "https://photos.app.goo.gl/2HLxnfQwRRHFc8Ru8",
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
-    "gpx": "https://drive.google.com/uc?export=download&id=1gKndyOdJarJ__MTmTVyKDwCodwdzJTno",
-    "kml": "https://drive.google.com/uc?export=download&id=1j_WU57zVtnMYjbE3vwEdQ0t5nrAbSTWI",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-viejo-de-la-colomina-al-puente-de-la-a-1605"
   },
   "companions": [
@@ -130,24 +128,17 @@
   ],
   "countries": null,
   "track": {
-    "km": 1,
-    "matched": true,
-    "source": "gpx"
+    "km": 12.38,
+    "matched": true
   },
   "page": "/rios/isabena/t3-tramo-bajo-de-la-colomina-a-torrelabad/",
   "engagement": null,
-  "profile": {
-    "km": 1,
-    "drop": 18,
-    "grad": 17.6,
-    "top": 41.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "split": null,
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "pendiente media de 17,6 m/km y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
   }
 }

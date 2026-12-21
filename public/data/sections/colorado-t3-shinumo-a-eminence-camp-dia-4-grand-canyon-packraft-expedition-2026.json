@@ -38,7 +38,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "grade": "II-III",
   "gmin": 2,
@@ -331,9 +331,10 @@
     "jules-galende",
     "vanessa-boldu",
     "edu-munoz",
-    "oscar-perez"
+    "oscar-perez",
+    "sergi-tur"
   ],
-  "companionsOthers": 8,
+  "companionsOthers": 7,
   "points": [
     {
       "type": "camp",

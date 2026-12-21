@@ -31,7 +31,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "spotify": {
     "id": "7Al0ADUt8SCPiQIBbTcNdR",
@@ -163,9 +163,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205376943.kml"
   },
   "companions": [
-    "fredy"
+    "fredy",
+    "sergi-tur"
   ],
-  "companionsOthers": 1,
   "repeats": 2,
   "points": [
     {

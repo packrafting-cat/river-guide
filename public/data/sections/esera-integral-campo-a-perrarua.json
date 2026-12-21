@@ -39,7 +39,7 @@
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
-    "id": null
+    "id": "sergi-tur"
   },
   "grade": "III-IV",
   "gmin": 3,
@@ -147,11 +147,12 @@
     "ester",
     "virginie-simarro",
     "cathy-o-dowd",
+    "sergi-tur",
     "pau-bordes",
     "javi",
     "raquel-linares"
   ],
-  "companionsOthers": 2,
+  "companionsOthers": 1,
   "repeats": 9,
   "points": [
     {

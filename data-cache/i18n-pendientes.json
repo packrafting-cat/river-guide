@@ -1,6 +1,6 @@
 {
- "pages": 1564,
- "missing": 1110,
+ "pages": 1563,
+ "missing": 1109,
  "list": [
   {
    "t": "Material",
@@ -81,7 +81,7 @@
   },
   {
    "t": "Créditos",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -92,7 +92,7 @@
   },
   {
    "t": "Rápidos, peligros y waypoints",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -103,7 +103,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -114,7 +114,7 @@
   },
   {
    "t": "avísanos de cualquier cambio →",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -125,7 +125,7 @@
   },
   {
    "t": "¿Has bajado este tramo o tienes información?",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "Compártela con nosotros →",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -147,7 +147,7 @@
   },
   {
    "t": "Fuentes y créditos",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -158,7 +158,7 @@
   },
   {
    "t": "Datos del tramo:",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -169,7 +169,7 @@
   },
   {
    "t": "Meteo:",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "Perfil:",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -191,7 +191,7 @@
   },
   {
    "t": "altitudes del GPS o de Open-Meteo (Copernicus DEM).",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -202,7 +202,7 @@
   },
   {
    "t": "Mapas:",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -213,7 +213,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -224,7 +224,7 @@
   },
   {
    "t": "Todas las fuentes que usa la guía, con sus licencias:",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -235,7 +235,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -246,7 +246,7 @@
   },
   {
    "t": "Abrir en Google Maps",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -257,7 +257,7 @@
   },
   {
    "t": "Leyenda del mapa",
-   "pages": 534,
+   "pages": 533,
    "langs": [
     "en",
     "ca",
@@ -268,7 +268,7 @@
   },
   {
    "t": "Información enlazada:",
-   "pages": 509,
+   "pages": 508,
    "langs": [
     "en",
     "ca",
@@ -301,7 +301,7 @@
   },
   {
    "t": ". Solo enlazamos: el contenido es de cada fuente.",
-   "pages": 490,
+   "pages": 489,
    "langs": [
     "en",
     "ca",
@@ -312,7 +312,7 @@
   },
   {
    "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 405,
+   "pages": 406,
    "langs": [
     "en",
     "ca",
@@ -320,6 +320,28 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por",
+   "pages": 394,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Sergi Tur",
+   "pages": 388,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/sergi-tur/"
   },
   {
    "t": "Fotos:",
@@ -355,19 +377,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
-   "pages": 386,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "(Datos propios, sin API pública: solo enlazamos)",
-   "pages": 358,
+   "pages": 357,
    "langs": [
     "en",
     "ca",
@@ -378,17 +389,6 @@
   },
   {
    "t": "El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. También está en Wikiloc.",
-   "pages": 357,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "track GPS grabado en el descenso (publicado en",
    "pages": 356,
    "langs": [
     "en",
@@ -399,8 +399,19 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "track GPS grabado en el descenso (publicado en",
+   "pages": 355,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Bibliografía:",
-   "pages": 297,
+   "pages": 296,
    "langs": [
     "en",
     "ca",
@@ -466,7 +477,7 @@
   },
   {
    "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 262,
+   "pages": 261,
    "langs": [
     "en",
     "ca",
@@ -477,7 +488,7 @@
   },
   {
    "t": "(© Todos los derechos reservados: solo enlazamos)",
-   "pages": 229,
+   "pages": 228,
    "langs": [
     "en",
     "ca",
@@ -663,17 +674,6 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
-   "t": "Inglés",
-   "pages": 189,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Puente",
    "pages": 189,
    "langs": [
@@ -685,8 +685,19 @@
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
+   "t": "Inglés",
+   "pages": 188,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "ISBN",
-   "pages": 181,
+   "pages": 180,
    "langs": [
     "en",
     "ca",
@@ -774,7 +785,7 @@
   },
   {
    "t": "Packrafting.cat: tramo sin foto todavía",
-   "pages": 149,
+   "pages": 148,
    "langs": [
     "en",
     "ca",
@@ -785,7 +796,7 @@
   },
   {
    "t": "Rivers Publishing",
-   "pages": 147,
+   "pages": 146,
    "langs": [
     "en",
     "ca",
@@ -796,7 +807,7 @@
   },
   {
    "t": "cauce de",
-   "pages": 136,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -807,7 +818,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 136,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -818,7 +829,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap.",
-   "pages": 136,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -829,7 +840,7 @@
   },
   {
    "t": "hoja de rutas de Packrafting.cat.",
-   "pages": 135,
+   "pages": 134,
    "langs": [
     "en",
     "ca",
@@ -972,18 +983,7 @@
   },
   {
    "t": "Track GPS del descenso",
-   "pages": 89,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
-  },
-  {
-   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
-   "pages": 87,
+   "pages": 88,
    "langs": [
     "en",
     "ca",
@@ -1002,6 +1002,17 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
+   "pages": 86,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "White Water Pyrenees",
@@ -1104,7 +1115,7 @@
   },
   {
    "t": "White Water South Alps",
-   "pages": 65,
+   "pages": 64,
    "langs": [
     "en",
     "ca",
@@ -1115,7 +1126,7 @@
   },
   {
    "t": "65 recorridos clásicos de kayak y rafting en Francia, Italia y Suiza (Sesia, Aosta, Ródano alto, Isère, Séveraisse, Briançon, Guillestre, Ubaye, Verdon), con más de 450 km de descripciones y consejos de viaje. 3.ª edición, a color. 224 páginas.",
-   "pages": 65,
+   "pages": 64,
    "langs": [
     "en",
     "ca",
@@ -1137,7 +1148,7 @@
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
-   "pages": 64,
+   "pages": 63,
    "langs": [
     "en",
     "ca",
@@ -1170,7 +1181,7 @@
   },
   {
    "t": "Todos los compañeros de ruta",
-   "pages": 60,
+   "pages": 61,
    "langs": [
     "en",
     "ca",
@@ -1279,6 +1290,17 @@
    "example": "/companeros/vanessa-boldu/"
   },
   {
+   "t": "Socio de la Asociación Packrafting.cat",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/alex-carmona/"
+  },
+  {
    "t": "Vídeos (3)",
    "pages": 36,
    "langs": [
@@ -1288,17 +1310,6 @@
     "it"
    ],
    "example": "/rios/arachthos/arachtos-gorge/"
-  },
-  {
-   "t": "Socio de la Asociación Packrafting.cat",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/alex-carmona/"
   },
   {
    "t": "BH White Water",
@@ -1323,17 +1334,6 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
-   "t": "y 2 compañeros más",
-   "pages": 34,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
-  },
-  {
    "t": "Chris Cuozzo",
    "pages": 33,
    "langs": [
@@ -1343,6 +1343,17 @@
     "it"
    ],
    "example": "/companeros/chris-cuozzo/"
+  },
+  {
+   "t": "y 2 compañeros más",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
    "t": "Vídeos (2)",
@@ -1400,6 +1411,17 @@
    "example": "/companeros/oscar-perez/"
   },
   {
+   "t": "y 1 compañero más",
+   "pages": 30,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/deza/t1-train-section/"
+  },
+  {
    "t": "Carlos Izquierdo",
    "pages": 29,
    "langs": [
@@ -1409,17 +1431,6 @@
     "it"
    ],
    "example": "/companeros/carlos-izquierdo/"
-  },
-  {
-   "t": "y 1 compañero más",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/deza/t1-train-section/"
   },
   {
    "t": "Fredy",
@@ -1565,17 +1576,6 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
-   "t": "Rutas de packraft y kayak en Italia",
-   "pages": 25,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ayasse/pontboset-frontiere/"
-  },
-  {
    "t": "Edu Muñoz",
    "pages": 24,
    "langs": [
@@ -1596,6 +1596,17 @@
     "it"
    ],
    "example": "/companeros/laia-vidal/"
+  },
+  {
+   "t": "Rutas de packraft y kayak en Italia",
+   "pages": 24,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Camping",
@@ -1873,17 +1884,6 @@
    "example": "/libros/"
   },
   {
-   "t": "Rutas de packraft y kayak en Alpes Italianos",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ayasse/pontboset-frontiere/"
-  },
-  {
    "t": "Rutas de packraft y kayak en Estados Unidos",
    "pages": 18,
    "langs": [
@@ -1948,6 +1948,17 @@
     "it"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Rutas de packraft y kayak en Alpes Italianos",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Ver más fotos (197)",
@@ -2016,7 +2027,7 @@
    "example": "/companeros/sam/"
   },
   {
-   "t": "y 8 compañeros más",
+   "t": "y 7 compañeros más",
    "pages": 16,
    "langs": [
     "en",
@@ -3180,17 +3191,6 @@
     "it"
    ],
    "example": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/"
-  },
-  {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mijares/escalada-y-excursiones-por-el-mijares-montanejos/"
   },
   {
    "t": "Ver más fotos (34)",
