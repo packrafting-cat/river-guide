@@ -441,6 +441,27 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
 
 document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
 
+// Mantener el nuevo orden también en las fichas HTML generadas antes del cambio.
+{
+  const credits = $('#creditos');
+  const music = $('#musica');
+  const community = $('.tr-community');
+  if (credits) {
+    if (music && music.nextElementSibling !== credits) credits.before(music);
+    const anchor = music || credits;
+    if (community && community.nextElementSibling !== anchor) anchor.before(community);
+  }
+  const navCommunity = $('.tr-jump a[href="#comunidad"]');
+  const navMusic = $('.tr-jump a[href="#musica"]');
+  const navCredits = $('.tr-jump a[href="#creditos"]');
+  if (navCommunity && navCredits) {
+    if (navMusic) {
+      if (navCommunity.nextElementSibling !== navMusic) navCommunity.after(navMusic);
+      if (navMusic.nextElementSibling !== navCredits) navMusic.after(navCredits);
+    } else if (navCommunity.nextElementSibling !== navCredits) navCommunity.after(navCredits);
+  }
+}
+
 // Ajustes del usuario: bloques ocultos y unidades de distancia en los datos del tramo.
 {
   const SET = getSettings();
