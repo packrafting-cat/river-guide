@@ -291,7 +291,6 @@
     "trailCode": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp"
   },
   "companions": [
-    "marta-breto",
     "cesar-pasadas",
     "laia-vidal",
     "luis-mora",
@@ -300,7 +299,7 @@
     "edu-munoz",
     "oscar-perez"
   ],
-  "companionsOthers": 7,
+  "companionsOthers": 8,
   "points": [
     {
       "type": "camp",

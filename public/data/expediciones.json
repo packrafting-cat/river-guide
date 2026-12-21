@@ -722,7 +722,6 @@
     "descents": 16,
     "km": 363,
     "companions": [
-      "marta-breto",
       "cesar-pasadas",
       "laia-vidal",
       "luis-mora",
@@ -1586,7 +1585,10 @@
     "km": 109,
     "companions": [
       "luis-mora",
-      "ivan-casanovas"
+      "ivan-casanovas",
+      "jules-galende",
+      "miguel-angel-hernandez",
+      "chris-cuozzo"
     ],
     "blog": null,
     "description": "Semana de ríos gallegos: Deza, Lor, Arnego y Ulla.",
@@ -1754,15 +1756,14 @@
     "id": "balcanes-2024",
     "name": "Balcanes 2024: Grecia, Albania y Montenegro",
     "status": "hecha",
-    "start": "2024-06-03",
+    "start": "2024-06-05",
     "end": "2024-07-05",
     "countries": [
       "Montenegro",
       "Albania",
-      "Grecia",
-      "Italia"
+      "Grecia"
     ],
-    "regions": "Parque Nacional Durmitor, Podgorica, Alpes Dinaricos, Berat, Vjosa, Tzourmerka NP, Epirus, Alpes Italianos",
+    "regions": "Parque Nacional Durmitor, Podgorica, Alpes Dinaricos, Berat, Vjosa, Tzourmerka NP, Epirus",
     "rivers": [
       "Tara",
       "Cemit",
@@ -1773,25 +1774,21 @@
       "Kalarritikos + Arachthos",
       "Arachthos",
       "Acheront",
-      "Thyamis/Kalamas",
-      "Sermenza",
-      "Sesia"
+      "Thyamis/Kalamas"
     ],
-    "days": 12,
-    "descents": 14,
-    "km": 181,
+    "days": 10,
+    "descents": 10,
+    "km": 163,
     "companions": [
       "carlos-izquierdo",
       "curro",
       "nicolas",
-      "miguel-angel-hernandez",
-      "fredy",
-      "chris-cuozzo"
+      "miguel-angel-hernandez"
     ],
     "blog": null,
-    "description": "De la Valsesia al Epiro griego, el Vjosa en Albania y el Tara en Montenegro.",
+    "description": "Del Epiro griego al Vjosa en Albania y el Tara en Montenegro.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
-    "posts": 4,
+    "posts": 3,
     "sections": [
       {
         "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
@@ -1892,7 +1889,35 @@
         "k": 49,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPo_kHyL4utPMxqETed6b9joOQ0_iCMylDSxySWWIa90w6K1RRJowOyTRvnfUsyOCZd1OREhjQDEf4CKOzB7ZzcLvpgxdkpzAwBRkqPT9rerVHQLVu_",
         "b": 2
-      },
+      }
+    ]
+  },
+  {
+    "id": "valsesia-2024",
+    "name": "Valsesia 2024: Sesia y Sermenza",
+    "status": "hecha",
+    "start": "2024-06-03",
+    "end": "2024-06-04",
+    "countries": [
+      "Italia"
+    ],
+    "regions": "Alpes Italianos, Valsesia",
+    "rivers": [
+      "Sesia",
+      "Sermenza"
+    ],
+    "days": 2,
+    "descents": 4,
+    "km": 18,
+    "companions": [
+      "fredy",
+      "chris-cuozzo"
+    ],
+    "blog": null,
+    "description": "Descensos en Valsesia, en los ríos Sesia y Sermenza.",
+    "image": "https://lh3.googleusercontent.com/pw/AP1GczPm2_G5-ES0A6YLycO1rv8ikeIDpoIIYmqJrJdbxfE29z3lusMEIzzBGmXYTHePaoKrAP6MqkzXJijsZt1W99TAjbUucWx_89sfWKCCTf4wi55iGgPq",
+    "posts": 1,
+    "sections": [
       {
         "id": "sermenza-tramo-boccioleto-entrada-del-canyon",
         "r": "Sermenza",
@@ -2046,8 +2071,7 @@
       "borja-ramos",
       "luis-mora",
       "jules-galende",
-      "miquel",
-      "ivan-casanovas"
+      "miquel"
     ],
     "blog": null,
     "description": "Descenso de los cañones del Ahansal, el Melloul y el Oum Er Rbia en el Atlas.",

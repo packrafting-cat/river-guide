@@ -222,8 +222,12 @@
   },
   "companions": [
     "luis-mora",
-    "ivan-casanovas"
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
   ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

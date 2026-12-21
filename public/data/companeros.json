@@ -21,6 +21,24 @@
     ]
   },
   {
+    "id": "jules-galende",
+    "name": "Jules Galende",
+    "avatar": null,
+    "descents": 78,
+    "days": 51,
+    "first": "2022-05-29",
+    "last": "2026-02-02",
+    "rivers": 23,
+    "km": 2022,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Marruecos",
+      "Francia",
+      "Estados Unidos"
+    ]
+  },
+  {
     "id": "vanessa-boldu",
     "name": "Vanessa Boldú",
     "avatar": null,
@@ -39,24 +57,6 @@
     ]
   },
   {
-    "id": "jules-galende",
-    "name": "Jules Galende",
-    "avatar": null,
-    "descents": 66,
-    "days": 45,
-    "first": "2022-05-29",
-    "last": "2026-02-02",
-    "rivers": 21,
-    "km": 1913,
-    "countries": [
-      "España",
-      "Eslovenia",
-      "Marruecos",
-      "Francia",
-      "Estados Unidos"
-    ]
-  },
-  {
     "id": "angel-benedito",
     "name": "Ángel Benedito",
     "avatar": null,
@@ -70,6 +70,23 @@
       "España",
       "Francia",
       "Eslovenia"
+    ]
+  },
+  {
+    "id": "miguel-angel-hernandez",
+    "name": "Miguel Ángel Hernandez",
+    "avatar": null,
+    "descents": 51,
+    "days": 34,
+    "first": "2023-06-21",
+    "last": "2026-06-30",
+    "rivers": 20,
+    "km": 560,
+    "countries": [
+      "Eslovenia",
+      "España",
+      "Francia",
+      "Montenegro"
     ]
   },
   {
@@ -122,6 +139,23 @@
     ]
   },
   {
+    "id": "chris-cuozzo",
+    "name": "Chris Cuozzo",
+    "avatar": null,
+    "descents": 41,
+    "days": 24,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 17,
+    "km": 382,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
     "id": "edu-munoz",
     "name": "Edu Muñoz",
     "avatar": null,
@@ -154,37 +188,6 @@
     ]
   },
   {
-    "id": "marta-breto",
-    "name": "Marta Bretó",
-    "avatar": null,
-    "descents": 41,
-    "days": 26,
-    "first": "2025-04-30",
-    "last": "2026-09-27",
-    "rivers": 5,
-    "km": 1533,
-    "countries": [
-      "España",
-      "Estados Unidos"
-    ]
-  },
-  {
-    "id": "ivan-casanovas",
-    "name": "Iván Casanovas",
-    "avatar": null,
-    "descents": 40,
-    "days": 28,
-    "first": "2023-09-02",
-    "last": "2026-09-27",
-    "rivers": 14,
-    "km": 496,
-    "countries": [
-      "España",
-      "Marruecos",
-      "Francia"
-    ]
-  },
-  {
     "id": "borja-ramos",
     "name": "Borja Ramos",
     "avatar": null,
@@ -204,23 +207,6 @@
       "Montenegro",
       "Albania",
       "Grecia"
-    ]
-  },
-  {
-    "id": "miguel-angel-hernandez",
-    "name": "Miguel Ángel Hernandez",
-    "avatar": null,
-    "descents": 39,
-    "days": 28,
-    "first": "2023-06-21",
-    "last": "2026-06-30",
-    "rivers": 17,
-    "km": 451,
-    "countries": [
-      "Eslovenia",
-      "España",
-      "Francia",
-      "Montenegro"
     ]
   },
   {
@@ -276,20 +262,19 @@
     ]
   },
   {
-    "id": "chris-cuozzo",
-    "name": "Chris Cuozzo",
+    "id": "ivan-casanovas",
+    "name": "Iván Casanovas",
     "avatar": null,
-    "descents": 29,
-    "days": 18,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 13,
-    "km": 273,
+    "descents": 33,
+    "days": 22,
+    "first": "2023-09-02",
+    "last": "2026-09-27",
+    "rivers": 12,
+    "km": 390,
     "countries": [
       "España",
-      "Italia",
-      "Francia",
-      "India"
+      "Marruecos",
+      "Francia"
     ]
   },
   {
@@ -657,6 +642,20 @@
     "km": 200,
     "countries": [
       "Albania"
+    ]
+  },
+  {
+    "id": "marta-breto",
+    "name": "Marta Bretó",
+    "avatar": null,
+    "descents": 7,
+    "days": 6,
+    "first": "2025-04-30",
+    "last": "2026-09-27",
+    "rivers": 4,
+    "km": 51,
+    "countries": [
+      "España"
     ]
   },
   {

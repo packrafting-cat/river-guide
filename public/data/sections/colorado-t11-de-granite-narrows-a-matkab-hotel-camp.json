@@ -172,7 +172,6 @@
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
   "companions": [
-    "marta-breto",
     "cesar-pasadas",
     "laia-vidal",
     "luis-mora",
@@ -181,7 +180,7 @@
     "edu-munoz",
     "oscar-perez"
   ],
-  "companionsOthers": 7,
+  "companionsOthers": 8,
   "points": [
     {
       "type": "camp",
