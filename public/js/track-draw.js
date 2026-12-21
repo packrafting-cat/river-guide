@@ -4,7 +4,7 @@
 // corriente; la parte en tierra, en naranja punteado; la vuelta por un canal, en azul discontinuo.
 // En las rutas circulares, por defecto solo se dibuja el río: la vuelta se muestra a petición
 // (botón «Ver la ruta completa», opción `full`).
-import { flowArrows } from './flow-arrows.js';
+import { flowArrows } from './flow-arrows.js?v=2';
 import { splitCoords, hasLandPart } from './split-coords.js';
 
 export { splitCoords, hasLandPart };

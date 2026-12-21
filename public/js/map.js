@@ -1,5 +1,5 @@
-import { flowArrows } from './flow-arrows.js';
-import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle } from './track-draw.js';
+import { flowArrows } from './flow-arrows.js?v=2';
+import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle } from './track-draw.js?v=2';
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';

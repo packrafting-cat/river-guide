@@ -1,8 +1,8 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
-import { flowArrows } from './flow-arrows.js';
-import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js';
+import { flowArrows } from './flow-arrows.js?v=2';
+import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=2';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
