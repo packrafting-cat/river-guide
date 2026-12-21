@@ -495,6 +495,13 @@
   "matched": true,
   "at": "2026-12-18T12:46:20.993Z"
  },
+ "biostica": {
+  "key": "23da40113f87",
+  "status": "ok",
+  "km": 13,
+  "matched": true,
+  "at": "2026-12-21T09:40:05.632Z"
+ },
  "bregava-de-do-a-stolac": {
   "key": "5548f4cfdf39",
   "status": "ok",
@@ -608,6 +615,13 @@
   "km": 7.44,
   "matched": true,
   "at": "2026-12-17T16:36:51.735Z"
+ },
+ "cehotina-vikoc-foca": {
+  "key": "99133586c80a",
+  "status": "ok",
+  "km": 24.51,
+  "matched": true,
+  "at": "2026-12-21T09:54:44.133Z"
  },
  "cemit-canyon-cijevna": {
   "key": "e2ef64a0c761",
@@ -984,6 +998,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:56.641Z"
  },
+ "dabar": {
+  "key": "102c7d5bb602",
+  "status": "ok",
+  "km": 3.87,
+  "matched": true,
+  "at": "2026-12-21T09:42:39.424Z"
+ },
  "dee-horseshoe-llangollen": {
   "key": "7e3008b1f64b",
   "status": "ok",
@@ -1168,6 +1189,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:20.054Z"
+ },
+ "drina-divlja-rijeka-aguas-abajo-foca": {
+  "key": "1be17d180acb",
+  "status": "ok",
+  "km": 44.32,
+  "matched": true,
+  "at": "2026-12-21T09:33:39.200Z"
  },
  "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii": {
   "key": "3089177f251f",
@@ -1626,6 +1654,20 @@
   "km": 12.34,
   "matched": true,
   "at": "2026-12-18T08:06:27.075Z"
+ },
+ "fojnicka-rijeka-buci-visoko": {
+  "key": "e9c224815e02",
+  "status": "ok",
+  "km": 3.27,
+  "matched": true,
+  "at": "2026-12-21T13:18:40.850Z"
+ },
+ "fojnicka-rijeka-kiseljak-buci": {
+  "key": "97385321b72c",
+  "status": "ok",
+  "km": 9.88,
+  "matched": true,
+  "at": "2026-12-21T09:25:47.103Z"
  },
  "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour": {
   "key": "7f536369ac11",
@@ -2234,6 +2276,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:29.212Z"
+ },
+ "krivaja": {
+  "key": "067a02286954",
+  "status": "ok",
+  "km": 36.82,
+  "matched": true,
+  "at": "2026-12-21T09:41:01.177Z"
  },
  "kuusinkijoki-t6-kuusinkijoki": {
   "key": "1330f1c096f5",
@@ -3288,8 +3337,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 5,
-  "at": "2026-12-20T04:58:28.608Z"
+  "tries": 6,
+  "at": "2026-12-21T14:03:36.206Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",
@@ -3344,6 +3393,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:14.170Z"
  },
+ "pliva-manantiales-central-hidroelectrica": {
+  "key": "87b7711a1f59",
+  "status": "ok",
+  "km": 5.63,
+  "matched": true,
+  "at": "2026-12-21T09:43:22.638Z"
+ },
  "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella": {
   "key": "46a4acc56be0",
   "status": "ok",
@@ -3374,6 +3430,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:35.646Z"
+ },
+ "praca-hrenovica-mesici": {
+  "key": "267162d5daf1",
+  "status": "ok",
+  "km": 10.74,
+  "matched": true,
+  "at": "2026-12-21T09:44:04.330Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -3499,6 +3562,20 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:19:09.925Z"
+ },
+ "sana": {
+  "key": "d12a49e49304",
+  "status": "ok",
+  "km": 22.35,
+  "matched": true,
+  "at": "2026-12-21T09:41:53.484Z"
+ },
+ "sanica-sanica-donja-salesevici": {
+  "key": "cea6df175e8f",
+  "status": "ok",
+  "km": 9.5,
+  "matched": true,
+  "at": "2026-12-21T09:47:12.446Z"
  },
  "sanna-unterhalb-zusammenfluss-landeck": {
   "key": "f37bd2029d6f",
@@ -4359,6 +4436,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:28.591Z"
  },
+ "ugar-ii-iii-iii": {
+  "key": "a38e7d3f65f5",
+  "status": "ok",
+  "km": 16.39,
+  "matched": true,
+  "at": "2026-12-21T09:37:00.136Z"
+ },
  "ulla-mitico": {
   "key": "be3aeea8e085",
   "status": "fail",
@@ -4704,11 +4788,12 @@
   "at": "2026-12-16T18:53:11.178Z"
  },
  "whanganui-whakahoro-pipiriki-3-dias": {
-  "key": "314014c2cef4",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-21T08:01:43.427Z"
+  "key": "09bc630f4c07",
+  "status": "ok",
+  "km": 95.88,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-21T10:42:34.611Z"
  },
  "zeta-lower": {
   "key": "6979c4744c4c",

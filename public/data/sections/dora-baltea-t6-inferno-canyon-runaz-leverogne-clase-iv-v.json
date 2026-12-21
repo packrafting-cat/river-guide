@@ -25,6 +25,14 @@
       "name": "Totem Adventure"
     }
   },
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -141,8 +149,11 @@
     "riverApp": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62",
     "trailCode": "https://thetrailcode.com/rios/dora-baltea/avise-a-leverogne"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 0.23,

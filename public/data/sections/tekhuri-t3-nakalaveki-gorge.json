@@ -79,8 +79,9 @@
     "kml": "https://drive.google.com/uc?export=download&id=1q2wHZr6sXMsgWG7Eh7uozq9mej8fTE2j",
     "trailCode": "https://thetrailcode.com/rios/tekhuri/garganta-de-nokalakevi"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "lluis-carbo"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tekhuri/t3-nakalaveki-gorge/",

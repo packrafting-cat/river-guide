@@ -25,6 +25,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
@@ -177,8 +183,9 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d51dff42-2925-11e9-b3c9-0b58fa4f34d0",
     "riverApp": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "luis-mora"
+  ],
   "points": [
     {
       "type": "bridge",

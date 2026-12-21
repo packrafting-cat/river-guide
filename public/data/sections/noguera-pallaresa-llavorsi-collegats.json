@@ -26,6 +26,14 @@
       "url": "https://riu.sort.cat/el-riu/"
     }
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -214,8 +222,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/llavorsi-a-la-salida-de-collegats"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "ivan-casanovas",
+    "juan-mut"
+  ],
   "countries": [
     "España",
     "Catalunya"

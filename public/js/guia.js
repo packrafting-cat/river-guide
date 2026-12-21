@@ -1,8 +1,11 @@
+import { placePath } from './places.js';
 import { colorFor } from './config.js';
 import { loadIndex, stars, esc } from './data.js';
 
 const fmt = new Intl.NumberFormat('es-ES');
 const mapLink = (p) => '/?' + new URLSearchParams(p).toString();
+// 56 · País y región llevan a su página (con el mapa filtrado dentro).
+const placeLink = (p) => placePath(p.pais, p.region);
 
 (async function init() {
   const [list, meta] = await Promise.all([
@@ -39,12 +42,12 @@ const mapLink = (p) => '/?' + new URLSearchParams(p).toString();
   const countries = [...byCountry].sort((a, b) => b[1].n - a[1].n);
   document.getElementById('countries').innerHTML = countries.map(([name, c]) => `
     <article class="country">
-      <a class="country-head" href="${mapLink({ pais: name })}">
+      <a class="country-head" href="${placeLink({ pais: name })}">
         <h3>${esc(name)}</h3>
         <span>${c.n} tramos · ${c.rivers.size} ríos</span>
       </a>
       ${c.regions.size ? `<ul>${[...c.regions].sort((a, b) => b[1] - a[1]).map(([rg, n]) =>
-        `<li><a href="${mapLink({ pais: name, region: rg })}">${esc(rg)} <small>${n}</small></a></li>`).join('')}</ul>` : ''}
+        `<li><a href="${placeLink({ pais: name, region: rg })}">${esc(rg)} <small>${n}</small></a></li>`).join('')}</ul>` : ''}
     </article>`).join('');
 
   // Mejor valorados con crónica

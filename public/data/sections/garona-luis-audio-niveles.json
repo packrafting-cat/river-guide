@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": null
   },
@@ -98,8 +106,10 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5438105782af3c9c9aa90e",
     "trailCode": "https://thetrailcode.com/rios/garona/pont-d-es-bordes-a-bossost"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "javi"
+  ],
   "points": [
     {
       "type": "bridge",

@@ -9,7 +9,7 @@
     "isbn": null,
     "zone": "Francia",
     "url": null,
-    "cover": "https://inflatablekayaksandpackrafts.com/wp-content/uploads/2022/02/rivieres-front.jpg",
+    "cover": "/img/libros/rivieres-nature.jpg",
     "description": null,
     "ours": true,
     "tramos": [
@@ -753,7 +753,7 @@
     "isbn": null,
     "zone": "Pirineo sur",
     "url": null,
-    "cover": "https://portear.com/7524-large_default/libro-al-sur-del-pirineo.jpg",
+    "cover": "/img/libros/al-sur-del-pirineo.jpg",
     "description": null,
     "ours": true,
     "tramos": [
@@ -821,5 +821,3268 @@
         "note": "recorrido 65, p. 174"
       }
     ]
+  },
+  {
+    "id": "kayak-en-galicia",
+    "title": "Kayak en Galicia",
+    "author": "Andrés Sio González",
+    "publisher": "Le Canotier",
+    "year": "1996",
+    "lang": "Castellano y francés",
+    "isbn": null,
+    "zone": "Galicia y norte de Portugal",
+    "url": "https://www.canotier.com/fr/kayak-en-galicia",
+    "cover": "/img/libros/kayak-en-galicia.jpg",
+    "description": "La primera guía de aguas bravas de Galicia: 23 ríos gallegos y 5 del norte de Portugal, con tramos de clase IV–V+ y recorridos más fáciles. Accesos, dificultad, mapas, perfiles de pendiente y fotos. 144 páginas.",
+    "ours": true,
+    "tramos": [
+      {
+        "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
+        "r": "Arnego",
+        "s": "2 últimos tramos, claśico y bajo Arnego",
+        "page": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arnego-bajo-arnego",
+        "r": "Arnego",
+        "s": "Bajo Arnego",
+        "page": "/rios/arnego/bajo-arnego/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arnego-tramo-clasico",
+        "r": "Arnego",
+        "s": "Tramo clásico",
+        "page": "/rios/arnego/tramo-clasico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cabe-t1-alto-cabe",
+        "r": "Cabe",
+        "s": "T1 Alto Cabe",
+        "page": "/rios/cabe/t1-alto-cabe/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cabe-t2-bajo-cabe",
+        "r": "Cabe",
+        "s": "T2 Bajo Cabe",
+        "page": "/rios/cabe/t2-bajo-cabe/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
+        "r": "Deza",
+        "s": "De Cernadela al Puente de Forjados Brey S.L.. Tramo interesante del bajo Deza",
+        "page": "/rios/deza/de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-t1-train-section",
+        "r": "Deza",
+        "s": "T1 Train section",
+        "page": "/rios/deza/t1-train-section/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-t2-alto-deza",
+        "r": "Deza",
+        "s": "T2 Alto Deza",
+        "page": "/rios/deza/t2-alto-deza/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-t3-clasico-clase-iii",
+        "r": "Deza",
+        "s": "T3 Clásico clase III",
+        "page": "/rios/deza/t3-clasico-clase-iii/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-t4-canon-del-deza-clasico-clase-iv",
+        "r": "Deza",
+        "s": "T4 Canón del Deza. Clásico clase IV",
+        "page": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-t5-bajo-deza",
+        "r": "Deza",
+        "s": "T5 Bajo Deza",
+        "page": "/rios/deza/t5-bajo-deza/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
+        "r": "Deza",
+        "s": "Tres tramos superiores, T1, T2 y T3. Train section, upper section y el clásico III",
+        "page": "/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lor-tramo-alto",
+        "r": "Lor",
+        "s": "Tramo Alto",
+        "page": "/rios/lor/tramo-alto/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+        "r": "Lor",
+        "s": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
+        "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lor-tramo-bajo-del-lor-2-veces",
+        "r": "Lor",
+        "s": "Tramo bajo del Lor 2 veces",
+        "page": "/rios/lor/tramo-bajo-del-lor-2-veces/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
+        "r": "Lor",
+        "s": "Tramo Medio: Area decreativa de Froxan a Pensión Pacita C.B.",
+        "page": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "mino-t1-tramo-belesar-chantada",
+        "r": "Miño",
+        "s": "T1 Tramo Belesar, Chantada",
+        "page": "/rios/mino/t1-tramo-belesar-chantada/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "mino-t2-de-melgacao-a-arbo-frontera-con-portugal",
+        "r": "Miño",
+        "s": "T2 De Melgacao a Arbo. Frontera con Portugal",
+        "page": "/rios/mino/t2-de-melgacao-a-arbo-frontera-con-portugal/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sil-canon-de-sobradelo-en-el-rio-sil",
+        "r": "Sil",
+        "s": "Cañón de Sobradelo en el río Sil",
+        "page": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sil-sobradelo-o-barco-de-valdeorras",
+        "r": "Sil",
+        "s": "Sobradelo - O Barco de Valdeorras",
+        "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sor-t0-rego-de-santar",
+        "r": "Sor",
+        "s": "T0 Rego de Santar",
+        "page": "/rios/sor/t0-rego-de-santar/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sor-t1-ambosores",
+        "r": "Sor",
+        "s": "T1 Ambosores",
+        "page": "/rios/sor/t1-ambosores/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sor-t2-clasic",
+        "r": "Sor",
+        "s": "T2 Clasic",
+        "page": "/rios/sor/t2-clasic/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sor-t3-clasic-lower",
+        "r": "Sor",
+        "s": "T3 Clasic Lower",
+        "page": "/rios/sor/t3-clasic-lower/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sor-t4-school-run",
+        "r": "Sor",
+        "s": "T4 School run",
+        "page": "/rios/sor/t4-school-run/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ulla-mitico",
+        "r": "Ulla",
+        "s": "Mítico",
+        "page": "/rios/ulla/mitico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao",
+        "r": "Ulla",
+        "s": "T3 Tramo Bajo Ulla. Tramo Comercial des del área del Xirimbao",
+        "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "scottish-white-water",
+    "title": "Scottish White Water: The SCA Guidebook",
+    "author": "Scottish Canoe Association",
+    "publisher": "Pesda Press",
+    "year": "2001",
+    "lang": "Inglés",
+    "isbn": "9780953195640",
+    "zone": "Escocia",
+    "url": "https://www.amazon.es/dp/0953195643",
+    "cover": "/img/libros/scottish-white-water.jpg",
+    "description": "La guía de la Scottish Canoe Association a los ríos de aguas bravas de Escocia (1.ª edición, 2001). Hay 2.ª edición (2004, ISBN 9780954706111) y 3.ª edición revisada y en color (2018, ISBN 9781906095604, 400 páginas, 318 recorridos). Los beneficios van al fondo de acceso a los ríos de la SCA.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "dochart-falls-of-dochart",
+        "r": "Dochart",
+        "s": "Falls of Dochart",
+        "page": "/rios/dochart/falls-of-dochart/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "etive-t0-upper-upper-etive",
+        "r": "Etive",
+        "s": "T0 Upper Upper Etive",
+        "page": "/rios/etive/t0-upper-upper-etive/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "etive-t1-upper",
+        "r": "Etive",
+        "s": "T1 Upper",
+        "page": "/rios/etive/t1-upper/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "etive-t2-middle-o-seccion-clasica",
+        "r": "Etive",
+        "s": "T2 Middle o sección clásica",
+        "page": "/rios/etive/t2-middle-o-seccion-clasica/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "etive-t3-dalness-falls",
+        "r": "Etive",
+        "s": "T3 Dalness Falls",
+        "page": "/rios/etive/t3-dalness-falls/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "etive-t4-lower-entero-hasta-el-mar",
+        "r": "Etive",
+        "s": "T4 Lower. Entero hasta el mar",
+        "page": "/rios/etive/t4-lower-entero-hasta-el-mar/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "falloch-falls-of-falloch",
+        "r": "Falloch",
+        "s": "Falls of Falloch",
+        "page": "/rios/falloch/falls-of-falloch/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tay-campo-slalom-grandtully",
+        "r": "Tay",
+        "s": "Campo Slalom Grandtully",
+        "page": "/rios/tay/campo-slalom-grandtully/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tay-grandtully-to-dunkeld",
+        "r": "Tay",
+        "s": "Grandtully to Dunkeld",
+        "page": "/rios/tay/grandtully-to-dunkeld/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tay-stanley",
+        "r": "Tay",
+        "s": "Stanley",
+        "page": "/rios/tay/stanley/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
+        "r": "Tummel",
+        "s": "Upper Tummel – Dunalastair Dam a Tummel Bridge (Double Falls)",
+        "page": "/rios/tummel/upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "mayan-whitewater-chiapas-belize",
+    "title": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+    "author": "Greg Schwendinger y James «Rocky» Contos",
+    "publisher": "Mayan White Water",
+    "year": "2015",
+    "lang": "Inglés",
+    "isbn": "9781450723251",
+    "zone": "Chiapas (México) y Belice",
+    "url": "https://www.amazon.es/dp/145072325X",
+    "cover": "/img/libros/mayan-whitewater-chiapas-belize.jpg",
+    "description": "Guía de ríos y barrancos de Chiapas y Belice: un centenar de recorridos, de las cascadas de Agua Azul (clase V) al Usumacinta entre ruinas mayas. 2.ª edición a color, 272 páginas. Vol. 1 de la colección Central America River Guidebooks (web: mayanwhitewater.com).",
+    "ours": true,
+    "tramos": [
+      {
+        "id": "agua-azul-shumulja-agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r",
+        "r": "Agua Azul. Shumulja",
+        "s": "Agua Azul Chiapas Mexico sacred kayaking river. Rio Tulija y rio Shumulja",
+        "page": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "la-venta-integral-canon-rio-la-venta",
+        "r": "La Venta",
+        "s": "Integral cañón río La Venta",
+        "page": "/rios/la-venta/integral-canon-rio-la-venta/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "usumacinta-t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl",
+        "r": "Usumacinta",
+        "s": "T1 Paddle from Frontera to Yaxchilán camp; tour the ruins Yaxchilán; class I; 20 km",
+        "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "usumacinta-t2-chicozapote-iii-big-springs-to-el-playon-class-ii-iii-45-km",
+        "r": "Usumacinta",
+        "s": "T2 Chicozapote (III-); Big Springs; to El Playón ; class II-III; ~45 km",
+        "page": "/rios/usumacinta/t2-chicozapote-iii-big-springs-to-el-playon-class-ii-iii-45-km/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "usumacinta-t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras",
+        "r": "Usumacinta",
+        "s": "T3 Jungle lagoon hike; Caribe (II+); Cenote Tumbado; camp at Piedras Negras; 14 km",
+        "page": "/rios/usumacinta/t3-jungle-lagoon-hike-caribe-ii-cenote-tumbado-camp-at-piedras-negras/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "usumacinta-t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-",
+        "r": "Usumacinta",
+        "s": "T4 Cola del Diablo (III); Cascada Busiljá; Río Chocoljá; enter Gran Cañon; La Linea (III+); Whirlpool (III); 38 km",
+        "page": "/rios/usumacinta/t4-cola-del-diablo-iii-cascada-busilja-rio-chocolja-enter-gran-canon-/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "usumacinta-t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d",
+        "r": "Usumacinta",
+        "s": "T5 finish Gran Cañon; San Josecito (III); San José (III+); explore cave; end/derig; 26 km [service ends back in Palenque]",
+        "page": "/rios/usumacinta/t5-finish-gran-canon-san-josecito-iii-san-jose-iii-explore-cave-end-d/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "dkv-nordosteuropa",
+    "title": "DKV Auslandsführer Nordosteuropa",
+    "author": "Karl Schoderer",
+    "publisher": "DKV (Deutscher Kanu-Verband)",
+    "year": "2008",
+    "lang": "Alemán",
+    "isbn": null,
+    "zone": "Bielorrusia, Estonia, Letonia, Lituania, Polonia, Chequia, Rusia y Eslovaquia",
+    "url": "https://www.canotier.com/fr/dkv-auslandsfuhrer-nordosteuropa",
+    "cover": "/img/libros/dkv-nordosteuropa.jpg",
+    "description": "Guía del DKV con unos 170 ríos del nordeste de Europa descritos kilómetro a kilómetro (presas, embarques, rápidos, puentes, pueblos). Leyenda y glosario en alemán, inglés y francés; casi sin fotos ni mapas. 428 páginas.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "deutschland-sudost",
+    "title": "Deutschland Südost (mapa de canoa)",
+    "author": "Jübermann",
+    "publisher": "Jübermann",
+    "year": "2002",
+    "lang": "Alemán",
+    "isbn": null,
+    "zone": "Sudeste de Alemania",
+    "url": "https://www.canotier.com/fr/deutschland-sudost",
+    "cover": "/img/libros/deutschland-sudost.jpg",
+    "description": "Mapa 1:450.000 del sudeste de Alemania con todos los ríos navegables, su dificultad, longitud y peligros, presas y porteos, campings, clubes y normativa; detalle 1:100.000 de Altmühl, Naab y Regen. Papel sintético resistente al agua (4.ª ed.).",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "loisach-griesenschlucht",
+        "r": "Loisach",
+        "s": "Griesenschlucht",
+        "page": "/rios/loisach/griesenschlucht/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "whitewater-oppdal",
+    "title": "Whitewater Oppdal and Surrounding Area",
+    "author": null,
+    "publisher": "Vertical Playground",
+    "year": "2013",
+    "lang": "Inglés y noruego",
+    "isbn": "9788299910613",
+    "zone": "Oppdal (Noruega)",
+    "url": "https://www.libreriadesnivel.com/libros/whitewater-oppdal-surrounding-area/9788299910613/",
+    "cover": null,
+    "description": "Guía de aguas bravas de Oppdal y alrededores (Trøndelag, Noruega), con mapas, fotos a color e información práctica para visitantes. 146 páginas.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "norway-white-water-guide",
+    "title": "Norway: The White Water Guide",
+    "author": "Jens Klatt y Olaf Obsommer",
+    "publisher": "Blue and White",
+    "year": null,
+    "lang": "Inglés",
+    "isbn": "9783980931540",
+    "zone": "Noruega",
+    "url": "https://www.libreriadesnivel.com/libros/norway/9783980931540/",
+    "cover": "/img/libros/norway-white-water-guide.jpg",
+    "description": "La guía de referencia del kayak de aguas bravas en Noruega: unos 70 ríos con información, mapas y más de 100 fotos a color. Descatalogada.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "gudbrandsdalslagen-hunderfossen-section-lillehammer",
+        "r": "Gudbrandsdalslågen",
+        "s": "Hunderfossen section. Lillehammer",
+        "page": "/rios/gudbrandsdalslagen/hunderfossen-section-lillehammer/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "greco-greece-turkey",
+    "title": "GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
+    "author": "Franz Bettinger",
+    "publisher": null,
+    "year": null,
+    "lang": "Alemán e inglés",
+    "isbn": null,
+    "zone": "Grecia y Turquía",
+    "url": "https://www.libreriadesnivel.com/libros/greco-wild-rivers-of-greece-and-turkey/9002132/",
+    "cover": "/img/libros/greco-greece-turkey.jpg",
+    "description": "Guía de ríos salvajes de Grecia y Turquía (volumen 2 de la serie de guías de canoa de Franz Bettinger). Completar editorial, año e ISBN.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "acheront-aqueronte-springs",
+        "r": "Acheront",
+        "s": "Aqueronte Springs",
+        "page": "/rios/acheront/aqueronte-springs/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aoos-middle-aoos-de-palioseli-a-konitsa",
+        "r": "Aoos",
+        "s": "Middle Aoos de Palioseli a Konitsa",
+        "page": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aoos-upper-aoos-de-vovousa-a-palioseli",
+        "r": "Aoos",
+        "s": "Upper Aoos. De Vovousa a Palioseli",
+        "page": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arachthos-arachtos-gorge",
+        "r": "Arachthos",
+        "s": "Arachtos Gorge",
+        "page": "/rios/arachthos/arachtos-gorge/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arachthos-lower",
+        "r": "Arachthos",
+        "s": "Lower",
+        "page": "/rios/arachthos/lower/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arachthos-milkiway-upper",
+        "r": "Arachthos",
+        "s": "Milkiway ( Upper )",
+        "page": "/rios/arachthos/milkiway-upper/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "kalarritikos-arachthos-kalarritikos-gorgas-puente",
+        "r": "Kalarritikos + Arachthos",
+        "s": "Kalarritikos + Gorgas + Puente",
+        "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "metsovikos-construction-katerakt",
+        "r": "Metsovikos",
+        "s": "Construction Katerakt",
+        "page": "/rios/metsovikos/construction-katerakt/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "metsovikos-lower",
+        "r": "Metsovikos",
+        "s": "Lower",
+        "page": "/rios/metsovikos/lower/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "metsovikos-upper",
+        "r": "Metsovikos",
+        "s": "Upper",
+        "page": "/rios/metsovikos/upper/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece",
+        "r": "Thyamis/Kalamas",
+        "s": "Thyamis (Kalamas) river. Kayak y bicicleta. Vrosína, Epirus (Greece)",
+        "page": "/rios/thyamis-kalamas/thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "venetikos-eleutheroxori-bridge-agapi",
+        "r": "Venetikos",
+        "s": "Eleutheroxori bridge - Agapi",
+        "page": "/rios/venetikos/eleutheroxori-bridge-agapi/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "voidomatis-vikos-gorge",
+        "r": "Voidomatis",
+        "s": "Vikos Gorge",
+        "page": "/rios/voidomatis/vikos-gorge/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
+        "r": "Voidomatis",
+        "s": "Vikos Gorge. Hikerafting en seco. Solo navegable a partir de la tercera spring",
+        "page": "/rios/voidomatis/vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "whitewater-southern-rockies",
+    "title": "Whitewater of the Southern Rockies",
+    "author": "Evan Stafford y Kyle McCutchen",
+    "publisher": "Wolverine Publishing",
+    "year": "2007",
+    "lang": "Inglés",
+    "isbn": "9780979264405",
+    "zone": "Colorado, Nuevo México, Arizona, Utah y Wyoming (EE. UU.)",
+    "url": "https://www.libreriadesnivel.com/libros/whitewater-of-the-southern-rockies/9780979264405/",
+    "cover": "/img/libros/whitewater-southern-rockies.jpg",
+    "description": "Unos 400 recorridos de clase I–V+ en las Rocosas del sur, con fichas de datos y fotos a color. 636 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills",
+        "r": "San Juan",
+        "s": "Integral de Sand Island near Bluff, Utah to Clay Hills.",
+        "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "fast-and-cold-alaska",
+    "title": "Fast & Cold: A Guide to Alaska Whitewater",
+    "author": "Andrew Embick",
+    "publisher": "Valdez Alpine Books",
+    "year": "1994",
+    "lang": "Inglés",
+    "isbn": "9781560442691",
+    "zone": "Alaska (EE. UU.)",
+    "url": "https://www.libreriadesnivel.com/libros/fast-cold-a-guide-to-alaska-whitewater/9781560442691/",
+    "cover": "/img/libros/fast-and-cold-alaska.jpg",
+    "description": "79 ríos de Alaska (Alsek, Charley, Happy, Kiagna…) con acceso, caudales, dificultad e historia; el autor bajó 63 de ellos, 32 como primeros descensos. Unas 290 páginas.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "grand-canyon-rivermaps-8",
+    "title": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+    "author": "Tom Martin y Duwain Whitis",
+    "publisher": "RiverMaps",
+    "year": "2021",
+    "lang": "Inglés",
+    "isbn": null,
+    "zone": "Gran Cañón del Colorado (EE. UU.)",
+    "url": "https://www.nrs.com/colorado-river-in-grand-canyon-8th-ed/pcbi",
+    "cover": "https://dx0dyd9jru7i3.cloudfront.net/66204_05_na_na_cover_051821_1000x1000.jpg",
+    "description": "Guía de espiral en papel impermeable: 297 millas del Colorado en 51 mapas topográficos a color con rápidos, campamentos, geología e historia. 119 páginas. NRS ya vende la 9.ª edición.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "colorado-integral-grand-canyon",
+        "r": "Colorado",
+        "s": "Integral Grand Canyon",
+        "page": "/rios/colorado/integral-grand-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-integral-grand-canyon-2",
+        "r": "Colorado",
+        "s": "Integral Grand Canyon",
+        "page": "/rios/colorado/integral-grand-canyon-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+        "r": "Colorado",
+        "s": "T1 Grand Canyon Lees Ferry a Soap Creek camp - Marble Canyon",
+        "page": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+        "r": "Colorado",
+        "s": "T1 Lees Ferry a Soap Creek camp. Day 1 - Marble Canyon",
+        "page": "/rios/colorado/t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+        "r": "Colorado",
+        "s": "T10 Grand Canyon de Blacktail camp a Deer Creek",
+        "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-deer-creek/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+        "r": "Colorado",
+        "s": "T10 Grand Canyon de Blacktail camp a Fishtail camp",
+        "page": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-fishtail-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+        "r": "Colorado",
+        "s": "T11 de Granite narrows a Matkab Hotel Camp",
+        "page": "/rios/colorado/t11-de-granite-narrows-a-matkab-hotel-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+        "r": "Colorado",
+        "s": "T11 de Granite narrows Fishtail camp a Matkab Hotel Camp",
+        "page": "/rios/colorado/t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+        "r": "Colorado",
+        "s": "T12 de Matkab hotel a Fern Glen Canyon Camp",
+        "page": "/rios/colorado/t12-de-matkab-hotel-a-fern-glen-canyon-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+        "r": "Colorado",
+        "s": "T12 de Matkab hotel a Tuckup Canyon Camp",
+        "page": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+        "r": "Colorado",
+        "s": "T13 de Fern Glen Canyon Camp a Whitmore Wash Camp",
+        "page": "/rios/colorado/t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+        "r": "Colorado",
+        "s": "T13 de Tuckup Canyon Camp a Whitmore Wash Camp",
+        "page": "/rios/colorado/t13-de-tuckup-canyon-camp-a-whitmore-wash-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+        "r": "Colorado",
+        "s": "T14 Grand Canyon packraft de Whitmore a 202 Canyon camp",
+        "page": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+        "r": "Colorado",
+        "s": "T14 Grand Canyon packraft de Whitmore a 202 mile Canyon camp",
+        "page": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+        "r": "Colorado",
+        "s": "T15 +1 de 202 Mile a 223 Mile Camp Grand Canyon",
+        "page": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+        "r": "Colorado",
+        "s": "T15 +1 de 202 Mile camp a 223 Mile Camp Grand Canyon",
+        "page": "/rios/colorado/t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t16-223-mile-camp-a-diamond-creek",
+        "r": "Colorado",
+        "s": "T16 223 Mile Camp a Diamond Creek",
+        "page": "/rios/colorado/t16-223-mile-camp-a-diamond-creek/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t16-232-mile-camp-a-diamond-creek",
+        "r": "Colorado",
+        "s": "T16 232 Mile Camp a Diamond Creek",
+        "page": "/rios/colorado/t16-232-mile-camp-a-diamond-creek/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+        "r": "Colorado",
+        "s": "T2 Grand Canyon Soap Creek a Shinumo Wash Camp. Roaring Tweenties Marble Canyon",
+        "page": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+        "r": "Colorado",
+        "s": "T2 Soap Creek a Shinumo Wash Camp Day 2. Roaring Tweenties Marble Canyon",
+        "page": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+        "r": "Colorado",
+        "s": "T3. Grand Canyon Shinumo a a Eminence Camp",
+        "page": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
+        "r": "Colorado",
+        "s": "T3. Shinumo a Eminence Camp. Dia 4. Grand canyon Packraft Expedition 2026.",
+        "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
+        "r": "Colorado",
+        "s": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
+        "page": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+        "r": "Colorado",
+        "s": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
+        "page": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+        "r": "Colorado",
+        "s": "T5 Grand Canyon De Kwagunt camp a Cardenas Camp. Little Colorado River. Marble Canyon",
+        "page": "/rios/colorado/t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
+        "r": "Colorado",
+        "s": "T5 Grand Canyon Nankoweap a Tanner Camp. Little Colorado River. Marble Canyon",
+        "page": "/rios/colorado/t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+        "r": "Colorado",
+        "s": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
+        "page": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+        "r": "Colorado",
+        "s": "T6 Grand Canyon Tanner a Clear Creek Camp",
+        "page": "/rios/colorado/t6-grand-canyon-tanner-a-clear-creek-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
+        "r": "Colorado",
+        "s": "T7 de Clear Creek Camp a Boucher Camp. Phantom Ranch",
+        "page": "/rios/colorado/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
+        "r": "Colorado",
+        "s": "T7 de Cremation Camp a Crystal Camp. Phantom Ranch",
+        "page": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t8-boucher-camp-a-bass-camp",
+        "r": "Colorado",
+        "s": "T8 Boucher Camp a Bass Camp",
+        "page": "/rios/colorado/t8-boucher-camp-a-bass-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t8-crystal-camp-a-bass-camp",
+        "r": "Colorado",
+        "s": "T8 Crystal Camp a Bass Camp",
+        "page": "/rios/colorado/t8-crystal-camp-a-bass-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+        "r": "Colorado",
+        "s": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
+        "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
+        "r": "Colorado",
+        "s": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
+        "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "kayak-cevennes",
+    "title": "Kayak Cévennes",
+    "author": "Henri Denis",
+    "publisher": null,
+    "year": "2007",
+    "lang": "Francés",
+    "isbn": null,
+    "zone": "Cévennes (Francia)",
+    "url": "https://www.canotier.com/fr/kayak-cevennes",
+    "cover": "/img/libros/kayak-cevennes.jpg",
+    "description": "Topo de las gargantas y valles de las Cévennes: unos 44 ríos de clase 3 a 6 y más de 60 recorridos, con acceso, longitud, duración, peligros, puntos GPS, alojamiento y rescate. 288 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "ardeche-clasico-gorgas-ardeche",
+        "r": "Ardèche",
+        "s": "Clásico Gorgas Ardeche",
+        "page": "/rios/ardeche/clasico-gorgas-ardeche/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ardeche-clasico-gorgas-ardeche-2",
+        "r": "Ardèche",
+        "s": "Clásico Gorgas Ardeche",
+        "page": "/rios/ardeche/clasico-gorgas-ardeche-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ardeche-tram-del-pont-d-arc",
+        "r": "Ardèche",
+        "s": "Tram del Pont d'Arc",
+        "page": "/rios/ardeche/tram-del-pont-d-arc/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+        "r": "Fontaulière + Ardèche",
+        "s": "Presa La Fontolière a Ardeche Chateau Ventadour",
+        "page": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "fontauliere-ardeche-todo-ruta-domingo",
+        "r": "Fontaulière + Ardèche",
+        "s": "TODO RUTA DOMINGO",
+        "page": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-les-vignes-le-rozier",
+        "r": "Tarn",
+        "s": "Les Vignes - Le rozier",
+        "page": "/rios/tarn/les-vignes-le-rozier/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p1-les-sources-du-tarn",
+        "r": "Tarn",
+        "s": "P1 – Les Sources du Tarn",
+        "page": "/rios/tarn/p1-les-sources-du-tarn/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy",
+        "r": "Tarn",
+        "s": "P10 – Les Vignes – Le Rozier (desde Pas de Soucy)",
+        "page": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p4-haut-tarn",
+        "r": "Tarn",
+        "s": "P4 – Haut Tarn",
+        "page": "/rios/tarn/p4-haut-tarn/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p5-moyen-tarn-classique",
+        "r": "Tarn",
+        "s": "P5 – Moyen Tarn classique",
+        "page": "/rios/tarn/p5-moyen-tarn-classique/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p6-cocures-florac",
+        "r": "Tarn",
+        "s": "P6 – Cocurès – Florac",
+        "page": "/rios/tarn/p6-cocures-florac/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p7-florac-sainte-enimie",
+        "r": "Tarn",
+        "s": "P7 – Florac – Sainte-Enimie",
+        "page": "/rios/tarn/p7-florac-sainte-enimie/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p8a-sainte-enimie-la-malene",
+        "r": "Tarn",
+        "s": "P8a – Sainte-Enimie – La Malène",
+        "page": "/rios/tarn/p8a-sainte-enimie-la-malene/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tarn-p8b-la-malene-pas-de-soucy",
+        "r": "Tarn",
+        "s": "P8b – La Malène – Pas de Soucy",
+        "page": "/rios/tarn/p8b-la-malene-pas-de-soucy/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "kayak-cevennes-2",
+    "title": "Kayak Cévennes 2",
+    "author": "Henri Denis",
+    "publisher": null,
+    "year": "2012",
+    "lang": "Francés",
+    "isbn": null,
+    "zone": "Cévennes y alrededores (Francia)",
+    "url": "https://www.canotier.com/fr/kayak-cevennes-2",
+    "cover": "/img/libros/kayak-cevennes-2.jpg",
+    "description": "Continuación del primer volumen: cuencas del Hérault, los Gardons y el Eyrieux, más el alto Lot, el Gage y las gargantas del Loira. 62 ríos y más de 70 recorridos, sobre todo de clase 4–5, con accesos, GPS y niveles. 224 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "gardon-gorges-del-gardon",
+        "r": "Gardon",
+        "s": "Gorges del Gardon.",
+        "page": "/rios/gardon/gorges-del-gardon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gardon-pont-du-gard",
+        "r": "Gardon",
+        "s": "Pont Du Gard",
+        "page": "/rios/gardon/pont-du-gard/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "herault-t4-canon-del-diable",
+        "r": "Hérault",
+        "s": "T4 Cañón del Diable",
+        "page": "/rios/herault/t4-canon-del-diable/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac",
+        "r": "Hérault",
+        "s": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
+        "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lot-t1-de-st-laurent-a-st-genies",
+        "r": "Lot",
+        "s": "T1 de St Laurent a St Genies",
+        "page": "/rios/lot/t1-de-st-laurent-a-st-genies/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "alpes-dauphine-caskaboulons",
+    "title": "Alpes-Dauphiné, guide Caskaboulons",
+    "author": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
+    "publisher": null,
+    "year": "1999",
+    "lang": "Francés",
+    "isbn": null,
+    "zone": "Alpes del Dauphiné (Francia) e Italia",
+    "url": "https://www.canotier.com/fr/alpes-dauphine-guide-caskaboulons",
+    "cover": "/img/libros/alpes-dauphine-caskaboulons.jpg",
+    "description": "97 recorridos de nivel experto (clase IV, V y más) alrededor de Grenoble, Briançon y La Grave, de los clásicos a los menos conocidos, con alternativas de clase II–III e información práctica. 280 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "drac-clasico-mekong-camping-a-puente",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping a Puente",
+        "page": "/rios/drac/clasico-mekong-camping-a-puente/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+        "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+        "r": "Drac",
+        "s": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+        "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
+        "r": "Drac",
+        "s": "Saint-Jean-Saint-Nicolas - Camping Rivieres du Drac",
+        "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "drac-blanc-tramo-clasico",
+        "r": "Drac Blanc",
+        "s": "Tramo clásico",
+        "page": "/rios/drac-blanc/tramo-clasico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-st-antoine-a-vallouise",
+        "r": "Gyronde",
+        "s": "St. Antoine a Vallouise",
+        "page": "/rios/gyronde/st-antoine-a-vallouise/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t1-vallouise-les-vigneaux",
+        "r": "Gyronde",
+        "s": "T1 Vallouise - Les Vigneaux",
+        "page": "/rios/gyronde/t1-vallouise-les-vigneaux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t2-rapide-des-vigneaux",
+        "r": "Gyronde",
+        "s": "T2 Rapide des Vigneaux",
+        "page": "/rios/gyronde/t2-rapide-des-vigneaux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance",
+        "r": "Gyronde",
+        "s": "T3A Les Vigneaux - L'Argentière confluencia con la Durance",
+        "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-durance-ruta-completa-porteando-el-infranqueable",
+        "r": "Gyronde + Durance",
+        "s": "Ruta completa porteando el infranqueable",
+        "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+        "r": "Gyronde + Durance",
+        "s": "T3B Les Vigneaux - L'Argentière basin eslalom",
+        "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isere-campo-slalom-bourg-de-sant-maurice",
+        "r": "Isère",
+        "s": "Campo Slalom Bourg de Sant Maurice",
+        "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isere-clasico-bourg-de-saint-maurice-aime",
+        "r": "Isère",
+        "s": "Clàsico - Bourg de Saint Maurice - Aime",
+        "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa-2",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
+        "r": "Souloise",
+        "s": "De les Gorges de l'Infernet al pantano de Sautet",
+        "page": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet-2",
+        "r": "Souloise",
+        "s": "De les Gorges de l'Infernet al pantano de Sautet",
+        "page": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet-2/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "mayan-whitewater-guatemala",
+    "title": "Mayan Whitewater Guatemala: A Guide to the Rivers",
+    "author": "Greg Schwendinger",
+    "publisher": "Mayan White Water",
+    "year": "2015",
+    "lang": "Inglés",
+    "isbn": "9781450723268",
+    "zone": "Guatemala",
+    "url": "https://mayanwhitewater.com/book.html",
+    "cover": "/img/libros/mayan-whitewater-guatemala.jpg",
+    "description": "Vol. 2 de la colección Central America River Guidebooks: todos los ríos explorados de Guatemala, de los arroyos de montaña a los ríos de selva. 360 páginas.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "mayan-whitewater-sv-hn-ni",
+    "title": "Mayan Whitewater El Salvador, Honduras, Nicaragua",
+    "author": "Greg Schwendinger",
+    "publisher": "Mayan White Water",
+    "year": null,
+    "lang": "Inglés",
+    "isbn": "9781450723275",
+    "zone": "El Salvador, Honduras y Nicaragua",
+    "url": "https://mayanwhitewater.com/book.html",
+    "cover": "/img/libros/mayan-whitewater-sv-hn-ni.jpg",
+    "description": "Vol. 3 de la colección Mayan Whitewater, del mismo autor que las guías de Chiapas y Belice y de Guatemala.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "white-water-south-alps",
+    "title": "White Water South Alps",
+    "author": "Peter Knowles e Ian Beecroft",
+    "publisher": "Rivers Publishing",
+    "year": "2011",
+    "lang": "Inglés",
+    "isbn": "9780955061448",
+    "zone": "Alpes del sur: Francia, Italia y Suiza",
+    "url": "https://www.cotswoldoutdoor.ie/p/rivers-publishing-white-water-south-alps-S3314058.html",
+    "cover": "/img/libros/white-water-south-alps.jpg",
+    "description": "65 recorridos clásicos de kayak y rafting en Francia, Italia y Suiza (Sesia, Aosta, Ródano alto, Isère, Séveraisse, Briançon, Guillestre, Ubaye, Verdon), con más de 450 km de descripciones y consejos de viaje. 3.ª edición, a color. 224 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "ayasse-pontboset-frontiere",
+        "r": "Ayasse",
+        "s": "Pontboset - Frontiere",
+        "page": "/rios/ayasse/pontboset-frontiere/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ayasse-trambesere-la-chataigne",
+        "r": "Ayasse",
+        "s": "Trambesere - La Chataigne",
+        "page": "/rios/ayasse/trambesere-la-chataigne/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "bachelard-t1-bajo-bachelard",
+        "r": "Bachelard",
+        "s": "T1 Bajo Bachelard",
+        "page": "/rios/bachelard/t1-bajo-bachelard/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v",
+        "r": "Dora Baltea",
+        "s": "T1 Courmayeur - Ponte di legno Clase V",
+        "page": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v",
+        "r": "Dora Baltea",
+        "s": "T2 Ponte di legno - Champex. Clase IV-V",
+        "page": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t3-champex-pre-saint-didier-clase-iv",
+        "r": "Dora Baltea",
+        "s": "T3 Champex - Pré-Saint-Didier. Clase IV+",
+        "page": "/rios/dora-baltea/t3-champex-pre-saint-didier-clase-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv",
+        "r": "Dora Baltea",
+        "s": "T4 Pré-Saint-Didier - Morgex. Clase III (IV)",
+        "page": "/rios/dora-baltea/t4-pre-saint-didier-morgex-clase-iii-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t5-morgex-le-champs-clase-iv",
+        "r": "Dora Baltea",
+        "s": "T5 Morgex - Le Champs clase IV+",
+        "page": "/rios/dora-baltea/t5-morgex-le-champs-clase-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v",
+        "r": "Dora Baltea",
+        "s": "T6 Inferno Canyon (Runaz - Leverogne). Clase IV+ (V)",
+        "page": "/rios/dora-baltea/t6-inferno-canyon-runaz-leverogne-clase-iv-v/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dora-baltea-t7-leverogne-chavonne-clase-iii-iv-iv",
+        "r": "Dora Baltea",
+        "s": "T7 Leverogne - Chavonne. Clase III-IV (IV)",
+        "page": "/rios/dora-baltea/t7-leverogne-chavonne-clase-iii-iv-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-clasico-confluencia-gil-a-embrun",
+        "r": "Durance",
+        "s": "Clásico Confluencia Gil a Embrun",
+        "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-clasico-tramo-final-gil-a-embrun",
+        "r": "Durance",
+        "s": "Clásico tramo final Gil a Embrun",
+        "page": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-slalom-l-argentiere-la-bessee",
+        "r": "Durance",
+        "s": "Slalom L'Argentière la Bessée",
+        "page": "/rios/durance/slalom-l-argentiere-la-bessee/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-slalom-st-clement",
+        "r": "Durance",
+        "s": "Slalom St.Clément",
+        "page": "/rios/durance/slalom-st-clement/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t1-malafosse-la-vachette-le-fontenil",
+        "r": "Durance",
+        "s": "T1 Malafosse (La Vachette - Le Fontenil)",
+        "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t10-pont-de-rochebrune-tallard",
+        "r": "Durance",
+        "s": "T10 Pont de Rochebrune - Tallard",
+        "page": "/rios/durance/t10-pont-de-rochebrune-tallard/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t11-la-saulce-monetier-allemont",
+        "r": "Durance",
+        "s": "T11 La Saulce - Monetier Allemont",
+        "page": "/rios/durance/t11-la-saulce-monetier-allemont/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t12-monetier-allemont-sisteron",
+        "r": "Durance",
+        "s": "T12 Monetier Allemont - Sisteron",
+        "page": "/rios/durance/t12-monetier-allemont-sisteron/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+        "r": "Durance",
+        "s": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",
+        "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t3-briancon-prelles-pont-du-villaret",
+        "r": "Durance",
+        "s": "T3 Briançon - Prelles (Pont du Villaret)",
+        "page": "/rios/durance/t3-briancon-prelles-pont-du-villaret/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+        "r": "Durance",
+        "s": "T4 Gorge de Prelles (Prelles - L'Argentière)",
+        "page": "/rios/durance/t4-gorge-de-prelles-prelles-l-argentiere/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t5-l-argentiere-la-roche-de-rame",
+        "r": "Durance",
+        "s": "T5 L'Argentière - La Roche de Rame",
+        "page": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t6-la-roche-de-rame-saint-crepin",
+        "r": "Durance",
+        "s": "T6 La Roche de Rame - Saint Crépin",
+        "page": "/rios/durance/t6-la-roche-de-rame-saint-crepin/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t7-saint-crepin-saint-clement",
+        "r": "Durance",
+        "s": "T7 Saint Crépin - Saint Clément",
+        "page": "/rios/durance/t7-saint-crepin-saint-clement/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t8-saint-clement-le-rabioux",
+        "r": "Durance",
+        "s": "T8 Saint Clément - Le Rabioux",
+        "page": "/rios/durance/t8-saint-clement-le-rabioux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "durance-t9-le-rabioux-embrun",
+        "r": "Durance",
+        "s": "T9 Le Rabioux - Embrun",
+        "page": "/rios/durance/t9-le-rabioux-embrun/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "egua-ferrate-a-salto-del-cilindro",
+        "r": "Egua",
+        "s": "Ferrate a salto del Cilindro",
+        "page": "/rios/egua/ferrate-a-salto-del-cilindro/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t1-de-abries-a-aiguilles",
+        "r": "Guil",
+        "s": "T1 De Abriés a Aiguilles",
+        "page": "/rios/guil/t1-de-abries-a-aiguilles/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+        "r": "Guil",
+        "s": "T2 Aiguilles a Ville Vieille (Château Queyras)",
+        "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+        "r": "Guil",
+        "s": "T3 Combes du guil (Château Queyras + Ange Gardien)",
+        "page": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+        "r": "Guil",
+        "s": "T4 Clasic La Triple Chute (La Chapelue) - La Grille",
+        "page": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+        "r": "Guil",
+        "s": "T5 La Grille - Lac de la Maison du Roy",
+        "page": "/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
+        "r": "Guil",
+        "s": "T6 Combe Chauve (Barrage Maison du Roy - Guillestre)",
+        "page": "/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "guil-t7-vallee-des-masques-guillestre-saint-clement",
+        "r": "Guil",
+        "s": "T7 Vallée des Masques (Guillestre - Saint Clément)",
+        "page": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-st-antoine-a-vallouise",
+        "r": "Gyronde",
+        "s": "St. Antoine a Vallouise",
+        "page": "/rios/gyronde/st-antoine-a-vallouise/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t1-vallouise-les-vigneaux",
+        "r": "Gyronde",
+        "s": "T1 Vallouise - Les Vigneaux",
+        "page": "/rios/gyronde/t1-vallouise-les-vigneaux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t2-rapide-des-vigneaux",
+        "r": "Gyronde",
+        "s": "T2 Rapide des Vigneaux",
+        "page": "/rios/gyronde/t2-rapide-des-vigneaux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance",
+        "r": "Gyronde",
+        "s": "T3A Les Vigneaux - L'Argentière confluencia con la Durance",
+        "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-durance-ruta-completa-porteando-el-infranqueable",
+        "r": "Gyronde + Durance",
+        "s": "Ruta completa porteando el infranqueable",
+        "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+        "r": "Gyronde + Durance",
+        "s": "T3B Les Vigneaux - L'Argentière basin eslalom",
+        "page": "/rios/gyronde-durance/t3b-les-vigneaux-l-argentiere-basin-eslalom/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isere-campo-slalom-bourg-de-sant-maurice",
+        "r": "Isère",
+        "s": "Campo Slalom Bourg de Sant Maurice",
+        "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isere-clasico-bourg-de-saint-maurice-aime",
+        "r": "Isère",
+        "s": "Clàsico - Bourg de Saint Maurice - Aime",
+        "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
+        "r": "Sermenza",
+        "s": "Cañón del Sermenza a rápido de Balmuccia.",
+        "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sermenza-lower-sermenza-boccioleto-a-balmuccia",
+        "r": "Sermenza",
+        "s": "Lower Sermenza – Boccioleto a Balmuccia",
+        "page": "/rios/sermenza/lower-sermenza-boccioleto-a-balmuccia/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sermenza-tramo-boccioleto-entrada-del-canyon",
+        "r": "Sermenza",
+        "s": "Tramo Boccioleto - Entrada del Canyon",
+        "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-alpine-sprint",
+        "r": "Sesia",
+        "s": "Alpine Sprint",
+        "page": "/rios/sesia/alpine-sprint/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-clasico",
+        "r": "Sesia",
+        "s": "Clásico",
+        "page": "/rios/sesia/clasico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-de-piode-a-boss-kayak",
+        "r": "Sesia",
+        "s": "De Piode a Boss Kayak",
+        "page": "/rios/sesia/de-piode-a-boss-kayak/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-de-piode-a-boss-kayak-2",
+        "r": "Sesia",
+        "s": "De Piode a Boss Kayak",
+        "page": "/rios/sesia/de-piode-a-boss-kayak-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-piode-scopello-desembarque-confirmado",
+        "r": "Sesia",
+        "s": "Piode – Scopello (desembarque confirmado)",
+        "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx",
+        "r": "Sesia",
+        "s": "Tramo clásico de después del rápido de Balmuccia a XXX",
+        "page": "/rios/sesia/tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa-2",
+        "r": "Séveraisse",
+        "s": "Clásico Le Bourg a puente antes presa",
+        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
+        "r": "Ubaye",
+        "s": "De la salida de la Gorga de St Paul a Thuiles",
+        "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+        "r": "Ubaye",
+        "s": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
+        "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t0-gorges-de-st-paul",
+        "r": "Ubaye",
+        "s": "T0 Gorges de St.Paul",
+        "page": "/rios/ubaye/t0-gorges-de-st-paul/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+        "r": "Ubaye",
+        "s": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
+        "page": "/rios/ubaye/t1-ubaye-sortie-des-gorges-de-st-paul-jausiers/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t2-ubaye-jausiers-les-thuiles",
+        "r": "Ubaye",
+        "s": "T2 Ubaye Jausiers - Les Thuiles",
+        "page": "/rios/ubaye/t2-ubaye-jausiers-les-thuiles/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+        "r": "Ubaye",
+        "s": "T3 Ubaye Les Thuiles - La Fresquière",
+        "page": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+        "r": "Ubaye",
+        "s": "T4 Ubaye Ex-infrans (La Fresquière - Le Martinet)",
+        "page": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
+        "r": "Ubaye",
+        "s": "T5 Ubaye Classique (Le Martinet - Le Lauzet)",
+        "page": "/rios/ubaye/t5-ubaye-classique-le-martinet-le-lauzet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+        "r": "Ubaye",
+        "s": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
+        "page": "/rios/ubaye/t6-ubaye-infrans-du-bas-le-lauzet-le-lac/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+        "r": "Ubaye",
+        "s": "Tramo clásico de Le Martinet - Le Lauzet",
+        "page": "/rios/ubaye/tramo-clasico-de-le-martinet-le-lauzet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-eslalom-vinon-sur-verdon",
+        "r": "Verdon",
+        "s": "Eslalom Vinon-sur-Verdon",
+        "page": "/rios/verdon/eslalom-vinon-sur-verdon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
+        "r": "Verdon",
+        "s": "Precañón + Cañón del Verdón hasta Estelliere",
+        "page": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
+        "r": "Verdon",
+        "s": "T4 Castellane - Pont de Carejuan. Clase II-III (IV)",
+        "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+        "r": "Verdon",
+        "s": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
+        "page": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+        "r": "Verdon",
+        "s": "T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
+        "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-",
+        "r": "Verdon",
+        "s": "T6a Verdon Grand Canyon de Point Sublime a Puente peatonal Passarelle de l'Estellier y salida por Blanc Martel",
+        "page": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "white-water-north-alps",
+    "title": "White Water North Alps",
+    "author": "Peter Knowles y Pete Bandtock",
+    "publisher": "Rivers Publishing",
+    "year": "2004",
+    "lang": "Inglés",
+    "isbn": "9780951941393",
+    "zone": "Alpes del norte: Suiza, Austria, Alemania y nordeste de Italia",
+    "url": "https://upandunder.co.uk/rivers-publishing-white-water-north-alps",
+    "cover": "/img/libros/white-water-north-alps.jpg",
+    "description": "60 recorridos clásicos (más de 500 km) en Suiza, Austria, Alemania y el nordeste de Italia: Inn, Ötz, Sanna… Descripciones, mapas e hidrogramas. 2.ª edición.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "aar-thun-berna",
+        "r": "Aar",
+        "s": "Thun - Berna",
+        "page": "/rios/aar/thun-berna/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "inn-immsterslucht",
+        "r": "Inn",
+        "s": "Immsterslucht",
+        "page": "/rios/inn/immsterslucht/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "loisach-griesenschlucht",
+        "r": "Loisach",
+        "s": "Griesenschlucht",
+        "page": "/rios/loisach/griesenschlucht/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
+        "r": "Saalach",
+        "s": "Integral con porteo de la Devil's Gorge. De Euring a Schneizlreuth",
+        "page": "/rios/saalach/integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sanna-unterhalb-zusammenfluss-landeck",
+        "r": "Sanna",
+        "s": "Unterhalb Zusammenfluss - Landeck",
+        "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "white-water-nepal",
+    "title": "White Water Nepal",
+    "author": "Peter Knowles y Darren Clarkson-King",
+    "publisher": "Rivers Publishing",
+    "year": "2011",
+    "lang": "Inglés",
+    "isbn": "9780955061424",
+    "zone": "Nepal",
+    "url": "https://www.cordee.co.uk/white-water-nepal-ctk188.html",
+    "cover": "/img/libros/white-water-nepal.jpg",
+    "description": "La guía clásica de los ríos de Nepal: los principales ríos del país y más de 2.300 km de recorridos, con más de 100 mapas, hidrogramas y perfiles, logística de viaje y un apartado médico. 3.ª edición.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "white-water-pyrenees",
+    "title": "White Water Pyrenees",
+    "author": "Patrick Santal (Association Rivières Sauvages)",
+    "publisher": "Rivers Publishing",
+    "year": "2000",
+    "lang": "Inglés",
+    "isbn": "9780951941355",
+    "zone": "Pirineos (Francia y España)",
+    "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees",
+    "cover": "/img/libros/white-water-pyrenees.jpg",
+    "description": "Versión en inglés de «Pyrénées Rivières Sauvages»: unos 1.000 km de ríos clásicos de aguas bravas a ambos lados del Pirineo. 208 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "ara-broto-fiscal",
+        "r": "Ara",
+        "s": "Broto - Fiscal",
+        "page": "/rios/ara/broto-fiscal/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-paso-de-la-chicane",
+        "r": "Ara",
+        "s": "Paso de la Chicane",
+        "page": "/rios/ara/paso-de-la-chicane/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-t0-rampas-de-bujaruelo",
+        "r": "Ara",
+        "s": "T0 Rampas de Bujaruelo",
+        "page": "/rios/ara/t0-rampas-de-bujaruelo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-t1-los-navarros",
+        "r": "Ara",
+        "s": "T1 Los Navarros",
+        "page": "/rios/ara/t1-los-navarros/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-t2-broto-a-fiscal",
+        "r": "Ara",
+        "s": "T2 Broto a Fiscal",
+        "page": "/rios/ara/t2-broto-a-fiscal/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-t3-janovas",
+        "r": "Ara",
+        "s": "T3 Janovas",
+        "page": "/rios/ara/t3-janovas/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara",
+        "r": "Ara",
+        "s": "T3 Janovas empezando en el puente de Liguearre de Ara",
+        "page": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ara-torla-broto",
+        "r": "Ara",
+        "s": "Torla-Broto",
+        "page": "/rios/ara/torla-broto/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina",
+        "r": "Aragón Subordán",
+        "s": "Puente refugio Gabardito - Puente de la Reina",
+        "page": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-puicheric-tourozelle",
+        "r": "Aude",
+        "s": "Puichéric - Tourozelle",
+        "page": "/rios/aude/puicheric-tourozelle/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t4-gorges-de-saint-georges",
+        "r": "Aude",
+        "s": "T4 Gorges de Saint Georges",
+        "page": "/rios/aude/t4-gorges-de-saint-georges/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t4-gorges-de-saint-georges-2",
+        "r": "Aude",
+        "s": "T4 Gorges de Saint Georges",
+        "page": "/rios/aude/t4-gorges-de-saint-georges-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges",
+        "page": "/rios/aude/t5-l-entre-2-gorges/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges-2",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges",
+        "page": "/rios/aude/t5-l-entre-2-gorges-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t5-l-entre-2-gorges-amb-xiquets",
+        "r": "Aude",
+        "s": "T5 L'entre 2 Gorges amb xiquets",
+        "page": "/rios/aude/t5-l-entre-2-gorges-amb-xiquets/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t6-defile-de-pierre-lys",
+        "r": "Aude",
+        "s": "T6 Défile de Pierre Lys",
+        "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t6-defile-de-pierre-lys-2",
+        "r": "Aude",
+        "s": "T6 Défile de Pierre Lys",
+        "page": "/rios/aude/t6-defile-de-pierre-lys-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-congost-entremon",
+        "r": "Cinca",
+        "s": "Congost Entremon",
+        "page": "/rios/cinca/congost-entremon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-congosto-de-las-devotas",
+        "r": "Cinca",
+        "s": "Congosto de las Devotas",
+        "page": "/rios/cinca/congosto-de-las-devotas/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-descenso-del-cinca",
+        "r": "Cinca",
+        "s": "Descenso del Cinca",
+        "page": "/rios/cinca/descenso-del-cinca/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-fraga-aiguabarreig",
+        "r": "Cinca",
+        "s": "Fraga - Aiguabarreig",
+        "page": "/rios/cinca/fraga-aiguabarreig/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-fraga-a-las-pasarelas-del-segre",
+        "r": "Cinca",
+        "s": "Fraga a las pasarelas del Segre",
+        "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-osso-de-cinca-a-fraga",
+        "r": "Cinca",
+        "s": "Osso de Cinca a Fraga",
+        "page": "/rios/cinca/osso-de-cinca-a-fraga/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-t0-de-hospital-a-ainsa",
+        "r": "Cinca",
+        "s": "T0 De Hospital a Ainsa",
+        "page": "/rios/cinca/t0-de-hospital-a-ainsa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-t1-puente-de-las-pilas-a-monzon",
+        "r": "Cinca",
+        "s": "T1 Puente de las Pilas a Monzón",
+        "page": "/rios/cinca/t1-puente-de-las-pilas-a-monzon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-t2-de-monzon-a-albalate",
+        "r": "Cinca",
+        "s": "T2 De Monzón a Albalate",
+        "page": "/rios/cinca/t2-de-monzon-a-albalate/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-t3-albalate-a-fraga",
+        "r": "Cinca",
+        "s": "T3 Albalate a Fraga",
+        "page": "/rios/cinca/t3-albalate-a-fraga/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas",
+        "r": "Cinqueta",
+        "s": "T1 Gargantas de Chisten las 3 Gorgas rojas",
+        "page": "/rios/cinqueta/t1-gargantas-de-chisten-las-3-gorgas-rojas/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinqueta-t2-el-clasico",
+        "r": "Cinqueta",
+        "s": "T2 El clásico",
+        "page": "/rios/cinqueta/t2-el-clasico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinqueta-t3-las-dos-ultimas-gorgas",
+        "r": "Cinqueta",
+        "s": "T3 Las dos últimas Gorgas",
+        "page": "/rios/cinqueta/t3-las-dos-ultimas-gorgas/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinqueta-t4-cinqueta-base",
+        "r": "Cinqueta",
+        "s": "T4 Cinqueta base",
+        "page": "/rios/cinqueta/t4-cinqueta-base/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-campo-base-rafting-esera",
+        "r": "Ésera",
+        "s": "Campo- Base Rafting Esera",
+        "page": "/rios/esera/campo-base-rafting-esera/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-campo-silla",
+        "r": "Ésera",
+        "s": "Campo-Silla",
+        "page": "/rios/esera/campo-silla/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-campo-silla-2",
+        "r": "Ésera",
+        "s": "Campo-Silla",
+        "page": "/rios/esera/campo-silla-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-campo-silla-3",
+        "r": "Ésera",
+        "s": "Campo-Silla",
+        "page": "/rios/esera/campo-silla-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-congosto-de-olvena",
+        "r": "Ésera",
+        "s": "Congosto de Olvena",
+        "page": "/rios/esera/congosto-de-olvena/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-despues-piramides-perrarua",
+        "r": "Ésera",
+        "s": "Despues Piramides - Perrarua",
+        "page": "/rios/esera/despues-piramides-perrarua/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-de-campo-a-perarrua",
+        "r": "Ésera",
+        "s": "Integral de Campo a Perarrua",
+        "page": "/rios/esera/integral-de-campo-a-perarrua/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-de-campo-a-perarrua-2",
+        "r": "Ésera",
+        "s": "Integral de Campo a Perarrua",
+        "page": "/rios/esera/integral-de-campo-a-perarrua-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-de-campo-a-perarrua-3",
+        "r": "Ésera",
+        "s": "Integral de Campo a Perarrua",
+        "page": "/rios/esera/integral-de-campo-a-perarrua-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua-2",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua-3",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua-4",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua-4/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua-5",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua-5/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-integral-campo-a-perrarua-6",
+        "r": "Ésera",
+        "s": "Integral- Campo a Perrarua",
+        "page": "/rios/esera/integral-campo-a-perrarua-6/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-campo-eslalom-murillo",
+        "r": "Gállego",
+        "s": "Campo Eslalom Murillo",
+        "page": "/rios/gallego/campo-eslalom-murillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-clasico-presa-pantano-pena-murillo",
+        "r": "Gállego",
+        "s": "Clásico -Presa Pantano Peña - Murillo",
+        "page": "/rios/gallego/clasico-presa-pantano-pena-murillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-clasico-presa-pantano-pena-murillo-2",
+        "r": "Gállego",
+        "s": "Clásico -Presa Pantano Peña - Murillo",
+        "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-clasico-presa-pantano-pena-murillo-3",
+        "r": "Gállego",
+        "s": "Clásico -Presa Pantano Peña - Murillo",
+        "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-clasico-presa-pantano-pena-murillo-4",
+        "r": "Gállego",
+        "s": "Clásico -Presa Pantano Peña - Murillo",
+        "page": "/rios/gallego/clasico-presa-pantano-pena-murillo-4/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo",
+        "r": "Gállego",
+        "s": "Entrada frontera Zaragoza - Huesca a Playa de Murillo",
+        "page": "/rios/gallego/entrada-frontera-zaragoza-huesca-a-playa-de-murillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2",
+        "r": "Gállego",
+        "s": "Entrada frontera Zaragoza - Huesca a Playa de Murillo",
+        "page": "/rios/gallego/entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+        "r": "Gállego",
+        "s": "Integral Entrada en el rápido de la tirolina - Puente metálico Santa Eulalia de Gállego",
+        "page": "/rios/gallego/integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gallego-murillo-puente-santa-eulalia-gallego",
+        "r": "Gállego",
+        "s": "Murillo - Puente Santa Eulalia Gallego",
+        "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "garona-bossost-frontera",
+        "r": "Garona",
+        "s": "Bossost-Frontera",
+        "page": "/rios/garona/bossost-frontera/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "garona-luis-audio-niveles",
+        "r": "Garona",
+        "s": "Luis, audio niveles",
+        "page": "/rios/garona/luis-audio-niveles/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-vilellongue-lourdes",
+        "r": "Gave de Pau",
+        "s": "Vilellongue - Lourdes",
+        "page": "/rios/gave-de-pau/vilellongue-lourdes/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "irati-foz-de-lumbier",
+        "r": "Irati",
+        "s": "Foz de Lumbier",
+        "page": "/rios/irati/foz-de-lumbier/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "irati-foz-de-lumbier-2",
+        "r": "Irati",
+        "s": "Foz de Lumbier",
+        "page": "/rios/irati/foz-de-lumbier-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isabena-extension-del-tramo-bajo-capella-graus",
+        "r": "Isábena",
+        "s": "Extensión del tramo bajo. Capella - Graus",
+        "page": "/rios/isabena/extension-del-tramo-bajo-capella-graus/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isabena-extension-del-tramo-medio",
+        "r": "Isábena",
+        "s": "Extensión del tramo medio",
+        "page": "/rios/isabena/extension-del-tramo-medio/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+        "r": "Isábena",
+        "s": "T1. Tramo alto. Monasterio de Obarra - Puente de Pardinella",
+        "page": "/rios/isabena/t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+        "r": "Isábena",
+        "s": "T2. Tramo medio. Puente de Pardinella - Serraduy",
+        "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad",
+        "r": "Isábena",
+        "s": "T3. Tramo bajo de la Colomina a Torrelabad",
+        "page": "/rios/isabena/t3-tramo-bajo-de-la-colomina-a-torrelabad/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "neste-d-aure-st-lary-soulan-a-arreau",
+        "r": "Neste d’Aure",
+        "s": "St Lary Soulan a Arreau",
+        "page": "/rios/neste-d-aure/st-lary-soulan-a-arreau/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "neste-du-louron-t1-adervielle-centrale-d-avajan",
+        "r": "Neste du Louron",
+        "s": "T1 Adervielle - Centrale d'Avajan",
+        "page": "/rios/neste-du-louron/t1-adervielle-centrale-d-avajan/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau",
+        "r": "Neste du Louron",
+        "s": "T2 - Centrale d'Avajan - Centrale d'Arreau",
+        "page": "/rios/neste-du-louron/t2-centrale-d-avajan-centrale-d-arreau/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+        "r": "Nive/Irrobi",
+        "s": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
+        "page": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+        "r": "Nive/Irrobi",
+        "s": "St-Jean-Pied-de-Port a puente de Noblia",
+        "page": "/rios/nive-irrobi/st-jean-pied-de-port-a-puente-de-noblia/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "nive-irrobi-stade-d-eaux-vives-itxassou",
+        "r": "Nive/Irrobi",
+        "s": "Stade d'Eaux Vives Itxassou",
+        "page": "/rios/nive-irrobi/stade-d-eaux-vives-itxassou/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-baro-collegats",
+        "r": "Noguera Pallaresa",
+        "s": "Baro-collegats",
+        "page": "/rios/noguera-pallaresa/baro-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-llavorsi-rialp-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico - Llavorsi - Rialp - Sort",
+        "page": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-llavorsi-rialp-sort-2",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico - Llavorsi - Rialp - Sort",
+        "page": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-4/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-5/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-6/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-7/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-8/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
+        "r": "Noguera Pallaresa",
+        "s": "Clasico de Llavorsí a Sort amb Cathy",
+        "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort-amb-cathy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-congost-de-collegats",
+        "r": "Noguera Pallaresa",
+        "s": "Congost de Collegats",
+        "page": "/rios/noguera-pallaresa/congost-de-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+        "r": "Noguera Pallaresa",
+        "s": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
+        "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
+        "r": "Noguera Pallaresa",
+        "s": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
+        "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+        "r": "Noguera Pallaresa",
+        "s": "Congost de Collegats. Pont Arbolo a Font de la Figuereta",
+        "page": "/rios/noguera-pallaresa/congost-de-collegats-pont-arbolo-a-font-de-la-figuereta/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+        "r": "Noguera Pallaresa",
+        "s": "Congost de Collegats.Baena a Font de la Figuereta",
+        "page": "/rios/noguera-pallaresa/congost-de-collegats-baena-a-font-de-la-figuereta/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+        "r": "Noguera Pallaresa",
+        "s": "De camping Montardit a la Figuereta",
+        "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy",
+        "r": "Noguera Pallaresa",
+        "s": "De camping Montardit a la Figuereta amb Cathy",
+        "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta-amb-cathy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
+        "r": "Noguera Pallaresa",
+        "s": "Eslálom Camp regates Aigüerola - Curso Packraft Rowild",
+        "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+        "r": "Noguera Pallaresa",
+        "s": "Gerri de la Sal a Congost Collegats",
+        "page": "/rios/noguera-pallaresa/gerri-de-la-sal-a-congost-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-rialp-classic",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsi - Rialp (classic)",
+        "page": "/rios/noguera-pallaresa/llavorsi-rialp-classic/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-rialp-classic-2",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsi - Rialp (classic)",
+        "page": "/rios/noguera-pallaresa/llavorsi-rialp-classic-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-rialp-classic-3",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsi - Rialp (classic)",
+        "page": "/rios/noguera-pallaresa/llavorsi-rialp-classic-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-a-rialp",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsí a Rialp",
+        "page": "/rios/noguera-pallaresa/llavorsi-a-rialp/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-a-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsí a Sort",
+        "page": "/rios/noguera-pallaresa/llavorsi-a-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-llavorsi-collegats",
+        "r": "Noguera Pallaresa",
+        "s": "Llavorsi- Collegats",
+        "page": "/rios/noguera-pallaresa/llavorsi-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-rialp-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Rialp - Sort",
+        "page": "/rios/noguera-pallaresa/rialp-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Slalom Camp regates Aigüerola a Sort",
+        "page": "/rios/noguera-pallaresa/slalom-camp-regates-aiguerola-a-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-slalom-sort",
+        "r": "Noguera Pallaresa",
+        "s": "Slalom Sort",
+        "page": "/rios/noguera-pallaresa/slalom-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-sort-agost-2024",
+        "r": "Noguera Pallaresa",
+        "s": "Sort Agost 2024",
+        "page": "/rios/noguera-pallaresa/sort-agost-2024/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-sort-collegats",
+        "r": "Noguera Pallaresa",
+        "s": "Sort- Collegats",
+        "page": "/rios/noguera-pallaresa/sort-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-sort-gerri-de-la-sal",
+        "r": "Noguera Pallaresa",
+        "s": "Sort-Gerri de la Sal",
+        "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco",
+        "r": "Noguera Ribagorzana",
+        "s": "Congost de Montrebei - Alberg Montfalco",
+        "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-ribagorzana-congost-montrebei",
+        "r": "Noguera Ribagorzana",
+        "s": "Congost Montrebei",
+        "page": "/rios/noguera-ribagorzana/congost-montrebei/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles",
+        "r": "Noguera Ribagorzana",
+        "s": "T1 Sopeira a Panta de Cañelles",
+        "page": "/rios/noguera-ribagorzana/t1-sopeira-a-panta-de-canelles/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ousse-campo-eslalom-de-pau",
+        "r": "Ousse",
+        "s": "Campo eslálom de Pau",
+        "page": "/rios/ousse/campo-eslalom-de-pau/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-aiguabarreig-cinca-segre-a-mequinensa",
+        "r": "Segre",
+        "s": "Aiguabarreig Cinca-Segre a Mequinensa",
+        "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-camp-eslalom-seu-urgell",
+        "r": "Segre",
+        "s": "Camp Eslalom Seu Urgell",
+        "page": "/rios/segre/camp-eslalom-seu-urgell/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-congost-de-camarasa",
+        "r": "Segre",
+        "s": "Congost de camarasa",
+        "page": "/rios/segre/congost-de-camarasa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-congostmu-rapids-fins-panta-camarassa",
+        "r": "Segre",
+        "s": "CongostMu + ràpids fins Panta Camarassa",
+        "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-cua-panta-camarassa",
+        "r": "Segre",
+        "s": "Cua Panta Camarassa",
+        "page": "/rios/segre/cua-panta-camarassa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa",
+        "r": "Segre",
+        "s": "D'Artesa de Segre a Camarasa pasant pels congosts del Mu i de Camarasa",
+        "page": "/rios/segre/d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-eslalom-ponts",
+        "r": "Segre",
+        "s": "Eslálom Ponts",
+        "page": "/rios/segre/eslalom-ponts/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-eslalon-de-ponts",
+        "r": "Segre",
+        "s": "Eslalon de Ponts",
+        "page": "/rios/segre/eslalon-de-ponts/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-eslalon-de-ponts-2",
+        "r": "Segre",
+        "s": "Eslalon de Ponts",
+        "page": "/rios/segre/eslalon-de-ponts-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-slalom-ponts",
+        "r": "Segre",
+        "s": "Slalom Ponts",
+        "page": "/rios/segre/slalom-ponts/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-slalom-ponts-2",
+        "r": "Segre",
+        "s": "Slalom Ponts",
+        "page": "/rios/segre/slalom-ponts-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tramo-final-segre-hasta-aiguabarreig",
+        "r": "Segre",
+        "s": "Tramo final Segre hasta aiguabarreig",
+        "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tramo-final-segre-hasta-aiguabarreig-2",
+        "r": "Segre",
+        "s": "Tramo final Segre hasta aiguabarreig",
+        "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana",
+        "r": "Segre",
+        "s": "TX Congost de Tres Ponts de Adrall a Panta Oliana",
+        "page": "/rios/segre/tx-congost-de-tres-ponts-de-adrall-a-panta-oliana/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tx-de-martinet-a-arseguel",
+        "r": "Segre",
+        "s": "TX DE Martinet a Arseguel",
+        "page": "/rios/segre/tx-de-martinet-a-arseguel/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tx-prop-seu-urgell",
+        "r": "Segre",
+        "s": "TX prop Seu Urgell",
+        "page": "/rios/segre/tx-prop-seu-urgell/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet",
+        "r": "Segre",
+        "s": "TX Riberes de l'Alt Segre del Riu Carol a Martinet",
+        "page": "/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tech-t1-alto-tech",
+        "r": "Tech",
+        "s": "T1 Alto Tech",
+        "page": "/rios/tech/t1-alto-tech/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tech-t2-arles-amelie-pont-bernardo-tech-midle-1",
+        "r": "Tech",
+        "s": "T2- Arles-Amèlie (pont Bernardo). Tech Midle 1",
+        "page": "/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tech-t3-centre-pont-bernardo-amelie-tech-midle-2",
+        "r": "Tech",
+        "s": "T3 - Centre pont Bernardo-Amélie. Tech Midle 2",
+        "page": "/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tech-t5-les-embulsades-tech-lower",
+        "r": "Tech",
+        "s": "T5 - Les embulsades. Tech Lower",
+        "page": "/rios/tech/t5-les-embulsades-tech-lower/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "veral-3er-puente-des-de-anso-a-aforo-foz-bienes",
+        "r": "Veral",
+        "s": "3er Puente des de Ansó a Aforo Foz Bienés",
+        "page": "/rios/veral/3er-puente-des-de-anso-a-aforo-foz-bienes/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "whitewater-chile",
+    "title": "Whitewater Chile: A Paddler's Guide",
+    "author": "Tyler Curtis, Mariann Saether y Ben May",
+    "publisher": "The Heliconia Press",
+    "year": "2009",
+    "lang": "Inglés",
+    "isbn": "9781896980454",
+    "zone": "Chile",
+    "url": "https://www.cordee.co.uk/whitewater-chile-ctk588.html",
+    "cover": "/img/libros/whitewater-chile.jpg",
+    "description": "Más de 60 ríos de Chile bajados por los autores, con coordenadas GPS de embarques y desembarques, acampada, alojamiento y consejos de viaje.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "english-white-water",
+    "title": "English White Water",
+    "author": "British Canoe Union / Franco Ferrero (ed.)",
+    "publisher": "Pesda Press",
+    "year": "2014",
+    "lang": "Inglés",
+    "isbn": "9781906095451",
+    "zone": "Inglaterra",
+    "url": "https://www.cotswoldoutdoor.com/p/pesda-press-english-whitewater-S3314066.html",
+    "cover": "/img/libros/english-white-water.jpg",
+    "description": "La guía de los ríos de aguas bravas de Inglaterra, hecha con los coordinadores regionales y asesores de vías navegables. 380 páginas a color.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "trent-slalom-park",
+        "r": "Trent",
+        "s": "Slalom Park",
+        "page": "/rios/trent/slalom-park/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "welsh-rivers",
+    "title": "The Welsh Rivers",
+    "author": "Chris Sladden",
+    "publisher": "Chris Sladden Books",
+    "year": "2012",
+    "lang": "Inglés",
+    "isbn": "9780951614730",
+    "zone": "Gales",
+    "url": "https://www.nhbs.com/en/the-welsh-rivers-book",
+    "cover": "/img/libros/welsh-rivers.jpg",
+    "description": "La guía más completa de los ríos de Gales: más de 180 ríos y más de 2.000 km, de las travesías tranquilas a las gargantas extremas. 2.ª edición.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "dee-horseshoe-llangollen",
+        "r": "Dee",
+        "s": "HorseShoe - Llangollen",
+        "page": "/rios/dee/horseshoe-llangollen/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dee-repeticion-tramo-clasico-horseshoe-llangollen",
+        "r": "Dee",
+        "s": "Repetición Tramo clásico HorseShoe - Llangollen",
+        "page": "/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "dee-tramo-superior-de-corwen-a-horseshoe-falls",
+        "r": "Dee",
+        "s": "Tramo Superior de Corwen a HorseShoe falls",
+        "page": "/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
+        "r": "Tryweryn",
+        "s": "Lower Tryweryn from National Whitewater Center to Bala",
+        "page": "/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tryweryn-national-whitewater-center-slalom",
+        "r": "Tryweryn",
+        "s": "National Whitewater Center Slalom",
+        "page": "/rios/tryweryn/national-whitewater-center-slalom/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "nw-england-canoe-kayak",
+    "title": "Canoe & Kayak Guide to North West England",
+    "author": "Stuart Miller",
+    "publisher": "Rivers Publishing",
+    "year": "2013",
+    "lang": "Inglés",
+    "isbn": "9780955061455",
+    "zone": "Noroeste de Inglaterra (Lake District)",
+    "url": "https://www.cordee.co.uk/canoe-kayak-guide-to-north-west-england-ctk489.html",
+    "cover": "/img/libros/nw-england-canoe-kayak.jpg",
+    "description": "2.ª edición de «White Water Lake District»: casi todos los ríos y arroyos navegables de la región, de paseos tranquilos a gargantas extremas. 368 páginas.",
+    "ours": false,
+    "tramos": []
+  },
+  {
+    "id": "soca-source-to-sea",
+    "title": "Soča from Source to Sea – Paddling Guidebook",
+    "author": "Rok Rozman",
+    "publisher": "Leeway Collective / Balkan River Defence",
+    "year": "2024",
+    "lang": "Inglés, italiano y esloveno",
+    "isbn": "9789619580226",
+    "zone": "Soča / Isonzo (Eslovenia e Italia)",
+    "url": "https://balkanriverdefence.org/product-category/books/",
+    "cover": null,
+    "description": "Todo el Soča desde su fuente en los Alpes Julianos hasta el Adriático, para kayak, canoa, packraft, SUP y rafting, con ecología del río, normas y un mapa desplegable del Katarakt. 216 páginas.",
+    "ours": false,
+    "tramos": [
+      {
+        "id": "soca-t0-upper-soca-bunkerji-koritnica",
+        "r": "Soča",
+        "s": "T0 Upper Soca - Bunkerji - Koritnica",
+        "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t0-upper-soca-bunkerji-koritnica-2",
+        "r": "Soča",
+        "s": "T0 Upper Soca - Bunkerji - KOritnica",
+        "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t0-upper-soca-gorge",
+        "r": "Soča",
+        "s": "T0 Upper Soca Gorge",
+        "page": "/rios/soca/t0-upper-soca-gorge/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t0-upper-soca-gorge-2",
+        "r": "Soča",
+        "s": "T0 Upper Soca Gorge",
+        "page": "/rios/soca/t0-upper-soca-gorge-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t1-camping-liza-koritnica-sprenica-1",
+        "r": "Soča",
+        "s": "T1 Camping Liza Koritnica - Sprenica 1",
+        "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
+        "r": "Soča",
+        "s": "T1 Camping Liza Koritnica - Sprenica 1 amb la gent d'Espemo",
+        "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
+        "r": "Soča",
+        "s": "T1 Koritnica + T2 Soca to Slap Boka",
+        "page": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t2-sprenica-1-tronovo-1",
+        "r": "Soča",
+        "s": "T2 Sprenica 1 - Tronovo 1",
+        "page": "/rios/soca/t2-sprenica-1-tronovo-1/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t2-sprenica-1-tronovo-1-2",
+        "r": "Soča",
+        "s": "T2 Sprenica 1 - Tronovo 1",
+        "page": "/rios/soca/t2-sprenica-1-tronovo-1-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+        "r": "Soča",
+        "s": "T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
+        "page": "/rios/soca/t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t3-slalom-section-tronovo1-tronov2",
+        "r": "Soča",
+        "s": "T3 Slalom section- Tronovo1 - Tronov2",
+        "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t3-slalom-section-tronovo1-tronov2-2",
+        "r": "Soča",
+        "s": "T3 Slalom section- Tronovo1 - Tronov2",
+        "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2-2/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t5-otona-section-otona-puente-napoleon",
+        "r": "Soča",
+        "s": "T5 Otona Section - Otona - Puente napoleon",
+        "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-t6-kobarid-tolmin",
+        "r": "Soča",
+        "s": "T6 Kobarid - Tolmin",
+        "page": "/rios/soca/t6-kobarid-tolmin/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "soca-tramo-facil-con-dell-simancas-y-pareja",
+        "r": "Soča",
+        "s": "Tramo facil con Dell Simancas y pareja",
+        "page": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
+  },
+  {
+    "id": "paddle-the-wye",
+    "title": "Paddle the Wye",
+    "author": "Mark Rainsley",
+    "publisher": "Pesda Press",
+    "year": "2022",
+    "lang": "Inglés",
+    "isbn": "9781906095871",
+    "zone": "Río Wye (Gales e Inglaterra)",
+    "url": "https://www.canotier.com/fr/paddle-wye",
+    "cover": "/img/libros/paddle-the-wye.jpg",
+    "description": "Guía del río Wye para canoa, kayak y SUP por tramos, para hacer de un día o en travesías de 3 a 5 días. 2.ª edición.",
+    "ours": false,
+    "tramos": []
   }
 ]

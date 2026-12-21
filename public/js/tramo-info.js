@@ -188,7 +188,7 @@ function expertHtml(x, s) {
   const contact = x.contact
     ? `<a href="${esc(x.contact.url)}" target="_blank" rel="noopener">${esc(x.contact.label)} ↗</a>`
     : `<a href="${esc(via)}" title="Te ponemos en contacto">Contactar a través de Packrafting.cat</a>`;
-  return `<span class="expert">${pic}<span><a href="/companeros/?c=${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a>${x.why ? `<small>${esc(x.why)}</small>` : ''}<small>${contact}</small></span></span>`;
+  return `<span class="expert">${pic}<span><a href="/companeros/${encodeURIComponent(x.id)}/"><b>${esc(x.name)}</b></a>${x.why ? `<small>${esc(x.why)}</small>` : ''}<small>${contact}</small></span></span>`;
 }
 
 // Packrafts usados en el tramo (35/70): enlazan a su ficha en /material/.
@@ -237,8 +237,20 @@ export const pk2 = (k) => (k == null ? '—' : (Math.round(k * 100) / 100).toFix
 export function authorHtml(a) {
   if (!a) return '';
   if (!a.name) return 'un colaborador de Packrafting.cat';
-  const who = a.id ? `<a href="/companeros/?c=${encodeURIComponent(a.id)}">${esc(a.name)}</a>` : esc(a.name);
+  const who = a.id ? `<a href="/companeros/${encodeURIComponent(a.id)}/">${esc(a.name)}</a>` : esc(a.name);
   return `${who}${a.org ? ` <small>· ${esc(a.org)}</small>` : ''}`;
+}
+
+/** 55 · «Revisado por»: personas (como en la autoría), colaboradores sin nombre público y fecha. */
+const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
+export function reviewedHtml(r) {
+  if (!r || (!r.people?.length && !r.anon)) return '';
+  const who = (r.people || []).map(authorHtml);
+  if (r.anon) who.push(r.anon > 1 || who.length ? (r.anon > 1 ? `${r.anon} colaboradores de Packrafting.cat` : 'otro colaborador de Packrafting.cat') : 'un colaborador de Packrafting.cat');
+  const list = who.length > 1 ? `${who.slice(0, -1).join(', ')} y ${who[who.length - 1]}` : who[0];
+  const [y, m, d] = String(r.date || '').split('-');
+  const when = !y ? '' : d ? `${+d}/${+m}/${y}` : m ? `${MES[+m - 1]} ${y}` : y;
+  return `${list}${when ? ` <small>· <time datetime="${esc(r.date)}">${esc(when)}</time></small>` : ''}`;
 }
 
 // ---------------------------------------------------------------- 39 · canción de Spotify
@@ -254,3 +266,4 @@ export function topoHtml(t, s) {
   if (!t) return '';
   return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
 }
+

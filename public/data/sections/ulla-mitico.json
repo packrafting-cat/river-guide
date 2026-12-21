@@ -27,6 +27,14 @@
     "stay": "Albergue Peregrinos Santa Olaia en Silleda",
     "eat": "Pulpería Rubio en Silleda"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -155,8 +163,14 @@
     "photos2": "https://photos.app.goo.gl/dQgjrX168Yjgg1q3A",
     "riverApp": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": null,
   "page": "/rios/ulla/mitico/",

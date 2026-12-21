@@ -162,8 +162,9 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1Z0Lq8OGLmezCCsZkbppD6q-EKRBvSTfE",
     "kml": "https://drive.google.com/uc?export=download&id=1WYToBoCwMDLpLMyIDNPmYGALeGm3RRrf"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "borja-ramos"
+  ],
   "points": [
     {
       "type": "bridge",

@@ -1,13 +1,16 @@
 // Caudal en tiempo real (backlog 72): bloque de la ficha del mapa y de la página del tramo.
 // Desplegable con las fuentes del tramo (una o varias en medidorUrl), valor actual con flecha de tendencia,
-// estado frente al rango orientativo, gráfico del histórico (24 h · 7 días · 30 días) y enlaces a la fuente.
+// estado frente al rango orientativo, gráfico del histórico (24 h … 1 año, 3 años y todo), estadísticas del periodo
+// (mín., máx. y media) y enlaces a la fuente.
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
 import { getSettings, fmtFlow } from './settings.js?v=3';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
-const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año']];
+const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
+const DAYMS = 864e5;
+const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
 const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 
@@ -153,28 +156,44 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === st.days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days))}
+      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days, x.stats?.[st.on]))}
+      ${statsHtml(x.stats?.[st.on], st.on, x)}
       ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); desde entonces, las lecturas que guarda la guía.</p>`
-        : x.since && Date.now() - x.since < st.days * 864e5 * 0.9 ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (hasta 400 días).</p>` : ''}
+        : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
+      ${x.step && x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
       <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${esc(x.source.license)})</span>` : ''}.
         Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`;
-    body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = Number(b.dataset.days); load(); }));
+    body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
     body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; render(o, x); }));
-    bindChart(body.querySelector('.fl-chart'), x.series, st.on);
+    bindChart(body.querySelector('.fl-chart'), x.series, st.on, x.step);
   }
 
   load();
+}
+
+/** Mínimo, media y máximo del periodo que se ve, con la fecha de los extremos (49). */
+function statsHtml(s, on, x) {
+  if (!s) return '';
+  const f = on === 'q' ? fmtQ : fmtH;
+  // Con medias diarias de la fuente oficial, los extremos de esa parte son medias del día, no picos.
+  const dailyPart = x.daily && (s.tmin < x.daily.until || s.tmax < x.daily.until);
+  return `<dl class="fl-stats">
+    <div class="min"><dt>Mínimo</dt><dd>${esc(f(s.min))}</dd><small>${esc(fmtDate(s.tmin))}</small></div>
+    <div class="mean"><dt>Media</dt><dd>${esc(f(s.mean))}</dd><small title="Media de las medias diarias">en ${s.days.toLocaleString('es-ES')} días</small></div>
+    <div class="max"><dt>Máximo</dt><dd>${esc(f(s.max))}</dd><small>${esc(fmtDate(s.tmax))}</small></div>
+  </dl>${dailyPart ? '<p class="fl-note">Antes de que la guía guardara lecturas, el mínimo y el máximo son medias diarias: los picos reales pudieron ser más extremos.</p>' : ''}`;
 }
 
 // ------------------------------------------------------------------ gráfico (SVG, sin librerías)
 const P = { l: 44, r: 10, t: 10, b: 22 };
 let W = 600, H = 170; // se ajustan al ancho real del bloque en cada dibujo
 
-function chart(series, on, range, days) {
+function chart(series, on, range, days, sts) {
   const i = on === 'q' ? 1 : 2;
   const pts = series.filter((p) => p[i] != null).map((p) => [p[0], conv(p[i], on)]);
   if (pts.length < 2) return '<p class="fl-note">Todavía no hay suficientes lecturas para dibujar el gráfico.</p>';
-  const t0 = Date.now() - days * 864e5, t1 = Math.max(Date.now(), pts.at(-1)[0]);
+  const t0 = days === 'all' ? pts[0][0] : Date.now() - days * DAYMS, t1 = Math.max(Date.now(), pts.at(-1)[0]);
+  const span = (t1 - t0) / DAYMS;
   let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
   const bands = range ? [range.min, range.max, ...(range.good || [])].filter((v) => v != null).map((v) => conv(v, on)) : [];
   // El rango orientativo se ve si está cerca de los valores (no aplasta el gráfico si está muy lejos).
@@ -195,23 +214,33 @@ function chart(series, on, range, days) {
     if (mx != null) zones += `<rect class="z-high" x="${P.l}" width="${W - P.l - P.r}" y="${P.t}" height="${Math.max(clampY(mx) - P.t, 0)}"/>`;
     if (g) zones += `<rect class="z-good" x="${P.l}" width="${W - P.l - P.r}" y="${clampY(g[1])}" height="${Math.max(clampY(g[0]) - clampY(g[1]), 1)}"/>`;
   }
+  // Media del periodo (línea discontinua) y puntos de mínimo y máximo.
+  let marks = '';
+  if (sts) {
+    const m = conv(sts.mean, on);
+    if (m >= lo && m <= hi) marks += `<line class="mean" x1="${P.l}" x2="${W - P.r}" y1="${y(m).toFixed(1)}" y2="${y(m).toFixed(1)}"/>`;
+    for (const [t, v, c] of [[sts.tmin, sts.min, 'min'], [sts.tmax, sts.max, 'max']]) {
+      const cv = conv(v, on);
+      if (t >= t0 && t <= t1) marks += `<circle class="ext ${c}" r="3.5" cx="${x(t).toFixed(1)}" cy="${clampY(cv).toFixed(1)}"/>`;
+    }
+  }
   const ticksY = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v, Math.abs(hi - lo) < 3 ? 2 : Math.abs(hi) < 30 ? 1 : 0)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
-  const nT = Math.max(3, Math.min(days <= 1 ? Math.round(W / 90) : days <= 7 ? days : Math.round(W / 110), 12));
+  const nT = Math.max(3, Math.min(span <= 1.1 ? Math.round(W / 90) : span <= 7.5 ? Math.round(span) : Math.round(W / 110), 12));
   const ticksX = Array.from({ length: nT + 1 }, (_, k) => t0 + ((t1 - t0) * k) / nT).slice(1, -1)
-    .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(days <= 1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', days > 120 ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }))}</text>`).join('');
+    .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(span <= 1.1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', span > 2000 ? { year: 'numeric' } : span > 120 ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }))}</text>`).join('');
   return `<div class="fl-chart" data-t0="${t0}" data-t1="${t1}" data-lo="${lo}" data-hi="${hi}">
-    <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} de los últimos ${days} días">
+    <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} ${days === 'all' ? 'de todo el histórico' : `de los últimos ${days} días`}">
       <g class="grid">${ticksY}</g>${zones}
-      <path class="area" d="${area}"/><path class="line" d="${line}"/>
+      <path class="area" d="${area}"/><path class="line" d="${line}"/>${marks}
       <g class="ax">${ticksX}</g>
       <line class="cur" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/><circle class="dot" r="4" visibility="hidden"/>
     </svg>
     <div class="fl-tip" hidden></div>
-    <p class="fl-units">${on === 'q' ? qUnit() : cfs() ? 'ft' : 'm'}${range ? ' · <i class="k-good"></i> óptimo <i class="k-low"></i> bajo <i class="k-high"></i> alto' : ''}</p>
+    <p class="fl-units">${on === 'q' ? qUnit() : cfs() ? 'ft' : 'm'}${range ? ' · <i class="k-good"></i> óptimo <i class="k-low"></i> bajo <i class="k-high"></i> alto' : ''}${sts ? ' · <i class="k-mean"></i> media' : ''}</p>
   </div>`;
 }
 
-function bindChart(box, series, on) {
+function bindChart(box, series, on, step) {
   if (!box) return;
   const svg = box.querySelector('svg'), tip = box.querySelector('.fl-tip');
   const cur = svg.querySelector('.cur'), dot = svg.querySelector('.dot');
@@ -231,7 +260,8 @@ function bindChart(box, series, on) {
     cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.setAttribute('visibility', 'visible');
     dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('visibility', 'visible');
     tip.hidden = false;
-    tip.innerHTML = `<b>${on === 'q' ? fmtQ(best[1]) : fmtH(best[2])}</b> ${esc(clock(best[0], true))}`;
+    const when = !step ? clock(best[0], true) : step >= 28 ? new Date(best[0]).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }) : step >= 7 ? `semana del ${fmtDate(best[0] - 3 * DAYMS)}` : fmtDate(best[0]);
+    tip.innerHTML = `<b>${on === 'q' ? fmtQ(best[1]) : fmtH(best[2])}</b> ${step > 1 ? 'media · ' : step === 1 ? 'media del día · ' : ''}${esc(when)}`;
     tip.style.left = `${Math.min(Math.max((px / W) * 100, 12), 88)}%`;
   };
   const out = () => { tip.hidden = true; cur.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };

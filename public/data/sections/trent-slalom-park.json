@@ -22,6 +22,14 @@
       "name": "National Water sports Centre"
     }
   },
+  "books": [
+    {
+      "id": "english-white-water",
+      "title": "English White Water",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

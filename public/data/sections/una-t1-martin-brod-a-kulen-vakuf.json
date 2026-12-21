@@ -30,8 +30,8 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "Comprobar el acceso autorizado y el permiso del Parque Nacional Una. Evitar el sector de grandes cascadas de Martin Brod y reconocer los escalones.",
+  "description": "Tramo del parque nacional entre Martin Brod y Kulen Vakuf, con remansos, corriente y escalones de travertino. The Trail Code distingue una variante desde Lučica de 9,8 km y otra desde aguas arriba de 10,7 km; no son el mismo embarque.",
   "year": null,
   "date": null,
   "wikilocId": "232301062",
@@ -43,7 +43,29 @@
     "sheet": "Rutas",
     "row": 313
   },
-  "flow": null,
+  "flow": {
+    "gauge": "HS Kulen Vakuf",
+    "gaugeUrl": "https://vodostaji.voda.ba/#2020",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": null,
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "voda-ba",
+        "id": null,
+        "api": false,
+        "name": "Vodostaji (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2020",
+        "label": "HS Kulen Vakuf"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
@@ -64,9 +86,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3206",
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
+    "trailCode": "https://thetrailcode.com/ca/rius/una/martin-brod-a-kulen-vakuf",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml",
-    "trailCode": "https://thetrailcode.com/rios/una/martin-brod-a-kulen-vakuf"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml"
   },
   "points": [
     {

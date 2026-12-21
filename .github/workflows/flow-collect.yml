@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # 54 · avisos por caudal: se identifica ante /api/push con el token OIDC del workflow
 
 jobs:
   collect:
@@ -52,3 +53,11 @@ jobs:
           print(len(d["stations"]), "estaciones,", len(bad), "sin datos")
           for s in bad: print(" -", s["key"], s["name"], "→", s["error"] or "sin lecturas")
           '
+
+      # 54 · Avisos por caudal: tramos que acaban de entrar «en su punto» → aviso a quien los sigue con
+      # el aviso por caudal activado. Si falla, no se pierde la recogida de caudales.
+      - name: Avisos por caudal («el tramo está en su punto»)
+        continue-on-error: true
+        env:
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/flow-alerts.mjs

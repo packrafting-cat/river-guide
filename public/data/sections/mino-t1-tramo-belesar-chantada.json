@@ -25,6 +25,14 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -105,8 +113,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
     "trailCode": "https://thetrailcode.com/rios/mino/de-la-presa-de-belesar-a-san-fiz"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "oscar-perez",
+    "miguel-angel-hernandez",
+    "ivan-casanovas",
+    "angel-benedito",
+    "fredy"
+  ],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 2.43,

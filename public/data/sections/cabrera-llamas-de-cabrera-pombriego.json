@@ -114,8 +114,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de199a1e241bce1d7fde9",
     "trailCode": "https://thetrailcode.com/rios/cabrera/llamas-de-cabrera-a-pombriego"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "miquel",
+    "ivan-casanovas"
+  ],
   "countries": null,
   "track": {
     "km": 8.53,

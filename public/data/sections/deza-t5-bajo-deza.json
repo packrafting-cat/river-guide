@@ -27,6 +27,14 @@
     "stay": "Casa con Encanto",
     "eat": "A de Rafael (Casa Lodeiro) - Cociña tradicional"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -155,8 +163,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
     "trailCode": "https://thetrailcode.com/rios/deza/la-central-de-merza-al-puente-de-la-cp-2017"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "weir",

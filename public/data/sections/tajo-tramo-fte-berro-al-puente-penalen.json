@@ -22,7 +22,9 @@
   "transport": "Packraft trek",
   "extra": null,
   "author": {
-    "name": null
+    "name": "Ángel Benedito",
+    "id": "angel-benedito",
+    "avatar": null
   },
   "spotify": {
     "id": "6QewNVIDKdSl8Y3ycuHIei",
@@ -88,8 +90,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14324937.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14324937.kml"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "angel-benedito"
+  ],
   "countries": null,
   "track": {
     "km": 11.39,

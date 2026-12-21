@@ -40,8 +40,8 @@
   "rating": 3,
   "ratingWW": 2,
   "ratingScenery": 4,
-  "highlights": null,
-  "description": null,
+  "highlights": "Escalones de travertino y posibles obstáculos; confirmar el acceso bajo el azud de Kostela y salir en el punto de nuestra variante corta.",
+  "description": "Variante corta propia de Kostela a la entrada de Bosanska Krupa (23,6 km). La guía externa describe también la prolongación aguas abajo; no confundir con el recorrido largo de 28,8 km.",
   "year": 2026,
   "date": "2026-05-19",
   "wikilocId": "265108830",
@@ -54,8 +54,8 @@
     "row": 588
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "HS Bosanska Otoka (referencia BH White Water)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
     "min": "20",
     "good": "30-70",
     "max": "90",
@@ -76,6 +76,16 @@
         "max": null,
         "gmin": null,
         "gmax": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Bosanska Otoka (referencia BH White Water)"
       }
     ]
   },
@@ -130,11 +140,15 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207",
     "photos": "https://photos.app.goo.gl/AJ2VNtN6rz9CnuRz7",
+    "trailCode": "https://thetrailcode.com/ca/rius/una/kostela-a-bosanska-krupa",
+    "bhWhiteWater": "https://white-water.ba/rivers/una",
     "gpx": "https://drive.google.com/uc?export=download&id=1pcEkJKnCfX1wghiMNN8N4uMODZEqFJsX",
     "kml": "https://drive.google.com/uc?export=download&id=1UB31aWeBeiSfdklaAMJfXTQ_L52kZEjB"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "dirk-howing",
+    "luis-mora"
+  ],
   "points": [
     {
       "type": "info",

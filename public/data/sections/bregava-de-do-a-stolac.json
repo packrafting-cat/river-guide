@@ -7,8 +7,8 @@
   "area": "Stolac",
   "basin": "Neretva",
   "basinChain": "Neretva › Bregava",
-  "putIn": null,
-  "takeOut": null,
+  "putIn": "Do (punto GPX)",
+  "takeOut": "Stolac, antes de Provalije",
   "start": [
     43.078927,
     18.015487
@@ -25,17 +25,17 @@
       "name": "Whitewater Bosnia"
     }
   },
-  "grade": "I-II",
+  "grade": "I-II (III)",
   "gmin": 1,
   "gmax": 2,
-  "category": null,
+  "category": "Packraft WW I-II (III)",
   "kind": "river",
   "craft": "packraft",
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "BH White Water advierte de un azud que exige porteo, un puente bajo y los saltos de Pjene y Provalije. Reconocer los obstáculos; finalizar antes de la gran cascada de Provalije. Verificar los puntos de salida.",
+  "description": "Pequeño afluente del Neretva en Herzegovina, con un recorrido hasta Stolac entre vegetación y formaciones de travertino. Referencia externa: primavera y otoño; nivel observado HS Stolac 68 cm (no es un mínimo de navegación).",
   "year": null,
   "date": null,
   "wikilocId": "263698106",
@@ -48,7 +48,7 @@
     "row": 352
   },
   "flow": {
-    "gauge": null,
+    "gauge": "HS Stolac (referencia BH White Water)",
     "gaugeUrl": null,
     "min": "20",
     "good": null,
@@ -77,9 +77,10 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-bregava-bosnia-herzegovina",
     "wikiloc": "https://loc.wiki/t/263698106?wa=sc",
     "rivermap": "https://rivermap.org/map/?inf=5170",
+    "trailCode": "https://thetrailcode.com/ca/rius/bregava/do-a-stolac",
+    "bhWhiteWater": "https://white-water.ba/rivers/bregava",
     "gpx": "https://drive.google.com/uc?export=download&id=1IMqRlydW22eHyPWNnW5lk4ia2ua50y7C",
-    "kml": "https://drive.google.com/uc?export=download&id=1HxFzTx-IRPR4fxQpeCJHxpDz0gY2dIW3",
-    "trailCode": "https://thetrailcode.com/rios/bregava/do-a-stolac"
+    "kml": "https://drive.google.com/uc?export=download&id=1HxFzTx-IRPR4fxQpeCJHxpDz0gY2dIW3"
   },
   "points": [
     {

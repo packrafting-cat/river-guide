@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Cuenca del Tech: rutas de packraft y kayak · The River Guide">
   <meta name="twitter:description" content="4 tramos en 1 río de la cuenca del Tech (Francia) documentados por Packrafting.cat.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -59,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Tech</h1>
@@ -68,10 +70,17 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Tech">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-tech">Tech</a> <small>4</small></li></ul></nav>
       <section class="basin-river" id="r-tech"><h2><a href="/rios/tech/">Tech</a></h2><ol class="sections tr-river-list"><li><a href="/rios/tech/t1-alto-tech/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNeYsk3W23WIoV3vTw__a4r6nt3oC7QSL3utYZAP7oamEHTXoAW2aMKASmjci7B3Jnv9QxgV13nTfZV-STvqI2PepnJsGyl1prZ0ojsun_AX55jyvMV=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>T1 Alto Tech</b><small>Occitania, Francia · 6,7 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNp3JQe_OqBogTEeW9GwPWkTlaeJ-g1T-nd7UmFBEZq_Qw34I9FB3Zrt0FQKrjrjPfqNnC-lLrIW6nJ32NWFABnPrYuU-W9rNKzfwK0JNJ0ZCV4YVf8=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>T2- Arles-Amèlie (pont Bernardo). Tech Midle 1</b><small>Occitania, Francia</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczO1FwuuqYE3RiPfAMhMBgUN5NX3kuhl5_rpayq2OH5hKyIlF1Kf7bwCtUykk5gbNOluK7f1Y-eTF-f8sEziXT8bqgJGyCcBi268dkSNra8MnsDP2eN_=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III (3+)</i><span><b>T3 - Centre pont Bernardo-Amélie. Tech Midle 2</b><small>Occitania, Francia</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tech/t5-les-embulsades-tech-lower/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>T5 - Les embulsades. Tech Lower</b><small>Occitania, Francia</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"tech-t1-alto-tech","n":"Tech · T1 Alto Tech","p":"/rios/tech/t1-alto-tech/","g":"IV","c":"#e0671f","s":[42.412696,2.557533],"e":[42.438194,2.593982],"t":true,"k":6.7},{"id":"tech-t2-arles-amelie-pont-bernardo-tech-midle-1","n":"Tech · T2- Arles-Amèlie (pont Bernardo). Tech Midle 1","p":"/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/","g":"III","c":"#2378c8","s":[42.453398,2.629743],"e":[42.475412,2.666099],"t":true,"k":null},{"id":"tech-t3-centre-pont-bernardo-amelie-tech-midle-2","n":"Tech · T3 - Centre pont Bernardo-Amélie. Tech Midle 2","p":"/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/","g":"II-III (3+)","c":"#2378c8","s":[42.475412,2.666099],"e":[42.48428,2.683435],"t":true,"k":null},{"id":"tech-t5-les-embulsades-tech-lower","n":"Tech · T5 - Les embulsades. Tech Lower","p":"/rios/tech/t5-les-embulsades-tech-lower/","g":"III","c":"#2378c8","s":[42.484257,2.68345],"e":[42.496679,2.754384],"t":true,"k":null}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -84,10 +93,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -101,7 +112,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

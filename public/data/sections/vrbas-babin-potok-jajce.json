@@ -21,17 +21,17 @@
   "duration": null,
   "transport": null,
   "extra": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
-  "category": null,
+  "grade": "II-IV",
+  "gmin": 2,
+  "gmax": 4,
+  "category": "Packraft WW II-IV",
   "kind": "river",
   "craft": "packraft",
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "El sector inicial concentra los rápidos más fuertes (III-IV según BH White Water); posibles árboles y otros obstáculos en las zonas estrechas. Reconocer los pasos antes de entrar.",
+  "description": "Tramo alto del Vrbas hacia Jajce, antes del embalse de Bočac. La guía local recomienda primavera y otoño. HS Daljani: 75 cm en el día del cartografiado, no mínimo. Se mantiene la distancia propia de 27,58 km; el resumen BH White Water indica aprox. 20 km, aunque su GPX cubre Babin Potok–Jajce.",
   "year": null,
   "date": null,
   "wikilocId": "270143431",
@@ -43,7 +43,24 @@
     "sheet": "Rutas",
     "row": 572
   },
-  "flow": null,
+  "flow": {
+    "gauge": "HS Daljani",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Daljani"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
@@ -57,9 +74,10 @@
     "wikiloc": "https://loc.wiki/t/270143431?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Z6P90AR6GOm3psbkMOO8AVsodu_b3us",
     "rivermap": "https://rivermap.org/map/?inf=5179",
+    "trailCode": "https://thetrailcode.com/ca/rius/vrbas/babin-potok-a-jajce",
+    "bhWhiteWater": "https://white-water.ba/rivers/vrbas",
     "gpx": "https://drive.google.com/uc?export=download&id=1rGpahfI0Mb5pZ3EI5fLVPPq6AOXcL-08",
-    "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD",
-    "trailCode": "https://thetrailcode.com/rios/vrbas/babin-potok-a-jajce"
+    "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD"
   },
   "points": [
     {
@@ -144,9 +162,9 @@
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 5,
-    "max": 7.5,
-    "text": "5–7,5 h",
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
     "basis": "distancia y dificultad"
   }
 }

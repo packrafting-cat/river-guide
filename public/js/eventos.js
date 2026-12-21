@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const params = new URLSearchParams(location.search);
-const legacy = ['año','dia','mes','q','ambito','pais','g','blog','orden','imagen'].some(k=>params.has(k));
+const legacy = ['año','dia','mes','q','ambito','pais','g','blog','orden','imagen','tipo'].some(k=>params.has(k));
 const views = ['proximos','calendario','descensos','historico'];
 const view = views.includes(params.get('vista')) ? params.get('vista') : legacy ? 'descensos' : 'proximos';
 const locale = location.pathname.match(/^\/(ca|en|fr|it)(\/|$)/)?.[1] || 'es';
@@ -30,7 +30,7 @@ document.querySelectorAll('.event-nav a').forEach(a=>{
 $('#descents-panel').hidden=view!=='descensos';
 $('#events-panel').hidden=view==='descensos';
 if(view==='descensos') {
-  import('./calendario.js?v=5').catch(()=>{$('#cal-out').textContent='No se pudo cargar el calendario de descensos.';});
+  import('./calendario.js?v=6').catch(()=>{$('#cal-out').textContent='No se pudo cargar el calendario de descensos.';});
 } else {
   start().catch(()=>{$('#events-list').innerHTML='<p class="idx-empty">No se pudo cargar la agenda. <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Consultar el calendario editorial</a>.</p>';});
 }

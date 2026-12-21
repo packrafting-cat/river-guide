@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "II-III (3+)",
   "gmin": 2,
   "gmax": 3,

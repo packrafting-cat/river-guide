@@ -23,6 +23,14 @@
     },
     "park": "(25560) Sort - 21 Camí de la Cabanera"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

@@ -140,21 +140,25 @@ export async function applyPoints(sections, { tracksDir, trackKm, cacheFile, gpx
   // 1) Waypoints de los GPX (con caché por versión del GPX).
   const jobs = [];
   for (const s of sections) {
-    const key = s.gpxId ? `drive:${s.gpxId}` : s.wikilocGpxKey ? `wl:${s.wikilocGpxKey}` : null;
+    const key = s.publicGpx ? `public:${s.publicGpx}` : s.gpxId ? `drive:${s.gpxId}` : s.wikilocGpxKey ? `wl:${s.wikilocGpxKey}` : null;
     if (!key) continue;
     keep.add(key);
-    const ver = s.gpxId || s.wlGpx || '';
+    const ver = s.publicGpx || s.gpxId || s.wlGpx || '';
     if (cache[key] && cache[key].v === ver) continue;
-    jobs.push({ key, ver, url: s.gpxId ? `https://drive.usercontent.google.com/download?id=${encodeURIComponent(s.gpxId)}&export=download` : `${gpxBase}/api/gpx/${s.wikilocGpxKey}.gpx` });
+    jobs.push({ key, ver, local: s.publicGpx && /^[a-z0-9-]+$/.test(s.id) ? path.join(path.dirname(tracksDir), 'gpx', `${s.id}.gpx`) : null, url: s.gpxId ? `https://drive.usercontent.google.com/download?id=${encodeURIComponent(s.gpxId)}&export=download` : `${gpxBase}/api/gpx/${s.wikilocGpxKey}.gpx` });
   }
   const worker = async () => {
     while (jobs.length) {
       if (Date.now() - t0 > budgetMin * 60e3) return;
       const j = jobs.shift();
       try {
-        const r = await fetch(j.url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
-        if (!r.ok) throw new Error(String(r.status));
-        const t = await r.text();
+        let t;
+        if (j.local) t = await readFile(j.local, 'utf8');
+        else {
+          const r = await fetch(j.url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+          if (!r.ok) throw new Error(String(r.status));
+          t = await r.text();
+        }
         if (!/<gpx[\s>]/.test(t)) throw new Error('no es un GPX');
         cache[j.key] = { v: j.ver, w: parseWpts(t) };
         fetched++;
@@ -176,7 +180,7 @@ export async function applyPoints(sections, { tracksDir, trackKm, cacheFile, gpx
     const km = trackKm(s);
     const scale = (l) => (km && l ? km / l : 1);
     const pts = [];
-    const key = s.gpxId ? `drive:${s.gpxId}` : s.wikilocGpxKey ? `wl:${s.wikilocGpxKey}` : null;
+    const key = s.publicGpx ? `public:${s.publicGpx}` : s.gpxId ? `drive:${s.gpxId}` : s.wikilocGpxKey ? `wl:${s.wikilocGpxKey}` : null;
     for (const w of (key && cache[key]?.w) || []) {
       if (!w.name || JUNK.test(w.name.trim())) continue;
       const type = classify(w.name, w.sym);

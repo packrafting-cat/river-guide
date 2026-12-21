@@ -28,6 +28,14 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -127,8 +135,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237935778.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 5.47,

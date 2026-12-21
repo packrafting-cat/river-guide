@@ -1,0 +1,90 @@
+{
+  "id": "biostica",
+  "river": "Bioštica",
+  "section": "Žunovi – Olovo",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Bosna",
+  "basinChain": "Danubio › Sava › Bosna › Krivaja › Bioštica",
+  "putIn": "Žunovi, acceso en el GPX",
+  "takeOut": "Olovo",
+  "start": [
+    44.055124,
+    18.646476
+  ],
+  "end": [
+    44.126022,
+    18.575887
+  ],
+  "km": 13,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-IV",
+  "gmin": 2,
+  "gmax": 4,
+  "category": "Packraft WW II-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Tramo de III-IV sostenido en el cañón, posibles árboles y un pequeño azud junto a Zeleni Vir. Reconocer los obstáculos y prever porteos; sólo para nivel técnico adecuado.",
+  "description": "El descenso de Bioštica atraviesa un cañón hasta Olovo, donde nace la Krivaja. BH White Water indica 13 km, primavera y otoño; el acceso puede exigir aproximación a pie. HS Olovo 96 cm durante su cartografía (medidor indirecto en Krivaja).",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 576
+  },
+  "flow": {
+    "gauge": "HS Olovo (indirecto, Krivaja)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Olovo (indirecto, Krivaja)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/biostica"
+  },
+  "countries": null,
+  "track": {
+    "km": 13,
+    "matched": true
+  },
+  "page": "/rios/biostica/biostica/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

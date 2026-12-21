@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Cuenca del Dee: rutas de packraft y kayak · The River Guide">
   <meta name="twitter:description" content="5 tramos en 2 ríos de la cuenca del Dee (Reino Unido) documentados por Packrafting.cat.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -59,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Dee</h1>
@@ -68,11 +70,18 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Dee">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-dee">Dee</a> <small>3</small></li><li><a href="#r-tryweryn">Tryweryn</a> <small>2</small></li></ul></nav>
       <section class="basin-river" id="r-dee"><h2><a href="/rios/dee/">Dee</a></h2><ol class="sections tr-river-list"><li><a href="/rios/dee/horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>HorseShoe - Llangollen</b><small>Gales, Reino Unido · 7 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>Repetición Tramo clásico HorseShoe - Llangollen</b><small>Gales, Reino Unido · 7 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>Tramo Superior de Corwen a HorseShoe falls</b><small>Gales, Reino Unido · 35 km</small></span><span class="bm pub">blog</span></a></li></ol></section>
       <section class="basin-river" id="r-tryweryn"><h2><a href="/rios/tryweryn/">Tryweryn</a></h2><p class="basin-chain">Dee › Tryweryn</p><ol class="sections tr-river-list"><li><a href="/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>Lower Tryweryn from National Whitewater Center to Bala</b><small>Gales, Reino Unido · 7 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/tryweryn/national-whitewater-center-slalom/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>National Whitewater Center Slalom</b><small>Gales, Reino Unido · 2 km</small></span><span class="bm pub">blog</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"dee-horseshoe-llangollen","n":"Dee · HorseShoe - Llangollen","p":"/rios/dee/horseshoe-llangollen/","g":"IV","c":"#e0671f","s":[52.981345,-3.199778],"e":[52.970926,-3.170376],"t":true,"k":7},{"id":"dee-tramo-superior-de-corwen-a-horseshoe-falls","n":"Dee · Tramo Superior de Corwen a HorseShoe falls","p":"/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/","g":"II-III","c":"#2378c8","s":[52.980149,-3.387241],"e":[52.981333,-3.19977],"t":true,"k":35},{"id":"dee-repeticion-tramo-clasico-horseshoe-llangollen","n":"Dee · Repetición Tramo clásico HorseShoe - Llangollen","p":"/rios/dee/repeticion-tramo-clasico-horseshoe-llangollen/","g":"IV","c":"#e0671f","s":[52.981348,-3.199783],"e":[52.97091,-3.17081],"t":true,"k":7},{"id":"tryweryn-national-whitewater-center-slalom","n":"Tryweryn · National Whitewater Center Slalom","p":"/rios/tryweryn/national-whitewater-center-slalom/","g":"IV","c":"#e0671f","s":[52.944993,-3.664789],"e":null,"t":true,"k":2},{"id":"tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala","n":"Tryweryn · Lower Tryweryn from National Whitewater Center to Bala","p":"/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/","g":"IV","c":"#e0671f","s":[52.947217,-3.650685],"e":[52.912222,-3.593333],"t":true,"k":7}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -85,10 +94,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -102,7 +113,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

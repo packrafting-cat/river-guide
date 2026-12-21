@@ -6,7 +6,7 @@ import { drawTrack } from './track-draw.js';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=5';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
 import { mountFlow, mountFlowStatus } from './flow-live.js?v=7';
@@ -278,7 +278,52 @@ async function gradientContext(box, grad, top) {
   box.appendChild(div);
 }
 
-function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
+// 52 · Rápidos, peligros, presas y porteos marcados en el perfil.
+const PMARK = { rapid: ['🌊', 'Rápido', 'rápidos'], hazard: ['⚠️', 'Peligro', 'peligros'], weir: ['🧱', 'Presa / azud', 'presas'], portage: ['🚶', 'Porteo', 'porteos'] };
+/** Km a lo largo de la línea (misma medida que el eje del perfil) y distancia del punto a ella. */
+function along(coords, p) {
+  const kx = Math.cos((p[0] * Math.PI) / 180) * 111.32, ky = 110.574;
+  let acc = 0, best = { k: 0, off: Infinity };
+  for (let i = 1; i < coords.length; i++) {
+    const a = coords[i - 1], b = coords[i], seg = dist(a, b);
+    const vx = (b[1] - a[1]) * kx, vy = (b[0] - a[0]) * ky, px = (p[1] - a[1]) * kx, py = (p[0] - a[0]) * ky, L2 = vx * vx + vy * vy;
+    const u = L2 ? Math.max(0, Math.min(1, (px * vx + py * vy) / L2)) : 0;
+    const off = Math.hypot(u * vx - px, u * vy - py);
+    if (off < best.off) best = { k: acc + u * seg, off };
+    acc += seg;
+  }
+  return best;
+}
+/** Puntos clave del tramo situados sobre la línea del perfil, con su fila (nivel) para no taparse. */
+function profileMarks(line, kmAll, xOf) {
+  if (!line || !data.points?.length) return { marks: [], levels: 0 };
+  const marks = [];
+  for (const p of data.points) {
+    if (!PMARK[p.t] || p.la == null) continue;
+    const a = along(line, [p.la, p.lo]);
+    if (a.off > 0.4) continue;
+    marks.push({ p, d: Math.max(0, Math.min(kmAll, a.k)) });
+  }
+  marks.sort((a, b) => a.d - b.d);
+  // Hasta 3 filas; si no cabe en ninguna, se suma al icono más cercano (que muestra un contador).
+  const last = [], heads = [];
+  const RANK = { hazard: 0, weir: 1, portage: 2, rapid: 3 };
+  for (const m of marks) {
+    m.x = xOf(m.d);
+    const lv = last.findIndex((h) => m.x - h.x >= 19);
+    if (lv >= 0 || last.length < 3) {
+      const l = lv >= 0 ? lv : last.length;
+      m.lv = l; m.group = [m]; last[l] = m; heads.push(m);
+    } else {
+      const h = last.reduce((a, b) => (Math.abs(m.x - a.x) <= Math.abs(m.x - b.x) ? a : b));
+      h.group.push(m);
+      if (RANK[m.p.t] < RANK[h.p.t]) h.icon = m.p.t; // el icono del grupo, el del punto más serio
+    }
+  }
+  return { marks: heads, all: marks, levels: heads.length ? last.length : 0 };
+}
+
+function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1, line = null) {
   const straight = kind === 'straight';
     // El río va de «from» a «to»; antes puede haber una aproximación y después una vuelta (rutas
     // circulares): se dibujan en discontinuo y no cuentan para el desnivel ni la pendiente.
@@ -289,8 +334,13 @@ function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
     km = pts[to].d - d0;
     const max = Math.max(...ele), min = Math.min(...ele);
     const drop = eleR[0] - eleR[eleR.length - 1];
-    const W = 600, H = 190, P = { l: 44, r: 10, t: 12, b: 26 };
+    const W = 600, P = { l: 44, r: 10, t: 12, b: 26 };
     const x = (d) => P.l + (d / (kmAll || 1)) * (W - P.l - P.r);
+    // Con puntos, una franja arriba (una fila por nivel) y una línea discontinua hasta el perfil.
+    const { marks, all, levels } = straight ? { marks: [], all: [], levels: 0 } : profileMarks(line, kmAll, x);
+    const band = levels ? levels * 19 + 6 : 0;
+    P.t += band;
+    const H = 190 + band;
     const span = Math.max(20, max - min);
     const lo = min - span * 0.1, hi = max + span * 0.1;
     const y = (e) => P.t + (1 - (e - lo) / (hi - lo)) * (H - P.t - P.b);
@@ -320,9 +370,52 @@ function drawProfile(box, pts, ele, km, kind, from = 0, to = ele.length - 1) {
         <path d="${area}" class="area"/><path d="${path}" class="line"/>${other ? `<path d="${other}" class="line" style="stroke:#8a97a0;stroke-dasharray:4 4;stroke-width:1.5;fill:none"/>` : ''}
         <circle cx="${x(d0)}" cy="${y(eleR[0])}" r="5" class="pin"/><circle cx="${x(pts[to].d)}" cy="${y(eleR[eleR.length - 1])}" r="5" class="pout"/>
         <text x="${P.l}" y="${H - 6}">0 km</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(kmAll, 1)} km</text>
+        ${marks.map((m) => {
+          const eAt = (d) => {
+            let i = pts.findIndex((q) => q.d >= d);
+            if (i < 0) i = pts.length - 1;
+            return i > 0 ? ele[i - 1] + ((d - pts[i - 1].d) / ((pts[i].d - pts[i - 1].d) || 1)) * (ele[i] - ele[i - 1]) : ele[0];
+          };
+          const desc = (q) => `${q.p.pk != null ? `PK ${fmt(q.p.pk, 2)} · ` : ''}${PMARK[q.p.t][1]}${q.p.n ? `: ${q.p.n}` : ''}${q.p.g ? ` (${q.p.g})` : ''}`;
+          const txt = m.group.map(desc).join('\n');
+          const ico = PMARK[m.icon || m.p.t][0], t = m.icon || m.p.t;
+          const cy = 12 + 9 + m.lv * 19, cx = m.x.toFixed(1);
+          // Una línea discontinua por punto del grupo hasta su sitio en el perfil.
+          const legs = m.group.map((q) => `<line x1="${cx}" x2="${q.x.toFixed(1)}" y1="${cy + 9}" y2="${y(eAt(q.d)).toFixed(1)}" class="pmk-l"/><circle cx="${q.x.toFixed(1)}" cy="${y(eAt(q.d)).toFixed(1)}" r="3" class="pmk-d"/>`).join('');
+          const n = m.group.length;
+          return `<g class="pmk pmk-${t}" data-ll="${m.p.la},${m.p.lo}" tabindex="0" role="button" aria-label="${esc(txt.replace(/\n/g, ' · '))}"><title>${esc(txt)}</title>${legs}
+            <circle cx="${cx}" cy="${cy}" r="9" class="pmk-c"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="pmk-i">${ico}</text>${n > 1 ? `<circle cx="${(m.x + 8).toFixed(1)}" cy="${cy - 7}" r="6" class="pmk-n"/><text x="${(m.x + 8).toFixed(1)}" y="${cy - 4}" text-anchor="middle" class="pmk-nt">${n}</text>` : ''}</g>`;
+        }).join('')}
       </svg>
+      ${marks.length ? `<p class="tr-plegend">${Object.entries(PMARK).map(([t, [ico, lab, pl]]) => {
+        const n = all.filter((m) => m.p.t === t).length;
+        return n ? `<span>${ico} ${n} ${n === 1 ? lab.split(' /')[0].toLowerCase() : pl}</span>` : '';
+      }).filter(Boolean).join(' · ')} <small>· Pulsa un icono para verlo en la tabla y en el mapa.</small></p>` : ''}
       <p class="note">${kind === 'gps' ? `Altitudes del track GPS grabado durante el descenso, filtradas para que el río siempre baje (se quitan los picos del GPS en los cañones).${partial ? ` El GPX incluye ${from > 0 && to < ele.length - 1 ? 'aproximación y vuelta' : from > 0 ? 'una aproximación o subida a pie' : 'la vuelta'} fuera del río (línea discontinua): el río son ${fmt(km, 1)} km, del km ${fmt(d0, 1)} al ${fmt(pts[to].d, 1)}, y solo eso cuenta para el desnivel y la pendiente.` : ''}` : `Calculado sobre el trazado por el cauce (OpenStreetMap). Altitudes orientativas del modelo digital del terreno vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, filtradas para que el río siempre baje.`}</p>`;
     gradientContext(box, drop / (km || 1), top?.g);
+    bindProfileMarks(box);
+}
+
+/** Icono del perfil ↔ fila de la tabla de puntos (y, a través de la fila, el mapa). */
+function bindProfileMarks(box) {
+  const rowOf = (ll) => document.querySelector(`#puntos tr[data-ll="${ll}"]`);
+  const markOf = (ll) => box.querySelector(`.pmk[data-ll="${ll}"]`);
+  for (const g of box.querySelectorAll('.pmk')) {
+    const go = () => {
+      box.querySelectorAll('.pmk.on').forEach((x) => x.classList.remove('on'));
+      g.classList.add('on');
+      const row = rowOf(g.dataset.ll);
+      if (!row) return;
+      row.click(); // centra el mapa en el punto y marca la fila
+      row.classList.add('on');
+    };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  for (const tr of document.querySelectorAll('#puntos tr[data-ll]')) {
+    tr.addEventListener('mouseenter', () => markOf(tr.dataset.ll)?.classList.add('hl'));
+    tr.addEventListener('mouseleave', () => markOf(tr.dataset.ll)?.classList.remove('hl'));
+  }
 }
 
 async function profile() {
@@ -340,7 +433,7 @@ async function profile() {
     let acc = 0;
     const raw = t.coords.map((p, i) => { if (i) acc += dist(t.coords[i - 1], p); return { d: acc, e: t.ele[i] }; }).filter((x) => x.e != null);
     const pr = riverProfile(raw.map((x) => x.d), raw.map((x) => x.e), { loop: !!data.loop, river: !data.kind || data.kind === 'river' });
-    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'gps', pr.from, pr.to);
+    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'gps', pr.from, pr.to, line);
     return;
   }
   const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
@@ -354,7 +447,7 @@ async function profile() {
     // agua siempre baja, cada punto no puede estar más alto que los anteriores.
     if (straight) { drawProfile(box, pts, elevation, pts[pts.length - 1].d, 'straight'); return; }
     const pr = riverProfile(pts.map((x) => x.d), elevation);
-    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'osm');
+    drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'osm', 0, pr.e.length - 1, line);
   } catch {
     box.innerHTML = '<p class="note">No se ha podido calcular el perfil ahora mismo.</p>';
   }

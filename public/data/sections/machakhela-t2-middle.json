@@ -197,8 +197,10 @@
     "photos": "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA",
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/3548d070-4242-11e8-aa0e-effc099c2ec8"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "lluis-carbo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 5.19,

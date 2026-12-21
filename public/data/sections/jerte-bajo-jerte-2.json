@@ -164,8 +164,10 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2ca6b71c-72bc-11f1-ad70-c7eeaf5a0a23",
     "trailCode": "https://thetrailcode.com/rios/jerte/del-puente-del-balneario-al-charco-del-puente-de-el-torno"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "fredy"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

@@ -27,6 +27,14 @@
     "stay": "Casa con Encanto",
     "eat": "Pulpería Rubio en Silleda"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -212,8 +220,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
     "trailCode": "https://thetrailcode.com/rios/deza/del-puente-de-la-estacion-de-taboada-a-la-playa-de-a-carixa"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "info",

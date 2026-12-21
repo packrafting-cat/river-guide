@@ -25,6 +25,18 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {

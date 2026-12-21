@@ -170,8 +170,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181210760.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181210760.kml"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "juan-mut"
+  ],
   "points": [
     {
       "type": "info",

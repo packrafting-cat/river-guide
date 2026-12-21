@@ -101,8 +101,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1lFoP9ZGHtAWHzTOKFdUBFcucezqmGU3M",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/0cb21980-25a9-11f0-b38c-e764cfab29e6"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "bridge",

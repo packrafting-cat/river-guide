@@ -1,3 +1,4 @@
+import { filterCompanions } from './filters.js';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
 // (columna «Compañeros lista» de «Rutas»). Lee /api/companions/data (lo deja la sincronización) y guarda las decisiones
 // en /api/companions/decisions; al acabar, «Instrucciones para la IA» las convierte en cambios para la hoja.
@@ -17,17 +18,20 @@ const avatarUrl = (u, px = 96) => (u ? (/googleusercontent\.com/.test(u) ? `${u.
 let DATA = { companions: [], rows: [] };
 // Decisiones: comp[id] = { name, variants[], publish, socio, avatar, album, mergeInto, new: true } · rows[row] = [nombres]
 let DEC = { comp: {}, rows: {} };
+let PHOTOS = {};
 
 // ------------------------------------------------------------------ carga
 async function load() {
   if (!token) { askToken(); return; }
-  const [d, k] = await Promise.all([
+  const [d, k, p] = await Promise.all([
     fetch('/api/companions/data', { headers: auth() }),
     fetch('/api/companions/decisions', { headers: auth() }),
+    fetch('/api/companions/photos', { headers: auth() }),
   ]);
   if (d.status === 401) { $('#err').textContent = 'La clave no es correcta.'; askToken(); return; }
   if (!d.ok) { $('#err').textContent = `No se pudieron leer los datos (${d.status}).`; return; }
   DATA = await d.json();
+  if (p.ok) PHOTOS = await p.json();
   if (k.ok) { const j = await k.json(); DEC = { comp: j.comp || {}, rows: j.rows || {} }; }
   if (!DATA.companions.length) $('#err').textContent = 'Todavía no hay datos: aparecen después de la siguiente sincronización de la hoja.';
   else $('#err').textContent = `Datos de la sincronización del ${new Date(DATA.updated).toLocaleString('es-ES')}.`;
@@ -52,7 +56,7 @@ function save() {
 
 // ------------------------------------------------------------------ modelo con las decisiones aplicadas
 function companions() {
-  const list = DATA.companions.map((c) => ({ ...c, ...(DEC.comp[c.id] || {}), orig: c }));
+  const list = DATA.companions.map((c) => { const p = PHOTOS[c.id] || {}; return { ...c, ...(DEC.comp[c.id] || {}), ...(Object.hasOwn(p,'avatar') ? {avatar:p.avatar?.url || '', album:p.avatar?.source || ''} : {}), gallery:p.gallery || [], orig:c }; });
   for (const [id, c] of Object.entries(DEC.comp)) if (c.new && !list.some((x) => x.id === id)) list.push({ id, variants: [], descents: 0, ...c, orig: null });
   return list;
 }
@@ -81,14 +85,13 @@ function renderAll() {
 }
 
 function renderComp() {
-  const q = norm($('#q1').value);
-  const onlyNotes = $('#only-notes').checked;
-  const list = active().filter((c) => (!q || norm([c.name, ...(c.variants || [])].join(' ')).includes(q)) && (!onlyNotes || (c.notes && !DEC.comp[c.id]?.reviewed)));
   const others = active();
+  const list = filterCompanions(others, { query: $('#q1').value, publication: $('#f-publication').value, avatar: $('#f-avatar').value, data: $('#f-data').value, socio: $('#f-socio').value, notes: $('#only-notes').checked, decisions: DEC.comp });
+  $('#comp-count').textContent = `${list.length} de ${others.length} compañeros`;
   $('#t-comp').innerHTML = `<tr><th></th><th>Nombre</th><th>Variantes (separadas por «;»)</th><th>Socio</th><th>Publicar</th><th class="n">Descensos</th><th>Fechas</th><th>Notas</th><th></th></tr>${list.map((c) => {
     const ch = !!DEC.comp[c.id];
     return `<tr data-id="${esc(c.id)}"${ch ? ' class="changed"' : ''}>
-      <td><button type="button" data-av title="Elegir avatar">${c.avatar ? `<img class="av" src="${esc(avatarUrl(c.avatar))}" alt="" referrerpolicy="no-referrer">` : '<span class="av"></span>'}</button></td>
+      <td><a class="photo-link" href="/admin/companeros/fotos/?c=${encodeURIComponent(c.id)}" title="Elegir avatar y galería">${c.avatar ? `<img class="av" src="${esc(avatarUrl(c.avatar))}" alt="" referrerpolicy="no-referrer">` : '<span class="av"></span>'}</a><br><a class="muted" href="/admin/companeros/fotos/?c=${encodeURIComponent(c.id)}">${c.gallery?.length || 0} fotos</a></td>
       <td><input type="text" data-f="name" value="${esc(c.name)}"></td>
       <td><input type="text" data-f="variants" value="${esc((c.variants || []).join('; '))}"></td>
       <td><input type="checkbox" data-f="socio"${c.socio ? ' checked' : ''}></td>
@@ -98,7 +101,7 @@ function renderComp() {
       <td class="orig">${esc(c.notes || '')}${c.notes ? ` <label><input type="checkbox" data-f="reviewed"${DEC.comp[c.id]?.reviewed ? ' checked' : ''}> revisado</label>` : ''}</td>
       <td><select data-merge><option value="">Fusionar con…</option>${others.filter((o) => o.id !== c.id).map((o) => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select> <button type="button" data-del title="Quitar de la lista (no es una persona)">🗑</button></td>
     </tr>`;
-  }).join('')}`;
+  }).join('') || '<tr><td colspan="9" class="muted">No hay compañeros que coincidan con los filtros.</td></tr>'}`;
 }
 
 function chipsHtml(names, find) {
@@ -151,7 +154,7 @@ $('#t-comp').addEventListener('change', (e) => {
 });
 $('#t-comp').addEventListener('click', (e) => {
   const tr = e.target.closest('tr[data-id]'); if (!tr) return;
-  if (e.target.closest('[data-av]')) openAvatar(tr.dataset.id);
+
   if (e.target.closest('[data-del]') && confirm('¿Quitar de la lista? Úsalo para cosas que no son personas (p. ej. «Compañía»).')) { setComp(tr.dataset.id, { deleted: true }); renderAll(); }
 });
 function renderAllLight() { const y = scrollY; renderAll(); scrollTo(0, y); }
@@ -185,7 +188,9 @@ $$('[data-tab]').forEach((b) => b.addEventListener('click', () => {
   $$('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   $$('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.tab; });
 }));
-$('#q1').addEventListener('input', renderComp); $('#only-notes').addEventListener('change', renderComp);
+$('#q1').addEventListener('input', renderComp);
+for (const id of ['f-publication','f-avatar','f-data','f-socio','only-notes']) $(`#${id}`).addEventListener('change', renderComp);
+$('#f-reset').addEventListener('click', () => { $('#q1').value=''; $('#f-publication').value='unpublished'; for(const id of ['f-avatar','f-data','f-socio']) $(`#${id}`).value='all'; $('#only-notes').checked=false; renderComp(); });
 $('#q2').addEventListener('input', renderRows); $('#f2').addEventListener('change', renderRows);
 
 // ------------------------------------------------------------------ avatar desde los álbumes de sus descensos
@@ -271,4 +276,6 @@ $('#ia').addEventListener('click', () => { $('#ia-text').value = instructions();
 $('#ia-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#ia-text').value); $('#ia-copy').textContent = 'Copiado ✓'; } catch { $('#ia-text').select(); } });
 $('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = { comp: {}, rows: {} }; save(); renderAll(); } });
 
+window.addEventListener('focus', async () => { if (!token || !DATA.companions.length) return; try { const r = await fetch('/api/companions/photos',{headers:auth(),cache:'no-store'}); if (r.ok) { PHOTOS=await r.json(); if (!document.activeElement?.matches('input,select,textarea')) renderComp(); } } catch {} });
 load();
+

@@ -1,0 +1,73 @@
+{
+  "id": "cehotina-vikoc-foca",
+  "river": "Čehotina",
+  "section": "Vikoć – Foča",
+  "country": "Bosnia y Herzegovina",
+  "region": "Bosnia Oriental",
+  "area": "Foča",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Čehotina",
+  "putIn": "Vikoć",
+  "takeOut": "Foča (GPX)",
+  "start": [
+    43.449542,
+    18.946113
+  ],
+  "end": [
+    43.512319,
+    18.776608
+  ],
+  "km": 25,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-V",
+  "gmin": 2,
+  "gmax": 5,
+  "category": "Packraft WW II-V+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "¡ALERTA! El cañón intermedio contiene sifones y obstáculos de madera, IV–V+ según la guía. No entrar sin reconocer; planificar el porteo antes del cañón y confirmar que sigue siendo practicable.",
+  "description": "Travesía desde Vikoć hasta Foča, con secciones de corriente moderada y un cañón muy comprometido. BH White Water indica unos 25 km y primavera/otoño. Sin medidor activo identificado por la guía. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1081
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/cehotina"
+  },
+  "countries": null,
+  "track": {
+    "km": 24.51,
+    "matched": true
+  },
+  "page": "/rios/cehotina/vikoc-foca/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 7.5,
+    "max": 11,
+    "text": "7,5–11 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
+}

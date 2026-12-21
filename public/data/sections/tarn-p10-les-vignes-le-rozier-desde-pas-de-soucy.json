@@ -28,6 +28,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
@@ -55,7 +61,7 @@
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",
-    "row": 781
+    "row": 782
   },
   "flow": {
     "gauge": "Millau · Tarn (SCHAPI / Vigicrues)",

@@ -92,8 +92,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de250a1e241bce1d7fe22",
     "trailCode": "https://thetrailcode.com/rios/burbia/paradaseca-a-villafranca-del-bierzo"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "miquel",
+    "ivan-casanovas"
+  ],
   "countries": null,
   "track": {
     "km": 8.79,

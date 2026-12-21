@@ -28,7 +28,11 @@
     button { font: inherit; border: 0; border-radius: 6px; padding: 3px 9px; cursor: pointer; background: #e3ebef; font-size: 13px; }
     a { color: #0d6b92; }
     input[type=search] { font: inherit; padding: 5px 9px; border: 1px solid #cfd9df; border-radius: 6px; width: 260px; }
-      .wrap2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .wrap2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .cp-filters label { display:grid; gap:3px; font-size:12px; color:#5b6b76; }
+    .cp-filters select { font:inherit; font-size:14px; padding:5px 8px; border:1px solid #cfd9df; border-radius:6px; background:white; color:#1d2b33; min-height:33px; }
+    .cp-filters label.cp-check { display:flex; align-items:center; gap:4px; }
+    .cp-filters input[type=search] { max-width:100%; box-sizing:border-box; }
     .av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #dfe7eb; display: inline-block; vertical-align: middle; }
     .av.big { width: 72px; height: 72px; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -51,11 +55,11 @@
   </style>
 </head>
 <body>
-  <header><h1>👥 Compañeros de ruta</h1><a href="/admin/">← Administración</a><a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=1340412500" target="_blank" rel="noopener">Pestaña «Compañeros» ↗</a></header>
+  <header><h1>👥 Compañeros de ruta</h1><a href="/admin/">← Administración</a><a href="/admin/companeros/fotos/">📷 Selector de fotos y avatares</a><a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=1340412500" target="_blank" rel="noopener">Pestaña «Compañeros» ↗</a></header>
   <main>
     <p id="err" class="muted"></p>
     <div id="app" hidden>
-      <p class="priv">🔒 Esta página es privada (clave de administración). En la web pública solo salen los compañeros con <b>Publicar = s</b>; el resto cuenta como «otro compañero» sin nombre. Los cambios se guardan en el panel y se pasan a la hoja con «🤖 Instrucciones para la IA».</p>
+      <p class="priv">🔒 Esta página es privada (clave de administración). En la web pública solo salen los compañeros con <b>Publicar = s</b>; el resto cuenta como «otro compañero» sin nombre. Las fotos del selector se comparten automáticamente. Los demás cambios se guardan en el panel y se pasan a la hoja con «🤖 Instrucciones para la IA».</p>
       <div class="kpis" id="kpis"></div>
       <div class="wrap2 tabs" role="tablist">
         <button type="button" data-tab="lista" aria-pressed="true">Compañeros</button>
@@ -63,7 +67,17 @@
         <button type="button" data-tab="sueltos" aria-pressed="false">Nombres sin reconocer</button>
       </div>
       <section data-pane="lista">
-        <div class="wrap2"><input type="search" id="q1" placeholder="Buscar compañero…"> <label class="muted"><input type="checkbox" id="only-notes"> Solo con notas para revisar</label></div>
+        <div class="wrap2 cp-filters">
+          <label>Buscar<input type="search" id="q1" placeholder="Nombre, variante o ID…"></label>
+          <label>Publicación<select id="f-publication"><option value="unpublished" selected>No publicados</option><option value="all">Todos</option><option value="published">Publicados</option></select></label>
+          <label>Avatar<select id="f-avatar"><option value="all">Todos</option><option value="missing">Sin avatar</option><option value="present">Con avatar</option></select></label>
+          <label>Datos<select id="f-data"><option value="all">Todos</option><option value="incomplete">Datos incompletos</option><option value="no-variants">Sin variantes</option></select></label>
+          <label>Socio<select id="f-socio"><option value="all">Todos</option><option value="yes">Socios</option><option value="no">No socios</option></select></label>
+          <label class="cp-check"><input type="checkbox" id="only-notes"> Solo con notas para revisar</label>
+          <button type="button" id="f-reset">Restablecer filtros</button>
+          <output class="muted" id="comp-count" aria-live="polite"></output>
+        </div>
+        <p class="muted">Datos incompletos: sin nombre, descensos o fechas registradas. Los filtros se combinan y tienen en cuenta las decisiones pendientes.</p>
         <div class="box"><table id="t-comp"></table></div>
       </section>
       <section data-pane="filas" hidden>
@@ -83,6 +97,7 @@
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=2"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=4"></script>
 </body>
 </html>
+

@@ -1,0 +1,90 @@
+{
+  "id": "dabar",
+  "river": "Dabar",
+  "section": "Nacimiento del Dabar – acceso final",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Una",
+  "basinChain": "Danubio › Sava › Una › Sana › Dabar",
+  "putIn": "Nacimiento cerca de Dabarska pećina",
+  "takeOut": "Acceso final en el GPX (confirmar)",
+  "start": [
+    44.70955,
+    16.638846
+  ],
+  "end": [
+    44.716941,
+    16.676116
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Posibles árboles en el cañón central y azud bajo el puente de la zona recreativa; reconocer antes del paso.",
+  "description": "Afluente corto del Sana con manantial kárstico y cañón boscoso. BH White Water cartografía unos 4 km y recomienda primavera y otoño. HS Sanski Most 216 cm durante el cartografiado; estación indirecta en el Sana.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 580
+  },
+  "flow": {
+    "gauge": "HS Sanski Most (indirecto, Sana)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Sanski Most (indirecto, Sana)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/dabar"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.87,
+    "matched": true
+  },
+  "page": "/rios/dabar/dabar/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

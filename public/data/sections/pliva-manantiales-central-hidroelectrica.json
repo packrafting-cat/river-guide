@@ -1,0 +1,73 @@
+{
+  "id": "pliva-manantiales-central-hidroelectrica",
+  "river": "Pliva",
+  "section": "Manantiales de Pliva – central hidroeléctrica",
+  "country": "Bosnia y Herzegovina",
+  "region": "Bosnia Central",
+  "area": "Šipovo",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Vrbas › Pliva",
+  "putIn": "Confluencia de los manantiales, complejo Pliva",
+  "takeOut": "Antes de la central hidroeléctrica (GPX)",
+  "start": [
+    44.239072,
+    17.023729
+  ],
+  "end": [
+    44.274206,
+    17.059163
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Puente bajo cerca del final; reconocer y desembarcar antes de la central hidroeléctrica.",
+  "description": "Río de aguas claras y origen kárstico en el entorno de Šipovo. BH White Water describe un recorrido de unos 7 km entre los manantiales y la central. La guía indica temporada amplia; confirmar el nivel y la salida. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1078
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/pliva"
+  },
+  "countries": null,
+  "track": {
+    "km": 5.63,
+    "matched": true
+  },
+  "page": "/rios/pliva/manantiales-central-hidroelectrica/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

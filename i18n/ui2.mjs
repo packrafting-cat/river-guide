@@ -97,6 +97,12 @@ export default [
   ['La línea azul sigue el cauce según OpenStreetMap; es orientativa.', 'The blue line follows the river course according to OpenStreetMap; it is approximate.', 'La línia blava segueix el llit del riu segons OpenStreetMap; és orientativa.', "La ligne bleue suit le lit selon OpenStreetMap ; elle est indicative.", "La linea blu segue l'alveo secondo OpenStreetMap; è indicativa."],
   ['La línea azul del mapa es el track GPS grabado durante el descenso.', 'The blue line on the map is the GPS track recorded during the descent.', 'La línia blava del mapa és el track GPS gravat durant el descens.', 'La ligne bleue de la carte est la trace GPS enregistrée pendant la descente.', 'La linea blu della mappa è la traccia GPS registrata durante la discesa.'],
   ['Transporte', 'Shuttle', 'Transport', 'Navette', 'Navetta'],
+  // 55 · Autoría y revisión de la ficha
+  ['Ruta aportada por', 'Route contributed by', 'Ruta aportada per', 'Itinéraire proposé par', 'Percorso proposto da'],
+  ['Revisado por', 'Reviewed by', 'Revisat per', 'Relu par', 'Rivisto da'],
+  ['un colaborador de Packrafting.cat', 'a Packrafting.cat contributor', 'un col·laborador de Packrafting.cat', 'un contributeur de Packrafting.cat', 'un collaboratore di Packrafting.cat'],
+  ['otro colaborador de Packrafting.cat', 'another Packrafting.cat contributor', 'un altre col·laborador de Packrafting.cat', 'un autre contributeur de Packrafting.cat', 'un altro collaboratore di Packrafting.cat'],
+  ['~{n} colaboradores de Packrafting.cat', '{n} Packrafting.cat contributors', '{n} col·laboradors de Packrafting.cat', '{n} contributeurs de Packrafting.cat', '{n} collaboratori di Packrafting.cat'],
   ['estimada', 'estimated', 'estimada', 'estimée', 'stimata'],
   ['Dos coches', 'Two cars', 'Dos cotxes', 'Deux voitures', 'Due auto'],
   ['Lanzadera con dos coches: uno en el desembarque y otro en el embarque.', 'Two-car shuttle: one at the take-out and one at the put-in.', "Llançadora amb dos cotxes: un al desembarcament i l'altre a l'embarcament.", "Navette avec deux voitures : une au débarquement et une à l'embarquement.", "Navetta con due auto: una allo sbarco e una all'imbarco."],

@@ -295,8 +295,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180611495.kml",
     "trailCode": "https://thetrailcode.com/rios/mijares/tramo-clasico-el-chorro-presa-de-arenos-presa-de-cirat"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "carlos-izquierdo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "info",

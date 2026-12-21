@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -108,8 +116,10 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
     "trailCode": "https://thetrailcode.com/rios/cinca/monzon-a-albalate-de-cinca"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "dirk-howing",
+    "nicolas"
+  ],
   "points": [
     {
       "type": "bridge",

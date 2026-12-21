@@ -23,6 +23,14 @@
       "url": "https://riu.sort.cat/el-riu/"
     }
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -318,8 +326,14 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/sort-a-la-font-de-la-figuereta"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "elena",
+    "sam",
+    "jules-galende",
+    "javi",
+    "luis-mora"
+  ],
+  "companionsOthers": 1,
   "countries": [
     "España",
     "Catalunya"

@@ -1,0 +1,73 @@
+{
+  "id": "ugar-ii-iii-iii",
+  "river": "Ugar",
+  "section": "Piscifactoría – confluencia con el Vrbas",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Vrbas",
+  "basinChain": "Danubio › Sava › Vrbas › Ugar",
+  "putIn": "Piscifactoría (GPX BH White Water)",
+  "takeOut": "Confluencia con el Vrbas",
+  "start": [
+    44.439627,
+    17.393998
+  ],
+  "end": [
+    44.453969,
+    17.238185
+  ],
+  "km": 16,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III (III+)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III (III+)",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Cañón aislado con pocas salidas, sectores estrechos y posible madera tras crecidas. Reconocer los pasos sin visibilidad; confirmar accesos y condiciones.",
+  "description": "BH White Water documenta 16 km de cañón entre la piscifactoría y el Vrbas, principalmente II+–III. Primavera y otoño; no se indica estación propia.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 573
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/ugar"
+  },
+  "countries": null,
+  "track": {
+    "km": 16.39,
+    "matched": true
+  },
+  "page": "/rios/ugar/ii-iii-iii/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

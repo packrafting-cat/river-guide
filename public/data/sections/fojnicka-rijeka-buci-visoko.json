@@ -1,0 +1,90 @@
+{
+  "id": "fojnicka-rijeka-buci-visoko",
+  "river": "Fojnička rijeka",
+  "section": "Buci - Visoko",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Bosna",
+  "basinChain": "Danubio › Sava › Bosna › Fojnička rijeka",
+  "putIn": "Buci, acceso intermedio GPX (por confirmar)",
+  "takeOut": "Visoko, acceso final GPX",
+  "start": [
+    43.962635,
+    18.183824
+  ],
+  "end": [
+    43.984903,
+    18.182191
+  ],
+  "km": 3.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Confirmar que el embarque queda aguas abajo del pequeño salto de Buci y revisar obstáculos en el río.",
+  "description": "Parte final del recorrido Fojnica. Distancia aproximada 3,3 km medida sobre el GPX simplificado de BH White Water desde el acceso intermedio; confirmar que corresponde a Buci. La guía da ~20 km para el conjunto Kiseljak–Visoko frente a 13,1 km del GPX.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 574
+  },
+  "flow": {
+    "gauge": "HS Visoko (Fojnica)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Visoko (Fojnica)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/fojnica"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.27,
+    "matched": true
+  },
+  "page": "/rios/fojnicka-rijeka/buci-visoko/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

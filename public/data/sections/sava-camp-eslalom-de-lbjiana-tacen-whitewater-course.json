@@ -90,8 +90,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230215652.kml",
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "vanessa-boldu"
+  ],
   "countries": null,
   "track": {
     "km": 0.29,

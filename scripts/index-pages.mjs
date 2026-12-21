@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
+import { buildCompanionPages } from './companion-pages.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -152,12 +153,48 @@ function sectionsPage(list, rivers, t, site) {
     + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
+// 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
+const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
+
+/** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
+function statsPage(t, site) {
+  return meta(t.head, {
+    title: 'Estadísticas de descensos y km remados · The River Guide by Packrafting.cat',
+    desc: 'Km remados, descensos, días en el río, ríos y países de Packrafting.cat, año a año: por mes, por río, por país y por dificultad.',
+    url: `${site}/estadisticas/`,
+  }).replace('</head>', `  ${STATS_CSS}\n</head>`) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Estadísticas</h1>
+      <p class="lead">Los km que hemos remado de verdad y los descensos que hemos hecho, año a año. Solo cuentan los descensos: los ríos que visitamos sin bajarlos no suman.</p>
+      ${STATS_TABS('estadisticas')}
+      <dl class="stats stats5" id="st-head">
+        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
+        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
+        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+      </dl>
+    </div>
+  </section>
+  <main class="wrap idx st">
+    <div class="idx-tools st-tools">
+      <label>Periodo <select id="st-year"><option value="">Todos los años</option></select></label>
+      <label>Tipo <select id="st-at"><option value="">Todo</option><option value="ww">Aguas bravas</option><option value="at">Aguas tranquilas</option></select></label>
+    </div>
+    <div id="st-out"><p class="loading">Cargando…</p></div>
+  </main>
+
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/estadisticas.js?v=1');
+}
+
 function calendarPage(t, site) {
   return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=1">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
-  }) + `<section class="hero-guide hero-index">
+  }).replace('</head>', `  ${STATS_CSS}\n</head>`) + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Calendario y eventos</h1>
@@ -192,11 +229,13 @@ function calendarPage(t, site) {
       <section class="sect event-actions"><a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a> <a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
     </div>
     <div id="descents-panel" hidden>
-      <dl class="stats" id="cal-stats">
+      ${STATS_TABS('calendario')}
+      <dl class="stats stats5" id="cal-stats">
         <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
         <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Km</dt><dd data-k="km">–</dd></div>
+        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
         <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis">–</dd></div>
       </dl>
     <section class="sect cal-year" aria-label="Calendario anual">
       <div class="cal-head">
@@ -204,7 +243,7 @@ function calendarPage(t, site) {
         <h2 id="cal-title">–</h2>
         <button type="button" class="btn" id="cal-next" aria-label="Año siguiente">›</button>
         <select id="cal-years" aria-label="Elegir año"></select>
-        <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos</span>
+        <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos <i class="vis"></i>visita</span>
       </div>
       <div class="cal-months" id="cal-months"></div>
     </section>
@@ -220,6 +259,7 @@ function calendarPage(t, site) {
         <label>Dificultad <select id="cal-grade"><option value="">Todas</option><option value="6">Aguas tranquilas</option><option value="1">I–II</option><option value="3">III</option><option value="4">IV</option><option value="5">V o más</option><option value="0">Sin grado</option></select></label>
         <label>Artículo <select id="cal-blog"><option value="">Todos</option><option value="1">Publicado</option><option value="2">En construcción</option><option value="0">Sin artículo</option></select></label>
         <label>Imagen <select id="cal-img"><option value="">Todas</option><option value="1">Con imagen</option><option value="0">Sin imagen</option></select></label>
+        <label>Tipo <select id="cal-kind"><option value="">Descensos y visitas</option><option value="desc">Solo descensos</option><option value="vis">Solo visitas</option></select></label>
         <label>Orden <select id="cal-order"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
       </div>
       <div id="cal-out"><p class="loading">Cargando…</p></div>
@@ -267,7 +307,7 @@ const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.re
 
 function expeditionsPage(list, t, site, people = new Map()) {
   const avatar = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w64-h64-p' : c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
-  const crew = (e) => { const cs = (e.companions || []).map((id) => people.get(id)).filter(Boolean); return cs.length ? `<p class="exp-crew"><span class="muted">Con</span> ${cs.map((c) => `<a class="cp-chip" href="/companeros/?c=${encodeURIComponent(c.id)}">${avatar(c)}${esc(c.name)}</a>`).join('')}</p>` : ''; };
+  const crew = (e) => { const cs = (e.companions || []).map((id) => people.get(id)).filter(Boolean); return cs.length ? `<p class="exp-crew"><span class="muted">Con</span> ${cs.map((c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${avatar(c)}${esc(c.name)}</a>`).join('')}</p>` : ''; };
   const done = list.filter((e) => e.status === 'hecha');
   const countries = new Set(done.flatMap((e) => e.countries.flatMap((c) => c.split('-'))));
   const km = done.reduce((t2, e) => t2 + (e.km || 0), 0);
@@ -351,7 +391,7 @@ function materialPage(data, t, site) {
       <h3>${esc(b.name)}${b.version ? ` <small>${esc(b.version)}</small>` : ''}</h3>
       ${b.description ? `<p>${esc(b.description)}</p>` : ''}
       <p class="src-chips">${[b.ours && chip('⭐ Lo usamos', 'flow'), b.type && chip(esc(b.type)), b.use && b.use !== b.type && chip(esc(b.use)), b.seats && chip(`${b.seats} ${b.seats > 1 ? 'plazas' : 'plaza'}`), b.weight && chip(`⚖️ ${kg(b.weight)}`), b.load && chip(`carga ${b.load} kg`), b.length && chip(`${b.length} cm`), b.material && chip(esc(b.material)), b.deck && chip(esc(b.deck)), b.price && chip(`≈ ${eur(b.price)}`)].filter(Boolean).join('')}</p>
-      ${b.owners?.length ? `<p class="muted">Lo tienen: ${b.owners.map((o) => `<a href="/companeros/?c=${encodeURIComponent(o.id)}">${esc(o.name)}</a>`).join(', ')}</p>` : ''}
+      ${b.owners?.length ? `<p class="muted">Lo tienen: ${b.owners.map((o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`).join(', ')}</p>` : ''}
       <p class="src-foot">${b.tramos ? `<span>🛶 Usado en <b>${b.tramos}</b> ${b.tramos === 1 ? 'tramo' : 'tramos'}</span>` : '<span></span>'}${b.web ? `<a href="${esc(b.web)}" target="_blank" rel="noopener">${esc(host(b.web))} ↗</a>` : ''}</p>
     </article>`;
   const gearCard = (g) => `<article class="src-card mat-card" id="${esc(g.id)}" data-kind="gear" data-cat="${esc(g.cat)}" data-brand="${esc(g.brand || '')}" data-use="${esc(g.use || '')}" data-used="${g.used ? 1 : 0}" data-list="${esc(g.list || '')}" data-price="${g.price ?? ''}" data-weight="${g.weight ?? ''}" data-rating="${g.rating ?? ''}" data-qty="${g.qty ?? 1}" data-order="${g.order}">
@@ -403,12 +443,14 @@ function materialPage(data, t, site) {
 }
 
 // Enlaces fijos de la asociación (64 · WhatsApp, 65 · app antigua, 63 · calendario del blog).
-export const WHATSAPP = `https://wa.me/34679525437?text=${encodeURIComponent('Hola, quiero unirme a la comunidad de WhatsApp de Packrafting.cat')}`;
+// Comunidad de WhatsApp: página del blog que la explica + enlace directo de invitación al grupo.
+export const WHATSAPP = 'https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy';
+export const WHATSAPP_INFO = 'https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft';
 const APPSHEET = 'https://www.appsheet.com/start/b62ea1fd-40ce-4af6-9dfe-9ca7d7a1498a?platform=desktop';
 const CAL_BLOG = 'https://blog.packrafting.cat/calendario-packraft-y-kayak-2027';
 const CAL_ADD = 'https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com';
 const waBox = (txt = 'Quedadas, salidas, pedidos conjuntos, avisos de eventos y dudas: la comunidad de Packrafting.cat está en WhatsApp.') =>
-  `<aside class="wa-box"><p><b>💬 Comunidad de WhatsApp</b><br>${esc(txt)}</p><a class="btn wa-btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Quiero unirme</a></aside>`;
+  `<aside class="wa-box"><p><b>💬 Comunidad de WhatsApp</b><br>${esc(txt)}</p><span class="wa-actions"><a class="btn wa-btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Quiero unirme</a><a class="btn" href="${esc(WHATSAPP_INFO)}" target="_blank" rel="noopener">Más información</a></span></aside>`;
 const heroX = (h1, lead, extra = '') => `<section class="hero-guide hero-index"><div class="wrap"><p class="eyebrow">The River Guide by Packrafting.cat</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
 
 /** /eventos/ (63): calendario de eventos de packraft y kayak (pestaña «Eventos», importada de la hoja del calendario). */
@@ -483,22 +525,32 @@ function colabsPage(list, t, site) {
 }
 
 /** /libros/ (33): bibliografía con los tramos donde se cita cada libro (pestaña «Libros»). */
-function booksPage(list, t, site) {
-  const total = list.reduce((a, b) => a + b.tramos.length, 0);
+function booksPage(all, t, site) {
+  const total = all.reduce((a, b) => a + b.tramos.length, 0);
+  // Primero los libros con tramos de la guía (más citas antes); después el resto por título.
+  const list = [...all].sort((a, b) => (b.tramos.length > 0) - (a.tramos.length > 0) || b.tramos.length - a.tramos.length || a.title.localeCompare(b.title, 'es'));
+  const cited = list.filter((b) => b.tramos.length);
+  const idxLinks = (arr) => arr.map((b) => `<a class="src-chip" href="#${esc(b.id)}">${esc(b.title)}${b.zone ? ` · ${esc(b.zone)}` : ''}</a>`).join('');
   return meta(t.head, {
     title: 'Libros y bibliografía · The River Guide by Packrafting.cat',
     desc: `Guías y libros de ríos que usamos en The River Guide, con los ${total} tramos donde se citan.`,
     url: `${site}/libros/`,
   }) + heroX('Libros y bibliografía', 'Las guías en papel que usamos para preparar los descensos y en qué tramos de la guía aparece cada una.') + `
   <main class="wrap idx">
+    <style>.book-index .src-chip{text-decoration:none}.book-index .src-chip:hover{color:#1d6fa5}.book-index-h{font-weight:700;margin:10px 0 6px}</style>
+    <nav class="sect book-index" aria-label="Índice de libros">
+      <p class="muted">${list.length} libros y guías${cited.length ? `, ${cited.length} con tramos de la guía` : ''}.</p>
+      ${cited.length ? `<p class="book-index-h">📍 Con tramos en la guía</p><p class="src-chips">${idxLinks(cited)}</p><p class="book-index-h">📚 Otras guías de referencia</p>` : ''}
+      <p class="src-chips">${idxLinks(list.filter((b) => !b.tramos.length))}</p>
+    </nav>
     ${list.map((b) => `<section class="sect book" id="${esc(b.id)}">
       <div class="book-head">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="book-cover book-ph">📚</span>'}
         <div><h2>${esc(b.title)}</h2>
           <p class="muted">${[b.author, b.publisher, b.year, b.lang, b.isbn && `ISBN ${b.isbn}`].filter(Boolean).map(esc).join(' · ')}</p>
           ${b.description ? `<p>${esc(b.description)}</p>` : ''}
-          <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
+          <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', b.tramos.length && `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
         </div></div>
-      ${b.tramos.length ? `<details${b.tramos.length <= 12 ? ' open' : ''}><summary>Tramos de la guía que aparecen en el libro</summary><ul class="book-list">${b.tramos.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${[[b.tramos.filter((x) => !x.byRiver), 'Tramos de la guía que aparecen en el libro'], [b.tramos.filter((x) => x.byRiver), 'Tramos de la guía en ríos que trata el libro']].filter(([l]) => l.length).map(([l, h]) => `<details${l.length <= 12 ? ' open' : ''}><summary>${h} (${l.length})</summary><ul class="book-list">${l.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>`).join('')}
     </section>`).join('')}
     <p class="muted">¿Conoces otra guía o libro de ríos? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · libro')}">Recomiéndanoslo</a>.</p>
   </main>
@@ -609,6 +661,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site), pic(1)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
@@ -629,8 +682,9 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Con quién hemos bajado cada río. Elige un compañero para ver su cronología, sus ríos y el mapa de sus tramos. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=2',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)))) n++;
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=4',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=1">\n</head>'))) n++;
+  n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.
   const tPr = await template(publicDir, 'proponer');
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
@@ -660,3 +714,4 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), withPic(draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site), pic(7)))) n++;
   return n;
 }
+

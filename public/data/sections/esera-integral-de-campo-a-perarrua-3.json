@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -74,8 +82,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178021720.kml",
     "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "angel-benedito"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

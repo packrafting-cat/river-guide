@@ -22,7 +22,9 @@
   "transport": "Packraft MultiDay",
   "extra": null,
   "author": {
-    "name": null
+    "name": "Carlos Izquierdo",
+    "id": "carlos-izquierdo",
+    "avatar": null
   },
   "spotify": {
     "id": "3yrSvpt2l1xhsV9Em88Pul",
@@ -224,8 +226,12 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/168229204.kml",
     "riverApp": "https://www.riverapp.net/en/river/647f4faf0c31075056bc77e3"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "carlos-izquierdo",
+    "curro",
+    "nicolas",
+    "miguel-angel-hernandez"
+  ],
   "countries": null,
   "track": {
     "km": 58.96,

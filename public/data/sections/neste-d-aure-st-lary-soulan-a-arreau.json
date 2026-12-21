@@ -24,6 +24,14 @@
     "park": "(65240) Arreau - 12 Chemin de Fréchet",
     "do": "Esquí en St Lary, Spas de la zona como Balnea"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

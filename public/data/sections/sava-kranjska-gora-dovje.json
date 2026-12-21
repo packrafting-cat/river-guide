@@ -88,8 +88,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml",
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "curro",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "info",

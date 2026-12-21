@@ -23,6 +23,14 @@
   "extra": {
     "do": "Monument Valley"
   },
+  "books": [
+    {
+      "id": "whitewater-southern-rockies",
+      "title": "Whitewater of the Southern Rockies",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -43,7 +51,7 @@
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",
-    "row": 864
+    "row": 865
   },
   "flow": {
     "gauge": "https://waterdata.usgs.gov/monitoring-location/USGS-09379500/#parameterCode=00060&period=P7D&showMedian=false",

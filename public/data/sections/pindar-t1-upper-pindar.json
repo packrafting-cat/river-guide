@@ -103,8 +103,15 @@
     "kml": "https://drive.google.com/uc?export=download&id=1zoUQJxTQkLLR5S6mWxfmBzwExmp4pCeg",
     "trailCode": "https://thetrailcode.com/rios/pindar/aguas-arriba-del-puente-de-tharali-a-raghav"
   },
-  "companions": [],
-  "companionsOthers": 7,
+  "companions": [
+    "chris-cuozzo",
+    "fredy",
+    "ester",
+    "migui",
+    "javi-infantes",
+    "andoni"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

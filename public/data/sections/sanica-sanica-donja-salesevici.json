@@ -1,0 +1,90 @@
+{
+  "id": "sanica-sanica-donja-salesevici",
+  "river": "Sanica",
+  "section": "Sanica Donja – Saleševići",
+  "country": "Bosnia y Herzegovina",
+  "region": "Bosanska Krajina",
+  "area": "Sanica",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Una › Sana › Sanica",
+  "putIn": "Sanica Donja",
+  "takeOut": "Saleševići",
+  "start": [
+    44.633195,
+    16.715787
+  ],
+  "end": [
+    44.695947,
+    16.720918
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "El GPX de la guía señala un salto de III; reconocerlo y revisar madera, accesos y condiciones.",
+  "description": "Tramo kárstico entre Sanica Donja y Saleševići, con cañón y antiguos caminos junto al río. BH White Water indica 9,5 km, con primavera y otoño como referencia. Niveles observados HS Sanica 167 cm y Hrustovo 168 cm; confirmar estación y magnitud. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1082
+  },
+  "flow": {
+    "gauge": "HS Sanica / HS Hrustovo",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Sanica / HS Hrustovo"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/sanica"
+  },
+  "countries": null,
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/sanica/sanica-donja-salesevici/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

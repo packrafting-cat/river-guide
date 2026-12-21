@@ -25,6 +25,14 @@
       "name": "RiverGuru"
     }
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -157,8 +165,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/202316631.kml",
     "trailCode": "https://thetrailcode.com/rios/aragon-subordan/del-puente-de-gabardito-a-puente-la-reina-de-jaca"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "miguel-angel-hernandez",
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "bridge",

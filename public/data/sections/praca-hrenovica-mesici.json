@@ -1,0 +1,90 @@
+{
+  "id": "praca-hrenovica-mesici",
+  "river": "Prača",
+  "section": "Hrenovica – central de Mesići",
+  "country": "Bosnia y Herzegovina",
+  "region": "Bosnia Oriental",
+  "area": "Rogatica",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina › Prača",
+  "putIn": "Casa de pescadores aguas abajo de Hrenovica",
+  "takeOut": "Salida antes de la central de Mesići (GPX)",
+  "start": [
+    43.767127,
+    18.875701
+  ],
+  "end": [
+    43.761862,
+    18.960995
+  ],
+  "km": 13,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Puente derruido con posible madera. Central hidroeléctrica intermedia con recirculación y sifones peligrosos: porteo obligatorio según la guía. Comprobar salida y reentrada antes de navegar.",
+  "description": "Cañón de la Prača entre Hrenovica y Mesići, junto a restos de un ferrocarril histórico. BH White Water cita 13 km y primavera/otoño. HS Prača 61 cm fue una observación durante el cartografiado, no un umbral. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1079
+  },
+  "flow": {
+    "gauge": "HS Prača",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Prača"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/praca"
+  },
+  "countries": null,
+  "track": {
+    "km": 10.74,
+    "matched": true
+  },
+  "page": "/rios/praca/hrenovica-mesici/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -161,8 +161,10 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205376943.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/205376943.kml"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "fredy"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

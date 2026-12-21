@@ -1,5 +1,5 @@
 // /borradores/: votar qué artículos pendientes queremos antes. Ordena por votos (y luego por río).
-import { cid } from './comunidad.js?v=5';
+import { cid } from './comunidad.js?v=6';
 
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

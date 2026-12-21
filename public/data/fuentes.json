@@ -116,7 +116,7 @@
     "price": "",
     "logo": null,
     "description": "Guía de rutas con fichas de tramo muy completas (perfil, caudal, puntos kilométricos).",
-    "tramos": 0,
+    "tramos": 9,
     "order": 8
   },
   {
@@ -131,7 +131,7 @@
     "price": "Gratis + premium",
     "logo": null,
     "description": "Tracks GPS de nuestros descensos.",
-    "tramos": 353,
+    "tramos": 354,
     "order": 9
   },
   {
@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 192,
+    "tramos": 199,
     "order": 11
   },
   {
@@ -238,5 +238,35 @@
     "description": "Mapa de lluvia y viento (modelo ECMWF) en la ficha.",
     "tramos": 0,
     "order": 16
+  },
+  {
+    "id": "sierra-rios",
+    "name": "Sierra Ríos · Guidebook Mexican Whitewater: Norte",
+    "type": "Guía (libro y web)",
+    "coverage": "México (Barrancas del Cobre: Sonora, Chihuahua, Sinaloa)",
+    "web": "https://www.sierrarios.org/PagesGeneral/RioList.html",
+    "flow": false,
+    "api": "",
+    "license": "Datos de tramos (nombres, km, clase, cotas) tomados de la lista pública de ríos; el texto de la guía es de sus autores y no se reproduce",
+    "price": "Libro de pago",
+    "logo": null,
+    "description": "Guía de 68 tramos de aguas bravas en las cuencas del Sonora, Yaqui, Mayo, Fuerte, Sinaloa y Conchos (4.498 km).",
+    "tramos": 0,
+    "order": 20
+  },
+  {
+    "id": "mayan-whitewater",
+    "name": "Mayan Whitewater · estaciones",
+    "type": "Mapa de medidores (KML en Google My Maps)",
+    "coverage": "Sur de México y Centroamérica (Chiapas, Guatemala, Belice, El Salvador, Honduras, Nicaragua)",
+    "web": "https://www.mayanwhitewater.com/geoxml/mwwmapAll.html",
+    "flow": true,
+    "api": "",
+    "license": "Cada estación es de su organismo (NOAA HADS, INSIVUMEH, INDE/AMM, MARN/SNET, CENAOS/COPECO, Conagua, Weather Underground); solo enlazamos",
+    "price": "Gratis",
+    "logo": null,
+    "description": "170 estaciones de nivel, caudal y lluvia recopiladas por Mayan Whitewater, con enlace a la fuente oficial de cada una.",
+    "tramos": 0,
+    "order": 21
   }
 ]

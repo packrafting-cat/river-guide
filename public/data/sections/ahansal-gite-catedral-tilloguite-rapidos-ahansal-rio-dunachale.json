@@ -127,8 +127,14 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178612842.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178612842.kml"
   },
-  "companions": [],
-  "companionsOthers": 7,
+  "companions": [
+    "carlos-izquierdo",
+    "nicolas",
+    "borja-ramos",
+    "luis-mora",
+    "jules-galende",
+    "miquel"
+  ],
   "points": [
     {
       "type": "camp",

@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -107,8 +115,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-viejo-de-la-colomina-al-puente-de-la-a-1605"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "dirk-howing",
+    "josep-vilella",
+    "angel-benedito"
+  ],
   "countries": null,
   "track": {
     "km": 1,

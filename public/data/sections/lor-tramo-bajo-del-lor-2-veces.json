@@ -27,6 +27,14 @@
     "stay": "Albergue de Xagoaza",
     "eat": "Guigurri"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -167,8 +175,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40",
     "trailCode": "https://thetrailcode.com/rios/lor/la-pension-pacita-al-embarcadero-de-augasmestas"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 10.38,

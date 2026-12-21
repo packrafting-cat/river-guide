@@ -69,8 +69,23 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1cBTrnQ-lx1w4FVx0fl47nCQDbBrcprdO",
     "kml": "https://drive.google.com/uc?export=download&id=1FEviSWJ1KDq3uw7xHnIHuwgX4QhHMG5y"
   },
-  "companions": [],
-  "companionsOthers": 16,
+  "companions": [
+    "chris-cuozzo",
+    "fredy",
+    "javi",
+    "raquel-linares",
+    "vanessa-boldu",
+    "ester",
+    "cristina-truchi",
+    "javi-infantes",
+    "migui",
+    "andoni",
+    "thomas",
+    "jolly",
+    "matau",
+    "amit"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "rapid",

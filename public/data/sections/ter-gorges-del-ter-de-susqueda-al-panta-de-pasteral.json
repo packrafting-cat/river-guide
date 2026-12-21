@@ -121,8 +121,10 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5743355782af55f776509e",
     "trailCode": "https://thetrailcode.com/rios/ter/del-pie-de-la-presa-de-susqueda-a-el-pasteral"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "angel-benedito",
+    "juan-mut"
+  ],
   "points": [
     {
       "type": "rapid",

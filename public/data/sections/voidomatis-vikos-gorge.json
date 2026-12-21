@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "greco-greece-turkey",
+      "title": "GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

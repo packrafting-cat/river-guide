@@ -27,6 +27,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
@@ -268,8 +274,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9dbe4b03f58295e7054",
     "trailCode": "https://thetrailcode.com/rios/ardeche/del-embarcadero-publico-de-vallon-pont-d-arc-a-la-playa-de"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "angel-benedito",
+    "ivan-casanovas"
+  ],
   "points": [
     {
       "type": "info",

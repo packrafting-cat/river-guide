@@ -132,8 +132,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237204588.kml",
     "trailCode": "https://thetrailcode.com/rios/vjosa/kalivac-al-campamento-de-mesarak"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "edu-munoz",
+    "oscar-perez",
+    "jose-mijares"
+  ],
   "points": [
     {
       "type": "bridge",

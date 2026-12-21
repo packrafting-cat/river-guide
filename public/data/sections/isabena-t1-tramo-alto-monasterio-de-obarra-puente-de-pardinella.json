@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -102,8 +110,9 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/50955e30-4d7d-11f1-b652-bbc260a69ae7",
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "dirk-howing"
+  ],
   "countries": null,
   "track": {
     "km": 5.54,

@@ -27,6 +27,14 @@
     "stay": "Camping Oto",
     "do": "Cascada del Sorrosal y via Ferrata"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -144,8 +152,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "trailCode": "https://thetrailcode.com/rios/ara/la-poza-del-molino-en-torla-a-broto"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "javi",
+    "luis-mora",
+    "jules-galende"
+  ],
   "points": [
     {
       "type": "rapid",

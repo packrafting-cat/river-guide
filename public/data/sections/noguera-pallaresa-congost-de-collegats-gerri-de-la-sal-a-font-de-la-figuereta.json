@@ -26,6 +26,14 @@
     },
     "stay": "Camping Noguera Pallaresa"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -155,8 +163,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "dirk-howing",
+    "edu-porras",
+    "josep-vilella"
+  ],
   "points": [
     {
       "type": "bridge",

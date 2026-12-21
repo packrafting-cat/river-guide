@@ -26,6 +26,14 @@
       "url": "https://pirineorafting.com/"
     }
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -101,8 +109,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
     "trailCode": "https://thetrailcode.com/rios/esera/del-puente-al-norte-de-campo-a-la-silla"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "cesar-pasadas",
+    "marta-breto"
+  ],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 6.46,

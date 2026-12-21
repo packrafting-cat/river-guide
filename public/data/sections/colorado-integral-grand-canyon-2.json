@@ -18,6 +18,14 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "books": [
+    {
+      "id": "grand-canyon-rivermaps-8",
+      "title": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -100,8 +108,16 @@
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963",
     "trailCode": "https://thetrailcode.com/rios/colorado/lees-ferry-a-soap-creek-camp"
   },
-  "companions": [],
-  "companionsOthers": 15,
+  "companions": [
+    "cesar-pasadas",
+    "laia-vidal",
+    "luis-mora",
+    "jules-galende",
+    "vanessa-boldu",
+    "edu-munoz",
+    "oscar-perez"
+  ],
+  "companionsOthers": 8,
   "points": [
     {
       "type": "bridge",

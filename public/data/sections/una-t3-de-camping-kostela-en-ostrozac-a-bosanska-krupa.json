@@ -35,8 +35,8 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "Comprobar los escalones y los accesos del azud de Kostela. El recorrido largo incluye un rápido de III aguas abajo de Bosanska Krupa según la cartografía externa; no confundirlo con las salidas cortas.",
+  "description": "Tramo de Kostela por el cañón de Grmuša hasta Bosanska Krupa, con escalones de travertino y variantes de salida. BH White Water y The Trail Code describen recorridos de distinta longitud; se conserva nuestro recorrido largo de 28,8 km.",
   "year": 2026,
   "date": "2026-05-19",
   "wikilocId": "232302766",
@@ -48,7 +48,24 @@
     "sheet": "Rutas",
     "row": 314
   },
-  "flow": null,
+  "flow": {
+    "gauge": "HS Bosanska Otoka (referencia BH White Water)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Bosanska Otoka (referencia BH White Water)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm",
@@ -69,6 +86,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5178",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3207",
+    "trailCode": "https://thetrailcode.com/ca/rius/una/kostela-a-bosanska-krupa",
+    "bhWhiteWater": "https://white-water.ba/rivers/una",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.kml"
   },

@@ -43,8 +43,8 @@
   "rating": 4,
   "ratingWW": 3,
   "ratingScenery": 4,
-  "highlights": "Ojo con el primer rápido (porteable) porque tiene un nivel de dificultad muy superior al resto de rápidos.",
-  "description": null,
+  "highlights": "Ojo con el primer rápido (porteable) porque tiene un nivel de dificultad muy superior al resto de rápidos. The Trail Code identifica el paso de Carinski como III+; reconocerlo y comprobar alternativas de porteo.",
+  "description": "Descenso desde Mostar hacia Žitomislići por el Bunski Kanal. El sector urbano y los canales de roca preceden a la parte más abierta. Se mantiene la distancia y clasificación propias.",
   "year": 2025,
   "date": "2025-10-19",
   "wikilocId": "236648822",
@@ -199,10 +199,10 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA",
     "photos": "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
     "photos2": "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8",
+    "trailCode": "https://thetrailcode.com/ca/rius/neretva/mostar-a-zitomislici",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236648822.kml",
-    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/7476cad6-70c9-11f1-ad9a-f707f31633ac",
-    "trailCode": "https://thetrailcode.com/rios/neretva/mostar-a-zitomislici"
+    "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/7476cad6-70c9-11f1-ad9a-f707f31633ac"
   },
   "companions": [],
   "points": [

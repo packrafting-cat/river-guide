@@ -21,6 +21,14 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "III (IV)",
   "gmin": 3,
   "gmax": 3,
@@ -103,8 +111,9 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
     "trailCode": "https://thetrailcode.com/rios/sesia/la-pasarela-de-balmuccia-a-la-doble-pasarela-de-varallo"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "luis-mora"
+  ],
   "countries": null,
   "track": {
     "km": 5.47,

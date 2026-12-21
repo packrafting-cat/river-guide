@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Cuenca del Garona: rutas de packraft y kayak · The River Guide">
   <meta name="twitter:description" content="14 tramos en 5 ríos de la cuenca del Garona (Francia) documentados por Packrafting.cat.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMThXWhrerndAW_Yhm5cvkjp5ZpjcI0B7c0mBEwbpTkR_gOhl2p4YlzKPJbjcMJVbw2YlKKdTuPf6UglWDRoTG0aEhsMlV2d0le2NBdRsjFYzorCxdkDPHgeg3sZr_8jYAyTCHQMyzf067JfLzWUMRrmg=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -59,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczMThXWhrerndAW_Yhm5cvkjp5ZpjcI0B7c0mBEwbpTkR_gOhl2p4YlzKPJbjcMJVbw2YlKKdTuPf6UglWDRoTG0aEhsMlV2d0le2NBdRsjFYzorCxdkDPHgeg3sZr_8jYAyTCHQMyzf067JfLzWUMRrmg=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Garona</h1>
@@ -68,6 +70,11 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i style="background:#1b1b1b"></i>V+</span><span><i style="background:#8a97a0"></i>Sin grado</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Garona">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-tarn">Tarn</a> <small>9</small></li><li><a href="#r-neste-du-louron">Neste du Louron</a> <small>2</small></li><li><a href="#r-aveyron">Aveyron</a> <small>1</small></li><li><a href="#r-lot">Lot</a> <small>1</small></li><li><a href="#r-neste-d-aure">Neste d’Aure</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-tarn"><h2><a href="/rios/tarn/">Tarn</a></h2><p class="basin-chain">Garona › Tarn</p><ol class="sections tr-river-list"><li><a href="/rios/tarn/les-vignes-le-rozier/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNE2m9ECVwrvTcNyw3NLlQ5ekczeVMofiDFc3ONV02_UL0lEaCflPdsDEd2XqqBhwI1YqYJYIg3cbZt1eIZs3DEy202i5i-tI8Q2uNM4xaylTDOachV=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>Les Vignes - Le rozier</b><small>Tarn, Francia · 12 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p1-les-sources-du-tarn/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#1b1b1b">IV-VI</i><span><b>P1 – Les Sources du Tarn</b><small>Occitanie, Francia · 4,6 km</small></span></a></li><li><a href="/rios/tarn/p4-haut-tarn/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#1b1b1b">V (VI)</i><span><b>P4 – Haut Tarn</b><small>Occitanie, Francia · 7,5 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p5-moyen-tarn-classique/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>P5 – Moyen Tarn classique</b><small>Occitanie, Francia · 5,2 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p6-cocures-florac/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>P6 – Cocurès – Florac</b><small>Occitanie, Francia · 4 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p7-florac-sainte-enimie/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNxOJEAJM2W1cAcicZI0mOPhZNzTjNmAXrI5NOf8agTfdL2tIuARUBVWoo_FMmihi_7gs2Jj5GxEs09oM3niryWMef5KKnz7Q8_G_tJD4zGLICh8VzI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>P7 – Florac – Sainte-Enimie</b><small>Occitanie, Francia · 30 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p8a-sainte-enimie-la-malene/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPRS9Xx3O-0kugXUPUwbHnJrPGrBUyBg_XvRU4QTzVy4N0jxBQedGfGVmK6KvzWDFyd6SG5a2GV5ibwlXVg4b0rIA5pIZQlYkqE4XSVo4ccK7qKsxn4=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>P8a – Sainte-Enimie – La Malène</b><small>Occitanie, Francia · 14 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p8b-la-malene-pas-de-soucy/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPWvE4ySqHFbQ9hQOeVFt3Vrs789UIFO0o6RKNbGPoX7zYqIUHRvVYqSjYg2Xi9_qn0qV0AO8kQrsTBhDRa7MI-g-LF4bPVJnQ9uQoyYJ08CSM029rH=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>P8b – La Malène – Pas de Soucy</b><small>Occitanie, Francia · 9 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMf8ixqzqzBUcAKjc2GHdBB5Uybw95SfRKLxCg9FU67I74grgBJYm7Q5h-DHlgdCC-PQlSw7hUhHFL1De-NpeObbA5rC36rF526BiXvUVwbs2K3HQ6t=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>P10 – Les Vignes – Le Rozier (desde Pas de Soucy)</b><small>Occitanie, Francia · 12 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
       <section class="basin-river" id="r-neste-du-louron"><h2><a href="/rios/neste-du-louron/">Neste du Louron</a></h2><p class="basin-chain">Garona › Neste</p><ol class="sections tr-river-list"><li><a href="/rios/neste-du-louron/t1-adervielle-centrale-d-avajan/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>T1 Adervielle - Centrale d&#39;Avajan</b><small>Francia</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/neste-du-louron/t2-centrale-d-avajan-centrale-d-arreau/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>T2 - Centrale d&#39;Avajan - Centrale d&#39;Arreau</b><small>Francia</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
@@ -76,6 +83,8 @@
       <section class="basin-river" id="r-neste-d-aure"><h2><a href="/rios/neste-d-aure/">Neste d’Aure</a></h2><p class="basin-chain">Garona › Neste</p><ol class="sections tr-river-list"><li><a href="/rios/neste-d-aure/st-lary-soulan-a-arreau/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPF8YODB90_EAlpH5osi1WYmFBLkoOjTOgRC-K80whxdmuvLK3YcvQ5dBi962g7-C-hJjSiBXQV-hHBoLJW_5a3MZWm8k73rZocOUf0PmdBWJudbNj6-wfN2cZeXJFSUa8KyMOpbq-lEjhh4myix2q7QA=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>St Lary Soulan a Arreau</b><small>Pirineos centrales, Francia · 11,5 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey","n":"Aveyron · Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron","p":"/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/","g":"I-II","c":"#2f9e5b","s":[44.151538,1.749464],"e":null,"t":true,"k":16},{"id":"tarn-les-vignes-le-rozier","n":"Tarn · Les Vignes - Le rozier","p":"/rios/tarn/les-vignes-le-rozier/","g":"I-II","c":"#2f9e5b","s":[44.28041,3.22969],"e":[44.192376,3.204373],"t":true,"k":12},{"id":"neste-d-aure-st-lary-soulan-a-arreau","n":"Neste d’Aure · St Lary Soulan a Arreau","p":"/rios/neste-d-aure/st-lary-soulan-a-arreau/","g":"III","c":"#2378c8","s":[42.814834,0.318152],"e":[42.851089,0.325448],"t":true,"k":11.5},{"id":"neste-du-louron-t1-adervielle-centrale-d-avajan","n":"Neste du Louron · T1 Adervielle - Centrale d'Avajan","p":"/rios/neste-du-louron/t1-adervielle-centrale-d-avajan/","g":"III","c":"#2378c8","s":[42.81761,0.40975],"e":[42.84564,0.41013],"t":true,"k":null},{"id":"neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau","n":"Neste du Louron · T2 - Centrale d'Avajan - Centrale d'Arreau","p":"/rios/neste-du-louron/t2-centrale-d-avajan-centrale-d-arreau/","g":"II-III","c":"#2378c8","s":[42.85054,0.40801],"e":[42.90975,0.36011],"t":true,"k":null},{"id":"lot-t1-de-st-laurent-a-st-genies","n":"Lot · T1 de St Laurent a St Genies","p":"/rios/lot/t1-de-st-laurent-a-st-genies/","g":null,"c":"#8a97a0","s":[44.447967,3.113119],"e":null,"t":false,"k":null},{"id":"tarn-p1-les-sources-du-tarn","n":"Tarn · P1 – Les Sources du Tarn","p":"/rios/tarn/p1-les-sources-du-tarn/","g":"IV-VI","c":"#1b1b1b","s":[44.3737,3.8228],"e":null,"t":false,"k":4.6},{"id":"tarn-p4-haut-tarn","n":"Tarn · P4 – Haut Tarn","p":"/rios/tarn/p4-haut-tarn/","g":"V (VI)","c":"#1b1b1b","s":[44.3644,3.7391],"e":[44.3625,3.6721],"t":true,"k":7.5},{"id":"tarn-p5-moyen-tarn-classique","n":"Tarn · P5 – Moyen Tarn classique","p":"/rios/tarn/p5-moyen-tarn-classique/","g":"III-IV","c":"#e0671f","s":[44.3555,3.6564],"e":[44.34487,3.61009],"t":true,"k":5.2},{"id":"tarn-p6-cocures-florac","n":"Tarn · P6 – Cocurès – Florac","p":"/rios/tarn/p6-cocures-florac/","g":"II-III","c":"#2378c8","s":[44.34487,3.61009],"e":[44.3368,3.5882],"t":true,"k":4},{"id":"tarn-p7-florac-sainte-enimie","n":"Tarn · P7 – Florac – Sainte-Enimie","p":"/rios/tarn/p7-florac-sainte-enimie/","g":"II-III","c":"#2378c8","s":[44.3368,3.5882],"e":[44.3651,3.41057],"t":true,"k":30},{"id":"tarn-p8a-sainte-enimie-la-malene","n":"Tarn · P8a – Sainte-Enimie – La Malène","p":"/rios/tarn/p8a-sainte-enimie-la-malene/","g":"I-II","c":"#2f9e5b","s":[44.3651,3.41057],"e":[44.30081,3.32155],"t":true,"k":14},{"id":"tarn-p8b-la-malene-pas-de-soucy","n":"Tarn · P8b – La Malène – Pas de Soucy","p":"/rios/tarn/p8b-la-malene-pas-de-soucy/","g":"I-II","c":"#2f9e5b","s":[44.30081,3.32155],"e":[44.29721,3.2399],"t":true,"k":9},{"id":"tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy","n":"Tarn · P10 – Les Vignes – Le Rozier (desde Pas de Soucy)","p":"/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/","g":"I-II","c":"#2f9e5b","s":[44.28041,3.22969],"e":[44.192376,3.204373],"t":true,"k":12}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -88,10 +97,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -105,7 +116,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

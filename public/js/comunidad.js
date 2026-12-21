@@ -9,7 +9,8 @@ export const SUPPORT = {
   member: 'https://www.packrafting.cat/hazte-socio/',
   instagram: 'https://www.instagram.com/packrafting_cat/',
   // Comunidad de WhatsApp (64): el mismo enlace que en /eventos/, /colaboradores/ y el pie.
-  whatsapp: `https://wa.me/34679525437?text=${encodeURIComponent('Hola, quiero unirme a la comunidad de WhatsApp de Packrafting.cat')}`,
+  whatsapp: 'https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy',
+  whatsappInfo: 'https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft',
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ls = {
@@ -44,6 +45,9 @@ export function communityStats() {
   return statsPromise;
 }
 
+/** 54 · ¿Se puede vigilar el caudal de este tramo? (estación con datos en tiempo real y rango de navegación) */
+export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api);
+
 const starsTxt = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 const published = (d) => d.blogState === 'published';
 
@@ -54,6 +58,7 @@ export function communityBar(d) {
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
     <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
+    ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
     ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
@@ -88,7 +93,8 @@ export function supportBlock({ heading = 'h3' } = {}) {
     <div class="cm-support-row">
       <a class="btn coffee" href="${SUPPORT.coffee}" target="_blank" rel="noopener">☕ Invítanos a un café</a>
       <a class="btn" href="${SUPPORT.member}" target="_blank" rel="noopener">🛶 Hazte socio</a>
-      <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Comunidad de WhatsApp</a>
+      <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Unirme al WhatsApp</a>
+      <a class="btn" href="${SUPPORT.whatsappInfo}" target="_blank" rel="noopener">Comunidad de WhatsApp: qué es</a>
       <a class="btn" href="/borradores/">♥ Vota los próximos artículos</a>
       <a class="btn" href="${SUPPORT.instagram}" target="_blank" rel="noopener">✉️ Contacto</a>
     </div>
@@ -171,19 +177,48 @@ function bindForm(block, d) {
   });
 }
 
-async function bindFollow(btn, d) {
+/** 54 · Primera línea del mensaje al activar el aviso: cómo está el caudal ahora mismo. */
+export function flowNowText(n) {
+  if (!n) return '';
+  const v = `${n.on === 'q' ? 'caudal' : 'nivel'} ${Number(n.value).toLocaleString('es-ES', { maximumFractionDigits: n.value < 10 ? 2 : 1 })} ${n.unit}`;
+  const ref = n.range ? ` (${n.range}, según ${n.src})` : '';
+  if (n.stale) return `La última lectura de la estación es de hace más de 3 horas (${v}${ref}).\n\n`;
+  if (n.inRange) return `🌊 Ahora mismo ya está en su punto: ${v}${ref}. Como ya está dentro, el primer aviso llegará la próxima vez que salga del rango y vuelva a entrar.\n\n`;
+  const lv = { vlow: 'por debajo del mínimo', low: 'bajo', high: 'alto', vhigh: 'por encima del máximo' }[n.level] || 'fuera del rango';
+  return `Ahora mismo está ${lv}: ${v}${ref}.\n\n`;
+}
+
+const pushBlocked = (support) => {
+  if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return true; }
+  if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return true; }
+  return false;
+};
+const pushError = (e) => alert(e.message === 'denied' ? 'El navegador ha bloqueado las notificaciones de esta web.' : e.message === 'dismissed' ? 'Hace falta dar permiso para las notificaciones.' : 'No se ha podido cambiar ahora mismo. Inténtalo más tarde.');
+
+/** «🔔 Seguir» y, si el tramo tiene caudal en tiempo real, «🌊 Aviso de caudal» (54), que se suma a seguir. */
+async function bindFollow(btn, d, fbtn) {
   const support = pushSupport();
   const paint = (on) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); btn.querySelector('span').textContent = on ? 'Siguiendo' : 'Seguir'; };
-  pushState().then((st) => paint((st.follows || []).includes(d.id))).catch(() => {});
+  const paintFlow = (on) => { if (!fbtn) return; fbtn.classList.toggle('is-on', on); fbtn.setAttribute('aria-pressed', String(on)); fbtn.querySelector('span').textContent = on ? 'Aviso de caudal activo' : 'Aviso de caudal'; };
+  pushState().then((st) => { paint((st.follows || []).includes(d.id)); paintFlow((st.flowFollows || []).includes(d.id)); }).catch(() => {});
   btn.addEventListener('click', async () => {
-    if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return; }
-    if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return; }
+    if (pushBlocked(support)) return;
     const on = !btn.classList.contains('is-on');
     btn.disabled = true;
-    try { await setFollow(d.id, on); paint(on); } catch (e) {
-      alert(e.message === 'denied' ? 'El navegador ha bloqueado las notificaciones de esta web.' : e.message === 'dismissed' ? 'Hace falta dar permiso para las notificaciones.' : 'No se ha podido cambiar ahora mismo. Inténtalo más tarde.');
-    }
+    // Dejar de seguir quita también el aviso por caudal.
+    try { await setFollow(d.id, on); paint(on); if (!on) paintFlow(false); } catch (e) { pushError(e); }
     btn.disabled = false;
+  });
+  fbtn?.addEventListener('click', async () => {
+    if (pushBlocked(support)) return;
+    const on = !fbtn.classList.contains('is-on');
+    fbtn.disabled = true;
+    // Activar el aviso por caudal sigue el tramo; quitarlo deja el tramo seguido.
+    try {
+      const res = await setFollow(d.id, true, on); paintFlow(on); paint(true);
+      if (on) alert(`${flowNowText(res?.now)}Te avisaremos cuando el caudal de este tramo entre en su punto (lo miramos cada hora). Seguirás recibiendo también los avisos de cambios de la ficha.\n\nEl aviso es orientativo: comprueba siempre el caudal, la previsión y el estado del río antes de salir.`);
+    } catch (e) { pushError(e); }
+    fbtn.disabled = false;
   });
 }
 
@@ -215,7 +250,7 @@ export function bindCommunity(root, d) {
       fav.classList.toggle('is-on', on); fav.setAttribute('aria-pressed', String(on));
       fav.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'En favoritos' : 'Favorito'}</span>`;
     });
-    const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d);
+    const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }

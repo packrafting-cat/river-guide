@@ -22,7 +22,9 @@
   "transport": "Packraft MultiDay",
   "extra": null,
   "author": {
-    "name": null
+    "name": "Carlos Izquierdo",
+    "id": "carlos-izquierdo",
+    "avatar": null
   },
   "grade": "III-IV",
   "gmin": 3,
@@ -218,12 +220,17 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/TARA",
     "photos": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
     "photos2": "https://photos.app.goo.gl/n22UP8NMQDPum4m18",
+    "bhWhiteWater": "https://white-water.ba/rivers/tara",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178565740.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178565740.kml",
     "riverApp": "https://www.riverapp.net/en/river/647f4faf0c31075056bc77e3"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "carlos-izquierdo",
+    "curro",
+    "nicolas",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "putin",

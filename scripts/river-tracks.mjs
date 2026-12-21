@@ -192,14 +192,17 @@ async function overpass(bbox) {
   throw err;
 }
 
-const ownGpx = (s) => !!(s.gpxId || s.wlGpx);
-const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocGpxKey || s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
+const ownGpx = (s) => !!(s.publicGpx || s.gpxId || s.wlGpx);
+const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.publicGpx ? ['public-gpx', s.publicGpx, s.gpxId] : s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocGpxKey || s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
 
 /** Descarga un GPX público de Google Drive y devuelve sus puntos [lat, lon, ele]. */
 async function driveGpx(id) {
   const r = await fetch(`https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download`, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`GPX: Drive respondió ${r.status}`);
-  const t = await r.text();
+  return parseGpx(await r.text());
+}
+
+function parseGpx(t) {
   if (!/<gpx[\s>]/.test(t)) throw new Error('GPX: el enlace no devuelve un GPX (¿no es público?)');
   const pts = [];
   for (const m of t.matchAll(/<(?:trkpt|rtept)\s+([^>]*?)\/?>([\s\S]*?)(?:<\/(?:trkpt|rtept)>|(?=<(?:trkpt|rtept)\s)|$)/g)) {
@@ -273,13 +276,13 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     const k = keyOf(s);
     if (ownGpx(s)) {
       try {
-        const pts = s.gpxId ? await driveGpx(s.gpxId) : await storedGpx(gpxBase, s.wikilocGpxKey || s.wikilocId);
+        const pts = s.publicGpx && /^[a-z0-9-]+$/.test(s.id) ? parseGpx(await readFile(path.join(path.dirname(outDir), 'gpx', `${s.id}.gpx`), 'utf8')) : s.gpxId ? await driveGpx(s.gpxId) : await storedGpx(gpxBase, s.wikilocGpxKey || s.wikilocId);
         let km = 0;
         for (let i = 1; i < pts.length; i++) km += dist(pts[i - 1], pts[i]);
         const coords = simplifyWithEle(pts);
         const hasEle = coords.some((p) => p[2] != null);
         await writeFile(path.join(outDir, `${s.id}.json`), JSON.stringify({ id: s.id, km: +km.toFixed(2), matched: true, source: 'GPX', coords: coords.map((p) => [p[0], p[1]]), ...(hasEle ? { ele: coords.map((p) => p[2]) } : {}) }) + '\n');
-        cache[s.id] = { key: k, status: 'ok', km: +km.toFixed(2), matched: true, source: s.gpxId ? 'gpx' : 'wikiloc', at: new Date().toISOString() };
+        cache[s.id] = { key: k, status: 'ok', km: +km.toFixed(2), matched: true, source: (s.publicGpx || s.gpxId) ? 'gpx' : 'wikiloc', at: new Date().toISOString() };
         ok++;
         log(`  ${s.id}: GPX ${km.toFixed(1)} km${hasEle ? ' con altitud' : ''}`);
       } catch (e) {

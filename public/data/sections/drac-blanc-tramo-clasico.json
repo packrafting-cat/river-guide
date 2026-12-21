@@ -26,6 +26,14 @@
     },
     "stay": "Les Rives du Drac"
   },
+  "books": [
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -127,8 +135,14 @@
     "riverApp": "https://www.riverapp.net/en/river/624db8a4cff47e000105ed97",
     "trailCode": "https://thetrailcode.com/rios/drac-blanc/del-puente-sobre-les-borels-a-la-d944"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "edu-porras",
+    "alex-carmona",
+    "sam",
+    "javi"
+  ],
   "countries": null,
   "track": {
     "km": 4.46,

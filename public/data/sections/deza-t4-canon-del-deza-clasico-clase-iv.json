@@ -29,6 +29,14 @@
     "park": "Capilla de San Paio de Merza",
     "do": "Miradoiro da Fervenza do Toxa"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -170,8 +178,14 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34579ec6-4242-11e8-aa0e-43283614bd9b",
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "rapid",

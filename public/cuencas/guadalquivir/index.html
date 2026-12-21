@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Demarcación hidrográfica del Guadalquivir: rutas de packraft y kayak · The River Guide">
   <meta name="twitter:description" content="3 tramos en 2 ríos de la cuenca del Guadalquivir (España) documentados por Packrafting.cat, con enlace a los datos en tiempo real del SAIH Guadalquivir.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczNBc230VhNkL6leYQJJuPDkMXR23X8aOAPjJzIJgnWMvkosG-GGnHm7j84dHgKs1lkg6fJMiE6Ok2Tafsw1oYg37uQG4wUt3WXtxtAGqOYZvVFgqn0nPsrtU48UdDCBSXgRCbJPqDe4y6ZqK2IeLPT-KA=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -59,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczNBc230VhNkL6leYQJJuPDkMXR23X8aOAPjJzIJgnWMvkosG-GGnHm7j84dHgKs1lkg6fJMiE6Ok2Tafsw1oYg37uQG4wUt3WXtxtAGqOYZvVFgqn0nPsrtU48UdDCBSXgRCbJPqDe4y6ZqK2IeLPT-KA=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Demarcación hidrográfica del Guadalquivir</h1>
@@ -68,11 +70,18 @@
       <p class="basin-org">Confederación Hidrográfica del Guadalquivir · código ES050</p>
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2378c8"></i>III</span><span><i style="background:#8a97a0"></i>Sin grado</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Guadalquivir">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-guadalquivir">Guadalquivir</a> <small>2</small></li><li><a href="#r-guadiato">Guadiato</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-guadalquivir"><h2><a href="/rios/guadalquivir/">Guadalquivir</a></h2><ol class="sections tr-river-list"><li><a href="/rios/guadalquivir/clasico-despues-embalse-del-tranco/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNBc230VhNkL6leYQJJuPDkMXR23X8aOAPjJzIJgnWMvkosG-GGnHm7j84dHgKs1lkg6fJMiE6Ok2Tafsw1oYg37uQG4wUt3WXtxtAGqOYZvVFgqn0nPsrtU48UdDCBSXgRCbJPqDe4y6ZqK2IeLPT-KA=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>Clásico después embalse del Tranco</b><small>Andalucía, España · 10,8 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/guadalquivir/clasico-despues-embalse-del-tranco-variante/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMwydD9CBhyjFrQ7LzgEAYQuL-ORRN4ilr1K6-RLQE55jJgXv7jJHxrNmOHAGHbmP2eqDwBvDIdOtXypnL74EE0Uy25gLTtq7mMpc8zPMse9H8-fKbo6TJw3ohKknUKw_gFkgfkLxS5QfyaSPym7iSclg=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>Clásico después embalse del Tranco. Variante</b><small>Andalucía, España · 10,8 km</small></span><span class="bm pub">blog</span></a></li></ol></section>
       <section class="basin-river" id="r-guadiato"><h2><a href="/rios/guadiato/">Guadiato</a></h2><p class="basin-chain">Guadalquivir › Guadiato</p><ol class="sections tr-river-list"><li><a href="/rios/guadiato/guadiato/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#8a97a0">–</i><span><b></b><small>Córdoba, España</small></span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"guadalquivir-clasico-despues-embalse-del-tranco","n":"Guadalquivir · Clásico después embalse del Tranco","p":"/rios/guadalquivir/clasico-despues-embalse-del-tranco/","g":"III","c":"#2378c8","s":[38.17896,-2.835555],"e":[38.175555,-2.927373],"t":true,"k":10.8},{"id":"guadalquivir-clasico-despues-embalse-del-tranco-variante","n":"Guadalquivir · Clásico después embalse del Tranco. Variante","p":"/rios/guadalquivir/clasico-despues-embalse-del-tranco-variante/","g":"III","c":"#2378c8","s":[38.178938,-2.831117],"e":[38.179622,-2.910665],"t":true,"k":10.8},{"id":"guadiato","n":"Guadiato · ","p":"/rios/guadiato/guadiato/","g":null,"c":"#8a97a0","s":[37.970362,-4.868213],"e":[37.951213,-4.96396],"t":true,"k":null}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -85,10 +94,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -102,7 +113,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

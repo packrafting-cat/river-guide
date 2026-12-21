@@ -28,6 +28,14 @@
     "stay": "Llangollen Hostel",
     "park": "Wern Isaf Farm"
   },
+  "books": [
+    {
+      "id": "welsh-rivers",
+      "title": "The Welsh Rivers",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

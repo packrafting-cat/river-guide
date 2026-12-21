@@ -28,6 +28,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
@@ -137,8 +143,9 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/les-vignes-al-puente-de-le-rozier"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "cesar-pasadas"
+  ],
   "points": [
     {
       "type": "rapid",

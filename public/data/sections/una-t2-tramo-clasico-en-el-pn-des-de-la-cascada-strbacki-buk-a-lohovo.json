@@ -43,7 +43,7 @@
   "rating": 5,
   "ratingWW": 5,
   "ratingScenery": 5,
-  "highlights": "La última cascada puede rebufar en su recepción. Valorar el riesgo antes de bajarla y montar siempre un punto de seguridad.",
+  "highlights": "La última cascada puede rebufar en su recepción. Valorar el riesgo antes de bajarla y montar siempre un punto de seguridad. Tramitar autorización del PN Una; The Trail Code indica agencia autorizada y guía acreditado incluso con kayak propio. Confirmar las condiciones vigentes con el parque antes del descenso.",
   "description": "Río Una. La joya del Kayak de aguas bravas en los Balcanes. Packraft en Bosnia Herzegovina Packrafting en el parque nacional del río Una. De Štrbaćki buk a Lohovo",
   "year": 2025,
   "date": "2025-08-02",
@@ -219,12 +219,14 @@
     "video": "https://youtube.com/shorts/OFLhDj2Tdhc?si=rR8olq7i5XjWZ8XO",
     "photos": "https://photos.app.goo.gl/8aXcWiEDeSYRSoc6A",
     "photos2": "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5",
+    "trailCode": "https://thetrailcode.com/ca/rius/una/del-pie-de-strbacki-buk-a-lohovo",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/228899727.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/228899727.kml",
-    "trailCode": "https://thetrailcode.com/rios/una/del-pie-de-strbacki-buk-a-lohovo"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/228899727.kml"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "borja-ramos",
+    "grigori"
+  ],
   "points": [
     {
       "type": "weir",

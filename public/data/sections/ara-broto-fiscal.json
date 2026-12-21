@@ -24,6 +24,14 @@
     "stay": "Camping Oto",
     "do": "Cascada del Sorrosal y via Ferrata"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "spotify": {
     "id": "5r43qanLhUCdBj8HN3fa6B",
     "title": "One Republic - Shunshine"

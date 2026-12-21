@@ -29,6 +29,14 @@
     "park": "Camping Liza",
     "do": "Venecia"
   },
+  "books": [
+    {
+      "id": "soca-source-to-sea",
+      "title": "Soča from Source to Sea – Paddling Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -147,8 +155,13 @@
     "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/73730d92-ed70-11ec-bc7f-b32e2d1b2048",
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
-  "companions": [],
-  "companionsOthers": 5,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "javi",
+    "luis-pachamana"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "putin",

@@ -26,6 +26,14 @@
       "url": "http://clubkayakmitjana.es/"
     }
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -123,8 +131,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "juan-mut"
+  ],
   "points": [
     {
       "type": "portage",

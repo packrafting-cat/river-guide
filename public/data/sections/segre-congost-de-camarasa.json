@@ -18,6 +18,14 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -89,8 +97,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8",
     "trailCode": "https://thetrailcode.com/rios/segre/del-puente-de-servicio-bajo-la-presa-de-alos-al-pont-del"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "vanessa-boldu"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

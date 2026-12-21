@@ -29,6 +29,14 @@
     "park": "Camping Liza",
     "do": "Excursión a Slap Boka"
   },
+  "books": [
+    {
+      "id": "soca-source-to-sea",
+      "title": "Soča from Source to Sea – Paddling Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -140,8 +148,13 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
     "trailCode": "https://thetrailcode.com/rios/soca/sotocje-vodenca-al-puente-de-cezsoca"
   },
-  "companions": [],
-  "companionsOthers": 5,
+  "companions": [
+    "carlos-izquierdo",
+    "nuria",
+    "el-holandes-errante",
+    "curro",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "camp",

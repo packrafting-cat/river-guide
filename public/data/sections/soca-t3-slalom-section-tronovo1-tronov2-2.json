@@ -29,6 +29,14 @@
     "park": "Camping Liza",
     "do": "BTT, Ascenso al Triglav"
   },
+  "books": [
+    {
+      "id": "soca-source-to-sea",
+      "title": "Soča from Source to Sea – Paddling Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -179,8 +187,11 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
     "trailCode": "https://thetrailcode.com/rios/soca/trnovo-1-a-trnovo-2-por-el-campo-de-eslalon"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "angel-benedito",
+    "vanessa-boldu"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

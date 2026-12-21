@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Cuenca del Vjosa (Aoos): rutas de packraft y kayak · The River Guide">
   <meta name="twitter:description" content="12 tramos en 4 ríos de la cuenca del Vjosa (Aoos) (Grecia, Albania) documentados por Packrafting.cat.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -59,7 +61,7 @@
   </header>
 
   
-  <main class="tramo">
+  <main class="tramo rio basin">
     <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15=w1400-h900-c')"><div class="wrap">
       <p class="eyebrow"><a href="/cuencas/">Cuencas hidrográficas</a></p>
       <h1>Cuenca del Vjosa (Aoos)</h1>
@@ -68,6 +70,11 @@
       
     </div></section>
     <div class="wrap idx">
+      <section id="mapa" class="tr-block"><h2>Mapa de la cuenca</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa de la cuenca"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i style="background:#8a97a0"></i>Sin grado</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?cuenca=Vjosa+%28Aoos%29">abre el mapa completo</a> filtrado por esta cuenca.</p>
+      </section>
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul><li><a href="#r-vjosa">Vjosa</a> <small>7</small></li><li><a href="#r-aoos">Aoos</a> <small>2</small></li><li><a href="#r-voidomatis">Voidomatis</a> <small>2</small></li><li><a href="#r-langarica">Langarica</a> <small>1</small></li></ul></nav>
       <section class="basin-river" id="r-vjosa"><h2><a href="/rios/vjosa/">Vjosa</a></h2><ol class="sections tr-river-list"><li><a href="/rios/vjosa/blue-eye-section-kelcire/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMWg5PcgsTQI50WkCV_jK9Vp0ZteQK5Eid5Cmblu5bx2sguSY0zsl2FjWZP1K3z_x5lKKmLYvW-5pnUzKsG3LJ0HNQMTg-diITqg7k1eTMBEDwskl8f=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>Blue Eye Section Këlcïre</b><small>Vjosa, Albania · 33 km</small></span><span class="bm pub">blog</span></a></li><li><a href="/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">II-III</i><span><b>T1 Frontera Albana hasta campamento antes de Permet</b><small>Sud de Albania, Albania · 38,5 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/vjosa/t2-de-permet-al-campamento-despues-del-canon-de-kelcyre/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">II</i><span><b>T2 De Permet al campamento después del cañón de Kelcyre</b><small>Sud de Albania, Albania · 26,3 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPo_-rvkZUQdIxA7xnAoAK7eAdZGrAcwumOQHmub5iZeGl255yQapb5tS863eyXzwSPx9JHBJ19S61wvyWYox8VXKob5Gomuq9xo_3ScSMvRkbOd3iI=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">II</i><span><b>T3 Del campamento después del cañón de Kelcyre al campamento en Kalivac</b><small>Sud de Albania, Albania · 43 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMrnq3886jK0z0VTXaihcQ_11bTmbZYpe52CLsZ0B2zn0TXdFu20RleiadWc5Hbonf-PXVjaPuikGvMhvtorwHE1w8ueEht_AeSCaa-nkxJdCJ_tX4i=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I-II</i><span><b>T4 Del campamento de Kalivac al campamento de Mesarak</b><small>Sud de Albania, Albania · 39,7 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczN1D4_YRN7Fp1tyN7RbJMYQZA5K4VGNv54WknD2ZiUy_-k0uFfL_xCwl2_O3wJjsQfa4io484nRnvyNMdpvt6hZ37yb89zDiW7y5P4f82ENKizo-UwV=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I</i><span><b>T5 Campamento de Maserak a campamento cerca del Delta en Dellinje</b><small>Sud de Albania, Albania · 35 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/vjosa/t6-delta-de-vjosa/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNtAd8CNDiq2bGXSdN5jap-jcx8P6SKaYccB-pI1492fwpjDqNMbrO1P7sJd2ZnfEicGtvxFNXPatKGrlPNLK1pkJUx7y2dYqog841d87cBLfT2lmAo=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2f9e5b">I</i><span><b>T6 Delta de Vjosa</b><small>Sud de Albania, Albania · 17,7 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
       <section class="basin-river" id="r-aoos"><h2><a href="/rios/aoos/">Aoos</a></h2><ol class="sections tr-river-list"><li><a href="/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">IV</i><span><b>Middle Aoos de Palioseli a Konitsa</b><small>Epirus, Grecia · 16,6 km</small></span><span class="bm draft">en construcción</span></a></li><li><a href="/rios/aoos/upper-aoos-de-vovousa-a-palioseli/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMa_hFv7NXgDH4trzEGbNU7NxphjojaA4vHisYkWeU5ivOQoG5A69fBPnrjgk-kr2Z2eX3kCis5jV071JRK8ZCDte5d8vOwc2_nViKsrMlGW2ZTDiOxLDG5FJ2uXtnc2LYOy6RH0bkGPVmeoRQm_aSSFQ=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#e0671f">III-IV</i><span><b>Upper Aoos. De Vovousa a Palioseli</b><small>Epirus, Grecia · 26,9 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
@@ -75,6 +82,8 @@
       <section class="basin-river" id="r-langarica"><h2><a href="/rios/langarica/">Langarica</a></h2><p class="basin-chain">Vjosa › Langarica</p><ol class="sections tr-river-list"><li><a href="/rios/langarica/langarica-canyon/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczPTzMW8PLhC07at7_75o5OI5v81Q290S7UhcJEyn98QEweZ1zRMynAgjDN41IxH8Q5U-H9JwayCCxw6atdhp9voVHTbNX8GwmATCH5X_KW1GA_Zv6ZR=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:#2378c8">III</i><span><b>Langarica Canyon</b><small>Vjosa, Albania · 5 km</small></span><span class="bm draft">en construcción</span></a></li></ol></section>
     </div>
   </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"voidomatis-vikos-gorge","n":"Voidomatis · Vikos Gorge","p":"/rios/voidomatis/vikos-gorge/","g":"III-IV","c":"#e0671f","s":[39.918341,20.747911],"e":[39.969208,20.661576],"t":true,"k":12},{"id":"vjosa-blue-eye-section-kelcire","n":"Vjosa · Blue Eye Section Këlcïre","p":"/rios/vjosa/blue-eye-section-kelcire/","g":"II-III","c":"#2378c8","s":[40.2918,20.232731],"e":[40.29348,20.07942],"t":true,"k":33},{"id":"langarica-langarica-canyon","n":"Langarica · Langarica Canyon","p":"/rios/langarica/langarica-canyon/","g":"III","c":"#2378c8","s":[40.26063,20.468142],"e":[40.24599,20.438317],"t":true,"k":5},{"id":"voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera","n":"Voidomatis · Vikos Gorge. Hikerafting en seco. Solo navegable a partir de la tercera spring","p":"/rios/voidomatis/vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera/","g":null,"c":"#8a97a0","s":[39.952127,20.707559],"e":[39.945696,20.715401],"t":true,"k":6.3},{"id":"aoos-upper-aoos-de-vovousa-a-palioseli","n":"Aoos · Upper Aoos. De Vovousa a Palioseli","p":"/rios/aoos/upper-aoos-de-vovousa-a-palioseli/","g":"III-IV","c":"#e0671f","s":[39.937136,21.049058],"e":[40.023431,20.88892],"t":true,"k":26.85},{"id":"aoos-middle-aoos-de-palioseli-a-konitsa","n":"Aoos · Middle Aoos de Palioseli a Konitsa","p":"/rios/aoos/middle-aoos-de-palioseli-a-konitsa/","g":"IV","c":"#e0671f","s":[40.023431,20.88892],"e":[40.036626,20.745164],"t":true,"k":16.6},{"id":"vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet","n":"Vjosa · T1 Frontera Albana hasta campamento antes de Permet","p":"/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/","g":"II-III","c":"#2378c8","s":[40.095904,20.559624],"e":[40.190432,20.445301],"t":true,"k":38.52},{"id":"vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre","n":"Vjosa · T2 De Permet al campamento después del cañón de Kelcyre","p":"/rios/vjosa/t2-de-permet-al-campamento-despues-del-canon-de-kelcyre/","g":"II","c":"#2f9e5b","s":[40.233737,20.356434],"e":[40.298391,20.132168],"t":true,"k":26.25},{"id":"vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac","n":"Vjosa · T3 Del campamento después del cañón de Kelcyre al campamento en Kalivac","p":"/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/","g":"II","c":"#2f9e5b","s":[40.298391,20.132168],"e":[40.403948,19.796928],"t":true,"k":43},{"id":"vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak","n":"Vjosa · T4 Del campamento de Kalivac al campamento de Mesarak","p":"/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/","g":"I-II","c":"#2f9e5b","s":[40.403948,19.796928],"e":[40.559335,19.577146],"t":true,"k":39.7},{"id":"vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje","n":"Vjosa · T5 Campamento de Maserak a campamento cerca del Delta en Dellinje","p":"/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/","g":"I","c":"#2f9e5b","s":[40.559335,19.577146],"e":[40.656764,19.378419],"t":true,"k":35},{"id":"vjosa-t6-delta-de-vjosa","n":"Vjosa · T6 Delta de Vjosa","p":"/rios/vjosa/t6-delta-de-vjosa/","g":"I","c":"#2f9e5b","s":[40.656764,19.378419],"e":[40.566103,19.377012],"t":true,"k":17.7}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div>
@@ -87,10 +96,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -104,7 +115,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  
+  <script type="module" src="/js/rio.js?v=2"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

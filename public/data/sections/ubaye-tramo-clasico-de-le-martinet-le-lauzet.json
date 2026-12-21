@@ -25,6 +25,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
@@ -224,8 +230,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1",
     "trailCode": "https://thetrailcode.com/rios/ubaye/le-martinet-al-desembarque-de-le-moulin-en-le-lauzet"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

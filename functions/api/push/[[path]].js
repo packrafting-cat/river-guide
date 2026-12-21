@@ -7,11 +7,16 @@
  *   POST /api/push/unsubscribe  → borra una suscripción { endpoint }
  *   GET  /api/push/latest       → aviso a mostrar (?endpoint=… primero los dirigidos a ese dispositivo)
  *   POST /api/push/state        → { endpoint } → { subscribed, general, admin, follows[] }
- *   POST /api/push/follow       → { endpoint, sid, on } seguir / dejar de seguir un tramo
+ *   POST /api/push/follow       → { endpoint, sid, on, flow? } seguir / dejar de seguir un tramo;
+ *                                  flow = true/false activa o quita el aviso por caudal (54) de ese tramo
+ *   POST /api/push/flow-alerts  → (GitHub Actions, OIDC) mira el caudal de los tramos con aviso por caudal y
+ *                                  prepara el mensaje de los que acaban de entrar «en su punto».
+ *                                  Devuelve { alerts: [{ sid, messageId, title }] }; ?dry=1 no guarda nada.
  *   POST /api/push/admin        → { endpoint } marca el dispositivo del administrador (ADMIN_TOKEN)
  *   POST /api/push/notify       → envía un aviso. Solo GitHub Actions del repo, con token OIDC.
  *                                  Cuerpo: { message: {title, body, url}, topic? } o { messageId, cursor, topic? }.
- *                                  Con topic (id de tramo) solo llega a quien sigue ese tramo.
+ *                                  Con topic (id de tramo) solo llega a quien sigue ese tramo;
+ *                                  con topic y flow: true, solo a quien tiene además el aviso por caudal.
  *                                  Envía por lotes (límite de subpeticiones) y devuelve { next }.
  *
  * Los avisos van sin contenido cifrado: el push solo «despierta» al service worker, que pide
@@ -21,6 +26,7 @@
  */
 
 import { enc, fromB64u, schema, vapid, saveMessage, pushTo, isAdmin } from '../../_lib/push.js';
+import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'river-guide-notify';
@@ -82,12 +88,12 @@ async function unsubscribe(request, db) {
 async function state(request, db) {
   const { endpoint } = await request.json();
   const sub = endpoint ? await db.prepare('SELECT general, admin FROM subs WHERE endpoint = ?').bind(endpoint).first() : null;
-  const { results } = endpoint ? await db.prepare('SELECT sid FROM follows WHERE endpoint = ?').bind(endpoint).all() : { results: [] };
-  return json({ subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid) });
+  const { results } = endpoint ? await db.prepare('SELECT sid, flow FROM follows WHERE endpoint = ?').bind(endpoint).all() : { results: [] };
+  return json({ subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
 }
 
-async function follow(request, db) {
-  const { endpoint, sid, on } = await request.json();
+async function follow(request, env, db) {
+  const { endpoint, sid, on, flow } = await request.json();
   if (!endpoint || !/^[a-z0-9-]{1,140}$/.test(String(sid || ''))) return json({ error: 'datos no válidos' }, 400);
   const sub = await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first();
   if (!sub) return json({ error: 'primero hay que activar los avisos en este dispositivo' }, 400);
@@ -95,10 +101,15 @@ async function follow(request, db) {
     const n = (await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE endpoint = ?').bind(endpoint).first()).n;
     if (n >= 200) return json({ error: 'demasiados tramos seguidos' }, 400);
     await db.prepare('INSERT OR IGNORE INTO follows (endpoint, sid, created) VALUES (?, ?, ?)').bind(endpoint, sid, new Date().toISOString()).run();
+    // Sin «flow» en la petición, el aviso por caudal se queda como estaba.
+    if (typeof flow === 'boolean') await db.prepare('UPDATE follows SET flow = ? WHERE endpoint = ? AND sid = ?').bind(flow ? 1 : 0, endpoint, sid).run();
   } else {
     await db.prepare('DELETE FROM follows WHERE endpoint = ? AND sid = ?').bind(endpoint, sid).run();
   }
-  return json({ ok: true, following: !!on });
+  // Al activar el aviso por caudal, cómo está el tramo ahora mismo (para decirlo en la ficha).
+  let now = null;
+  if (on && flow === true) now = await flowNow(db, env, request, sid).catch(() => null);
+  return json({ ok: true, following: !!on, flow: !!on && flow === true, ...(now ? { now } : {}) });
 }
 
 /** Marca este dispositivo como el del administrador (recibe avisos de correcciones y comentarios). */
@@ -139,13 +150,14 @@ async function notify(request, env, db) {
     if (!topic) await db.prepare("INSERT INTO config (k, v) VALUES ('general', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(String(messageId)).run();
   }
   const cursor = body.cursor || '';
+  const onlyFlow = topic && body.flow === true ? ' AND flow = 1' : '';
   const { results } = topic
-    ? await db.prepare('SELECT endpoint FROM follows WHERE sid = ? AND endpoint > ? ORDER BY endpoint LIMIT ?').bind(topic, cursor, BATCH).all()
+    ? await db.prepare(`SELECT endpoint FROM follows WHERE sid = ?${onlyFlow} AND endpoint > ? ORDER BY endpoint LIMIT ?`).bind(topic, cursor, BATCH).all()
     : await db.prepare('SELECT endpoint FROM subs WHERE general = 1 AND endpoint > ? ORDER BY endpoint LIMIT ?').bind(cursor, BATCH).all();
   const r = await pushTo(db, results.map((x) => x.endpoint), messageId, { targeted: !!topic });
   const next = results.length === BATCH ? results[results.length - 1].endpoint : null;
   const total = topic
-    ? (await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE sid = ?').bind(topic).first()).n
+    ? (await db.prepare(`SELECT COUNT(*) AS n FROM follows WHERE sid = ?${onlyFlow}`).bind(topic).first()).n
     : (await db.prepare('SELECT COUNT(*) AS n FROM subs WHERE general = 1').first()).n;
   return json({ messageId, ...r, next, total });
 }
@@ -163,9 +175,14 @@ export async function onRequest(context) {
     if (m === 'POST' && route === 'subscribe') return subscribe(request, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
     if (m === 'POST' && route === 'state') return state(request, db);
-    if (m === 'POST' && route === 'follow') return follow(request, db);
+    if (m === 'POST' && route === 'follow') return follow(request, env, db);
     if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);
     if (m === 'POST' && route === 'notify') return notify(request, env, db);
+    if (m === 'POST' && route === 'flow-alerts') {
+      const err = await verifyGitHub(request, env);
+      if (err) return json({ error: `no autorizado: ${err}` }, 401);
+      return json(await flowAlerts(db, env, request));
+    }
     if (m === 'GET' && route === 'status') return json({ ok: true, subscribers: (await db.prepare('SELECT COUNT(*) AS n FROM subs').first()).n });
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {

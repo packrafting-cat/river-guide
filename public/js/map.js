@@ -4,13 +4,14 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=12';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=13';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=5';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
+import { placePath } from './places.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -121,7 +122,48 @@ function saveLayers() {
   try { localStorage.setItem('rg-capa', [...layersOn].join(',')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
+// Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
+// de Mayan Whitewater. Datos de las pestañas «Sierra Ríos» y «Estaciones MWW»; se cargan al activarlas.
+const guidesLayer = L.layerGroup();
+const stationsLayer = L.layerGroup();
+const extLoaded = { guias: false, estaciones: false };
+const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
+async function loadExternal(key) {
+  if (extLoaded[key]) return;
+  extLoaded[key] = true;
+  if (key === 'guias') {
+    const d = await fetch('/data/guias-externas.json').then((r) => r.json()).catch(() => null);
+    if (!d) return;
+    for (const s of d.sections) {
+      if (!s.start) continue;
+      const m = L.circleMarker(s.start, { radius: 6, color: '#b45309', weight: 2, fillColor: '#fbbf24', fillOpacity: 0.85, dashArray: '3 2' });
+      const facts = [s.km && `${s.km} km`, s.grade && `clase ${s.grade}`, s.gradient && `${s.gradient} m/km`, s.days && `${s.days} días`, s.portages && `porteos: ${s.portages}`].filter(Boolean).join(' · ');
+      m.bindPopup(`<b>${esc(s.section)}</b>${s.basin ? ` <small>(cuenca ${esc(s.basin)})</small>` : ''}<br>${esc(s.from || '?')} → ${esc(s.to || '?')}<br>${esc(facts)}`
+        + `${s.shuttle ? `<br><small>Shuttle: ${esc(s.shuttle)}</small>` : ''}`
+        + `<br><small>Ubicación aproximada (sin verificar). Fuente: ${extLink(d.source.url, d.source.name)}</small>`);
+      if (s.end) m.on('popupopen', () => { if (!m._line) m._line = L.polyline([s.start, s.end], { color: '#b45309', weight: 2, dashArray: '4 6' }); guidesLayer.addLayer(m._line); })
+        .on('popupclose', () => m._line && guidesLayer.removeLayer(m._line));
+      guidesLayer.addLayer(m);
+    }
+  } else {
+    const d = await fetch('/data/estaciones-externas.json').then((r) => r.json()).catch(() => null);
+    if (!d) return;
+    for (const s of d.stations) {
+      const flow = /caudal|nivel/i.test(s.kind || '');
+      const m = L.circleMarker([s.lat, s.lon], { radius: 5, color: '#fff', weight: 1.5, fillColor: flow ? '#0e7490' : '#7c3aed', fillOpacity: 0.9 });
+      m.bindPopup(`<b>${esc(s.name)}</b>${s.river ? `<br>${esc(s.river)}` : ''}<br><small>${esc(s.kind || '')}${s.country ? ` · ${esc(s.country)}` : ''}</small>`
+        + `<br>${extLink(s.url, `Ver en ${s.agency || 'la fuente'}`)}<br><small>Recopilada por ${extLink(d.source.url, d.source.name)}</small>`);
+      stationsLayer.addLayer(m);
+    }
+  }
+}
 map.on('overlayadd overlayremove', async (e) => {
+  const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
+  if (ext) {
+    if (e.type === 'overlayadd') { layersOn.add(ext); await loadExternal(ext); } else layersOn.delete(ext);
+    saveLayers();
+    return;
+  }
   const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : null;
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
@@ -132,11 +174,14 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer }, { position: 'topright' }).addTo(map);
+  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
 
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
 let all = [];
+// Si la zona de un tramo es un río con página (p. ej. «Ara»), la miga lleva a la página del río.
+const slugify = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const areaRiver = (a) => { const k = slugify(a); return k && all.some((x) => slugify(x.r) === k) ? k : ''; };
 
 /** Pulsar un tramo: panel lateral o ficha completa, según los ajustes. */
 async function openTramo(id) {
@@ -335,6 +380,8 @@ const LINKS = [
   ['wwGuide', 'whitewater.guide'],
   ['riverApp', 'RiverApp · río'],
   ['trailCode', 'The Trail Code'],
+  ['whitewaterGuidebook', 'Whitewater Guidebook'],
+  ['bhWhiteWater', 'BH White Water'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
@@ -414,10 +461,12 @@ function detailHtml(d) {
     ${d.image ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="hero hero-empty"></div>'}
     <div class="detail-pad">
       <p class="crumbs">${[
-        d.country && `<a href="/?${new URLSearchParams({ pais: d.country })}" data-crumb="pais" title="Ver los tramos de ${esc(d.country)}">${esc(d.country)}</a>`,
-        d.country && d.region && `<a href="/?${new URLSearchParams({ pais: d.country, region: d.region })}" data-crumb="region" title="Ver los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
-        d.area && `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`,
-      ].filter(Boolean).join(' › ')}</p>
+        d.country && `<a href="${placePath(d.country)}" data-crumb="pais" title="Filtrar el mapa por ${esc(d.country)}">${esc(d.country)}</a>`,
+        d.country && d.region && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
+        d.area && (areaRiver(d.area)
+          ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
+          : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
+      ].filter(Boolean).join(' › ')}${d.country ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
@@ -440,7 +489,7 @@ function detailHtml(d) {
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
-      ${d.page || d.author ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && d.author ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}</p>` : ''}
+      ${d.page || d.author || d.reviewed ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && (d.author || d.reviewed) ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}${d.author && d.reviewed ? ' · ' : ''}${d.reviewed ? `<span>Revisado por</span> ${reviewedHtml(d.reviewed)}` : ''}</p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}
@@ -581,6 +630,8 @@ function initialView() {
     } else state.exp = '';
   }
   if (layersOn.has('puntos')) map.addLayer(cluster);
+  if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
+  if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) {
     map.addLayer(tracksLayer);
     fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => { tracksData = d; renderTracks(filtered()); });

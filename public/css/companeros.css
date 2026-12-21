@@ -1,0 +1,82 @@
+/* Directorio de compañeros: conserva la tira de avatares y añade una lista compacta. */
+.cp-tools { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 14px; margin:0 0 8px; }
+.cp-tools label { display:grid; gap:4px; font-size:13px; font-weight:600; color:var(--muted,#5b6b76); }
+.cp-tools input,.cp-tools select,.cp-cal-head select { font:inherit; color:var(--text,#1d2b33); background:var(--bg,#fff); border:1px solid var(--line,#cdd8dd); border-radius:7px; padding:7px 10px; min-height:36px; box-sizing:border-box; max-width:100%; }
+.cp-search { flex:1 1 190px; min-width:0; } .cp-search input { width:100%; }
+.cp-views { display:inline-flex; border:1px solid var(--line,#cdd8dd); border-radius:7px; overflow:hidden; min-height:36px; }
+.cp-views button,.cp-cal-head button { font:inherit; color:inherit; background:var(--bg,#fff); border:0; cursor:pointer; padding:7px 11px; }
+.cp-views button[aria-pressed=true] { color:#fff; background:#0d4f6c; font-weight:600; }
+#cp-count { color:var(--muted,#5b6b76); font-size:12px; align-self:center; }
+.cp-pick.cp-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:4px 12px; max-height:310px; overflow:auto; scroll-snap-type:none; }
+.cp-pick.cp-list a { display:flex; flex-direction:row; min-width:0; max-width:none; gap:8px; padding:5px 7px; border-bottom:1px solid var(--line,#e3ebef); text-align:left; font-size:14px; opacity:1; }
+.cp-list a small { margin-left:auto; color:var(--muted,#5b6b76); white-space:nowrap; font-size:11px; }
+.cp-list a[aria-current] { background:var(--bg,#eaf4f5); border-radius:6px; }
+.cp-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.cp-actions button { font:inherit; cursor:pointer; }
+.cp-cal-head { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
+.cp-cal-head button { border:1px solid var(--line,#cdd8dd); border-radius:6px; font-size:21px; line-height:1; min-width:36px; min-height:36px; }
+.cp-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; max-width:540px; }
+.cp-weekday { text-align:center; font-size:12px; color:var(--muted,#5b6b76); font-weight:600; }
+.cp-cal-day { min-height:37px; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:3px; font-size:13px; color:var(--muted,#5b6b76); border:1px solid var(--line,#e3ebef); }
+.cp-cal-day.has-rides { font:inherit; font-size:13px; font-weight:700; color:#064457; background:#d7eef1; border-color:#a1cbd2; cursor:pointer; }
+.cp-cal-day.has-rides[aria-pressed=true] { background:#0d4f6c; color:#fff; border-color:#0d4f6c; }
+.cp-cal-day small { font-size:10px; }
+.cp-cal-detail h3 { margin:12px 0 5px; }
+.cp-cal-detail ul { margin:5px 0; padding-left:20px; }
+.cp-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.cp-tools :focus-visible,.cp-pick a:focus-visible,.cp-cal-head :focus-visible,.cp-cal-day:focus-visible { outline:2px solid var(--accent,#19a7a0); outline-offset:2px; }
+.cp-select[hidden] { display:none !important; }
+@media (max-width:640px) { .cp-pick.cp-avatars { display:flex; } .cp-pick.cp-list { display:grid; grid-template-columns:1fr; max-height:340px; } .cp-tools { gap:8px; } .cp-sort { flex:1 1 145px; } .cp-views button { padding:7px 8px; } }
+
+/* Chronology: image, route identity, then secondary trip details. */
+.cp-tl .cp-ride { display:grid; grid-template-columns:104px minmax(0,1fr); gap:13px; align-items:start; padding:12px 0; }
+.cp-ride-photo { aspect-ratio:4/3; background:var(--line,#e3ebef); border-radius:8px; overflow:hidden; }
+.cp-ride-photo img,.cp-ride-photo a { display:block; width:100%; height:100%; object-fit:cover; }
+.cp-ride-photo>span { display:grid; place-items:center; height:100%; color:var(--muted,#5b6b76); font-size:38px; }
+.cp-ride-content { min-width:0; }
+.cp-ride-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--muted,#5b6b76); font-size:11.5px; line-height:1.4; margin-bottom:3px; }
+.cp-ride-meta time { min-width:0; font-size:12px; font-weight:600; }
+.cp-ride-river { font-size:12px; font-weight:600; text-decoration:none; }
+.cp-ride-title { font-size:16px; font-weight:650; line-height:1.3; margin:1px 0 4px; }
+.cp-ride-title a { color:inherit; }
+.cp-ride-mates,.cp-ride-blog { font-size:12px; line-height:1.5; color:var(--muted,#5b6b76); }
+.cp-ride-mates a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.cp-ride-blog { display:inline-block; margin-top:3px; }
+.cp-river-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.cp-river-tags a { font-size:13px; border:1px solid var(--line,#d6e0e5); border-radius:999px; padding:4px 11px; color:inherit; text-decoration:none; background:var(--bg,#f4f7f8); }
+.cp-river-tags a:hover { border-color:#0d6b92; color:#0d6b92; }
+.cp-gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+.cp-gallery-grid figure { margin:0; min-width:0; }
+.cp-gallery-grid a { display:block; aspect-ratio:4/3; border-radius:9px; overflow:hidden; background:var(--line,#e3ebef); }
+.cp-gallery-grid img { width:100%; height:100%; object-fit:cover; display:block; }
+.cp-gallery-grid figcaption { font-size:12px; margin-top:4px; color:var(--muted,#5b6b76); }
+.cp-gallery-grid figcaption small { display:block; font-size:11px; }
+@media(max-width:480px) { .cp-tl .cp-ride { grid-template-columns:79px minmax(0,1fr); gap:10px; } .cp-ride-title { font-size:15px; } .cp-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* A clear gap below the hero and a single, padded directory panel. */
+#cp { padding-top:clamp(24px, 4vw, 40px); }
+.cp-directory { margin:0 0 24px; padding:18px 20px 14px; border:1px solid var(--line,#d6e0e5); background:var(--card,#fff); border-radius:12px; }
+.cp-directory .cp-tools { margin:0 0 16px; row-gap:12px; }
+.cp-directory .cp-tools label { gap:6px; }
+.cp-directory .cp-pick { padding:9px 5px 16px; }
+.cp-directory .cp-select { margin:12px 0 3px; }
+.cp-head { padding-top:24px; }
+.cp-avatar-actions { display:flex; flex-direction:column; gap:11px; align-items:center; flex:0 0 auto; max-width:160px; }
+.cp-avatar-change,.cp-proposal-submit { background:#0d4f6c!important; color:#fff!important; border:1px solid #0d4f6c!important; font-size:12px!important; font-weight:650; text-align:center; }
+.cp-gallery-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:13px; }
+.cp-gallery-head .cp-actions { margin:0; }
+.cp-proposal { width:min(540px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; border:1px solid var(--line,#d6e0e5); border-radius:14px; color:var(--ink,#1d2b33); background:var(--card,#fff); padding:22px; box-shadow:0 16px 70px #0005; }
+.cp-proposal::backdrop { background:#0b223099; }
+.cp-proposal-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.cp-proposal-header h2 { font-size:23px;margin:0; }
+.cp-proposal-header button { border:0;background:transparent;color:inherit;font-size:25px;line-height:1;cursor:pointer; }
+.cp-proposal-person { font-weight:650;margin:5px 0 8px; }
+.cp-proposal label { display:grid; gap:4px; font-size:13px; font-weight:600; margin:11px 0; }
+.cp-proposal input:not([type=checkbox]),.cp-proposal select,.cp-proposal textarea { font:inherit; font-weight:400; width:100%; min-width:0; border:1px solid var(--line,#c9d6dc); border-radius:7px; padding:9px 10px; background:var(--bg,#fff);color:inherit; box-sizing:border-box; }
+.cp-proposal label.cp-confirm { display:flex; align-items:flex-start; gap:7px; font-weight:400; }
+.cp-proposal-notice { background:#e2f0f3;color:#144256;border-radius:8px;padding:12px;font-size:13px; }
+.cp-proposal .cp-honeypot { position:absolute; left:-10000px; width:1px; height:1px; }
+.cp-proposal [hidden] { display:none!important; }
+.cp-proposal-msg { font-size:13px; color:var(--muted,#5b6b76); }
+[data-theme=dark] .cp-directory,[data-theme=dark] .cp-proposal { background:#152e3b; }
+@media(max-width:640px) { #cp { padding-top:24px; } .cp-directory { padding:13px 12px 9px; margin-bottom:15px; } .cp-directory .cp-tools { gap:10px; margin-bottom:10px; } .cp-head { padding-top:16px; } .cp-avatar-actions { max-width:100%; flex-direction:row; } }

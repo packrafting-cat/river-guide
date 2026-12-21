@@ -33,7 +33,7 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -47,6 +47,7 @@ import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
 import { applyPoints } from './points.mjs';
+import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -368,10 +369,21 @@ function buildSection(get, id, sourceRow) {
   const publishFlag = clean(get('Publish')).toLowerCase();
   const blogState = blogLink && /^https:\/\/blog\.packrafting\.cat\//.test(blogLink) ? (publishFlag === 's' ? 'published' : 'draft') : null;
   const published = blogState === 'published';
+  // Crédito autorizado solo para esta ruta; no publica la ficha privada del socio.
+  const routeAuthor = publishFlag === 's' ? clean(get('Autor público de ruta')) : '';
+  const publicAsset = (header, ext) => {
+    const expected = `${SITE}/data/gpx/${id}.${ext}`;
+    return /^[a-z0-9-]+$/.test(id) && url(get(header)) === expected ? expected : null;
+  };
+  let externalGallery = [];
+  if (routeAuthor) try {
+    const list = JSON.parse(get('Galería Wikiloc') || '[]');
+    if (Array.isArray(list)) externalGallery = list.filter(p => p && /^https:\/\/(?:s\d+\.wklcdn\.com|www\.wikiloc\.com)\/image_/.test(p.src || '') && /^https:\/\/www\.wikiloc\.com\/[^\s]+\/photo-\d+$/.test(p.url || '')).slice(0, 100).map(p => ({ src: p.src, url: p.url, caption: clean(p.caption), credit: clean(p.credit) || routeAuthor }));
+  } catch {}
   const hasPost = !!blogState;
   // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
   const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature
-    : hasPost && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
+    : (hasPost || (routeAuthor && !sheetIsPlaceholder)) && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;
@@ -424,8 +436,10 @@ function buildSection(get, id, sourceRow) {
     // Packrafts usados en el tramo (35/70): desplegable múltiple con los nombres de la pestaña «Packrafts».
     boatNames: clean(get('Packrafts')) || undefined,
     // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
-    books: bookRefs(get),
-    author: authorOf(get('Persona')) || undefined,
+    books: bookRefs(get, river, clean(get('País'))),
+    author: routeAuthor && !/@/.test(routeAuthor) ? { name: routeAuthor, org: 'Packrafting.cat' } : authorOf(get('Persona')) || undefined,
+    // 55 · «Revisado por» (nombres separados por comas) y «Fecha revisión».
+    reviewed: reviewedOf(get('Revisado por'), get('Fecha revisión')) || undefined,
     spotify: spotifyOf(get('Spotify')) || undefined,
     // 41 · Topos Dirk©: «Topo Dirk» (nombre en su índice) y «Topo Dirk disponible» (1/0).
     topo: /^1$/.test(clean(get('Topo Dirk disponible'))) || url(get('Topo Dirk URL'))
@@ -446,6 +460,8 @@ function buildSection(get, id, sourceRow) {
     // GPX propio en Google Drive (columna «GPX»): track grabado, mejor que el cauce de OpenStreetMap.
     gpxId: (clean(get('GPX')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
     kmlId: (clean(get('KML')).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || null,
+    publicGpx: publicAsset('GPX público', 'gpx') || undefined,
+    publicKml: publicAsset('KML público', 'kml') || undefined,
     // GPX de una ruta aportada por un colaborador (/admin/propuestas/): la columna GPX apunta a /api/gpx/p<n>.gpx.
     storeGpx: (clean(get('GPX')).match(/\/api\/gpx\/(p\d+)\.gpx/) || [])[1] || null,
     flatwater,
@@ -458,10 +474,10 @@ function buildSection(get, id, sourceRow) {
     // Foto entera (sin recortar) para la ficha y versión grande para el visor.
     image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
     imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
-    gallery: pick?.gallery?.length ? pick.gallery : null,
+    gallery: [...(pick?.gallery || []), ...externalGallery].length ? [...(pick?.gallery || []), ...externalGallery] : null,
     // Álbumes completos de Google Fotos (para el enlace desde la galería).
     albums: pick?.gallery?.length ? [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u)) : null,
-    imageCaption: hasPost ? clean(get('feature_image_caption')) || null : null,
+    imageCaption: (hasPost || routeAuthor) ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     videos: videoList(get),
     links: Object.fromEntries(Object.entries({
@@ -481,6 +497,8 @@ function buildSection(get, id, sourceRow) {
       wwGuide: url(get('wwGuideUrl')),
       riverApp: url(get('riverAppUrl')),
       trailCode: url(get('trailCodeUrl')),
+      whitewaterGuidebook: url(get('whitewaterGuidebookUrl')),
+      bhWhiteWater: url(get('bhWhiteWaterUrl')),
     }).filter(([, v]) => v)),
   };
 }
@@ -547,8 +565,9 @@ async function main() {
     await loadPicks();
     await loadWikilocGpx();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX])).digest('hex').slice(0, 12);
-    if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
+    const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
+    if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
       rows = await readSheet(token);
@@ -592,9 +611,11 @@ async function main() {
   for (const s of sections) {
     s.track = tracks.has(s.id) ? tracks.get(s.id) : null;
     s.page = pagePath(s);
-    if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
+    if (s.publicGpx) s.links = { ...s.links, gpx: s.publicGpx };
+    else if (s.gpxId) s.links = { ...s.links, gpx: `https://drive.google.com/uc?export=download&id=${s.gpxId}` };
     else if (s.wlGpx) s.links = { ...s.links, gpx: `${SITE}/api/gpx/${s.wikilocGpxKey}.gpx` };
-    if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
+    if (s.publicKml) s.links = { ...s.links, kml: s.publicKml };
+    else if (s.kmlId) s.links = { ...s.links, kml: `https://drive.google.com/uc?export=download&id=${s.kmlId}` };
     else if (s.wlGpx) s.links = { ...s.links, kml: `${SITE}/api/gpx/${s.wikilocGpxKey}.kml` };
     delete s.kmlId;
     // whitewater.guide: la columna wwGuideUrl manda; si no, el emparejado de confianza alta (embarque y
@@ -629,6 +650,7 @@ async function main() {
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
   if (rows) await writeExtras(sections);
+  if (rows) await writeExternalLayers();
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
@@ -636,6 +658,8 @@ async function main() {
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections));
+  // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
+  await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
   const acaSuggest = await suggestAcaGauges(sections, path.join(CACHE, 'aca-catalog-v2.json')).catch((e) => { console.warn(`Sugerencias de medidores ACA: ${e.message}`); return []; });
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
@@ -664,7 +688,7 @@ async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
   const descents = new Map();
-  for (const e of calendar.entries) if (e.id) descents.set(e.id, (descents.get(e.id) || 0) + 1);
+  for (const e of calendar.entries) if (e.id && !e.v) descents.set(e.id, (descents.get(e.id) || 0) + (e.n || 1));
   const next = {};
   const updates = [];
   for (const s of sections) {
@@ -716,9 +740,9 @@ async function writeExpeditions(sections) {
     const start = isoDate(g('a')), end = isoDate(g('b'));
     const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
     const set = new Set(ids);
-    const desc = calendar.entries.filter((e) => e.id && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const desc = calendar.entries.filter((e) => e.id && !e.v && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
     const days = new Set(desc.map((e) => e.d)).size;
-    const km = Math.round(desc.reduce((t, e) => t + (e.k || 0), 0));
+    const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
     const img = url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
     const blogs = [...new Set(secs.filter((s) => s.blogState === 'published').map((s) => s.links?.blog))].length;
@@ -748,13 +772,14 @@ const ROWCOMP = new Map(); // fila → { ids, pub, unknown, … }
 async function loadCompanions(token) {
   try {
     const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Compañeros')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
-    if (!r.ok) { console.log(`Compañeros: no se pudo leer la pestaña (${r.status}).`); return; }
+    if (!r.ok) throw Error(`no se pudo leer la pestaña (${r.status})`);
     const rows = (await r.json()).values || [];
     const H = (rows[0] || []).map((h) => clean(h));
     COMP_ROWS = rows.slice(1).map((row, i) => ({ ...Object.fromEntries(H.map((h, j) => [h, clean(row[j] || '')])), __row: i + 2 }));
     COMP = companionIndex(COMP_ROWS);
+    if (!COMP.list.length) throw Error('lista vacía; no se sustituirán los datos anteriores');
     console.log(`Compañeros: ${COMP.list.length} en la lista, ${COMP.list.filter((c) => c.publish).length} públicos.`);
-  } catch (e) { console.log(`Compañeros: ${e.message}`); }
+  } catch (e) { throw Error(`Compañeros: ${e.message}`); }
 }
 function companionRow(get, s, row) {
   const list = clean(get('Compañeros lista'));
@@ -919,6 +944,32 @@ function authorOf(v) {
   const c = COMP.find(t);
   return c?.publish ? { name: c.name, id: c.id, avatar: c.avatar || null } : { name: null };
 }
+/**
+ * 55 · Revisión de la ficha: columna «Revisado por» (uno o varios nombres separados por comas, «;» o « y »)
+ * y «Fecha revisión» (dd/mm/aaaa, mm/aaaa, aaaa o ISO). Mismas reglas que la autoría: solo salen con nombre
+ * Sergi y los compañeros con Publicar = s; el resto cuenta como «colaborador de Packrafting.cat».
+ */
+function reviewedOf(v, d) {
+  const names = clean(v).split(/\s*(?:[,;\n]|\s+y\s+|\s+i\s+|\s*&\s*)\s*/).filter(Boolean);
+  if (!names.length) return null;
+  const people = [];
+  let anon = 0;
+  for (const n of names) {
+    const a = authorOf(n);
+    if (!a?.name) { anon++; continue; }
+    if (!people.some((p) => (p.id && p.id === a.id) || p.name === a.name)) people.push(a);
+  }
+  return { people, anon, date: reviewDate(d) };
+}
+function reviewDate(v) {
+  const t = clean(v);
+  let m;
+  if ((m = t.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/))) return m[3] ? `${m[1]}-${m[2]}-${m[3]}` : `${m[1]}-${m[2]}`;
+  if ((m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if ((m = t.match(/^(\d{1,2})\/(\d{4})$/))) return `${m[2]}-${m[1].padStart(2, '0')}`;
+  if ((m = t.match(/^(\d{4})$/))) return m[1];
+  return null;
+}
 let COLABS = [];
 let BOOKS = [];
 const SI = /^(s|si|sí|y|yes|1|x|true)$/i;
@@ -935,6 +986,9 @@ async function loadExtras(token) {
       lang: r.Idioma || null, isbn: r.ISBN || null, zone: r.Zona || null, col: r['Columna en Rutas'] || null,
       names: (r['Nombres en la hoja'] || r['Título']).split(/\s*;\s*/).filter(Boolean), url: url(r.Enlace), cover: url(r['Portada (URL)']),
       description: r['Descripción'] || null, ours: SI.test(r['Lo tenemos (s/n)'] || ''), publish: SI.test(r['Publicar (s/n)'] || 's'),
+      // «Ríos que trata»: ríos de la columna Río de «Rutas» (separados por «;»); «Países»: limita a esos países.
+      rivers: (r['Ríos que trata'] || '').split(/\s*;\s*/).map(nameKey).filter(Boolean),
+      countries: (r['Países'] || '').split(/\s*;\s*/).map(nameKey).filter(Boolean),
     }));
     // 52 · Pestaña «Puntos» (rápidos, peligros… con PK). 39 · Pestaña «Spotify» (canción → pista).
     PUNTOS = await readTab(token, 'Puntos');
@@ -948,27 +1002,61 @@ async function loadExtras(token) {
   } catch (e) { console.log(`Eventos/Colaboradores/Libros: ${e.message}`); }
 }
 /** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
-function bookRefs(get) {
+function bookRefs(get, river, country) {
   const out = [];
+  const rk = nameKey(river || ''), ck = nameKey(country || '');
   for (const b of BOOKS) {
-    if (!b.col || !b.publish) continue;
-    const v = clean(get(b.col));
-    if (!hasValue(v) || /^\d+$/.test(v)) continue; // «1» suelto: no se sabe qué libro es
-    const name = b.names.find((n) => nameKey(v).includes(nameKey(n)));
-    if (!name) continue;
-    const note = v.slice(v.toLowerCase().indexOf(name.toLowerCase()) + name.length).replace(/^\s*\(\d{4}\)\s*/, '').replace(/^[\s,.:;–-]+/, '').trim();
-    out.push({ id: b.id, title: b.title, ...(note ? { note } : {}) });
+    if (!b.publish) continue;
+    // 1) Cita en su columna de «Rutas» (con recorrido y página).
+    const v = b.col ? clean(get(b.col)) : null;
+    const name = hasValue(v) && !/^\d+$/.test(v) ? b.names.find((n) => nameKey(v).includes(nameKey(n))) : null; // «1» suelto: no se sabe qué libro es
+    if (name) {
+      const note = v.slice(v.toLowerCase().indexOf(name.toLowerCase()) + name.length).replace(/^\s*\(\d{4}\)\s*/, '').replace(/^[\s,.:;–-]+/, '').trim();
+      out.push({ id: b.id, title: b.title, ...(note ? { note } : {}) });
+      continue;
+    }
+    // 2) El libro trata el río (pestaña «Libros», columna «Ríos que trata»), aunque la fila no lo cite.
+    if (rk && b.rivers?.includes(rk) && (!b.countries?.length || b.countries.includes(ck))) out.push({ id: b.id, title: b.title, river: true, note: 'trata este río' });
   }
   return out.length ? out : undefined;
+}
+/** Portada del libro (columna «Portada (URL)» de la pestaña Libros): se descarga una vez a public/img/libros/<id>.<ext>
+ *  para no depender del enlace externo (hotlinking, enlaces que caducan). Si la URL cambia, se vuelve a bajar.
+ *  Si la descarga falla, se usa la URL tal cual. data-cache/book-covers.json guarda qué URL corresponde a cada archivo. */
+async function localCover(b) {
+  if (!b.cover) return null;
+  const dir = path.join(ROOT, 'public', 'img', 'libros');
+  const idx = path.join(CACHE, 'book-covers.json');
+  let seen = {};
+  try { seen = JSON.parse(await readFile(idx, 'utf8')); } catch { /* primera vez */ }
+  const prev = seen[b.id];
+  if (prev && prev.src === b.cover && existsSync(path.join(dir, prev.file))) return `/img/libros/${prev.file}`;
+  try {
+    const res = await fetch(b.cover, { headers: { 'User-Agent': 'Mozilla/5.0 (The River Guide by Packrafting.cat)', Accept: 'image/*' }, signal: AbortSignal.timeout(20000) });
+    const type = res.headers.get('content-type') || '';
+    if (!res.ok || !/^image\//.test(type)) throw new Error(`HTTP ${res.status} ${type}`);
+    const ext = /png/.test(type) ? 'png' : /webp/.test(type) ? 'webp' : 'jpg';
+    const file = `${b.id}.${ext}`;
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, file), Buffer.from(await res.arrayBuffer()));
+    seen[b.id] = { src: b.cover, file };
+    await writeFile(idx, JSON.stringify(seen, null, 2) + '\n');
+    console.log(`Portada de «${b.title}» guardada en /img/libros/${file}.`);
+    return `/img/libros/${file}`;
+  } catch (e) {
+    console.log(`Portada de «${b.title}»: no se pudo descargar (${e.message}); se enlaza la URL original.`);
+    return b.cover;
+  }
 }
 async function writeExtras(sections) {
   await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
   const cites = new Map();
   for (const s of sections) for (const r of s.books || []) {
     if (!cites.has(r.id)) cites.set(r.id, []);
-    cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.note || null });
+    cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.river ? null : (r.note || null), ...(r.river ? { byRiver: true } : {}) });
   }
-  const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
+  const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, rivers, countries, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
+  for (const b of books) b.cover = await localCover(b);
   await writeIfChanged(path.join(OUT, 'libros.json'), books);
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
@@ -1001,16 +1089,64 @@ async function writeCompanions(sections) {
     }),
     rows: rows.map((x) => ({ ...x, pub: undefined, grade: byId.get(x.id)?.grade || null, page: byId.get(x.id)?.page || null })),
   };
-  const tok = (process.env.COMPANIONS_TOKEN || process.env.FLOW_INGEST_TOKEN || '').trim();
-  const base = process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat';
-  if (!tok) { console.log('Compañeros: sin FLOW_INGEST_TOKEN, no se envían los datos de /admin/companeros/.'); }
-  else {
+  // Solo el workflow de producción puede escribir datos privados; el CSV local nunca los envía.
+  if (!csvPath && (hasActionsOIDC() || process.env.GITHUB_ACTIONS === 'true')) {
+    const url = (process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '') + '/api/companions/data';
+    const audience = 'river-guide-companions';
+    const pendingFile = path.join(CACHE, 'companions-ingest-pending.json');
     try {
-      const r = await fetch(`${base}/api/companions/data`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify(priv) });
-      console.log(`Compañeros: datos de administración enviados (${r.status}${r.ok ? '' : ` ${(await r.text()).slice(0, 160)}`}).`);
-    } catch (e) { console.log(`Compañeros: no se pudieron enviar los datos de administración (${e.message}).`); }
-  }
+      await waitForIngest(url, audience);
+      const result = await ingestPost(url, audience, priv);
+      if (result.companions !== priv.companions.length || result.rows !== priv.rows.length) throw Error('Compañeros: confirmación D1 no coincide');
+      console.log(`Compañeros: OIDC HTTP 200; D1 verificada: ${result.companions} compañeros, ${result.rows} filas; ${result.updated}.`);
+      if (existsSync(pendingFile)) await unlink(pendingFile);
+    } catch (e) {
+      // No bloquea rutas, libros ni estadísticas por una avería de D1.
+      // Solo un indicador técnico, nunca datos privados, queda en el repositorio para reintentar.
+      await writeIfChanged(pendingFile, { pending: true });
+      console.error(`::error title=Compañeros D1 pendientes::${String(e.message).replace(/[\r\n]/g, ' ')}`);
+    }
+  } else console.log('Compañeros: ejecución local; no se envían datos privados.');
   console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
+}
+
+// ------------------------------------------------ capas externas (pestañas «Sierra Ríos» y «Estaciones MWW»)
+/**
+ * Tramos de guías de terceros que aún no están en «Rutas» (Sierra Ríos, Barrancas del Cobre) y estaciones de
+ * nivel/lluvia de Mayan Whitewater (sur de México y Centroamérica). Se pintan como capas aparte en el mapa:
+ * no son tramos verificados ni tienen ficha propia. Solo filas con Publicar = s y coordenadas válidas.
+ */
+async function writeExternalLayers() {
+  if (!TOKEN) return;
+  const okLat = (v) => v !== null && Math.abs(v) <= 90;
+  const okLon = (v) => v !== null && Math.abs(v) <= 180;
+  try {
+    const sr = (await readTab(TOKEN, 'Sierra Ríos')).filter((r) => r.id && !isNo(r.Publicar));
+    const guide = sr.map((r) => {
+      const lat = numG(r.Latitud), lon = numG(r.Longitud), latf = numG(r.LatitudFin), lonf = numG(r.LongitudFin);
+      const start = okLat(lat) && okLon(lon) ? [lat, lon] : null;
+      const end = okLat(latf) && okLon(lonf) ? [latf, lonf] : null;
+      return {
+        id: r.id, basin: r.Cuenca || null, river: r['Río'] || null, section: r.Tramo, from: r.Embarque || null, to: r.Desembarque || null,
+        km: numG(r.Km), grade: r.Clase || null, gradient: numG(r['Pendiente (m/km)']), portages: r.Porteos || null, days: r['Días'] || null,
+        shuttle: r['Shuttle (embarque / desembarque)'] || null, region: r['Región'] || null, country: r['País'] || 'México',
+        start, end, approx: true,
+      };
+    });
+    await writeIfChanged(path.join(OUT, 'guias-externas.json'), {
+      source: { id: 'sierra-rios', name: 'Sierra Ríos · Guidebook Mexican Whitewater: Norte', url: 'https://www.sierrarios.org/PagesGeneral/RioList.html' },
+      sections: guide,
+    });
+    const st = (await readTab(TOKEN, 'Estaciones MWW')).filter((r) => r.id && !isNo(r.Publicar)).map((r) => ({
+      id: r.id, name: r.Nombre, river: r['Río'] || null, kind: r.Medida || null, layer: r['Capa del KML'] || null, agency: r.Organismo || null,
+      country: r['País'] || null, lat: numG(r.Latitud), lon: numG(r.Longitud), url: url(r.Enlace),
+    })).filter((x) => okLat(x.lat) && okLon(x.lon));
+    await writeIfChanged(path.join(OUT, 'estaciones-externas.json'), {
+      source: { id: 'mayan-whitewater', name: 'Mayan Whitewater', url: 'https://www.mayanwhitewater.com/geoxml/mwwmapAll.html' },
+      stations: st,
+    });
+    console.log(`Capas externas: Sierra Ríos ${guide.length} tramos (${guide.filter((x) => x.start).length} con coordenadas), estaciones MWW ${st.length}.`);
+  } catch (e) { console.log(`Capas externas: ${e.message}`); }
 }
 
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)
@@ -1232,6 +1368,12 @@ function calendarRow(get, s, row) {
       return cs.length > 1 ? { cs } : {};
     })(),
     k: s ? s.km : num(get('km')),
+    // 45/42 · Lo que cuenta de verdad: «#» (BH) = descensos de esa fila y «Km1» (BI) = km remados.
+    // Fila con fecha pero sin descensos ni km = visita (información de primera mano, no suma).
+    ...(() => {
+      const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0);
+      return n || kp ? { n, kp: Math.round(kp * 100) / 100 } : { n: 0, kp: 0, v: 1 };
+    })(),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),
     // Miniatura de la imagen destacada (de la ficha, o la elegida en el asistente si no tiene ficha)

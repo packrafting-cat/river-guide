@@ -99,6 +99,23 @@ export function flowStationList(sections) {
   return [...map.values()].sort((a, b) => `${a.src}:${a.id}`.localeCompare(`${b.src}:${b.id}`));
 }
 
+/**
+ * 54 · Avisos por caudal (/data/flow-alerts.json): tramos que se pueden vigilar porque tienen estación con
+ * API y rango de navegación. Lo lee /api/push/flow-alerts para decidir cuándo un tramo «está en su punto».
+ * Mismos datos y mismo orden de rangos que el resumen de la ficha (public/js/flow-live.js).
+ */
+export function flowAlertList(sections) {
+  const out = [];
+  for (const s of sections) {
+    if (s.kind && s.kind !== 'river') continue;
+    const stations = (s.flow?.stations || []).filter((st) => st.api && st.id).map((st) => `${st.src}:${st.id}`);
+    const ranges = (s.flow?.ranges || []).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
+    if (!stations.length || !ranges.length) continue;
+    out.push({ id: s.id, river: s.river, section: s.section || null, grade: s.grade || null, url: s.page || `/?t=${encodeURIComponent(s.id)}`, stations, ranges });
+  }
+  return out.sort((a, b) => a.id.localeCompare(b.id));
+}
+
 /** Resumen para la auditoría: tramos por fuente, enlaces sin estación concreta y tramos sin medidor. */
 export function gaugeSummary(sections) {
   const bySource = {};

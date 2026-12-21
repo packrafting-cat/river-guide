@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "topo": {
     "name": "Río Isábena 2",
     "url": null
@@ -84,8 +92,9 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-de-miralpeix-al-puente-de-abajo-de-graus"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "dirk-howing"
+  ],
   "countries": null,
   "track": {
     "km": 8.16,

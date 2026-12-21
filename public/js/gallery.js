@@ -67,7 +67,7 @@ function toggleMosaic(force) {
   const m = root.querySelector('.lb-mosaic');
   const open = force ?? m.hidden;
   if (open && !m.childElementCount) {
-    m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(it.mosaic || it.thumb || it.src)}" alt="${esc(it.alt || '')}" referrerpolicy="no-referrer"></button>`).join('');
+    m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(it.mosaic || it.thumb || it.src)}" alt="${esc(it.alt || '')}" referrerpolicy="no-referrer"${it.url ? ` onerror="this.parentElement.textContent='Ver foto en Wikiloc'"` : ''}></button>`).join('');
   }
   m.hidden = !open;
   root.classList.toggle('mosaic', open);
@@ -79,6 +79,8 @@ function show(i) {
   at = (i + items.length) % items.length;
   const it = items[at];
   // Muestra al instante la versión pequeña (ya en caché) y cambia a la grande cuando llega.
+  img.style.display = '';
+  img.onerror = () => { if (items[at] === it && it.url) img.style.display = 'none'; };
   img.src = it.thumb || it.src;
   if (it.thumb && it.thumb !== it.src) {
     const big = new Image();
@@ -87,8 +89,8 @@ function show(i) {
     big.src = it.src;
   }
   img.alt = it.alt || '';
-  cap.innerHTML = [it.caption && esc(it.caption), it.credit && `<small>${esc(it.credit)}</small>`].filter(Boolean).join(' ');
-  cap.hidden = !it.caption && !it.credit;
+  cap.innerHTML = [it.caption && esc(it.caption), it.credit && `<small>${esc(it.credit)}</small>`, it.url && /^https:\/\/www\.wikiloc\.com\//.test(it.url) && `<a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Ver original en Wikiloc</a>`].filter(Boolean).join(' ');
+  cap.hidden = !it.caption && !it.credit && !it.url;
   const many = items.length > 1;
   prev.hidden = next.hidden = count.hidden = !many;
   root.querySelector('.lb-grid-btn').hidden = !many;
@@ -130,10 +132,15 @@ export function tramoPhotos(d) {
   const alt = d.imageAlt || `${d.river} – ${d.section}`;
   const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
   const list = [];
-  if (d.image) list.push({ src: d.imageFull || d.image, thumb: d.image, mosaic: `${base(d.image)}=w400-h300-c`, alt, caption: d.imageCaption || alt, key: base(d.image) });
+  const google = (u) => /^https:\/\/lh3\.googleusercontent\.com\//.test(u || '');
+  if (d.image) list.push({ src: d.imageFull || d.image, thumb: d.image, mosaic: google(d.image) ? `${base(d.image)}=w400-h300-c` : d.image, alt, caption: d.imageCaption || alt, key: base(d.image) });
   for (const u of d.gallery || []) {
+    if (u && typeof u === 'object' && /^https:\/\//.test(u.src || '') && !list.some(x => x.key === u.src)) {
+      list.push({ src: u.src, thumb: u.thumb || u.src, mosaic: u.thumb || u.src, alt: u.caption || alt, caption: u.caption, credit: u.credit, url: u.url, key: u.src });
+      continue;
+    }
     if (typeof u !== 'string' || list.some((x) => x.key === u)) continue;
-    list.push({ src: `${u}=w2048-h2048-no-gm`, thumb: `${u}=w800-h800-no-gm`, mosaic: `${u}=w400-h300-c`, alt, key: u });
+    list.push(google(u) ? { src: `${u}=w2048-h2048-no-gm`, thumb: `${u}=w800-h800-no-gm`, mosaic: `${u}=w400-h300-c`, alt, key: u } : { src: u, thumb: u, mosaic: u, alt, key: u });
   }
   return list;
 }

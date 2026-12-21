@@ -27,6 +27,14 @@
     "stay": "ALBERGUE SANTA OLAIA",
     "eat": "Cafeteria MaryPepa"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -185,8 +193,14 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34a7360c-4242-11e8-aa0e-4f5963686da9",
     "riverApp": "https://www.riverapp.net/en/river/6b1e91b2a7bc9baa828d0dcc"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas",
+    "jules-galende",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "hazard",

@@ -27,12 +27,13 @@
   <meta name="twitter:title" content="Metsovikos · Lower · The River Guide">
   <meta name="twitter:description" content="Grado I-II · Epirus, Grecia">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPkPo1JgRh7o4kMVleXZ7r-MVLV9tYZTOILoy5fpjR6Sc6ft2-h6RhRtsU4hqtB5v36mVPM759OYcBdsnq1Mz45Kahu4FYqiH1bwTzzUl1m6-19cN2HcCLceCFKJIdN8n-riLEXaGhY0IIS_HSXZP_a0Q=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=21">
+  <link rel="stylesheet" href="/css/app.css?v=26">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Grecia","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/grecia/"},{"@type":"ListItem","position":3,"name":"Epirus","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/grecia/epirus/"},{"@type":"ListItem","position":4,"name":"Metsovikos","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/metsovikos/"},{"@type":"ListItem","position":5,"name":"Lower","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/metsovikos/lower/"}]}</script>
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -47,6 +48,7 @@
       <a href="/tramos/" class="hide-sm">Tramos</a>
       <a href="/calendario/" class="hide-sm">Calendario</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
       <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
       <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
@@ -62,11 +64,11 @@
   <main class="tramo">
     <button type="button" class="tr-hero" data-gallery style="--hero-bg:url('https://lh3.googleusercontent.com/pw/AP1GczPkPo1JgRh7o4kMVleXZ7r-MVLV9tYZTOILoy5fpjR6Sc6ft2-h6RhRtsU4hqtB5v36mVPM759OYcBdsnq1Mz45Kahu4FYqiH1bwTzzUl1m6-19cN2HcCLceCFKJIdN8n-riLEXaGhY0IIS_HSXZP_a0Q=w1600-h1600-no-gm')" title="Ver la foto en grande"><img src="https://lh3.googleusercontent.com/pw/AP1GczPkPo1JgRh7o4kMVleXZ7r-MVLV9tYZTOILoy5fpjR6Sc6ft2-h6RhRtsU4hqtB5v36mVPM759OYcBdsnq1Mz45Kahu4FYqiH1bwTzzUl1m6-19cN2HcCLceCFKJIdN8n-riLEXaGhY0IIS_HSXZP_a0Q=w1600-h1600-no-gm" alt="Metsovikos · Lower" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>
     <div class="wrap">
-      <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/?pais=Grecia">Grecia</a><span>›</span><a href="/?pais=Grecia&amp;region=Epirus">Epirus</a><span>›</span><a href="/rios/metsovikos/">Metsovikos</a><span>›</span><b>Lower</b></nav>
+      <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/paises/grecia/">Grecia</a><span>›</span><a href="/paises/grecia/epirus/">Epirus</a><span>›</span><a href="/rios/metsovikos/">Metsovikos</a><span>›</span><b>Lower</b></nav>
       <header class="tr-head">
         <div>
-          <h1>Metsovikos <span>· Lower</span></h1>
-          <p class="tr-place"><a href="/?q=Metsovo" title="Ver en el mapa los tramos de «Metsovo»">Metsovo</a>, <a href="/?pais=Grecia&region=Epirus" title="Ver en el mapa los tramos de Epirus">Epirus</a>, <a href="/?pais=Grecia" title="Ver en el mapa los tramos de Grecia">Grecia</a></p>
+          <h1>Metsovikos <span>· Lower</span> <small class="route-kind">Río</small></h1>
+          <p class="tr-place"><a href="/paises/grecia/" title="Rutas de packraft y kayak en Grecia">Grecia</a><span class="sep">›</span><a href="/paises/grecia/epirus/" title="Rutas de packraft y kayak en Epirus">Epirus</a><span class="sep">›</span><a href="/?q=Metsovo" title="Ver en el mapa los tramos de «Metsovo»">Metsovo</a></p>
         </div>
         <div class="tr-actions">
           <a class="btn primary" href="/?t=metsovikos-lower" data-to-map>Ver en el mapa</a>
@@ -79,12 +81,12 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#galeria">Galería</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#creditos">Créditos</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#galeria">Galería</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2f9e5b">I-II</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="4.58">4,6 km</span></dd></div><div><dt>Duración</dt><dd>≈ 0,5–1 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/arachthos/" title="Todos los tramos de la cuenca">Arachthos</a><span class="basin-chain" title="Del río principal al afluente">Arachthos › Metsovitikos</span></dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>2 de octubre de 2025</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2f9e5b">I-II</span></dd></div><div><dt>Por el cauce</dt><dd><span data-km="4.58">4,6 km</span></dd></div><div><dt>Duración</dt><dd>≈ 0,5–1 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Bibliografía</dt><dd><a href="/libros/#greco-greece-turkey">📚 GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey</a> <small>trata este río</small></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/arachthos/" title="Todos los tramos de la cuenca">Arachthos</a><span class="basin-chain" title="Del río principal al afluente">Arachthos › Metsovitikos</span></dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>2 de octubre de 2025</dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
@@ -135,7 +137,7 @@
             <div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY" allowfullscreen></iframe></div></div>
           </section>
           <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>2</small></h2>
-          <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPkPo1JgRh7o4kMVleXZ7r-MVLV9tYZTOILoy5fpjR6Sc6ft2-h6RhRtsU4hqtB5v36mVPM759OYcBdsnq1Mz45Kahu4FYqiH1bwTzzUl1m6-19cN2HcCLceCFKJIdN8n-riLEXaGhY0IIS_HSXZP_a0Q=w400-h300-c" alt="Metsovikos · Lower" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPMsdi5Kn74lzc2mbpi5IpEslHlI92Cw317UzC4nW8w2T4z7FOyCbNfTYw3tJQTTyjqSb7Tnbxliu9V8V_cbcbib9ZswCwEAzdAtbqdO9wZJFu5uusa=w400-h300-c" alt="Metsovikos · Lower" referrerpolicy="no-referrer"></button></div>
+          <div class="tr-gal"><button type="button" data-i="0" aria-label="Foto 1"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPkPo1JgRh7o4kMVleXZ7r-MVLV9tYZTOILoy5fpjR6Sc6ft2-h6RhRtsU4hqtB5v36mVPM759OYcBdsnq1Mz45Kahu4FYqiH1bwTzzUl1m6-19cN2HcCLceCFKJIdN8n-riLEXaGhY0IIS_HSXZP_a0Q=w400-h300-c" alt="Metsovikos – Lower" referrerpolicy="no-referrer"></button><button type="button" data-i="1" aria-label="Foto 2"><img loading="lazy" src="https://lh3.googleusercontent.com/pw/AP1GczPMsdi5Kn74lzc2mbpi5IpEslHlI92Cw317UzC4nW8w2T4z7FOyCbNfTYw3tJQTTyjqSb7Tnbxliu9V8V_cbcbib9ZswCwEAzdAtbqdO9wZJFu5uusa=w400-h300-c" alt="Metsovikos – Lower" referrerpolicy="no-referrer"></button></div>
           
           <p class="note">Fotos de Packrafting.cat en Google Fotos. <a class="gphotos" href="https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6" target="_blank" rel="noopener">📷 Álbum en Google Fotos ↗</a></p>
         </section>
@@ -155,13 +157,13 @@
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/rio-metsovikos-packraft-y-kayak-en-grecia-epirus" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/0c15d726-deb3-11ed-956d-5f5574838e28" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1deXVxcwu4er4Ghq6i1IDAV8Mj0YQbnY" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a><a class="btn " href="https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6" target="_blank" rel="noopener">Fotos</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>, <a href="/fuentes/#whitewater-guide">whitewater.guide</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> Packrafting.cat (Google Fotos), salvo que se indique otra cosa.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>, <a href="/fuentes/#whitewater-guide">whitewater.guide</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Bibliografía:</b> <a href="/libros/#greco-greece-turkey">GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey</a>.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
 
-      <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
       <section id="compartir" class="tr-block share-block"><h2>Compartir este tramo</h2><div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=Metsovikos%20%C2%B7%20Lower%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%20https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmetsovikos%2Flower%2F" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmetsovikos%2Flower%2F&text=Metsovikos%20%C2%B7%20Lower%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmetsovikos%2Flower%2F" target="_blank" rel="noopener">Facebook</a><a class="sh sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmetsovikos%2Flower%2F&text=Metsovikos%20%C2%B7%20Lower%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat" target="_blank" rel="noopener">X</a><a class="sh" href="mailto:?subject=Metsovikos%20%C2%B7%20Lower%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat&amp;body=Metsovikos%20%C2%B7%20Lower%20%E2%80%94%20The%20River%20Guide%20by%20Packrafting.cat%0Ahttps%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Frios%2Fmetsovikos%2Flower%2F">Email</a><button class="sh" type="button" data-copy="https://kayak-whitewater-river-guide.packrafting.cat/rios/metsovikos/lower/">Copiar enlace</button><button class="sh sh-native" type="button" data-native hidden>Más (Instagram…)</button></div></section>
       <p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «Rutas», fila 342. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A342" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
@@ -181,10 +183,12 @@
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
-        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -198,7 +202,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=19"></script>
+  <script type="module" src="/js/tramo.js?v=20"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

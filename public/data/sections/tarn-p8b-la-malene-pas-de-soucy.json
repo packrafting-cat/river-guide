@@ -21,6 +21,14 @@
   "duration": "2–3 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -46,7 +54,7 @@
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",
-    "row": 779
+    "row": 780
   },
   "flow": {
     "gauge": "Montbrun [Pont de Montbrun]",

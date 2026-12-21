@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "books": [
+    {
+      "id": "grand-canyon-rivermaps-8",
+      "title": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -235,8 +243,16 @@
     "kml": "https://drive.google.com/uc?export=download&id=1yNDy7EFg_Bsznm6ZQLwJDmhUWCJtVloW",
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
-  "companions": [],
-  "companionsOthers": 15,
+  "companions": [
+    "cesar-pasadas",
+    "laia-vidal",
+    "luis-mora",
+    "jules-galende",
+    "vanessa-boldu",
+    "edu-munoz",
+    "oscar-perez"
+  ],
+  "companionsOthers": 8,
   "points": [
     {
       "type": "camp",

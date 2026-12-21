@@ -92,8 +92,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180615931.kml",
     "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "kim-saemen"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "info",

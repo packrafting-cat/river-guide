@@ -36,7 +36,7 @@
   "ratingWW": 3,
   "ratingScenery": 4,
   "highlights": "En volúmen de verano ningú rápido supera la clase III e incluso no llegan",
-  "description": null,
+  "description": "Variante final del Tara entre Camping Grab y Šćepan Polje, frontera con Bosnia. BH White Water documenta los últimos ~15 km y distingue los caudales altos de primavera; es una referencia del sector, no el mismo recorrido corto de 7,6 km.",
   "year": 2025,
   "date": "2025-08-04",
   "wikilocId": "230151742",
@@ -142,12 +142,15 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/TARA/parcours:2642",
     "photos": "https://photos.app.goo.gl/WP6xpzr7wcppQB1s7",
     "photos2": "https://photos.app.goo.gl/n22UP8NMQDPum4m18",
+    "bhWhiteWater": "https://white-water.ba/rivers/tara",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230151742.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230151742.kml",
     "riverApp": "https://www.riverapp.net/en/river/647f4faf0c31075056bc77e3"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "borja-ramos",
+    "grigori"
+  ],
   "points": [
     {
       "type": "camp",

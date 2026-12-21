@@ -27,6 +27,14 @@
     "stay": "Riviers du Drac Camping",
     "do": "Les sources de les Guillardes, la via ferrata de les Etroits"
   },
+  "books": [
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -130,8 +138,14 @@
     "riverApp": "https://www.riverapp.net/en/river/64904c30b122625fe12a8b49",
     "trailCode": "https://thetrailcode.com/rios/souloise/las-gillardes-a-la-salida-del-desfiladero-antes-del-pont-du"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "edu-porras",
+    "alex-carmona",
+    "sam",
+    "javi"
+  ],
   "countries": null,
   "track": {
     "km": 5.01,

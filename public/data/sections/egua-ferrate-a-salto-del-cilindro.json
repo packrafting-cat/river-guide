@@ -28,6 +28,14 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -181,8 +189,11 @@
     "riverApp": "https://www.riverapp.net/en/river/55132b1ef13b2b4422ea8a44",
     "trailCode": "https://thetrailcode.com/rios/egua/ferrate-al-siguiente-puente"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

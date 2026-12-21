@@ -113,8 +113,14 @@
     "wwGuide": "https://whitewater.guide/regions/758cd7f0-9753-11e9-bdfa-7371b1be86d7/sections/889467ea-c2fa-11ea-a7e6-3b85c63e314c",
     "trailCode": "https://thetrailcode.com/rios/ahansal/hasta-union-con-el-melloul"
   },
-  "companions": [],
-  "companionsOthers": 7,
+  "companions": [
+    "carlos-izquierdo",
+    "nicolas",
+    "borja-ramos",
+    "luis-mora",
+    "jules-galende",
+    "miquel"
+  ],
   "points": [
     {
       "type": "bridge",

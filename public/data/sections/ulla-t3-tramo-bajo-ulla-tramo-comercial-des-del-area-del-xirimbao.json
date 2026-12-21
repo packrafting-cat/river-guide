@@ -28,6 +28,14 @@
     "park": "(15883) Teo -",
     "do": "Visitar el entorno del área recreativa con las Sequoias y el puente colgante"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -123,8 +131,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4",
     "trailCode": "https://thetrailcode.com/rios/ulla/pontevea-al-monasterio-de-herbon"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "oscar-perez",
+    "miguel-angel-hernandez",
+    "ivan-casanovas",
+    "angel-benedito",
+    "fredy"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

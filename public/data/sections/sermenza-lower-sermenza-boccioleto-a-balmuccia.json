@@ -18,6 +18,14 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "IV (5)",
   "gmin": 4,
   "gmax": 4,
