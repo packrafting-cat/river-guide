@@ -155,7 +155,7 @@ function sectionsPage(list, rivers, t, site) {
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
-const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
@@ -190,15 +190,45 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head, {
-    title: 'Calendario de descensos · The River Guide by Packrafting.cat',
-    desc: 'Calendario de los descensos en packraft y kayak de Packrafting.cat: qué días se ha remado, en qué ríos y con enlace a cada tramo y su crónica.',
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=2">\n</head>'), {
+    title: 'Calendario y eventos · The River Guide by Packrafting.cat',
+    desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
   }).replace('</head>', `  ${STATS_CSS}\n</head>`) + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
-      <h1>Calendario de descensos</h1>
-      <p class="lead">Los días que hemos remado, año a año. Pulsa un día o un mes para ver sus descensos; debajo tienes la lista completa con filtros.</p>
+      <h1>Calendario y eventos</h1>
+      <p class="lead">Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.</p>
+
+    </div>
+  </section>
+  <main class="wrap idx cal events-hub">
+    <nav class="event-nav" aria-label="Vistas del calendario">
+      <a href="/calendario/?vista=proximos" data-view="proximos">Próximos eventos</a>
+      <a href="/calendario/?vista=calendario" data-view="calendario">Calendario mensual</a>
+      <a href="/calendario/?vista=descensos" data-view="descensos">Descensos realizados</a>
+      <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
+    </nav>
+    <div id="events-panel">
+      <section id="events-featured" class="sect" hidden></section>
+      <section class="sect" id="events-agenda">
+        <h2 id="events-heading">Agenda de próximos eventos</h2>
+        <div class="idx-tools" id="events-filters">
+          <label class="idx-search grow"><span class="sr">Buscar eventos</span><input id="ev-search" type="search" placeholder="Evento, país, organizador…"></label>
+          <label>País <select id="ev-country"><option value="">Todos</option></select></label>
+          <label>Tipo <select id="ev-type"><option value="">Todos</option></select></label>
+          <label>Disciplina <select id="ev-discipline"><option value="">Todas</option><option value="packraft">Packraft</option><option value="kayak">Kayak</option><option value="canoa">Canoa</option><option value="varias">Varias / sin especificar</option></select></label>
+          <label>Estado <select id="ev-status"><option value="">Todos</option><option value="confirmed">Confirmados</option><option value="estimated">Fecha estimada</option><option value="pending">Pendientes</option><option value="window">Periodo orientativo</option></select></label>
+          <label>Año <select id="ev-year"><option value="">Todos</option></select></label>
+        </div>
+        <div id="events-month-view" hidden></div>
+        <div id="events-list" aria-live="polite"><p class="loading">Cargando eventos…</p></div>
+        <p class="muted">Comprueba las fechas y las condiciones con el organizador antes de reservar. Las fechas estimadas no son definitivas.</p>
+      </section>
+      <section id="events-archive" class="sect" hidden><h2>Calendarios editoriales</h2><p><a href="https://blog.packrafting.cat/2025-calendario-packrafting">2025</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2026">2026</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">2027</a></p><p class="muted">Archivo de eventos anunciados; una fecha pasada no implica que el evento se haya celebrado.</p></section>
+      <section class="sect event-actions"><a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a> <a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
+    </div>
+    <div id="descents-panel" hidden>
       ${STATS_TABS('calendario')}
       <dl class="stats stats5" id="cal-stats">
         <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
@@ -207,9 +237,6 @@ function calendarPage(t, site) {
         <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
         <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis">–</dd></div>
       </dl>
-    </div>
-  </section>
-  <main class="wrap idx cal">
     <section class="sect cal-year" aria-label="Calendario anual">
       <div class="cal-head">
         <button type="button" class="btn" id="cal-prev" aria-label="Año anterior">‹</button>
@@ -237,9 +264,10 @@ function calendarPage(t, site) {
       </div>
       <div id="cal-out"><p class="loading">Cargando…</p></div>
     </section>
+    </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/calendario.js?v=5');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=2');
 }
 
 function draftsPage(list, t, site) {
@@ -675,8 +703,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);
-  const evData = await readFile(path.join(publicDir, 'data', 'eventos.json'), 'utf8').then(JSON.parse).catch(() => null);
-  if (evData?.length && await writeIfChanged(path.join(publicDir, 'eventos', 'index.html'), withPic(eventsPage(evData, await template(publicDir, 'eventos'), site), pic(10)))) n++;
+  // /eventos/ es un alias permanente a /calendario/; no regenerar una agenda paralela.
   const colData = await readFile(path.join(publicDir, 'data', 'colaboradores.json'), 'utf8').then(JSON.parse).catch(() => null);
   if (colData?.length && await writeIfChanged(path.join(publicDir, 'colaboradores', 'index.html'), withPic(colabsPage(colData, await template(publicDir, 'colaboradores'), site), pic(11)))) n++;
   const bookData = await readFile(path.join(publicDir, 'data', 'libros.json'), 'utf8').then(JSON.parse).catch(() => null);
