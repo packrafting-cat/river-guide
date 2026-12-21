@@ -29,7 +29,7 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { updateTracks, simplify } from './river-tracks.mjs';
+import { updateTracks } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
@@ -39,6 +39,7 @@ import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesOf } from './countries.mjs';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
+import { gpsSplit as gpsSplitOf, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { pagePath } from './section-pages.mjs';
@@ -643,7 +644,7 @@ async function main() {
   if (rows) applyPackrafts(sections);
   const gradStats = await writeGradientStats(sections, OUT);
   await writeWikilocList(sections);
-  await writeTracksLayer(tracks);
+  await writeTracksLayer(tracks, sections);
 
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
@@ -1232,61 +1233,10 @@ function gpsProfile(s) {
   } catch { return null; }
 }
 
-/**
- * Rutas circulares y con aproximación (93): reparte el GPX entre el río y la parte en tierra (a pie, en
- * bici…). El río va del punto del GPX más cercano al embarque de la hoja al más cercano al desembarque
- * (si están a menos de 1,5 km); si no, se usa la detección automática del perfil (punto más bajo en las
- * circulares, subida inicial en las aproximaciones). Solo para GPX circulares o con aproximación detectada:
- * en un GPX normal todo es río. El modo en tierra sale de la columna Transporte.
- */
-/** Rutas circulares en las que la vuelta también es en el agua (p. ej. el Dee: se baja el río y se vuelve
- * remando por el canal de Llangollen). También vale poner «canal» en la columna Transporte. */
-const WATER_RETURN = new Set(['dee-horseshoe-llangollen', 'dee-repeticion-tramo-clasico-horseshoe-llangollen']);
-
+/** Rutas circulares y con aproximación (93): reparto del GPX entre el río y la parte en tierra (ver track-split.mjs). */
 function gpsSplit(s) {
   if (!s.track || s.kind !== 'river' || s.slalom) return null;
-  try {
-    const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
-    if (t.source !== 'GPX' || t.coords.length < 10) return null;
-    const c = t.coords, d = [0];
-    for (let i = 1; i < c.length; i++) d.push(d[i - 1] + haversineKm(c[i - 1], c[i]));
-    const total = d[d.length - 1];
-    if (!(total > 1)) return null;
-    // Detección automática (necesita altitudes).
-    let auto = null;
-    if (Array.isArray(t.ele) && t.ele.length === c.length) {
-      const dd = [], ee = [];
-      c.forEach((_, i) => { if (t.ele[i] != null) { dd.push(d[i]); ee.push(t.ele[i]); } });
-      if (ee.length >= 10) {
-        const rp = riverProfile(dd, ee, { loop: !!s.track.loop });
-        if (s.track.loop || rp.approach) auto = { a: rp.d[rp.from], b: rp.d[rp.to] };
-      }
-    }
-    if (!s.track.loop && !auto) return null;
-    const near = (p) => {
-      if (!p) return null;
-      let k = 0, best = Infinity;
-      for (let i = 0; i < c.length; i++) { const x = haversineKm(p, c[i]); if (x < best) { best = x; k = i; } }
-      return best <= 1.5 ? k : null;
-    };
-    const i = near(s.start);
-    // En una circular, el desembarque se busca después del embarque (la vuelta pasa cerca del principio).
-    let j = null;
-    if (s.end) {
-      let best = Infinity;
-      for (let k = (i ?? 0) + 1; k < c.length; k++) { const x = haversineKm(s.end, c[k]); if (x < best) { best = x; j = k; } }
-      if (best > 1.5) j = null;
-    }
-    const a = i != null ? d[i] : auto?.a ?? 0;
-    const b = j != null && d[j] > a ? d[j] : auto && auto.b > a ? auto.b : null;
-    if (b == null) return null;
-    const river = b - a, before = a, after = total - b;
-    if (river < 0.5 || before + after < 0.5 || before + after < 0.05 * total) return null;
-    const r1 = (x) => Math.round(x * 10) / 10;
-    const tr = s.transport || '';
-    const mode = WATER_RETURN.has(s.id) || /canal/i.test(tr) ? 'canal' : /bike/i.test(tr) ? 'bike' : /patinete/i.test(tr) ? 'scooter' : /coche/i.test(tr) ? 'car' : /train/i.test(tr) ? 'train' : /bus/i.test(tr) ? 'bus' : 'walk';
-    return { river: r1(river), before: r1(before), after: r1(after), mode, src: i != null && j != null ? 'hoja' : 'auto' };
-  } catch { return null; }
+  try { return gpsSplitOf(s, JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'))); } catch { return null; }
 }
 
 async function sectionsFromDisk() {
@@ -1423,14 +1373,19 @@ async function loadWikilocGpx() {
   } catch (e) { console.log('No se pudieron leer los GPX de Wikiloc:', e.message); }
 }
 
-/** Capa ligera con todos los trazados (para la capa «Trazados» del mapa): id -> [[lat, lon]…]. */
-async function writeTracksLayer(tracks) {
+/**
+ * Capa ligera con todos los trazados (para la capa «Trazados» del mapa): id -> { g, c, v, l }.
+ * En las rutas circulares, `c` es solo el río y la vuelta va aparte en `v` (se muestra a petición).
+ */
+async function writeTracksLayer(tracks, sections = []) {
+  const byId = new Map(sections.map((s) => [s.id, s]));
   const out = {};
   for (const id of [...tracks.keys()].sort()) {
     const f = path.join(TRACKS, `${id}.json`);
     if (!existsSync(f)) continue;
     const t = JSON.parse(await readFile(f, 'utf8'));
-    out[id] = { g: t.source === 'GPX' ? 1 : 0, c: simplify(t.coords, 40).map(([la, lo]) => [+la.toFixed(4), +lo.toFixed(4)]) };
+    const s = byId.get(id);
+    out[id] = tracksLayerEntry(t, s?.split || null, !!(s?.track?.loop ?? tracks.get(id)?.loop));
   }
   const json = JSON.stringify(out) + '\n';
   const file = path.join(OUT, 'tracks-all.json');

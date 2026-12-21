@@ -1,10 +1,10 @@
 import { flowArrows } from './flow-arrows.js';
-import { drawTrack as drawTrackParts } from './track-draw.js';
+import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle } from './track-draw.js';
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=13';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=14';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -97,23 +97,52 @@ const cluster = L.markerClusterGroup({
 
 // Capa «Trazados»: todos los recorridos (track GPS o cauce de OpenStreetMap), coloreados por dificultad.
 // Se carga la primera vez que se activa. Se recuerda en el enlace (?capa=…) y en el navegador.
+// En las rutas circulares solo se dibuja el tramo por el río; la aproximación y la vuelta fuera del agua
+// (a pie, en bici…) van en la capa aparte «Vueltas de las rutas circulares» (clave «vueltas»).
 const tracksLayer = L.layerGroup();
+const returnsLayer = L.layerGroup();
 let tracksData = null;
 const trackLines = new Map();
+const returnLines = new Map();
 function trackLine(s, t) {
   const line = L.polyline(t.c, { color: colorFor(s), weight: 4, opacity: s.ok ? 0.9 : 0.55, dashArray: t.g ? null : '7 6' });
-  line.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)'}</small>`, { sticky: true });
+  const kind = t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)';
+  line.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.v ? `${kind} · ↻ ruta circular: solo el tramo por el río` : kind}</small>`, { sticky: true });
   line.on('click', () => openTramo(s.id));
   return line;
 }
+function returnLine(s, t) {
+  const g = L.featureGroup();
+  for (const part of t.v) {
+    if (part.length < 2) continue;
+    L.polyline(part, { color: LAND_COLOR, weight: 3.5, opacity: s.ok ? 0.9 : 0.55, dashArray: '1 7', lineCap: 'round' }).addTo(g);
+  }
+  g.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}<br><small>Aproximación o vuelta fuera del agua (a pie, en bici…)</small>`, { sticky: true });
+  g.on('click', () => openTramo(s.id));
+  return g;
+}
+let tracksLoading = null;
+function ensureTracksData() {
+  tracksLoading ||= fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => (tracksData = d));
+  return tracksLoading;
+}
 function renderTracks(list) {
-  if (!tracksData || !map.hasLayer(tracksLayer)) return;
+  if (!tracksData) return;
+  const showTracks = map.hasLayer(tracksLayer), showReturns = map.hasLayer(returnsLayer);
   tracksLayer.clearLayers();
+  returnsLayer.clearLayers();
+  if (!showTracks && !showReturns) return;
   for (const s of list) {
     const t = tracksData[s.id];
     if (!t) continue;
-    if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, t));
-    tracksLayer.addLayer(trackLines.get(s.id));
+    if (showTracks) {
+      if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, t));
+      tracksLayer.addLayer(trackLines.get(s.id));
+    }
+    if (showReturns && t.v) {
+      if (!returnLines.has(s.id)) returnLines.set(s.id, returnLine(s, t));
+      returnsLayer.addLayer(returnLines.get(s.id));
+    }
   }
 }
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
@@ -164,17 +193,17 @@ map.on('overlayadd overlayremove', async (e) => {
     saveLayers();
     return;
   }
-  const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : null;
+  const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : null;
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
   saveLayers();
-  if (e.layer === tracksLayer && e.type === 'overlayadd') {
-    if (!tracksData) tracksData = await fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({}));
+  if (e.layer === tracksLayer || e.layer === returnsLayer) {
+    if (e.type === 'overlayadd') await ensureTracksData();
     renderTracks(filtered());
   }
 });
 L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
+  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
 
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
@@ -436,7 +465,7 @@ function detailHtml(d) {
     d.books?.length && ['Bibliografía', booksHtml(d.books)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
-    !d.slalom && d.track?.loop && ['Track', d.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
+    !d.slalom && d.track?.loop && ['Track', loopBadge(d) + loopToggleHtml(d.split)],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
@@ -559,7 +588,15 @@ async function select(id, { fly = true } = {}) {
     body.querySelector('[data-native]')?.addEventListener('click', () => {
       navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: CONFIG.shareUrl(d.id) }).catch(() => {});
     });
+    selTrack = null;
     if (s.tr) drawTrack(s, fly);
+    // Ruta circular: el mapa muestra solo el río; el botón añade (o quita) la vuelta fuera del agua.
+    body.querySelector('[data-loop-full]')?.addEventListener('click', (e) => {
+      const b = e.currentTarget;
+      const full = b.getAttribute('aria-pressed') !== 'true';
+      setLoopToggle(b, d.split, full);
+      drawTrack(s, true, full);
+    });
     panel.scrollTop = 0;
     document.title = `${d.river} · ${d.section} · The River Guide`;
     hit(id, 'mapa');
@@ -568,14 +605,20 @@ async function select(id, { fly = true } = {}) {
   }
 }
 
-/** Dibuja el trayecto por el cauce (si la sincronización lo ha calculado). */
-async function drawTrack(s, fly) {
+/**
+ * Dibuja el trayecto por el cauce (si la sincronización lo ha calculado). En las rutas circulares, por
+ * defecto solo el río; `full` añade la aproximación y la vuelta fuera del agua.
+ */
+let selTrack = null;
+async function drawTrack(s, fly, full = false) {
   const t = await loadTrack(s.id);
   if (!t || state.selected !== s.id) return;
   const d = await loadSection(s.id).catch(() => null);
   if (state.selected !== s.id) return;
-  drawTrackParts(L, selectionLayer, t, d?.split || null);
-  const whole = L.polyline(t.coords);
+  if (selTrack) selectionLayer.removeLayer(selTrack);
+  selTrack = L.layerGroup().addTo(selectionLayer);
+  const { line, landHidden } = drawTrackParts(L, selTrack, t, d?.split || null, { full });
+  const whole = landHidden ? line : L.polyline(t.coords);
   if (fly) {
     const mobile = window.innerWidth < 720;
     const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
@@ -632,10 +675,9 @@ function initialView() {
   if (layersOn.has('puntos')) map.addLayer(cluster);
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
-  if (layersOn.has('trazados')) {
-    map.addLayer(tracksLayer);
-    fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => { tracksData = d; renderTracks(filtered()); });
-  }
+  if (layersOn.has('trazados')) map.addLayer(tracksLayer);
+  if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
+  if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => renderTracks(filtered()));
   buildChips();
   refreshSelects();
   bindFilters();

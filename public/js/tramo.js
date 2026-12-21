@@ -2,7 +2,7 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js';
 import { flowArrows } from './flow-arrows.js';
-import { drawTrack } from './track-draw.js';
+import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
@@ -93,19 +93,44 @@ if (el && window.L && data.start) {
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());
 
   if (data.track) {
-    const splitP = data.split !== undefined ? Promise.resolve(data.split)
+    // En las circulares sin reparto en la página (generada antes que la ficha), se mira la ficha actual.
+    const splitP = data.split || (data.split !== undefined && !data.loop) ? Promise.resolve(data.split)
       : fetch(CONFIG.sectionUrl(data.id)).then((r) => (r.ok ? r.json() : null)).then((d) => d?.split || null).catch(() => null);
     Promise.all([trackPromise, splitP]).then(([t, split]) => {
       if (!t?.coords?.length) return;
       if (straightArrow) own.removeLayer(straightArrow);
-      const { split: hasSplit, canal, how } = drawTrack(L, own, t, split);
-      ownToFront();
-      // La leyenda sale de la sincronización, que no siempre sabe si el track es un GPX (los de Wikiloc): se corrige aquí.
+      // En las rutas circulares se dibuja solo el río; el botón junto a «↻ Ruta circular» añade la vuelta.
+      const trackGroup = L.layerGroup().addTo(own);
+      const paint = (full) => {
+        trackGroup.clearLayers();
+        const r = drawTrack(L, trackGroup, t, split, { full });
+        ownToFront();
+        legendLand(r.split && !r.landHidden, r.canal, r.how);
+        // La leyenda sale de la sincronización, que no siempre sabe si el track es un GPX (los de Wikiloc): se corrige aquí.
+        if (lgTrack) lgTrack.parentElement.lastChild.textContent = t.source === 'GPX' ? (r.landHidden ? 'Track GPS: tramo por el río' : 'Track GPS del descenso') : 'Cauce (OpenStreetMap, orientativo)';
+        return r;
+      };
       const lgTrack = [...document.querySelectorAll('.tr-legend .lg-line')].find((i) => !i.classList.length || i.className === 'lg-line');
-      if (lgTrack) lgTrack.parentElement.lastChild.textContent = t.source === 'GPX' ? 'Track GPS del descenso' : 'Cauce (OpenStreetMap, orientativo)';
-      if (hasSplit) legendLand(canal, how);
+      const { landHidden, line } = paint(false);
+      const fit = (full) => map.fitBounds(L.latLngBounds(full ? t.coords : line.getLatLngs()).extend(pts), { paddingTopLeft: [50, 56], paddingBottomRight: [50, 40], maxZoom: 15 });
       map.invalidateSize();
-      map.fitBounds(L.latLngBounds(t.coords).extend(pts), { paddingTopLeft: [50, 56], paddingBottomRight: [50, 40], maxZoom: 15 });
+      fit(!landHidden);
+      if (hasLandPart(split)) {
+        // Las fichas generadas antes de este botón no lo traen: se añade junto a la etiqueta.
+        let btn = document.querySelector('[data-loop-full]');
+        const badge = document.querySelector('.loop-badge');
+        if (!btn && badge) {
+          badge.insertAdjacentHTML('afterend', loopToggleHtml(split));
+          btn = document.querySelector('[data-loop-full]');
+        }
+        btn?.addEventListener('click', () => {
+          const full = btn.getAttribute('aria-pressed') !== 'true';
+          setLoopToggle(btn, split, full);
+          paint(full);
+          fit(full);
+          document.getElementById('mapa')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
     }).catch(() => {});
   }
 
@@ -152,10 +177,12 @@ if (el && window.L && data.start) {
   if (on.has('puntos')) map.addLayer(others);
 }
 
-/** Añade a la leyenda la línea de la parte en tierra (o por el canal). */
-function legendLand(canal, how) {
+/** Añade a la leyenda la línea de la parte en tierra (o por el canal), o la quita si no se dibuja. */
+function legendLand(show, canal, how) {
   const ul = document.querySelector('.tr-legend');
-  if (!ul || ul.querySelector('.lg-land')) return;
+  if (!ul) return;
+  ul.querySelector('.lg-land, .lg-canal')?.closest('li')?.remove();
+  if (!show) return;
   const li = document.createElement('li');
   li.innerHTML = canal
     ? '<i class="lg-line lg-canal"></i>Vuelta por el canal (en el agua)'

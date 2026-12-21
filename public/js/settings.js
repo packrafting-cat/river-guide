@@ -3,7 +3,7 @@ const KEY = 'rg-settings';
 
 export const DEFAULTS = {
   base: 'topo', // topo | osm | sat
-  layers: ['puntos'], // puntos, trazados
+  layers: ['puntos'], // puntos, trazados, vueltas
   view: 'default', // default | last | location | place
   place: { pais: '', region: '' },
   maxGrade: 0, // 0 = sin límite; 4 = ocultar V o más; 3 = ocultar IV o más

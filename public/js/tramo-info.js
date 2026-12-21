@@ -59,6 +59,17 @@ export function splitHtml(sp, fmt = (k) => `${String(k).replace('.', ',')} km`) 
 }
 
 /**
+ * Etiqueta «↻ Ruta circular» de la fila «Track» (ficha del mapa y ficha completa). Si el GPX está
+ * repartido entre el río y la vuelta, el mapa muestra solo el río y un botón al lado añade la vuelta.
+ */
+export function loopBadge(s) {
+  if (!s.track?.loop || s.slalom) return '';
+  if (s.split?.mode === 'canal') return '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>';
+  if (s.split && (s.split.before || 0) + (s.split.after || 0) > 0) return '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…). En el mapa se ve solo el tramo por el río; con el botón de al lado se ve también la vuelta.">↻ Ruta circular</span>';
+  return '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>';
+}
+
+/**
  * Caja con la distancia del trazado, junto a «Distancia»:
  *  - ruta circular o con aproximación → «Total» (río + tierra, todo el GPX)
  *  - si coincide con la distancia de la hoja (±10 %, mínimo 0,5 km) no se muestra: serían dos cajas iguales

@@ -193,6 +193,12 @@
     "top": 46.1,
     "src": "gpx"
   },
-  "split": null,
+  "split": {
+    "river": 7.5,
+    "before": 0,
+    "after": 9.9,
+    "mode": "bike",
+    "src": "auto"
+  },
   "durationEst": null
 }

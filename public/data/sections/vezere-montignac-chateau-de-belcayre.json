@@ -148,11 +148,17 @@
     "top": 4,
     "src": "gpx"
   },
-  "split": null,
+  "split": {
+    "river": 7.9,
+    "before": 0,
+    "after": 9.2,
+    "mode": "bike",
+    "src": "auto"
+  },
   "durationEst": {
-    "min": 3,
-    "max": 4,
-    "text": "3–4 h",
-    "basis": "distancia y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 1,1 m/km y dificultad y 9,2 km en bici"
   }
 }
