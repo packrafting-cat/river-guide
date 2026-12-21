@@ -390,7 +390,6 @@ function detailHtml(d) {
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !d.slalom && d.track?.loop && ['Track', d.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
-    ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
     d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
     d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
@@ -419,7 +418,7 @@ function detailHtml(d) {
         d.country && d.region && `<a href="/?${new URLSearchParams({ pais: d.country, region: d.region })}" data-crumb="region" title="Ver los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
         d.area && `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`,
       ].filter(Boolean).join(' › ')}</p>
-      <h2>${esc(d.river)}</h2>
+      <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
