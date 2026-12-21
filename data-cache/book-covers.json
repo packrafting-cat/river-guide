@@ -1,0 +1,22 @@
+{
+  "rivieres-nature": {
+    "src": "https://inflatablekayaksandpackrafts.com/wp-content/uploads/2022/02/rivieres-front.jpg",
+    "file": "rivieres-nature.jpg"
+  },
+  "al-sur-del-pirineo": {
+    "src": "https://portear.com/7524-large_default/libro-al-sur-del-pirineo.jpg",
+    "file": "al-sur-del-pirineo.jpg"
+  },
+  "kayak-en-galicia": {
+    "src": "https://www.canotier.com/sites/default/files/styles/illustration_full/public/upload/illustrations/kayak_en_galicia.jpg",
+    "file": "kayak-en-galicia.jpg"
+  },
+  "dkv-nordosteuropa": {
+    "src": "https://www.canotier.com/sites/default/files/styles/full/public/upload/illustrations/dkv_nordosteuropa.jpg",
+    "file": "dkv-nordosteuropa.jpg"
+  },
+  "deutschland-sudost": {
+    "src": "https://www.canotier.com/sites/default/files/styles/illustration_full/public/upload/illustrations/deutschland_sudost.jpg",
+    "file": "deutschland-sudost.jpg"
+  }
+}

@@ -1,6 +1,6 @@
 {
  "pages": 1595,
- "missing": 1589,
+ "missing": 1591,
  "list": [
   {
    "t": "Material",
@@ -59,6 +59,17 @@
   },
   {
    "t": "Comunidad de WhatsApp",
+   "pages": 937,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Unirse al grupo de WhatsApp",
    "pages": 937,
    "langs": [
     "en",
@@ -312,7 +323,7 @@
   },
   {
    "t": "Trazado:",
-   "pages": 612,
+   "pages": 613,
    "langs": [
     "en",
     "ca",
@@ -333,7 +344,7 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
+   "t": "Cauce (OpenStreetMap, orientativo)",
    "pages": 500,
    "langs": [
     "en",
@@ -344,8 +355,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 499,
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
+   "pages": 500,
    "langs": [
     "en",
     "ca",
@@ -730,7 +741,7 @@
   },
   {
    "t": "cauce de",
-   "pages": 140,
+   "pages": 141,
    "langs": [
     "en",
     "ca",
@@ -741,7 +752,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 140,
+   "pages": 141,
    "langs": [
     "en",
     "ca",
@@ -752,7 +763,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap.",
-   "pages": 140,
+   "pages": 141,
    "langs": [
     "en",
     "ca",
@@ -1708,17 +1719,6 @@
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
   },
   {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
-  },
-  {
    "t": "Desembarque la silla",
    "pages": 10,
    "langs": [
@@ -1926,6 +1926,17 @@
     "it"
    ],
    "example": "/rios/dora-baltea/t1-courmayeur-ponte-di-legno-clase-v/"
+  },
+  {
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Duero (ES020): Confederación Hidrográfica del Duero",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/etive/t2-middle-o-seccion-clasica/"
-  },
-  {
-   "t": "Koritnica Packraft Europe Meetup",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/"
   }
  ]
 }

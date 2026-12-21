@@ -1655,6 +1655,13 @@
   "matched": true,
   "at": "2026-12-18T08:06:27.075Z"
  },
+ "fojnicka-rijeka-buci-visoko": {
+  "key": "e9c224815e02",
+  "status": "ok",
+  "km": 3.27,
+  "matched": true,
+  "at": "2026-12-21T13:18:40.850Z"
+ },
  "fojnicka-rijeka-kiseljak-buci": {
   "key": "97385321b72c",
   "status": "ok",
