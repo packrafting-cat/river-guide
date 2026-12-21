@@ -16,7 +16,7 @@ export async function ingestPost(url, audience, payload) {
   const r = await fetch(url, { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
     body: JSON.stringify(payload), redirect: 'error', signal: AbortSignal.timeout(60000) });
   const result = await r.json().catch(() => null);
-  if (!r.ok || !result?.ok || result.auth !== 'oidc') throw Error('Ingestión OIDC: HTTP ' + r.status + (result?.error ? ' (' + String(result.error).slice(0, 100) + ')' : ''));
+  if (!r.ok || !result?.ok || result.auth !== 'oidc') throw Error('Ingestión OIDC: HTTP ' + r.status + (result?.error ? ' (' + String(result.error).slice(0, 100) + (typeof result.reason === 'string' && /^[a-z-]+$/.test(result.reason) ? '; ' + result.reason : '') + ')' : ''));
   return result;
 }
 /** La sonda autenticada no escribe datos; valida también que la versión de Pages está desplegada. */
@@ -28,7 +28,7 @@ export async function waitForIngest(url, audience) {
       console.log('Ingestión OIDC: autenticación verificada.');
       return;
     } catch (e) {
-      if (i === attempts - 1) throw e;
+      if (i === attempts - 1 || /; (issuer|audience|repository|repository-id|ref|workflow-ref|event|token-time|jwt-format|jwt-algorithm)\)/.test(e.message)) throw e;
       console.log('Esperando despliegue de Pages (intento ' + (i + 1) + '/' + attempts + ').');
       await sleep(10000);
     }

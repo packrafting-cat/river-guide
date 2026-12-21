@@ -564,7 +564,8 @@ async function main() {
     await loadWikilocGpx();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
     picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
-    if (!force && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
+    const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
+    if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
     } else {
       rows = await readSheet(token);
@@ -1102,10 +1103,19 @@ async function writeCompanions(sections) {
   if (!csvPath && (hasActionsOIDC() || process.env.GITHUB_ACTIONS === 'true')) {
     const url = (process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat').replace(/\/$/, '') + '/api/companions/data';
     const audience = 'river-guide-companions';
-    await waitForIngest(url, audience);
-    const result = await ingestPost(url, audience, priv);
-    if (result.companions !== priv.companions.length || result.rows !== priv.rows.length) throw Error('Compañeros: confirmación D1 no coincide');
-    console.log(`Compañeros: OIDC HTTP 200; D1 verificada: ${result.companions} compañeros, ${result.rows} filas; ${result.updated}.`);
+    const pendingFile = path.join(CACHE, 'companions-ingest-pending.json');
+    try {
+      await waitForIngest(url, audience);
+      const result = await ingestPost(url, audience, priv);
+      if (result.companions !== priv.companions.length || result.rows !== priv.rows.length) throw Error('Compañeros: confirmación D1 no coincide');
+      console.log(`Compañeros: OIDC HTTP 200; D1 verificada: ${result.companions} compañeros, ${result.rows} filas; ${result.updated}.`);
+      if (existsSync(pendingFile)) await unlink(pendingFile);
+    } catch (e) {
+      // No bloquea rutas, libros ni estadísticas por una avería de D1.
+      // Solo un indicador técnico, nunca datos privados, queda en el repositorio para reintentar.
+      await writeIfChanged(pendingFile, { pending: true });
+      console.error(`::error title=Compañeros D1 pendientes::${String(e.message).replace(/[\r\n]/g, ' ')}`);
+    }
   } else console.log('Compañeros: ejecución local; no se envían datos privados.');
   console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }

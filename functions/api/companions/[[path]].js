@@ -9,7 +9,7 @@
  *
  * Nada de esto es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
-import { verifyIngestOIDC } from '../../_lib/ingest-oidc.js';
+import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -35,8 +35,9 @@ export async function onRequest({ request, env, params }) {
 
   if (m === 'POST' && key === 'data') {
     const admin = isAdmin(request, env);
-    const oidc = !admin && await verifyIngestOIDC(request, 'companions');
-    if (!admin && !oidc) return json({ error: 'no autorizado' }, 401);
+    const reason = admin ? null : await inspectIngestOIDC(request, 'companions', { env });
+    const oidc = !admin && reason === null;
+    if (!admin && !oidc) return json({ error: 'no autorizado', reason }, 401);
     const text = await request.text();
     if (text.length > 4_000_000) return json({ error: 'demasiado grande' }, 413);
     let data;

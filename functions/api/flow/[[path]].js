@@ -17,7 +17,7 @@
  * rangos «3 años» y «Todo»).
  */
 import { SOURCES } from '../../_lib/flow-sources.js';
-import { verifyIngestOIDC } from '../../_lib/ingest-oidc.js';
+import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
@@ -384,7 +384,8 @@ async function refreshAll(db, env, request) {
  *   { src: 'saih-ebro', stations: { A017: [{ t, q, h }, …], … } }
  */
 async function ingest(db, env, request) {
-  if (!await verifyIngestOIDC(request, 'saih')) return json({ error: 'No autorizado' }, 401);
+  const reason = await inspectIngestOIDC(request, 'saih', { env });
+  if (reason) return json({ error: 'No autorizado', reason }, 401);
   const body = await request.json().catch(() => null);
   if (body?.probe === true) return json({ ok: true, auth: 'oidc' });
   const src = body?.src;

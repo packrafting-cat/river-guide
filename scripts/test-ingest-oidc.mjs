@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
-import { verifyIngestOIDC } from '../functions/_lib/ingest-oidc.js';
+import { verifyIngestOIDC, inspectIngestOIDC } from '../functions/_lib/ingest-oidc.js';
 import { onRequest as companions } from '../functions/api/companions/[[path]].js';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -56,4 +56,17 @@ test('OIDC permite escribir datos privados y confirma D1, pero no leerlos ni cam
   const previous = saved.body;
   assert.equal((await companions(ctx(jwt(), {companions:[],rows:[]}))).status,400);
   assert.equal(saved.body,previous);
+});
+
+test('usa emisor y JWKS de la configuración existente de Pages, sin confiar en el JWT', async () => {
+  const env = { OIDC_ISSUER: 'https://issuer.example.test', OIDC_JWKS_URL: 'https://keys.example.test/jwks' };
+  const fetcher = async url => {
+    assert.equal(url, env.OIDC_JWKS_URL);
+    return Response.json({ keys: [jwk] });
+  };
+  const options = { env, fetcher, now };
+  assert.equal(await inspectIngestOIDC(req(jwt({iss:env.OIDC_ISSUER})), 'companions', options), null);
+  assert.equal(await inspectIngestOIDC(req(jwt()), 'companions', options), 'issuer');
+  assert.equal(await inspectIngestOIDC(req(jwt({iss:env.OIDC_ISSUER, repository_id:'0'})), 'companions', options), 'repository-id');
+  assert.equal(await inspectIngestOIDC(req(jwt({iss:env.OIDC_ISSUER, workflow_ref:'x'})), 'companions', options), 'workflow-ref');
 });
