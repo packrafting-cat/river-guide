@@ -244,9 +244,8 @@ export function spotifyHtml(sp, { lazy = true } = {}) {
 }
 
 // ---------------------------------------------------------------- 41 · Topos Dirk©
-export const TOPOS_DIRK = { info: '/fuentes/#topos-dirk', mail: 'info@packrafting.cat' };
+export const TOPOS_DIRK = { info: '/fuentes/#topos-dirk', order: 'https://blog.packrafting.cat/topos-dirk-mapas-rios-aguas-bravas-packraft-kayak' };
 export function topoHtml(t, s) {
   if (!t) return '';
-  const subject = encodeURIComponent(`Topo Dirk© · ${s?.river || ''}${t.name ? ` (${t.name})` : ''}`);
-  return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="mailto:${TOPOS_DIRK.mail}?subject=${subject}">Pídelo</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
+  return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
 }
