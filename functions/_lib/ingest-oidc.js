@@ -14,7 +14,9 @@ const SCOPES = {
 const decoder = new TextDecoder(), encoder = new TextEncoder();
 const decode = (s) => {
   if (!/^[A-Za-z0-9_-]+$/.test(s)) throw Error('JWT malformado');
-  return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+  // Relleno «=»: el atob de algunos entornos (Workers) no acepta base64 sin él.
+  return Uint8Array.from(atob(b64 + '='.repeat((4 - b64.length % 4) % 4)), c => c.charCodeAt(0));
 };
 let cachedKeys, expires = 0;
 async function getKeys(fetcher, force = false) {
