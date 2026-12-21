@@ -65,6 +65,22 @@ if (el && window.L && data.start) {
     L.marker([p.la, p.lo], { icon: L.divIcon({ className: `pt-marker pt-${p.t}`, html: PT[p.t] || '📍', iconSize: [22, 22], iconAnchor: [11, 11] }), keyboard: false })
       .bindTooltip(`${pkTxt(p.pk)}${hx(p.n || '')}${p.g ? ` (${hx(p.g)})` : ''}`).addTo(own);
   }
+  // Pulsar una fila de la tabla de puntos centra el mapa en ese punto (como en Trailcode).
+  let ptMk = null;
+  for (const tr of document.querySelectorAll('#puntos tr[data-ll]')) {
+    const go = (e) => {
+      if (e.target.closest('a')) return;
+      const ll = tr.dataset.ll.split(',').map(Number);
+      ptMk?.remove();
+      ptMk = L.circleMarker(ll, { radius: 16, color: '#ffd400', weight: 3, fill: false, interactive: false }).addTo(map);
+      map.setView(ll, Math.max(map.getZoom(), 15));
+      document.getElementById('mapa')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('#puntos tr.on').forEach((x) => x.classList.remove('on'));
+      tr.classList.add('on');
+    };
+    tr.addEventListener('click', go);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+  }
   // El tramo siempre por encima de los demás; los puntos de embarque y desembarque, arriba del todo.
   const ownToFront = () => {
     own.eachLayer((l) => { if (l instanceof L.Path && !(l instanceof L.CircleMarker)) l.bringToFront(); });

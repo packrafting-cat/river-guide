@@ -220,13 +220,18 @@ export function pointsListHtml(pts, { max = 8, more = '' } = {}) {
   }).join('')}</ol>${pts.length > max ? `<p class="pts-more">${more || `y ${pts.length - max} puntos más`}</p>` : ''}`;
 }
 /** Filas de la tabla de la ficha completa (se mezclan con embarque y desembarque por PK). */
-export function pointRows(pts, links) {
+export function pointRows(pts, gmaps) {
   return (pts || []).map((p) => {
     const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
     const ll = p.lat != null ? [p.lat, p.lon] : null;
-    return { pk: p.pk, html: `<td>${pkFmt(p.pk)}</td><td><span class="wp-type wp-pt pt-${esc(p.type)}">${ico} ${esc(lab)}</span>${p.grade ? ` <i class="pt-grade">${esc(p.grade)}</i>` : ''}</td><td>${esc(p.name || '—')}${p.desc ? `<small class="pt-desc">${esc(p.desc)}</small>` : ''}${p.src === 'gpx' ? ' <small class="pt-src" title="Waypoint del track GPS">GPX</small>' : ''}</td><td class="mono">${ll ? `${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}` : '—'}</td><td class="wp-go">${ll ? links(ll) : ''}</td>` };
+    return { pk: p.pk, ll, cls: `pt-row pt-${p.type}`, html: `<td class="wp-pk">${pk2(p.pk)}</td>`
+      + `<td class="wp-name"><b>${esc(p.name || lab)}</b>${p.grade ? ` <i class="pt-grade">${esc(p.grade)}</i>` : ''}${p.src === 'gpx' ? ' <small class="pt-src" title="Waypoint del track GPS">GPX</small>' : ''}${p.desc ? `<small class="pt-desc">${esc(p.desc)}</small>` : ''}</td>`
+      + `<td class="wp-ico"><span class="wp-ic pt-${esc(p.type)}" title="${esc(lab)}" aria-label="${esc(lab)}">${ico}</span><small>${esc(lab)}</small></td>`
+      + `<td class="wp-ll">${ll ? `<a class="mono" href="${gmaps(ll)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</a>` : '—'}</td>` };
   });
 }
+/** PK con dos decimales («20,86»). */
+export const pk2 = (k) => (k == null ? '—' : (Math.round(k * 100) / 100).toFixed(2).replace('.', ','));
 
 // ---------------------------------------------------------------- 55 · autoría
 export function authorHtml(a) {

@@ -8,7 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, keyPoints, authorHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, spotifyHtml, topoHtml } from '../public/js/tramo-info.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
 
@@ -118,7 +118,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=12">
+  <link rel="stylesheet" href="/css/tramo.css?v=13">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -243,20 +243,24 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints${s.points?.length ? ` <small>${s.points.length + wps.length}</small>` : ''}</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
-              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
+              <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
               <tbody>${(() => {
-                const go = (p) => `<a href="${gPoint(p)}" target="_blank" rel="noopener">Google Maps</a><a href="${gRoute(p)}" target="_blank" rel="noopener">Cómo llegar</a><a href="${waze(p)}" target="_blank" rel="noopener">Waze</a>`;
+                // Embarque y desembarque: además del enlace de las coordenadas, «Cómo llegar» y Waze.
+                const go = (p) => `<span class="wp-go"><a href="${gRoute(p)}" target="_blank" rel="noopener">Cómo llegar</a><a href="${waze(p)}" target="_blank" rel="noopener">Waze</a></span>`;
                 const rows = [
-                  ...wps.map((w) => ({ pk: w.pk, end: w.type === 'Desembarque', html: `<td>${w.pk != null ? `${fmtKm(w.pk)} km` : '—'}</td><td><span class="wp-type wp-${w.type === 'Embarque' ? 'in' : 'out'}">${w.type}</span></td><td>${esc(w.name || '—')}</td><td class="mono">${fmtCoord(w.p)}</td><td class="wp-go">${go(w.p)}</td>` })),
-                  ...pointRows(s.points, go),
+                  ...wps.map((w) => {
+                    const end = w.type === 'Desembarque';
+                    return { pk: w.pk, end, ll: w.p, cls: `pt-row ${end ? 'wp-end' : 'wp-start'}`, html: `<td class="wp-pk">${pk2(w.pk)}</td><td class="wp-name"><b>${end ? 'Fin' : 'Inicio'}</b>${w.name ? `<small class="pt-desc">${esc(w.name)}</small>` : ''}</td><td class="wp-ico"><span class="wp-ic ${end ? 'wp-out' : 'wp-in'}" title="${w.type}" aria-label="${w.type}">${end ? '🏁' : '▶'}</span><small>${w.type}</small></td><td class="wp-ll"><a class="mono" href="${gPoint(w.p)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${fmtCoord(w.p)}</a>${go(w.p)}</td>` };
+                  }),
+                  ...pointRows(s.points, gPoint),
                 ];
-                // Embarque primero y desembarque al final; el resto por PK (los que no tienen PK, detrás).
+                // Inicio primero y fin al final; el resto por PK (los que no tienen PK, detrás).
                 rows.sort((a, b) => (a.end ? 1 : 0) - (b.end ? 1 : 0) || (a.pk ?? 1e9) - (b.pk ?? 1e9));
-                return rows.map((r) => `<tr>${r.html}</tr>`).join('');
+                return rows.map((r) => `<tr class="${r.cls}"${r.ll ? ` data-ll="${r.ll[0]},${r.ll[1]}" tabindex="0" title="Ver en el mapa"` : ''}>${r.html}</tr>`).join('');
               })()}</tbody>
             </table></div>
             ${s.end ? '' : '<p class="note">Falta la coordenada del desembarque en la hoja.</p>'}
-            <p class="note">${s.points?.length ? 'PK calculado sobre el track del tramo. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. ' : 'Aún no tenemos rápidos ni peligros situados en este tramo. '}Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Rápidos y peligros · ${s.river} · ${s.section}`)}">avísanos de cualquier cambio →</a></p>
+            <p class="note">${s.points?.length ? 'PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. ' : 'Aún no tenemos rápidos ni peligros situados en este tramo. '}Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Rápidos y peligros · ${s.river} · ${s.section}`)}">avísanos de cualquier cambio →</a></p>
           </section>
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
           ${s.highlights ? `<section id="peligros" class="tr-block tr-hazard"><h2>⚠️ Rápidos, peligros y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
@@ -347,7 +351,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=18"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=19"></script>');
 }
 
 const mainBasin = (list) => {
