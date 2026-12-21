@@ -666,13 +666,14 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const byKey = new Map();
   if (existsSync(calFile)) {
     for (const e of JSON.parse(await readFile(calFile, 'utf8'))) {
+      if (e.v) continue; // visitas sin descenso (45)
       const k = descentKey(e.r, e.s);
       if (!byKey.has(k)) byKey.set(k, new Set());
       byKey.get(k).add(e.d);
     }
   }
   // Días en el río (todas las entradas del calendario de sus tramos, por id o por nombre de río).
-  const calAll = existsSync(calFile) ? JSON.parse(await readFile(calFile, 'utf8')) : [];
+  const calAll = (existsSync(calFile) ? JSON.parse(await readFile(calFile, 'utf8')) : []).filter((e) => !e.v);
   const daysOf = (list) => {
     const ids = new Set(list.map((x) => x.id)), rn = norm(list[0].river);
     return calAll.filter((e) => ids.has(e.id) || norm(e.r) === rn).map((e) => ({ d: e.d, id: ids.has(e.id) ? e.id : null }));

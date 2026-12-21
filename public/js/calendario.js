@@ -1,5 +1,6 @@
 // Calendario de descensos: año navegable (qué días se ha remado) + lista cronológica con filtros.
 // Datos: /data/calendar.json (lo genera la sincronización a partir de la columna «Dia»).
+// 45 · Cifras reales: «n» = descensos (columna «#»), «kp» = km remados (columna «Km1»), «v» = visita sin descenso.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -33,7 +34,11 @@ const st = {
   blog: params.get('blog') || '',
   order: params.get('orden') || 'desc',
   img: params.get('imagen') === 'con' ? '1' : params.get('imagen') === 'sin' ? '0' : '',
+  kind: params.get('tipo') || '', // '' todo · 'desc' descensos · 'vis' visitas
 };
+const isVisit = (e) => !!e.v;
+const nOf = (e) => (e.v ? 0 : e.n ?? 1);
+const kmOf = (e) => (e.kp ?? e.k ?? 0);
 const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
 const thumbOf = (e) => (e.im ? (/^https:\/\/lh3\./.test(e.im) ? `${e.im}=w160-h160-c` : e.im) : `${LOGO}=w160-h160-c`);
 let all = [], years = [];
@@ -50,11 +55,14 @@ function saveUrl() {
   if (st.blog) p.set('blog', st.blog);
   if (st.order !== 'desc') p.set('orden', st.order);
   if (st.img) p.set('imagen', st.img === '1' ? 'con' : 'sin');
+  if (st.kind) p.set('tipo', st.kind);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
 // Filtros de la lista que también se aplican al calendario (texto, país, dificultad, artículo).
 function matchesFilters(e) {
+  if (st.kind === 'desc' && isVisit(e)) return false;
+  if (st.kind === 'vis' && !isVisit(e)) return false;
   if (st.country && e.c !== st.country && !(e.cs || []).includes(st.country)) return false;
   if (st.grade !== '' && String(gradeKey(e)) !== st.grade) return false;
   if (st.blog !== '' && String(e.b || 0) !== st.blog) return false;
@@ -78,11 +86,13 @@ function renderYear() {
   const byDay = new Map();
   for (const e of inYear) byDay.set(e.d, (byDay.get(e.d) || []).concat(e));
 
+  const done = inYear.filter((e) => !isVisit(e));
   const stats = {
-    days: byDay.size,
-    n: inYear.length,
-    km: fmtKm(inYear.reduce((a, e) => a + (e.k || 0), 0)),
-    rivers: new Set(inYear.map((e) => norm(e.r))).size,
+    days: new Set(done.map((e) => e.d)).size,
+    n: done.reduce((a, e) => a + nOf(e), 0),
+    km: fmtKm(done.reduce((a, e) => a + kmOf(e), 0)),
+    rivers: new Set(done.filter((e) => nOf(e)).map((e) => norm(e.r))).size,
+    vis: inYear.length - done.length,
   };
   for (const [k, v] of Object.entries(stats)) { const el = document.querySelector(`#cal-stats [data-k="${k}"]`); if (el) el.textContent = v; }
 
@@ -92,19 +102,23 @@ function renderYear() {
     const days = new Date(y, m + 1, 0).getDate();
     const offset = (first.getDay() + 6) % 7; // lunes = 0
     const mKey = `${y}-${pad(m + 1)}`;
-    const mCount = inYear.filter((e) => e.d.startsWith(mKey)).length;
+    const mIn = inYear.filter((e) => e.d.startsWith(mKey));
+    const mCount = mIn.reduce((a, e) => a + nOf(e), 0);
+    const mVis = mIn.filter(isVisit).length;
     let cells = DOW.map((d) => `<span class="dow">${d}</span>`).join('') + '<span></span>'.repeat(offset);
     for (let d = 1; d <= days; d++) {
       const k = iso(y, m, d);
       const list = byDay.get(k) || [];
-      const lvl = Math.min(list.length, 3);
-      const title = list.length ? `${d} de ${MONTHS[m]}: ${list.map((e) => `${e.r}${e.s ? ` · ${e.s}` : ''}`).join(' / ')}` : `${d} de ${MONTHS[m]}`;
+      const nd = list.reduce((a, e) => a + nOf(e), 0);
+      const paddled = list.some((e) => !isVisit(e));
+      const lvl = paddled ? `l${Math.max(1, Math.min(nd, 3))}` : 'vis';
+      const title = list.length ? `${d} de ${MONTHS[m]}: ${list.map((e) => `${e.r}${e.s ? ` · ${e.s}` : ''}${isVisit(e) ? ' (visita)' : nOf(e) > 1 ? ` ×${nOf(e)}` : ''}`).join(' / ')}` : `${d} de ${MONTHS[m]}`;
       cells += list.length
-        ? `<button type="button" class="day l${lvl}${st.day === k ? ' sel' : ''}${k === todayIso ? ' today' : ''}" data-day="${k}" title="${esc(title)}">${d}</button>`
+        ? `<button type="button" class="day ${lvl}${st.day === k ? ' sel' : ''}${k === todayIso ? ' today' : ''}" data-day="${k}" title="${esc(title)}">${d}</button>`
         : `<span class="day${k === todayIso ? ' today' : ''}">${d}</span>`;
     }
     html += `<div class="cal-month${st.month === mKey ? ' sel' : ''}">
-      <button type="button" class="cal-mname" data-month="${mKey}" ${mCount ? '' : 'disabled'}>${cap(MONTHS[m])}<small>${mCount ? `${mCount} descenso${mCount > 1 ? 's' : ''}` : ''}</small></button>
+      <button type="button" class="cal-mname" data-month="${mKey}" ${mIn.length ? '' : 'disabled'}>${cap(MONTHS[m])}<small>${mCount ? `${mCount} descenso${mCount > 1 ? 's' : ''}` : mVis ? `${mVis} visita${mVis > 1 ? 's' : ''}` : ''}</small></button>
       <div class="cal-grid">${cells}</div>
     </div>`;
   }
@@ -129,7 +143,7 @@ function renderList() {
   }
   if (st.order === 'asc') list = [...list].reverse();
   $('#list-title').textContent = `${title} · ${list.length}`;
-  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog || st.img);
+  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog || st.img || st.kind);
 
   if (!list.length) { $('#cal-out').innerHTML = '<p class="idx-empty">No hay descensos con estos filtros.</p>'; return; }
   let html = '', cur = '';
@@ -146,8 +160,8 @@ function renderList() {
     const dayLabel = dt.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
     const color = e.at ? AT : gradeColor(e.g1);
     const blog = e.u ? `<a class="bm ${e.b === 1 ? 'pub' : 'draft'}" href="${esc(e.u)}" target="_blank" rel="noopener">${e.b === 1 ? 'blog' : 'blog · en construcción'}</a>` : '';
-    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), e.k && `${fmtKm(e.k)} km`].filter(Boolean).join(' · '))}</small></span>`;
-    html += `<li><time datetime="${e.d}">${esc(dayLabel)}</time>${e.id ? `<a class="cal-item" href="/?t=${encodeURIComponent(e.id)}">${main}</a>` : `<div class="cal-item">${main}</div>`}${blog}</li>`;
+    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), isVisit(e) ? '' : kmOf(e) ? `${fmtKm(kmOf(e))} km remados` : '', nOf(e) > 1 ? `${nOf(e)} descensos` : ''].filter(Boolean).join(' · '))}</small></span>${isVisit(e) ? '<em class="vis-tag" title="Fuimos al río, pero no lo bajamos: hay información de primera mano, pero no cuenta como descenso ni suma km">👀 Visita</em>' : ''}`;
+    html += `<li${isVisit(e) ? ' class="is-vis"' : ''}><time datetime="${e.d}">${esc(dayLabel)}</time>${e.id ? `<a class="cal-item" href="/?t=${encodeURIComponent(e.id)}">${main}</a>` : `<div class="cal-item">${main}</div>`}${blog}</li>`;
   }
   $('#cal-out').innerHTML = html + '</ol>';
 }
@@ -169,10 +183,10 @@ function bind() {
     if (st.day || st.month) $('#list-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   const on = (id, k, ev = 'change') => $(id).addEventListener(ev, (e) => { st[k] = e.target.value; render(); });
-  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order'); on('#cal-img', 'img');
+  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order'); on('#cal-img', 'img'); on('#cal-kind', 'kind');
   $('#cal-clear').addEventListener('click', () => {
-    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '', img: '' });
-    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog', '#cal-img']) $(id).value = '';
+    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '', img: '', kind: '' });
+    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog', '#cal-img', '#cal-kind']) $(id).value = '';
     render();
   });
 }
@@ -193,7 +207,7 @@ async function init() {
   const countries = [...new Set(all.flatMap((e) => e.cs || [e.c]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#cal-country').innerHTML += countries.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#cal-q').value = st.q; $('#cal-scope').value = st.scope; $('#cal-country').value = st.country;
-  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img;
+  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img; $('#cal-kind').value = st.kind;
   bind();
   render();
 }

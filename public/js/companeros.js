@@ -31,11 +31,11 @@ async function main() {
   const byId = new Map(index.map((s) => [s.id, s]));
   let cur = people.find((c) => c.id === params.get('c')) || people[0];
   const render = () => {
-    const days = cal.filter((e) => (e.p || []).includes(cur.id)).sort((a, b) => b.d.localeCompare(a.d));
+    const days = cal.filter((e) => !e.v && (e.p || []).includes(cur.id)).sort((a, b) => b.d.localeCompare(a.d));
     const secs = [...new Map(days.filter((e) => e.id && byId.has(e.id)).map((e) => [e.id, byId.get(e.id)])).values()];
     const rivers = [...new Set(days.map((e) => e.r))].sort((a, b) => a.localeCompare(b, 'es'));
     const years = [...new Set(days.map((e) => e.d.slice(0, 4)))];
-    const km = days.reduce((t, e) => t + (e.k || 0), 0);
+    const km = days.reduce((t, e) => t + (e.kp ?? e.k ?? 0), 0);
     const countries = [...new Set(days.map((e) => e.c).filter(Boolean))];
     // Con quién más ha remado (entre los públicos)
     const mates = new Map();
@@ -61,7 +61,7 @@ async function main() {
           const s = e.id && byId.get(e.id);
           const others = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);
           return `<li><time datetime="${e.d}">${fmtDate(e.d)}</time> <i class="gb" style="background:${e.at ? '#4fb3d9' : gradeColor(e.g1)}">${esc(e.g || '–')}</i>
-            ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)} · ${esc(e.s || '')}</a>` : `${esc(e.r)} · ${esc(e.s || '')}`}${e.k ? ` <small>${fmtKm(e.k)} km</small>` : ''}
+            ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)} · ${esc(e.s || '')}</a>` : `${esc(e.r)} · ${esc(e.s || '')}`}${(e.kp ?? e.k) ? ` <small>${fmtKm(e.kp ?? e.k)} km</small>` : ''}
             ${others.length ? `<span class="muted"> · con ${others.map((o) => `<a href="?c=${encodeURIComponent(o.id)}" data-c="${esc(o.id)}">${esc(o.name)}</a>`).join(', ')}</span>` : ''}
             ${e.u && e.b === 1 ? ` <a class="bm pub" href="${esc(e.u)}" target="_blank" rel="noopener">blog</a>` : ''}</li>`;
         }).join('')}</ol>`).join('')}

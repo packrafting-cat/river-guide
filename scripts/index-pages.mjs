@@ -152,21 +152,59 @@ function sectionsPage(list, rivers, t, site) {
     + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
+// 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
+const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
+
+/** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
+function statsPage(t, site) {
+  return meta(t.head, {
+    title: 'Estadísticas de descensos y km remados · The River Guide by Packrafting.cat',
+    desc: 'Km remados, descensos, días en el río, ríos y países de Packrafting.cat, año a año: por mes, por río, por país y por dificultad.',
+    url: `${site}/estadisticas/`,
+  }).replace('</head>', `  ${STATS_CSS}\n</head>`) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Estadísticas</h1>
+      <p class="lead">Los km que hemos remado de verdad y los descensos que hemos hecho, año a año. Solo cuentan los descensos: los ríos que visitamos sin bajarlos no suman.</p>
+      ${STATS_TABS('estadisticas')}
+      <dl class="stats stats5" id="st-head">
+        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
+        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
+        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+      </dl>
+    </div>
+  </section>
+  <main class="wrap idx st">
+    <div class="idx-tools st-tools">
+      <label>Periodo <select id="st-year"><option value="">Todos los años</option></select></label>
+      <label>Tipo <select id="st-at"><option value="">Todo</option><option value="ww">Aguas bravas</option><option value="at">Aguas tranquilas</option></select></label>
+    </div>
+    <div id="st-out"><p class="loading">Cargando…</p></div>
+  </main>
+
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/estadisticas.js?v=1');
+}
+
 function calendarPage(t, site) {
   return meta(t.head, {
     title: 'Calendario de descensos · The River Guide by Packrafting.cat',
     desc: 'Calendario de los descensos en packraft y kayak de Packrafting.cat: qué días se ha remado, en qué ríos y con enlace a cada tramo y su crónica.',
     url: `${site}/calendario/`,
-  }) + `<section class="hero-guide hero-index">
+  }).replace('</head>', `  ${STATS_CSS}\n</head>`) + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Calendario de descensos</h1>
       <p class="lead">Los días que hemos remado, año a año. Pulsa un día o un mes para ver sus descensos; debajo tienes la lista completa con filtros.</p>
-      <dl class="stats" id="cal-stats">
+      ${STATS_TABS('calendario')}
+      <dl class="stats stats5" id="cal-stats">
         <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
         <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Km</dt><dd data-k="km">–</dd></div>
+        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
         <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
+        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis">–</dd></div>
       </dl>
     </div>
   </section>
@@ -177,7 +215,7 @@ function calendarPage(t, site) {
         <h2 id="cal-title">–</h2>
         <button type="button" class="btn" id="cal-next" aria-label="Año siguiente">›</button>
         <select id="cal-years" aria-label="Elegir año"></select>
-        <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos</span>
+        <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos <i class="vis"></i>visita</span>
       </div>
       <div class="cal-months" id="cal-months"></div>
     </section>
@@ -193,13 +231,14 @@ function calendarPage(t, site) {
         <label>Dificultad <select id="cal-grade"><option value="">Todas</option><option value="6">Aguas tranquilas</option><option value="1">I–II</option><option value="3">III</option><option value="4">IV</option><option value="5">V o más</option><option value="0">Sin grado</option></select></label>
         <label>Artículo <select id="cal-blog"><option value="">Todos</option><option value="1">Publicado</option><option value="2">En construcción</option><option value="0">Sin artículo</option></select></label>
         <label>Imagen <select id="cal-img"><option value="">Todas</option><option value="1">Con imagen</option><option value="0">Sin imagen</option></select></label>
+        <label>Tipo <select id="cal-kind"><option value="">Descensos y visitas</option><option value="desc">Solo descensos</option><option value="vis">Solo visitas</option></select></label>
         <label>Orden <select id="cal-order"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
       </div>
       <div id="cal-out"><p class="loading">Cargando…</p></div>
     </section>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/calendario.js?v=4');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/calendario.js?v=5');
 }
 
 function draftsPage(list, t, site) {
@@ -583,6 +622,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site), pic(1)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
@@ -603,7 +643,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Con quién hemos bajado cada río. Elige un compañero para ver su cronología, sus ríos y el mapa de sus tramos. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=2',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=3',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)))) n++;
   // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.
   const tPr = await template(publicDir, 'proponer');

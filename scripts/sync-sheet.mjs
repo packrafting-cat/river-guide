@@ -682,7 +682,7 @@ async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
   const descents = new Map();
-  for (const e of calendar.entries) if (e.id) descents.set(e.id, (descents.get(e.id) || 0) + 1);
+  for (const e of calendar.entries) if (e.id && !e.v) descents.set(e.id, (descents.get(e.id) || 0) + (e.n || 1));
   const next = {};
   const updates = [];
   for (const s of sections) {
@@ -734,9 +734,9 @@ async function writeExpeditions(sections) {
     const start = isoDate(g('a')), end = isoDate(g('b'));
     const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
     const set = new Set(ids);
-    const desc = calendar.entries.filter((e) => e.id && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const desc = calendar.entries.filter((e) => e.id && !e.v && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
     const days = new Set(desc.map((e) => e.d)).size;
-    const km = Math.round(desc.reduce((t, e) => t + (e.k || 0), 0));
+    const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
     const img = url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
     const blogs = [...new Set(secs.filter((s) => s.blogState === 'published').map((s) => s.links?.blog))].length;
@@ -1330,6 +1330,12 @@ function calendarRow(get, s, row) {
       return cs.length > 1 ? { cs } : {};
     })(),
     k: s ? s.km : num(get('km')),
+    // 45/42 · Lo que cuenta de verdad: «#» (BH) = descensos de esa fila y «Km1» (BI) = km remados.
+    // Fila con fecha pero sin descensos ni km = visita (información de primera mano, no suma).
+    ...(() => {
+      const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0);
+      return n || kp ? { n, kp: Math.round(kp * 100) / 100 } : { n: 0, kp: 0, v: 1 };
+    })(),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),
     // Miniatura de la imagen destacada (de la ficha, o la elegida en el asistente si no tiene ficha)
