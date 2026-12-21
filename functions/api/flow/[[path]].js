@@ -1,7 +1,7 @@
 /**
  * Caudal en tiempo real (backlog 72).
  *
- *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365  → { station, last, trend, series, daily, … }  (público)
+ *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
  *   GET /api/flow/refresh?max=20                    → pone al día las estaciones más atrasadas  (público, con freno)
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
@@ -12,7 +12,9 @@
  * el histórico crece aunque la fuente solo dé el último dato (ARSO). El recolector horario
  * (.github/workflows/flow-collect.yml) llama a /refresh para que el histórico no dependa de las visitas.
  *
- * Tablas: flow_stations (una fila por estación) y flow_readings (key = «fuente:estación», t, q m³/s, h m).
+ * Tablas: flow_stations (una fila por estación), flow_readings (key = «fuente:estación», t, q m³/s, h m; los
+ * últimos 400 días) y flow_daily (resumen por día: media, mín. y máx.; se guarda para siempre y alimenta los
+ * rangos «3 años» y «Todo»).
  */
 import { SOURCES } from '../../_lib/flow-sources.js';
 
@@ -20,7 +22,7 @@ const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 const BUCKET = 30 * 60e3;         // una lectura guardada cada 30 min
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
-const KEEP = 400 * DAY;           // histórico guardado
+const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'access-control-allow-origin': '*' },
@@ -32,6 +34,8 @@ async function ensure(db) {
       last_t INTEGER, last_q REAL, last_h REAL, error TEXT, meta TEXT, n_ok INTEGER DEFAULT 0, n_err INTEGER DEFAULT 0)`),
     db.prepare('CREATE TABLE IF NOT EXISTS flow_readings (key TEXT, t INTEGER, q REAL, h REAL, PRIMARY KEY (key, t)) WITHOUT ROWID'),
     db.prepare('CREATE TABLE IF NOT EXISTS flow_meta (k TEXT PRIMARY KEY, v TEXT)'),
+    db.prepare(`CREATE TABLE IF NOT EXISTS flow_daily (key TEXT, d INTEGER, q REAL, h REAL, qmin REAL, qmax REAL,
+      hmin REAL, hmax REAL, n INTEGER, PRIMARY KEY (key, d)) WITHOUT ROWID`),
   ]);
 }
 
@@ -145,22 +149,40 @@ function seriesFor(rows, days) {
  */
 const fnum = (v) => { const n = Number(v); return v == null || v === '' || !Number.isFinite(n) ? null : n; };
 const ymd = (t) => new Date(t).toISOString().slice(0, 10);
+const MAX_DAILY = 40000;          // unos 110 años de medias diarias, como mucho
+const ALL_FROM = Date.UTC(1900, 0, 1);
 const DAILY = {
   // Hub'Eau obs_elab: QmnJ = caudal medio diario en l/s.
-  hubeau: { credit: "Hub'Eau (medias diarias)", async get(sid, from) {
-    const r = await fetch(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=${encodeURIComponent(sid)}&grandeur_hydro_elab=QmnJ&date_debut_obs_elab=${ymd(from)}&size=2000&fields=date_obs_elab,resultat_obs_elab`, { headers: { accept: 'application/json' } });
-    if (!r.ok) throw new Error(`Hub'Eau ${r.status}`);
-    return ((await r.json()).data || []).map((x) => [Date.parse(x.date_obs_elab) + 12 * HOUR, fnum(x.resultat_obs_elab) == null ? null : fnum(x.resultat_obs_elab) / 1000, null]);
+  // Hay estaciones con datos desde 1900: se siguen las páginas («next») hasta MAX_DAILY puntos.
+  hubeau: { credit: "Hub'Eau", async get(sid, from) {
+    let url = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=${encodeURIComponent(sid)}&grandeur_hydro_elab=QmnJ&date_debut_obs_elab=${ymd(from)}&size=5000&fields=date_obs_elab,resultat_obs_elab`;
+    const out = [];
+    for (let page = 0; url && page < MAX_DAILY / 5000; page++) {
+      const r = await fetch(url, { headers: { accept: 'application/json' } });
+      if (!r.ok && r.status !== 206) throw new Error(`Hub'Eau ${r.status}`);
+      const j = await r.json();
+      for (const x of j.data || []) out.push([Date.parse(x.date_obs_elab) + 12 * HOUR, fnum(x.resultat_obs_elab) == null ? null : fnum(x.resultat_obs_elab) / 1000, null]);
+      url = j.next || null;
+    }
+    return out;
   } },
   // USGS: colección «daily», 00060 (ft³/s) con estadístico 00003 (media).
-  usgs: { credit: 'USGS (medias diarias)', async get(sid, from, env) {
+  usgs: { credit: 'USGS', async get(sid, from, env) {
     const key = env.USGS_API_KEY ? `&api_key=${encodeURIComponent(env.USGS_API_KEY)}` : '';
-    const r = await fetch(`https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-${encodeURIComponent(sid)}&parameter_code=00060&statistic_id=00003&datetime=${ymd(from)}/..&limit=2000${key}`, { headers: { accept: 'application/geo+json' } });
-    if (!r.ok) throw new Error(`USGS ${r.status}`);
-    return ((await r.json()).features || []).map((f) => {
-      const v = fnum(f.properties?.value);
-      return [Date.parse(f.properties?.time) + 12 * HOUR, v == null || v < -999 ? null : Math.round(v * 0.0283168 * 1000) / 1000, null];
-    });
+    let url = `https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-${encodeURIComponent(sid)}&parameter_code=00060&statistic_id=00003&datetime=${ymd(from)}/..&limit=10000&sortby=time${key}`;
+    const out = [];
+    for (let page = 0; url && page < MAX_DAILY / 10000; page++) {
+      const r = await fetch(url, { headers: { accept: 'application/geo+json' } });
+      if (!r.ok) throw new Error(`USGS ${r.status}`);
+      const j = await r.json();
+      for (const f of j.features || []) {
+        const v = fnum(f.properties?.value);
+        out.push([Date.parse(f.properties?.time) + 12 * HOUR, v == null || v < -999 ? null : Math.round(v * 0.0283168 * 1000) / 1000, null]);
+      }
+      const next = (j.links || []).find((l) => l.rel === 'next')?.href;
+      url = next ? next + (key && !next.includes('api_key=') ? key : '') : null;
+    }
+    return out.sort((a, b) => a[0] - b[0]);
   } },
 };
 async function dailyBefore(src, sid, from, to, env) {
@@ -172,7 +194,7 @@ async function dailyBefore(src, sid, from, to, env) {
     const hit = c && await c.match(cacheKey);
     let pts = hit ? await hit.json() : null;
     if (!pts) {
-      pts = await withTimeout(D.get(sid, from, env), 15000);
+      pts = await withTimeout(D.get(sid, from, env), to - from > 400 * DAY ? 25000 : 15000);
       if (!Array.isArray(pts)) pts = [];
       if (c && pts.length) await c.put(cacheKey, new Response(JSON.stringify(pts), { headers: { 'cache-control': 'public, max-age=43200', 'content-type': 'application/json' } }));
     }
@@ -180,11 +202,73 @@ async function dailyBefore(src, sid, from, to, env) {
   } catch { return []; }
 }
 
+/**
+ * Estadísticas del periodo (49): mínimo y máximo (con su fecha) y media de caudal y de nivel.
+ * La media se pondera por días (media de las medias diarias), para que los tramos con lecturas cada 30 min
+ * no pesen más que los que solo tienen la media del día. Los puntos pueden traer mín./máx. del día (flow_daily).
+ */
+function statsFor(points, t0) {
+  const out = {};
+  for (const [i, k] of [[1, 'q'], [2, 'h']]) {
+    const days = new Map();
+    let mn = null, mx = null;
+    for (const p of points) {
+      if (p[0] < t0 || p[i] == null) continue;
+      const lo = p[i + 2] ?? p[i], hi = p[i + 4] ?? p[i];
+      if (!mn || lo < mn[1]) mn = [p[0], lo];
+      if (!mx || hi > mx[1]) mx = [p[0], hi];
+      const d = Math.floor(p[0] / DAY);
+      const b = days.get(d) || [0, 0];
+      b[0] += p[i]; b[1]++;
+      days.set(d, b);
+    }
+    if (!days.size) continue;
+    let sum = 0;
+    for (const [v, n] of days.values()) sum += v / n;
+    out[k] = { min: round(mn[1]), tmin: mn[0], max: round(mx[1]), tmax: mx[0], mean: round(sum / days.size), days: days.size };
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** Medias por intervalo de una serie ya diaria (para «Todo»: semanas o meses, según lo largo que sea). */
+function coarsen(series, step) {
+  const m = new Map();
+  for (const [t, q, h] of series) {
+    const k = Math.floor(t / step);
+    const b = m.get(k) || { t: 0, n: 0, q: 0, nq: 0, h: 0, nh: 0 };
+    b.t += t; b.n++;
+    if (q != null) { b.q += q; b.nq++; }
+    if (h != null) { b.h += h; b.nh++; }
+    m.set(k, b);
+  }
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  return [...m.values()].map((b) => [Math.round(b.t / b.n), b.nq ? r3(b.q / b.nq) : null, b.nh ? r3(b.h / b.nh) : null]);
+}
+
+/**
+ * Resumen diario (flow_daily): media, mín. y máx. de cada día completo, desde el último día resumido
+ * (repasando los 2 anteriores por si llegaron lecturas tarde). Así el histórico propio no se pierde
+ * cuando se borran las lecturas de más de 400 días.
+ */
+async function rollup(db) {
+  const today = Math.floor(Date.now() / DAY) * DAY;
+  const last = await db.prepare("SELECT v FROM flow_meta WHERE k = 'rollup'").first();
+  const from = last ? Number(last.v) - 2 * DAY : 0;
+  await db.prepare(`INSERT OR REPLACE INTO flow_daily (key, d, q, h, qmin, qmax, hmin, hmax, n)
+    SELECT key, (t / ${DAY}) * ${DAY}, ROUND(AVG(q), 3), ROUND(AVG(h), 3), MIN(q), MAX(q), MIN(h), MAX(h), COUNT(*)
+    FROM flow_readings WHERE t >= ?1 AND t < ?2 GROUP BY key, t / ${DAY}`).bind(from, today).run();
+  await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('rollup', ?1)").bind(String(today)).run();
+}
+
 async function station(db, env, request, src, sid) {
   const list = await stationList(env, request);
   const info = list.get(`${src}:${sid}`);
   if (!SOURCES[src] || !info) return json({ error: 'Estación desconocida: no está en la hoja de Packrafting.cat' }, 404);
-  const days = Math.min(Math.max(Number(new URL(request.url).searchParams.get('days')) || 7, 1), 365);
+  const q = new URL(request.url).searchParams.get('days');
+  const all = q === 'all';
+  const days = all ? null : Math.min(Math.max(Number(q) || 7, 1), 1095);
+  const long = all || days > 365;            // «3 años» y «Todo»: por días, desde flow_daily
+  const t0 = all ? 0 : Date.now() - days * DAY;
   const key = `${src}:${sid}`;
   let row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   let note = null;
@@ -193,14 +277,57 @@ async function station(db, env, request, src, sid) {
     if (!r.ok) note = r.error;
     row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   }
-  const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Date.now() - days * DAY).all();
-  let series = seriesFor(results || [], days);
   const first = await db.prepare('SELECT MIN(t) AS t FROM flow_readings WHERE key = ?1').bind(key).first();
+  const firstDay = await db.prepare('SELECT MIN(d) AS d FROM flow_daily WHERE key = ?1').bind(key).first();
+  let series, statPts;
+  if (!long) {
+    const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, t0).all();
+    statPts = (results || []).map((r) => [r.t, r.q, r.h]);
+    series = seriesFor(results || [], days);
+  } else {
+    // Días ya resumidos + lecturas de los días que aún no lo están (hoy y, como mucho, algún día atrasado).
+    const { results: dd } = await db.prepare('SELECT d, q, h, qmin, qmax, hmin, hmax FROM flow_daily WHERE key = ?1 AND d >= ?2 ORDER BY d').bind(key, Math.floor(t0 / DAY) * DAY).all();
+    const lastD = dd?.length ? dd.at(-1).d + DAY : t0;
+    const { results: rr } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Math.max(lastD, t0)).all();
+    const byDay = new Map();
+    for (const r of rr || []) {
+      const d = Math.floor(r.t / DAY) * DAY;
+      const b = byDay.get(d) || { q: [], h: [] };
+      if (r.q != null) b.q.push(r.q);
+      if (r.h != null) b.h.push(r.h);
+      byDay.set(d, b);
+    }
+    const avg = (a) => (a.length ? round(a.reduce((x, y) => x + y, 0) / a.length) : null);
+    // Punto = [t, q, h, qmin, hmin, qmax, hmax] (los cuatro últimos solo para las estadísticas).
+    statPts = [
+      ...(dd || []).map((r) => [r.d + 12 * HOUR, r.q, r.h, r.qmin, r.hmin, r.qmax, r.hmax]),
+      ...[...byDay].map(([d, b]) => [d + 12 * HOUR, avg(b.q), avg(b.h), b.q.length ? Math.min(...b.q) : null, b.h.length ? Math.min(...b.h) : null, b.q.length ? Math.max(...b.q) : null, b.h.length ? Math.max(...b.h) : null]),
+    ];
+    series = statPts.map((p) => [p[0], p[1], p[2]]);
+  }
   let daily = null;
-  if (days > 30) {
-    const to = series.length ? series[0][0] : Date.now();
-    const d = await dailyBefore(src, sid, Date.now() - days * DAY, to, env);
-    if (d.length) { series = [...d, ...series]; daily = { until: to, n: d.length, credit: DAILY[src].credit }; }
+  if (all || days > 30) {
+    const to = series.length ? series[0][0] - (long ? 12 * HOUR : 0) : Date.now();
+    const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
+    if (d.length) {
+      series = [...d, ...series];
+      statPts = [...d, ...statPts];
+      daily = { from: d[0][0], until: to, n: d.length, credit: DAILY[src].credit };
+    }
+  }
+  const stats = statsFor(statPts, t0);
+  // La tendencia sale siempre de las lecturas de las últimas horas (en los rangos largos la serie es diaria).
+  let recent = series;
+  if (long || (days || 0) > 7) {
+    const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Date.now() - 8 * HOUR).all();
+    recent = (results || []).map((r) => [r.t, r.q, r.h]);
+  }
+  // «Todo» puede abarcar décadas: semanas hasta 12 años y meses a partir de ahí.
+  let step = null;
+  if (all && series.length > 1) {
+    const span = series.at(-1)[0] - series[0][0];
+    step = span > 12 * 365 * DAY ? 30 * DAY : span > 3 * 365 * DAY ? 7 * DAY : null;
+    if (step) series = coarsen(series, step);
   }
   const S = SOURCES[src];
   // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
@@ -211,8 +338,10 @@ async function station(db, env, request, src, sid) {
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home },
-    last, trend: { q: trend(series, 1), h: trend(series, 2) }, stale: last ? Date.now() - last.t > 6 * HOUR : null,
-    series, days, since: first?.t || null, daily,
+    last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > 6 * HOUR : null,
+    series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
+    since: Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity) === Infinity ? null : Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity),
+    daily,
     fetched: row?.fetched || null, error: row?.error || note || null,
   }, 200, 'public, max-age=300');
 }
@@ -240,7 +369,8 @@ async function refreshAll(db, env, request) {
   // Limpieza de lecturas viejas, una vez al día.
   const pruned = await db.prepare("SELECT v FROM flow_meta WHERE k = 'prune'").first();
   if (!pruned || Date.now() - Number(pruned.v) > DAY) {
-    await db.prepare('DELETE FROM flow_readings WHERE t < ?1').bind(Date.now() - KEEP).run();
+    await rollup(db); // antes de borrar: lo viejo queda resumido por días
+    await db.prepare('DELETE FROM flow_readings WHERE t < ?1').bind(Math.floor((Date.now() - KEEP) / DAY) * DAY).run();
     await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('prune', ?1)").bind(String(Date.now())).run();
   }
   return json({ stations: list.length, refreshed: done.length, pending: Math.max(todo.length - done.length, 0), done });
