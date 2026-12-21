@@ -1,6 +1,6 @@
 {
  "pages": 1813,
- "missing": 1850,
+ "missing": 1858,
  "list": [
   {
    "t": "Material",
@@ -1114,17 +1114,6 @@
    "example": "/cuencas/acheronte/"
   },
   {
-   "t": "Con quién hemos bajado cada río. Elige un compañero para ver su cronología, sus ríos y el mapa de sus tramos. Solo salen quienes han aceptado aparecer.",
-   "pages": 61,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/alex-carmona/"
-  },
-  {
    "t": "Todos los compañeros de ruta",
    "pages": 60,
    "langs": [
@@ -1365,6 +1354,17 @@
     "it"
    ],
    "example": "/rios/deza/t1-train-section/"
+  },
+  {
+   "t": "Socio de la Asociación Packrafting.cat",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/alex-carmona/"
   },
   {
    "t": "Chris Cuozzo",
@@ -1816,6 +1816,17 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
+   "t": "Compañero de ruta de Packrafting.cat",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/amit/"
   },
   {
    "t": "Lluís Carbó",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rowild packraft Playlist Marruecos 2024",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/ahansal-integral/"
   }
  ]
 }
