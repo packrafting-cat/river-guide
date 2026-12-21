@@ -11,6 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
+import { placePath } from './places.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -457,10 +458,10 @@ function detailHtml(d) {
     ${d.image ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="hero hero-empty"></div>'}
     <div class="detail-pad">
       <p class="crumbs">${[
-        d.country && `<a href="/?${new URLSearchParams({ pais: d.country })}" data-crumb="pais" title="Ver los tramos de ${esc(d.country)}">${esc(d.country)}</a>`,
-        d.country && d.region && `<a href="/?${new URLSearchParams({ pais: d.country, region: d.region })}" data-crumb="region" title="Ver los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
+        d.country && `<a href="${placePath(d.country)}" data-crumb="pais" title="Filtrar el mapa por ${esc(d.country)}">${esc(d.country)}</a>`,
+        d.country && d.region && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
         d.area && `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`,
-      ].filter(Boolean).join(' › ')}</p>
+      ].filter(Boolean).join(' › ')}${d.country ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
