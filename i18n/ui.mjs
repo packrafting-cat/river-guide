@@ -38,6 +38,7 @@ export default [
   ['★★★ o más', '★★★ or more', '★★★ o més', '★★★ ou plus', '★★★ o più'],
   ['★★★★ o más', '★★★★ or more', '★★★★ o més', '★★★★ ou plus', '★★★★ o più'],
   ['Incluir tramos pendientes de revisar', 'Include sections pending review', 'Inclou trams pendents de revisar', 'Inclure les tronçons à vérifier', 'Includi i tratti da verificare'],
+  ['Solo tramos pendientes de revisar', 'Only sections pending review', 'Només trams pendents de revisar', 'Seulement les tronçons à vérifier', 'Solo i tratti da verificare'],
   ['Limpiar filtros', 'Clear filters', 'Neteja els filtres', 'Effacer les filtres', 'Azzera i filtri'],
   ['Mapa de ríos y tramos para packraft y kayak recorridos y documentados por la asociación Packrafting.cat.', 'Map of packraft and kayak rivers and sections paddled and documented by the Packrafting.cat association.', "Mapa de rius i trams per a packraft i caiac recorreguts i documentats per l'associació Packrafting.cat.", "Carte des rivières et tronçons de packraft et de kayak parcourus et documentés par l'association Packrafting.cat.", "Mappa di fiumi e tratti per packraft e kayak percorsi e documentati dall'associazione Packrafting.cat."],
   ['Nuevos tramos', 'New sections', 'Trams nous', 'Nouveaux tronçons', 'Nuovi tratti'],

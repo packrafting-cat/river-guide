@@ -17,7 +17,7 @@ const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const SET = getSettings();
 // Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
-const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'exp'].some((k) => params.has(k));
+const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'exp'].some((k) => params.has(k));
 const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
@@ -31,6 +31,7 @@ const state = {
   rating: Number(params.get('val') || 0),
   blog: params.get('blog') === '1',
   all: params.get('todos') === '1' || (!urlHasFilters && SET.showUnverified),
+  pending: params.get('pendientes') === '1', // solo tramos pendientes de revisar (Map = 0)
   selected: params.get('t') || '',
   exp: params.get('exp') || '',
 };
@@ -47,6 +48,7 @@ function syncUrl() {
   if (state.rating) p.set('val', state.rating);
   if (state.blog) p.set('blog', '1');
   if (state.all) p.set('todos', '1');
+  if (state.pending) p.set('pendientes', '1');
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
   if (!(layersOn.size === 1 && layersOn.has('puntos'))) p.set('capa', [...layersOn].join(',') || 'ninguna');
@@ -232,10 +234,12 @@ function markerFor(s) {
 }
 
 // --------------------------------------------------------------- filtros
+/** Verificación: «Solo pendientes» muestra solo Map = 0; si no, los verificados y, con «Incluir…», también los pendientes. */
+const byStatus = (s) => (state.pending ? !s.ok : state.all || s.ok);
 function filtered() {
   return all.filter((s) =>
     (!expIds || expIds.has(s.id)) &&
-    (state.all || s.ok) &&
+    byStatus(s) &&
     (!state.country || inCountry(s, state.country)) &&
     (!state.region || s.rg === state.region) &&
     (!state.basin || s.cu === state.basin) &&
@@ -247,7 +251,7 @@ function filtered() {
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all || state.pending].filter(Boolean).length;
 }
 
 let firstRender = true;
@@ -289,7 +293,7 @@ function countBy(list, key) {
 }
 
 function refreshSelects() {
-  const base = all.filter((s) => state.all || s.ok);
+  const base = all.filter(byStatus);
   fillSelect($('#f-country'), countCountries(base), state.country, 'Todos');
   fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
   fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
@@ -316,7 +320,17 @@ function bindFilters() {
   $('#f-blog').checked = state.blog;
   $('#f-blog').addEventListener('change', (e) => { state.blog = e.target.checked; render(); });
   $('#f-all').checked = state.all;
-  $('#f-all').addEventListener('change', (e) => { state.all = e.target.checked; refreshSelects(); render(); });
+  $('#f-all').addEventListener('change', (e) => {
+    state.all = e.target.checked;
+    if (state.all && state.pending) { state.pending = false; $('#f-pending').checked = false; }
+    refreshSelects(); render();
+  });
+  $('#f-pending').checked = state.pending;
+  $('#f-pending').addEventListener('change', (e) => {
+    state.pending = e.target.checked;
+    if (state.pending && state.all) { state.all = false; $('#f-all').checked = false; }
+    refreshSelects(); render({ fit: state.pending });
+  });
 
   $('#f-grades').addEventListener('click', (e) => {
     const b = e.target.closest('[data-grade]'); if (!b) return;
@@ -331,9 +345,9 @@ function bindFilters() {
     b.setAttribute('aria-pressed', state.kinds.has(k)); render();
   });
   $('#btn-reset').addEventListener('click', () => {
-    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false });
+    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false });
     state.grades.clear(); state.kinds.clear();
-    $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false;
+    $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false;
     buildChips(); refreshSelects(); render();
     map.setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
   });
@@ -356,7 +370,7 @@ function bindSearch() {
   const show = () => {
     const q = input.value.trim();
     if (q.length < 2) { results.hidden = true; return; }
-    current = all.filter((s) => (state.all || s.ok) && matches(s, q)).slice(0, 8);
+    current = all.filter((s) => byStatus(s) && matches(s, q)).slice(0, 8);
     active = -1;
     results.innerHTML = current.length
       ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${colorFor(s)}"></i><span><b>${esc(s.r)}</b> · ${esc(s.s)}${s.hz ? ' <span title="Rápidos y peligros">⚠️</span>' : ''}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
@@ -687,7 +701,7 @@ function initialView() {
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
   if (state.selected) {
     const s = all.find((x) => x.id === state.selected);
-    if (s && !s.ok) { state.all = true; $('#f-all').checked = true; render(); }
+    if (s && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
     select(state.selected, { fly: true });
   }
 })();
