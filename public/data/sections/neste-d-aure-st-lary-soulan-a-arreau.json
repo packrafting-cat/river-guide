@@ -375,6 +375,7 @@
   },
   "page": "/rios/neste-d-aure/st-lary-soulan-a-arreau/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 11.7,
     "drop": 120,
@@ -382,7 +383,6 @@
     "top": 16.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

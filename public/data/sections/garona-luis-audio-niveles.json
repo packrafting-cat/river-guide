@@ -180,6 +180,7 @@
   },
   "page": "/rios/garona/luis-audio-niveles/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.9,
     "drop": 97,
@@ -187,7 +188,6 @@
     "top": 17.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

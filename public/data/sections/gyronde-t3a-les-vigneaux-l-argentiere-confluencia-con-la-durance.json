@@ -138,6 +138,7 @@
   },
   "page": "/rios/gyronde/t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 3,
     "drop": 50,
@@ -145,7 +146,6 @@
     "top": 21.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

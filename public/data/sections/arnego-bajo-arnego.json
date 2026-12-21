@@ -327,6 +327,7 @@
   },
   "page": "/rios/arnego/bajo-arnego/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.1,
     "drop": 36,
@@ -334,7 +335,6 @@
     "top": 12,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

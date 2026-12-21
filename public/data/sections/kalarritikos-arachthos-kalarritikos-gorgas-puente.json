@@ -103,19 +103,19 @@
   },
   "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",
   "engagement": null,
-  "profile": {
-    "km": 29.3,
-    "drop": 693,
-    "grad": 23.6,
-    "top": 96,
-    "src": "gpx"
-  },
   "split": {
     "river": 16.6,
     "before": 31,
     "after": 0,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 29.3,
+    "drop": 693,
+    "grad": 23.6,
+    "top": 96,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 6,

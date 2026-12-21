@@ -227,6 +227,7 @@
   },
   "page": "/rios/ganges/t1-nacimiento-del-ganges-en-devprayag-a-kaudilaya/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 30.1,
     "drop": 53,
@@ -234,6 +235,5 @@
     "top": 13.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

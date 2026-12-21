@@ -204,6 +204,7 @@
   },
   "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 2.2,
     "drop": 38,
@@ -211,7 +212,6 @@
     "top": 25.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -180,6 +180,7 @@
   },
   "page": "/rios/voidomatis/vikos-gorge/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 12,
     "drop": 331,
@@ -187,7 +188,6 @@
     "top": 153.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

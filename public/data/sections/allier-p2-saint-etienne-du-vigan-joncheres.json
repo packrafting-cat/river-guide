@@ -150,6 +150,7 @@
   },
   "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.6,
     "drop": 43,
@@ -157,6 +158,5 @@
     "top": 14.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

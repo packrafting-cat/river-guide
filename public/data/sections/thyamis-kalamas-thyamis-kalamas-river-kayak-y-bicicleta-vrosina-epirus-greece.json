@@ -178,19 +178,19 @@
   },
   "page": "/rios/thyamis-kalamas/thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece/",
   "engagement": null,
-  "profile": {
-    "km": 21.6,
-    "drop": 51,
-    "grad": 2.4,
-    "top": 7.1,
-    "src": "gpx"
-  },
   "split": {
     "river": 21.6,
     "before": 0,
     "after": 26.8,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 21.6,
+    "drop": 51,
+    "grad": 2.4,
+    "top": 7.1,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 6.5,

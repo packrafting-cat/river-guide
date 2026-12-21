@@ -230,6 +230,7 @@
   },
   "page": "/rios/gardon/gorges-del-gardon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 22.1,
     "drop": 25,
@@ -237,7 +238,6 @@
     "top": 2.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,

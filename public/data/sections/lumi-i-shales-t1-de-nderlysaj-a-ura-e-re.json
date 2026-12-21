@@ -308,6 +308,7 @@
   },
   "page": "/rios/lumi-i-shales/t1-de-nderlysaj-a-ura-e-re/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.1,
     "drop": 188,
@@ -315,7 +316,6 @@
     "top": 45.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

@@ -346,6 +346,7 @@
   },
   "page": "/rios/mandakini/t1-lower-mandakini/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.7,
     "drop": 94,
@@ -353,6 +354,5 @@
     "top": 30.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

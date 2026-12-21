@@ -706,6 +706,7 @@
   },
   "page": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 36.5,
     "drop": 43,
@@ -713,7 +714,6 @@
     "top": 7.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 8,
     "max": 11,

@@ -353,6 +353,7 @@
   },
   "page": "/rios/tormes/alto-tormes/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.1,
     "drop": 131,
@@ -360,7 +361,6 @@
     "top": 12.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

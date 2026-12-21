@@ -99,6 +99,7 @@
   },
   "page": "/rios/kuusinkijoki/t6-kuusinkijoki/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15.7,
     "drop": 81,
@@ -106,7 +107,6 @@
     "top": 11,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

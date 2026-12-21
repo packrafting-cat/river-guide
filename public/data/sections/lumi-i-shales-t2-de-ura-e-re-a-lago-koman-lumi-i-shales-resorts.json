@@ -176,6 +176,7 @@
   },
   "page": "/rios/lumi-i-shales/t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15.1,
     "drop": 275,
@@ -183,7 +184,6 @@
     "top": 63.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 5,

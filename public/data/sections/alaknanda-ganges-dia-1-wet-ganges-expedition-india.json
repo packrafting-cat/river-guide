@@ -220,6 +220,7 @@
   },
   "page": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 29.8,
     "drop": 66,
@@ -227,6 +228,5 @@
     "top": 16.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

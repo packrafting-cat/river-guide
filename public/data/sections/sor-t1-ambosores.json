@@ -157,8 +157,8 @@
   },
   "page": "/rios/sor/t1-ambosores/",
   "engagement": null,
-  "profile": null,
   "split": null,
+  "profile": null,
   "durationEst": {
     "min": 2.5,
     "max": 3,

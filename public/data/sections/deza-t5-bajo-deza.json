@@ -328,6 +328,7 @@
   },
   "page": "/rios/deza/t5-bajo-deza/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8,
     "drop": 63,
@@ -335,7 +336,6 @@
     "top": 14.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

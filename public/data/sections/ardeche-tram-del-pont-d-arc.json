@@ -234,6 +234,7 @@
   },
   "page": "/rios/ardeche/tram-del-pont-d-arc/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 27.4,
     "drop": 37,
@@ -241,7 +242,6 @@
     "top": 8.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

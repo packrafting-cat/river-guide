@@ -600,6 +600,7 @@
   },
   "page": "/rios/cabe/t2-bajo-cabe/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.2,
     "drop": 82,
@@ -607,7 +608,6 @@
     "top": 17.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

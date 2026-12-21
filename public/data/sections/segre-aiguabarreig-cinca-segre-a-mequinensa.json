@@ -113,6 +113,7 @@
   },
   "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.9,
     "drop": 4,
@@ -120,7 +121,6 @@
     "top": 2.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

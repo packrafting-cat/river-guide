@@ -149,6 +149,7 @@
   },
   "page": "/rios/cinca/t3-albalate-a-fraga/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 33.5,
     "drop": 76,
@@ -156,7 +157,6 @@
     "top": 5.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7,
     "max": 10,

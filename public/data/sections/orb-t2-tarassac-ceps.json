@@ -292,8 +292,8 @@
     "v": "E1",
     "src": "Eaux-Vives"
   },
-  "profile": null,
   "split": null,
+  "profile": null,
   "durationEst": {
     "min": 4.5,
     "max": 6,

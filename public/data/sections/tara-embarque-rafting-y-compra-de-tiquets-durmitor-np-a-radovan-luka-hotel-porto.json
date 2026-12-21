@@ -171,6 +171,7 @@
   },
   "page": "/rios/tara/embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 26,
     "drop": 85,
@@ -178,7 +179,6 @@
     "top": 10.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

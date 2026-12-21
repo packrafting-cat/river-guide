@@ -415,6 +415,7 @@
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 25.4,
     "drop": 193,
@@ -422,7 +423,6 @@
     "top": 36.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6,
     "max": 8.5,

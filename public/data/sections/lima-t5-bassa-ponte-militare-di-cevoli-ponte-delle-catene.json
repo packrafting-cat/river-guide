@@ -386,6 +386,7 @@
   },
   "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.7,
     "drop": 83,
@@ -393,7 +394,6 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

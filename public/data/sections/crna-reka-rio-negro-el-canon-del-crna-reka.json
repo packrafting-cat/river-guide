@@ -283,6 +283,7 @@
   },
   "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 16.1,
     "drop": 118,
@@ -290,7 +291,6 @@
     "top": 22.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,

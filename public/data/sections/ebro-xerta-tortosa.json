@@ -139,19 +139,19 @@
   },
   "page": "/rios/ebro/xerta-tortosa/",
   "engagement": null,
-  "profile": {
-    "km": 20.3,
-    "drop": 12,
-    "grad": 0.6,
-    "top": 4.7,
-    "src": "gpx"
-  },
   "split": {
     "river": 11.9,
     "before": 12.2,
     "after": 0.1,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 20.3,
+    "drop": 12,
+    "grad": 0.6,
+    "top": 4.7,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 3.5,

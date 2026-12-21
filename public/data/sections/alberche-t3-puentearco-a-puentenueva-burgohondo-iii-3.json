@@ -264,6 +264,7 @@
   },
   "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.1,
     "drop": 36,
@@ -271,7 +272,6 @@
     "top": 11.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

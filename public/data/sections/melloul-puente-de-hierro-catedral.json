@@ -131,6 +131,7 @@
   },
   "page": "/rios/melloul/puente-de-hierro-catedral/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.2,
     "drop": 96,
@@ -138,7 +139,6 @@
     "top": 39.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -332,6 +332,7 @@
   },
   "page": "/rios/deza/t3-clasico-clase-iii/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 2,
     "drop": 32,
@@ -339,7 +340,6 @@
     "top": 28.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

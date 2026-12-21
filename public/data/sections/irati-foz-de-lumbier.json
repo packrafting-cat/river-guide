@@ -225,6 +225,7 @@
   },
   "page": "/rios/irati/foz-de-lumbier/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.1,
     "drop": 16,
@@ -232,7 +233,6 @@
     "top": 6.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

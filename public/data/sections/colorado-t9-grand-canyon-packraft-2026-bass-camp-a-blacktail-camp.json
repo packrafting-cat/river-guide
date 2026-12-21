@@ -553,6 +553,7 @@
   },
   "page": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 18.7,
     "drop": 19,
@@ -560,7 +561,6 @@
     "top": 10.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 5.5,
     "max": 7.5,

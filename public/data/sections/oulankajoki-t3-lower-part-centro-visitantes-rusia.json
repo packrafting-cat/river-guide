@@ -298,6 +298,7 @@
   },
   "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 25.5,
     "drop": 22,
@@ -305,7 +306,6 @@
     "top": 12.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7,
     "max": 9.5,

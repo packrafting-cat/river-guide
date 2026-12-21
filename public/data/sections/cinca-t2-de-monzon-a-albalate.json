@@ -177,6 +177,7 @@
   },
   "page": "/rios/cinca/t2-de-monzon-a-albalate/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 27.2,
     "drop": 76,
@@ -184,7 +185,6 @@
     "top": 5.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6,
     "max": 8,

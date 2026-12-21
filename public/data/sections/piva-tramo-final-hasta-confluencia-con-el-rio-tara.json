@@ -171,6 +171,7 @@
   },
   "page": "/rios/piva/tramo-final-hasta-confluencia-con-el-rio-tara/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.1,
     "drop": 85,
@@ -178,7 +179,6 @@
     "top": 34.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

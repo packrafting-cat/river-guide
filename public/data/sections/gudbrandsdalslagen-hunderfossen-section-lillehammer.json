@@ -172,19 +172,19 @@
   },
   "page": "/rios/gudbrandsdalslagen/hunderfossen-section-lillehammer/",
   "engagement": null,
-  "profile": {
-    "km": 6.9,
-    "drop": 43,
-    "grad": 6.2,
-    "top": 16.6,
-    "src": "gpx"
-  },
   "split": {
     "river": 6.9,
     "before": 0,
     "after": 7.2,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 6.9,
+    "drop": 43,
+    "grad": 6.2,
+    "top": 16.6,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2,

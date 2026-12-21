@@ -271,6 +271,7 @@
   },
   "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 13.1,
     "drop": 236,
@@ -278,7 +279,6 @@
     "top": 58.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4,

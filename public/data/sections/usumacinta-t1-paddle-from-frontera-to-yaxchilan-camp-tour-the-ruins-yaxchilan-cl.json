@@ -126,6 +126,7 @@
   },
   "page": "/rios/usumacinta/t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 19.2,
     "drop": 20,
@@ -133,7 +134,6 @@
     "top": 10.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

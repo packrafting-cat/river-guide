@@ -143,6 +143,7 @@
   },
   "page": "/rios/melloul/puente-hierro-ahansal-dunachale-tilouguite/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.8,
     "drop": 120,
@@ -150,7 +151,6 @@
     "top": 35.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

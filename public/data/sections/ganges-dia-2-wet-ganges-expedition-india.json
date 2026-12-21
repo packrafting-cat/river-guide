@@ -141,6 +141,7 @@
   },
   "page": "/rios/ganges/dia-2-wet-ganges-expedition-india/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15,
     "drop": 18,
@@ -148,6 +149,5 @@
     "top": 8.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

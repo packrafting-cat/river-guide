@@ -144,6 +144,7 @@
   },
   "page": "/rios/langarica/langarica-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.1,
     "drop": 94,
@@ -151,7 +152,6 @@
     "top": 81.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

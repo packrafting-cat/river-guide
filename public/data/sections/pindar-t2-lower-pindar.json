@@ -482,6 +482,7 @@
   },
   "page": "/rios/pindar/t2-lower-pindar/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 28,
     "drop": 247,
@@ -489,6 +490,5 @@
     "top": 25.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

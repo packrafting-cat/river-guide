@@ -425,6 +425,7 @@
   },
   "page": "/rios/deza/t1-train-section/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.8,
     "drop": 78,
@@ -432,7 +433,6 @@
     "top": 12.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

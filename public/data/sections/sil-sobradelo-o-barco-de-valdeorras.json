@@ -177,6 +177,7 @@
   },
   "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.2,
     "drop": 22,
@@ -184,7 +185,6 @@
     "top": 5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

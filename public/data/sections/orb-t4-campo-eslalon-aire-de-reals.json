@@ -202,8 +202,8 @@
     "src": "Eaux-Vives"
   },
   "slalom": true,
-  "profile": null,
   "split": null,
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

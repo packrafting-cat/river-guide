@@ -202,6 +202,7 @@
   },
   "page": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.5,
     "drop": 64,
@@ -209,7 +210,6 @@
     "top": 21.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

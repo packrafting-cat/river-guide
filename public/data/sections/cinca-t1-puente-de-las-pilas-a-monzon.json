@@ -251,6 +251,7 @@
   },
   "page": "/rios/cinca/t1-puente-de-las-pilas-a-monzon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 20.7,
     "drop": 66,
@@ -258,7 +259,6 @@
     "top": 6.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 5,

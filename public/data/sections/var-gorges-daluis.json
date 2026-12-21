@@ -245,19 +245,19 @@
   },
   "page": "/rios/var/gorges-daluis/",
   "engagement": null,
-  "profile": {
-    "km": 6.5,
-    "drop": 110,
-    "grad": 16.8,
-    "top": 28.3,
-    "src": "gpx"
-  },
   "split": {
     "river": 6.5,
     "before": 0,
     "after": 8.1,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 6.5,
+    "drop": 110,
+    "grad": 16.8,
+    "top": 28.3,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2,

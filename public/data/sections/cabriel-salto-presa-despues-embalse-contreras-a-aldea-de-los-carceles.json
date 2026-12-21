@@ -327,6 +327,7 @@
   },
   "page": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 25.7,
     "drop": 96,
@@ -334,7 +335,6 @@
     "top": 17.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

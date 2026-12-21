@@ -359,6 +359,7 @@
   },
   "page": "/rios/esla/t1-de-cremenes-a-sabero/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 12.8,
     "drop": 47,
@@ -366,7 +367,6 @@
     "top": 5.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3,

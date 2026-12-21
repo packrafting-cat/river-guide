@@ -173,6 +173,7 @@
   },
   "page": "/rios/neretva/t1-upper-neretva-glavaticevo/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 27,
     "drop": 161,
@@ -180,7 +181,6 @@
     "top": 17.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9,

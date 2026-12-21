@@ -109,6 +109,7 @@
   },
   "page": "/rios/khobistskali/t2-lower-2/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.7,
     "drop": 25,
@@ -116,6 +117,5 @@
     "top": 20.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

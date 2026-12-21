@@ -201,6 +201,7 @@
   },
   "page": "/rios/arachthos/arachtos-gorge/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.7,
     "drop": 66,
@@ -208,7 +209,6 @@
     "top": 35.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

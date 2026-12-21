@@ -146,19 +146,19 @@
   },
   "page": "/rios/vezere/montignac-chateau-de-belcayre/",
   "engagement": null,
-  "profile": {
-    "km": 7.9,
-    "drop": 9,
-    "grad": 1.1,
-    "top": 4,
-    "src": "gpx"
-  },
   "split": {
     "river": 7.9,
     "before": 0,
     "after": 9.2,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 7.9,
+    "drop": 9,
+    "grad": 1.1,
+    "top": 4,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2,

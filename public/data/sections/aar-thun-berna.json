@@ -137,19 +137,19 @@
   },
   "page": "/rios/aar/thun-berna/",
   "engagement": null,
-  "profile": {
-    "km": 26.7,
-    "drop": 51,
-    "grad": 1.9,
-    "top": 7.4,
-    "src": "gpx"
-  },
   "split": {
     "river": 27.2,
     "before": 0,
     "after": 29.1,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 26.7,
+    "drop": 51,
+    "grad": 1.9,
+    "top": 7.4,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 8,

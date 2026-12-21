@@ -131,6 +131,7 @@
   },
   "page": "/rios/ter/bescano-girona/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.6,
     "drop": 35,
@@ -138,7 +139,6 @@
     "top": 13.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

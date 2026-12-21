@@ -226,6 +226,7 @@
   },
   "page": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.9,
     "drop": 17,
@@ -233,7 +234,6 @@
     "top": 6.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

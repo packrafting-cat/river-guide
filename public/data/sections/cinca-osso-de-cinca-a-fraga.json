@@ -253,6 +253,7 @@
   },
   "page": "/rios/cinca/osso-de-cinca-a-fraga/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 23.2,
     "drop": 52,
@@ -260,7 +261,6 @@
     "top": 4.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 5,
     "max": 7,

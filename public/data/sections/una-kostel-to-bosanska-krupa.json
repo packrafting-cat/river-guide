@@ -251,6 +251,7 @@
   },
   "page": "/rios/una/kostel-to-bosanska-krupa/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 23.6,
     "drop": 51,
@@ -258,7 +259,6 @@
     "top": 14.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,

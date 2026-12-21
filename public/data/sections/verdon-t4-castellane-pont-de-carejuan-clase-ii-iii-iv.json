@@ -268,6 +268,7 @@
   },
   "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15.3,
     "drop": 84,
@@ -275,7 +276,6 @@
     "top": 19.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 4,

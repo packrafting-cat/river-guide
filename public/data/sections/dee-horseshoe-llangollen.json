@@ -128,19 +128,19 @@
   },
   "page": "/rios/dee/horseshoe-llangollen/",
   "engagement": null,
-  "profile": {
-    "km": 3.4,
-    "drop": 22,
-    "grad": 6.4,
-    "top": 9.4,
-    "src": "gpx"
-  },
   "split": {
     "river": 3.4,
     "before": 0.1,
     "after": 3.2,
     "mode": "canal",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 3.4,
+    "drop": 22,
+    "grad": 6.4,
+    "top": 9.4,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1.5,

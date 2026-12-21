@@ -221,6 +221,7 @@
   },
   "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 36.9,
     "drop": 266,
@@ -228,7 +229,6 @@
     "top": 14.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 8.5,
     "max": 12.5,
@@ -305,7 +305,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-08-01",
+        "2026-10-09"
+      ],
       "drop": 121,
       "grad": 6.9,
       "links": {

@@ -146,6 +146,7 @@
   },
   "page": "/rios/komarnica/komarnica-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 12.8,
     "drop": 351,
@@ -153,7 +154,6 @@
     "top": 235.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

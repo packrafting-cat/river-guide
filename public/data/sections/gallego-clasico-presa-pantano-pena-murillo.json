@@ -270,6 +270,7 @@
     "v": "E1",
     "src": "Eaux-Vives"
   },
+  "split": null,
   "profile": {
     "km": 8.2,
     "drop": 54,
@@ -277,7 +278,6 @@
     "top": 11.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

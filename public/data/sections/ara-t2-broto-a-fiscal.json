@@ -452,6 +452,7 @@
   },
   "page": "/rios/ara/t2-broto-a-fiscal/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.4,
     "drop": 136,
@@ -459,7 +460,6 @@
     "top": 13.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

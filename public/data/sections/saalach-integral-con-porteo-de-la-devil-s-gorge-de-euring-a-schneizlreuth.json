@@ -540,6 +540,7 @@
   },
   "page": "/rios/saalach/integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 37.6,
     "drop": 204,
@@ -547,7 +548,6 @@
     "top": 27.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9.5,

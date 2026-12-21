@@ -351,6 +351,7 @@
   },
   "page": "/rios/alaknanda/t2-middle-alaknanda/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 17.3,
     "drop": 93,
@@ -358,6 +359,5 @@
     "top": 27.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

@@ -241,6 +241,7 @@
   },
   "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.1,
     "drop": 37,
@@ -248,7 +249,6 @@
     "top": 13.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

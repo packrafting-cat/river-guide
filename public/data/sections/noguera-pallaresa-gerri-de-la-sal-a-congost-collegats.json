@@ -190,6 +190,7 @@
     "v": "E1",
     "src": "Eaux-Vives"
   },
+  "split": null,
   "profile": {
     "km": 36.9,
     "drop": 266,
@@ -197,7 +198,6 @@
     "top": 14.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9,
@@ -253,7 +253,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2025-08-06",
+        "2026-09-15"
+      ],
       "drop": 52,
       "grad": 5.8,
       "links": {
@@ -282,7 +285,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-25"
+      ],
       "drop": null,
       "grad": null,
       "links": {
@@ -308,7 +313,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-26"
+      ],
       "drop": null,
       "grad": null,
       "links": {

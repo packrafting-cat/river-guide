@@ -173,6 +173,7 @@
   },
   "page": "/rios/ter/kab-sprint-giant-slalom/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.6,
     "drop": 45,
@@ -180,7 +181,6 @@
     "top": 10,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

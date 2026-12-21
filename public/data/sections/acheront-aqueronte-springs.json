@@ -232,19 +232,19 @@
   },
   "page": "/rios/acheront/aqueronte-springs/",
   "engagement": null,
-  "profile": {
-    "km": 3.8,
-    "drop": 55,
-    "grad": 14.3,
-    "top": 33.5,
-    "src": "gpx"
-  },
   "split": {
     "river": 2.6,
     "before": 2.1,
     "after": 0,
     "mode": "walk",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 3.8,
+    "drop": 55,
+    "grad": 14.3,
+    "top": 33.5,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1,

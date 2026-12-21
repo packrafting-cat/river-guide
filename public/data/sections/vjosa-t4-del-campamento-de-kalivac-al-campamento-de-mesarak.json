@@ -167,6 +167,7 @@
   },
   "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 39.7,
     "drop": 54,
@@ -174,7 +175,6 @@
     "top": 4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9.5,

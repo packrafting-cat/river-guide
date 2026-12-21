@@ -283,6 +283,7 @@
   },
   "page": "/rios/mijares/caos-de-la-cola-del-pantano-de-arenoso/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 2.8,
     "drop": 31,
@@ -290,7 +291,6 @@
     "top": 25,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

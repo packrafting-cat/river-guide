@@ -261,6 +261,7 @@
   },
   "page": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.6,
     "drop": 137,
@@ -268,7 +269,6 @@
     "top": 66.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -267,6 +267,7 @@
       "v": "E1",
       "src": "Eaux-Vives"
     },
+    "split": null,
     "profile": {
       "km": 6.2,
       "drop": 44,
@@ -274,7 +275,6 @@
       "top": 10,
       "src": "gpx"
     },
-    "split": null,
     "durationEst": {
       "min": 1,
       "max": 1.5,
@@ -399,8 +399,8 @@
     "track": null,
     "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
     "engagement": null,
-    "profile": null,
     "split": null,
+    "profile": null,
     "durationEst": null
   },
   {
@@ -539,6 +539,7 @@
       "v": "E1",
       "src": "Eaux-Vives"
     },
+    "split": null,
     "profile": {
       "km": 7.6,
       "drop": 43,
@@ -546,7 +547,6 @@
       "top": 8.9,
       "src": "gpx"
     },
-    "split": null,
     "durationEst": {
       "min": 1.5,
       "max": 2,
@@ -843,6 +843,7 @@
       "v": "E1",
       "src": "Eaux-Vives"
     },
+    "split": null,
     "profile": {
       "km": 8.9,
       "drop": 52,
@@ -850,7 +851,6 @@
       "top": 8.7,
       "src": "gpx"
     },
-    "split": null,
     "durationEst": {
       "min": 1.5,
       "max": 2,
@@ -1042,6 +1042,7 @@
     },
     "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta/",
     "engagement": null,
+    "split": null,
     "profile": {
       "km": 17.5,
       "drop": 121,
@@ -1049,7 +1050,6 @@
       "top": 11.3,
       "src": "gpx"
     },
-    "split": null,
     "durationEst": {
       "min": 4,
       "max": 6,
@@ -1258,8 +1258,8 @@
       "v": "E1",
       "src": "Eaux-Vives"
     },
-    "profile": null,
     "split": null,
+    "profile": null,
     "durationEst": {
       "min": 2.5,
       "max": 3.5,
@@ -1483,8 +1483,8 @@
       "v": "E1",
       "src": "Eaux-Vives"
     },
-    "profile": null,
     "split": null,
+    "profile": null,
     "durationEst": {
       "min": 3,
       "max": 4,

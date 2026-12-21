@@ -137,19 +137,19 @@
   },
   "page": "/rios/doubs/soubey-camping-tariche/",
   "engagement": null,
-  "profile": {
-    "km": 14.7,
-    "drop": 107,
-    "grad": 7.3,
-    "top": 80.4,
-    "src": "gpx"
-  },
   "split": {
     "river": 8.6,
     "before": 9.3,
     "after": 0,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 14.7,
+    "drop": 107,
+    "grad": 7.3,
+    "top": 80.4,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2,

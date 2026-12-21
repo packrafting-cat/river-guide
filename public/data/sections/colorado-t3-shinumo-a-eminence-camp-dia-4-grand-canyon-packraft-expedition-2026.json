@@ -655,6 +655,7 @@
   },
   "page": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 23.7,
     "drop": 23,
@@ -662,7 +663,6 @@
     "top": 7.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 5,
     "max": 7,

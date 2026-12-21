@@ -240,6 +240,7 @@
   },
   "page": "/rios/tara/tara-integral/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 59,
     "drop": 196,
@@ -247,7 +248,6 @@
     "top": 13.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 14,
     "max": 19.5,

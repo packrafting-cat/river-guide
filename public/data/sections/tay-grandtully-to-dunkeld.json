@@ -348,6 +348,7 @@
   },
   "page": "/rios/tay/grandtully-to-dunkeld/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 19.9,
     "drop": 17,
@@ -355,7 +356,6 @@
     "top": 5.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 6,

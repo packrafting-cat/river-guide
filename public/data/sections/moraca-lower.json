@@ -225,6 +225,7 @@
   },
   "page": "/rios/moraca/lower/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 12.2,
     "drop": 41,
@@ -232,7 +233,6 @@
     "top": 8.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

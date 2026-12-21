@@ -176,6 +176,7 @@
   },
   "page": "/rios/colorado/t16-232-mile-camp-a-diamond-creek/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1.7,
     "drop": 2,
@@ -183,7 +184,6 @@
     "top": 2.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

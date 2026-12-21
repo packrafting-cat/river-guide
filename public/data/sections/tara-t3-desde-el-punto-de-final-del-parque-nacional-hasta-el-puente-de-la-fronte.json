@@ -581,6 +581,7 @@
   },
   "page": "/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 72,
     "drop": 251,
@@ -588,7 +589,6 @@
     "top": 12.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 17,
     "max": 24,

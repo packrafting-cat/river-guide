@@ -199,6 +199,7 @@
   },
   "page": "/rios/jerte/bajo-jerte/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.6,
     "drop": 17,
@@ -206,7 +207,6 @@
     "top": 5.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

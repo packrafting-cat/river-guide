@@ -218,6 +218,7 @@
   },
   "page": "/rios/soca/t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.5,
     "drop": 54,
@@ -225,7 +226,6 @@
     "top": 11.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

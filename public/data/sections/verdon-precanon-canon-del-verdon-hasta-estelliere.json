@@ -424,6 +424,7 @@
   },
   "page": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14,
     "drop": 89,
@@ -431,6 +432,5 @@
     "top": 19.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

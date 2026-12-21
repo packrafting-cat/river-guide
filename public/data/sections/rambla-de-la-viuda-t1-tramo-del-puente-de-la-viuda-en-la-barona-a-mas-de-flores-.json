@@ -121,6 +121,7 @@
   },
   "page": "/rios/rambla-de-la-viuda/t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.3,
     "drop": 88,
@@ -128,7 +129,6 @@
     "top": 9.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

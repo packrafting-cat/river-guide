@@ -139,6 +139,7 @@
   },
   "page": "/rios/zrmanja/t1-tramo-superior-de-ervenik-a-kastel-zegarski/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.9,
     "drop": 72,
@@ -146,7 +147,6 @@
     "top": 20.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

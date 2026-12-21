@@ -164,6 +164,7 @@
   },
   "page": "/rios/gyronde/t2-rapide-des-vigneaux/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1.2,
     "drop": 45,
@@ -171,7 +172,6 @@
     "top": 64.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

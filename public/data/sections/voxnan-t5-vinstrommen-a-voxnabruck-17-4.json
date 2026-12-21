@@ -384,6 +384,7 @@
   },
   "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 27.2,
     "drop": 27,
@@ -391,7 +392,6 @@
     "top": 3.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

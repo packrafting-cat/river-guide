@@ -583,6 +583,7 @@
   },
   "page": "/rios/tara/t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 72,
     "drop": 251,
@@ -590,7 +591,6 @@
     "top": 12.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 17,
     "max": 24,

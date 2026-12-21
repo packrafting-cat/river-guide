@@ -395,19 +395,19 @@
   },
   "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",
   "engagement": null,
-  "profile": {
-    "km": 12,
-    "drop": 80,
-    "grad": 6.6,
-    "top": 16.4,
-    "src": "gpx"
-  },
   "split": {
     "river": 2.9,
     "before": 0.1,
     "after": 21.2,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 12,
+    "drop": 80,
+    "grad": 6.6,
+    "top": 16.4,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2,

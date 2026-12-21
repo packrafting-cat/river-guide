@@ -103,6 +103,7 @@
   },
   "page": "/rios/ahansal/ahansal-integral/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 80.3,
     "drop": 827,
@@ -110,7 +111,6 @@
     "top": 57.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 17.5,
     "max": 24.5,

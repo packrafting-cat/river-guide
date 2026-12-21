@@ -461,6 +461,7 @@
   },
   "page": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.2,
     "drop": 171,
@@ -468,7 +469,6 @@
     "top": 42.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

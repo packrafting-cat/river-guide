@@ -303,6 +303,7 @@
   },
   "page": "/rios/esera/congosto-de-olvena/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.5,
     "drop": 58,
@@ -310,7 +311,6 @@
     "top": 26,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -269,6 +269,7 @@
   },
   "page": "/rios/moraca/middle/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.4,
     "drop": 100,
@@ -276,7 +277,6 @@
     "top": 21,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

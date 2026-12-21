@@ -127,6 +127,7 @@
   },
   "page": "/rios/soca/t6-kobarid-tolmin/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 13.6,
     "drop": 39,
@@ -134,7 +135,6 @@
     "top": 4.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

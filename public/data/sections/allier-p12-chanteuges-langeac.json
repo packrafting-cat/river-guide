@@ -128,6 +128,7 @@
   },
   "page": "/rios/allier/p12-chanteuges-langeac/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.7,
     "drop": 20,
@@ -135,6 +136,5 @@
     "top": 8.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

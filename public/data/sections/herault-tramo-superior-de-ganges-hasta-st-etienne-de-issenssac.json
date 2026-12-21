@@ -370,19 +370,19 @@
   },
   "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",
   "engagement": null,
-  "profile": {
-    "km": 12.6,
-    "drop": 30,
-    "grad": 2.4,
-    "top": 7.7,
-    "src": "gpx"
-  },
   "split": {
     "river": 12.6,
     "before": 0,
     "after": 18.1,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 12.6,
+    "drop": 30,
+    "grad": 2.4,
+    "top": 7.7,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 3.5,

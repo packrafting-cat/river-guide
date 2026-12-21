@@ -231,6 +231,7 @@
   },
   "page": "/rios/garona/bossost-frontera/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.5,
     "drop": 116,
@@ -238,7 +239,6 @@
     "top": 39.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

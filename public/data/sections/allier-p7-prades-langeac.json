@@ -141,6 +141,7 @@
   },
   "page": "/rios/allier/p7-prades-langeac/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 13.9,
     "drop": 50,
@@ -148,6 +149,5 @@
     "top": 7.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

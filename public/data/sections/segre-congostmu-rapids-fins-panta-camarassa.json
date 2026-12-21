@@ -235,19 +235,19 @@
   },
   "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/",
   "engagement": null,
-  "profile": {
-    "km": 9.4,
-    "drop": 31,
-    "grad": 3.2,
-    "top": 13,
-    "src": "gpx"
-  },
   "split": {
     "river": 9.6,
     "before": 0,
     "after": 14.2,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 9.4,
+    "drop": 31,
+    "grad": 3.2,
+    "top": 13,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2.5,

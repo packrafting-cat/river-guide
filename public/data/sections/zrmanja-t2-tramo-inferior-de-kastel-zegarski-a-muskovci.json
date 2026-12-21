@@ -229,6 +229,7 @@
   },
   "page": "/rios/zrmanja/t2-tramo-inferior-de-kastel-zegarski-a-muskovci/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9,
     "drop": 38,
@@ -236,7 +237,6 @@
     "top": 16.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

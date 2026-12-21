@@ -328,6 +328,7 @@
   },
   "page": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 3.7,
     "drop": 22,
@@ -335,7 +336,6 @@
     "top": 11.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

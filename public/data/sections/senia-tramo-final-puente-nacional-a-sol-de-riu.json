@@ -100,6 +100,7 @@
   },
   "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1.1,
     "drop": 7,
@@ -107,7 +108,6 @@
     "top": 15.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

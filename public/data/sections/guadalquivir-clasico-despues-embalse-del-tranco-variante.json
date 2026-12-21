@@ -407,6 +407,7 @@
   },
   "page": "/rios/guadalquivir/clasico-despues-embalse-del-tranco-variante/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.8,
     "drop": 45,
@@ -414,7 +415,6 @@
     "top": 13.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

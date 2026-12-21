@@ -153,6 +153,7 @@
   },
   "page": "/rios/allier/p19-dallet-joze/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15.5,
     "drop": 26,
@@ -160,6 +161,5 @@
     "top": 4.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

@@ -91,6 +91,7 @@
   },
   "page": "/rios/ebro/tortosa-amposta/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.9,
     "drop": 8,
@@ -98,7 +99,6 @@
     "top": 3.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

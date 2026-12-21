@@ -194,19 +194,19 @@
   },
   "page": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/",
   "engagement": null,
-  "profile": {
-    "km": 7.3,
-    "drop": 77,
-    "grad": 10.5,
-    "top": 44.3,
-    "src": "gpx"
-  },
   "split": {
     "river": 7.3,
     "before": 8.1,
     "after": 0,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 7.3,
+    "drop": 77,
+    "grad": 10.5,
+    "top": 44.3,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1.5,

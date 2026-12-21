@@ -221,6 +221,7 @@
   },
   "page": "/rios/vjosa/t2-de-permet-al-campamento-despues-del-canon-de-kelcyre/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 26.3,
     "drop": 72,
@@ -228,7 +229,6 @@
     "top": 9.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

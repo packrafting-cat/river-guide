@@ -172,19 +172,19 @@
   },
   "page": "/rios/segre/cua-panta-camarassa/",
   "engagement": null,
-  "profile": {
-    "km": 3.7,
-    "drop": 12,
-    "grad": 3.3,
-    "top": 10,
-    "src": "gpx"
-  },
   "split": {
     "river": 3.7,
     "before": 0,
     "after": 0.5,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 3.7,
+    "drop": 12,
+    "grad": 3.3,
+    "top": 10,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1,

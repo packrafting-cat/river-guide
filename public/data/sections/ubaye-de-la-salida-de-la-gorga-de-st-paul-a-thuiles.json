@@ -428,6 +428,7 @@
   },
   "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 28.3,
     "drop": 322,
@@ -435,7 +436,6 @@
     "top": 28.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

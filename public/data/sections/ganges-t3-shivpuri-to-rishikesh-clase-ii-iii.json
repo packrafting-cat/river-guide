@@ -289,6 +289,7 @@
   },
   "page": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 11.5,
     "drop": 33,
@@ -296,6 +297,5 @@
     "top": 6.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

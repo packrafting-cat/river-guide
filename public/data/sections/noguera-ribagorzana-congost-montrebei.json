@@ -133,19 +133,19 @@
   },
   "page": "/rios/noguera-ribagorzana/congost-montrebei/",
   "engagement": null,
-  "profile": {
-    "km": 10,
-    "drop": 295,
-    "grad": 29.4,
-    "top": 119.8,
-    "src": "gpx"
-  },
   "split": {
     "river": 5.4,
     "before": 0.3,
     "after": 20.4,
     "mode": "walk",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 10,
+    "drop": 295,
+    "grad": 29.4,
+    "top": 119.8,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 5,

@@ -415,6 +415,7 @@
   },
   "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 19.9,
     "drop": 32,
@@ -422,7 +423,6 @@
     "top": 6.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 5,

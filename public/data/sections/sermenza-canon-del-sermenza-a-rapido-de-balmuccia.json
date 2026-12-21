@@ -197,6 +197,7 @@
   },
   "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 2.3,
     "drop": 40,
@@ -204,7 +205,6 @@
     "top": 28.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

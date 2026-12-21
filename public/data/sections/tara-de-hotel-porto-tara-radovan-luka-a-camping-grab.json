@@ -156,6 +156,7 @@
   },
   "page": "/rios/tara/de-hotel-porto-tara-radovan-luka-a-camping-grab/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 24.5,
     "drop": 81,
@@ -163,7 +164,6 @@
     "top": 18.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6,

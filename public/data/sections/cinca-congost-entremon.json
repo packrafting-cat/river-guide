@@ -113,19 +113,19 @@
   },
   "page": "/rios/cinca/congost-entremon/",
   "engagement": null,
-  "profile": {
-    "km": 3.4,
-    "drop": 3,
-    "grad": 1,
-    "top": 3,
-    "src": "gpx"
-  },
   "split": {
     "river": 3.4,
     "before": 0,
     "after": 1,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 3.4,
+    "drop": 3,
+    "grad": 1,
+    "top": 3,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1,

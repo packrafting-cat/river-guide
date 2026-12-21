@@ -188,6 +188,7 @@
   },
   "page": "/rios/lima/t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1.5,
     "drop": 7,
@@ -195,7 +196,6 @@
     "top": 16.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

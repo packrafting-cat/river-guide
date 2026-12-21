@@ -89,6 +89,7 @@
   },
   "page": "/rios/ebro/tortosa-illa-dels-bous-campredo/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.1,
     "drop": 1,
@@ -96,7 +97,6 @@
     "top": 0.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

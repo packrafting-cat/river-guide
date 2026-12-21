@@ -228,6 +228,7 @@
   },
   "page": "/rios/whanganui/whakahoro-pipiriki-3-dias/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 95,
     "drop": 61,
@@ -235,6 +236,5 @@
     "top": 3.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

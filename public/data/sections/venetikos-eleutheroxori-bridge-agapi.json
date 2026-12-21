@@ -110,6 +110,7 @@
   },
   "page": "/rios/venetikos/eleutheroxori-bridge-agapi/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.2,
     "drop": 41,
@@ -117,7 +118,6 @@
     "top": 8.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

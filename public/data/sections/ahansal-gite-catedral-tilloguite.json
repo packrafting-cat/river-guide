@@ -233,6 +233,7 @@
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.8,
     "drop": 39,
@@ -240,7 +241,6 @@
     "top": 24.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2.5,

@@ -417,6 +417,7 @@
   },
   "page": "/rios/segre/d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 18.7,
     "drop": 42,
@@ -424,7 +425,6 @@
     "top": 14.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

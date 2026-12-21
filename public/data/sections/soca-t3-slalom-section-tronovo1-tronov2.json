@@ -221,6 +221,7 @@
     "src": "Eaux-Vives"
   },
   "slalom": true,
+  "split": null,
   "profile": {
     "km": 1,
     "drop": 27,
@@ -228,7 +229,6 @@
     "top": 42.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

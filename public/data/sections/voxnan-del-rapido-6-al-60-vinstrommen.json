@@ -369,19 +369,19 @@
   },
   "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/",
   "engagement": null,
-  "profile": {
-    "km": 59.9,
-    "drop": 140,
-    "grad": 2.3,
-    "top": 14.8,
-    "src": "gpx"
-  },
   "split": {
     "river": 59.9,
     "before": 0,
     "after": 57.2,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 59.9,
+    "drop": 140,
+    "grad": 2.3,
+    "top": 14.8,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 21,

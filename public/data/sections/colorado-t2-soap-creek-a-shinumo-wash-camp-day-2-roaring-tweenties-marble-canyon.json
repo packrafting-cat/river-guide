@@ -745,6 +745,7 @@
   },
   "page": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 29.3,
     "drop": 51,
@@ -752,7 +753,6 @@
     "top": 11.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 8.5,
     "max": 11.5,

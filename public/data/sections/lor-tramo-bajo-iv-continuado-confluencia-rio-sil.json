@@ -157,6 +157,7 @@
   },
   "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.4,
     "drop": 68,
@@ -164,7 +165,6 @@
     "top": 13.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

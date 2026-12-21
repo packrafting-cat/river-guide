@@ -230,6 +230,7 @@
   "page": "/rios/tryweryn/national-whitewater-center-slalom/",
   "engagement": null,
   "slalom": true,
+  "split": null,
   "profile": {
     "km": 1.4,
     "drop": 21,
@@ -237,7 +238,6 @@
     "top": 26.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

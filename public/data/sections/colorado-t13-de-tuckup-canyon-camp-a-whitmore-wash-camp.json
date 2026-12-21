@@ -684,6 +684,7 @@
   },
   "page": "/rios/colorado/t13-de-tuckup-canyon-camp-a-whitmore-wash-camp/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 37.8,
     "drop": 63,
@@ -691,7 +692,6 @@
     "top": 9.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 10.5,
     "max": 15,

@@ -263,19 +263,19 @@
   },
   "page": "/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/",
   "engagement": null,
-  "profile": {
-    "km": 17.9,
-    "drop": 58,
-    "grad": 3.2,
-    "top": 7.3,
-    "src": "gpx"
-  },
   "split": {
     "river": 18.2,
     "before": 0.1,
     "after": 20.1,
     "mode": "walk",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 17.9,
+    "drop": 58,
+    "grad": 3.2,
+    "top": 7.3,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 7.5,

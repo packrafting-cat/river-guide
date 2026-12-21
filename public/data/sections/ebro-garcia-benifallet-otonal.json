@@ -192,6 +192,7 @@
   },
   "page": "/rios/ebro/garcia-benifallet-otonal/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 30.5,
     "drop": 13,
@@ -199,7 +200,6 @@
     "top": 2.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9,

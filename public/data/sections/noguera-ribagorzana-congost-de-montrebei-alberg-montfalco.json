@@ -321,19 +321,19 @@
   },
   "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/",
   "engagement": null,
-  "profile": {
-    "km": 11.7,
-    "drop": 256,
-    "grad": 22,
-    "top": 117.6,
-    "src": "gpx"
-  },
   "split": {
     "river": 13.5,
     "before": 0,
     "after": 11.6,
     "mode": "walk",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 11.7,
+    "drop": 256,
+    "grad": 22,
+    "top": 117.6,
+    "src": "gpx"
   },
   "durationEst": null
 }

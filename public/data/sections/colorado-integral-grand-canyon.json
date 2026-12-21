@@ -606,6 +606,7 @@
   },
   "page": "/rios/colorado/integral-grand-canyon/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 362.6,
     "drop": 529,
@@ -613,7 +614,6 @@
     "top": 5.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 103,
     "max": 145,

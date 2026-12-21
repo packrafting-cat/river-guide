@@ -145,6 +145,7 @@
   },
   "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 34.7,
     "drop": 12,
@@ -152,7 +153,6 @@
     "top": 2.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7.5,
     "max": 10.5,

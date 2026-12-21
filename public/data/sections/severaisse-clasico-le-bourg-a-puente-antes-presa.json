@@ -328,19 +328,19 @@
   },
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
   "engagement": null,
-  "profile": {
-    "km": 8.4,
-    "drop": 137,
-    "grad": 16.4,
-    "top": 31.3,
-    "src": "gpx"
-  },
   "split": {
     "river": 8.4,
     "before": 6.7,
     "after": 0,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 8.4,
+    "drop": 137,
+    "grad": 16.4,
+    "top": 31.3,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 3.5,

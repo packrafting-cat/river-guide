@@ -117,6 +117,7 @@
   },
   "page": "/rios/mijares/invernalia/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1,
     "drop": 15,
@@ -124,7 +125,6 @@
     "top": 43.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

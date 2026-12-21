@@ -397,6 +397,7 @@
   },
   "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 7.8,
     "drop": 21,
@@ -404,7 +405,6 @@
     "top": 5.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

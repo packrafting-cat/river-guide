@@ -282,6 +282,7 @@
   },
   "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 17,
     "drop": 64,
@@ -289,7 +290,6 @@
     "top": 25.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4,

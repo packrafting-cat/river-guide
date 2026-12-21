@@ -278,6 +278,7 @@
   },
   "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.1,
     "drop": 22,
@@ -285,7 +286,6 @@
     "top": 3.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

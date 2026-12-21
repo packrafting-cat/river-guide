@@ -393,19 +393,19 @@
   },
   "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
   "engagement": null,
-  "profile": {
-    "km": 1.6,
-    "drop": 22,
-    "grad": 13.4,
-    "top": 24.2,
-    "src": "gpx"
-  },
   "split": {
     "river": 1.6,
     "before": 0,
     "after": 2.1,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 1.6,
+    "drop": 22,
+    "grad": 13.4,
+    "top": 24.2,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1,

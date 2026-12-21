@@ -435,6 +435,7 @@
   },
   "page": "/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 17.3,
     "drop": 167,
@@ -442,7 +443,6 @@
     "top": 22.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,

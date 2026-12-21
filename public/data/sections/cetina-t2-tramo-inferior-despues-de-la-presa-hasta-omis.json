@@ -202,6 +202,7 @@
   },
   "page": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 19.4,
     "drop": 57,
@@ -209,7 +210,6 @@
     "top": 8.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 4.5,

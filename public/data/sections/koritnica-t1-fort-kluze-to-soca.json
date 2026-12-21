@@ -202,6 +202,7 @@
   },
   "page": "/rios/koritnica/t1-fort-kluze-to-soca/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.3,
     "drop": 78,
@@ -209,7 +210,6 @@
     "top": 20.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

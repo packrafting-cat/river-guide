@@ -136,6 +136,7 @@
   },
   "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14.4,
     "drop": 146,
@@ -143,7 +144,6 @@
     "top": 13,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

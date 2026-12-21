@@ -167,19 +167,19 @@
   },
   "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
   "engagement": null,
-  "profile": {
-    "km": 10.9,
-    "drop": 113,
-    "grad": 10.4,
-    "top": 18.6,
-    "src": "gpx"
-  },
   "split": {
     "river": 10.8,
     "before": 0,
     "after": 11.2,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 10.9,
+    "drop": 113,
+    "grad": 10.4,
+    "top": 18.6,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 3,

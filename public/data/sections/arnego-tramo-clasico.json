@@ -398,6 +398,7 @@
   },
   "page": "/rios/arnego/tramo-clasico/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 9.5,
     "drop": 85,
@@ -405,7 +406,6 @@
     "top": 13.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

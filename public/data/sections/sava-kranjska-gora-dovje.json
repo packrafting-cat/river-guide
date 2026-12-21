@@ -142,6 +142,7 @@
   },
   "page": "/rios/sava/kranjska-gora-dovje/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 21.3,
     "drop": 180,
@@ -149,7 +150,6 @@
     "top": 13.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 5,

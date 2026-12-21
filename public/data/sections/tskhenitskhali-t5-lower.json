@@ -303,6 +303,7 @@
   },
   "page": "/rios/tskhenitskhali/t5-lower/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 26,
     "drop": 156,
@@ -310,7 +311,6 @@
     "top": 18.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,

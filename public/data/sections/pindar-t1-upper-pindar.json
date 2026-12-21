@@ -443,6 +443,7 @@
   },
   "page": "/rios/pindar/t1-upper-pindar/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 16.7,
     "drop": 212,
@@ -450,6 +451,5 @@
     "top": 27.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

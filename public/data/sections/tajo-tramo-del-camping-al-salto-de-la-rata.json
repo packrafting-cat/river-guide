@@ -156,6 +156,7 @@
   },
   "page": "/rios/tajo/tramo-del-camping-al-salto-de-la-rata/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 3.2,
     "drop": 31,
@@ -163,7 +164,6 @@
     "top": 24.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

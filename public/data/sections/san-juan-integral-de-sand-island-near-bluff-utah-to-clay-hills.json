@@ -124,19 +124,19 @@
   },
   "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/",
   "engagement": null,
-  "profile": {
-    "km": 267.8,
-    "drop": 34,
-    "grad": 0.1,
-    "top": 4.1,
-    "src": "gpx"
-  },
   "split": {
     "river": 136,
     "before": 149.7,
     "after": 0,
     "mode": "walk",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 267.8,
+    "drop": 34,
+    "grad": 0.1,
+    "top": 4.1,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 60.5,

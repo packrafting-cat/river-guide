@@ -87,6 +87,7 @@
   },
   "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 151.3,
     "drop": 224,
@@ -94,7 +95,6 @@
     "top": 9.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 43,
     "max": 60.5,

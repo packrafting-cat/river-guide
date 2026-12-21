@@ -313,6 +313,7 @@
   },
   "page": "/rios/nilo/islas-de-aswan/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.9,
     "drop": 3,
@@ -320,7 +321,6 @@
     "top": 2.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

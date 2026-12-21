@@ -123,8 +123,8 @@
   },
   "page": "/rios/durance/t1-malafosse-la-vachette-le-fontenil/",
   "engagement": null,
-  "profile": null,
   "split": null,
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -187,19 +187,19 @@
   },
   "page": "/rios/osum/osum-canyon/",
   "engagement": null,
-  "profile": {
-    "km": 7.5,
-    "drop": 54,
-    "grad": 7.2,
-    "top": 46.1,
-    "src": "gpx"
-  },
   "split": {
     "river": 7.5,
     "before": 0,
     "after": 9.9,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 7.5,
+    "drop": 54,
+    "grad": 7.2,
+    "top": 46.1,
+    "src": "gpx"
   },
   "durationEst": null
 }

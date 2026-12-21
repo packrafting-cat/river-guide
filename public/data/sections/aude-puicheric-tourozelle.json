@@ -168,6 +168,7 @@
   },
   "page": "/rios/aude/puicheric-tourozelle/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.4,
     "drop": 11,
@@ -175,7 +176,6 @@
     "top": 2.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

@@ -180,19 +180,19 @@
   },
   "page": "/rios/ebro/bikerafting-miravet-benifallet/",
   "engagement": null,
-  "profile": {
-    "km": 18.5,
-    "drop": 15,
-    "grad": 0.8,
-    "top": 8.2,
-    "src": "gpx"
-  },
   "split": {
     "river": 5.6,
     "before": 13.1,
     "after": 5.7,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 18.5,
+    "drop": 15,
+    "grad": 0.8,
+    "top": 8.2,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2.5,

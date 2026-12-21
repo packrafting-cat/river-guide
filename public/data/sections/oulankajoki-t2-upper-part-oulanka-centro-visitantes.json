@@ -530,6 +530,7 @@
   },
   "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 22.3,
     "drop": 56,
@@ -537,7 +538,6 @@
     "top": 14.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6.5,
     "max": 9,

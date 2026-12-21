@@ -107,19 +107,19 @@
   },
   "page": "/rios/oulankajoki/oulanka-integral/",
   "engagement": null,
-  "profile": {
-    "km": 87.4,
-    "drop": 95,
-    "grad": 1.1,
-    "top": 9.5,
-    "src": "gpx"
-  },
   "split": {
     "river": 87.4,
     "before": 0,
     "after": 151.4,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 87.4,
+    "drop": 95,
+    "grad": 1.1,
+    "top": 9.5,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 57,

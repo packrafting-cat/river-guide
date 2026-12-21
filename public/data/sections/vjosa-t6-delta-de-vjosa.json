@@ -89,6 +89,7 @@
   },
   "page": "/rios/vjosa/t6-delta-de-vjosa/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 17.8,
     "drop": 2,
@@ -96,7 +97,6 @@
     "top": 0.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,

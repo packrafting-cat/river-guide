@@ -384,6 +384,7 @@
   },
   "page": "/rios/voxnan/t4-hylstrommen-a-vinstrommen-10-3/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 27.2,
     "drop": 27,
@@ -391,7 +392,6 @@
     "top": 3.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6,
     "max": 8,

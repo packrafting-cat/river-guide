@@ -150,6 +150,7 @@
   },
   "page": "/rios/una/t1-martin-brod-a-kulen-vakuf/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 28.9,
     "drop": 51,
@@ -157,7 +158,6 @@
     "top": 12.2,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 6,
     "max": 8.5,

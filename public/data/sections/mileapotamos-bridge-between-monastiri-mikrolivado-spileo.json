@@ -135,6 +135,7 @@
   },
   "page": "/rios/mileapotamos/bridge-between-monastiri-mikrolivado-spileo/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 13.5,
     "drop": 141,
@@ -142,7 +143,6 @@
     "top": 21.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4,

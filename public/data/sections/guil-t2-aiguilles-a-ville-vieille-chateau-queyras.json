@@ -275,6 +275,7 @@
   },
   "page": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 6.4,
     "drop": 106,
@@ -282,7 +283,6 @@
     "top": 23.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

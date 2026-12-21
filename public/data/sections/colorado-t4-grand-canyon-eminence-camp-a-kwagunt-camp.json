@@ -422,6 +422,7 @@
   },
   "page": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 15.2,
     "drop": 14,
@@ -429,7 +430,6 @@
     "top": 7.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

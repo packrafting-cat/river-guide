@@ -437,6 +437,7 @@
   },
   "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 28.3,
     "drop": 322,
@@ -444,7 +445,6 @@
     "top": 28.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3.5,
     "max": 5,

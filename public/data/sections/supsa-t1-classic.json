@@ -74,6 +74,7 @@
   },
   "page": "/rios/supsa/t1-classic/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.9,
     "drop": 56,
@@ -81,6 +82,5 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

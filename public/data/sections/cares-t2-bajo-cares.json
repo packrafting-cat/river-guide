@@ -117,8 +117,8 @@
   },
   "page": "/rios/cares/t2-bajo-cares/",
   "engagement": null,
-  "profile": null,
   "split": null,
+  "profile": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

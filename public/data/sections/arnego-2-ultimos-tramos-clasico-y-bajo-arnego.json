@@ -328,6 +328,7 @@
   },
   "page": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 13.5,
     "drop": 107,
@@ -335,7 +336,6 @@
     "top": 13.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 3,
     "max": 4.5,

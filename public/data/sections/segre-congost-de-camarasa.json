@@ -182,19 +182,19 @@
   },
   "page": "/rios/segre/congost-de-camarasa/",
   "engagement": null,
-  "profile": {
-    "km": 3.7,
-    "drop": 12,
-    "grad": 3.3,
-    "top": 10,
-    "src": "gpx"
-  },
   "split": {
     "river": 1.7,
     "before": 2.1,
     "after": 0.5,
     "mode": "walk",
     "src": "auto"
+  },
+  "profile": {
+    "km": 3.7,
+    "drop": 12,
+    "grad": 3.3,
+    "top": 10,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 1,

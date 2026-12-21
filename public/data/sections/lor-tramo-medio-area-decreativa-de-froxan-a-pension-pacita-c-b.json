@@ -155,6 +155,7 @@
   },
   "page": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 11.5,
     "drop": 80,
@@ -162,7 +163,6 @@
     "top": 11.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 4,

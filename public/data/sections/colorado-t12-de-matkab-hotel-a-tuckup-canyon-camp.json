@@ -470,6 +470,7 @@
   },
   "page": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 26.2,
     "drop": 32,
@@ -477,7 +478,6 @@
     "top": 9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7.5,
     "max": 10.5,

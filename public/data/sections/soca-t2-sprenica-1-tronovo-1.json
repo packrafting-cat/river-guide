@@ -272,6 +272,7 @@
   },
   "page": "/rios/soca/t2-sprenica-1-tronovo-1/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.4,
     "drop": 30,
@@ -279,7 +280,6 @@
     "top": 9.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

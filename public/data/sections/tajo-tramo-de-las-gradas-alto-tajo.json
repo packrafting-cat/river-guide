@@ -143,6 +143,7 @@
   },
   "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 3.9,
     "drop": 22,
@@ -150,7 +151,6 @@
     "top": 16.6,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

@@ -129,6 +129,7 @@
   },
   "page": "/rios/cetina/t1-tramo-superior-antes-de-la-presa/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 10.5,
     "drop": 49,
@@ -136,7 +137,6 @@
     "top": 12.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,

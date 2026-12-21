@@ -345,19 +345,19 @@
   },
   "page": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
   "engagement": null,
-  "profile": {
-    "km": 30.7,
-    "drop": 130,
-    "grad": 4.2,
-    "top": 16.7,
-    "src": "gpx"
-  },
   "split": {
     "river": 30.7,
     "before": 7.3,
     "after": 0,
     "mode": "car",
     "src": "auto"
+  },
+  "profile": {
+    "km": 30.7,
+    "drop": 130,
+    "grad": 4.2,
+    "top": 16.7,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 7,

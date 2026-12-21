@@ -574,6 +574,7 @@
   },
   "page": "/rios/colorado/t6-grand-canyon-tanner-a-clear-creek-camp/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 25,
     "drop": 68,
@@ -581,7 +582,6 @@
     "top": 11.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7,
     "max": 10,

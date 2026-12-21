@@ -187,19 +187,19 @@
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",
   "engagement": null,
-  "profile": {
-    "km": 21.1,
-    "drop": 38,
-    "grad": 1.8,
-    "top": 4.1,
-    "src": "gpx"
-  },
   "split": {
     "river": 21,
     "before": 0,
     "after": 20.8,
     "mode": "bike",
     "src": "hoja"
+  },
+  "profile": {
+    "km": 21.1,
+    "drop": 38,
+    "grad": 1.8,
+    "top": 4.1,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 5,

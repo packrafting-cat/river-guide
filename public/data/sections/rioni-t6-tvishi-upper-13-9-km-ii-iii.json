@@ -416,6 +416,7 @@
   },
   "page": "/rios/rioni/t6-tvishi-upper-13-9-km-ii-iii/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 14,
     "drop": 69,
@@ -423,7 +424,6 @@
     "top": 11.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 3.5,

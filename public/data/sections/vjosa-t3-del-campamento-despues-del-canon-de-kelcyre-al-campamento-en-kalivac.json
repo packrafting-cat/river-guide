@@ -191,6 +191,7 @@
   },
   "page": "/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 43,
     "drop": 87,
@@ -198,7 +199,6 @@
     "top": 7.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 7.5,
     "max": 10.5,

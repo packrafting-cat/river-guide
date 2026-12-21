@@ -164,6 +164,7 @@
   },
   "page": "/rios/tamare/scouting-afluente-del-rio-cemit/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 4.1,
     "drop": 155,
@@ -171,7 +172,6 @@
     "top": 63.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,

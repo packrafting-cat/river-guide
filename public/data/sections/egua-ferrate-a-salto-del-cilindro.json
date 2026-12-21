@@ -421,6 +421,7 @@
   },
   "page": "/rios/egua/ferrate-a-salto-del-cilindro/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 1.5,
     "drop": 96,
@@ -428,7 +429,6 @@
     "top": 78.4,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

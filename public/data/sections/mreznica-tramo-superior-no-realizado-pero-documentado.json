@@ -218,6 +218,7 @@
   },
   "page": "/rios/mreznica/tramo-superior-no-realizado-pero-documentado/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 3.2,
     "drop": 26,
@@ -225,7 +226,6 @@
     "top": 23.1,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,

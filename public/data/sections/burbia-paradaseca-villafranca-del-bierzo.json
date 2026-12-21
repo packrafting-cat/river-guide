@@ -106,6 +106,7 @@
   },
   "page": "/rios/burbia/paradaseca-villafranca-del-bierzo/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 8.8,
     "drop": 103,
@@ -113,7 +114,6 @@
     "top": 19.8,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 2.5,

@@ -446,6 +446,7 @@
   },
   "page": "/rios/rioni/t7-tvishi-lower-11-8-km-iii-iii/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 11.7,
     "drop": 70,
@@ -453,7 +454,6 @@
     "top": 17.9,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2,
     "max": 3,

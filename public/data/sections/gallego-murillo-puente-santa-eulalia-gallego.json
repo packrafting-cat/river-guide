@@ -145,19 +145,19 @@
   },
   "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/",
   "engagement": null,
-  "profile": {
-    "km": 8,
-    "drop": 23,
-    "grad": 2.9,
-    "top": 3.7,
-    "src": "gpx"
-  },
   "split": {
     "river": 8,
     "before": 0,
     "after": 10.1,
     "mode": "bike",
     "src": "auto"
+  },
+  "profile": {
+    "km": 8,
+    "drop": 23,
+    "grad": 2.9,
+    "top": 3.7,
+    "src": "gpx"
   },
   "durationEst": {
     "min": 2.5,

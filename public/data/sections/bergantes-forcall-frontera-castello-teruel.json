@@ -170,13 +170,6 @@
   },
   "page": "/rios/bergantes/forcall-frontera-castello-teruel/",
   "engagement": null,
-  "profile": {
-    "km": 16.6,
-    "drop": 162,
-    "grad": 9.7,
-    "top": 10,
-    "src": "gpx"
-  },
   "split": {
     "river": 23.3,
     "before": 0,
@@ -184,6 +177,13 @@
     "mode": "car",
     "src": "manual",
     "rev": true
+  },
+  "profile": {
+    "km": 23.4,
+    "drop": 155,
+    "grad": 6.6,
+    "top": 19.1,
+    "src": "gpx"
   },
   "durationEst": null
 }

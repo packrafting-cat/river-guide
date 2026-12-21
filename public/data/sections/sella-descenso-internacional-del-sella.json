@@ -135,6 +135,7 @@
   },
   "page": "/rios/sella/descenso-internacional-del-sella/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 16,
     "drop": 23,
@@ -142,7 +143,6 @@
     "top": 2.5,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 2.5,
     "max": 4,

@@ -405,6 +405,7 @@
   },
   "page": "/rios/alaknanda/t3-lower-alaknanda/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 17,
     "drop": 42,
@@ -412,6 +413,5 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": null
 }

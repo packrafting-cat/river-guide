@@ -279,6 +279,7 @@
   },
   "page": "/rios/guil/t1-de-abries-a-aiguilles/",
   "engagement": null,
+  "split": null,
   "profile": {
     "km": 5.7,
     "drop": 93,
@@ -286,7 +287,6 @@
     "top": 36.3,
     "src": "gpx"
   },
-  "split": null,
   "durationEst": {
     "min": 1,
     "max": 1.5,
