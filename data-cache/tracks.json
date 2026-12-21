@@ -621,7 +621,7 @@
   "status": "ok",
   "km": 24.51,
   "matched": true,
-  "at": "2026-12-21T09:52:03.455Z"
+  "at": "2026-12-21T09:54:44.133Z"
  },
  "cemit-canyon-cijevna": {
   "key": "e2ef64a0c761",
@@ -4785,7 +4785,7 @@
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
   "tries": 1,
-  "at": "2026-12-21T09:50:23.193Z"
+  "at": "2026-12-21T09:52:55.027Z"
  },
  "zeta-lower": {
   "key": "6979c4744c4c",
