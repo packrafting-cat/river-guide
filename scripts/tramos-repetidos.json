@@ -1,0 +1,7 @@
+{
+  "_info": "Descensos repetidos con otro nombre de tramo: «Río|Tramo de la fila repetida» → «Río|Tramo de la ficha que queda». Las filas con el mismo río y tramo se unen solas. Lo lee scripts/sync-sheet.mjs.",
+  "unir": {
+    "Gállego|Entrada frontera Zaragoza - Huesca a Playa de Murillo": "Gállego|Clásico -Presa Pantano Peña - Murillo",
+    "Ésera|Integral de Campo a Perarrua": "Ésera|Integral- Campo a Perrarua"
+  }
+}

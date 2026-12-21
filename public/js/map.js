@@ -699,6 +699,11 @@ function initialView() {
   render();
   initialView();
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
+  if (state.selected && !all.some((x) => x.id === state.selected)) {
+    // Ficha unida a otra (descenso repetido del mismo tramo): se abre la que queda.
+    const rep = await fetch('/data/repetidos.json').then((r) => r.json()).catch(() => ({}));
+    if (rep[state.selected]) state.selected = rep[state.selected];
+  }
   if (state.selected) {
     const s = all.find((x) => x.id === state.selected);
     if (s && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
