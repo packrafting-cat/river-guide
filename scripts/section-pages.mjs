@@ -45,6 +45,8 @@ const LINKS = [
   ['wwGuide', 'whitewater.guide'],
   ['riverApp', 'RiverApp · río'],
   ['trailCode', 'The Trail Code'],
+  ['whitewaterGuidebook', 'Whitewater Guidebook'],
+  ['bhWhiteWater', 'BH White Water'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
@@ -64,7 +66,7 @@ const gPoint = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},$
 const gRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
 
 let FUENTES = new Map();
-const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', myMaps: 'google-my-maps' };
+const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', myMaps: 'google-my-maps' };
 /** 53 · Fuentes y créditos de la ficha: de dónde sale cada dato, con su licencia cuando la conocemos. */
 function creditsHtml(s) {
   const li = [];
@@ -460,7 +462,7 @@ function riverPage(name, list, t, site, days = []) {
   for (const [k, lbl] of [['eauxVives', 'Eaux-Vives · río'], ['riverApp', 'RiverApp · río']]) {
     for (const s of list) { const u = s.links?.[k]; if (u && !seenU.has(u)) { seenU.add(u); riverLinks.push(`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${srcIcon(k)}${lbl}</a>`); } }
   }
-  const SRC_COLS = [['rivermap', 'Rivermap'], ['eauxVivesSection', 'Eaux-Vives'], ['wwGuide', 'whitewater.guide'], ['trailCode', 'The Trail Code'], ['kayakingSpain', 'Kayaking Spain'], ['wikiloc', 'Wikiloc']];
+  const SRC_COLS = [['rivermap', 'Rivermap'], ['eauxVivesSection', 'Eaux-Vives'], ['wwGuide', 'whitewater.guide'], ['trailCode', 'The Trail Code'], ['whitewaterGuidebook', 'Whitewater Guidebook'], ['bhWhiteWater', 'BH White Water'], ['kayakingSpain', 'Kayaking Spain'], ['wikiloc', 'Wikiloc']];
   const usedCols = SRC_COLS.filter(([k]) => list.some((s) => s.links?.[k]));
 
   // --- Vídeos sin repetir

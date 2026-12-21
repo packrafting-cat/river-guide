@@ -480,6 +480,8 @@ function buildSection(get, id, sourceRow) {
       wwGuide: url(get('wwGuideUrl')),
       riverApp: url(get('riverAppUrl')),
       trailCode: url(get('trailCodeUrl')),
+      whitewaterGuidebook: url(get('whitewaterGuidebookUrl')),
+      bhWhiteWater: url(get('bhWhiteWaterUrl')),
     }).filter(([, v]) => v)),
   };
 }

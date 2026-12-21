@@ -335,6 +335,8 @@ const LINKS = [
   ['wwGuide', 'whitewater.guide'],
   ['riverApp', 'RiverApp · río'],
   ['trailCode', 'The Trail Code'],
+  ['whitewaterGuidebook', 'Whitewater Guidebook'],
+  ['bhWhiteWater', 'BH White Water'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
