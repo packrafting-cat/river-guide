@@ -388,7 +388,6 @@ function detailHtml(d) {
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
     d.books?.length && ['Bibliografía', booksHtml(d.books)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
-    d.author && ['Ruta aportada por', authorHtml(d.author)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !d.slalom && d.track?.loop && ['Track', d.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
@@ -440,7 +439,7 @@ function detailHtml(d) {
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
-      ${d.page ? `<p class="source"><a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a></p>` : ''}
+      ${d.page || d.author ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && d.author ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}</p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
       ${SET.hide.apoyo ? '' : supportBlock()}
