@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sin conexión · The River Guide by Packrafting.cat</title>
+  <meta name="description" content="Tramos guardados para consultar la guía de ríos sin cobertura.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css?v=19">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+  <style>
+    .off-list { list-style: none; padding: 0; margin: 0 0 8px; }
+    .off-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .off-list li a { font-weight: 600; flex: 1 1 auto; }
+    .off-help li { margin-bottom: 6px; }
+  </style>
+</head>
+<body class="page-guide page-index">
+  <header class="topbar">
+    <a class="brand" href="/guia/" title="The River Guide by Packrafting.cat">
+      <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
+      <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Principal">
+      <a href="/">Mapa</a>
+      <a href="/guia/">Guía y regiones</a>
+      <a href="/rios/">Ríos A–Z</a>
+      <a href="/tramos/" class="hide-sm">Tramos</a>
+      <a href="/calendario/" class="hide-sm">Calendario</a>
+      <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
+      <a href="/proponer/" class="hide-sm" title="Aporta una ruta con tu GPX">➕ Aporta</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+      <span class="lang-sw" id="lang-sw"></span>
+      <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
+      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
+      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
+    </nav>
+  </header>
+
+  <section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>Sin conexión</h1>
+      <p class="lead">Lo que guardes aquí se abre aunque no tengas cobertura en el río.</p>
+    </div>
+  </section>
+  <main class="wrap idx">
+    <section class="sect">
+      <h2>Tramos guardados</h2>
+      <div id="off-saved"><p class="muted">Cargando…</p></div>
+      <p class="muted" id="off-usage"></p>
+    </section>
+    <section class="sect">
+      <h2>Cómo funciona</h2>
+      <ul class="off-help">
+        <li>Abre la ficha completa de un tramo con conexión y pulsa «⬇ Guardar sin conexión». Se guardan la ficha, sus datos, el GPX y la foto principal.</li>
+        <li>El mapa general y las páginas que ya hayas visitado también se abren sin conexión, con los datos de la última visita.</li>
+        <li>El mapa de fondo solo se ve en las zonas y zooms que ya hayas mirado con conexión. Antes de salir, recorre el tramo en el mapa con el zoom que vayas a usar.</li>
+        <li>El caudal en tiempo real y la previsión meteo necesitan conexión: sin ella verás el último dato guardado o nada.</li>
+        <li>Para tenerla a mano como una app, añade la guía a la pantalla de inicio desde el menú del navegador.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="30">
+        <p>The River Guide by Packrafting.cat</p>
+      </div>
+      <nav aria-label="Packrafting.cat">
+        <a href="/fuentes/">Fuentes</a>
+        <a href="/material/">Material</a>
+        <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
+        <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+        <a href="https://go.packrafting.cat/app" target="_blank" rel="noopener">App de rutas</a>
+        <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+      </nav>
+      <nav aria-label="Redes sociales" class="social">
+        <a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@packrafting_cat" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/p/packraftingcat-61563360628362/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://es.wikiloc.com/wikiloc/user.do?id=82727" target="_blank" rel="noopener">Wikiloc</a>
+        <a href="https://github.com/packrafting-cat/river-guide" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="wrap small" id="updated"></p>
+  </footer>
+  <script type="module">
+    import { renderSavedList } from '/js/pwa.js';
+    renderSavedList(document.getElementById('off-saved'));
+  </script>
+  <script type="module" src="/js/push.js?v=3"></script>
+  <script type="module" src="/js/lang.js?v=2"></script>
+</body>
+</html>
