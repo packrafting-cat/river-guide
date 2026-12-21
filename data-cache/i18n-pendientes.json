@@ -1356,17 +1356,6 @@
    "example": "/rios/deza/t1-train-section/"
   },
   {
-   "t": "Socio de la Asociación Packrafting.cat",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/alex-carmona/"
-  },
-  {
    "t": "Chris Cuozzo",
    "pages": 36,
    "langs": [
@@ -1387,6 +1376,17 @@
     "it"
    ],
    "example": "/rios/biostica/biostica/"
+  },
+  {
+   "t": "Socio de la Asociación Packrafting.cat",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/alex-carmona/"
   },
   {
    "t": "Carlos Izquierdo",
@@ -1785,6 +1785,17 @@
    "example": "/rios/khobistskali/t2-lower-2/"
   },
   {
+   "t": "Compañero de ruta de Packrafting.cat",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/amit/"
+  },
+  {
    "t": "Ródano › Durance",
    "pages": 21,
    "langs": [
@@ -1816,17 +1827,6 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
-  },
-  {
-   "t": "Compañero de ruta de Packrafting.cat",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/amit/"
   },
   {
    "t": "Lluís Carbó",

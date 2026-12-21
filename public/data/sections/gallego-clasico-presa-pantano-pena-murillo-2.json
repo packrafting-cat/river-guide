@@ -10,10 +10,13 @@
   "putIn": "Parking Entrada Chorros presa Río Gállego",
   "takeOut": "Playa Murillo de Gállego",
   "start": [
-    -51.623049,
-    -69.216829
+    42.382986,
+    -0.742231
   ],
-  "end": null,
+  "end": [
+    42.331035,
+    -0.743446
+  ],
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
