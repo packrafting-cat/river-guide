@@ -4,7 +4,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=15';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=16';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -506,7 +506,6 @@ function detailHtml(d) {
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
     d.transport && ['Transporte', transportHtml(d.transport)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
-    d.books?.length && ['Bibliografía', booksHtml(d.books)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !d.slalom && d.track?.loop && ['Track', loopBadge(d) + loopToggleHtml(d.split)],
@@ -562,6 +561,7 @@ function detailHtml(d) {
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
+      ${d.books?.length ? `<section class="block biblio-block"><h3>Bibliografía <small>${d.books.length}</small></h3>${booksSectionHtml(d.books)}</section>` : ''}
       ${d.page || d.author || d.reviewed ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && (d.author || d.reviewed) ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}${d.author && d.reviewed ? ' · ' : ''}${d.reviewed ? `<span>Revisado por</span> ${reviewedHtml(d.reviewed)}` : ''}</p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>

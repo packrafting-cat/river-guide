@@ -8,7 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge } from '../public/js/tramo-info.js';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge } from '../public/js/tramo-info.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
@@ -69,6 +69,9 @@ const gPoint = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},$
 const gRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
 
 let FUENTES = new Map();
+// Libros (/data/libros.json): completan las citas del tramo con autor, editorial, año, idioma, ISBN, portada y descripción.
+let LIBROS = new Map();
+const fullBooks = (list) => list.map((r) => { const b = LIBROS.get(r.id); if (!b) return r; const { tramos, ...meta } = b; return { ...meta, ...r }; });
 const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', myMaps: 'google-my-maps' };
 /** 53 · Fuentes y créditos de la ficha: de dónde sale cada dato, con su licencia cuando la conocemos. */
 function creditsHtml(s) {
@@ -169,7 +172,6 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
     s.transport && ['Transporte', transportHtml(s.transport)],
     s.packrafts?.length && [s.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(s.packrafts)],
-    s.books?.length && ['Bibliografía', booksHtml(s.books)],
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
@@ -197,7 +199,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   };
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
     s.start && { pk: 0, type: 'Embarque', name: s.putIn, p: s.start },
@@ -345,6 +347,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           ${s.spotify ? `<section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2>${spotifyHtml(s.spotify)}<p class="note">La canción que elegimos para este descenso${s.spotify.title ? `: <b>${esc(s.spotify.title)}</b>` : ''}.</p></section>` : ''}
+          ${s.books?.length ? `<section id="bibliografia" class="tr-block tr-biblio"><h2>📚 Bibliografía <small>${s.books.length}</small></h2>${booksSectionHtml(fullBooks(s.books), { full: true })}</section>` : ''}
           ${creditsHtml(s)}
       </div>
 
@@ -813,6 +816,9 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     const f = JSON.parse(await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8'));
     FUENTES = new Map((f.sources || f).map((x) => [x.id, x]));
   } catch { FUENTES = new Map(); }
+  try {
+    LIBROS = new Map(JSON.parse(await readFile(path.join(publicDir, 'data', 'libros.json'), 'utf8')).map((b) => [b.id, b]));
+  } catch { LIBROS = new Map(); }
   // Fechas de descenso de cada tramo (mismo río y nombre de tramo), de la más reciente a la más antigua.
   const calFile = path.join(publicDir, 'data', 'calendar.json');
   const byKey = new Map();

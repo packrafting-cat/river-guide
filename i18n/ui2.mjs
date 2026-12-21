@@ -27,6 +27,21 @@ export default [
   ['~{x} h (referencia)', '{x} h (reference)', '{x} h (referència)', '{x} h (référence)', '{x} h (riferimento)'],
   ['~{x} horas', '{x} hours', '{x} hores', '{x} heures', '{x} ore'],
 
+  // Apartado «Bibliografía» de las fichas
+  ['Bibliografía', 'Bibliography', 'Bibliografia', 'Bibliographie', 'Bibliografia'],
+  ['📚 Bibliografía', '📚 Bibliography', '📚 Bibliografia', '📚 Bibliographie', '📚 Bibliografia'],
+  ['Autor', 'Author', 'Autor', 'Auteur', 'Autore'],
+  ['Editorial', 'Publisher', 'Editorial', 'Éditeur', 'Editore'],
+  ['Año', 'Year', 'Any', 'Année', 'Anno'],
+  ['ISBN', 'ISBN', 'ISBN', 'ISBN', 'ISBN'],
+  ['En el libro', 'In the book', 'Al llibre', 'Dans le livre', 'Nel libro'],
+  ['Trata este río (no cita el tramo en concreto)', 'Covers this river (does not cite this section specifically)', 'Tracta aquest riu (no cita el tram en concret)', 'Traite cette rivière (ne cite pas ce tronçon précisément)', 'Tratta questo fiume (non cita il tratto in particolare)'],
+  ['Ficha del libro en la guía →', 'Book page in the guide →', 'Fitxa del llibre a la guia →', 'Fiche du livre dans le guide →', 'Scheda del libro nella guida →'],
+  ['Dónde conseguirlo ↗', 'Where to get it ↗', "On aconseguir-lo ↗", 'Où se le procurer ↗', 'Dove trovarlo ↗'],
+  ['📗 Lo tenemos', '📗 We have it', '📗 El tenim', '📗 Nous l’avons', '📗 Lo abbiamo'],
+  ['Lo tenemos en Packrafting.cat', 'We have it at Packrafting.cat', 'El tenim a Packrafting.cat', 'Nous l’avons chez Packrafting.cat', 'Lo abbiamo a Packrafting.cat'],
+  ['📚 Toda la bibliografía de The River Guide →', '📚 The whole River Guide bibliography →', '📚 Tota la bibliografia de The River Guide →', '📚 Toute la bibliographie de The River Guide →', '📚 Tutta la bibliografia di The River Guide →'],
+
   // Aportar una ruta (/proponer/)
   ['➕ Aporta', '➕ Contribute', '➕ Aporta', '➕ Contribuer', '➕ Contribuisci'],
   ['Aporta una ruta', 'Contribute a route', 'Aporta una ruta', 'Proposez un itinéraire', 'Proponi un percorso'],

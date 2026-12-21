@@ -211,6 +211,31 @@ export function boatsHtml(list) {
 export function booksHtml(list) {
   return (list || []).map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">📚 ${esc(b.title)}</a>${b.note ? ` <small>${esc(b.note)}</small>` : ''}`).join('<br>');
 }
+/** Apartado «Bibliografía» (al final de la ficha): cada libro con todos sus datos y dónde sale el tramo,
+ *  más un enlace a toda la bibliografía (/libros/). full = ficha completa (portada grande y descripción). */
+export function booksSectionHtml(list, { full = false } = {}) {
+  if (!list?.length) return '';
+  const items = list.map((b) => {
+    const href = `/libros/#${encodeURIComponent(b.id)}`;
+    const cover = b.cover ? `<a class="bib-cover" href="${href}"><img src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>` : `<a class="bib-cover bib-nocover" href="${href}" aria-hidden="true" tabindex="-1">📚</a>`;
+    const rows = [
+      b.author && ['Autor', esc(b.author)],
+      b.publisher && ['Editorial', esc(b.publisher)],
+      b.year && ['Año', esc(String(b.year))],
+      b.lang && ['Idioma', esc(b.lang)],
+      b.isbn && ['ISBN', `<span class="mono">${esc(b.isbn)}</span>`],
+      ['En el libro', b.river || !b.note ? 'Trata este río (no cita el tramo en concreto)' : esc(b.note)],
+    ].filter(Boolean);
+    const links = [
+      `<a href="${href}">Ficha del libro en la guía →</a>`,
+      b.url && `<a href="${esc(b.url)}" target="_blank" rel="noopener">Dónde conseguirlo ↗</a>`,
+    ].filter(Boolean).join('');
+    return `<li class="bib-item">${cover}<div class="bib-body"><h3 class="bib-title"><a href="${href}">${esc(b.title)}</a>${b.ours ? ' <small class="bib-ours" title="Lo tenemos en Packrafting.cat">📗 Lo tenemos</small>' : ''}</h3>
+      <dl class="bib-meta">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${full && b.description ? `<p class="bib-desc">${esc(b.description)}</p>` : ''}<p class="bib-links">${links}</p></div></li>`;
+  }).join('');
+  return `<ul class="biblio${full ? ' biblio-full' : ''}">${items}</ul><p class="note bib-all"><a href="/libros/">📚 Toda la bibliografía de The River Guide →</a></p>`;
+}
 
 // ---------------------------------------------------------------- 52 · rápidos, peligros y puntos con PK
 export const POINT_TYPE = {

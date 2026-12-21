@@ -1073,6 +1073,14 @@ async function writeExtras(sections) {
   const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, rivers, countries, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
   for (const b of books) b.cover = await localCover(b);
   await writeIfChanged(path.join(OUT, 'libros.json'), books);
+  // Apartado «Bibliografía» de las fichas: cada cita lleva los datos del libro (sin la descripción, que va solo en la ficha completa).
+  const meta = new Map(books.map((b) => [b.id, b]));
+  for (const s of sections) for (const r of s.books || []) {
+    const b = meta.get(r.id);
+    if (!b) continue;
+    for (const k of ['author', 'publisher', 'year', 'lang', 'isbn', 'cover', 'url']) if (b[k]) r[k] = b[k]; else delete r[k];
+    if (b.ours) r.ours = true; else delete r.ours;
+  }
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
 
