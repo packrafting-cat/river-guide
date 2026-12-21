@@ -1,5 +1,47 @@
 [
   {
+    "id": "sergi-tur",
+    "name": "Sergi Tur",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "owner": 1,
+    "descents": 418,
+    "days": 347,
+    "first": "2003-08-18",
+    "last": "2026-12-20",
+    "rivers": 133,
+    "km": 5095,
+    "countries": [
+      "España",
+      "Francia",
+      "India",
+      "Georgia",
+      "Reino Unido",
+      "Italia",
+      "Croacia",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Estados Unidos",
+      "Albania",
+      "Grecia",
+      "Eslovenia",
+      "Austria",
+      "Finlandia",
+      "Alemania",
+      "Egipto",
+      "Suecia",
+      "Marruecos",
+      "Noruega",
+      "Suiza",
+      "Suiza-Francia",
+      "Catalunya",
+      "Escocia",
+      "Bulgaria",
+      "Omán"
+    ]
+  },
+  {
     "id": "luis-mora",
     "name": "Luis Mora",
     "avatar": null,
@@ -306,24 +348,6 @@
     "countries": [
       "España",
       "Eslovenia",
-      "Estados Unidos"
-    ]
-  },
-  {
-    "id": "sergi-tur",
-    "name": "Sergi Tur",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 24,
-    "days": 21,
-    "first": "2025-03-18",
-    "last": "2026-07-06",
-    "rivers": 5,
-    "km": 445,
-    "countries": [
-      "España",
-      "Finlandia",
       "Estados Unidos"
     ]
   },
