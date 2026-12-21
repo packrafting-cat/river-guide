@@ -4,6 +4,10 @@ import './app-links.js';
 // Menú de hamburguesa (mobile first): en pantallas estrechas el menú principal se abre como un panel.
 const bar = document.querySelector('.topbar');
 const nav = bar?.querySelector('.mainnav');
+// También actualiza las páginas estáticas generadas antes del cambio.
+const calendarLabels = {es:'Calendario y eventos',ca:'Calendari i esdeveniments',en:'Calendar & events',fr:'Calendrier et événements',it:'Calendario ed eventi'};
+const calendarLocale = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
+nav?.querySelectorAll('a[href]').forEach(a => { if (/\/(?:calendario)\/$/.test(new URL(a.href, location.href).pathname)) a.textContent = calendarLabels[calendarLocale]; });
 if (bar && nav && !bar.querySelector('.nav-toggle')) {
   nav.id ||= 'mainnav';
   const t = document.createElement('button');
