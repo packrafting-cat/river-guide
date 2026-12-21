@@ -1,0 +1,64 @@
+name: Validate calendar service-account read access
+on:
+  push:
+    branches: ['validate/calendar-sheets-20261221']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run import-model tests
+        run: node --test scripts/events-model.test.mjs
+      - id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/99458022832/locations/global/workloadIdentityPools/github/providers/river-guide
+          service_account: river-guide-sync@river-guide-517907.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
+      - name: Verify direct access and synchronize in an isolated temporary directory
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { mkdtemp, copyFile, readFile, rm } from 'node:fs/promises';
+          import { tmpdir } from 'node:os';
+          import { join } from 'node:path';
+          import { normalizeEvents } from './scripts/events-model.mjs';
+          import { syncEvents } from './scripts/sync-events.mjs';
+          const eventsSheet = '1rVOf_PDLWNm8ja2yD-bjYSYIh0sbrKtZWDvCGge0MVo';
+          const routesSheet = '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
+          const token = process.env.GOOGLE_ACCESS_TOKEN;
+          assert(token, 'No access token');
+          const read = async (id, range) => {
+            const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + encodeURIComponent(id) + '/values/' + encodeURIComponent(range) + '?valueRenderOption=FORMATTED_VALUE', {headers:{authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});
+            assert(r.ok, 'Read-only Sheets API returned HTTP '+r.status);
+            return (await r.json()).values || [];
+          };
+          const routeValues = await read(routesSheet, 'Rutas!A1:B2');
+          assert(routeValues.length > 1, 'Route sheet sentinel is empty');
+          const values = await read(eventsSheet, 'Eventos 2027');
+          const headers = values[0] || [];
+          assert(['ID','Evento','Inicio ISO','Publicar Calendar'].every(k => headers.includes(k)), 'Missing event headers');
+          const expected = normalizeEvents(values.slice(1).map(row => Object.fromEntries(headers.map((h,i) => [h,row[i] || '']))));
+          assert(expected.length > 0, 'No published events');
+          const out = await mkdtemp(join(tmpdir(), 'river-guide-event-validation-'));
+          try {
+            await copyFile('public/data/eventos.json', join(out,'eventos.json'));
+            const previous = JSON.parse(await readFile(join(out,'eventos.json'),'utf8'));
+            assert(await syncEvents(token, routesSheet, out), 'Synchronization failed');
+            const result = JSON.parse(await readFile(join(out,'eventos.json'),'utf8'));
+            assert.deepEqual(result, expected, 'Synchronization result differs from the direct sanitized source');
+            console.log('Verified route sheet and event sheet with service account. Public records: '+ result.length + '; previous: '+previous.length + '; exact match: '+(JSON.stringify(result)===JSON.stringify(previous)));
+          } finally { await rm(out, {recursive:true,force:true}); }
+          JS
