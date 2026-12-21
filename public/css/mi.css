@@ -1,0 +1,27 @@
+/* /mi/ · «¿Quién eres?» y «Mi paddle log» (enlazado con /companeros/<id>/) */
+.mi-me { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 18px 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+[data-theme=dark] .mi-me { background: #15262f; }
+.mi-me h2 { font-size: 20px; margin: 0 0 6px; }
+.mi-me h3 { font-size: 16px; margin: 18px 0 6px; }
+.mi-me-head { display: flex; gap: 14px; align-items: flex-start; }
+.mi-me-head p { margin: 4px 0; }
+.mi-av { border-radius: 50%; object-fit: cover; flex: none; display: inline-flex; align-items: center; justify-content: center; background: #d8e6ec; color: #234; font-weight: 700; }
+.mi-me-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px !important; }
+.mi-me-kpis { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 4px; }
+.mi-me-kpis div { min-width: 70px; }
+.mi-me-kpis dt { font-size: 12px; color: var(--muted); }
+.mi-me-kpis dd { margin: 0; font-size: 22px; font-weight: 700; }
+.mi-me-year { margin: 6px 0; color: var(--muted); }
+.mi-me-year b { color: var(--ink); }
+.mi-me-search input { font: inherit; width: min(100%, 360px); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.mi-me-results { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.mi-me-opt { display: inline-flex; gap: 8px; align-items: center; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; }
+.mi-me-opt small { color: var(--muted); }
+.mi-me-opt:hover, .mi-me-opt:focus-visible { border-color: var(--accent-ink); }
+.mi-log { border-top: 1px solid var(--line); padding: 6px 0; }
+.mi-log summary { cursor: pointer; }
+.mi-log summary small { color: var(--muted); }
+.mi-log ol { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.mi-log time { display: inline-block; min-width: 92px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mi-log a { color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

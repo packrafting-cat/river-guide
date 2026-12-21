@@ -1087,7 +1087,20 @@ async function writeExtras(sections) {
 async function writeCompanions(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const rows = [...ROWCOMP.values()];
+  // Titular del registro (Sergi): la hoja es su paddle log. Sus descensos son las filas con fecha y con «#» o «Km1»
+  // (sus km personales), no las de «Compañeros lista». Las filas sin descensos ni km son visitas y no cuentan.
+  const owner = COMP.list.find((c) => /^sergi tur\b/.test(nameKey(c.name)) || c.variants.some((v) => /^sergi tur\b/.test(nameKey(v))));
+  const ownerStats = () => {
+    const mine = calendar.entries.filter((e) => !e.v);
+    const dated = mine.map((e) => e.d).sort();
+    return {
+      descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
+      rivers: new Set(mine.map((e) => normName(e.r))).size, km: Math.round(mine.reduce((t, e) => t + (e.kp || 0), 0)),
+      countries: [...new Set(mine.map((e) => e.c).filter(Boolean))],
+    };
+  };
   const stats = (id) => {
+    if (owner && id === owner.id) return ownerStats();
     const mine = rows.filter((x) => x.ids.includes(id) && !x.v); // las visitas no cuentan como descensos
     const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
     const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
@@ -1110,7 +1123,7 @@ async function writeCompanions(sections) {
     return Object.keys(out).length ? out : undefined;
   };
   const roleOf = (c, r) => { const v = normName(r.Rol || ''); return /honor/.test(v) ? 'honor' : /destacad/.test(v) ? 'destacado' : /socio/.test(v) || c.socio ? 'socio' : undefined; };
-  const pub = COMP.list.filter((c) => c.publish).map((c) => { const r = rowOf(c); return { id: c.id, name: c.name, avatar: c.avatar, socio: c.socio || undefined, role: roleOf(c, r), about: String(r['Qué aporta'] || '').trim().slice(0, 400) || undefined, links: linksOf(r), expert: expertIn(c), boats: boatsOf(c), ...stats(c.id) }; })
+  const pub = COMP.list.filter((c) => c.publish).map((c) => { const r = rowOf(c); return { id: c.id, name: c.name, avatar: c.avatar, socio: c.socio || undefined, role: roleOf(c, r), about: String(r['Qué aporta'] || '').trim().slice(0, 400) || undefined, links: linksOf(r), expert: expertIn(c), boats: boatsOf(c), ...(owner && c.id === owner.id ? { owner: 1 } : {}), ...stats(c.id) }; })
     .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
   // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).
