@@ -1,6 +1,6 @@
 // Página de un río (/rios/<río>/, backlog 99): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
-import { mountFlowStatus } from './flow-live.js?v=6';
+import { mountFlowStatus } from './flow-live.js?v=7';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

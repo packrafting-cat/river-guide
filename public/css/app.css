@@ -506,3 +506,18 @@ a.cm-btn { text-decoration: none; }
 .book-list { columns: 2 280px; padding-left: 18px; }
 .book-list small { color: var(--muted); }
 .idx.narrow { max-width: 760px; }
+
+/* 52 · Rápidos, peligros y puntos con PK · 39 Spotify · 53 créditos */
+.pts-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
+.pts-list li { padding: 3px 0; border-bottom: 1px dashed #e3e8eb; }
+.pts-list li b { display: inline-block; min-width: 56px; color: #3c4d57; font-variant-numeric: tabular-nums; }
+.pts-list .pt-hazard { color: #a1281b; }
+.pts-more { font-size: 13px; margin: 6px 0 0; }
+.pt-grade { font-style: normal; font-size: 11px; font-weight: 700; background: #2378c8; color: #fff; border-radius: 4px; padding: 0 5px; }
+.pt-desc { display: block; color: #5b6b74; font-size: 12.5px; }
+.pt-src { font-size: 10px; background: #eef2f4; color: #5b6b74; border-radius: 4px; padding: 0 4px; }
+.pt-marker { display: flex; align-items: center; justify-content: center; font-size: 14px; background: #fff; border-radius: 50%; border: 2px solid #2378c8; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.pt-marker.pt-hazard { border-color: #c0392b; } .pt-marker.pt-weir, .pt-marker.pt-portage { border-color: #e0671f; }
+.tr-spotify iframe { border: 0; border-radius: 12px; display: block; }
+.tr-credits ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.tr-credits li { margin: 3px 0; }

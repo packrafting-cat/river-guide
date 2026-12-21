@@ -82,3 +82,4 @@
 }
 :root[data-theme="dark"] .fs-row { background: #1e2a31; border-color: #33434d; }
 :root[data-theme="dark"] .fs-row small { color: #b7c4cc; }
+@media (max-width: 420px) { .fl-seg button { padding: 4px 7px; font-size: 11.5px; } }

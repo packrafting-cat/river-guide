@@ -1,7 +1,7 @@
 /**
  * Caudal en tiempo real (backlog 72).
  *
- *   GET /api/flow/<fuente>/<estación>?days=1|7|30  → { station, last, trend, series, … }  (público)
+ *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365  → { station, last, trend, series, daily, … }  (público)
  *   GET /api/flow/refresh?max=20                    → pone al día las estaciones más atrasadas  (público, con freno)
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
@@ -118,13 +118,66 @@ function trend(series, metric) {
   };
 }
 
-/** Serie para el gráfico: todas las lecturas hasta 7 días; con más, una por hora. */
+/**
+ * Serie para el gráfico: todas las lecturas hasta 7 días; con más, la media por intervalo
+ * (1 h hasta 30 días, 3 h hasta 90 y 12 h hasta un año), para no mandar miles de puntos.
+ */
 function seriesFor(rows, days) {
   const s = rows.map((r) => [r.t, r.q, r.h]);
   if (days <= 7) return s;
+  const step = days <= 30 ? HOUR : days <= 90 ? 3 * HOUR : 12 * HOUR;
   const m = new Map();
-  for (const p of s) m.set(Math.floor(p[0] / HOUR), p);
-  return [...m.values()];
+  for (const [t, q, h] of s) {
+    const k = Math.floor(t / step);
+    const b = m.get(k) || { t: 0, n: 0, q: 0, nq: 0, h: 0, nh: 0 };
+    b.t += t; b.n++;
+    if (q != null) { b.q += q; b.nq++; }
+    if (h != null) { b.h += h; b.nh++; }
+    m.set(k, b);
+  }
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  return [...m.values()].map((b) => [Math.round(b.t / b.n), b.nq ? r3(b.q / b.nq) : null, b.nh ? r3(b.h / b.nh) : null]);
+}
+
+/**
+ * 49 · Histórico largo: fuentes que dan caudal medio diario de años atrás. Con ellas se completa el
+ * principio del gráfico mientras la guía no tenga guardadas sus propias lecturas de todo el periodo.
+ */
+const fnum = (v) => { const n = Number(v); return v == null || v === '' || !Number.isFinite(n) ? null : n; };
+const ymd = (t) => new Date(t).toISOString().slice(0, 10);
+const DAILY = {
+  // Hub'Eau obs_elab: QmnJ = caudal medio diario en l/s.
+  hubeau: { credit: "Hub'Eau (medias diarias)", async get(sid, from) {
+    const r = await fetch(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=${encodeURIComponent(sid)}&grandeur_hydro_elab=QmnJ&date_debut_obs_elab=${ymd(from)}&size=2000&fields=date_obs_elab,resultat_obs_elab`, { headers: { accept: 'application/json' } });
+    if (!r.ok) throw new Error(`Hub'Eau ${r.status}`);
+    return ((await r.json()).data || []).map((x) => [Date.parse(x.date_obs_elab) + 12 * HOUR, fnum(x.resultat_obs_elab) == null ? null : fnum(x.resultat_obs_elab) / 1000, null]);
+  } },
+  // USGS: colección «daily», 00060 (ft³/s) con estadístico 00003 (media).
+  usgs: { credit: 'USGS (medias diarias)', async get(sid, from, env) {
+    const key = env.USGS_API_KEY ? `&api_key=${encodeURIComponent(env.USGS_API_KEY)}` : '';
+    const r = await fetch(`https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-${encodeURIComponent(sid)}&parameter_code=00060&statistic_id=00003&datetime=${ymd(from)}/..&limit=2000${key}`, { headers: { accept: 'application/geo+json' } });
+    if (!r.ok) throw new Error(`USGS ${r.status}`);
+    return ((await r.json()).features || []).map((f) => {
+      const v = fnum(f.properties?.value);
+      return [Date.parse(f.properties?.time) + 12 * HOUR, v == null || v < -999 ? null : Math.round(v * 0.0283168 * 1000) / 1000, null];
+    });
+  } },
+};
+async function dailyBefore(src, sid, from, to, env) {
+  const D = DAILY[src];
+  if (!D || to - from < 2 * DAY) return [];
+  const c = typeof caches !== 'undefined' ? caches.default : null;
+  const cacheKey = `https://flow-daily.invalid/${src}/${encodeURIComponent(sid)}/${ymd(from)}`;
+  try {
+    const hit = c && await c.match(cacheKey);
+    let pts = hit ? await hit.json() : null;
+    if (!pts) {
+      pts = await withTimeout(D.get(sid, from, env), 15000);
+      if (!Array.isArray(pts)) pts = [];
+      if (c && pts.length) await c.put(cacheKey, new Response(JSON.stringify(pts), { headers: { 'cache-control': 'public, max-age=43200', 'content-type': 'application/json' } }));
+    }
+    return pts.filter((p) => p[0] >= from && p[0] < to - 6 * HOUR && p[1] != null);
+  } catch { return []; }
 }
 
 async function station(db, env, request, src, sid) {
@@ -141,8 +194,14 @@ async function station(db, env, request, src, sid) {
     row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   }
   const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Date.now() - days * DAY).all();
-  const series = seriesFor(results || [], days);
+  let series = seriesFor(results || [], days);
   const first = await db.prepare('SELECT MIN(t) AS t FROM flow_readings WHERE key = ?1').bind(key).first();
+  let daily = null;
+  if (days > 30) {
+    const to = series.length ? series[0][0] : Date.now();
+    const d = await dailyBefore(src, sid, Date.now() - days * DAY, to, env);
+    if (d.length) { series = [...d, ...series]; daily = { until: to, n: d.length, credit: DAILY[src].credit }; }
+  }
   const S = SOURCES[src];
   // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
   // nivel (SEPA, unos 45 min), así que la lectura más reciente puede traer solo uno de los dos.
@@ -153,7 +212,7 @@ async function station(db, env, request, src, sid) {
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home },
     last, trend: { q: trend(series, 1), h: trend(series, 2) }, stale: last ? Date.now() - last.t > 6 * HOUR : null,
-    series, days, since: first?.t || null,
+    series, days, since: first?.t || null, daily,
     fetched: row?.fetched || null, error: row?.error || note || null,
   }, 200, 'public, max-age=300');
 }

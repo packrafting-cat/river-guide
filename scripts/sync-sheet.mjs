@@ -45,6 +45,7 @@ import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey } from './companions.mjs';
+import { applyPoints } from './points.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -423,6 +424,12 @@ function buildSection(get, id, sourceRow) {
     boatNames: clean(get('Packrafts')) || undefined,
     // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
     books: bookRefs(get),
+    author: authorOf(get('Persona')) || undefined,
+    spotify: spotifyOf(get('Spotify')) || undefined,
+    // 41 · Topos Dirk©: «Topo Dirk» (nombre en su índice) y «Topo Dirk disponible» (1/0).
+    topo: /^1$/.test(clean(get('Topo Dirk disponible'))) || url(get('Topo Dirk URL'))
+      ? { name: (v => (/^\d+$/.test(v) ? null : v || null))(clean(get('Topo Dirk'))), url: url(get('Topo Dirk URL')) || null }
+      : undefined,
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
     kind,
@@ -566,6 +573,13 @@ async function main() {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
   }
+  // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
+  try {
+    await applyPoints(sections, {
+      tracksDir: TRACKS, cacheFile: path.join(CACHE, 'waypoints.json'), gpxBase: process.env.PUSH_BASE || SITE,
+      trackKm: (s) => tracks.get(s.id)?.km || s.km || null, sheetRows: PUNTOS,
+    });
+  } catch (e) { console.log(`Puntos: ${e.message}`); }
   // Rutas circulares (columna «Circular» o GPX que acaba donde empieza), también cuando se acaban de calcular los trazados.
   for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
   const knownCountries = new Set(sections.map((s) => s.country).filter(Boolean));
@@ -880,6 +894,30 @@ async function writeGear(sections) {
  * «Colaboradores»: lista pública (Publicar = s). «Libros»: un libro por fila con la columna de «Rutas» donde se cita.
  */
 let EVENTS = null; // null = no se pudo leer (se conserva el eventos.json anterior)
+let PUNTOS = null;  // null = pestaña sin leer (se conservan los puntos de la ficha)
+let SPOTIFY = null; // canción normalizada → { id, title }
+const songKey = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/** 39 · Canción del tramo (columna «Spotify»): el título se busca en la pestaña «Spotify»; también vale un enlace. */
+function spotifyOf(v) {
+  const t = clean(v);
+  if (!t) return null;
+  const id = t.match(/open\.spotify\.com\/(?:intl-\w+\/)?track\/([A-Za-z0-9]{22})/)?.[1];
+  if (id) { const known = SPOTIFY && [...SPOTIFY.values()].find((x) => x.id === id); return { id, title: known?.title || null }; }
+  const hit = SPOTIFY?.get(songKey(t));
+  return hit ? { id: hit.id, title: hit.title } : null;
+}
+/**
+ * 55 · Autoría («Ruta aportada por…»), de la columna «Persona». Solo sale el nombre si es Sergi
+ * (fundador de Packrafting.cat) o un compañero con Publicar = s; los correos nunca se publican.
+ */
+function authorOf(v) {
+  const t = clean(v);
+  if (!t) return null;
+  if (/^sergi tur\b/i.test(nameKey(t)) || /^sergi tur/i.test(t)) return { name: 'Sergi Tur', org: 'Packrafting.cat', id: COMP.find('Sergi Tur')?.publish ? COMP.find('Sergi Tur').id : null };
+  if (/@/.test(t)) return { name: null };
+  const c = COMP.find(t);
+  return c?.publish ? { name: c.name, id: c.id, avatar: c.avatar || null } : { name: null };
+}
 let COLABS = [];
 let BOOKS = [];
 const SI = /^(s|si|sí|y|yes|1|x|true)$/i;
@@ -907,7 +945,15 @@ async function loadExtras(token) {
       names: (r['Nombres en la hoja'] || r['Título']).split(/\s*;\s*/).filter(Boolean), url: url(r.Enlace), cover: url(r['Portada (URL)']),
       description: r['Descripción'] || null, ours: SI.test(r['Lo tenemos (s/n)'] || ''), publish: SI.test(r['Publicar (s/n)'] || 's'),
     }));
-    console.log(`Eventos: ${EVENTS ? EVENTS.length : 'sin leer'}. Colaboradores: ${COLABS.length}. Libros: ${BOOKS.length}.`);
+    // 52 · Pestaña «Puntos» (rápidos, peligros… con PK). 39 · Pestaña «Spotify» (canción → pista).
+    PUNTOS = await readTab(token, 'Puntos');
+    SPOTIFY = new Map();
+    for (const r of await readTab(token, 'Spotify')) {
+      const id = (r['Spotify Track ID'] || '').match(/^[A-Za-z0-9]{22}$/)?.[0];
+      const title = r['Canción / artista (histórico)'];
+      if (id && title) SPOTIFY.set(songKey(title), { id, title });
+    }
+    console.log(`Eventos: ${EVENTS ? EVENTS.length : 'sin leer'}. Colaboradores: ${COLABS.length}. Libros: ${BOOKS.length}. Puntos: ${PUNTOS.length}. Canciones de Spotify: ${SPOTIFY.size}.`);
   } catch (e) { console.log(`Eventos/Colaboradores/Libros: ${e.message}`); }
 }
 /** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
