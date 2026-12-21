@@ -11,7 +11,7 @@
  *                    las políticas de OpenStreetMap y OpenTopoMap no lo permiten.
  *  - rg-saved      : tramos guardados a mano con «Guardar sin conexión» (public/js/pwa.js). Nunca se recorta.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `rg-shell-${VERSION}`;
 const KEEP = new Set([SHELL, 'rg-pages', 'rg-data', 'rg-img', 'rg-tiles', 'rg-saved']);
 const PAGES_MAX = 80;
@@ -51,6 +51,24 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('rg-') && !KEEP.has(k)) await caches.delete(k);
   await self.clients.claim();
 })()));
+
+/* La primera visita se carga antes de que el service worker controle la página: pwa.js envía aquí
+ * la lista de archivos que la página ya usó (módulos JS, CSS, datos) para guardarlos también. */
+self.addEventListener('message', (e) => {
+  if (e.data?.type !== 'warm' || !Array.isArray(e.data.urls)) return;
+  e.waitUntil((async () => {
+    for (const raw of e.data.urls.slice(0, 200)) {
+      let u; try { u = new URL(raw, self.location.origin); } catch { continue; }
+      if (u.origin !== self.location.origin) continue;
+      const p = u.pathname;
+      const name = p.startsWith('/data/') ? 'rg-data'
+        : /^\/(js|css|i18n|vendor|img|fonts)\//.test(p) ? SHELL
+        : (p.endsWith('/') && !p.startsWith('/admin/')) ? 'rg-pages' : null;
+      if (!name || await caches.match(u.href)) continue;
+      try { const r = await fetch(u.href, { cache: 'no-cache' }); if (r.ok) await (await caches.open(name)).put(u.href, r); } catch { /* sin red */ }
+    }
+  })());
+});
 
 /* ---------- Utilidades ---------- */
 function withTimeout(p, ms) {

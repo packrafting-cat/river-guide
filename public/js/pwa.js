@@ -13,8 +13,17 @@ export function savedList() {
 }
 function setSaved(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
 
+/** Guarda también lo que esta página cargó antes de que el service worker la controlara (primera visita). */
+function warm() {
+  if (navigator.serviceWorker.controller) return;
+  navigator.serviceWorker.ready.then((r) => {
+    const urls = [location.pathname, ...performance.getEntriesByType('resource').map((x) => x.name)]
+      .filter((u) => { try { return new URL(u, location.href).origin === location.origin; } catch { return false; } });
+    r.active?.postMessage({ type: 'warm', urls });
+  }).catch(() => {});
+}
 if (ok) {
-  const reg = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+  const reg = () => navigator.serviceWorker.register('/sw.js').then(warm).catch(() => {});
   if (document.readyState === 'complete') reg(); else addEventListener('load', reg, { once: true });
 }
 
