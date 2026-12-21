@@ -3734,8 +3734,8 @@
   "key": "11dcace551ed",
   "status": "fail",
   "error": "GPX sin puntos",
-  "tries": 6,
-  "at": "2026-12-19T17:39:17.037Z"
+  "tries": 7,
+  "at": "2026-12-21T05:38:45.064Z"
  },
  "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx": {
   "key": "422910b28bcb",
@@ -3922,8 +3922,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 5,
-  "at": "2026-12-19T17:39:48.587Z"
+  "tries": 6,
+  "at": "2026-12-21T05:40:31.282Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",
@@ -4180,8 +4180,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 6,
-  "at": "2026-12-19T17:39:18.494Z"
+  "tries": 7,
+  "at": "2026-12-21T05:38:46.701Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -4290,8 +4290,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 6,
-  "at": "2026-12-19T17:39:17.767Z"
+  "tries": 7,
+  "at": "2026-12-21T05:38:45.988Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
