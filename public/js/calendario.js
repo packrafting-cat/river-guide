@@ -27,7 +27,7 @@ const st = {
   day: params.get('dia') || '',
   month: params.get('mes') || '', // «aaaa-mm»
   q: params.get('q') || '',
-  scope: params.get('ambito') || 'year',
+  scope: params.get('ambito') === 'todos' ? 'all' : params.get('ambito') || 'year',
   country: params.get('pais') || '',
   grade: params.get('g') || '',
   blog: params.get('blog') || '',
@@ -40,6 +40,7 @@ let all = [], years = [];
 
 function saveUrl() {
   const p = new URLSearchParams();
+  p.set('vista', 'descensos');
   if (st.year) p.set('año', st.year);
   if (st.day) p.set('dia', st.day);
   if (st.month) p.set('mes', st.month);
