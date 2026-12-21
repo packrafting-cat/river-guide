@@ -465,17 +465,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "🎵 Banda sonora del tramo",
-   "pages": 298,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Música:",
    "pages": 298,
    "langs": [
@@ -488,6 +477,17 @@
   },
   {
    "t": "reproductor de Spotify.",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "🎵 Banda sonora del tramo",
    "pages": 298,
    "langs": [
     "en",
@@ -3006,7 +3006,7 @@
    "example": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/"
   },
   {
-   "t": "Only happy whent it rains - Garbage",
+   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
    "pages": 7,
    "langs": [
     "en",
@@ -3017,7 +3017,7 @@
    "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
   },
   {
-   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
+   "t": "Only happy whent it rains - Garbage",
    "pages": 7,
    "langs": [
     "en",
