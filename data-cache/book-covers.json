@@ -18,5 +18,17 @@
   "deutschland-sudost": {
     "src": "https://www.canotier.com/sites/default/files/styles/illustration_full/public/upload/illustrations/deutschland_sudost.jpg",
     "file": "deutschland-sudost.jpg"
+  },
+  "kayak-cevennes": {
+    "src": "https://www.canotier.com/sites/default/files/styles/illustration_full/public/upload/illustrations/kayak_cevennes.jpg",
+    "file": "kayak-cevennes.jpg"
+  },
+  "kayak-cevennes-2": {
+    "src": "https://www.canotier.com/sites/default/files/styles/illustration_full/public/upload/illustrations/couv_kc2.jpg",
+    "file": "kayak-cevennes-2.jpg"
+  },
+  "alpes-dauphine-caskaboulons": {
+    "src": "https://www.canotier.com/sites/default/files/styles/full/public/upload/illustrations/alpes-dauphine_cab.jpg",
+    "file": "alpes-dauphine-caskaboulons.jpg"
   }
 }
