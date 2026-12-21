@@ -116,7 +116,7 @@
     "price": "",
     "logo": null,
     "description": "Guía de rutas con fichas de tramo muy completas (perfil, caudal, puntos kilométricos).",
-    "tramos": 0,
+    "tramos": 9,
     "order": 8
   },
   {
@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 192,
+    "tramos": 196,
     "order": 11
   },
   {
@@ -238,5 +238,35 @@
     "description": "Mapa de lluvia y viento (modelo ECMWF) en la ficha.",
     "tramos": 0,
     "order": 16
+  },
+  {
+    "id": "whitewater-guidebook",
+    "name": "Whitewater Guidebook",
+    "type": "Web",
+    "coverage": "Bosnia y Herzegovina / internacional",
+    "web": "https://www.whitewaterguidebook.com/bosnia/",
+    "flow": false,
+    "api": "",
+    "license": "©; enlazar y resumir hechos, sin copiar textos o fotos",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Guía de aguas bravas: fichas con grado, distancia, temporada y accesos. Referencia del tramo Glavatičevo–Konjic.",
+    "tramos": 1,
+    "order": 74
+  },
+  {
+    "id": "bh-white-water",
+    "name": "BH White Water",
+    "type": "Web y mapas",
+    "coverage": "Bosnia y Herzegovina",
+    "web": "https://white-water.ba/",
+    "flow": false,
+    "api": "",
+    "license": "Licencia de reutilización no confirmada; enlazar a la guía original",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Guía de la comunidad local: 16 ríos, dificultad, accesos, peligros, niveles observados y GPX/KML descargables.",
+    "tramos": 7,
+    "order": 75
   }
 ]

@@ -1,10 +1,10 @@
 {
- "pages": 1557,
- "missing": 1534,
+ "pages": 1595,
+ "missing": 1546,
  "list": [
   {
    "t": "Material",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -15,7 +15,7 @@
   },
   {
    "t": "Eventos",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Colaboradores",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "Libros",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,7 @@
   },
   {
    "t": "App antigua (AppSheet)",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -59,7 +59,7 @@
   },
   {
    "t": "Comunidad de WhatsApp",
-   "pages": 911,
+   "pages": 937,
    "langs": [
     "en",
     "ca",
@@ -70,7 +70,7 @@
   },
   {
    "t": "Créditos",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -81,7 +81,7 @@
   },
   {
    "t": "Rápidos, peligros y waypoints",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -92,7 +92,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -103,7 +103,7 @@
   },
   {
    "t": "avísanos de cualquier cambio →",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -114,7 +114,7 @@
   },
   {
    "t": "¿Has bajado este tramo o tienes información?",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -125,7 +125,7 @@
   },
   {
    "t": "Compártela con nosotros →",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "Fuentes y créditos",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -147,7 +147,7 @@
   },
   {
    "t": "Datos del tramo:",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -158,7 +158,7 @@
   },
   {
    "t": "Meteo:",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -169,7 +169,7 @@
   },
   {
    "t": "Perfil:",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "altitudes del GPS o de Open-Meteo (Copernicus DEM).",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -191,7 +191,7 @@
   },
   {
    "t": "Mapas:",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -202,7 +202,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -213,7 +213,7 @@
   },
   {
    "t": "Todas las fuentes que usa la guía, con sus licencias:",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -224,7 +224,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -235,7 +235,7 @@
   },
   {
    "t": "Abrir en Google Maps",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -246,7 +246,7 @@
   },
   {
    "t": "Leyenda del mapa",
-   "pages": 645,
+   "pages": 657,
    "langs": [
     "en",
     "ca",
@@ -257,7 +257,7 @@
   },
   {
    "t": "Información enlazada:",
-   "pages": 620,
+   "pages": 632,
    "langs": [
     "en",
     "ca",
@@ -268,7 +268,18 @@
   },
   {
    "t": ". Solo enlazamos: el contenido es de cada fuente.",
-   "pages": 620,
+   "pages": 632,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Sentido de la corriente",
+   "pages": 622,
    "langs": [
     "en",
     "ca",
@@ -300,19 +311,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Sentido de la corriente",
-   "pages": 610,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Trazado:",
-   "pages": 600,
+   "pages": 606,
    "langs": [
     "en",
     "ca",
@@ -322,18 +322,7 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Ruta aportada por",
-   "pages": 516,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "Sergi Tur",
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
    "pages": 500,
    "langs": [
     "en",
@@ -355,19 +344,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
-   "pages": 500,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 488,
+   "pages": 494,
    "langs": [
     "en",
     "ca",
@@ -444,7 +422,7 @@
   },
   {
    "t": "Caudal:",
-   "pages": 331,
+   "pages": 344,
    "langs": [
     "en",
     "ca",
@@ -454,7 +432,29 @@
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
   },
   {
+   "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
+   "pages": 304,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "🎵 Música",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "🎵 Banda sonora del tramo",
    "pages": 298,
    "langs": [
     "en",
@@ -487,30 +487,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "🎵 Banda sonora del tramo",
-   "pages": 298,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "La canción que elegimos para este descenso:",
    "pages": 294,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 292,
    "langs": [
     "en",
     "ca",
@@ -554,7 +532,7 @@
   },
   {
    "t": "(© Todos los derechos reservados: solo enlazamos)",
-   "pages": 287,
+   "pages": 290,
    "langs": [
     "en",
     "ca",
@@ -609,7 +587,7 @@
   },
   {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
-   "pages": 212,
+   "pages": 224,
    "langs": [
     "en",
     "ca",
@@ -617,6 +595,17 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Mapa con los tramos del río",
+   "pages": 201,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/"
   },
   {
    "t": "Buscar en Google Maps",
@@ -628,17 +617,6 @@
     "it"
    ],
    "example": "/rios/acheront/aqueronte-springs/"
-  },
-  {
-   "t": "Mapa con los tramos del río",
-   "pages": 190,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/"
   },
   {
    "t": "Buscar en la web",
@@ -718,6 +696,17 @@
    "example": "/rios/aar/"
   },
   {
+   "t": "hoja de rutas de Packrafting.cat.",
+   "pages": 141,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro",
    "pages": 141,
    "langs": [
@@ -729,19 +718,8 @@
    "example": "/rios/ara/broto-fiscal/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat.",
-   "pages": 129,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
    "t": "cauce de",
-   "pages": 129,
+   "pages": 135,
    "langs": [
     "en",
     "ca",
@@ -752,7 +730,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 129,
+   "pages": 135,
    "langs": [
     "en",
     "ca",
@@ -763,7 +741,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap.",
-   "pages": 129,
+   "pages": 135,
    "langs": [
     "en",
     "ca",
@@ -1367,7 +1345,7 @@
    "example": "/rios/aude/puicheric-tourozelle/"
   },
   {
-   "t": "un colaborador de Packrafting.cat",
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
    "pages": 16,
    "langs": [
     "en",
@@ -1378,7 +1356,7 @@
    "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
    "pages": 16,
    "langs": [
     "en",
@@ -1386,7 +1364,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
+   "example": "/rios/biostica/biostica/"
   },
   {
    "t": "Ver más fotos (8)",
@@ -1576,6 +1554,17 @@
    "example": "/rios/ardeche/clasico-gorgas-ardeche/"
   },
   {
+   "t": "voda.ba",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/biostica/biostica/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Miño-Sil (ES010): Confederación Hidrográfica del Miño-Sil",
    "pages": 12,
    "langs": [
@@ -1706,17 +1695,6 @@
     "it"
    ],
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
-  },
-  {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
   },
   {
    "t": "Desembarque la silla",
@@ -3006,7 +2984,7 @@
    "example": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/"
   },
   {
-   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
+   "t": "Only happy whent it rains - Garbage",
    "pages": 7,
    "langs": [
     "en",
@@ -3017,7 +2995,7 @@
    "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
   },
   {
-   "t": "Only happy whent it rains - Garbage",
+   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
    "pages": 7,
    "langs": [
     "en",
@@ -3301,6 +3279,28 @@
     "it"
    ],
    "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
+   "t": "Rapidos finales",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
+   "t": "Yellow Ledbetter - Pearl Jam",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   }
  ]
 }

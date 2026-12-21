@@ -1,0 +1,87 @@
+{
+  "id": "sana",
+  "river": "Sana",
+  "section": "Ključ – Donji Kamičak",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Una",
+  "basinChain": "Danubio › Sava › Una › Sana",
+  "putIn": "Alina Luka, Ključ",
+  "takeOut": "Donji Kamičak",
+  "start": [
+    44.523947,
+    16.796774
+  ],
+  "end": [
+    44.662583,
+    16.775765
+  ],
+  "km": 22.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "En Zgon hay un paso II+–III dependiente del nivel; reconocerlo. La central Medna afecta el curso superior, fuera de este tramo.",
+  "description": "Descenso del Sana desde Ključ hacia Donji Kamičak por paisaje kárstico. BH White Water indica 22,3 km. Referencias observadas HS Ključ 111 cm y Sanski Most 216 cm; no son mínimos ni máximos de navegación.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 579
+  },
+  "flow": {
+    "gauge": "HS Ključ / HS Sanski Most",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Ključ / HS Sanski Most"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/sana"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/sana/sana/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

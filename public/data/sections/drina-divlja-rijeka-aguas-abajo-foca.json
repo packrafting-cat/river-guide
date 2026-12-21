@@ -1,0 +1,90 @@
+{
+  "id": "drina-divlja-rijeka-aguas-abajo-foca",
+  "river": "Drina",
+  "section": "Camp Divlja Rijeka – salida del GPX aguas abajo de Foča",
+  "country": "Bosnia y Herzegovina",
+  "region": "Bosnia Oriental",
+  "area": "Foča",
+  "basin": "Danubio",
+  "basinChain": "Danubio › Sava › Drina",
+  "putIn": "Camp Divlja Rijeka (Hum)",
+  "takeOut": "Salida cartografiada aguas abajo de Foča (topónimo por confirmar)",
+  "start": [
+    43.349312,
+    18.837866
+  ],
+  "end": [
+    43.621051,
+    18.896302
+  ],
+  "km": 44,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Variaciones rápidas de volumen por desembalses de la hidroeléctrica del Piva. Consultar condiciones y operación de presas.",
+  "description": "La Drina nace de la unión del Tara y la Piva. BH White Water describe un tramo de unos 44 km, grado II como referencia, con accesos intermedios. HS Goražde 58 cm durante su cartografía; no es nivel mínimo.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1080
+  },
+  "flow": {
+    "gauge": "HS Goražde",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Goražde"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/drina"
+  },
+  "countries": null,
+  "track": {
+    "km": 44.32,
+    "matched": true
+  },
+  "page": "/rios/drina/divlja-rijeka-aguas-abajo-foca/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 7,
+    "max": 9.5,
+    "text": "7–9,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
+}

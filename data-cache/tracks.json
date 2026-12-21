@@ -1169,6 +1169,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:20.054Z"
  },
+ "drina-divlja-rijeka-aguas-abajo-foca": {
+  "key": "1be17d180acb",
+  "status": "ok",
+  "km": 44.32,
+  "matched": true,
+  "at": "2026-12-21T09:33:39.200Z"
+ },
  "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii": {
   "key": "3089177f251f",
   "status": "ok",
@@ -1626,6 +1633,13 @@
   "km": 12.34,
   "matched": true,
   "at": "2026-12-18T08:06:27.075Z"
+ },
+ "fojnicka-rijeka-kiseljak-buci": {
+  "key": "97385321b72c",
+  "status": "ok",
+  "km": 9.88,
+  "matched": true,
+  "at": "2026-12-21T09:25:47.103Z"
  },
  "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour": {
   "key": "7f536369ac11",
@@ -2234,6 +2248,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:29.212Z"
+ },
+ "krivaja": {
+  "key": "067a02286954",
+  "status": "ok",
+  "km": 36.82,
+  "matched": true,
+  "at": "2026-12-21T09:27:50.985Z"
  },
  "kuusinkijoki-t6-kuusinkijoki": {
   "key": "1330f1c096f5",
@@ -3375,6 +3396,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:35.646Z"
  },
+ "praca-hrenovica-mesici": {
+  "key": "267162d5daf1",
+  "status": "ok",
+  "km": 10.74,
+  "matched": true,
+  "at": "2026-12-21T09:32:58.090Z"
+ },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
   "status": "ok",
@@ -3499,6 +3527,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:19:09.925Z"
+ },
+ "sanica-sanica-donja-salesevici": {
+  "key": "cea6df175e8f",
+  "status": "ok",
+  "km": 9.5,
+  "matched": true,
+  "at": "2026-12-21T09:35:28.195Z"
  },
  "sanna-unterhalb-zusammenfluss-landeck": {
   "key": "f37bd2029d6f",
@@ -4358,6 +4393,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:28.591Z"
+ },
+ "ugar-ii-iii-iii": {
+  "key": "a38e7d3f65f5",
+  "status": "ok",
+  "km": 16.39,
+  "matched": true,
+  "at": "2026-12-21T09:24:08.380Z"
  },
  "ulla-mitico": {
   "key": "be3aeea8e085",

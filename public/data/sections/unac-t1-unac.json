@@ -17,7 +17,7 @@
     44.494109,
     16.137506
   ],
-  "km": 0,
+  "km": 20.9,
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
@@ -30,8 +30,8 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "Tramo aislado; comprobar permisos, agua, obstáculos y posibilidades de salida. No interpretar la falta de clasificación externa como aguas fáciles.",
+  "description": "Afluente del Una en el parque nacional, con acceso por puente y salida en Lučica. Distancia de referencia del trazado externo: 20,9 km. Dificultad y permisos pendientes de verificación con el parque.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -61,7 +61,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
-    "trailCode": "https://thetrailcode.com/rios/unac/del-entorno-del-puente-al-camping-de-lucica"
+    "trailCode": "https://thetrailcode.com/ca/rius/unac/del-entorno-del-puente-al-camping-de-lucica"
   },
   "countries": null,
   "track": {

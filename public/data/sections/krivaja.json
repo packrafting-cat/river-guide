@@ -1,0 +1,90 @@
+{
+  "id": "krivaja",
+  "river": "Krivaja",
+  "section": "Olovo – desembarque del GPX BH White Water",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Bosna",
+  "basinChain": "Danubio › Sava › Bosna › Krivaja",
+  "putIn": "Olovo, confluencia Bioštica–Stupčanica",
+  "takeOut": "Salida cartografiada (topónimo por confirmar)",
+  "start": [
+    44.126026,
+    18.575736
+  ],
+  "end": [
+    44.323095,
+    18.421816
+  ],
+  "km": 37,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III-III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Rápidos de III y posibles acumulaciones de madera; reconocer las zonas encajonadas y las curvas sin visibilidad.",
+  "description": "BH White Water cartografía un tramo de unos 37 km desde Olovo por la garganta de la Krivaja. Primavera y otoño. Referencias de su salida: HS Olovo 127 cm y HS Zavidovići 94 cm, observaciones puntuales, no umbrales. El final requiere confirmar topónimo y su solape con Odovjak–Maoča.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 577
+  },
+  "flow": {
+    "gauge": "HS Olovo / HS Zavidovići",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Olovo / HS Zavidovići"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "bhWhiteWater": "https://white-water.ba/rivers/krivaja"
+  },
+  "countries": null,
+  "track": {
+    "km": 36.82,
+    "matched": true
+  },
+  "page": "/rios/krivaja/krivaja/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "distancia y dificultad"
+  }
+}

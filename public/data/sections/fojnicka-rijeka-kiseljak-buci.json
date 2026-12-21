@@ -1,0 +1,91 @@
+{
+  "id": "fojnicka-rijeka-kiseljak-buci",
+  "river": "Fojnička rijeka",
+  "section": "Kiseljak - Buci",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Bosna",
+  "basinChain": "Danubio › Sava › Bosna › Fojnička rijeka",
+  "putIn": "Kiseljak, inicio GPX (por confirmar)",
+  "takeOut": "Buci, acceso intermedio GPX (por confirmar)",
+  "start": [
+    43.950336,
+    18.085225
+  ],
+  "end": [
+    43.962635,
+    18.183824
+  ],
+  "km": 9.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II (III+)",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II (III+)",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "La guía identifica un salto III+ junto al antiguo molino de Buci; reconocer y valorar porteo antes de entrar.",
+  "description": "Parte inicial del recorrido Fojnica, cerca de la carretera. Distancia aproximada de 9,8 km medida sobre el GPX simplificado hasta el acceso intermedio de BH White Water; la página indica unos 20 km para el conjunto Kiseljak–Visoko. Confirmar puntos exactos.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 575
+  },
+  "flow": {
+    "gauge": "HS Visoko (Fojnica)",
+    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "voda.ba",
+        "url": "https://www.voda.ba/vodostaji",
+        "label": "HS Visoko (Fojnica)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=5168",
+    "bhWhiteWater": "https://white-water.ba/rivers/fojnica"
+  },
+  "countries": null,
+  "track": {
+    "km": 9.88,
+    "matched": true
+  },
+  "page": "/rios/fojnicka-rijeka/kiseljak-buci/",
+  "engagement": null,
+  "profile": null,
+  "split": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

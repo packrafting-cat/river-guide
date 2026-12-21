@@ -44,8 +44,8 @@
   "rating": 5,
   "ratingWW": 4,
   "ratingScenery": 5,
-  "highlights": "Posibles strainers como arboles en los rápidos",
-  "description": null,
+  "highlights": "Posibles strainers como arboles en los rápidos. Sector alto encajonado, con pasos de hasta IV según BH White Water; reconocer los estrechamientos y posibles acumulaciones de madera.",
+  "description": "Desde Ljubuča hacia Glavatičevo y Kašići se alternan barrancos, bloques, gargantas y sectores más tranquilos. BH White Water recomienda especialmente primavera y otoño para el curso alto. No utilizar el nivel de Mostar como umbral directo sin correlación.",
   "year": null,
   "date": null,
   "wikilocId": "236297176",
@@ -159,9 +159,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651",
     "photos2": "https://photos.app.goo.gl/VJhCTTGePECodEZx7",
+    "trailCode": "https://thetrailcode.com/ca/rius/neretva/ljubuca-a-kasici",
+    "bhWhiteWater": "https://white-water.ba/rivers/neretva",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236297176.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236297176.kml",
-    "trailCode": "https://thetrailcode.com/rios/neretva/ljubuca-a-kasici"
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236297176.kml"
   },
   "companions": [],
   "countries": null,
