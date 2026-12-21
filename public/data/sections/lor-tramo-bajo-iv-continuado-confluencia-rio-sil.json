@@ -26,6 +26,14 @@
     },
     "stay": "Albergue de Xagoaza"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": null
   },

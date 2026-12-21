@@ -24,6 +24,14 @@
     "stay": "Camping Oto, 12€ la furgoneta en el parking exterior de furgo",
     "do": "Cascada del Sorrosal, Parque Nacional de Ordesa Monte Perdido"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

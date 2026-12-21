@@ -27,6 +27,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {

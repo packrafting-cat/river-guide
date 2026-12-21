@@ -29,6 +29,14 @@
     "park": "Capilla de San Paio de Merza",
     "do": "Miradoiro da Fervenza do Toxa"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

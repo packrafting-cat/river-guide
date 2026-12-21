@@ -27,6 +27,14 @@
     "stay": "Albergue Peregrinos Santa Olaia en Silleda",
     "eat": "Pulpería Rubio en Silleda"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

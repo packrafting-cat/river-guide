@@ -25,6 +25,14 @@
       "name": "Totem Adventure"
     }
   },
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

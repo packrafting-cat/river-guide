@@ -27,6 +27,12 @@
     {
       "id": "rivieres-nature",
       "title": "Rivières nature en France"
+    },
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {

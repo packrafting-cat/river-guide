@@ -18,6 +18,14 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "IV-VI",
   "gmin": 4,
   "gmax": 6,

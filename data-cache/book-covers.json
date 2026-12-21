@@ -34,5 +34,69 @@
   "greco-greece-turkey": {
     "src": "https://kayak-whitewater-river-guide.packrafting.cat/img/libros/greco-greece-turkey.jpg",
     "file": "greco-greece-turkey.jpg"
+  },
+  "scottish-white-water": {
+    "src": "https://pictures.abebooks.com/isbn/9780953195640-us.jpg",
+    "file": "scottish-white-water.jpg"
+  },
+  "mayan-whitewater-chiapas-belize": {
+    "src": "https://pictures.abebooks.com/isbn/9781450723251-us.jpg",
+    "file": "mayan-whitewater-chiapas-belize.jpg"
+  },
+  "norway-white-water-guide": {
+    "src": "https://pictures.abebooks.com/isbn/9783980931540-us.jpg",
+    "file": "norway-white-water-guide.jpg"
+  },
+  "whitewater-southern-rockies": {
+    "src": "https://pictures.abebooks.com/isbn/9780979264405-us.jpg",
+    "file": "whitewater-southern-rockies.jpg"
+  },
+  "fast-and-cold-alaska": {
+    "src": "https://pictures.abebooks.com/isbn/9781560442691-us.jpg",
+    "file": "fast-and-cold-alaska.jpg"
+  },
+  "mayan-whitewater-guatemala": {
+    "src": "https://pictures.abebooks.com/isbn/9781450723268-us.jpg",
+    "file": "mayan-whitewater-guatemala.jpg"
+  },
+  "mayan-whitewater-sv-hn-ni": {
+    "src": "https://pictures.abebooks.com/isbn/9781450723275-us.jpg",
+    "file": "mayan-whitewater-sv-hn-ni.jpg"
+  },
+  "white-water-south-alps": {
+    "src": "https://pictures.abebooks.com/isbn/9780955061448-us.jpg",
+    "file": "white-water-south-alps.jpg"
+  },
+  "white-water-north-alps": {
+    "src": "https://pictures.abebooks.com/isbn/9780951941393-us.jpg",
+    "file": "white-water-north-alps.jpg"
+  },
+  "white-water-nepal": {
+    "src": "https://pictures.abebooks.com/isbn/9780955061424-us.jpg",
+    "file": "white-water-nepal.jpg"
+  },
+  "white-water-pyrenees": {
+    "src": "https://pictures.abebooks.com/isbn/9780951941355-us.jpg",
+    "file": "white-water-pyrenees.jpg"
+  },
+  "whitewater-chile": {
+    "src": "https://pictures.abebooks.com/isbn/9781896980454-us.jpg",
+    "file": "whitewater-chile.jpg"
+  },
+  "english-white-water": {
+    "src": "https://pictures.abebooks.com/isbn/9781906095451-us.jpg",
+    "file": "english-white-water.jpg"
+  },
+  "welsh-rivers": {
+    "src": "https://pictures.abebooks.com/isbn/9780951614730-us.jpg",
+    "file": "welsh-rivers.jpg"
+  },
+  "nw-england-canoe-kayak": {
+    "src": "https://pictures.abebooks.com/isbn/9780955061455-us.jpg",
+    "file": "nw-england-canoe-kayak.jpg"
+  },
+  "paddle-the-wye": {
+    "src": "https://pictures.abebooks.com/isbn/9781906095871-us.jpg",
+    "file": "paddle-the-wye.jpg"
   }
 }

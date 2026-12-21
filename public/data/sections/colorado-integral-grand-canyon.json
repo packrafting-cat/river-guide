@@ -18,6 +18,14 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "books": [
+    {
+      "id": "grand-canyon-rivermaps-8",
+      "title": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

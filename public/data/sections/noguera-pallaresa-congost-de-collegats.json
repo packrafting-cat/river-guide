@@ -23,6 +23,14 @@
   "extra": {
     "stay": "Camping Noguera Pallaresa"
   },
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

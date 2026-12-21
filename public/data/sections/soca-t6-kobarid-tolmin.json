@@ -30,6 +30,14 @@
     "park": "Camping Liza",
     "do": "Excursión a Slap Boka"
   },
+  "books": [
+    {
+      "id": "soca-source-to-sea",
+      "title": "Soča from Source to Sea – Paddling Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "spotify": {
     "id": "5z6xHjCZr7a7AIcy8sPBKy",
     "title": "Alien Ant Farm - Smooth criminal"

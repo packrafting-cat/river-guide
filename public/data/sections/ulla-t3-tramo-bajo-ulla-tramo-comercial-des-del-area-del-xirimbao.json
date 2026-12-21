@@ -28,6 +28,14 @@
     "park": "(15883) Teo -",
     "do": "Visitar el entorno del área recreativa con las Sequoias y el puente colgante"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

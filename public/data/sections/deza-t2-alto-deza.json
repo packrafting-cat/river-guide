@@ -28,6 +28,14 @@
     "eat": "Refuxio Merza",
     "park": "Capilla de San Paio de Merza"
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

@@ -23,6 +23,14 @@
   "extra": {
     "do": "Monument Valley"
   },
+  "books": [
+    {
+      "id": "whitewater-southern-rockies",
+      "title": "Whitewater of the Southern Rockies",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

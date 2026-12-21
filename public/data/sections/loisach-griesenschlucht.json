@@ -21,6 +21,20 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "deutschland-sudost",
+      "title": "Deutschland Südost (mapa de canoa)",
+      "river": true,
+      "note": "trata este río"
+    },
+    {
+      "id": "white-water-north-alps",
+      "title": "White Water North Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

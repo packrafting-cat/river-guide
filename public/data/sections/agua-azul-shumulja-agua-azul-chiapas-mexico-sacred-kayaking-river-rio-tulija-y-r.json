@@ -21,6 +21,14 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "books": [
+    {
+      "id": "mayan-whitewater-chiapas-belize",
+      "title": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

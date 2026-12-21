@@ -21,6 +21,14 @@
   "duration": "2–4 h (estimación; muy técnica)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "V (VI)",
   "gmin": 5,
   "gmax": 5,

@@ -29,6 +29,14 @@
     "park": "Camping Liza",
     "do": "Ascenso al Triglav"
   },
+  "books": [
+    {
+      "id": "soca-source-to-sea",
+      "title": "Soča from Source to Sea – Paddling Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

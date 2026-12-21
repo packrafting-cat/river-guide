@@ -27,6 +27,14 @@
     "stay": "Riviers du Drac Camping",
     "do": "Les sources de les Guillardes, la via ferrata de les Etroits"
   },
+  "books": [
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",

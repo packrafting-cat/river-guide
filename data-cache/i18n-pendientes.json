@@ -1,6 +1,6 @@
 {
  "pages": 1753,
- "missing": 1767,
+ "missing": 1795,
  "list": [
   {
    "t": "Material",
@@ -26,17 +26,6 @@
   },
   {
    "t": "Colaboradores",
-   "pages": 1095,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/ajustes/"
-  },
-  {
-   "t": "Libros",
    "pages": 1095,
    "langs": [
     "en",
@@ -408,6 +397,28 @@
     "it"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "Bibliografía",
+   "pages": 386,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Bibliografía:",
+   "pages": 386,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
@@ -861,6 +872,28 @@
    "example": "/rios/aar/"
   },
   {
+   "t": "White Water Pyrenees",
+   "pages": 131,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "📚 White Water Pyrenees",
+   "pages": 130,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
    "t": "(Licence Ouverte (Etalab))",
    "pages": 118,
    "langs": [
@@ -892,28 +925,6 @@
     "it"
    ],
    "example": "/rios/alaknanda/t2-middle-alaknanda/"
-  },
-  {
-   "t": "Bibliografía",
-   "pages": 113,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
-  },
-  {
-   "t": "Bibliografía:",
-   "pages": 113,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
   },
   {
    "t": "Furgo / autocaravana",
@@ -1013,6 +1024,28 @@
     "it"
    ],
    "example": "/paises/albania/berat/"
+  },
+  {
+   "t": "White Water South Alps",
+   "pages": 70,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "📚 White Water South Alps",
+   "pages": 69,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Con crónica en el blog",
@@ -1235,6 +1268,17 @@
    "example": "/rios/biostica/biostica/"
   },
   {
+   "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Rutas de packraft y kayak en Huesca",
    "pages": 35,
    "langs": [
@@ -1248,6 +1292,17 @@
   {
    "t": "Rutas de packraft y kayak en Estados Unidos",
    "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "📚 RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+   "pages": 34,
    "langs": [
     "en",
     "ca",
@@ -1312,6 +1367,17 @@
    "example": "/paises/espana/andalucia/"
   },
   {
+   "t": "Kayak en Galicia",
+   "pages": 28,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Más en Francia",
    "pages": 28,
    "langs": [
@@ -1354,6 +1420,17 @@
     "it"
    ],
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "📚 Kayak en Galicia",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
    "t": "Rutas de packraft y kayak en Galicia",
@@ -1609,6 +1686,17 @@
    "example": "/rios/durance/slalom-l-argentiere-la-bessee/"
   },
   {
+   "t": "Alpes-Dauphiné, guide Caskaboulons",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Ver más fotos (7)",
    "pages": 18,
    "langs": [
@@ -1697,6 +1785,17 @@
    "example": "/rios/dee/horseshoe-llangollen/"
   },
   {
+   "t": "📚 Alpes-Dauphiné, guide Caskaboulons",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/drac/clasico-mekong-camping-a-puente/"
+  },
+  {
    "t": "· A252 Escaló. Valores en tiempo real sin validar.",
    "pages": 17,
    "langs": [
@@ -1706,6 +1805,17 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
+   "t": "Soča from Source to Sea – Paddling Guidebook",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "3 tramos aquí",
@@ -1763,6 +1873,28 @@
    "example": "/cuencas/loira/"
   },
   {
+   "t": "GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Kayak Cévennes",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "4 tramos aquí",
    "pages": 15,
    "langs": [
@@ -1796,6 +1928,28 @@
    "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
   },
   {
+   "t": "📚 Soča from Source to Sea – Paddling Guidebook",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
+  },
+  {
+   "t": "📚 GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
    "t": "7 compañeros",
    "pages": 14,
    "langs": [
@@ -1827,6 +1981,17 @@
     "it"
    ],
    "example": "/rios/allier/p19-dallet-joze/"
+  },
+  {
+   "t": "📚 Kayak Cévennes",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
   },
   {
    "t": "Rutas de packraft y kayak en Occitania",
@@ -2027,6 +2192,17 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "Scottish White Water: The SCA Guidebook",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Ver más fotos (5)",
    "pages": 12,
    "langs": [
@@ -2223,6 +2399,17 @@
     "it"
    ],
    "example": "/rios/burbia/"
+  },
+  {
+   "t": "📚 Scottish White Water: The SCA Guidebook",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Desembarque alt.",
@@ -2643,6 +2830,17 @@
    "example": "/cuencas/soca-isonzo/"
   },
   {
+   "t": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "8 tramos aquí",
    "pages": 8,
    "langs": [
@@ -2676,7 +2874,7 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
-   "t": "Rutas de packraft y kayak en Atlas Medio",
+   "t": "Rutas de packraft y kayak en Marruecos",
    "pages": 8,
    "langs": [
     "en",
@@ -2687,7 +2885,7 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
-   "t": "Rutas de packraft y kayak en Marruecos",
+   "t": "Rutas de packraft y kayak en Atlas Medio",
    "pages": 8,
    "langs": [
     "en",
@@ -3017,7 +3215,7 @@
    "example": "/paises/eslovenia/triglav/"
   },
   {
-   "t": "Rutas de packraft y kayak en Chiapas",
+   "t": "📚 Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
    "pages": 7,
    "langs": [
     "en",
@@ -3029,6 +3227,17 @@
   },
   {
    "t": "Rutas de packraft y kayak en México",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Rutas de packraft y kayak en Chiapas",
    "pages": 7,
    "langs": [
     "en",
@@ -3092,215 +3301,6 @@
     "it"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "· Seuil de St Georges - Axat",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aude/t4-gorges-de-saint-georges/"
-  },
-  {
-   "t": "Puente peatonal",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aude/t5-l-entre-2-gorges/"
-  },
-  {
-   "t": "Ver más fotos (68)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/"
-  },
-  {
-   "t": "Ver más fotos (6)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Hautes-Alpes",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drac/clasico-mekong-camping-a-puente/"
-  },
-  {
-   "t": "Rápido que porteamos",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Tobogan entrada kayaks",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Inicio del embudo",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Piscinas",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Pasarela sobre río Gállego",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Parking 2",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Red Hot Chili Peppers - Give it Away",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Canción del tramo: Red Hot Chili Peppers - Give it Away",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Cantabria",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gandara/tramo-0/"
-  },
-  {
-   "t": "Andoni Put · Kayak Ganges",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Ecrins",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
-  },
-  {
-   "t": "Caide Youtube",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/kuusinkijoki/"
-  },
-  {
-   "t": "Tip 1: Possible punto preparación para no mojarse por el cho...",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
-  },
-  {
-   "t": "Fotos del chorro",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
   }
  ]
 }

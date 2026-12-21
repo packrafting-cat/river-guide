@@ -21,6 +21,20 @@
   "duration": null,
   "transport": "Packraft trek",
   "extra": null,
+  "books": [
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

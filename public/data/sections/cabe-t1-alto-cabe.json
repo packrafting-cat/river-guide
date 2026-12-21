@@ -30,6 +30,12 @@
       "id": "al-sur-del-pirineo",
       "title": "Al sur del Pirineo",
       "note": "recorrido 10, p. 77"
+    },
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río"
     }
   ],
   "author": {
