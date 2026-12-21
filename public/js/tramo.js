@@ -485,8 +485,13 @@ async function profile(trackP = trackPromise, ctx = data) {
   // embarque y desembarque y la pendiente media con los km de la hoja.
   // Track GPS con altitud: perfil directo, sin pedir altitudes a nadie.
   if (t?.ele?.length === t?.coords?.length && t.ele.filter((e) => e != null).length > 5) {
+    // GPX grabado aguas arriba (split.rev, ajuste manual en track-split.mjs): se recorre al revés para que
+    // el perfil vaya del embarque al desembarque y el río sea la parte que baja.
+    const rev = !!ctx.split?.rev;
+    const coords = rev ? [...t.coords].reverse() : t.coords, ele = rev ? [...t.ele].reverse() : t.ele;
+    if (rev) line = coords;
     let acc = 0;
-    const raw = t.coords.map((p, i) => { if (i) acc += dist(t.coords[i - 1], p); return { d: acc, e: t.ele[i] }; }).filter((x) => x.e != null);
+    const raw = coords.map((p, i) => { if (i) acc += dist(coords[i - 1], p); return { d: acc, e: ele[i] }; }).filter((x) => x.e != null);
     const pr = riverProfile(raw.map((x) => x.d), raw.map((x) => x.e), { loop: !!ctx.loop, river: !ctx.kind || ctx.kind === 'river' });
     drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'gps', pr.from, pr.to, line);
     return;

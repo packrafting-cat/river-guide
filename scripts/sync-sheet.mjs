@@ -645,8 +645,8 @@ async function main() {
   // si hay track GPS con altitud, su pendiente media (más pendiente = más corriente).
   for (const s of sections) {
     if (isSlalom(s)) s.slalom = true; // campo de slalom (85): sin desembarque «real»
-    s.profile = gpsProfile(s);
     s.split = gpsSplit(s);
+    s.profile = gpsProfile(s);
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
   await extractVariants(sections, tracks);
@@ -1254,9 +1254,12 @@ function gpsProfile(s) {
   try {
     const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
     if (t.source !== 'GPX' || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
+    // GPX grabado aguas arriba (s.split.rev): se recorre al revés, como en el perfil de la ficha.
+    const rev = !!s.split?.rev;
+    const coords = rev ? [...t.coords].reverse() : t.coords, ele = rev ? [...t.ele].reverse() : t.ele;
     const d = [], e = [];
     let acc = 0;
-    t.coords.forEach((p, i) => { if (i) acc += haversineKm(t.coords[i - 1], p); if (t.ele[i] != null) { d.push(acc); e.push(t.ele[i]); } });
+    coords.forEach((p, i) => { if (i) acc += haversineKm(coords[i - 1], p); if (ele[i] != null) { d.push(acc); e.push(ele[i]); } });
     if (e.length < 10 || !(acc > 0.5)) return null;
     const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
     if (!st || st.km < 0.5) return null;
