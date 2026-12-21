@@ -41,6 +41,7 @@ import { countriesOf } from './countries.mjs';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
+import { syncEvents } from './sync-events.mjs';
 import { pagePath } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
@@ -541,6 +542,7 @@ async function main() {
   } else {
     const token = await googleToken();
     TOKEN = token;
+    await syncEvents(token, SHEET_ID, OUT);
     sourceModified = await sheetModifiedTime(token);
     await loadPicks();
     await loadWikilocGpx();
@@ -893,7 +895,6 @@ async function writeGear(sections) {
  * tienen «Publicar Calendar» = Sí. No se publican las notas de «Verificación» ni los ids del calendario.
  * «Colaboradores»: lista pública (Publicar = s). «Libros»: un libro por fila con la columna de «Rutas» donde se cita.
  */
-let EVENTS = null; // null = no se pudo leer (se conserva el eventos.json anterior)
 let PUNTOS = null;  // null = pestaña sin leer (se conservan los puntos de la ficha)
 let SPOTIFY = null; // canción normalizada → { id, title }
 const songKey = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -923,16 +924,6 @@ let BOOKS = [];
 const SI = /^(s|si|sí|y|yes|1|x|true)$/i;
 async function loadExtras(token) {
   try {
-    const ev = await readTab(token, 'Eventos');
-    if (ev.length && Object.keys(ev[0]).some((k) => /^#REF/i.test(k))) console.log('Eventos: la pestaña muestra #REF! (falta «Permitir acceso» en el IMPORTRANGE): se conserva el eventos.json anterior.');
-    else if (ev.length) {
-      EVENTS = ev.filter((r) => r.Evento && SI.test(r['Publicar Calendar'] || '') && /^\d{4}-\d{2}-\d{2}$/.test(r['Inicio ISO'] || '')).map((r) => ({
-        id: r.ID || slugify(r.Evento), name: r.Evento, country: (r['País ISO'] || '').toUpperCase() || null,
-        start: r['Inicio ISO'], end: /^\d{4}-\d{2}-\d{2}$/.test(r['Fin inclusivo ISO'] || '') ? r['Fin inclusivo ISO'] : r['Inicio ISO'],
-        when: r['Fecha anunciada / orientativa'] || null, status: r.Estado || null, org: r.Organizador || null,
-        featured: SI.test(r.Destacado || ''), url: url(r.Fuente),
-      })).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name, 'es'));
-    }
     COLABS = (await readTab(token, 'Colaboradores')).filter((r) => r.Nombre && SI.test(r['Publicar (s/n)'] || '')).map((r) => ({
       id: slugify(r.id || r.Nombre), name: r.Nombre, type: r.Tipo || null, featured: SI.test(r['Destacado (s/n)'] || ''),
       description: r['Descripción'] || null, together: r['Qué hacemos juntos'] || null, web: url(r.Web),
@@ -953,7 +944,7 @@ async function loadExtras(token) {
       const title = r['Canción / artista (histórico)'];
       if (id && title) SPOTIFY.set(songKey(title), { id, title });
     }
-    console.log(`Eventos: ${EVENTS ? EVENTS.length : 'sin leer'}. Colaboradores: ${COLABS.length}. Libros: ${BOOKS.length}. Puntos: ${PUNTOS.length}. Canciones de Spotify: ${SPOTIFY.size}.`);
+    console.log(`Colaboradores: ${COLABS.length}. Libros: ${BOOKS.length}. Puntos: ${PUNTOS.length}. Canciones de Spotify: ${SPOTIFY.size}.`);
   } catch (e) { console.log(`Eventos/Colaboradores/Libros: ${e.message}`); }
 }
 /** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
@@ -971,7 +962,6 @@ function bookRefs(get) {
   return out.length ? out : undefined;
 }
 async function writeExtras(sections) {
-  if (EVENTS) await writeIfChanged(path.join(OUT, 'eventos.json'), EVENTS);
   await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
   const cites = new Map();
   for (const s of sections) for (const r of s.books || []) {
