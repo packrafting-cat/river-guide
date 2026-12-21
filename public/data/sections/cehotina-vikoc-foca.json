@@ -56,15 +56,18 @@
     "bhWhiteWater": "https://white-water.ba/rivers/cehotina"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 24.51,
+    "matched": true
+  },
   "page": "/rios/cehotina/vikoc-foca/",
   "engagement": null,
   "profile": null,
   "split": null,
   "durationEst": {
-    "min": 8,
+    "min": 7.5,
     "max": 11,
-    "text": "8–11 h (varias jornadas)",
+    "text": "7,5–11 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

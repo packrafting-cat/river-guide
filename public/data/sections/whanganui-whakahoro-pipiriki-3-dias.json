@@ -38,16 +38,16 @@
   "ratingScenery": 0,
   "highlights": "Una docena de rápidos de clase II al final del tercer día y algunos al principio; Bridge to Nowhere (caminata de unos 40 min, día 2); cueva Puraroto con una cascada en su interior, poco antes de Pipiriki",
   "description": "Travesía clásica de tres días por el Whanganui, en el Parque Nacional de Whanganui (isla Norte de Nueva Zelanda): un río ancho, sin obstáculos y muy escénico, de clase II, entre laderas cubiertas de bosque. Se duerme en refugios y zonas de acampada bien cuidadas, con baños, cocina y césped. Muy buena opción para una primera travesía de varios días. Logística: hay empresas que alquilan el material, llevan al embarque de Whakahoro, dan un mapa y recogen en Pipiriki al cabo de tres días (orientativo en 2026: unos 245 NZ$, frente a cerca de 1000 NZ$ de un tour guiado). Etapas: Whakahoro – John Coull Hut (35,7 km), John Coull Hut – Tieke Kainga (38 km, con la caminata al Bridge to Nowhere) y Tieke Kainga – Pipiriki (unos 19 km).",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
+  "year": 2026,
+  "date": "2026-11-23",
+  "wikilocId": "298130093",
+  "gpxId": "1dEGYSRWndrchAmTzD0wqFyldyEy21Q7B",
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": null,
   "source": {
     "sheet": "Rutas",
-    "row": 1075
+    "row": 777
   },
   "flow": null,
   "profileRef": null,
@@ -58,7 +58,11 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
-  "links": {},
+  "links": {
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/whanganui-river-3-days-from-whakahoro-to-pipiriki-north-island-nz-298130093",
+    "gpx": "https://drive.google.com/uc?export=download&id=1dEGYSRWndrchAmTzD0wqFyldyEy21Q7B",
+    "kml": "https://drive.google.com/uc?export=download&id=10u_KEXg9XFp7-tqGz8Ol6yuCOa8KyKLu"
+  },
   "countries": null,
   "track": null,
   "page": "/rios/whanganui/whakahoro-pipiriki-3-dias/",

@@ -312,7 +312,7 @@
   },
   {
    "t": "Trazado:",
-   "pages": 608,
+   "pages": 611,
    "langs": [
     "en",
     "ca",
@@ -345,7 +345,7 @@
   },
   {
    "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 496,
+   "pages": 499,
    "langs": [
     "en",
     "ca",
@@ -587,7 +587,7 @@
   },
   {
    "t": "Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.",
-   "pages": 224,
+   "pages": 223,
    "langs": [
     "en",
     "ca",
@@ -686,7 +686,7 @@
   },
   {
    "t": "Días en el río por mes",
-   "pages": 143,
+   "pages": 144,
    "langs": [
     "en",
     "ca",
@@ -719,7 +719,7 @@
   },
   {
    "t": "cauce de",
-   "pages": 137,
+   "pages": 140,
    "langs": [
     "en",
     "ca",
@@ -730,7 +730,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 137,
+   "pages": 140,
    "langs": [
     "en",
     "ca",
@@ -741,7 +741,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap.",
-   "pages": 137,
+   "pages": 140,
    "langs": [
     "en",
     "ca",
@@ -1353,7 +1353,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/biostica/biostica/"
+   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
   },
   {
    "t": "Ver más fotos (8)",
@@ -1398,17 +1398,6 @@
     "it"
    ],
    "example": "/rios/allier/p19-dallet-joze/"
-  },
-  {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cehotina/vikoc-foca/"
   },
   {
    "t": "Rapid",
@@ -1629,6 +1618,17 @@
     "it"
    ],
    "example": "/rios/burbia/"
+  },
+  {
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
   },
   {
    "t": "Desembarque alt.",
