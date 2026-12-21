@@ -33,7 +33,7 @@ import { updateTracks, simplify } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -651,6 +651,8 @@ async function main() {
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections));
+  // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
+  await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
   const acaSuggest = await suggestAcaGauges(sections, path.join(CACHE, 'aca-catalog-v2.json')).catch((e) => { console.warn(`Sugerencias de medidores ACA: ${e.message}`); return []; });
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);

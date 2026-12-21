@@ -48,25 +48,28 @@ async function disable() {
 }
 
 let stateCache = null;
-/** Estado de los avisos de este dispositivo: { subscribed, general, admin, follows[] }. */
+/** Estado de los avisos de este dispositivo: { subscribed, general, admin, follows[], flowFollows[] }. */
 export async function pushState() {
   if (stateCache) return stateCache;
   const sub = await currentSub().catch(() => null);
-  if (!sub) return { subscribed: false, general: false, admin: false, follows: [], supported };
-  stateCache = await post('state', { endpoint: sub.endpoint }).then((r) => r.json()).catch(() => ({ subscribed: true, general: true, follows: [] }));
+  if (!sub) return { subscribed: false, general: false, admin: false, follows: [], flowFollows: [], supported };
+  stateCache = await post('state', { endpoint: sub.endpoint }).then((r) => r.json()).catch(() => ({ subscribed: true, general: true, follows: [], flowFollows: [] }));
   stateCache.endpoint = sub.endpoint;
   return stateCache;
 }
 
-/** Seguir o dejar de seguir un tramo (activa los avisos del dispositivo si hace falta). */
-export async function setFollow(sid, on) {
+/**
+ * Seguir o dejar de seguir un tramo (activa los avisos del dispositivo si hace falta).
+ * flow (opcional): true/false activa o quita el aviso por caudal «está en su punto» (54); activarlo sigue el tramo.
+ */
+export async function setFollow(sid, on, flow) {
   if (!supported || (isIOS && !standalone)) throw new Error('unsupported');
   let sub = await currentSub().catch(() => null);
   if (!sub && on) sub = await enable(false);
   if (!sub) return false;
   const st = await pushState();
   if (!st.subscribed) await enable(false);
-  const r = await post('follow', { endpoint: sub.endpoint, sid, on });
+  const r = await post('follow', { endpoint: sub.endpoint, sid, on, ...(typeof flow === 'boolean' ? { flow } : {}) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'server');
   stateCache = null;

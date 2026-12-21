@@ -1,0 +1,3270 @@
+[
+  {
+    "id": "allier-p1-allier-superieur",
+    "river": "Allier",
+    "section": "P1 – Allier Supérieur",
+    "grade": "II-III (IV+)",
+    "url": "/rios/allier/p1-allier-superieur/",
+    "stations": [
+      "hubeau:K208082001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "allier-p2-saint-etienne-du-vigan-joncheres",
+    "river": "Allier",
+    "section": "P2 – Saint-Étienne-du-Vigan – Jonchères",
+    "grade": "III-IV",
+    "url": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
+    "stations": [
+      "hubeau:K208082001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "allier-p3-joncheres-chapeauroux",
+    "river": "Allier",
+    "section": "P3 – Jonchères – Chapeauroux",
+    "grade": "III-IV (V o X)",
+    "url": "/rios/allier/p3-joncheres-chapeauroux/",
+    "stations": [
+      "hubeau:K208082001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "allier-p4-chapeauroux-pont-d-alleyras",
+    "river": "Allier",
+    "section": "P4 – Chapeauroux – Pont d’Alleyras",
+    "grade": "II-III",
+    "url": "/rios/allier/p4-chapeauroux-pont-d-alleyras/",
+    "stations": [
+      "hubeau:K221084301"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 20,
+        "max": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
+    "river": "Allier",
+    "section": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
+    "grade": "III",
+    "url": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
+    "stations": [
+      "hubeau:K221084301"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "allier-p6-monistrol-prades",
+    "river": "Allier",
+    "section": "P6 – Monistrol – Prades",
+    "grade": "III-IV",
+    "url": "/rios/allier/p6-monistrol-prades/",
+    "stations": [
+      "hubeau:K224082001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 10,
+        "gmax": 30,
+        "max": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "ardeche-clasico-gorgas-ardeche",
+    "river": "Ardèche",
+    "section": "Clásico Gorgas Ardeche",
+    "grade": "II",
+    "url": "/rios/ardeche/clasico-gorgas-ardeche/",
+    "stations": [
+      "hubeau:V506401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 33,
+        "gmax": 105,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 55,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "ardeche-tram-del-pont-d-arc",
+    "river": "Ardèche",
+    "section": "Tram del Pont d'Arc",
+    "grade": "I-II",
+    "url": "/rios/ardeche/tram-del-pont-d-arc/",
+    "stations": [
+      "hubeau:V506401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 33,
+        "gmax": 105,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 55,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "aude-t4-gorges-de-saint-georges",
+    "river": "Aude",
+    "section": "T4 Gorges de Saint Georges",
+    "grade": "III-IV",
+    "url": "/rios/aude/t4-gorges-de-saint-georges/",
+    "stations": [
+      "hubeau:Y111201001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 12,
+        "gmax": 83,
+        "max": 150
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "aude-t5-l-entre-2-gorges",
+    "river": "Aude",
+    "section": "T5 L'entre 2 Gorges",
+    "grade": "II-III",
+    "url": "/rios/aude/t5-l-entre-2-gorges/",
+    "stations": [
+      "hubeau:Y111201001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 12,
+        "gmax": 83,
+        "max": 150
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "aude-t6-defile-de-pierre-lys",
+    "river": "Aude",
+    "section": "T6 Défile de Pierre Lys",
+    "grade": "III-IV",
+    "url": "/rios/aude/t6-defile-de-pierre-lys/",
+    "stations": [
+      "hubeau:Y111201001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 10.5,
+        "gmax": 47.5,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey",
+    "river": "Aveyron",
+    "section": "Sant Antonin- Aquacauss Location de canoë kayak dans les Gorges de l'Aveyron",
+    "grade": "I-II",
+    "url": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/",
+    "stations": [
+      "hubeau:O560252001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "cabe-t1-alto-cabe",
+    "river": "Cabe",
+    "section": "T1 Alto Cabe",
+    "grade": "IV",
+    "url": "/rios/cabe/t1-alto-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.65,
+        "gmin": 0.725,
+        "gmax": 0.925,
+        "max": 1.05
+      }
+    ]
+  },
+  {
+    "id": "cabe-t2-bajo-cabe",
+    "river": "Cabe",
+    "section": "T2 Bajo Cabe",
+    "grade": "III-IV",
+    "url": "/rios/cabe/t2-bajo-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.65,
+        "gmin": 0.725,
+        "gmax": 0.91,
+        "max": 1.02
+      }
+    ]
+  },
+  {
+    "id": "colorado-integral-grand-canyon",
+    "river": "Colorado",
+    "section": "Integral Grand Canyon",
+    "grade": "IV",
+    "url": "/rios/colorado/integral-grand-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-integral-grand-canyon-2",
+    "river": "Colorado",
+    "section": "Integral Grand Canyon",
+    "grade": "IV",
+    "url": "/rios/colorado/integral-grand-canyon-2/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
+    "river": "Colorado",
+    "section": "T1 Grand Canyon Lees Ferry a Soap Creek camp - Marble Canyon",
+    "grade": "II-III",
+    "url": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+    "river": "Colorado",
+    "section": "T1 Lees Ferry a Soap Creek camp. Day 1 - Marble Canyon",
+    "grade": "II-III",
+    "url": "/rios/colorado/t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+    "river": "Colorado",
+    "section": "T10 Grand Canyon de Blacktail camp a Deer Creek",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-deer-creek/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
+    "river": "Colorado",
+    "section": "T10 Grand Canyon de Blacktail camp a Fishtail camp",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-fishtail-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+    "river": "Colorado",
+    "section": "T11 de Granite narrows a Matkab Hotel Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t11-de-granite-narrows-a-matkab-hotel-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
+    "river": "Colorado",
+    "section": "T11 de Granite narrows Fishtail camp a Matkab Hotel Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
+    "river": "Colorado",
+    "section": "T12 de Matkab hotel a Fern Glen Canyon Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t12-de-matkab-hotel-a-fern-glen-canyon-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+    "river": "Colorado",
+    "section": "T12 de Matkab hotel a Tuckup Canyon Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
+    "river": "Colorado",
+    "section": "T13 de Fern Glen Canyon Camp a Whitmore Wash Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+    "river": "Colorado",
+    "section": "T13 de Tuckup Canyon Camp a Whitmore Wash Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t13-de-tuckup-canyon-camp-a-whitmore-wash-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+    "river": "Colorado",
+    "section": "T14 Grand Canyon packraft de Whitmore a 202 Canyon camp",
+    "grade": "III",
+    "url": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
+    "river": "Colorado",
+    "section": "T14 Grand Canyon packraft de Whitmore a 202 mile Canyon camp",
+    "grade": "III",
+    "url": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+    "river": "Colorado",
+    "section": "T15 +1 de 202 Mile a 223 Mile Camp Grand Canyon",
+    "grade": "III",
+    "url": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
+    "river": "Colorado",
+    "section": "T15 +1 de 202 Mile camp a 223 Mile Camp Grand Canyon",
+    "grade": "III",
+    "url": "/rios/colorado/t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t16-223-mile-camp-a-diamond-creek",
+    "river": "Colorado",
+    "section": "T16 223 Mile Camp a Diamond Creek",
+    "grade": "IV",
+    "url": "/rios/colorado/t16-223-mile-camp-a-diamond-creek/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t16-232-mile-camp-a-diamond-creek",
+    "river": "Colorado",
+    "section": "T16 232 Mile Camp a Diamond Creek",
+    "grade": "IV",
+    "url": "/rios/colorado/t16-232-mile-camp-a-diamond-creek/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
+    "river": "Colorado",
+    "section": "T2 Grand Canyon Soap Creek a Shinumo Wash Camp. Roaring Tweenties Marble Canyon",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+    "river": "Colorado",
+    "section": "T2 Soap Creek a Shinumo Wash Camp Day 2. Roaring Tweenties Marble Canyon",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
+    "river": "Colorado",
+    "section": "T3. Grand Canyon Shinumo a a Eminence Camp",
+    "grade": "II-III",
+    "url": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
+    "river": "Colorado",
+    "section": "T3. Shinumo a Eminence Camp. Dia 4. Grand canyon Packraft Expedition 2026.",
+    "grade": "II-III",
+    "url": "/rios/colorado/t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
+    "river": "Colorado",
+    "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
+    "grade": "II",
+    "url": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
+    "river": "Colorado",
+    "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
+    "grade": "II",
+    "url": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp-2/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
+    "river": "Colorado",
+    "section": "T5 Grand Canyon De Kwagunt camp a Cardenas Camp. Little Colorado River. Marble Canyon",
+    "grade": "II-III",
+    "url": "/rios/colorado/t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
+    "river": "Colorado",
+    "section": "T5 Grand Canyon Nankoweap a Tanner Camp. Little Colorado River. Marble Canyon",
+    "grade": "II-III",
+    "url": "/rios/colorado/t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
+    "river": "Colorado",
+    "section": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+    "river": "Colorado",
+    "section": "T6 Grand Canyon Tanner a Clear Creek Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t6-grand-canyon-tanner-a-clear-creek-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
+    "river": "Colorado",
+    "section": "T7 de Clear Creek Camp a Boucher Camp. Phantom Ranch",
+    "grade": "IV",
+    "url": "/rios/colorado/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
+    "river": "Colorado",
+    "section": "T7 de Cremation Camp a Crystal Camp. Phantom Ranch",
+    "grade": "IV",
+    "url": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t8-boucher-camp-a-bass-camp",
+    "river": "Colorado",
+    "section": "T8 Boucher Camp a Bass Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t8-boucher-camp-a-bass-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t8-crystal-camp-a-bass-camp",
+    "river": "Colorado",
+    "section": "T8 Crystal Camp a Bass Camp",
+    "grade": "IV",
+    "url": "/rios/colorado/t8-crystal-camp-a-bass-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+    "river": "Colorado",
+    "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
+    "river": "Colorado",
+    "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
+    "grade": "III-IV",
+    "url": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/",
+    "stations": [
+      "usgs:09380000"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 142,
+        "gmin": 283,
+        "gmax": 565.5,
+        "max": 707
+      }
+    ]
+  },
+  {
+    "id": "doubs-presa-grobois-a-saint-hippolyte",
+    "river": "Doubs",
+    "section": "Presa Grobois a Saint- Hippolyte",
+    "grade": "II-III",
+    "url": "/rios/doubs/presa-grobois-a-saint-hippolyte/",
+    "stations": [
+      "hubeau:U222200501"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 4,
+        "gmin": 24.5,
+        "gmax": 72.5,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "doubs-soubey-camping-tariche",
+    "river": "Doubs",
+    "section": "Soubey- Camping Tariche",
+    "grade": "I-II",
+    "url": "/rios/doubs/soubey-camping-tariche/",
+    "stations": [
+      "hubeau:U214201001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 24,
+        "gmax": 95,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "drac-blanc-tramo-clasico",
+    "river": "Drac Blanc",
+    "section": "Tramo clásico",
+    "grade": "III-IV",
+    "url": "/rios/drac-blanc/tramo-clasico/",
+    "stations": [
+      "hubeau:W201502001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 1.2,
+        "gmin": 1.275,
+        "gmax": 1.525,
+        "max": 1.7
+      }
+    ]
+  },
+  {
+    "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+    "river": "Drac",
+    "section": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+    "grade": "III",
+    "url": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/",
+    "stations": [
+      "hubeau:W202203001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.575,
+        "gmax": 2.2,
+        "max": 2.5
+      }
+    ]
+  },
+  {
+    "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+    "river": "Drôme",
+    "section": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
+    "grade": "II",
+    "url": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
+    "stations": [
+      "hubeau:V428701202"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 22,
+        "gmax": 58,
+        "max": 75
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 15.5,
+        "gmax": 50,
+        "max": 75
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": 15.5,
+        "gmax": 50,
+        "max": 75
+      }
+    ]
+  },
+  {
+    "id": "drome-de-die-a-salhans-trainrafting",
+    "river": "Drôme",
+    "section": "De Die a Salhans. Trainrafting",
+    "grade": "II",
+    "url": "/rios/drome/de-die-a-salhans-trainrafting/",
+    "stations": [
+      "hubeau:V428701202"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 22,
+        "gmax": 58,
+        "max": 75
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 15.5,
+        "gmax": 50,
+        "max": 75
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": 15.5,
+        "gmax": 50,
+        "max": 75
+      }
+    ]
+  },
+  {
+    "id": "durance-clasico-confluencia-gil-a-embrun",
+    "river": "Durance",
+    "section": "Clásico Confluencia Gil a Embrun",
+    "grade": "III-IV",
+    "url": "/rios/durance/clasico-confluencia-gil-a-embrun/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 22,
+        "gmin": 70,
+        "gmax": 210,
+        "max": 300
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 85,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "durance-clasico-tramo-final-gil-a-embrun",
+    "river": "Durance",
+    "section": "Clásico tramo final Gil a Embrun",
+    "grade": "III-IV",
+    "url": "/rios/durance/clasico-tramo-final-gil-a-embrun/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 22,
+        "gmin": 70,
+        "gmax": 210,
+        "max": 300
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 85,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+    "river": "Durance",
+    "section": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",
+    "grade": "III-IV",
+    "url": "/rios/durance/t2-gorges-du-pont-d-asfeld-le-fontenil-briancon/",
+    "stations": [
+      "hubeau:X001001002"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 8,
+        "gmin": 10,
+        "gmax": 14,
+        "max": 16
+      }
+    ]
+  },
+  {
+    "id": "durance-t4-gorge-de-prelles-prelles-l-argentiere",
+    "river": "Durance",
+    "section": "T4 Gorge de Prelles (Prelles - L'Argentière)",
+    "grade": "IV",
+    "url": "/rios/durance/t4-gorge-de-prelles-prelles-l-argentiere/",
+    "stations": [
+      "hubeau:X013001001"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.6,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "id": "durance-t5-l-argentiere-la-roche-de-rame",
+    "river": "Durance",
+    "section": "T5 L'Argentière - La Roche de Rame",
+    "grade": "II-III",
+    "url": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.65,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  {
+    "id": "durance-t6-la-roche-de-rame-saint-crepin",
+    "river": "Durance",
+    "section": "T6 La Roche de Rame - Saint Crépin",
+    "grade": "II-III",
+    "url": "/rios/durance/t6-la-roche-de-rame-saint-crepin/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.65,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  {
+    "id": "durance-t7-saint-crepin-saint-clement",
+    "river": "Durance",
+    "section": "T7 Saint Crépin - Saint Clément",
+    "grade": "II",
+    "url": "/rios/durance/t7-saint-crepin-saint-clement/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.65,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  {
+    "id": "durance-t8-saint-clement-le-rabioux",
+    "river": "Durance",
+    "section": "T8 Saint Clément - Le Rabioux",
+    "grade": "III",
+    "url": "/rios/durance/t8-saint-clement-le-rabioux/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 22,
+        "gmin": 120,
+        "gmax": 120,
+        "max": 300
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 85,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "durance-t9-le-rabioux-embrun",
+    "river": "Durance",
+    "section": "T9 Le Rabioux - Embrun",
+    "grade": "III",
+    "url": "/rios/durance/t9-le-rabioux-embrun/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 85,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "etive-t2-middle-o-seccion-clasica",
+    "river": "Etive",
+    "section": "T2 Middle o sección clásica",
+    "grade": "IV",
+    "url": "/rios/etive/t2-middle-o-seccion-clasica/",
+    "stations": [
+      "sepa:133131"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 65,
+        "max": 75
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.585,
+        "max": 0.65
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.585,
+        "max": 0.65
+      }
+    ]
+  },
+  {
+    "id": "etive-t3-dalness-falls",
+    "river": "Etive",
+    "section": "T3 Dalness Falls",
+    "grade": "IV",
+    "url": "/rios/etive/t3-dalness-falls/",
+    "stations": [
+      "sepa:133131"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 65,
+        "max": 75
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.585,
+        "max": 0.65
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.585,
+        "max": 0.65
+      }
+    ]
+  },
+  {
+    "id": "etive-t4-lower-entero-hasta-el-mar",
+    "river": "Etive",
+    "section": "T4 Lower. Entero hasta el mar",
+    "grade": "II",
+    "url": "/rios/etive/t4-lower-entero-hasta-el-mar/",
+    "stations": [
+      "sepa:133131"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.585,
+        "max": 0.65
+      }
+    ]
+  },
+  {
+    "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+    "river": "Fontaulière + Ardèche",
+    "section": "Presa La Fontolière a Ardeche Chateau Ventadour",
+    "grade": "IV",
+    "url": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
+    "stations": [
+      "hubeau:V500403001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 18,
+        "gmax": 25,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "fontauliere-ardeche-todo-ruta-domingo",
+    "river": "Fontaulière + Ardèche",
+    "section": "TODO RUTA DOMINGO",
+    "grade": "IV",
+    "url": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
+    "stations": [
+      "hubeau:V501404001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 25,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "gave-de-pau-vilellongue-lourdes",
+    "river": "Gave de Pau",
+    "section": "Vilellongue - Lourdes",
+    "grade": "III",
+    "url": "/rios/gave-de-pau/vilellongue-lourdes/",
+    "stations": [
+      "hubeau:Q470101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 30,
+        "gmax": 70,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "giffre-gorges-tines-sixt-fer-a-cheval-samoens",
+    "river": "Giffre",
+    "section": "Gorges Tines - Sixt Fer a cheval - Samoens",
+    "grade": "III-IV",
+    "url": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/",
+    "stations": [
+      "hubeau:V012000202"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 40,
+        "max": 50
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.475,
+        "gmax": 0.775,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "guil-t1-de-abries-a-aiguilles",
+    "river": "Guil",
+    "section": "T1 De Abriés a Aiguilles",
+    "grade": "III-IV",
+    "url": "/rios/guil/t1-de-abries-a-aiguilles/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 50,
+        "gmin": 65,
+        "gmax": 95,
+        "max": 110
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.35,
+        "gmin": 0.425,
+        "gmax": 0.65,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+    "river": "Guil",
+    "section": "T2 Aiguilles a Ville Vieille (Château Queyras)",
+    "grade": "III-IV",
+    "url": "/rios/guil/t2-aiguilles-a-ville-vieille-chateau-queyras/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 35,
+        "gmin": 50,
+        "gmax": 80,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 45,
+        "gmin": 60,
+        "gmax": 82.5,
+        "max": 90
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.45,
+        "gmin": 0.6,
+        "gmax": 0.825,
+        "max": 0.9
+      }
+    ]
+  },
+  {
+    "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+    "river": "Guil",
+    "section": "T3 Combes du guil (Château Queyras + Ange Gardien)",
+    "grade": "IV",
+    "url": "/rios/guil/t3-combes-du-guil-chateau-queyras-ange-gardien/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 35,
+        "gmax": 70,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 60,
+        "max": 70
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.6,
+        "max": 0.7
+      }
+    ]
+  },
+  {
+    "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+    "river": "Guil",
+    "section": "T4 Clasic La Triple Chute (La Chapelue) - La Grille",
+    "grade": "III-IV",
+    "url": "/rios/guil/t4-clasic-la-triple-chute-la-chapelue-la-grille/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 35,
+        "gmax": 80,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 65,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+    "river": "Guil",
+    "section": "T5 La Grille - Lac de la Maison du Roy",
+    "grade": "IV",
+    "url": "/rios/guil/t5-la-grille-lac-de-la-maison-du-roy/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "gmin": 40,
+        "gmax": 67.5,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "id": "guil-t7-vallee-des-masques-guillestre-saint-clement",
+    "river": "Guil",
+    "section": "T7 Vallée des Masques (Guillestre - Saint Clément)",
+    "grade": "II-III",
+    "url": "/rios/guil/t7-vallee-des-masques-guillestre-saint-clement/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 60,
+        "gmin": 95,
+        "gmax": 170,
+        "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 30,
+        "gmin": 45,
+        "gmax": 85,
+        "max": 110
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.3,
+        "gmin": 0.45,
+        "gmax": 0.85,
+        "max": 1.1
+      }
+    ]
+  },
+  {
+    "id": "herault-t4-canon-del-diable",
+    "river": "Hérault",
+    "section": "T4 Cañón del Diable",
+    "grade": "III-IV",
+    "url": "/rios/herault/t4-canon-del-diable/",
+    "stations": [
+      "hubeau:Y214001002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 2,
+        "gmin": 9,
+        "gmax": 23,
+        "max": 30
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 2,
+        "gmin": 12,
+        "gmax": 31,
+        "max": 40
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 2,
+        "gmin": 11,
+        "gmax": 40,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "isere-campo-slalom-bourg-de-sant-maurice",
+    "river": "Isère",
+    "section": "Campo Slalom Bourg de Sant Maurice",
+    "grade": "IV",
+    "url": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
+    "stations": [
+      "hubeau:W004000201"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 18,
+        "gmax": 38,
+        "max": 50
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 15,
+        "gmax": 37.5,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "isere-clasico-bourg-de-saint-maurice-aime",
+    "river": "Isère",
+    "section": "Clàsico - Bourg de Saint Maurice - Aime",
+    "grade": "IV",
+    "url": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",
+    "stations": [
+      "hubeau:W010000101"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 23,
+        "gmax": 45,
+        "max": 60
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 45,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
+    "river": "Llobregat",
+    "section": "T1 CHE Collets a Pantà de la Baells. Alt Llobregat",
+    "grade": "III-IV",
+    "url": "/rios/llobregat/t1-che-collets-a-panta-de-la-baells-alt-llobregat/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC001228"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "gmin": 18.5,
+        "gmax": 112.5,
+        "max": 200
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 22,
+        "gmin": 41,
+        "gmax": 80,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "llobregat-t2-sector-pont-de-pedret",
+    "river": "Llobregat",
+    "section": "T2 Sector Pont de Pedret",
+    "grade": "II-III",
+    "url": "/rios/llobregat/t2-sector-pont-de-pedret/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC001304"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 8.5,
+        "gmax": 31,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "lor-tramo-alto",
+    "river": "Lor",
+    "section": "Tramo Alto",
+    "grade": "III",
+    "url": "/rios/lor/tramo-alto/",
+    "stations": [
+      "saih-minosil:A031"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.1,
+        "max": 1.25
+      }
+    ]
+  },
+  {
+    "id": "lor-tramo-bajo-del-lor-2-veces",
+    "river": "Lor",
+    "section": "Tramo bajo del Lor 2 veces",
+    "grade": "II-III",
+    "url": "/rios/lor/tramo-bajo-del-lor-2-veces/",
+    "stations": [
+      "saih-minosil:A031"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1.1,
+        "max": 1.3
+      }
+    ]
+  },
+  {
+    "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+    "river": "Lor",
+    "section": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
+    "grade": "III-IV",
+    "url": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
+    "stations": [
+      "saih-minosil:A031"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.125,
+        "max": 1.3
+      }
+    ]
+  },
+  {
+    "id": "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
+    "river": "Lor",
+    "section": "Tramo Medio: Area decreativa de Froxan a Pensión Pacita C.B.",
+    "grade": "III-IV",
+    "url": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/",
+    "stations": [
+      "saih-minosil:A031"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.125,
+        "max": 1.3
+      }
+    ]
+  },
+  {
+    "id": "neste-d-aure-st-lary-soulan-a-arreau",
+    "river": "Neste d’Aure",
+    "section": "St Lary Soulan a Arreau",
+    "grade": "III",
+    "url": "/rios/neste-d-aure/st-lary-soulan-a-arreau/",
+    "stations": [
+      "hubeau:O014402001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 120,
+        "gmin": 140,
+        "gmax": 170,
+        "max": 180
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 130,
+        "gmin": 142.5,
+        "gmax": 167.5,
+        "max": 180
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 1.45,
+        "gmin": 1.525,
+        "gmax": 1.6,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "neste-du-louron-t1-adervielle-centrale-d-avajan",
+    "river": "Neste du Louron",
+    "section": "T1 Adervielle - Centrale d'Avajan",
+    "grade": "III",
+    "url": "/rios/neste-du-louron/t1-adervielle-centrale-d-avajan/",
+    "stations": [
+      "hubeau:O015431001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 80,
+        "gmin": 90,
+        "gmax": 130,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "gmin": 95,
+        "gmax": 130,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau",
+    "river": "Neste du Louron",
+    "section": "T2 - Centrale d'Avajan - Centrale d'Arreau",
+    "grade": "II-III",
+    "url": "/rios/neste-du-louron/t2-centrale-d-avajan-centrale-d-arreau/",
+    "stations": [
+      "hubeau:O016434001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 80,
+        "gmin": 90,
+        "gmax": 130,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "gmin": 95,
+        "gmax": 130,
+        "max": 150
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+    "river": "Nive/Irrobi",
+    "section": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
+    "grade": "II-III",
+    "url": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/",
+    "stations": [
+      "hubeau:Q910251001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 50,
+        "gmax": 150,
+        "max": 450
+      }
+    ]
+  },
+  {
+    "id": "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+    "river": "Nive/Irrobi",
+    "section": "St-Jean-Pied-de-Port a puente de Noblia",
+    "grade": "II-III",
+    "url": "/rios/nive-irrobi/st-jean-pied-de-port-a-puente-de-noblia/",
+    "stations": [
+      "hubeau:Q910251001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 50,
+        "gmax": 150,
+        "max": 450
+      }
+    ]
+  },
+  {
+    "id": "nive-irrobi-stade-d-eaux-vives-itxassou",
+    "river": "Nive/Irrobi",
+    "section": "Stade d'Eaux Vives Itxassou",
+    "grade": "II-III",
+    "url": "/rios/nive-irrobi/stade-d-eaux-vives-itxassou/",
+    "stations": [
+      "hubeau:Q931251001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 50,
+        "gmax": 150,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "orb-t1-colombieres-tarassac",
+    "river": "Orb",
+    "section": "T1 - Colombières-Tarassac",
+    "grade": "II",
+    "url": "/rios/orb/t1-colombieres-tarassac/",
+    "stations": [
+      "hubeau:Y255001002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 13,
+        "gmax": 28,
+        "max": 35
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "orb-t2-tarassac-ceps",
+    "river": "Orb",
+    "section": "T2- Tarassac-Ceps",
+    "grade": "II-III",
+    "url": "/rios/orb/t2-tarassac-ceps/",
+    "stations": [
+      "hubeau:Y255001002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 13,
+        "gmax": 28,
+        "max": 35
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "orb-t3-ceps-cessenon",
+    "river": "Orb",
+    "section": "T3- CEPS - CESSENON",
+    "grade": "II-III",
+    "url": "/rios/orb/t3-ceps-cessenon/",
+    "stations": [
+      "hubeau:Y255001002"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "orb-t4-campo-eslalon-aire-de-reals",
+    "river": "Orb",
+    "section": "T4 Campo Eslalón Aire de Reals",
+    "grade": "III-IV",
+    "url": "/rios/orb/t4-campo-eslalon-aire-de-reals/",
+    "stations": [
+      "hubeau:Y255001002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
+        "gmax": 50,
+        "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "orb-tobogan-de-colombiers-aire-de-reals",
+    "river": "Orb",
+    "section": "Tobogan de Colombiers - Aire de Reals",
+    "grade": "II-III",
+    "url": "/rios/orb/tobogan-de-colombiers-aire-de-reals/",
+    "stations": [
+      "hubeau:Y255001002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 13,
+        "gmax": 28,
+        "max": 35
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "sil-canon-de-sobradelo-en-el-rio-sil",
+    "river": "Sil",
+    "section": "Cañón de Sobradelo en el río Sil",
+    "grade": "II",
+    "url": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/",
+    "stations": [
+      "saih-minosil:A030"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "gmin": 4.25,
+        "gmax": 4.75,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "sil-sobradelo-o-barco-de-valdeorras",
+    "river": "Sil",
+    "section": "Sobradelo - O Barco de Valdeorras",
+    "grade": "III",
+    "url": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
+    "stations": [
+      "saih-minosil:A030"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "gmin": 4.25,
+        "gmax": 4.75,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "soca-t0-upper-soca-bunkerji-koritnica",
+    "river": "Soča",
+    "section": "T0 Upper Soca - Bunkerji - Koritnica",
+    "grade": "III-IV",
+    "url": "/rios/soca/t0-upper-soca-bunkerji-koritnica/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 14,
+        "gmax": 24,
+        "max": 30
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 25,
+        "max": 30
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 30,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "soca-t0-upper-soca-bunkerji-koritnica-2",
+    "river": "Soča",
+    "section": "T0 Upper Soca - Bunkerji - KOritnica",
+    "grade": "III-IV",
+    "url": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 14,
+        "gmax": 24,
+        "max": 30
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 25,
+        "max": 30
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 30,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "soca-t0-upper-soca-gorge",
+    "river": "Soča",
+    "section": "T0 Upper Soca Gorge",
+    "grade": "III-IV",
+    "url": "/rios/soca/t0-upper-soca-gorge/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 14,
+        "gmax": 24,
+        "max": 30
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 25,
+        "max": 30
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 30,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "soca-t0-upper-soca-gorge-2",
+    "river": "Soča",
+    "section": "T0 Upper Soca Gorge",
+    "grade": "III-IV",
+    "url": "/rios/soca/t0-upper-soca-gorge-2/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 14,
+        "gmax": 24,
+        "max": 30
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 25,
+        "max": 30
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 7,
+        "gmin": 13.5,
+        "gmax": 30,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "soca-t1-camping-liza-koritnica-sprenica-1",
+    "river": "Soča",
+    "section": "T1 Camping Liza Koritnica - Sprenica 1",
+    "grade": "II",
+    "url": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 18,
+        "gmax": 65,
+        "max": 100
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
+    "river": "Soča",
+    "section": "T1 Camping Liza Koritnica - Sprenica 1 amb la gent d'Espemo",
+    "grade": "II",
+    "url": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 18,
+        "gmax": 65,
+        "max": 100
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
+    "river": "Soča",
+    "section": "T1 Koritnica + T2 Soca to Slap Boka",
+    "grade": "II",
+    "url": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 18,
+        "gmax": 65,
+        "max": 100
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t2-sprenica-1-tronovo-1",
+    "river": "Soča",
+    "section": "T2 Sprenica 1 - Tronovo 1",
+    "grade": "III-IV",
+    "url": "/rios/soca/t2-sprenica-1-tronovo-1/",
+    "stations": [
+      "arso:H8060"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t2-sprenica-1-tronovo-1-2",
+    "river": "Soča",
+    "section": "T2 Sprenica 1 - Tronovo 1",
+    "grade": "III-IV",
+    "url": "/rios/soca/t2-sprenica-1-tronovo-1-2/",
+    "stations": [
+      "arso:H8060"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+    "river": "Soča",
+    "section": "T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
+    "grade": "III-IV",
+    "url": "/rios/soca/t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom/",
+    "stations": [
+      "arso:H8060"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-tramo-facil-con-dell-simancas-y-pareja",
+    "river": "Soča",
+    "section": "Tramo facil con Dell Simancas y pareja",
+    "grade": "II",
+    "url": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
+    "stations": [
+      "arso:H8031"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 18,
+        "gmax": 65,
+        "max": 100
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 22.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 9,
+        "gmin": 24.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "tarn-les-vignes-le-rozier",
+    "river": "Tarn",
+    "section": "Les Vignes - Le rozier",
+    "grade": "I-II",
+    "url": "/rios/tarn/les-vignes-le-rozier/",
+    "stations": [
+      "hubeau:O314101101"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 50,
+        "gmax": 50,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy",
+    "river": "Tarn",
+    "section": "P10 – Les Vignes – Le Rozier (desde Pas de Soucy)",
+    "grade": "I-II",
+    "url": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
+    "stations": [
+      "hubeau:O314101101"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 50,
+        "gmax": 50,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "tarn-p4-haut-tarn",
+    "river": "Tarn",
+    "section": "P4 – Haut Tarn",
+    "grade": "V (VI)",
+    "url": "/rios/tarn/p4-haut-tarn/",
+    "stations": [
+      "hubeau:O301552102"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.15,
+        "gmax": 2.15,
+        "max": 2.5
+      }
+    ]
+  },
+  {
+    "id": "tarn-p5-moyen-tarn-classique",
+    "river": "Tarn",
+    "section": "P5 – Moyen Tarn classique",
+    "grade": "III-IV",
+    "url": "/rios/tarn/p5-moyen-tarn-classique/",
+    "stations": [
+      "hubeau:O303101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.15,
+        "gmax": 2.15,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tarn-p6-cocures-florac",
+    "river": "Tarn",
+    "section": "P6 – Cocurès – Florac",
+    "grade": "II-III",
+    "url": "/rios/tarn/p6-cocures-florac/",
+    "stations": [
+      "hubeau:O303101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.3,
+        "gmax": 2.3,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tay-campo-slalom-grandtully",
+    "river": "Tay",
+    "section": "Campo Slalom Grandtully",
+    "grade": "II (III)",
+    "url": "/rios/tay/campo-slalom-grandtully/",
+    "stations": [
+      "sepa:14935"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": null,
+        "gmin": 0,
+        "gmax": 150,
+        "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0,
+        "gmin": 0.5,
+        "gmax": 1.25,
+        "max": 1.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.05,
+        "gmin": 0.525,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  {
+    "id": "tay-stanley",
+    "river": "Tay",
+    "section": "Stanley",
+    "grade": "II-III",
+    "url": "/rios/tay/stanley/",
+    "stations": [
+      "sepa:14937"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": null,
+        "gmin": 0,
+        "gmax": 200,
+        "max": 270
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": null,
+        "gmin": 1,
+        "gmax": 1.5,
+        "max": 2
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.01,
+        "gmin": 0.505,
+        "gmax": 1.5,
+        "max": 2
+      }
+    ]
+  },
+  {
+    "id": "tech-t1-alto-tech",
+    "river": "Tech",
+    "section": "T1 Alto Tech",
+    "grade": "IV",
+    "url": "/rios/tech/t1-alto-tech/",
+    "stations": [
+      "hubeau:Y023401001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.8,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "tech-t2-arles-amelie-pont-bernardo-tech-midle-1",
+    "river": "Tech",
+    "section": "T2- Arles-Amèlie (pont Bernardo). Tech Midle 1",
+    "grade": "III",
+    "url": "/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/",
+    "stations": [
+      "hubeau:Y024401001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.8,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "tech-t3-centre-pont-bernardo-amelie-tech-midle-2",
+    "river": "Tech",
+    "section": "T3 - Centre pont Bernardo-Amélie. Tech Midle 2",
+    "grade": "II-III (3+)",
+    "url": "/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/",
+    "stations": [
+      "hubeau:Y024404001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.8,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "tech-t5-les-embulsades-tech-lower",
+    "river": "Tech",
+    "section": "T5 - Les embulsades. Tech Lower",
+    "grade": "III",
+    "url": "/rios/tech/t5-les-embulsades-tech-lower/",
+    "stations": [
+      "hubeau:Y026401001"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.8,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
+    "river": "Ter",
+    "section": "Packraft al riu Ter del Pasteral a Bonmatí",
+    "grade": "II-III",
+    "url": "/rios/ter/packraft-al-riu-ter-del-pasteral-a-bonmati/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC001543"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 20,
+        "gmin": 35,
+        "gmax": 65,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "ter-parc-aigues-braves-la-pilastra-slalom-saltter",
+    "river": "Ter",
+    "section": "Parc Aigües braves la Pilastra.Slalom SaltTer",
+    "grade": "II-III",
+    "url": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC001218"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 8,
+        "gmax": 20,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+    "river": "Ubaye",
+    "section": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
+    "grade": "II-III",
+    "url": "/rios/ubaye/t1-ubaye-sortie-des-gorges-de-st-paul-jausiers/",
+    "stations": [
+      "hubeau:X043401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 40,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+    "river": "Ubaye",
+    "section": "T3 Ubaye Les Thuiles - La Fresquière",
+    "grade": "III-IV",
+    "url": "/rios/ubaye/t3-ubaye-les-thuiles-la-fresquiere/",
+    "stations": [
+      "hubeau:X043401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
+    "river": "Ubaye",
+    "section": "T4 Ubaye Ex-infrans (La Fresquière - Le Martinet)",
+    "grade": "IV",
+    "url": "/rios/ubaye/t4-ubaye-ex-infrans-la-fresquiere-le-martinet/",
+    "stations": [
+      "hubeau:X045631001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 25,
+        "gmax": 25,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
+    "river": "Ubaye",
+    "section": "T5 Ubaye Classique (Le Martinet - Le Lauzet)",
+    "grade": "III-IV",
+    "url": "/rios/ubaye/t5-ubaye-classique-le-martinet-le-lauzet/",
+    "stations": [
+      "hubeau:X045631001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+    "river": "Ubaye",
+    "section": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
+    "grade": "IV",
+    "url": "/rios/ubaye/t6-ubaye-infrans-du-bas-le-lauzet-le-lac/",
+    "stations": [
+      "hubeau:X045401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+    "river": "Ubaye",
+    "section": "Tramo clásico de Le Martinet - Le Lauzet",
+    "grade": "III-IV",
+    "url": "/rios/ubaye/tramo-clasico-de-le-martinet-le-lauzet/",
+    "stations": [
+      "hubeau:X045401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 19,
+        "gmax": 45,
+        "max": 60
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 6,
+        "gmin": 20.5,
+        "gmax": 47.5,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "var-gorges-daluis",
+    "river": "Var",
+    "section": "Gorges Daluis",
+    "grade": "III-IV",
+    "url": "/rios/var/gorges-daluis/",
+    "stations": [
+      "hubeau:Y600203601"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.1,
+        "gmin": 0.175,
+        "gmax": 0.3,
+        "max": 0.35
+      }
+    ]
+  },
+  {
+    "id": "var-gorges-daluis-2",
+    "river": "Var",
+    "section": "Gorges Daluis",
+    "grade": "III-IV",
+    "url": "/rios/var/gorges-daluis-2/",
+    "stations": [
+      "hubeau:Y600203601"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.1,
+        "gmin": 0.175,
+        "gmax": 0.3,
+        "max": 0.35
+      }
+    ]
+  },
+  {
+    "id": "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
+    "river": "Verdon",
+    "section": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
+    "grade": "II-III",
+    "url": "/rios/verdon/t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv/",
+    "stations": [
+      "hubeau:X220202201"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "verdon-t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x",
+    "river": "Verdon",
+    "section": "T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
+    "grade": "IV",
+    "url": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
+    "stations": [
+      "hubeau:X220202201"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-",
+    "river": "Verdon",
+    "section": "T6a Verdon Grand Canyon de Point Sublime a Puente peatonal Passarelle de l'Estellier y salida por Blanc Martel",
+    "grade": "IV",
+    "url": "/rios/verdon/t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-/",
+    "stations": [
+      "hubeau:X220202201"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  }
+]

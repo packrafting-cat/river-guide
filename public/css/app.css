@@ -266,6 +266,7 @@ body.detail-open .leaflet-right { right: 412px; }
 .cm-btn.is-on { background: #e6f6f5; border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .cm-btn[data-fav].is-on { background: #fff6dc; border-color: #e7b400; color: #7a5a00; }
 .cm-btn[data-want].is-on { background: #ffe9ef; border-color: #e0567a; color: #a3153d; }
+.cm-btn[data-flowalert].is-on { background: #e3f1ff; border-color: #2b7bd6; color: #114f93; }
 .cm-btn:disabled { opacity: .6; cursor: wait; }
 .cm-n:empty { display: none; }
 .cm-n { font-size: 12px; background: rgba(0,0,0,.08); border-radius: 999px; padding: 0 6px; }

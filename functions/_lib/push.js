@@ -17,7 +17,10 @@ export async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS follows (endpoint TEXT, sid TEXT, created TEXT, PRIMARY KEY (endpoint, sid))'),
   ]);
   // general = 0: el dispositivo solo sigue tramos concretos (no recibe los avisos de tramos nuevos).
-  for (const sql of ['ALTER TABLE subs ADD COLUMN general INTEGER DEFAULT 1', 'ALTER TABLE subs ADD COLUMN admin INTEGER DEFAULT 0']) {
+  // follows.flow = 1: además de los cambios de la ficha, avisar cuando el tramo «está en su punto» (54).
+  // flow_alerts: último estado de caudal visto por tramo y cuándo se avisó por última vez.
+  await db.prepare('CREATE TABLE IF NOT EXISTS flow_alerts (sid TEXT PRIMARY KEY, level TEXT, t INTEGER, notified INTEGER)').run();
+  for (const sql of ['ALTER TABLE subs ADD COLUMN general INTEGER DEFAULT 1', 'ALTER TABLE subs ADD COLUMN admin INTEGER DEFAULT 0', 'ALTER TABLE follows ADD COLUMN flow INTEGER DEFAULT 0']) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
   }
   schemaReady = true;

@@ -45,6 +45,9 @@ export function communityStats() {
   return statsPromise;
 }
 
+/** 54 · ¿Se puede vigilar el caudal de este tramo? (estación con datos en tiempo real y rango de navegación) */
+export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api);
+
 const starsTxt = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 const published = (d) => d.blogState === 'published';
 
@@ -55,6 +58,7 @@ export function communityBar(d) {
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
     <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
+    ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
     ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
@@ -173,19 +177,37 @@ function bindForm(block, d) {
   });
 }
 
-async function bindFollow(btn, d) {
+const pushBlocked = (support) => {
+  if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return true; }
+  if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return true; }
+  return false;
+};
+const pushError = (e) => alert(e.message === 'denied' ? 'El navegador ha bloqueado las notificaciones de esta web.' : e.message === 'dismissed' ? 'Hace falta dar permiso para las notificaciones.' : 'No se ha podido cambiar ahora mismo. Inténtalo más tarde.');
+
+/** «🔔 Seguir» y, si el tramo tiene caudal en tiempo real, «🌊 Aviso de caudal» (54), que se suma a seguir. */
+async function bindFollow(btn, d, fbtn) {
   const support = pushSupport();
   const paint = (on) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); btn.querySelector('span').textContent = on ? 'Siguiendo' : 'Seguir'; };
-  pushState().then((st) => paint((st.follows || []).includes(d.id))).catch(() => {});
+  const paintFlow = (on) => { if (!fbtn) return; fbtn.classList.toggle('is-on', on); fbtn.setAttribute('aria-pressed', String(on)); fbtn.querySelector('span').textContent = on ? 'Aviso de caudal activo' : 'Aviso de caudal'; };
+  pushState().then((st) => { paint((st.follows || []).includes(d.id)); paintFlow((st.flowFollows || []).includes(d.id)); }).catch(() => {});
   btn.addEventListener('click', async () => {
-    if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return; }
-    if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return; }
+    if (pushBlocked(support)) return;
     const on = !btn.classList.contains('is-on');
     btn.disabled = true;
-    try { await setFollow(d.id, on); paint(on); } catch (e) {
-      alert(e.message === 'denied' ? 'El navegador ha bloqueado las notificaciones de esta web.' : e.message === 'dismissed' ? 'Hace falta dar permiso para las notificaciones.' : 'No se ha podido cambiar ahora mismo. Inténtalo más tarde.');
-    }
+    // Dejar de seguir quita también el aviso por caudal.
+    try { await setFollow(d.id, on); paint(on); if (!on) paintFlow(false); } catch (e) { pushError(e); }
     btn.disabled = false;
+  });
+  fbtn?.addEventListener('click', async () => {
+    if (pushBlocked(support)) return;
+    const on = !fbtn.classList.contains('is-on');
+    fbtn.disabled = true;
+    // Activar el aviso por caudal sigue el tramo; quitarlo deja el tramo seguido.
+    try {
+      await setFollow(d.id, true, on); paintFlow(on); paint(true);
+      if (on) alert('Te avisaremos cuando el caudal de este tramo entre en su punto (lo miramos cada hora). Seguirás recibiendo también los avisos de cambios de la ficha.\n\nEl aviso es orientativo: comprueba siempre el caudal, la previsión y el estado del río antes de salir.');
+    } catch (e) { pushError(e); }
+    fbtn.disabled = false;
   });
 }
 
@@ -217,7 +239,7 @@ export function bindCommunity(root, d) {
       fav.classList.toggle('is-on', on); fav.setAttribute('aria-pressed', String(on));
       fav.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'En favoritos' : 'Favorito'}</span>`;
     });
-    const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d);
+    const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }
