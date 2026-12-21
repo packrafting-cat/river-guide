@@ -1,6 +1,6 @@
 {
  "pages": 1589,
- "missing": 1093,
+ "missing": 1094,
  "list": [
   {
    "t": "Material",
@@ -289,28 +289,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Fotos:",
-   "pages": 508,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.",
-   "pages": 508,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Trazado:",
    "pages": 503,
    "langs": [
@@ -335,6 +313,28 @@
   {
    "t": "Cauce (OpenStreetMap, orientativo)",
    "pages": 414,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Fotos:",
+   "pages": 397,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.",
+   "pages": 397,
    "langs": [
     "en",
     "ca",
@@ -727,6 +727,17 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/"
+  },
+  {
+   "t": "Packrafting.cat: tramo sin foto todavía",
+   "pages": 152,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "hoja de rutas de Packrafting.cat.",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/borradores/"
-  },
-  {
-   "t": "Daniel Velilla",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/daniel-velilla/"
   }
  ]
 }
