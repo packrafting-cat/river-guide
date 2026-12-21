@@ -146,9 +146,11 @@
   },
   "companions": [
     "fredy",
-    "chris-cuozzo"
+    "chris-cuozzo",
+    "luis-mora"
   ],
   "companionsOthers": 2,
+  "repeats": 3,
   "points": [
     {
       "type": "bridge",

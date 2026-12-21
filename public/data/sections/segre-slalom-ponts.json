@@ -89,7 +89,15 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178709145.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178709145.kml"
   },
-  "companions": [],
+  "companions": [
+    "sam",
+    "elena",
+    "juan-mut",
+    "vanessa-boldu",
+    "marta-breto"
+  ],
+  "companionsOthers": 3,
+  "repeats": 5,
   "countries": [
     "España",
     "Catalunya"

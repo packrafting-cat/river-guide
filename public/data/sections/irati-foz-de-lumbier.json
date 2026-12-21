@@ -134,8 +134,10 @@
   },
   "companions": [
     "curro",
-    "miguel-angel-hernandez"
+    "miguel-angel-hernandez",
+    "lluis-carbo"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "info",

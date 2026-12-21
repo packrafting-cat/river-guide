@@ -121,8 +121,17 @@
   },
   "companions": [
     "borja-ramos",
-    "edu-porras"
+    "edu-porras",
+    "carlos-izquierdo",
+    "sam",
+    "josep-vilella",
+    "juan-mut",
+    "daniel-velilla",
+    "angel-benedito",
+    "josemi-fortea"
   ],
+  "companionsOthers": 2,
+  "repeats": 7,
   "points": [
     {
       "type": "info",

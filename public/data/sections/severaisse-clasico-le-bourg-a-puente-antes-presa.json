@@ -4,19 +4,16 @@
   "section": "Clásico Le Bourg a puente antes presa",
   "country": "Francia",
   "region": "Hautes-Alpes",
-  "area": "Valgaudemar Valley",
+  "area": "Lac du Sautet",
   "basin": "Ródano",
   "basinChain": "Ródano › Isère › Drac › Séveraisse",
   "putIn": "Playa de piedra salida en puente Le Bourg",
   "takeOut": "Salida Severaisse",
   "start": [
-    44.824473,
-    6.233335
+    44.710981,
+    1.904558
   ],
-  "end": [
-    44.824351,
-    6.231964
-  ],
+  "end": null,
   "km": 14,
   "duration": null,
   "transport": "Packraft trek",
@@ -24,7 +21,7 @@
     "contact": {
       "name": "hike2river Guides"
     },
-    "stay": "Camping Les Rives Du Drac"
+    "stay": "Les Rives du Drac"
   },
   "books": [
     {
@@ -60,41 +57,33 @@
   "kind": "river",
   "craft": "packraft",
   "rating": 4,
-  "ratingWW": 5,
+  "ratingWW": 3,
   "ratingScenery": 5,
   "highlights": "Rápido clase IV del puente. Con volumen és un rio muy rápido con pocos stops y puede tener arboles bloqueando el paso",
   "description": "Blog de mekong",
-  "year": 2023,
-  "date": "2023-05-19",
+  "year": 2024,
+  "date": "2024-05-12",
   "wikilocId": "178388070",
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
-    "row": 84
+    "row": 173
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w2400-h2400-no-gm",
   "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk",
-    "https://lh3.googleusercontent.com/pw/AP1GczOgOKo6b2t52f-sN6pU-F6qRO2LRm8ppCId7pd6mr70Xb4mN-U7_cbPxjcJmkixdIoTHkoZPH6_uO7IVqFwDduLgv5h-JNBnfpf9MgZ6-H6qRAS1cVU",
-    "https://lh3.googleusercontent.com/pw/AP1GczNV1Q2yOW8l6HJAOORcKAmCZRxYiufrbYgtExN_0eOI4DDJ1ZcZu8D2KHSnXahGwzesB2bDqiFYuPfwEXooQYFRixZKiA-WQgItPz3g_z8B-meQkvT4",
-    "https://lh3.googleusercontent.com/pw/AP1GczNzkjs_7C30s6kg5tKXoN8I0fz9DVbZOUTgLoi2lT9THvyEJs22wKAl-tbWGCzrq1tnm0e6xuZ8T5cURuw5mWnaRUPCCfa5UNDUZFRA1c3p04fN5155",
-    "https://lh3.googleusercontent.com/pw/AP1GczNKHkEgyXZFlT-YnY59JglN8AdI0tOJD8Tp7FozAmiyn8j33teA2vuG98NKKojJuTfVFZW1mw7aPAGIZT0EqtISBm0EfznzVq8LwHkmjgyEL5VnvM_K",
-    "https://lh3.googleusercontent.com/pw/AP1GczMAnNSqyNDiIzke_Nhb959ugszfrmhJG3wzd0MSkFifXfjYBwv7DLLWbC9Yh4z_V36XdLMmFEGJFoK6ggYjqFCufT8xr0SqUG0FMulP6y5t3rV3Qk2_",
-    "https://lh3.googleusercontent.com/pw/AP1GczPypkNuCJhbxc_9dGNgFPkprs9uo5gBl0D1cqY_jUDkqCquhUSDdiUFOYe2rCerfPQawr4VvEimnTWWOG62-YsxccdVVGdEdMf1_nCxkmImqi25boR9",
-    "https://lh3.googleusercontent.com/pw/AP1GczN47Hl4WEd6pnh3y8NssJOYdNeZxvXTcrqhbCAm5L6ym31W0nJHJUhIV1P7kJqNNo8WT4Uv4gruUnDF0RtvFRJ_LVDxDb5qzGnmHDas_ei-SA4xvkmb",
-    "https://lh3.googleusercontent.com/pw/AP1GczMVV7nTrjqZXEBDljT5oh83cDs1PFxdJl6dgNmRpvrGSV0GXGjV7nw8-2JIlnwE-FSmbewNsmht2YseqPeKnGgYxCQHImYVCrgZmMSyTKPoXCF4zEO5",
-    "https://lh3.googleusercontent.com/pw/AP1GczPQI74SEtgm6bbVl3o9U9C6ILZzsyfCyoGLfbrWbOScshJDXrnyeqnuxG6NQSlztw4EKW4BBf4GBhbnl8vbgFiSP6eesoiTIFTXW4ih4qNRUiAf0zy6",
+    "https://lh3.googleusercontent.com/pw/AP1GczMfcjDeDolYi96koLBAZ6lV1fGZDRx2WEDKG8xrFOpZNvE7MtcCJ65hMa9gDeVdgLjYE79-JmRIENWW6Su6BpJObIpgosJtPwW5wWF9KRWErpmcoT6j",
     "https://lh3.googleusercontent.com/pw/AP1GczMCHqs_I7pd8PbsI6RgDRMw4INZmJTi8JE4DUMnB0B2PGhVCjtkXiLuiJiajGX08tNvwIGmp3FNMD84ILRTa6yhCbTyxDSeVY_-7apclgbIbwdCktUr",
-    "https://lh3.googleusercontent.com/pw/AP1GczMsNUffDFXKD2Yrzigf3j4mi-S-DGqWs8nucl-GlzZ0iOO0PySW__MQOU5lVuJjkb7GGRvuzivmaHBLEGHIxziBXVo6istiRrz6RHkfrzJ_0NeWZrNR"
+    "https://lh3.googleusercontent.com/pw/AP1GczMsNUffDFXKD2Yrzigf3j4mi-S-DGqWs8nucl-GlzZ0iOO0PySW__MQOU5lVuJjkb7GGRvuzivmaHBLEGHIxziBXVo6istiRrz6RHkfrzJ_0NeWZrNR",
+    "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk"
   ],
   "albums": [
-    "https://photos.app.goo.gl/kpZE6P4pvF6SCsjN6",
+    "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
     "https://photos.app.goo.gl/BTdJpurCuNrZywjz8"
   ],
   "imageCaption": null,
@@ -116,7 +105,7 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/severaisse",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/severaisse/parcours:1149",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
-    "photos": "https://photos.app.goo.gl/kpZE6P4pvF6SCsjN6",
+    "photos": "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
     "photos2": "https://photos.app.goo.gl/BTdJpurCuNrZywjz8",
     "riverApp": "https://www.riverapp.net/en/river/6a52a4792c28a8a96df38989",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.gpx",
@@ -125,8 +114,13 @@
   "companions": [
     "edu-porras",
     "josep-vilella",
-    "sam"
+    "sam",
+    "luis-mora",
+    "jules-galende",
+    "alex-carmona",
+    "javi"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "bridge",

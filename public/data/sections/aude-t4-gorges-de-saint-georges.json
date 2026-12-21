@@ -230,6 +230,7 @@
   "companions": [
     "dirk-howing"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "bridge",

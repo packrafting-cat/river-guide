@@ -131,8 +131,20 @@
   },
   "companions": [
     "edu-porras",
-    "alex-carmona"
+    "alex-carmona",
+    "angel-benedito",
+    "lluis-carbo",
+    "daniel-velilla",
+    "raul-colom",
+    "ester",
+    "virginie-simarro",
+    "cathy-o-dowd",
+    "pau-bordes",
+    "javi",
+    "raquel-linares"
   ],
+  "companionsOthers": 2,
+  "repeats": 9,
   "points": [
     {
       "type": "bridge",

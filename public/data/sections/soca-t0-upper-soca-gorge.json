@@ -202,6 +202,7 @@
     "luis-pachamana"
   ],
   "companionsOthers": 1,
+  "repeats": 2,
   "points": [
     {
       "type": "bridge",

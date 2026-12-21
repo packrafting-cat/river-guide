@@ -81,12 +81,8 @@
     "tramos": [
       "soca-t0-upper-soca-gorge",
       "soca-t1-koritnica-t2-soca-to-slap-boka",
-      "soca-t0-upper-soca-gorge-2",
       "soca-t1-camping-liza-koritnica-sprenica-1",
-      "soca-t0-upper-soca-bunkerji-koritnica",
-      "soca-t0-upper-soca-bunkerji-koritnica-2",
-      "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
-      "soca-tramo-facil-con-dell-simancas-y-pareja"
+      "soca-t0-upper-soca-bunkerji-koritnica"
     ]
   },
   {
@@ -96,8 +92,7 @@
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
     "tramos": [
       "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
-      "soca-t2-sprenica-1-tronovo-1",
-      "soca-t2-sprenica-1-tronovo-1-2"
+      "soca-t2-sprenica-1-tronovo-1"
     ]
   },
   {
@@ -250,8 +245,7 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
     "tramos": [
-      "tarn-les-vignes-le-rozier",
-      "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy"
+      "tarn-les-vignes-le-rozier"
     ]
   },
   {
@@ -500,7 +494,7 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
     "tramos": [
-      "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+      "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
       "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac"
     ]
   },
@@ -631,8 +625,7 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/X045631001/fiche",
     "tramos": [
-      "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
-      "ubaye-t5-ubaye-classique-le-martinet-le-lauzet"
+      "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet"
     ]
   },
   {
@@ -750,8 +743,7 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Y600203601/fiche",
     "tramos": [
-      "var-gorges-daluis",
-      "var-gorges-daluis-2"
+      "var-gorges-daluis"
     ]
   },
   {
@@ -760,9 +752,7 @@
     "name": "Porma en la salida embalse de Porma",
     "url": "https://www.saihduero.es/risr/EA011",
     "tramos": [
-      "porma-leon",
-      "porma-leon-2",
-      "porma-leon-3"
+      "porma-leon"
     ]
   },
   {
@@ -780,8 +770,7 @@
     "name": null,
     "url": "https://www.saihduero.es/risr/EA085",
     "tramos": [
-      "tormes-alto-tormes",
-      "tormes-alto-tormes-2"
+      "tormes-alto-tormes"
     ]
   },
   {
@@ -790,8 +779,7 @@
     "name": "EA102. Caudal en Esla en Las Salas",
     "url": "https://www.saihduero.es/risr/EA102",
     "tramos": [
-      "esla-t1-de-cremenes-a-sabero",
-      "esla-t1-de-cremenes-a-sabero-2"
+      "esla-t1-de-cremenes-a-sabero"
     ]
   },
   {
@@ -864,13 +852,8 @@
     "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059-gallego-st-eulalia",
     "tramos": [
       "gallego-murillo-puente-santa-eulalia-gallego",
-      "gallego-clasico-presa-pantano-pena-murillo-2",
-      "gallego-clasico-presa-pantano-pena-murillo-3",
-      "gallego-clasico-presa-pantano-pena-murillo-4",
-      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo",
       "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
-      "gallego-campo-eslalom-murillo",
-      "gallego-entrada-frontera-zaragoza-huesca-a-playa-de-murillo-2"
+      "gallego-campo-eslalom-murillo"
     ]
   },
   {
@@ -963,22 +946,11 @@
     "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
     "tramos": [
       "noguera-pallaresa-clasico-de-llavorsi-a-sort",
-      "noguera-pallaresa-llavorsi-a-sort",
       "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
       "noguera-pallaresa-llavorsi-a-rialp",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-2",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-3",
       "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-4",
-      "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta-2",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-5",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-6",
       "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-7",
-      "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-8",
-      "noguera-pallaresa-clasico-de-llavorsi-a-sort-amb-cathy",
-      "noguera-pallaresa-de-camping-montardit-a-la-figuereta-amb-cathy"
+      "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta"
     ]
   },
   {
@@ -1045,7 +1017,6 @@
     "tramos": [
       "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
       "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
-      "lor-tramo-bajo-del-lor-2-veces",
       "lor-tramo-alto"
     ]
   },
@@ -1137,24 +1108,7 @@
       "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
       "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
       "colorado-t16-232-mile-camp-a-diamond-creek",
-      "colorado-integral-grand-canyon",
-      "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
-      "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
-      "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
-      "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
-      "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
-      "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
-      "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
-      "colorado-t8-crystal-camp-a-bass-camp",
-      "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
-      "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
-      "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
-      "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
-      "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
-      "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
-      "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
-      "colorado-t16-223-mile-camp-a-diamond-creek",
-      "colorado-integral-grand-canyon-2"
+      "colorado-integral-grand-canyon"
     ]
   }
 ]

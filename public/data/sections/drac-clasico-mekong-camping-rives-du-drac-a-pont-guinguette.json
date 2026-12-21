@@ -4,16 +4,19 @@
   "section": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
   "country": "Francia",
   "region": "Hautes-Alpes",
-  "area": "Saint Bonnet",
+  "area": "Gap",
   "basin": "Ródano",
   "basinChain": "Ródano › Isère › Drac",
-  "putIn": "Camping les Rives du Drac",
-  "takeOut": "Salida en puente",
+  "putIn": "Camping Les Rives du Drac",
+  "takeOut": "Puente de Salida",
   "start": [
     44.668871,
     6.085916
   ],
-  "end": null,
+  "end": [
+    44.79526,
+    5.96817
+  ],
   "km": 20,
   "duration": null,
   "transport": "Dos coches",
@@ -21,7 +24,7 @@
     "contact": {
       "name": "hike2river Guides"
     },
-    "stay": "Camping Les Rives Du Drac"
+    "stay": "Les Rives du Drac"
   },
   "books": [
     {
@@ -50,25 +53,25 @@
   "category": "Packraft WW III",
   "kind": "river",
   "craft": "packraft",
-  "rating": 5,
-  "ratingWW": 5,
-  "ratingScenery": 5,
-  "highlights": "Muchos trenes de Olas con agujeros. Toboganes",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
   "description": null,
-  "year": 2023,
-  "date": "2023-05-21",
+  "year": 2024,
+  "date": "2024-05-12",
   "wikilocId": "168910380",
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
-    "row": 86
+    "row": 172
   },
   "flow": {
     "gauge": null,
-    "gaugeUrl": null,
+    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
     "min": null,
     "good": null,
     "max": null,
@@ -82,6 +85,21 @@
         "gmin": 1.575,
         "gmax": 2.2
       }
+    ],
+    "station": {
+      "src": "hubeau",
+      "id": "W202203001",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "W202203001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
+        "label": null
+      }
     ]
   },
   "profileRef": {
@@ -90,15 +108,15 @@
     "top": 24,
     "src": "RiverApp"
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMG6aMvHdfgHRK9Pj8c91BDAHr4sHfpTpgEnltQ49lNc0BNf97-I9DvBJcLzT8QDkkFnRKVWcMSA85CdB0iT0u-5wYWh-tDsvmqaomVU-CtHe8DXG1HP1-7yTx7O1-oDeIZkLWEyJnQLpsSxnrkusvA=w1600-h1600-no-gm",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMG6aMvHdfgHRK9Pj8c91BDAHr4sHfpTpgEnltQ49lNc0BNf97-I9DvBJcLzT8QDkkFnRKVWcMSA85CdB0iT0u-5wYWh-tDsvmqaomVU-CtHe8DXG1HP1-7yTx7O1-oDeIZkLWEyJnQLpsSxnrkusvA=w2400-h2400-no-gm",
   "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
     "https://lh3.googleusercontent.com/pw/AP1GczPEB2ksinP6zMQVfQSFyL2vYYoerD-5kDlir-Pg7J3fDGF46wqHr9k5tNwckqC8zSRRpUJn_k-f_WsK1Omng3FHh5Ek9RkdpXwSA1UWkvRQbZE3Q83d",
     "https://lh3.googleusercontent.com/pw/AP1GczN7U6CmsiZ5hJdSTUwE8vg0m0BhLBrLXNc4WzxdPwvONj7pR7sasKcQf52y8_AmuwV387FK0ppD0a5CJfEY965tEBTFn2ewc29cIlTor1GZuVMgXpRK",
     "https://lh3.googleusercontent.com/pw/AP1GczNLUapX9HIpwtZ7PGaysFYaE_JoBXzEyCtPCvmlBkSDDTmCNzr1y2k3tec1FXJfEy4lL32ju2-HjhMQueTkzlPUow93siFHqIkQCvJAuh7XnBZtrSZb",
     "https://lh3.googleusercontent.com/pw/AP1GczO6hNVs0poGdM-IM2jTUXeeRIOa_lOBLRkNx7XxrEQup2hJ5M5IqIOBKPGwGUhXXoPnLh9xdnvRs-6xeACdAT6z0bOc5OKjgaJq0ssHqFizwr7PgiEn",
     "https://lh3.googleusercontent.com/pw/AP1GczMUXs0_IvMWCQWkNpJpdwXxLzkaMEZ7es1s0Nxz_56caVJCaiQfvOhRwX-L2lOpqxqs7Rsigzovjmk5N_hoYdJS_Ml-yB5Rv-XlkT7bGRmFHNIyHUT9",
+    "https://lh3.googleusercontent.com/pw/AP1GczPBn7xfABq1HzHu32M044Fedvfe3SWxmlsh9m7azfWOuZijlElWgOitS5nN_skY_PNvGHiOkawy4J9FoOuiag2Ewjv8ZAm5j59WOe81Cxt9-E7Zi0zD",
     "https://lh3.googleusercontent.com/pw/AP1GczPgKSkkxCpIxzAszsbbtmxHjLxLu2sILGrrLCiwJ543EDa_67NCx1N6nkaTMF6LvIXQMTwDchgrvZtr1NTzi6iIeue7TXox63kdVNap45cLY9nG_Tn1",
     "https://lh3.googleusercontent.com/pw/AP1GczMz-yQFhCl0sB-nwi8fZkyeuoTxjx91iynZPuqtKtl4Anw1Fu5ydYCJS-Aw46ezpNL_jFnzkx6s3MWFkeIlnmGt8Tk6ol8iZG0Vg_QCyY6V-JPONF4O",
     "https://lh3.googleusercontent.com/pw/AP1GczPAj_lk3bmDPd1gQ-cJNNSmgkKSS1QuvcJgmp_5ufkafh8zf0hFZ3MGgxcbvkkVaIE9zk67g1v9PUFJKAjIwelL71Rp5eL53vmRsFGm2HSHNMcNzzgO"
@@ -106,16 +124,16 @@
   "albums": [
     "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8"
   ],
-  "imageCaption": null,
-  "imageAlt": null,
+  "imageCaption": "Porris dormint la mona",
+  "imageAlt": "Porris dormint la mona",
   "videos": [
     {
       "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
       "title": "Rowild playlist Mekong"
     },
     {
-      "url": "https://youtu.be/ImrM6sSe0Qo?si=8JzBdcD3vK3perv3",
-      "title": "Packraft Le drac"
+      "url": "https://youtu.be/ImrM6sSe0Qo?si=SEQl0WUruN4t2i74",
+      "title": "Drac Packraft Mekong Festival"
     }
   ],
   "links": {
@@ -135,8 +153,14 @@
   "companions": [
     "edu-porras",
     "josep-vilella",
-    "sam"
+    "sam",
+    "luis-mora",
+    "jules-galende",
+    "alex-carmona",
+    "javi",
+    "renzo"
   ],
+  "repeats": 3,
   "points": [
     {
       "type": "rapid",

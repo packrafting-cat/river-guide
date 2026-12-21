@@ -136,8 +136,12 @@
     "luis-mora",
     "jules-galende",
     "miquel",
-    "ivan-casanovas"
+    "ivan-casanovas",
+    "miguel-angel-hernandez",
+    "chris-cuozzo"
   ],
+  "companionsOthers": 2,
+  "repeats": 2,
   "countries": null,
   "track": {
     "km": 10.38,

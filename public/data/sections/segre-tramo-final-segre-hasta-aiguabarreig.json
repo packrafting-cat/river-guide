@@ -134,6 +134,8 @@
   "companions": [
     "juan-mut"
   ],
+  "companionsOthers": 1,
+  "repeats": 2,
   "points": [
     {
       "type": "portage",

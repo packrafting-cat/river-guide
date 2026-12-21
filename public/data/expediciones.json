@@ -103,9 +103,9 @@
       "Alaknanda + Ganges",
       "Bhagirathi"
     ],
-    "days": 10,
-    "descents": 10,
-    "km": 179,
+    "days": 9,
+    "descents": 9,
+    "km": 169,
     "companions": [
       "chris-cuozzo",
       "fredy",
@@ -214,16 +214,6 @@
         "page": "/rios/alaknanda/t3-lower-alaknanda/",
         "g": "III",
         "k": 17,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczMFF_Ua8bl4kQKxUegXWJMqYS0oLz49_muOw7jOa1aSU1NVCWKOZW9Au9gXtCnA6z29zezx9dqDe1uiGM-osxKLp0cVqGza7jcwGvkCKI7jH7Mi3eorHOZtRctwylnDiQX2NSuxvYRsoUvHqokpxVD8Dw=w1600-h1600-no-gm",
-        "b": 2
-      },
-      {
-        "id": "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii-2",
-        "r": "Ganges",
-        "s": "T3 Shivpuri to Rishikesh clase II-III",
-        "page": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii-2/",
-        "g": "III-IV",
-        "k": 9.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMFF_Ua8bl4kQKxUegXWJMqYS0oLz49_muOw7jOa1aSU1NVCWKOZW9Au9gXtCnA6z29zezx9dqDe1uiGM-osxKLp0cVqGza7jcwGvkCKI7jH7Mi3eorHOZtRctwylnDiQX2NSuxvYRsoUvHqokpxVD8Dw=w1600-h1600-no-gm",
         "b": 2
       }
@@ -490,12 +480,11 @@
       "Gyronde",
       "Gyronde + Durance"
     ],
-    "days": 11,
-    "descents": 17,
-    "km": 196,
+    "days": 12,
+    "descents": 18,
+    "km": 197,
     "companions": [
       "luis-mora",
-      "fredy",
       "dirk-howing"
     ],
     "blog": null,
@@ -581,16 +570,6 @@
         "g": "III (IV)",
         "k": 9.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMqrVpyW-BuDyGEptYngtRqcdV35w3_IuGirX_hvC7ne_lN85O5TuzUOZshFv2RK1Ra3MgoCx6mBiS_695NdJaOEWmxIb6-DyxtSWvxc0y3e7Dh60B1",
-        "b": 0
-      },
-      {
-        "id": "sesia-piode-scopello-desembarque-confirmado",
-        "r": "Sesia",
-        "s": "Piode – Scopello (desembarque confirmado)",
-        "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",
-        "g": "III-IV",
-        "k": 7,
-        "im": null,
         "b": 0
       },
       {
@@ -1299,31 +1278,15 @@
       "Kitkajoki",
       "Savinajoki/Koutajoki"
     ],
-    "days": 5,
-    "descents": 5,
-    "km": 88,
-    "companions": [
-      "carlos-izquierdo",
-      "borja-ramos",
-      "nicolas",
-      "nuria"
-    ],
+    "days": 0,
+    "descents": 0,
+    "km": 0,
+    "companions": [],
     "blog": null,
     "description": "Vuelta a los ríos del Parque Nacional de Oulanka.",
-    "image": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
-    "posts": 1,
-    "sections": [
-      {
-        "id": "kitkajoki-t4-kaila-camping-juuma",
-        "r": "Kitkajoki",
-        "s": "T4 Kaïla - camping Juuma",
-        "page": "/rios/kitkajoki/t4-kaila-camping-juuma/",
-        "g": "II-III",
-        "k": 15,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
-        "b": 1
-      }
-    ]
+    "image": null,
+    "posts": 0,
+    "sections": []
   },
   {
     "id": "alpes-julianos-tirol-2025",
@@ -1347,23 +1310,16 @@
       "Slizza",
       "Sava"
     ],
-    "days": 8,
-    "descents": 10,
-    "km": 67,
+    "days": 3,
+    "descents": 4,
+    "km": 26,
     "companions": [
-      "angel-benedito",
-      "vanessa-boldu",
-      "carlos-izquierdo",
-      "nuria",
-      "el-holandes-errante",
-      "curro",
-      "miguel-angel-hernandez",
-      "laia-vidal"
+      "vanessa-boldu"
     ],
     "blog": null,
     "description": "Soča y Sava en Eslovenia, y ríos del Tirol austriaco y Baviera.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
-    "posts": 3,
+    "posts": 1,
     "sections": [
       {
         "id": "loisach-griesenschlucht",
@@ -1394,36 +1350,6 @@
         "k": 6.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMvfbKpraSfPGum8mcFKJwTyhSa3OMSBUKUQLiGoO06goWXadtkmVFM6gDn9_pmIll8Tp7NsANqSqJRJ1MEQkePToNTxH6x6Ab82u_T803IRikMDcK5",
         "b": 2
-      },
-      {
-        "id": "soca-t3-slalom-section-tronovo1-tronov2-2",
-        "r": "Soča",
-        "s": "T3 Slalom section- Tronovo1 - Tronov2",
-        "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2-2/",
-        "g": "IV",
-        "k": 1,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczNWG7uB0dj3sgZ_9Rs04woyBugCXBCEapyCSyF6ilEYMi2bZMhLWs6ztBvULAIDd120DkT4fanrIDNh3CcPbHVtKi2vtG-ETttrRCyAZFgNdWwdmY3j",
-        "b": 1
-      },
-      {
-        "id": "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
-        "r": "Soča",
-        "s": "T1 Camping Liza Koritnica - Sprenica 1 amb la gent d'Espemo",
-        "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
-        "g": "II",
-        "k": 12,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-        "b": 1
-      },
-      {
-        "id": "soca-tramo-facil-con-dell-simancas-y-pareja",
-        "r": "Soča",
-        "s": "Tramo facil con Dell Simancas y pareja",
-        "page": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
-        "g": "II",
-        "k": 12,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczOjaMgXpOxB0jdKaESZ4931CF1SSAmmNY5p2gV7VZYvrsbI71ttxNARR2Dw1XAcVeETPcaI8JcioPq7i51_dvjVoVuQn78JO-H9PhY4lfimfQzUriDI",
-        "b": 1
       },
       {
         "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
@@ -1580,9 +1506,9 @@
       "Arnego",
       "Lor"
     ],
-    "days": 6,
-    "descents": 12,
-    "km": 109,
+    "days": 5,
+    "descents": 11,
+    "km": 98,
     "companions": [
       "luis-mora",
       "ivan-casanovas",
@@ -1643,16 +1569,6 @@
         "g": "III",
         "k": 15.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w1600-h1600-no-gm",
-        "b": 1
-      },
-      {
-        "id": "lor-tramo-bajo-del-lor-2-veces",
-        "r": "Lor",
-        "s": "Tramo bajo del Lor 2 veces",
-        "page": "/rios/lor/tramo-bajo-del-lor-2-veces/",
-        "g": "II-III",
-        "k": 10.4,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczPtcP0v3aRyUI7q5S4_WgDL3CxJU9KBiXCy3B_XX5pvnU3u_BJXcd75WOILR2HyErZ64GBHmvlUh5S-2zVxW5koKXiQq6-xyRn2Y7IMeO6WEVPP4ncTSmamErP3vGORzWe0BLuM_ZFt6Xf_XnPY-RHsPg=w1600-h1600-no-gm",
         "b": 1
       },
       {
@@ -1947,16 +1863,6 @@
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNHS_J9uWPFbDg0083zMPwUfz2wquNQuBp-oN2PlmwlvHdrdl927kJMr8v8ZsJ_G4VL-TycBpBiVYKElBbZt1crjuIs7SH_7LjCtNFEvNAviKqX-r1C",
         "b": 2
-      },
-      {
-        "id": "sesia-de-piode-a-boss-kayak-2",
-        "r": "Sesia",
-        "s": "De Piode a Boss Kayak",
-        "page": "/rios/sesia/de-piode-a-boss-kayak-2/",
-        "g": "III-IV",
-        "k": 7,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczNHS_J9uWPFbDg0083zMPwUfz2wquNQuBp-oN2PlmwlvHdrdl927kJMr8v8ZsJ_G4VL-TycBpBiVYKElBbZt1crjuIs7SH_7LjCtNFEvNAviKqX-r1C",
-        "b": 2
       }
     ]
   },
@@ -1978,22 +1884,21 @@
       "Durance",
       "Drac Blanc"
     ],
-    "days": 5,
-    "descents": 8,
-    "km": 87,
+    "days": 4,
+    "descents": 5,
+    "km": 40,
     "companions": [
       "luis-mora",
       "jules-galende",
       "edu-porras",
       "alex-carmona",
       "sam",
-      "javi",
-      "renzo"
+      "javi"
     ],
     "blog": null,
     "description": "Hautes-Alpes y Verdon: Drac, Durance, Séveraisse y Souloise.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
-    "posts": 4,
+    "posts": 2,
     "sections": [
       {
         "id": "verdon-eslalom-vinon-sur-verdon",
@@ -2004,26 +1909,6 @@
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
         "b": 2
-      },
-      {
-        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
-        "r": "Drac",
-        "s": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
-        "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/",
-        "g": "III",
-        "k": 20,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczMG6aMvHdfgHRK9Pj8c91BDAHr4sHfpTpgEnltQ49lNc0BNf97-I9DvBJcLzT8QDkkFnRKVWcMSA85CdB0iT0u-5wYWh-tDsvmqaomVU-CtHe8DXG1HP1-7yTx7O1-oDeIZkLWEyJnQLpsSxnrkusvA=w1600-h1600-no-gm",
-        "b": 1
-      },
-      {
-        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa-2",
-        "r": "Séveraisse",
-        "s": "Clásico Le Bourg a puente antes presa",
-        "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa-2/",
-        "g": "III-IV",
-        "k": 14,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w1600-h1600-no-gm",
-        "b": 1
       },
       {
         "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
@@ -2416,16 +2301,6 @@
         "g": "III-IV",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-        "b": 1
-      },
-      {
-        "id": "koritnica-t1-koritnica-fort-kluze-to-soca",
-        "r": "Koritnica",
-        "s": "T1 Koritnica Fort Kluze to Soca",
-        "page": "/rios/koritnica/t1-koritnica-fort-kluze-to-soca/",
-        "g": "III-IV",
-        "k": 5.25,
-        "im": "https://lh3.googleusercontent.com/pw/AP1GczPI4N9SEUyBiYgww2vRqMH8bxCgyRYMHZdaL3fkhBNrQm4Au2oXBD0xei7Azg49y62bP5ogpAINQXU0jLagfk1eaBmvZMDTqz22UnE_D6OAMxWipKSe",
         "b": 1
       },
       {

@@ -163,8 +163,11 @@
     "trailCode": "https://thetrailcode.com/rios/ardeche/del-embarcadero-publico-de-vallon-pont-d-arc-a-la-playa-de"
   },
   "companions": [
-    "cesar-pasadas"
+    "cesar-pasadas",
+    "angel-benedito",
+    "ivan-casanovas"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "info",

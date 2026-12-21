@@ -412,46 +412,6 @@
     ]
   },
   {
-    "id": "colorado-integral-grand-canyon-2",
-    "river": "Colorado",
-    "section": "Integral Grand Canyon",
-    "grade": "IV",
-    "url": "/rios/colorado/integral-grand-canyon-2/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon",
-    "river": "Colorado",
-    "section": "T1 Grand Canyon Lees Ferry a Soap Creek camp - Marble Canyon",
-    "grade": "II-III",
-    "url": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
     "river": "Colorado",
     "section": "T1 Lees Ferry a Soap Creek camp. Day 1 - Marble Canyon",
@@ -492,26 +452,6 @@
     ]
   },
   {
-    "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-fishtail-camp",
-    "river": "Colorado",
-    "section": "T10 Grand Canyon de Blacktail camp a Fishtail camp",
-    "grade": "III-IV",
-    "url": "/rios/colorado/t10-grand-canyon-de-blacktail-camp-a-fishtail-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
     "river": "Colorado",
     "section": "T11 de Granite narrows a Matkab Hotel Camp",
@@ -532,71 +472,11 @@
     ]
   },
   {
-    "id": "colorado-t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp",
-    "river": "Colorado",
-    "section": "T11 de Granite narrows Fishtail camp a Matkab Hotel Camp",
-    "grade": "IV",
-    "url": "/rios/colorado/t11-de-granite-narrows-fishtail-camp-a-matkab-hotel-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t12-de-matkab-hotel-a-fern-glen-canyon-camp",
-    "river": "Colorado",
-    "section": "T12 de Matkab hotel a Fern Glen Canyon Camp",
-    "grade": "IV",
-    "url": "/rios/colorado/t12-de-matkab-hotel-a-fern-glen-canyon-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
     "river": "Colorado",
     "section": "T12 de Matkab hotel a Tuckup Canyon Camp",
     "grade": "IV",
     "url": "/rios/colorado/t12-de-matkab-hotel-a-tuckup-canyon-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp",
-    "river": "Colorado",
-    "section": "T13 de Fern Glen Canyon Camp a Whitmore Wash Camp",
-    "grade": "IV",
-    "url": "/rios/colorado/t13-de-fern-glen-canyon-camp-a-whitmore-wash-camp/",
     "stations": [
       "usgs:09380000"
     ],
@@ -652,71 +532,11 @@
     ]
   },
   {
-    "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp",
-    "river": "Colorado",
-    "section": "T14 Grand Canyon packraft de Whitmore a 202 mile Canyon camp",
-    "grade": "III",
-    "url": "/rios/colorado/t14-grand-canyon-packraft-de-whitmore-a-202-mile-canyon-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
     "river": "Colorado",
     "section": "T15 +1 de 202 Mile a 223 Mile Camp Grand Canyon",
     "grade": "III",
     "url": "/rios/colorado/t15-1-de-202-mile-a-223-mile-camp-grand-canyon/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon",
-    "river": "Colorado",
-    "section": "T15 +1 de 202 Mile camp a 223 Mile Camp Grand Canyon",
-    "grade": "III",
-    "url": "/rios/colorado/t15-1-de-202-mile-camp-a-223-mile-camp-grand-canyon/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t16-223-mile-camp-a-diamond-creek",
-    "river": "Colorado",
-    "section": "T16 223 Mile Camp a Diamond Creek",
-    "grade": "IV",
-    "url": "/rios/colorado/t16-223-mile-camp-a-diamond-creek/",
     "stations": [
       "usgs:09380000"
     ],
@@ -752,51 +572,11 @@
     ]
   },
   {
-    "id": "colorado-t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble",
-    "river": "Colorado",
-    "section": "T2 Grand Canyon Soap Creek a Shinumo Wash Camp. Roaring Tweenties Marble Canyon",
-    "grade": "III-IV",
-    "url": "/rios/colorado/t2-grand-canyon-soap-creek-a-shinumo-wash-camp-roaring-tweenties-marble/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
     "river": "Colorado",
     "section": "T2 Soap Creek a Shinumo Wash Camp Day 2. Roaring Tweenties Marble Canyon",
     "grade": "III-IV",
     "url": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t3-grand-canyon-shinumo-a-a-eminence-camp",
-    "river": "Colorado",
-    "section": "T3. Grand Canyon Shinumo a a Eminence Camp",
-    "grade": "II-III",
-    "url": "/rios/colorado/t3-grand-canyon-shinumo-a-a-eminence-camp/",
     "stations": [
       "usgs:09380000"
     ],
@@ -852,71 +632,11 @@
     ]
   },
   {
-    "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp-2",
-    "river": "Colorado",
-    "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
-    "grade": "II",
-    "url": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp-2/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m",
-    "river": "Colorado",
-    "section": "T5 Grand Canyon De Kwagunt camp a Cardenas Camp. Little Colorado River. Marble Canyon",
-    "grade": "II-III",
-    "url": "/rios/colorado/t5-grand-canyon-de-kwagunt-camp-a-cardenas-camp-little-colorado-river-m/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
     "river": "Colorado",
     "section": "T5 Grand Canyon Nankoweap a Tanner Camp. Little Colorado River. Marble Canyon",
     "grade": "II-III",
     "url": "/rios/colorado/t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t6-grand-canyon-cardenas-camp-a-cremation-camp",
-    "river": "Colorado",
-    "section": "T6 Grand Canyon Cardenas Camp a Cremation Camp",
-    "grade": "IV",
-    "url": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/",
     "stations": [
       "usgs:09380000"
     ],
@@ -972,26 +692,6 @@
     ]
   },
   {
-    "id": "colorado-t7-de-cremation-camp-a-crystal-camp-phantom-ranch",
-    "river": "Colorado",
-    "section": "T7 de Cremation Camp a Crystal Camp. Phantom Ranch",
-    "grade": "IV",
-    "url": "/rios/colorado/t7-de-cremation-camp-a-crystal-camp-phantom-ranch/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t8-boucher-camp-a-bass-camp",
     "river": "Colorado",
     "section": "T8 Boucher Camp a Bass Camp",
@@ -1012,51 +712,11 @@
     ]
   },
   {
-    "id": "colorado-t8-crystal-camp-a-bass-camp",
-    "river": "Colorado",
-    "section": "T8 Crystal Camp a Bass Camp",
-    "grade": "IV",
-    "url": "/rios/colorado/t8-crystal-camp-a-bass-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
     "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
     "river": "Colorado",
     "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
     "grade": "III-IV",
     "url": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp/",
-    "stations": [
-      "usgs:09380000"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 142,
-        "gmin": 283,
-        "gmax": 565.5,
-        "max": 707
-      }
-    ]
-  },
-  {
-    "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2",
-    "river": "Colorado",
-    "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
-    "grade": "III-IV",
-    "url": "/rios/colorado/t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp-2/",
     "stations": [
       "usgs:09380000"
     ],
@@ -1132,11 +792,11 @@
     ]
   },
   {
-    "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2",
+    "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
     "river": "Drac",
     "section": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
     "grade": "III",
-    "url": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/",
+    "url": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/",
     "stations": [
       "hubeau:W202203001"
     ],
@@ -1968,26 +1628,6 @@
     ]
   },
   {
-    "id": "lor-tramo-bajo-del-lor-2-veces",
-    "river": "Lor",
-    "section": "Tramo bajo del Lor 2 veces",
-    "grade": "II-III",
-    "url": "/rios/lor/tramo-bajo-del-lor-2-veces/",
-    "stations": [
-      "saih-minosil:A031"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.6,
-        "gmin": 0.75,
-        "gmax": 1.1,
-        "max": 1.3
-      }
-    ]
-  },
-  {
     "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
     "river": "Lor",
     "section": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
@@ -2396,42 +2036,6 @@
     ]
   },
   {
-    "id": "soca-t0-upper-soca-bunkerji-koritnica-2",
-    "river": "Soča",
-    "section": "T0 Upper Soca - Bunkerji - KOritnica",
-    "grade": "III-IV",
-    "url": "/rios/soca/t0-upper-soca-bunkerji-koritnica-2/",
-    "stations": [
-      "arso:H8031"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 10,
-        "gmin": 14,
-        "gmax": 24,
-        "max": 30
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 25,
-        "max": 30
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 30,
-        "max": 40
-      }
-    ]
-  },
-  {
     "id": "soca-t0-upper-soca-gorge",
     "river": "Soča",
     "section": "T0 Upper Soca Gorge",
@@ -2468,83 +2072,11 @@
     ]
   },
   {
-    "id": "soca-t0-upper-soca-gorge-2",
-    "river": "Soča",
-    "section": "T0 Upper Soca Gorge",
-    "grade": "III-IV",
-    "url": "/rios/soca/t0-upper-soca-gorge-2/",
-    "stations": [
-      "arso:H8031"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 10,
-        "gmin": 14,
-        "gmax": 24,
-        "max": 30
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 25,
-        "max": 30
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 30,
-        "max": 40
-      }
-    ]
-  },
-  {
     "id": "soca-t1-camping-liza-koritnica-sprenica-1",
     "river": "Soča",
     "section": "T1 Camping Liza Koritnica - Sprenica 1",
     "grade": "II",
     "url": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/",
-    "stations": [
-      "arso:H8031"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 5,
-        "gmin": 18,
-        "gmax": 65,
-        "max": 100
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 5,
-        "gmin": 22.5,
-        "gmax": 60,
-        "max": 80
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 9,
-        "gmin": 24.5,
-        "gmax": 60,
-        "max": 80
-      }
-    ]
-  },
-  {
-    "id": "soca-t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo",
-    "river": "Soča",
-    "section": "T1 Camping Liza Koritnica - Sprenica 1 amb la gent d'Espemo",
-    "grade": "II",
-    "url": "/rios/soca/t1-camping-liza-koritnica-sprenica-1-amb-la-gent-d-espemo/",
     "stations": [
       "arso:H8031"
     ],
@@ -2640,42 +2172,6 @@
     ]
   },
   {
-    "id": "soca-t2-sprenica-1-tronovo-1-2",
-    "river": "Soča",
-    "section": "T2 Sprenica 1 - Tronovo 1",
-    "grade": "III-IV",
-    "url": "/rios/soca/t2-sprenica-1-tronovo-1-2/",
-    "stations": [
-      "arso:H8060"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 7,
-        "gmin": 20,
-        "gmax": 70,
-        "max": 150
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 5,
-        "gmin": 22.5,
-        "gmax": 60,
-        "max": 80
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 9,
-        "gmin": 24.5,
-        "gmax": 60,
-        "max": 80
-      }
-    ]
-  },
-  {
     "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
     "river": "Soča",
     "section": "T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
@@ -2712,67 +2208,11 @@
     ]
   },
   {
-    "id": "soca-tramo-facil-con-dell-simancas-y-pareja",
-    "river": "Soča",
-    "section": "Tramo facil con Dell Simancas y pareja",
-    "grade": "II",
-    "url": "/rios/soca/tramo-facil-con-dell-simancas-y-pareja/",
-    "stations": [
-      "arso:H8031"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 5,
-        "gmin": 18,
-        "gmax": 65,
-        "max": 100
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 5,
-        "gmin": 22.5,
-        "gmax": 60,
-        "max": 80
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 9,
-        "gmin": 24.5,
-        "gmax": 60,
-        "max": 80
-      }
-    ]
-  },
-  {
     "id": "tarn-les-vignes-le-rozier",
     "river": "Tarn",
     "section": "Les Vignes - Le rozier",
     "grade": "I-II",
     "url": "/rios/tarn/les-vignes-le-rozier/",
-    "stations": [
-      "hubeau:O314101101"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 10,
-        "gmin": 50,
-        "gmax": 50,
-        "max": 150
-      }
-    ]
-  },
-  {
-    "id": "tarn-p10-les-vignes-le-rozier-desde-pas-de-soucy",
-    "river": "Tarn",
-    "section": "P10 – Les Vignes – Le Rozier (desde Pas de Soucy)",
-    "grade": "I-II",
-    "url": "/rios/tarn/p10-les-vignes-le-rozier-desde-pas-de-soucy/",
     "stations": [
       "hubeau:O314101101"
     ],
@@ -3100,26 +2540,6 @@
     ]
   },
   {
-    "id": "ubaye-t5-ubaye-classique-le-martinet-le-lauzet",
-    "river": "Ubaye",
-    "section": "T5 Ubaye Classique (Le Martinet - Le Lauzet)",
-    "grade": "III-IV",
-    "url": "/rios/ubaye/t5-ubaye-classique-le-martinet-le-lauzet/",
-    "stations": [
-      "hubeau:X045631001"
-    ],
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 8,
-        "gmin": 30,
-        "gmax": 30,
-        "max": 60
-      }
-    ]
-  },
-  {
     "id": "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
     "river": "Ubaye",
     "section": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
@@ -3173,26 +2593,6 @@
     "section": "Gorges Daluis",
     "grade": "III-IV",
     "url": "/rios/var/gorges-daluis/",
-    "stations": [
-      "hubeau:Y600203601"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.1,
-        "gmin": 0.175,
-        "gmax": 0.3,
-        "max": 0.35
-      }
-    ]
-  },
-  {
-    "id": "var-gorges-daluis-2",
-    "river": "Var",
-    "section": "Gorges Daluis",
-    "grade": "III-IV",
-    "url": "/rios/var/gorges-daluis-2/",
     "stations": [
       "hubeau:Y600203601"
     ],

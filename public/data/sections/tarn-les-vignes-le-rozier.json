@@ -146,6 +146,7 @@
   "companions": [
     "cesar-pasadas"
   ],
+  "repeats": 2,
   "points": [
     {
       "type": "rapid",
