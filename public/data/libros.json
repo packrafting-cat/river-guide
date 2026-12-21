@@ -2940,14 +2940,6 @@
         "byRiver": true
       },
       {
-        "id": "noguera-pallaresa-llavorsi-a-rialp",
-        "r": "Noguera Pallaresa",
-        "s": "Llavorsí a Rialp",
-        "page": "/rios/noguera-pallaresa/llavorsi-a-rialp/",
-        "note": null,
-        "byRiver": true
-      },
-      {
         "id": "noguera-pallaresa-llavorsi-collegats",
         "r": "Noguera Pallaresa",
         "s": "Llavorsi- Collegats",
@@ -2960,14 +2952,6 @@
         "r": "Noguera Pallaresa",
         "s": "Rialp - Sort",
         "page": "/rios/noguera-pallaresa/rialp-sort/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-slalom-camp-regates-aiguerola-a-sort",
-        "r": "Noguera Pallaresa",
-        "s": "Slalom Camp regates Aigüerola a Sort",
-        "page": "/rios/noguera-pallaresa/slalom-camp-regates-aiguerola-a-sort/",
         "note": null,
         "byRiver": true
       },

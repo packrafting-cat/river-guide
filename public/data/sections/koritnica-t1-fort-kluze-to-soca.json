@@ -10,12 +10,12 @@
   "putIn": "Parking Koritnica",
   "takeOut": "Camping Liza",
   "start": [
-    46.164619,
-    13.873943
+    46.35911,
+    13.58968
   ],
   "end": [
-    46.361111,
-    13.589722
+    46.33025,
+    13.57535
   ],
   "km": 5.25,
   "duration": null,
@@ -54,7 +54,7 @@
   "wikilocId": "178505718",
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
