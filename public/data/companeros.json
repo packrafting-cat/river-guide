@@ -1,1 +1,914 @@
-[]
+[
+  {
+    "id": "luis-mora",
+    "name": "Luis Mora",
+    "avatar": null,
+    "descents": 107,
+    "days": 68,
+    "first": "2022-05-29",
+    "last": "2026-09-27",
+    "rivers": 30,
+    "km": 2226,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Marruecos",
+      "Francia",
+      "Estados Unidos",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Italia"
+    ]
+  },
+  {
+    "id": "vanessa-boldu",
+    "name": "Vanessa Boldú",
+    "avatar": null,
+    "descents": 67,
+    "days": 43,
+    "first": "2025-05-16",
+    "last": "2026-11-15",
+    "rivers": 15,
+    "km": 1850,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Estados Unidos",
+      "Francia",
+      "India"
+    ]
+  },
+  {
+    "id": "jules-galende",
+    "name": "Jules Galende",
+    "avatar": null,
+    "descents": 66,
+    "days": 45,
+    "first": "2022-05-29",
+    "last": "2026-02-02",
+    "rivers": 21,
+    "km": 1913,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Marruecos",
+      "Francia",
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "angel-benedito",
+    "name": "Ángel Benedito",
+    "avatar": null,
+    "descents": 56,
+    "days": 40,
+    "first": "2024-09-14",
+    "last": "2026-09-27",
+    "rivers": 23,
+    "km": 554,
+    "countries": [
+      "España",
+      "Francia",
+      "Eslovenia"
+    ]
+  },
+  {
+    "id": "oscar-perez",
+    "name": "Óscar Pérez",
+    "avatar": null,
+    "descents": 47,
+    "days": 31,
+    "first": "2025-10-08",
+    "last": "2026-04-10",
+    "rivers": 6,
+    "km": 1711,
+    "countries": [
+      "Albania",
+      "Estados Unidos",
+      "España"
+    ]
+  },
+  {
+    "id": "laia-vidal",
+    "name": "Laia Vidal",
+    "avatar": null,
+    "descents": 46,
+    "days": 29,
+    "first": "2024-09-14",
+    "last": "2026-09-27",
+    "rivers": 6,
+    "km": 1553,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "cesar-pasadas",
+    "name": "Cesar Pasadas",
+    "avatar": null,
+    "descents": 44,
+    "days": 29,
+    "first": "2022-09-19",
+    "last": "2026-02-02",
+    "rivers": 9,
+    "km": 1753,
+    "countries": [
+      "Francia",
+      "España",
+      "Suecia",
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "edu-munoz",
+    "name": "Edu Muñoz",
+    "avatar": null,
+    "descents": 41,
+    "days": 26,
+    "first": "2025-10-08",
+    "last": "2026-02-02",
+    "rivers": 2,
+    "km": 1682,
+    "countries": [
+      "Albania",
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "descents": 41,
+    "days": 28,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 18,
+    "km": 321,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
+    "id": "marta-breto",
+    "name": "Marta Bretó",
+    "avatar": null,
+    "descents": 41,
+    "days": 26,
+    "first": "2025-04-30",
+    "last": "2026-09-27",
+    "rivers": 5,
+    "km": 1533,
+    "countries": [
+      "España",
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "ivan-casanovas",
+    "name": "Iván Casanovas",
+    "avatar": null,
+    "descents": 40,
+    "days": 28,
+    "first": "2023-09-02",
+    "last": "2026-09-27",
+    "rivers": 14,
+    "km": 496,
+    "countries": [
+      "España",
+      "Marruecos",
+      "Francia"
+    ]
+  },
+  {
+    "id": "borja-ramos",
+    "name": "Borja Ramos",
+    "avatar": null,
+    "descents": 39,
+    "days": 30,
+    "first": "2023-09-09",
+    "last": "2026-08-18",
+    "rivers": 17,
+    "km": 562,
+    "countries": [
+      "España",
+      "Marruecos",
+      "Finlandia",
+      "Eslovenia",
+      "Croacia",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Albania",
+      "Grecia"
+    ]
+  },
+  {
+    "id": "miguel-angel-hernandez",
+    "name": "Miguel Ángel Hernandez",
+    "avatar": null,
+    "descents": 39,
+    "days": 28,
+    "first": "2023-06-21",
+    "last": "2026-06-30",
+    "rivers": 17,
+    "km": 451,
+    "countries": [
+      "Eslovenia",
+      "España",
+      "Francia",
+      "Montenegro"
+    ]
+  },
+  {
+    "id": "carlos-izquierdo",
+    "name": "Carlos Izquierdo",
+    "avatar": null,
+    "descents": 37,
+    "days": 28,
+    "first": "2023-06-24",
+    "last": "2026-09-27",
+    "rivers": 12,
+    "km": 532,
+    "countries": [
+      "Eslovenia",
+      "España",
+      "Marruecos",
+      "Montenegro",
+      "Finlandia"
+    ]
+  },
+  {
+    "id": "dirk-howing",
+    "name": "Dirk Howing",
+    "avatar": null,
+    "descents": 37,
+    "days": 23,
+    "first": "2025-08-06",
+    "last": "2026-09-27",
+    "rivers": 11,
+    "km": 339,
+    "countries": [
+      "España",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Francia"
+    ]
+  },
+  {
+    "id": "javi",
+    "name": "Javi",
+    "avatar": null,
+    "descents": 35,
+    "days": 26,
+    "first": "2022-05-29",
+    "last": "2026-11-15",
+    "rivers": 17,
+    "km": 460,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
+    "id": "chris-cuozzo",
+    "name": "Chris Cuozzo",
+    "avatar": null,
+    "descents": 29,
+    "days": 18,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 13,
+    "km": 273,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
+    "id": "edu-porras",
+    "name": "Edu Porras",
+    "avatar": null,
+    "descents": 28,
+    "days": 24,
+    "first": "2023-05-19",
+    "last": "2026-09-15",
+    "rivers": 12,
+    "km": 406,
+    "countries": [
+      "Francia",
+      "España"
+    ]
+  },
+  {
+    "id": "curro",
+    "name": "Curro",
+    "avatar": null,
+    "descents": 22,
+    "days": 16,
+    "first": "2023-06-21",
+    "last": "2025-06-29",
+    "rivers": 8,
+    "km": 315,
+    "countries": [
+      "Eslovenia",
+      "España",
+      "Francia",
+      "Montenegro"
+    ]
+  },
+  {
+    "id": "sam",
+    "name": "Sam",
+    "avatar": null,
+    "descents": 22,
+    "days": 19,
+    "first": "2022-05-29",
+    "last": "2026-08-30",
+    "rivers": 11,
+    "km": 236,
+    "countries": [
+      "España",
+      "Francia"
+    ]
+  },
+  {
+    "id": "nicolas",
+    "name": "Nicolas",
+    "avatar": null,
+    "descents": 21,
+    "days": 16,
+    "first": "2024-03-28",
+    "last": "2026-04-25",
+    "rivers": 9,
+    "km": 470,
+    "countries": [
+      "Marruecos",
+      "Montenegro",
+      "Finlandia",
+      "España"
+    ]
+  },
+  {
+    "id": "lluis-carbo",
+    "name": "Lluís Carbó",
+    "avatar": null,
+    "descents": 20,
+    "days": 13,
+    "first": "2026-06-29",
+    "last": "2026-10-30",
+    "rivers": 10,
+    "km": 207,
+    "countries": [
+      "España",
+      "Georgia"
+    ]
+  },
+  {
+    "id": "josep-vilella",
+    "name": "Josep Vilella",
+    "avatar": null,
+    "descents": 18,
+    "days": 15,
+    "first": "2023-04-02",
+    "last": "2026-09-15",
+    "rivers": 8,
+    "km": 219,
+    "countries": [
+      "España",
+      "Francia"
+    ]
+  },
+  {
+    "id": "juan-mut",
+    "name": "Juan Mut",
+    "avatar": null,
+    "descents": 16,
+    "days": 14,
+    "first": "2021-05-15",
+    "last": "2026-12-13",
+    "rivers": 7,
+    "km": 231,
+    "countries": [
+      "España",
+      "Francia"
+    ]
+  },
+  {
+    "id": "alex-carmona",
+    "name": "Alex Carmona",
+    "avatar": null,
+    "descents": 15,
+    "days": 13,
+    "first": "2024-05-01",
+    "last": "2026-09-27",
+    "rivers": 9,
+    "km": 207,
+    "countries": [
+      "España",
+      "Francia"
+    ]
+  },
+  {
+    "id": "ester",
+    "name": "Ester",
+    "avatar": null,
+    "descents": 15,
+    "days": 12,
+    "first": "2026-07-04",
+    "last": "2026-11-20",
+    "rivers": 7,
+    "km": 300,
+    "countries": [
+      "España",
+      "India"
+    ]
+  },
+  {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "descents": 15,
+    "days": 11,
+    "first": "2026-08-28",
+    "last": "2026-12-10",
+    "rivers": 6,
+    "km": 265,
+    "countries": [
+      "España",
+      "India"
+    ]
+  },
+  {
+    "id": "migui",
+    "name": "Migui",
+    "avatar": null,
+    "descents": 14,
+    "days": 11,
+    "first": "2025-04-05",
+    "last": "2026-11-20",
+    "rivers": 7,
+    "km": 235,
+    "countries": [
+      "España",
+      "India"
+    ]
+  },
+  {
+    "id": "miquel",
+    "name": "Miquel",
+    "avatar": null,
+    "descents": 14,
+    "days": 10,
+    "first": "2024-03-05",
+    "last": "2024-04-07",
+    "rivers": 8,
+    "km": 240,
+    "countries": [
+      "España",
+      "Marruecos"
+    ]
+  },
+  {
+    "id": "nuria",
+    "name": "Nuria",
+    "avatar": null,
+    "descents": 12,
+    "days": 8,
+    "first": "2023-06-24",
+    "last": "2025-07-12",
+    "rivers": 3,
+    "km": 102,
+    "countries": [
+      "Eslovenia",
+      "Finlandia"
+    ]
+  },
+  {
+    "id": "virginie-simarro",
+    "name": "Virginie Simarro",
+    "avatar": null,
+    "descents": 12,
+    "days": 11,
+    "first": "2024-09-14",
+    "last": "2026-08-30",
+    "rivers": 3,
+    "km": 127,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "andoni",
+    "name": "Andoni",
+    "avatar": null,
+    "descents": 11,
+    "days": 8,
+    "first": "2026-11-09",
+    "last": "2026-11-20",
+    "rivers": 6,
+    "km": 208,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "el-holandes-errante",
+    "name": "El holandes errante",
+    "avatar": null,
+    "descents": 11,
+    "days": 7,
+    "first": "2023-06-24",
+    "last": "2025-06-29",
+    "rivers": 2,
+    "km": 87,
+    "countries": [
+      "Eslovenia"
+    ]
+  },
+  {
+    "id": "javi-infantes",
+    "name": "Javi infantes",
+    "avatar": null,
+    "descents": 11,
+    "days": 8,
+    "first": "2026-11-09",
+    "last": "2026-11-20",
+    "rivers": 6,
+    "km": 208,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "amit",
+    "name": "Amit",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 182,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "cristina-truchi",
+    "name": "Cristina Truchi",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 182,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "daniel-velilla",
+    "name": "Daniel Velilla",
+    "avatar": null,
+    "descents": 9,
+    "days": 5,
+    "first": "2026-07-04",
+    "last": "2026-09-27",
+    "rivers": 3,
+    "km": 100,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jolly",
+    "name": "Jolly",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 182,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "descents": 9,
+    "days": 5,
+    "first": "2025-04-05",
+    "last": "2026-08-30",
+    "rivers": 4,
+    "km": 59,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "matau",
+    "name": "Matau",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 182,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "thomas",
+    "name": "Thomas",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 182,
+    "countries": [
+      "India"
+    ]
+  },
+  {
+    "id": "jose-mijares",
+    "name": "Jose Mijares",
+    "avatar": null,
+    "descents": 7,
+    "days": 6,
+    "first": "2025-10-08",
+    "last": "2025-10-13",
+    "rivers": 1,
+    "km": 200,
+    "countries": [
+      "Albania"
+    ]
+  },
+  {
+    "id": "raul-colom",
+    "name": "Raül Colom",
+    "avatar": null,
+    "descents": 7,
+    "days": 5,
+    "first": "2026-07-04",
+    "last": "2026-09-27",
+    "rivers": 2,
+    "km": 109,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "daniele",
+    "name": "Daniele",
+    "avatar": null,
+    "descents": 6,
+    "days": 1,
+    "first": "2025-11-07",
+    "last": "2025-11-07",
+    "rivers": 1,
+    "km": 23,
+    "countries": [
+      "Italia"
+    ]
+  },
+  {
+    "id": "grigori",
+    "name": "Grigori",
+    "avatar": null,
+    "descents": 6,
+    "days": 5,
+    "first": "2025-07-31",
+    "last": "2025-08-06",
+    "rivers": 3,
+    "km": 96,
+    "countries": [
+      "Croacia",
+      "Bosnia y Herzegovina",
+      "Montenegro"
+    ]
+  },
+  {
+    "id": "luis-pachamana",
+    "name": "Luis Pachamana",
+    "avatar": null,
+    "descents": 6,
+    "days": 4,
+    "first": "2023-06-06",
+    "last": "2023-06-09",
+    "rivers": 2,
+    "km": 57,
+    "countries": [
+      "Eslovenia"
+    ]
+  },
+  {
+    "id": "renzo",
+    "name": "Renzo",
+    "avatar": null,
+    "descents": 6,
+    "days": 5,
+    "first": "2024-05-12",
+    "last": "2026-09-27",
+    "rivers": 2,
+    "km": 57,
+    "countries": [
+      "Francia",
+      "España"
+    ]
+  },
+  {
+    "id": "valentina-de-rockonda",
+    "name": "Valentina de Rockonda",
+    "avatar": null,
+    "descents": 6,
+    "days": 1,
+    "first": "2025-11-07",
+    "last": "2025-11-07",
+    "rivers": 1,
+    "km": 23,
+    "countries": [
+      "Italia"
+    ]
+  },
+  {
+    "id": "daniel-morales",
+    "name": "Daniel Morales",
+    "avatar": null,
+    "descents": 5,
+    "days": 4,
+    "first": "2024-09-14",
+    "last": "2026-09-27",
+    "rivers": 1,
+    "km": 37,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "kim-saemen",
+    "name": "Kim Saemen",
+    "avatar": null,
+    "descents": 4,
+    "days": 3,
+    "first": "2024-10-04",
+    "last": "2026-05-14",
+    "rivers": 3,
+    "km": 46,
+    "countries": [
+      "España",
+      "Francia"
+    ]
+  },
+  {
+    "id": "cathy-o-dowd",
+    "name": "Cathy O'Dowd",
+    "avatar": null,
+    "descents": 3,
+    "days": 3,
+    "first": "2026-07-04",
+    "last": "2026-07-07",
+    "rivers": 2,
+    "km": 61,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "diego-carmona",
+    "name": "Diego Carmona",
+    "avatar": null,
+    "descents": 3,
+    "days": 2,
+    "first": "2026-09-26",
+    "last": "2026-09-27",
+    "rivers": 1,
+    "km": 37,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "elena",
+    "name": "Elena",
+    "avatar": null,
+    "descents": 3,
+    "days": 3,
+    "first": "2022-05-29",
+    "last": "2023-10-21",
+    "rivers": 2,
+    "km": 2,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jaume-gil",
+    "name": "Jaume Gil",
+    "avatar": null,
+    "descents": 3,
+    "days": 2,
+    "first": "2026-09-26",
+    "last": "2026-09-27",
+    "rivers": 1,
+    "km": 37,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jean-couderc",
+    "name": "Jean Couderc",
+    "avatar": null,
+    "descents": 3,
+    "days": 2,
+    "first": "2026-09-26",
+    "last": "2026-09-27",
+    "rivers": 1,
+    "km": 37,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "cesar-uso",
+    "name": "Cesar Uso",
+    "avatar": null,
+    "descents": 2,
+    "days": 1,
+    "first": "2026-09-26",
+    "last": "2026-09-26",
+    "rivers": 1,
+    "km": 22,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "manuel-barrachina",
+    "name": "Manuel Barrachina",
+    "avatar": null,
+    "descents": 2,
+    "days": 1,
+    "first": "2026-09-26",
+    "last": "2026-09-26",
+    "rivers": 1,
+    "km": 22,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "pau-bordes",
+    "name": "Pau Bordes",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2026-07-06",
+    "last": "2026-07-07",
+    "rivers": 2,
+    "km": 38,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "antonio-jose-osuna",
+    "name": "Antonio José Osuna",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "joaquim-giralt",
+    "name": "Joaquim Giralt",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  }
+]

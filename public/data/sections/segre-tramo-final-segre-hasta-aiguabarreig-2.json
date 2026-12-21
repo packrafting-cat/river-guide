@@ -164,8 +164,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "juan-mut"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "portage",

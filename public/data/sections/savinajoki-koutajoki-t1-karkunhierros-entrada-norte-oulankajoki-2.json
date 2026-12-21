@@ -161,8 +161,10 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179150838.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179150838.kml"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "nicolas",
+    "borja-ramos"
+  ],
   "points": [
     {
       "type": "hazard",

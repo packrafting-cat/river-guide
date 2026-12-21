@@ -151,8 +151,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/239308373.kml",
     "riverApp": "https://www.riverapp.net/en/river/5ab109445782af191847d4e8"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "daniele",
+    "valentina-de-rockonda"
+  ],
   "points": [
     {
       "type": "bridge",

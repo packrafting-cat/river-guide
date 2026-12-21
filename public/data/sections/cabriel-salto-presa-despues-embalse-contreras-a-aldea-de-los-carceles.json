@@ -314,8 +314,10 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180436769.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180436769.kml"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "borja-ramos",
+    "edu-porras"
+  ],
   "countries": null,
   "track": {
     "km": 25.72,

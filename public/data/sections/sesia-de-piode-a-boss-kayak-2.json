@@ -144,8 +144,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d46341a",
     "trailCode": "https://thetrailcode.com/rios/sesia/debajo-del-salto-de-piode-a-scopello"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

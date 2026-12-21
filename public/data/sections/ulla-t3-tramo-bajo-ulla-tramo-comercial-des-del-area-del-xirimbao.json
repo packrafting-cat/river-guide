@@ -131,8 +131,14 @@
     "riverApp": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4",
     "trailCode": "https://thetrailcode.com/rios/ulla/pontevea-al-monasterio-de-herbon"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "oscar-perez",
+    "miguel-angel-hernandez",
+    "ivan-casanovas",
+    "angel-benedito",
+    "fredy"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

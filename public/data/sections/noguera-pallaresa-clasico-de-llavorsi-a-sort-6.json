@@ -180,8 +180,14 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "vanessa-boldu",
+    "dirk-howing",
+    "luis-mora",
+    "lluis-carbo",
+    "angel-benedito",
+    "raul-colom"
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -150,8 +150,11 @@
     "riverApp": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62",
     "trailCode": "https://thetrailcode.com/rios/dora-baltea/leverogne-a-villeneuve"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": null,
   "page": "/rios/dora-baltea/t7-leverogne-chavonne-clase-iii-iv-iv/",

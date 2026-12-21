@@ -179,8 +179,9 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/350eb4ee-4242-11e8-aa0e-b362e8e343dd",
     "riverApp": "https://www.riverapp.net/en/river/6b0de1f0a1e241bce1d7fe0c"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "oscar-perez"
+  ],
   "points": [
     {
       "type": "bridge",

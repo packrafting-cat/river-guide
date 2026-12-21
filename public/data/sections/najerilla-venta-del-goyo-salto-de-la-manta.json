@@ -122,8 +122,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d463412",
     "trailCode": "https://thetrailcode.com/rios/najerilla/venta-de-goyo-al-hospital-del-duque"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "curro",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "putin",

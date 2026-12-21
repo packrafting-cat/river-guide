@@ -227,8 +227,9 @@
     "kml": "https://drive.google.com/uc?export=download&id=15tnREns5QMmVF0oyuE-5s5AjzAPzKump",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9bee4b03f58295e6ec0"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "bridge",

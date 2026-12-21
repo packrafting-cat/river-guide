@@ -220,8 +220,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/204455393.kml",
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas"
+  ],
   "points": [
     {
       "type": "bridge",

@@ -177,8 +177,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180460272.kml",
     "trailCode": "https://thetrailcode.com/rios/cabriel/los-carceles-al-area-recreativa-del-tete"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "borja-ramos",
+    "edu-porras"
+  ],
   "points": [
     {
       "type": "bridge",

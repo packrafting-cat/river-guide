@@ -111,8 +111,13 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/fb5d2cfa-7ae5-11f0-b7fa-5703a8edb46f",
     "trailCode": "https://thetrailcode.com/rios/porma/la-presa-de-vegamian-a-cerecedo"
   },
-  "companions": [],
-  "companionsOthers": 5,
+  "companions": [
+    "angel-benedito",
+    "borja-ramos",
+    "miguel-angel-hernandez",
+    "lluis-carbo",
+    "vanessa-boldu"
+  ],
   "points": [
     {
       "type": "bridge",

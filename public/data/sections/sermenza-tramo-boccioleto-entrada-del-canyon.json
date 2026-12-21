@@ -184,8 +184,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5e46bcd61c14b21eecabb8db",
     "trailCode": "https://thetrailcode.com/rios/sermenza/boccioleto-a-balmuccia"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": {
     "km": 2.2,

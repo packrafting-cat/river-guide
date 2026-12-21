@@ -198,8 +198,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/229990248.kml",
     "riverApp": "https://www.riverapp.net/en/river/59e4d15d5782af5bfb6edcda"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "borja-ramos",
+    "grigori"
+  ],
   "points": [
     {
       "type": "camp",

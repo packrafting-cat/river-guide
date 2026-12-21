@@ -108,8 +108,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1W2DbKj-kNDrw3zQyG4QzkyUsRT6ywd8-",
     "trailCode": "https://thetrailcode.com/rios/rambla-de-la-viuda/la-barona-a-mas-de-flors"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "angel-benedito",
+    "carlos-izquierdo"
+  ],
   "countries": null,
   "track": {
     "km": 14.28,

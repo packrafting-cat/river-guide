@@ -150,8 +150,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1EE0dvT2nWY28DmsMp-8a_LpegZwBidq0",
     "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77f1"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "luis-mora",
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "bridge",

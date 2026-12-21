@@ -125,8 +125,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178709145.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "vanessa-boldu"
+  ],
   "countries": [
     "España",
     "Catalunya"

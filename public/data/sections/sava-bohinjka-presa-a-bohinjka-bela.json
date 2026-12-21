@@ -110,8 +110,9 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce6",
     "trailCode": "https://thetrailcode.com/rios/sava-bohinjka/soteska-a-bohinjska-bela"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "borja-ramos"
+  ],
   "countries": null,
   "track": {
     "km": 4.43,

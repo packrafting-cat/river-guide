@@ -183,8 +183,9 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a7193862-27e2-11e9-90ed-c38503ddbe09",
     "riverApp": "https://www.riverapp.net/en/river/5c5743355782af55f776509e"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "rapid",

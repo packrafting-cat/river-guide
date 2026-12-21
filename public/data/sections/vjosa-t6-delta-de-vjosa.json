@@ -76,8 +76,11 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237207286.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237207286.kml"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "edu-munoz",
+    "oscar-perez",
+    "jose-mijares"
+  ],
   "countries": null,
   "track": {
     "km": 17.76,

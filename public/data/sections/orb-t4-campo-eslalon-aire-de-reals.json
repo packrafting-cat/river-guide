@@ -151,8 +151,9 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/89f704d6-929f-11ed-832a-97603b889934",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9c9e4b03f58295e6f4c"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "vanessa-boldu"
+  ],
   "points": [
     {
       "type": "rapid",

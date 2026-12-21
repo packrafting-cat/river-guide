@@ -151,8 +151,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.kml",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "edu-porras",
+    "josep-vilella",
+    "sam"
+  ],
   "points": [
     {
       "type": "rapid",

@@ -143,8 +143,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9",
     "trailCode": "https://thetrailcode.com/rios/esera/la-playa-de-campo-al-primer-puente-de-santaliestra"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "javi",
+    "luis-mora",
+    "jules-galende"
+  ],
   "points": [
     {
       "type": "bridge",

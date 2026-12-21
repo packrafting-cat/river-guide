@@ -1,6 +1,6 @@
 {
  "pages": 1753,
- "missing": 1795,
+ "missing": 1849,
  "list": [
   {
    "t": "Material",
@@ -543,7 +543,7 @@
   },
   {
    "t": "Con",
-   "pages": 291,
+   "pages": 292,
    "langs": [
     "en",
     "ca",
@@ -971,6 +971,17 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
+   "t": "Luis Mora",
+   "pages": 96,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "Embarque alt.",
    "pages": 94,
    "langs": [
@@ -1070,6 +1081,17 @@
    "example": "/rios/ahansal/tiloguite-gorgas/"
   },
   {
+   "t": "Jules Galende",
+   "pages": 63,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "Mapa de la cuenca",
    "pages": 62,
    "langs": [
@@ -1092,26 +1114,15 @@
    "example": "/cuencas/acheronte/"
   },
   {
-   "t": "2 compañeros",
-   "pages": 62,
+   "t": "Vanessa Boldú",
+   "pages": 59,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/"
-  },
-  {
-   "t": "1 compañero",
-   "pages": 60,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/abiskojakka/abisko-canyon/"
+   "example": "/expediciones/"
   },
   {
    "t": "Presa / azud",
@@ -1246,7 +1257,18 @@
    "example": "/rios/arachthos/arachtos-gorge/"
   },
   {
-   "t": "3 compañeros",
+   "t": "Óscar Pérez",
+   "pages": 44,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Ángel Benedito",
    "pages": 43,
    "langs": [
     "en",
@@ -1254,7 +1276,73 @@
     "fr",
     "it"
    ],
-   "example": "/rios/ara/torla-broto/"
+   "example": "/expediciones/"
+  },
+  {
+   "t": "y 1 compañero más",
+   "pages": 41,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Cesar Pasadas",
+   "pages": 40,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Laia Vidal",
+   "pages": 39,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Marta Bretó",
+   "pages": 38,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Edu Muñoz",
+   "pages": 38,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Iván Casanovas",
+   "pages": 38,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "BH White Water",
@@ -1266,6 +1354,17 @@
     "it"
    ],
    "example": "/rios/biostica/biostica/"
+  },
+  {
+   "t": "Miguel Ángel Hernandez",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
@@ -1301,6 +1400,17 @@
    "example": "/rios/colorado/integral-grand-canyon/"
   },
   {
+   "t": "Carlos Izquierdo",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "📚 RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
    "pages": 34,
    "langs": [
@@ -1323,6 +1433,39 @@
    "example": "/rios/colorado/integral-grand-canyon/"
   },
   {
+   "t": "Fredy",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Javi",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Borja Ramos",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "Camping",
    "pages": 32,
    "langs": [
@@ -1332,6 +1475,17 @@
     "it"
    ],
    "example": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/"
+  },
+  {
+   "t": "y 2 compañeros más",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
    "t": "Rápidos y puntos (2)",
@@ -1345,7 +1499,7 @@
    "example": "/rios/ahansal/tiloguite-gorgas/"
   },
   {
-   "t": "15 compañeros",
+   "t": "y 7 compañeros más",
    "pages": 31,
    "langs": [
     "en",
@@ -1365,6 +1519,17 @@
     "it"
    ],
    "example": "/paises/espana/andalucia/"
+  },
+  {
+   "t": "Dirk Howing",
+   "pages": 28,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Kayak en Galicia",
@@ -1398,6 +1563,17 @@
     "it"
    ],
    "example": "/rios/ayasse/pontboset-frontiere/"
+  },
+  {
+   "t": "Edu Porras",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Agua potable",
@@ -1477,17 +1653,6 @@
    "example": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/"
   },
   {
-   "t": "4 compañeros",
-   "pages": 25,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/burbia/paradaseca-villafranca-del-bierzo/"
-  },
-  {
    "t": "Rutas de packraft y kayak en Eslovenia",
    "pages": 25,
    "langs": [
@@ -1510,7 +1675,7 @@
    "example": "/cuencas/ebro/"
   },
   {
-   "t": "5 compañeros",
+   "t": "Chris Cuozzo",
    "pages": 23,
    "langs": [
     "en",
@@ -1518,7 +1683,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/ara/t2-broto-a-fiscal/"
+   "example": "/expediciones/"
   },
   {
    "t": "Datos en tiempo real de la demarcación Júcar (ES080): Confederación Hidrográfica del Júcar",
@@ -1541,6 +1706,28 @@
     "it"
    ],
    "example": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/"
+  },
+  {
+   "t": "Curro",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Sam",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Rutas de packraft y kayak en Alpes Franceses",
@@ -1664,6 +1851,17 @@
    "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
   },
   {
+   "t": "Lluís Carbó",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "Rutas de packraft y kayak en Alpes Italianos",
    "pages": 19,
    "langs": [
@@ -1717,17 +1915,6 @@
     "it"
    ],
    "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
-   "t": "6 compañeros",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette-2/"
   },
   {
    "t": "Ebro › Segre",
@@ -1807,6 +1994,28 @@
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
   },
   {
+   "t": "Nicolas",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Alex Carmona",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "Soča from Source to Sea – Paddling Guidebook",
    "pages": 16,
    "langs": [
@@ -1838,6 +2047,17 @@
     "it"
    ],
    "example": "/rios/alaknanda/t2-middle-alaknanda/"
+  },
+  {
+   "t": "Josep Vilella",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t2-broto-a-fiscal/"
   },
   {
    "t": "Ver más fotos (10)",
@@ -1917,7 +2137,7 @@
    "example": "/rios/acheront/aqueronte-springs/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
+   "t": "Juan Mut",
    "pages": 15,
    "langs": [
     "en",
@@ -1925,7 +2145,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
+   "example": "/rios/herault/t4-canon-del-diable/"
   },
   {
    "t": "📚 Soča from Source to Sea – Paddling Guidebook",
@@ -1939,6 +2159,28 @@
    "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
   },
   {
+   "t": "Ester",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Miquel",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
    "t": "📚 GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
    "pages": 14,
    "langs": [
@@ -1948,17 +2190,6 @@
     "it"
    ],
    "example": "/rios/acheront/aqueronte-springs/"
-  },
-  {
-   "t": "7 compañeros",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Rutas de packraft y kayak en India",
@@ -2025,6 +2256,39 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
+   "t": "Migui",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Raquel Linares",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Nuria",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Rutas de packraft y kayak en Epirus",
@@ -2190,6 +2454,17 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "El holandes errante",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Scottish White Water: The SCA Guidebook",
@@ -2421,6 +2696,28 @@
     "it"
    ],
    "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
+   "t": "Andoni",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Javi infantes",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Al sur del Pirineo",
@@ -2753,6 +3050,17 @@
    "example": "/rios/esla/classic-comercial-eslalom/"
   },
   {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/escalada-y-excursiones-por-el-mijares-montanejos/"
+  },
+  {
    "t": "Danubio › Sava › Drina › Piva",
    "pages": 8,
    "langs": [
@@ -2828,6 +3136,61 @@
     "it"
    ],
    "example": "/cuencas/soca-isonzo/"
+  },
+  {
+   "t": "Cristina Truchi",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Thomas",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Jolly",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Matau",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
+  },
+  {
+   "t": "Amit",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/expediciones/"
   },
   {
    "t": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
@@ -2938,369 +3301,6 @@
     "it"
    ],
    "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Tarragona",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera/"
-  },
-  {
-   "t": "Ver más fotos (31)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/xerta-tortosa/"
-  },
-  {
-   "t": "· A059 Gállego Santa Eulalia. Valores en tiempo real sin validar.",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/campo-eslalom-murillo/"
-  },
-  {
-   "t": "Parking rafting",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
-  },
-  {
-   "t": "III+",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii-2/"
-  },
-  {
-   "t": "Ver más fotos (21)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
-  },
-  {
-   "t": "Primer puente",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gyronde/t1-vallouise-les-vigneaux/"
-  },
-  {
-   "t": "Campo Eslalom",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/"
-  },
-  {
-   "t": "Youtube packraft Explorers",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/"
-  },
-  {
-   "t": "Ascenso al Triglav",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Apenins Toscano-Emilians",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
-  },
-  {
-   "t": "Ver más fotos (27)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mar/bahia-del-fangar/"
-  },
-  {
-   "t": "Ver más fotos (34)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/"
-  },
-  {
-   "t": "Iteribai Youtube meeting video",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-pallaresa/baro-collegats/"
-  },
-  {
-   "t": "Pont de Santa Caterina",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
-  },
-  {
-   "t": "Pont de les Vernedes",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
-  },
-  {
-   "t": "· Kršovec. Valores en tiempo real sin validar.",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Occitanie",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/tarn/p1-les-sources-du-tarn/"
-  },
-  {
-   "t": "Ulla › Deza",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/galicia-costa/"
-  },
-  {
-   "t": "Koutajoki › Oulankajoki",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/koutajoki-kovda/"
-  },
-  {
-   "t": "Oum Er-Rbia › El Abid › Ahansal",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/oum-er-rbia/"
-  },
-  {
-   "t": "Ródano › Drôme",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "e · Haut Allier (pp. 41–46)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Más en Bosnia y Herzegovina",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/paises/bosnia-y-herzegovina/bihac/"
-  },
-  {
-   "t": "12 tramos aquí",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/paises/eslovenia/triglav/"
-  },
-  {
-   "t": "📚 Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en México",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en Chiapas",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rapido",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
-   "t": "Afluente",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
-   "t": "16 compañeros",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
-  },
-  {
-   "t": "Ver más fotos (17)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
-  },
-  {
-   "t": "Ver más fotos (55)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   }
  ]
 }

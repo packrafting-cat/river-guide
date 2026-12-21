@@ -106,7 +106,22 @@
     "days": 10,
     "descents": 10,
     "km": 179,
-    "companions": [],
+    "companions": [
+      "chris-cuozzo",
+      "fredy",
+      "andoni",
+      "javi-infantes",
+      "migui",
+      "ester",
+      "javi",
+      "raquel-linares",
+      "vanessa-boldu",
+      "cristina-truchi",
+      "thomas",
+      "jolly",
+      "matau",
+      "amit"
+    ],
     "blog": null,
     "description": "El Ganges en Rishikesh y los ríos del Himalaya: Alaknanda, Bhagirathi, Pindar y Mandakini.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczPd3Gt_0t1wQTYNruAv9vUWi2UlOIsxLqxxEWxLJcpI7DhK8VkwIEt-KF2-snX1wHxOdB7Fvsneb8dvjt9jEu8e9aRyQJH9BiOWXUpfqnsnasUmhjID",
@@ -236,7 +251,9 @@
     "days": 10,
     "descents": 11,
     "km": 105,
-    "companions": [],
+    "companions": [
+      "lluis-carbo"
+    ],
     "blog": null,
     "description": "Packraftariada y ríos del Cáucaso: Rioni, Tskhenitskhali, Tekhuri, Kintrishi y Supsa.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNwlanA2k4F4Bd1HOxh7PCXtPCKgSE1zTqzVxYJ9L2mYzMm2WOiEO6fG1RvrjIkwsLtCZq9AMcZr3BATjdt_bjev8FdA9XoUJBMayDPT3UegyJO1D28sa7_hgGljdnnsNjAmrSp4g9hFUbjhzGkv2PCgQ=w1600-h1600-no-gm",
@@ -476,7 +493,11 @@
     "days": 11,
     "descents": 17,
     "km": 196,
-    "companions": [],
+    "companions": [
+      "luis-mora",
+      "fredy",
+      "dirk-howing"
+    ],
     "blog": null,
     "description": "Écrins, el Una, el Durmitor (Tara, Piva, Komarnica), la Valsesia y el Guil.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczMKZHa1J6BBFUk0tUjAdq7xK_G1ZsN_c0UuHTWaYX8LN8KgEFBa4tWPEq4j_t2udknUPXifoTDri79JZNO2LlESCXsGYsnnDtzMIQMTo4vlI0EK_o2dVIwJeCzyVAxVOU2DfOed10d6GLn0ouo6DgNTZw=w1600-h1600-no-gm",
@@ -700,7 +721,16 @@
     "days": 15,
     "descents": 16,
     "km": 363,
-    "companions": [],
+    "companions": [
+      "marta-breto",
+      "cesar-pasadas",
+      "laia-vidal",
+      "luis-mora",
+      "jules-galende",
+      "vanessa-boldu",
+      "edu-munoz",
+      "oscar-perez"
+    ],
     "blog": null,
     "description": "Expedición de 20 días en packraft por el Colorado, de Lees Ferry a Diamond Creek.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczO6Deko5-WRDZdDXXnmEWFeg71wqWiQGdemD5DuI8SaWt6ZunIXPbuq3O_Dz1zCEELlwdYsa64krNPuyCnoqGYOMPxbsQ0-_71iU9yVZ5Mqg12jjaqE",
@@ -895,7 +925,11 @@
     "days": 10,
     "descents": 10,
     "km": 273,
-    "companions": [],
+    "companions": [
+      "edu-munoz",
+      "oscar-perez",
+      "jose-mijares"
+    ],
     "blog": null,
     "description": "Macedonia del Norte, el Epiro griego, el Vjosa integral en Albania, el Neretva y el Cetina.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w1600-h1600-no-gm",
@@ -1109,7 +1143,10 @@
     "days": 10,
     "descents": 12,
     "km": 196,
-    "companions": [],
+    "companions": [
+      "borja-ramos",
+      "grigori"
+    ],
     "blog": null,
     "description": "Tirol, Eslovenia, Croacia, Bosnia, Montenegro, Albania, Kosovo y Grecia.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczOLbtXeOjonxzxlYtqLOd5p4pNSvwRKZgr-PrJ5fJAobls_faprSQrVcbpZqt6lKK1GXrXaMLC0cpGL5tqJLjM0SwJstXG8CETlKX2o9ME9ub2IDFNQ",
@@ -1266,7 +1303,12 @@
     "days": 5,
     "descents": 5,
     "km": 88,
-    "companions": [],
+    "companions": [
+      "carlos-izquierdo",
+      "borja-ramos",
+      "nicolas",
+      "nuria"
+    ],
     "blog": null,
     "description": "Vuelta a los ríos del Parque Nacional de Oulanka.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
@@ -1309,7 +1351,16 @@
     "days": 8,
     "descents": 10,
     "km": 67,
-    "companions": [],
+    "companions": [
+      "angel-benedito",
+      "vanessa-boldu",
+      "carlos-izquierdo",
+      "nuria",
+      "el-holandes-errante",
+      "curro",
+      "miguel-angel-hernandez",
+      "laia-vidal"
+    ],
     "blog": null,
     "description": "Soča y Sava en Eslovenia, y ríos del Tirol austriaco y Baviera.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
@@ -1412,7 +1463,11 @@
     "days": 5,
     "descents": 5,
     "km": 45,
-    "companions": [],
+    "companions": [
+      "fredy",
+      "chris-cuozzo",
+      "kim-saemen"
+    ],
     "blog": null,
     "description": "Cévennes, Hautes-Alpes y Valsesia.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNw_isjcwBEkyXKcTiQ4Cq7XR12vvs4z6ppGx5m4MQ7UxopB_aFd22B_MuSL4SLdn2XjuTSs5Ot75MjXjj-e1V0xiiABgr5plo1dbfRHVFFJlUJZ3hm",
@@ -1529,7 +1584,10 @@
     "days": 6,
     "descents": 12,
     "km": 109,
-    "companions": [],
+    "companions": [
+      "luis-mora",
+      "ivan-casanovas"
+    ],
     "blog": null,
     "description": "Semana de ríos gallegos: Deza, Lor, Arnego y Ulla.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w1600-h1600-no-gm",
@@ -1722,7 +1780,14 @@
     "days": 12,
     "descents": 14,
     "km": 181,
-    "companions": [],
+    "companions": [
+      "carlos-izquierdo",
+      "curro",
+      "nicolas",
+      "miguel-angel-hernandez",
+      "fredy",
+      "chris-cuozzo"
+    ],
     "blog": null,
     "description": "De la Valsesia al Epiro griego, el Vjosa en Albania y el Tara en Montenegro.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
@@ -1891,7 +1956,15 @@
     "days": 5,
     "descents": 8,
     "km": 87,
-    "companions": [],
+    "companions": [
+      "luis-mora",
+      "jules-galende",
+      "edu-porras",
+      "alex-carmona",
+      "sam",
+      "javi",
+      "renzo"
+    ],
     "blog": null,
     "description": "Hautes-Alpes y Verdon: Drac, Durance, Séveraisse y Souloise.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
@@ -1967,7 +2040,15 @@
     "days": 6,
     "descents": 7,
     "km": 106,
-    "companions": [],
+    "companions": [
+      "carlos-izquierdo",
+      "nicolas",
+      "borja-ramos",
+      "luis-mora",
+      "jules-galende",
+      "miquel",
+      "ivan-casanovas"
+    ],
     "blog": null,
     "description": "Descenso de los cañones del Ahansal, el Melloul y el Oum Er Rbia en el Atlas.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNACECoQyVgCHWqXJa8sRVh0KG8TiatoYEkkOyuNcNs0pSPgGYD-GWC5ZHSJ2Wawiey_QUvrP0fexJXsPi8lc6bWA5GN3wdUTYGEefrag-kre2K1iJj",
@@ -2237,7 +2318,17 @@
     "days": 11,
     "descents": 16,
     "km": 132,
-    "companions": [],
+    "companions": [
+      "carlos-izquierdo",
+      "nuria",
+      "el-holandes-errante",
+      "curro",
+      "miguel-angel-hernandez",
+      "luis-mora",
+      "jules-galende",
+      "javi",
+      "luis-pachamana"
+    ],
     "blog": null,
     "description": "Dos estancias en los Alpes Julianos, con el Soča y sus afluentes de aguas turquesa.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNEySX3YeLB3rGFb8nC8lGX_DWmPQd_uciA69OIhsX6ZcLdQwWxTSLu-Mc8XUo-fw79GJLFGCeSF_-udsPwkEVxUhUcbawH-EIUr2KL9P7sp3Ke6lwM",
@@ -2362,7 +2453,9 @@
     "days": 12,
     "descents": 13,
     "km": 147,
-    "companions": [],
+    "companions": [
+      "cesar-pasadas"
+    ],
     "blog": null,
     "description": "Gran viaje de otoño: del Trent en Inglaterra al Doubs y el Aar en Suiza, y bajada por los Alpes franceses hasta el Ardèche y el Tarn.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",

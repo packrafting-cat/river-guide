@@ -166,8 +166,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633d0",
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "dirk-howing",
+    "edu-porras",
+    "josep-vilella"
+  ],
   "points": [
     {
       "type": "bridge",

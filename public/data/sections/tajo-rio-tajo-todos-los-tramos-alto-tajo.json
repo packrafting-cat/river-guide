@@ -22,7 +22,9 @@
     "do": "Montañas Vacias"
   },
   "author": {
-    "name": null
+    "name": "Ángel Benedito",
+    "id": "angel-benedito",
+    "avatar": null
   },
   "grade": "I-III",
   "gmin": 1,
@@ -82,8 +84,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4",
     "trailCode": "https://thetrailcode.com/rios/tajo/expedicion-al-alto-tajo"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "angel-benedito"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tajo/rio-tajo-todos-los-tramos-alto-tajo/",

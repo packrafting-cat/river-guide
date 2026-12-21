@@ -148,8 +148,11 @@
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9",
     "riverApp": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
+  "companionsOthers": 2,
   "countries": null,
   "track": null,
   "page": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/",

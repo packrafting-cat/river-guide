@@ -27,7 +27,9 @@
     "do": "Escalada y excursiones por el Mijares. Montanejos"
   },
   "author": {
-    "name": null
+    "name": "Carlos Izquierdo",
+    "id": "carlos-izquierdo",
+    "avatar": null
   },
   "spotify": {
     "id": "2KnT3cEqvv4r9RyQixb8dI",
@@ -72,8 +74,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.kml",
     "trailCode": "https://thetrailcode.com/rios/mijares/olba-a-la-pasarela-de-los-lucas"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "curro",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "bridge",

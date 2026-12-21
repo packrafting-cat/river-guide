@@ -25,7 +25,9 @@
     "do": "Montañas Vacias"
   },
   "author": {
-    "name": null
+    "name": "Ángel Benedito",
+    "id": "angel-benedito",
+    "avatar": null
   },
   "spotify": {
     "id": "11DjZQEZ69EXLo77HVj6yW",
@@ -91,8 +93,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14209876.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14209876.kml"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "camp",

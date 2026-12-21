@@ -188,8 +188,13 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
     "trailCode": "https://thetrailcode.com/rios/soca/velika-korita-a-la-confluencia-con-el-koritnica-en-vodenca"
   },
-  "companions": [],
-  "companionsOthers": 5,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "javi",
+    "luis-pachamana"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

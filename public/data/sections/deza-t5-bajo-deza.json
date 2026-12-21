@@ -163,8 +163,11 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
     "trailCode": "https://thetrailcode.com/rios/deza/la-central-de-merza-al-puente-de-la-cp-2017"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

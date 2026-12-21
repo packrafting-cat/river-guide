@@ -317,8 +317,17 @@
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963",
     "trailCode": "https://thetrailcode.com/rios/colorado/soap-creek-camp-a-shinumo-wash-camp"
   },
-  "companions": [],
-  "companionsOthers": 15,
+  "companions": [
+    "marta-breto",
+    "cesar-pasadas",
+    "laia-vidal",
+    "luis-mora",
+    "jules-galende",
+    "vanessa-boldu",
+    "edu-munoz",
+    "oscar-perez"
+  ],
+  "companionsOthers": 7,
   "points": [
     {
       "type": "camp",

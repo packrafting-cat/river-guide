@@ -193,8 +193,11 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/7c7df570-c850-11ee-b832-a3b790f6728e",
     "riverApp": "https://www.riverapp.net/en/river/6b1e91b2a7bc9baa828d0dcc"
   },
-  "companions": [],
-  "companionsOthers": 3,
+  "companions": [
+    "luis-mora",
+    "ivan-casanovas"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

@@ -76,8 +76,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/124768430.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/124768430.kml"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "cesar-pasadas"
+  ],
   "countries": null,
   "track": {
     "km": 151.27,

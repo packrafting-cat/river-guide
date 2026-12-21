@@ -136,8 +136,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550",
     "trailCode": "https://thetrailcode.com/rios/herault/aguas-abajo-de-belbezet-al-pont-du-diable"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "angel-benedito",
+    "juan-mut"
+  ],
   "points": [
     {
       "type": "weir",

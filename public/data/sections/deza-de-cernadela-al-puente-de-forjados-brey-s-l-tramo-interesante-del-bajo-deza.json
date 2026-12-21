@@ -120,8 +120,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1ebc77a7bc9baa828d0e08",
     "trailCode": "https://thetrailcode.com/rios/deza/cernadela-al-puente-de-la-cp-2017"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "miquel",
+    "ivan-casanovas"
+  ],
   "countries": null,
   "track": {
     "km": 5.47,

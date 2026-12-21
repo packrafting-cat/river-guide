@@ -133,8 +133,14 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178695398.kml",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264"
   },
-  "companions": [],
-  "companionsOthers": 6,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "edu-porras",
+    "alex-carmona",
+    "sam",
+    "javi"
+  ],
   "countries": null,
   "track": {
     "km": 1.17,

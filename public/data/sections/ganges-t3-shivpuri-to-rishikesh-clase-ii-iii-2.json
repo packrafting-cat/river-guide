@@ -115,8 +115,23 @@
     "kml": "https://drive.google.com/uc?export=download&id=1XJGLOV7yMjhlFWKgvUp2VrzwxyiyfSAm",
     "wwGuide": "https://whitewater.guide/regions/33807004-4242-11e8-aa0e-4776fb24e4a1/sections/368e8012-eb07-11eb-97c0-5b821c75070c"
   },
-  "companions": [],
-  "companionsOthers": 16,
+  "companions": [
+    "chris-cuozzo",
+    "fredy",
+    "javi",
+    "raquel-linares",
+    "vanessa-boldu",
+    "ester",
+    "cristina-truchi",
+    "javi-infantes",
+    "migui",
+    "andoni",
+    "thomas",
+    "jolly",
+    "matau",
+    "amit"
+  ],
+  "companionsOthers": 2,
   "points": [
     {
       "type": "rapid",

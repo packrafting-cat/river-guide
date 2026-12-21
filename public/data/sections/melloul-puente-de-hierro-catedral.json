@@ -115,8 +115,15 @@
     "wwGuide": "https://whitewater.guide/regions/758cd7f0-9753-11e9-bdfa-7371b1be86d7/sections/8dfc7130-c0f4-11ea-ae49-ef520ee90cbb",
     "trailCode": "https://thetrailcode.com/rios/melloul/hasta-su-desembocadura"
   },
-  "companions": [],
-  "companionsOthers": 7,
+  "companions": [
+    "carlos-izquierdo",
+    "nicolas",
+    "borja-ramos",
+    "luis-mora",
+    "jules-galende",
+    "miquel",
+    "ivan-casanovas"
+  ],
   "countries": null,
   "track": {
     "km": 6.17,

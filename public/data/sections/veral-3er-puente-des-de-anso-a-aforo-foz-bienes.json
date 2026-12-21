@@ -142,8 +142,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/201145704.kml",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633fd"
   },
-  "companions": [],
-  "companionsOthers": 2,
+  "companions": [
+    "miguel-angel-hernandez",
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "bridge",

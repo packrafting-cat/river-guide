@@ -84,8 +84,13 @@
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
     "trailCode": "https://thetrailcode.com/rios/soca/kobarid-al-puente-de-volce-en-tolmin"
   },
-  "companions": [],
-  "companionsOthers": 5,
+  "companions": [
+    "carlos-izquierdo",
+    "nuria",
+    "el-holandes-errante",
+    "curro",
+    "miguel-angel-hernandez"
+  ],
   "points": [
     {
       "type": "bridge",

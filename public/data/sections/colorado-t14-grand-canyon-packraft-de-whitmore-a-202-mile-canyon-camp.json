@@ -170,8 +170,17 @@
     "kml": "https://drive.google.com/uc?export=download&id=19J5bMV54o-hSbCNF6R4cK0M4O81qlLU0",
     "riverApp": "https://www.riverapp.net/en/river/5615905eabcbf51b8578e963"
   },
-  "companions": [],
-  "companionsOthers": 15,
+  "companions": [
+    "marta-breto",
+    "cesar-pasadas",
+    "laia-vidal",
+    "luis-mora",
+    "jules-galende",
+    "vanessa-boldu",
+    "edu-munoz",
+    "oscar-perez"
+  ],
+  "companionsOthers": 7,
   "points": [
     {
       "type": "camp",

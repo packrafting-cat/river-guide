@@ -134,8 +134,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b0de17ca1e241bce1d7fdde",
     "trailCode": "https://thetrailcode.com/rios/sil/las-piscinas-de-sobradelo-a-o-barco-de-valdeorras"
   },
-  "companions": [],
-  "companionsOthers": 4,
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "miquel",
+    "ivan-casanovas"
+  ],
   "points": [
     {
       "type": "weir",
