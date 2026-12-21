@@ -10,10 +10,13 @@
   "putIn": "Playa Puente",
   "takeOut": "Puente",
   "start": [
-    36.720164,
-    -3.544821
+    44.67183,
+    6.64506
   ],
-  "end": null,
+  "end": [
+    44.55115,
+    6.48635
+  ],
   "km": 24,
   "duration": null,
   "transport": "Dos coches",
