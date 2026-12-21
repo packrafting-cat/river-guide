@@ -312,7 +312,7 @@
   },
   {
    "t": "Trazado:",
-   "pages": 606,
+   "pages": 608,
    "langs": [
     "en",
     "ca",
@@ -345,7 +345,7 @@
   },
   {
    "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 494,
+   "pages": 496,
    "langs": [
     "en",
     "ca",
@@ -719,7 +719,7 @@
   },
   {
    "t": "cauce de",
-   "pages": 135,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -730,7 +730,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 135,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -741,7 +741,7 @@
   },
   {
    "t": "© colaboradores de OpenStreetMap.",
-   "pages": 135,
+   "pages": 137,
    "langs": [
     "en",
     "ca",
@@ -1353,17 +1353,6 @@
     "fr",
     "it"
    ],
-   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
-  },
-  {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
    "example": "/rios/biostica/biostica/"
   },
   {
@@ -1409,6 +1398,17 @@
     "it"
    ],
    "example": "/rios/allier/p19-dallet-joze/"
+  },
+  {
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cehotina/vikoc-foca/"
   },
   {
    "t": "Rapid",

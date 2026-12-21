@@ -31,13 +31,13 @@
   "ratingWW": 0,
   "ratingScenery": 0,
   "highlights": "Puente bajo cerca del final; reconocer y desembarcar antes de la central hidroeléctrica.",
-  "description": "Río de aguas claras y origen kárstico en el entorno de Šipovo. BH White Water describe un recorrido de unos 7 km entre los manantiales y la central. La guía indica temporada amplia; confirmar el nivel y la salida.",
+  "description": "Río de aguas claras y origen kárstico en el entorno de Šipovo. BH White Water describe un recorrido de unos 7 km entre los manantiales y la central. La guía indica temporada amplia; confirmar el nivel y la salida. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
   "year": null,
   "date": null,
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": null,
   "source": {
     "sheet": "Rutas",
@@ -56,7 +56,10 @@
     "bhWhiteWater": "https://white-water.ba/rivers/pliva"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.63,
+    "matched": true
+  },
   "page": "/rios/pliva/manantiales-central-hidroelectrica/",
   "engagement": null,
   "profile": null,

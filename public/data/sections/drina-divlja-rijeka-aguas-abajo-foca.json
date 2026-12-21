@@ -31,13 +31,13 @@
   "ratingWW": 0,
   "ratingScenery": 0,
   "highlights": "Variaciones rápidas de volumen por desembalses de la hidroeléctrica del Piva. Consultar condiciones y operación de presas.",
-  "description": "La Drina nace de la unión del Tara y la Piva. BH White Water describe un tramo de unos 44 km, grado II como referencia, con accesos intermedios. HS Goražde 58 cm durante su cartografía; no es nivel mínimo.",
+  "description": "La Drina nace de la unión del Tara y la Piva. BH White Water describe un tramo de unos 44 km, grado II como referencia, con accesos intermedios. HS Goražde 58 cm durante su cartografía; no es nivel mínimo. Tramo documentado por BH White Water: no recorrido ni comprobado in situ por Packrafting.cat.",
   "year": null,
   "date": null,
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": null,
   "source": {
     "sheet": "Rutas",
@@ -73,10 +73,7 @@
     "bhWhiteWater": "https://white-water.ba/rivers/drina"
   },
   "countries": null,
-  "track": {
-    "km": 44.32,
-    "matched": true
-  },
+  "track": null,
   "page": "/rios/drina/divlja-rijeka-aguas-abajo-foca/",
   "engagement": null,
   "profile": null,

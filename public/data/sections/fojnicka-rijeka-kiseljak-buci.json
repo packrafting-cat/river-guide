@@ -74,10 +74,7 @@
     "bhWhiteWater": "https://white-water.ba/rivers/fojnica"
   },
   "countries": null,
-  "track": {
-    "km": 9.88,
-    "matched": true
-  },
+  "track": null,
   "page": "/rios/fojnicka-rijeka/kiseljak-buci/",
   "engagement": null,
   "profile": null,

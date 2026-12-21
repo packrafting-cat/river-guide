@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 196,
+    "tramos": 199,
     "order": 11
   },
   {
@@ -266,7 +266,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Guía de la comunidad local: 16 ríos, dificultad, accesos, peligros, niveles observados y GPX/KML descargables.",
-    "tramos": 7,
+    "tramos": 12,
     "order": 75
   }
 ]

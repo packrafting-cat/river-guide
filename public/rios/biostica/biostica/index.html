@@ -110,8 +110,8 @@
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#e0671f"></i>Embarque</li>
               <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
               
-              <li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>
               <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
             <p class="note"><a href="/?t=biostica" data-to-map>Abrir en el mapa completo →</a></p>
@@ -141,11 +141,11 @@
             <div class="links">
               
               
-              
+              <button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               
             </div>
-            <p class="note"></p>
+            <p class="note">El GPX del cauce sale de OpenStreetMap y es orientativo. </p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
             <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
@@ -155,7 +155,7 @@
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn " href="https://white-water.ba/rivers/biostica" target="_blank" rel="noopener">BH White Water</a></div></section>
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Información enlazada:</b> <a href="/fuentes/#bh-white-water">BH White Water</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://www.voda.ba/vodostaji" target="_blank" rel="noopener">voda.ba</a> · HS Olovo (indirecto, Krivaja). Valores en tiempo real sin validar.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#bh-white-water">BH White Water</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://www.voda.ba/vodostaji" target="_blank" rel="noopener">voda.ba</a> · HS Olovo (indirecto, Krivaja). Valores en tiempo real sin validar.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -165,7 +165,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"biostica","start":[44.055124,18.646476],"end":[44.126022,18.575887],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":4,"grade":"II-IV","profileRef":null,"color":"#e0671f","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"HS Olovo (indirecto, Krivaja)","gaugeUrl":"https://www.voda.ba/vodostaji","stations":[{"src":"web","id":null,"api":false,"name":"voda.ba","url":"https://www.voda.ba/vodostaji","label":"HS Olovo (indirecto, Krivaja)"}],"station":null,"ranges":null},"links":null,"image":null,"imageFull":null,"imageAlt":"Bioštica · Žunovi – Olovo","imageCaption":null,"gallery":null,"albums":null,"highlights":"Tramo de III-IV sostenido en el cañón, posibles árboles y un pequeño azud junto a Zeleni Vir. Reconocer los obstáculos y prever porteos; sólo para nivel técnico adecuado.","blog":null,"draft":false,"blogState":null,"river":"Bioštica","section":"Žunovi – Olovo","title":"Bioštica · Žunovi – Olovo","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/biostica/biostica/","km":13,"split":null,"points":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"biostica","start":[44.055124,18.646476],"end":[44.126022,18.575887],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":4,"grade":"II-IV","profileRef":null,"color":"#e0671f","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"HS Olovo (indirecto, Krivaja)","gaugeUrl":"https://www.voda.ba/vodostaji","stations":[{"src":"web","id":null,"api":false,"name":"voda.ba","url":"https://www.voda.ba/vodostaji","label":"HS Olovo (indirecto, Krivaja)"}],"station":null,"ranges":null},"links":null,"image":null,"imageFull":null,"imageAlt":"Bioštica · Žunovi – Olovo","imageCaption":null,"gallery":null,"albums":null,"highlights":"Tramo de III-IV sostenido en el cañón, posibles árboles y un pequeño azud junto a Zeleni Vir. Reconocer los obstáculos y prever porteos; sólo para nivel técnico adecuado.","blog":null,"draft":false,"blogState":null,"river":"Bioštica","section":"Žunovi – Olovo","title":"Bioštica · Žunovi – Olovo","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/biostica/biostica/","km":13,"split":null,"points":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
