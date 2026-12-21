@@ -1,6 +1,6 @@
 {
  "pages": 1557,
- "missing": 1535,
+ "missing": 1534,
  "list": [
   {
    "t": "Material",
@@ -81,6 +81,17 @@
   },
   {
    "t": "Rápidos, peligros y waypoints",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Lat / Lon",
    "pages": 645,
    "langs": [
     "en",
@@ -213,6 +224,17 @@
   },
   {
    "t": "/fuentes/",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Abrir en Google Maps",
    "pages": 645,
    "langs": [
     "en",
@@ -377,7 +399,7 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "PK calculado sobre el track del tramo. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
+   "t": "PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
    "pages": 353,
    "langs": [
     "en",
@@ -520,7 +542,7 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "📍 Interés",
+   "t": "Interés",
    "pages": 290,
    "langs": [
     "en",
@@ -564,18 +586,7 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "🌉 Puente",
-   "pages": 253,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
-  },
-  {
-   "t": "🌊 Rápido",
+   "t": "Rápido",
    "pages": 230,
    "langs": [
     "en",
@@ -828,7 +839,7 @@
    "example": "/rios/acheront/aqueronte-springs/"
   },
   {
-   "t": "⛺ Acampada",
+   "t": "Acampada",
    "pages": 106,
    "langs": [
     "en",
@@ -861,7 +872,7 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "🟢 Embarque alt.",
+   "t": "Embarque alt.",
    "pages": 94,
    "langs": [
     "en",
@@ -905,7 +916,7 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "⚠️ Peligro",
+   "t": "Peligro",
    "pages": 64,
    "langs": [
     "en",
@@ -938,18 +949,7 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "Rápido",
-   "pages": 56,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
-  },
-  {
-   "t": "🧱 Presa / azud",
+   "t": "Presa / azud",
    "pages": 55,
    "langs": [
     "en",
@@ -960,7 +960,7 @@
    "example": "/rios/aude/t4-gorges-de-saint-georges/"
   },
   {
-   "t": "🚶 Porteo",
+   "t": "Porteo",
    "pages": 54,
    "langs": [
     "en",
@@ -1125,7 +1125,7 @@
    "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
   },
   {
-   "t": "🚰 Agua potable",
+   "t": "Agua potable",
    "pages": 27,
    "langs": [
     "en",
@@ -1642,7 +1642,7 @@
    "example": "/rios/burbia/"
   },
   {
-   "t": "🔴 Desembarque alt.",
+   "t": "Desembarque alt.",
    "pages": 11,
    "langs": [
     "en",
@@ -3182,7 +3182,7 @@
    "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
-   "t": "🚪 Escape",
+   "t": "Escape",
    "pages": 6,
    "langs": [
     "en",

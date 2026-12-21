@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=21">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=12">
+  <link rel="stylesheet" href="/css/tramo.css?v=13">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
@@ -89,8 +89,8 @@
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
-              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
-              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Club de Rem Tortosa</td><td class="mono">40.77486, 0.53411</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=40.774863,0.534106" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=40.774863,0.534106" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.774863,0.534106&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>6,3 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Parque de la Pedrera</td><td class="mono">40.73377, 0.57426</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=40.733773,0.574257" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=40.733773,0.574257" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.733773,0.574257&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+              <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
+              <tbody><tr class="pt-row wp-start" data-ll="40.774863,0.534106" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b><small class="pt-desc">Club de Rem Tortosa</small></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=40.774863,0.534106" target="_blank" rel="noopener" title="Abrir en Google Maps">40.77486, 0.53411</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=40.774863,0.534106" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.774863,0.534106&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr><tr class="pt-row wp-end" data-ll="40.733773,0.574257" tabindex="0" title="Ver en el mapa"><td class="wp-pk">6,31</td><td class="wp-name"><b>Fin</b><small class="pt-desc">Parque de la Pedrera</small></td><td class="wp-ico"><span class="wp-ic wp-out" title="Desembarque" aria-label="Desembarque">🏁</span><small>Desembarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=40.733773,0.574257" target="_blank" rel="noopener" title="Abrir en Google Maps">40.73377, 0.57426</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=40.733773,0.574257" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=40.733773,0.574257&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
             </table></div>
             
             <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Ebro%20%C2%B7%20Club%20de%20Rem%20a%20pont%20del%20tren%20sobre%20l'Ebre%20(%20Parc%20de%20la%20pedrera)">avísanos de cualquier cambio →</a></p>
@@ -202,7 +202,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=18"></script>
+  <script type="module" src="/js/tramo.js?v=19"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>
