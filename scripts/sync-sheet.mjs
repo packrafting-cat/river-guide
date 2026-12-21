@@ -42,7 +42,7 @@ import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { gpsSplit as gpsSplitOf, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
-import { pagePath } from './section-pages.mjs';
+import { pagePath, descentKey } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
@@ -639,6 +639,7 @@ async function main() {
     s.split = gpsSplit(s);
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
+  if (rows) await writeRepeatRedirects(sections);
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);
   if (rows) applyPackrafts(sections);
@@ -1277,10 +1278,13 @@ function sectionsFromRows(rows) {
 
   const used = new Map();
   const sections = [];
+  const planned = plannedRivers();
   for (const [i, r] of rows.slice(1).entries()) {
     const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
     if (isSeparator(get)) continue;
+    // Planificación guardada como histórico (p. ej. las etapas previstas del Colorado): ni ficha ni calendario.
+    if (planned.has(descentKey(get('Río'), '')) && clean(get('Map')) !== '1' && !(num(get('#')) > 0) && !(num(get('Km1')) > 0)) continue;
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
     const fixed = clean(get('id') || get('ID')).toLowerCase();
     // Un id fijo válido se respeta tal cual (algunos antiguos acaban en «-»); si no, se normaliza.
@@ -1305,7 +1309,100 @@ function sectionsFromRows(rows) {
     calendarRow(get, s, sourceRow);
     photoPickRow(get, s, sourceRow);
   }
-  return sections;
+  return mergeRepeats(sections);
+}
+
+// ------------------------------------------------------ descensos repetidos del mismo tramo
+// Cada fila de «Rutas» es un descenso. Si un tramo se ha bajado varias veces (otro día, otros compañeros),
+// las filas repetidas no son tramos nuevos: se unen en una sola ficha. Se unen solas las filas con el mismo
+// río y tramo; las que tienen otro nombre se unen con scripts/tramos-repetidos.json («Río|Tramo» → «Río|Tramo»).
+// La ficha que queda es la verificada (Map = 1), luego la que tiene artículo publicado y luego la primera fila;
+// conserva el id más limpio del grupo. Fechas y compañeros de todas las filas cuentan en ella.
+/** Alias de id: id antiguo (fila repetida) → id de la ficha que queda. Para las redirecciones. */
+const REPEATS = new Map();
+const repeatKey = (txt) => { const [r, ...t] = String(txt).split('|'); return descentKey(r, t.join('|')); };
+function loadRepeatAliases() {
+  try {
+    const j = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    return new Map(Object.entries(j.unir || {}).map(([a, b]) => [repeatKey(a), repeatKey(b)]));
+  } catch (e) { console.warn(`tramos-repetidos.json: ${e.message}`); return new Map(); }
+}
+function plannedRivers() {
+  try {
+    const j = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    return new Set((j.ignorarPlanificados || []).map((r) => descentKey(r, '')));
+  } catch { return new Set(); }
+}
+function mergeRepeats(sections) {
+  const alias = loadRepeatAliases();
+  const own = (s) => descentKey(s.river, s.section);
+  const groupOf = (k) => { for (let i = 0; i < 6 && alias.has(k); i++) k = alias.get(k); return k; };
+  const groups = new Map();
+  for (const s of sections) { const k = groupOf(own(s)); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
+  const rank = (a, b) => b.verified - a.verified || (b.blogState === 'published') - (a.blogState === 'published') || a.source.row - b.source.row;
+  const out = [], groupId = new Map(), dropped = new Set();
+  for (const [k, list] of groups) {
+    if (list.length === 1) { out.push(list[0]); groupId.set(k, list[0].id); continue; }
+    // Si el grupo tiene un tramo de destino (el nombre al que apuntan los alias), la ficha sale de ese tramo.
+    const target = list.filter((s) => own(s) === k);
+    const best = [...(target.length ? target : list)].sort(rank)[0];
+    const sameName = list.filter((s) => own(s) === own(best)).sort((a, b) => a.source.row - b.source.row);
+    const id = sameName[0].id;
+    const oldId = best.id;
+    for (const s of list) if (s !== best) { REPEATS.set(s.id, { to: id, river: s.river }); dropped.add(s.id); }
+    if (oldId !== id) {
+      REPEATS.set(oldId, { to: id, river: best.river });
+      if (rawCoords[oldId]) rawCoords[id] = rawCoords[oldId];
+      best.id = id;
+    }
+    // Compañeros que han aceptado salir: los de todas las filas del grupo.
+    const pub = [...new Set(list.flatMap((s) => s.companions || []))];
+    if (pub.length) best.companions = pub;
+    const others = Math.max(0, ...list.map((s) => s.companionsOthers || 0));
+    if (others) best.companionsOthers = others;
+    best.repeats = list.length; // filas (descensos) de la hoja que forman la ficha
+    out.push(best);
+    groupId.set(k, id);
+  }
+  for (const id of dropped) if (!out.some((s) => s.id === id)) delete rawCoords[id];
+  const fix = (id) => (id && REPEATS.has(id) ? REPEATS.get(id).to : id);
+  const okOf = new Map(out.map((s) => [s.id, s.verified ? 1 : 0]));
+  for (const e of calendar.entries) {
+    // Filas sin coordenadas (sin ficha propia) con nombre alias: también cuentan en la ficha del grupo.
+    const id = fix(e.id) || groupId.get(groupOf(descentKey(e.r, e.s || ''))) || null;
+    if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
+  }
+  for (const c of ROWCOMP.values()) c.id = fix(c.id);
+  for (const p of photoPicks) p.id = fix(p.id);
+  if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
+  return out.sort((a, b) => a.source.row - b.source.row);
+}
+
+/** Redirecciones (Cloudflare Pages) de las fichas que se han unido a otra: /t/<id>/ y /rios/<río>/<tramo>/. */
+async function writeRepeatRedirects(sections) {
+  const byId = new Map(sections.map((s) => [s.id, s]));
+  const lines = [];
+  for (const [from, { to, river }] of [...REPEATS].sort()) {
+    const s = byId.get(to);
+    if (!s || from === to) continue;
+    const oldPage = pagePath({ id: from, river });
+    lines.push(`/t/${from}/ /t/${to}/ 301`);
+    if (oldPage !== s.page) for (const l of ['', '/ca', '/en', '/fr', '/it']) lines.push(`${l}${oldPage} ${l}${s.page} 301`);
+  }
+  await writeIfChanged(path.join(OUT, 'repetidos.json'), Object.fromEntries([...REPEATS].filter(([f, v]) => byId.has(v.to) && f !== v.to).map(([f, v]) => [f, v.to])));
+  // Si la ficha que queda era una fila repetida ya anunciada, el id que hereda no se anuncia como tramo nuevo.
+  const nf = path.join(CACHE, 'notified.json');
+  if (existsSync(nf)) {
+    const done = new Set(JSON.parse(await readFile(nf, 'utf8')));
+    const n = done.size;
+    for (const [from, { to }] of REPEATS) if (done.has(from)) done.add(to);
+    if (done.size !== n) await writeFile(nf, JSON.stringify([...done].sort(), null, 1) + '\n');
+  }
+  const file = path.join(ROOT, 'public', '_redirects');
+  const head = '# Generado por scripts/sync-sheet.mjs: fichas unidas a otra (descensos repetidos del mismo tramo).\n';
+  const txt = head + lines.join('\n') + '\n';
+  const prev = existsSync(file) ? await readFile(file, 'utf8') : '';
+  if (prev !== txt) await writeFile(file, txt);
 }
 
 // --------------------------------------------------------------- calendario de descensos
