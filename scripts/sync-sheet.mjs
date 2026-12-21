@@ -627,6 +627,7 @@ async function main() {
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
   if (rows) await writeExtras(sections);
+  if (rows) await writeExternalLayers();
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
@@ -1021,6 +1022,45 @@ async function writeCompanions(sections) {
     } catch (e) { console.log(`Compañeros: no se pudieron enviar los datos de administración (${e.message}).`); }
   }
   console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
+}
+
+// ------------------------------------------------ capas externas (pestañas «Sierra Ríos» y «Estaciones MWW»)
+/**
+ * Tramos de guías de terceros que aún no están en «Rutas» (Sierra Ríos, Barrancas del Cobre) y estaciones de
+ * nivel/lluvia de Mayan Whitewater (sur de México y Centroamérica). Se pintan como capas aparte en el mapa:
+ * no son tramos verificados ni tienen ficha propia. Solo filas con Publicar = s y coordenadas válidas.
+ */
+async function writeExternalLayers() {
+  if (!TOKEN) return;
+  const okLat = (v) => v !== null && Math.abs(v) <= 90;
+  const okLon = (v) => v !== null && Math.abs(v) <= 180;
+  try {
+    const sr = (await readTab(TOKEN, 'Sierra Ríos')).filter((r) => r.id && !isNo(r.Publicar));
+    const guide = sr.map((r) => {
+      const lat = numG(r.Latitud), lon = numG(r.Longitud), latf = numG(r.LatitudFin), lonf = numG(r.LongitudFin);
+      const start = okLat(lat) && okLon(lon) ? [lat, lon] : null;
+      const end = okLat(latf) && okLon(lonf) ? [latf, lonf] : null;
+      return {
+        id: r.id, basin: r.Cuenca || null, river: r['Río'] || null, section: r.Tramo, from: r.Embarque || null, to: r.Desembarque || null,
+        km: numG(r.Km), grade: r.Clase || null, gradient: numG(r['Pendiente (m/km)']), portages: r.Porteos || null, days: r['Días'] || null,
+        shuttle: r['Shuttle (embarque / desembarque)'] || null, region: r['Región'] || null, country: r['País'] || 'México',
+        start, end, approx: true,
+      };
+    });
+    await writeIfChanged(path.join(OUT, 'guias-externas.json'), {
+      source: { id: 'sierra-rios', name: 'Sierra Ríos · Guidebook Mexican Whitewater: Norte', url: 'https://www.sierrarios.org/PagesGeneral/RioList.html' },
+      sections: guide,
+    });
+    const st = (await readTab(TOKEN, 'Estaciones MWW')).filter((r) => r.id && !isNo(r.Publicar)).map((r) => ({
+      id: r.id, name: r.Nombre, river: r['Río'] || null, kind: r.Medida || null, layer: r['Capa del KML'] || null, agency: r.Organismo || null,
+      country: r['País'] || null, lat: numG(r.Latitud), lon: numG(r.Longitud), url: url(r.Enlace),
+    })).filter((x) => okLat(x.lat) && okLon(x.lon));
+    await writeIfChanged(path.join(OUT, 'estaciones-externas.json'), {
+      source: { id: 'mayan-whitewater', name: 'Mayan Whitewater', url: 'https://www.mayanwhitewater.com/geoxml/mwwmapAll.html' },
+      stations: st,
+    });
+    console.log(`Capas externas: Sierra Ríos ${guide.length} tramos (${guide.filter((x) => x.start).length} con coordenadas), estaciones MWW ${st.length}.`);
+  } catch (e) { console.log(`Capas externas: ${e.message}`); }
 }
 
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)
