@@ -21,6 +21,15 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5zb7npjQqoJ7Kcpq4yD9qn",
+    "title": "You want it darker - Leonard Cohen"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -80,6 +89,48 @@
     "riverApp": "https://www.riverapp.net/en/river/59e4cd7f5782af5bfb6ead3d",
     "trailCode": "https://thetrailcode.com/rios/zrmanja/del-puente-de-ervenik-al-antiguo-molino-de-kastel-zegarski"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Ervenik",
+      "grade": null,
+      "lat": 44.10763,
+      "lon": 15.93988,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.15281,
+      "lon": 15.88587,
+      "pk": 7.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Kastel Zegarski",
+      "grade": null,
+      "lat": 44.16195,
+      "lon": 15.85767,
+      "pk": 10.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Desembarque empresas de rafting. Antiguo Molino",
+      "grade": null,
+      "lat": 44.16021,
+      "lon": 15.85389,
+      "pk": 10.94,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.94,

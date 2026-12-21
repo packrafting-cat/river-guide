@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6yCjhDzcVIfxvTjBKhhn7P",
+    "title": "No Doubt - Sunday Morning"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -143,6 +152,88 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente E65",
+      "grade": null,
+      "lat": 42.70635,
+      "lon": 19.37416,
+      "pk": 0.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos 1",
+      "grade": null,
+      "lat": 42.67407,
+      "lon": 19.36837,
+      "pk": 4.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 42.66586,
+      "lon": 19.37121,
+      "pk": 5.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.65898,
+      "lon": 19.37698,
+      "pk": 6.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.59784,
+      "lon": 19.37379,
+      "pk": 13.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido más complicado",
+      "grade": null,
+      "lat": 42.58263,
+      "lon": 19.35565,
+      "pk": 16.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Elvedelta",
+      "grade": null,
+      "lat": 42.56087,
+      "lon": 19.34222,
+      "pk": 19.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.55861,
+      "lon": 19.341,
+      "pk": 19.63,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.86,

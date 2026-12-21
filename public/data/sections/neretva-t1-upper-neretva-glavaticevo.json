@@ -26,6 +26,15 @@
     },
     "eat": "Dva Ribara"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1v2zyAJrChw5JnfafSkwkJ",
+    "title": "Shiny Happy People - REM"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -30,6 +30,11 @@
       "note": "e · Haut Allier (pp. 41–46)"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV (V o X)",
   "gmin": 3,
   "gmax": 4,
@@ -113,6 +118,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/pont-de-joncheres-a-chapeauroux"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "ALL-WP-048 Pont de Jonchères – referencia CNL",
+      "grade": null,
+      "lat": 44.79317,
+      "lon": 3.78806,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "ALL-WP-049 Saint-Médard – escape histórico CNL",
+      "grade": null,
+      "lat": 44.81774,
+      "lon": 3.7601,
+      "pk": 5.72,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.56,

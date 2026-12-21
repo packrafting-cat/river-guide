@@ -28,6 +28,15 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0iOZM63lendWRTTeKhZBSC",
+    "title": "Mrs. Robinson - Simon and Garfunkel"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -129,6 +138,118 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.77101,
+      "lon": 8.05044,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 45.76913,
+      "lon": 8.05404,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 45.7685,
+      "lon": 8.05706,
+      "pk": 0.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 45.7679,
+      "lon": 8.06102,
+      "pk": 0.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 45.76905,
+      "lon": 8.07485,
+      "pk": 2.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.76881,
+      "lon": 8.07735,
+      "pk": 2.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente madera peatonal",
+      "grade": null,
+      "lat": 45.76876,
+      "lon": 8.07754,
+      "pk": 2.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 45.77069,
+      "lon": 8.09369,
+      "pk": 3.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente madera",
+      "grade": null,
+      "lat": 45.77159,
+      "lon": 8.09488,
+      "pk": 3.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.77224,
+      "lon": 8.09641,
+      "pk": 4.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.78343,
+      "lon": 8.10919,
+      "pk": 5.68,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.95,

@@ -23,6 +23,15 @@
     },
     "do": "Via Ferrata Cala del molí y cami de Ronda"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5MhsZlmKJG6X5kTHkdwC4B",
+    "title": "Aronchupa - I'm an Albatroz"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -62,6 +71,88 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182864773.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Mirador de les Remendadores",
+      "grade": null,
+      "lat": 41.77591,
+      "lon": 3.02947,
+      "pk": 7.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador de les Mestres",
+      "grade": null,
+      "lat": 41.77394,
+      "lon": 3.03023,
+      "pk": 7.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala del Vigatà",
+      "grade": null,
+      "lat": 41.77405,
+      "lon": 3.0257,
+      "pk": 8.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala de Port Salvi",
+      "grade": null,
+      "lat": 41.77134,
+      "lon": 3.02973,
+      "pk": 10.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Ametller",
+      "grade": null,
+      "lat": 41.78191,
+      "lon": 3.0439,
+      "pk": 12.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador de les Mestresses",
+      "grade": null,
+      "lat": 41.7824,
+      "lon": 3.04635,
+      "pk": 12.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala de n'Oliu",
+      "grade": null,
+      "lat": 41.78386,
+      "lon": 3.0454,
+      "pk": 13.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Maset",
+      "grade": null,
+      "lat": 41.78635,
+      "lon": 3.04464,
+      "pk": 14.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

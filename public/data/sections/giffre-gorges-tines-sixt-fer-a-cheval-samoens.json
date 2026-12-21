@@ -28,6 +28,15 @@
     "park": "https://park4night.com/es/place/668",
     "do": "Via Ferrata de les Gorges de Tines"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5XtyytAig4m3HkO2XXaL9l",
+    "title": "Pearl Jam - Rearviewmirror"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

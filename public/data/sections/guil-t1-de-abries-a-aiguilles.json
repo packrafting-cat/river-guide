@@ -141,6 +141,118 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5c8db88-2925-11e9-b3c9-d7be6a6d0354",
     "riverApp": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Guillestre",
+      "grade": null,
+      "lat": 44.79121,
+      "lon": 6.92727,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.79319,
+      "lon": 6.90789,
+      "pk": 1.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente D947",
+      "grade": null,
+      "lat": 44.7876,
+      "lon": 6.88386,
+      "pk": 3.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal",
+      "grade": null,
+      "lat": 44.78757,
+      "lon": 6.88368,
+      "pk": 3.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.7873,
+      "lon": 6.88225,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.78433,
+      "lon": 6.87467,
+      "pk": 4.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torret du Lombard",
+      "grade": null,
+      "lat": 44.78224,
+      "lon": 6.87199,
+      "pk": 4.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.78151,
+      "lon": 6.8715,
+      "pk": 4.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.78063,
+      "lon": 6.86972,
+      "pk": 5.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.7779,
+      "lon": 6.86562,
+      "pk": 5.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.77753,
+      "lon": 6.86432,
+      "pk": 5.66,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.67,

@@ -18,6 +18,15 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "42bbDWZ8WmXTH7PkYAlGLu",
+    "title": "George Hezra - Hold my girl"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -92,6 +101,38 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182519726.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Congost de Fet",
+      "grade": null,
+      "lat": 42.01699,
+      "lon": 0.6554,
+      "pk": 2.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torre de les Conclues",
+      "grade": null,
+      "lat": 42.01611,
+      "lon": 0.65855,
+      "pk": 2.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Illots",
+      "grade": null,
+      "lat": 42.01505,
+      "lon": 0.66321,
+      "pk": 3.09,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

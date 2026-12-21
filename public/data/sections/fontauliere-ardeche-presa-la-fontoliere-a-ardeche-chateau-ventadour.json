@@ -33,6 +33,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3JOVTQ5h8HGFnDdp4VT3MP",
+    "title": "Mad World"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -125,6 +134,98 @@
     "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.69034,
+      "lon": 4.27221,
+      "pk": 0.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 44.68951,
+      "lon": 4.27277,
+      "pk": 0.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan curvo con salto final de unos 3m",
+      "grade": null,
+      "lat": 44.68775,
+      "lon": 4.28255,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.68741,
+      "lon": 4.28359,
+      "pk": 1.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 44.68216,
+      "lon": 4.28259,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido muy interesante entre dos rocas",
+      "grade": null,
+      "lat": 44.68184,
+      "lon": 4.28348,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto",
+      "grade": null,
+      "lat": 44.68007,
+      "lon": 4.2843,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Passo nivel IV, se puede evitar con un salto con buff",
+      "grade": "IV",
+      "lat": 44.67139,
+      "lon": 4.28647,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarreig Ardeche i Fontoliere",
+      "grade": null,
+      "lat": 44.66914,
+      "lon": 4.28864,
+      "pk": 3.85,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.36,

@@ -20,6 +20,15 @@
   "extra": {
     "do": "Musandam Tours"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3rn7vtyiRGTexwbkYfnEn9",
+    "title": "Manel - Aniversari"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

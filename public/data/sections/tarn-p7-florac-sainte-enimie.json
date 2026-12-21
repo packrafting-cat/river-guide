@@ -21,6 +21,11 @@
   "duration": "6–8 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -297,6 +302,38 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/pont-du-tarn-en-florac-a-sainte-enimie"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Confluencia del Tarnon",
+      "grade": null,
+      "lat": 44.33667,
+      "lon": 3.58556,
+      "pk": 0.21,
+      "desc": "Confluencia, OSM. Google Maps: https://www.google.com/maps?q=44.3366667,3.5855556",
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Le Site de Castelbouc",
+      "grade": null,
+      "lat": 44.33899,
+      "lon": 3.46887,
+      "pk": 21.94,
+      "desc": "Camping a orillas del Tarn. https://camping.gorges-du-tarn.fr/ Google Maps: https://www.google.com/maps?q=44.3389902,3.4688662",
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Castelbouc",
+      "grade": null,
+      "lat": 44.34061,
+      "lon": 3.46447,
+      "pk": 22.37,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 29.32,

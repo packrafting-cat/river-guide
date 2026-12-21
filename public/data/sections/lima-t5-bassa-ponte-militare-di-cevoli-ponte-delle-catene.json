@@ -25,6 +25,15 @@
       "name": "Rafting Rockonda"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3bE5slaVEfaDreqARl6k4M",
+    "title": "Yellow Ledbetter - Pearl Jam"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -144,6 +153,228 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente militare",
+      "grade": null,
+      "lat": 44.02538,
+      "lon": 10.6411,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Aportación de agua de la central",
+      "grade": null,
+      "lat": 44.02684,
+      "lon": 10.64194,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.02252,
+      "lon": 10.63486,
+      "pk": 0.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente destruido",
+      "grade": null,
+      "lat": 44.02229,
+      "lon": 10.63472,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.02125,
+      "lon": 10.6342,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.02089,
+      "lon": 10.63355,
+      "pk": 0.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.0202,
+      "lon": 10.63184,
+      "pk": 1.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.02,
+      "lon": 10.63119,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente privado",
+      "grade": null,
+      "lat": 44.00934,
+      "lon": 10.61782,
+      "pk": 2.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa con feo tobogan para raftings",
+      "grade": null,
+      "lat": 44.00922,
+      "lon": 10.61498,
+      "pk": 3.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.01196,
+      "lon": 10.60524,
+      "pk": 3.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.01144,
+      "lon": 10.59396,
+      "pk": 4.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.00896,
+      "lon": 10.59114,
+      "pk": 5.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.00485,
+      "lon": 10.57926,
+      "pk": 6.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.00831,
+      "lon": 10.5788,
+      "pk": 6.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.00953,
+      "lon": 10.5788,
+      "pk": 7.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.01045,
+      "lon": 10.57804,
+      "pk": 7.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.01111,
+      "lon": 10.57603,
+      "pk": 7.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.01016,
+      "lon": 10.57522,
+      "pk": 7.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.00991,
+      "lon": 10.57244,
+      "pk": 7.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.00973,
+      "lon": 10.571,
+      "pk": 7.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.00607,
+      "lon": 10.5623,
+      "pk": 8.71,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.75,

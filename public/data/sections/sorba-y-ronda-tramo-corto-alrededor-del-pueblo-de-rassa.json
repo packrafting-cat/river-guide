@@ -28,6 +28,15 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6zQtU0YLyWMqRqdvSRUhTh",
+    "title": "Money - Pink Floyd"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -143,6 +152,108 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 45.76841,
+      "lon": 8.0118,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente",
+      "grade": null,
+      "lat": 45.76841,
+      "lon": 8.01207,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Romano",
+      "grade": null,
+      "lat": 45.76831,
+      "lon": 8.0121,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto del puente",
+      "grade": null,
+      "lat": 45.7683,
+      "lon": 8.0122,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "segundo salto",
+      "grade": null,
+      "lat": 45.76826,
+      "lon": 8.01239,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Primer Slide",
+      "grade": null,
+      "lat": 45.76838,
+      "lon": 8.01351,
+      "pk": 0.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.76843,
+      "lon": 8.01409,
+      "pk": 0.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 45.76873,
+      "lon": 8.01498,
+      "pk": 0.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Segundo Slide",
+      "grade": null,
+      "lat": 45.76895,
+      "lon": 8.01561,
+      "pk": 0.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tercer Slide",
+      "grade": null,
+      "lat": 45.76914,
+      "lon": 8.01619,
+      "pk": 0.42,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 0.57,

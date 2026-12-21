@@ -104,6 +104,28 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d596409c-2925-11e9-b3c9-573308d18218",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Ravin de Manuber — acceso CK",
+      "grade": null,
+      "lat": 44.362,
+      "lon": 3.7259,
+      "pk": 1.68,
+      "desc": "Acceso alternativo registrado Data ES; comprobar condiciones. https://www.cartes-2-france.com/sport/E001I481160015/embarcadere-debarcadere-ravin-de-manuber-a-pont-de-montvert-sud-mont-lozere.php Google Maps: https://www.google.com/maps?q=44.3620000,3.7259000",
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Confluencia de l’Hermet",
+      "grade": null,
+      "lat": 44.35722,
+      "lon": 3.71444,
+      "pk": 3.44,
+      "desc": "Referencia de cauce OSM; no indica salida. Google Maps: https://www.google.com/maps?q=44.3572222,3.7144444",
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.95,

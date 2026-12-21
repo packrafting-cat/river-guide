@@ -21,6 +21,11 @@
   "duration": "2–3 h (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -98,6 +103,48 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648592.kml",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "ALL-WP-042 Radier Pont-du-Château – ROE63413",
+      "grade": null,
+      "lat": 45.79635,
+      "lon": 3.25849,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-043 Les Madeleines – ROE66579",
+      "grade": null,
+      "lat": 45.80851,
+      "lon": 3.27812,
+      "pk": 8.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ALL-WP-044 Seuil aval pont A72 – ROE63404",
+      "grade": null,
+      "lat": 45.83181,
+      "lon": 3.28882,
+      "pk": 11.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ALL-WP-045 Seuil Joze – ROE40587",
+      "grade": null,
+      "lat": 45.84708,
+      "lon": 3.3026,
+      "pk": 13.63,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.46,

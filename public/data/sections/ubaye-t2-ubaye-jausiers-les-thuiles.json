@@ -27,6 +27,11 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

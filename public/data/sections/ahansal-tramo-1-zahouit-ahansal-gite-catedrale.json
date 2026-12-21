@@ -29,6 +29,15 @@
     "park": "Gite la Cathedrale",
     "do": "Subir a la Cathedrale y visitar Taghia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1oVfmklPMMw8pJwHjhcCTV",
+    "title": "Diamond - Klint Snatch"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -106,6 +115,148 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 31.92899,
+      "lon": -6.09944,
+      "pk": 0.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 31.93609,
+      "lon": -6.09891,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 31.9438,
+      "lon": -6.10149,
+      "pk": 3.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido entrada Gorga 1",
+      "grade": null,
+      "lat": 31.94708,
+      "lon": -6.10444,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 31.94729,
+      "lon": -6.10466,
+      "pk": 3.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos clase IV",
+      "grade": "IV",
+      "lat": 31.95231,
+      "lon": -6.1036,
+      "pk": 4.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido. Te puedes encontrar puentes bereber temporales. Peli...",
+      "grade": null,
+      "lat": 31.95287,
+      "lon": -6.1036,
+      "pk": 4.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 31.95356,
+      "lon": -6.10278,
+      "pk": 4.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto estrecho izquierda rio. Pringamos todos y Borja se le ...",
+      "grade": null,
+      "lat": 31.95496,
+      "lon": -6.10252,
+      "pk": 4.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 31.95513,
+      "lon": -6.10237,
+      "pk": 4.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Paso Clase IV, con poca agua hay que portear és una salto m ...",
+      "grade": null,
+      "lat": 31.95561,
+      "lon": -6.10236,
+      "pk": 4.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 31.95601,
+      "lon": -6.10242,
+      "pk": 4.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de salida",
+      "grade": null,
+      "lat": 31.95932,
+      "lon": -6.10554,
+      "pk": 5.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorges",
+      "grade": null,
+      "lat": 31.97586,
+      "lon": -6.11458,
+      "pk": 8.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.11,

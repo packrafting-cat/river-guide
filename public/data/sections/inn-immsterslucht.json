@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -124,6 +129,108 @@
     "trailCode": "https://thetrailcode.com/rios/inn/imst-a-haiming"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Punto donde descargar. Empresas de rafting",
+      "grade": null,
+      "lat": 47.21921,
+      "lon": 10.75234,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.21874,
+      "lon": 10.75671,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.21912,
+      "lon": 10.75761,
+      "pk": 0.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pitze",
+      "grade": null,
+      "lat": 47.21337,
+      "lon": 10.77973,
+      "pk": 2.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.21574,
+      "lon": 10.81489,
+      "pk": 5.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.22374,
+      "lon": 10.82071,
+      "pk": 6.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal",
+      "grade": null,
+      "lat": 47.22666,
+      "lon": 10.82379,
+      "pk": 6.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Otzalet",
+      "grade": null,
+      "lat": 47.23215,
+      "lon": 10.83893,
+      "pk": 8.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.23594,
+      "lon": 10.84743,
+      "pk": 9.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.2587,
+      "lon": 10.87494,
+      "pk": 13.02,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.15,

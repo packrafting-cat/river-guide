@@ -23,6 +23,15 @@
   "extra": {
     "stay": "Basecamp Oulanka"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6PypGyiu0Y2lCDBN1XZEnP",
+    "title": "R.E.M - Everybody Hurts"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -81,6 +90,298 @@
     "wwGuide": "https://whitewater.guide/regions/b4640ffc-86ef-11ea-af76-abe1ed0c045a/sections/0f4044e2-dc38-11eb-8009-2392f2c932d6"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Parking Karkunhierros",
+      "grade": null,
+      "lat": 66.27039,
+      "lon": 29.40105,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping. lo descarte era muy caro?",
+      "grade": null,
+      "lat": 66.26864,
+      "lon": 29.40417,
+      "pk": 1.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente karkunhierros",
+      "grade": null,
+      "lat": 66.26955,
+      "lon": 29.40804,
+      "pk": 1.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Desembarque scouting rapido",
+      "grade": null,
+      "lat": 66.26123,
+      "lon": 29.41791,
+      "pk": 2.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Myllykoski rapids. Preciosos al lado de un antiguo molino",
+      "grade": null,
+      "lat": 66.26064,
+      "lon": 29.41754,
+      "pk": 3.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Pasarela vista Millikoski rapids para scouting",
+      "grade": null,
+      "lat": 66.26071,
+      "lon": 29.41741,
+      "pk": 3.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "El rapido tiene una pegada lateral que es fàcil que te tumbe...",
+      "grade": null,
+      "lat": 66.26064,
+      "lon": 29.41742,
+      "pk": 3.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente Karkunhierros",
+      "grade": null,
+      "lat": 66.26038,
+      "lon": 29.41696,
+      "pk": 3.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Fin del rapido",
+      "grade": null,
+      "lat": 66.25971,
+      "lon": 29.41579,
+      "pk": 3.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Si se quieren evitar estos rapidos mejor salir en los rapido...",
+      "grade": null,
+      "lat": 66.25768,
+      "lon": 29.41835,
+      "pk": 3.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio rapido clase IV. Largos con mucho desnivel, tramo com...",
+      "grade": "IV",
+      "lat": 66.25749,
+      "lon": 29.41863,
+      "pk": 3.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bonito cañon",
+      "grade": null,
+      "lat": 66.25493,
+      "lon": 29.42557,
+      "pk": 3.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hay una linia de boyas indicando donde no pasar. Playa con e...",
+      "grade": null,
+      "lat": 66.25539,
+      "lon": 29.42963,
+      "pk": 4.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro mortal",
+      "grade": null,
+      "lat": 66.25504,
+      "lon": 29.43274,
+      "pk": 4.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Jyrava falls 9 metros de desnivel y unos rebufos muy peligro...",
+      "grade": null,
+      "lat": 66.25499,
+      "lon": 29.43262,
+      "pk": 4.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Vistas del rapido y reincorporacion",
+      "grade": null,
+      "lat": 66.25464,
+      "lon": 29.43351,
+      "pk": 4.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de picnic",
+      "grade": null,
+      "lat": 66.25379,
+      "lon": 29.4366,
+      "pk": 4.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugios libres",
+      "grade": null,
+      "lat": 66.25405,
+      "lon": 29.43671,
+      "pk": 4.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Zona de picnic con barbacoas. Zona acampada y refugios",
+      "grade": null,
+      "lat": 66.2546,
+      "lon": 29.43726,
+      "pk": 4.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bonito cañoñ",
+      "grade": null,
+      "lat": 66.25557,
+      "lon": 29.44318,
+      "pk": 5.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Espectacular cañon",
+      "grade": null,
+      "lat": 66.2568,
+      "lon": 29.4575,
+      "pk": 5.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante muy fotogenico",
+      "grade": null,
+      "lat": 66.26412,
+      "lon": 29.45632,
+      "pk": 7.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugios y fuego y posibilidad de salida y vuelta por Karkun...",
+      "grade": null,
+      "lat": 66.2642,
+      "lon": 29.45354,
+      "pk": 7.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Precioso refugio con fuego",
+      "grade": null,
+      "lat": 66.26586,
+      "lon": 29.46364,
+      "pk": 8.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio cada cual mas espectacular. Todo lo necesario para d...",
+      "grade": null,
+      "lat": 66.27068,
+      "lon": 29.53119,
+      "pk": 12.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 66.27619,
+      "lon": 29.51699,
+      "pk": 13.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bici escondida",
+      "grade": null,
+      "lat": 66.2766,
+      "lon": 29.51646,
+      "pk": 13.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 66.27299,
+      "lon": 29.37831,
+      "pk": 23.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 66.27117,
+      "lon": 29.38085,
+      "pk": 23.97,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 24.18,

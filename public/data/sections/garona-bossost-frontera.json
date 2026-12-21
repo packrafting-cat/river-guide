@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "5lIOhDGfy2lQJWWwxBm8L4",
+    "title": "Carla Bruni - Quelqu'un m'a dit"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -94,6 +101,108 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pont",
+      "grade": null,
+      "lat": 42.79075,
+      "lon": 0.69759,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.79396,
+      "lon": 0.6985,
+      "pk": 0.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.80325,
+      "lon": 0.70366,
+      "pk": 1.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.80632,
+      "lon": 0.7064,
+      "pk": 2.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.81423,
+      "lon": 0.71198,
+      "pk": 3.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ojo!",
+      "grade": null,
+      "lat": 42.81744,
+      "lon": 0.71196,
+      "pk": 3.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.81875,
+      "lon": 0.71346,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont dera Lana",
+      "grade": null,
+      "lat": 42.82404,
+      "lon": 0.72502,
+      "pk": 4.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.83539,
+      "lon": 0.73128,
+      "pk": 6.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.84797,
+      "lon": 0.73543,
+      "pk": 8.1,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

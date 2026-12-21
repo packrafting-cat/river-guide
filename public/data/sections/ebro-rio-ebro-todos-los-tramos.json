@@ -23,6 +23,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7CmWJtneYFSEdWJ4ovRu4M",
+    "title": "Pepet I Marieta - Vinc d'una vall"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

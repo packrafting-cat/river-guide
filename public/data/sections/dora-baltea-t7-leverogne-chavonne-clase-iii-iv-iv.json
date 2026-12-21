@@ -22,6 +22,11 @@
       "name": "Totem Adventure"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

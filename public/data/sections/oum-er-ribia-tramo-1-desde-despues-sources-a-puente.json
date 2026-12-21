@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1bhUWB0zJMIKr9yVPrkEuI",
+    "title": "Ed Sheeran - Perfect Duet"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -73,6 +82,88 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Ola",
+      "grade": null,
+      "lat": 33.05567,
+      "lon": -5.41805,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos fotogenicos des del parking",
+      "grade": null,
+      "lat": 33.05627,
+      "lon": -5.41893,
+      "pk": 0.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Pequeño salto",
+      "grade": null,
+      "lat": 33.05871,
+      "lon": -5.44077,
+      "pk": 2.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rapido con porteo dificil pero posible",
+      "grade": null,
+      "lat": 33.059,
+      "lon": -5.44163,
+      "pk": 2.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Linia izquierda rio evitar derecha sifon",
+      "grade": null,
+      "lat": 33.05909,
+      "lon": -5.44169,
+      "pk": 2.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "linia 2 pequeños saltos por la izquierda",
+      "grade": null,
+      "lat": 33.05907,
+      "lon": -5.44168,
+      "pk": 2.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 33.05885,
+      "lon": -5.44623,
+      "pk": 3.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 33.05904,
+      "lon": -5.44622,
+      "pk": 3.2,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.69,

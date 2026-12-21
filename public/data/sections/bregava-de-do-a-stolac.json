@@ -81,6 +81,68 @@
     "kml": "https://drive.google.com/uc?export=download&id=1HxFzTx-IRPR4fxQpeCJHxpDz0gY2dIW3",
     "trailCode": "https://thetrailcode.com/rios/bregava/do-a-stolac"
   },
+  "points": [
+    {
+      "type": "weir",
+      "name": "A Check Dam",
+      "grade": null,
+      "lat": 43.09094,
+      "lon": 17.99705,
+      "pk": 2.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Scouting low bridge",
+      "grade": null,
+      "lat": 43.09846,
+      "lon": 17.98422,
+      "pk": 3.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 43.09729,
+      "lon": 17.9758,
+      "pk": 4.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 43.09643,
+      "lon": 17.96868,
+      "pk": 4.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Scouting Waterfall 3m",
+      "grade": null,
+      "lat": 43.09562,
+      "lon": 17.96791,
+      "pk": 5.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Exit point",
+      "grade": null,
+      "lat": 43.09038,
+      "lon": 17.96255,
+      "pk": 5.83,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.83,

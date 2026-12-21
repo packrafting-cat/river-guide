@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Ascenso al Triglav"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2SgbR6ttzoNlCRGQOKjrop",
+    "title": "Pantera - Cowboys from hell"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -133,6 +142,78 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rapido entrada muy fotogenico",
+      "grade": null,
+      "lat": 46.27326,
+      "lon": 13.57385,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bloques de caos",
+      "grade": null,
+      "lat": 46.27232,
+      "lon": 13.57352,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 46.26737,
+      "lon": 13.57719,
+      "pk": 0.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.25628,
+      "lon": 13.58716,
+      "pk": 2.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Gorga final",
+      "grade": null,
+      "lat": 46.24907,
+      "lon": 13.58621,
+      "pk": 3.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Napoleón",
+      "grade": null,
+      "lat": 46.24835,
+      "lon": 13.58616,
+      "pk": 3.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Poza",
+      "grade": null,
+      "lat": 46.24812,
+      "lon": 13.58609,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.13,

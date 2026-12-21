@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -183,6 +188,358 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Tanner rapid",
+      "grade": null,
+      "lat": 36.10384,
+      "lon": -111.83406,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Tanner Camp",
+      "grade": null,
+      "lat": 36.10178,
+      "lon": -111.83933,
+      "pk": 0.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Basalt Creek",
+      "grade": null,
+      "lat": 36.09626,
+      "lon": -111.83992,
+      "pk": 1.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Basalt Rapid (3-6)",
+      "grade": null,
+      "lat": 36.09502,
+      "lon": -111.83949,
+      "pk": 1.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower basalt Camp",
+      "grade": null,
+      "lat": 36.09505,
+      "lon": -111.84152,
+      "pk": 1.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Cardenas Camp",
+      "grade": null,
+      "lat": 36.08701,
+      "lon": -111.86532,
+      "pk": 4.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Unkar Camp",
+      "grade": null,
+      "lat": 36.08479,
+      "lon": -111.8782,
+      "pk": 5.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Unkar Camp",
+      "grade": null,
+      "lat": 36.08185,
+      "lon": -111.87627,
+      "pk": 6.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Unkar Creek Trail",
+      "grade": null,
+      "lat": 36.07942,
+      "lon": -111.87648,
+      "pk": 6.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Unkar Creek",
+      "grade": null,
+      "lat": 36.0799,
+      "lon": -111.87365,
+      "pk": 6.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Unkar rapid",
+      "grade": null,
+      "lat": 36.08067,
+      "lon": -111.87236,
+      "pk": 6.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "73.6 mile riffle (4)",
+      "grade": null,
+      "lat": 36.07238,
+      "lon": -111.87485,
+      "pk": 7.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Granary Camp Left",
+      "grade": null,
+      "lat": 36.06593,
+      "lon": -111.88494,
+      "pk": 8.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Granary Camp",
+      "grade": null,
+      "lat": 36.06742,
+      "lon": -111.88532,
+      "pk": 8.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Rattle Snake Camp",
+      "grade": null,
+      "lat": 36.06638,
+      "lon": -111.89202,
+      "pk": 9.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Escalante Canyon Camp",
+      "grade": null,
+      "lat": 36.05923,
+      "lon": -111.89792,
+      "pk": 10.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Escalante Creek",
+      "grade": null,
+      "lat": 36.05715,
+      "lon": -111.89595,
+      "pk": 10.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Escalante Creek Rapid (4)",
+      "grade": null,
+      "lat": 36.05784,
+      "lon": -111.89724,
+      "pk": 10.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Nevil's Rapids (4-7)",
+      "grade": null,
+      "lat": 36.05041,
+      "lon": -111.90368,
+      "pk": 11.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Papago Camp",
+      "grade": null,
+      "lat": 36.04588,
+      "lon": -111.90771,
+      "pk": 12.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Papago Creek",
+      "grade": null,
+      "lat": 36.04475,
+      "lon": -111.90779,
+      "pk": 12.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Hence Camp",
+      "grade": null,
+      "lat": 36.04449,
+      "lon": -111.91876,
+      "pk": 13.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Red Canyon",
+      "grade": null,
+      "lat": 36.0446,
+      "lon": -111.92081,
+      "pk": 13.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hence Rapid",
+      "grade": null,
+      "lat": 36.04618,
+      "lon": -111.92063,
+      "pk": 13.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower hence Camp",
+      "grade": null,
+      "lat": 36.04597,
+      "lon": -111.92372,
+      "pk": 13.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mineral Canyon",
+      "grade": null,
+      "lat": 36.0442,
+      "lon": -111.93868,
+      "pk": 14.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Mile 82.1 – Grapevine Rapid (7)",
+      "grade": null,
+      "lat": 36.04622,
+      "lon": -111.95314,
+      "pk": 16.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Mile 82.1 – Grapevine Rapid (7)",
+      "grade": null,
+      "lat": 36.04751,
+      "lon": -111.95999,
+      "pk": 16.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Boulder Creek",
+      "grade": null,
+      "lat": 36.05008,
+      "lon": -111.96952,
+      "pk": 17.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vishnu Creek",
+      "grade": null,
+      "lat": 36.06402,
+      "lon": -112.01008,
+      "pk": 22.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Grapevine Camp",
+      "grade": null,
+      "lat": 36.06413,
+      "lon": -112.01304,
+      "pk": 22.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Boulder Creek",
+      "grade": null,
+      "lat": 36.06849,
+      "lon": -112.02094,
+      "pk": 23.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "83 Mile Rapid (4)",
+      "grade": null,
+      "lat": 36.07684,
+      "lon": -112.02839,
+      "pk": 24.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Lonetree Canyon",
+      "grade": null,
+      "lat": 36.07999,
+      "lon": -112.03204,
+      "pk": 24.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Clear Creek Camp",
+      "grade": null,
+      "lat": 36.08174,
+      "lon": -112.03399,
+      "pk": 25.01,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 25.01,

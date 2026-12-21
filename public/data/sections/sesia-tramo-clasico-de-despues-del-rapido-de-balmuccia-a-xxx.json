@@ -28,6 +28,11 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

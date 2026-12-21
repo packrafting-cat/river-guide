@@ -61,6 +61,78 @@
     "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD",
     "trailCode": "https://thetrailcode.com/rios/vrbas/babin-potok-a-jajce"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Start class III - IV",
+      "grade": "III - IV",
+      "lat": 44.19619,
+      "lon": 17.33364,
+      "pk": 0.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "End class III - IV",
+      "grade": "III - IV",
+      "lat": 44.19904,
+      "lon": 17.33518,
+      "pk": 0.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Start class III - IV",
+      "grade": "III - IV",
+      "lat": 44.20814,
+      "lon": 17.33148,
+      "pk": 2.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "End Class III-IV",
+      "grade": "III-IV",
+      "lat": 44.21612,
+      "lon": 17.31328,
+      "pk": 4.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Access or Exit point, Camping",
+      "grade": null,
+      "lat": 44.23298,
+      "lon": 17.30298,
+      "pk": 7.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Acess or Exit point, Camping",
+      "grade": null,
+      "lat": 44.28058,
+      "lon": 17.26283,
+      "pk": 17.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Exit point",
+      "grade": null,
+      "lat": 44.34115,
+      "lon": 17.27545,
+      "pk": 27.55,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 27.58,

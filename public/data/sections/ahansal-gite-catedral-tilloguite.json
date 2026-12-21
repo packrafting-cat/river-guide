@@ -29,6 +29,15 @@
     "park": "Gite la Cathedrale",
     "do": "Subir a la Cathedrale y visitar Taghia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2EzaNI2kE2AoBfJ8mRZLSJ",
+    "title": "Pearl Jam - Animal"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -128,6 +137,88 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping Gite Etape la Catedral",
+      "grade": null,
+      "lat": 31.99588,
+      "lon": -6.14996,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Puente segun nivel no passaras por debajo. Portear",
+      "grade": null,
+      "lat": 31.99768,
+      "lon": -6.15235,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Melloul afluente",
+      "grade": null,
+      "lat": 32.00036,
+      "lon": -6.15628,
+      "pk": 0.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.00236,
+      "lon": -6.16479,
+      "pk": 1.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.0218,
+      "lon": -6.20105,
+      "pk": 9.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.02419,
+      "lon": -6.20209,
+      "pk": 9.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Medidor Nivel",
+      "grade": null,
+      "lat": 32.02603,
+      "lon": -6.20373,
+      "pk": 9.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente bueno para saltar",
+      "grade": null,
+      "lat": 32.02614,
+      "lon": -6.20499,
+      "pk": 9.69,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.79,

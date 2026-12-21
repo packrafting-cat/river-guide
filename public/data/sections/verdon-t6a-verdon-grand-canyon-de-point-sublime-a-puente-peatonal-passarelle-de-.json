@@ -27,6 +27,11 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -155,6 +160,218 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264",
     "trailCode": "https://thetrailcode.com/rios/verdon/couloir-samson-a-la-pasarela-de-l-estellier"
   },
+  "points": [
+    {
+      "type": "portage",
+      "name": "Rápido clase III+-IV porteable",
+      "grade": null,
+      "lat": 43.78918,
+      "lon": 6.39663,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.7884,
+      "lon": 6.39603,
+      "pk": 0.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.78504,
+      "lon": 6.39366,
+      "pk": 0.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Couloir Samson",
+      "grade": null,
+      "lat": 43.78457,
+      "lon": 6.39295,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Baume Aux Chiens",
+      "grade": null,
+      "lat": 43.75092,
+      "lon": 6.3777,
+      "pk": 4.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Beamue hirondelles",
+      "grade": null,
+      "lat": 43.74625,
+      "lon": 6.37837,
+      "pk": 5.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Brecha Imbert Escaleras",
+      "grade": null,
+      "lat": 43.74356,
+      "lon": 6.37787,
+      "pk": 5.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa con mesas",
+      "grade": null,
+      "lat": 43.74284,
+      "lon": 6.37859,
+      "pk": 5.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Balcon de la Mescla",
+      "grade": null,
+      "lat": 43.74101,
+      "lon": 6.3814,
+      "pk": 6.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.7414,
+      "lon": 6.38188,
+      "pk": 6.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La Mescla",
+      "grade": null,
+      "lat": 43.7399,
+      "lon": 6.37892,
+      "pk": 6.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Río Arataby",
+      "grade": null,
+      "lat": 43.73963,
+      "lon": 6.37898,
+      "pk": 6.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sendro de salida",
+      "grade": null,
+      "lat": 43.73973,
+      "lon": 6.37847,
+      "pk": 6.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sendero",
+      "grade": null,
+      "lat": 43.73753,
+      "lon": 6.3766,
+      "pk": 6.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso sendero Blanc Martiel",
+      "grade": null,
+      "lat": 43.74287,
+      "lon": 6.37155,
+      "pk": 6.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador",
+      "grade": null,
+      "lat": 43.73971,
+      "lon": 6.37295,
+      "pk": 7.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Eboulis de Guegues",
+      "grade": null,
+      "lat": 43.74262,
+      "lon": 6.36991,
+      "pk": 7.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa con acceso al sendero Blanc Martiel",
+      "grade": null,
+      "lat": 43.73987,
+      "lon": 6.347,
+      "pk": 9.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Subida a Chalte de la Maline por sendero",
+      "grade": null,
+      "lat": 43.74195,
+      "lon": 6.34636,
+      "pk": 9.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco",
+      "grade": null,
+      "lat": 43.74254,
+      "lon": 6.34565,
+      "pk": 9.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador",
+      "grade": null,
+      "lat": 43.74338,
+      "lon": 6.34714,
+      "pk": 9.89,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.21,

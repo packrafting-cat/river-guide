@@ -27,8 +27,12 @@
   <meta name="twitter:title" content="Zeta · Lower · The River Guide">
   <meta name="twitter:description" content="Montenegro">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=20">
+  <link rel="stylesheet" href="/css/app.css?v=21">
   <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=12">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,7 +79,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#creditos">Créditos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -83,13 +87,13 @@
             <dl class="facts tr-facts"><div><dt>Por el cauce</dt><dd><span data-km="10.78">10,8 km</span></dd></div><div><dt>Duración</dt><dd>≈ 2–3 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/bojana-drin-buna/" title="Todos los tramos de la cuenca">Bojana (Drin-Buna)</a><span class="basin-chain" title="Del río principal al afluente">Bojana › Lago Skadar › Morača › Zeta</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
             
           </section>
-          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+          <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
               <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
               <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Spuž beach</td><td class="mono">42.51144, 19.19805</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.511443,19.198053" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.511443,19.198053" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.511443,19.198053&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>10,8 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Confluencia con el Moraca</td><td class="mono">42.46421, 19.26148</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.46421,19.26148" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.46421,19.26148" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.46421,19.26148&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
             </table></div>
             
-            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
+            <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Zeta%20%C2%B7%20Lower">avísanos de cualquier cambio →</a></p>
           </section>
           
           
@@ -144,6 +148,8 @@
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://thetrailcode.com/rios/zeta/spuz-a-la-confluencia-con-el-moraca" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
+          
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#trailcode">The Trail Code</a> <small>(© Todos los derechos reservados: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> Packrafting.cat (Google Fotos), salvo que se indique otra cosa.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -154,7 +160,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"zeta-lower","start":[42.511443,19.198053],"end":[42.46421,19.26148],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":null,"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Zeta · Lower","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca","draft":true,"blogState":"draft","river":"Zeta","section":"Lower","title":"Zeta · Lower","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/zeta/lower/","km":10.78,"split":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"zeta-lower","start":[42.511443,19.198053],"end":[42.46421,19.26148],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":null,"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w2400-h2400-no-gm","imageAlt":"Zeta · Lower","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca","draft":true,"blogState":"draft","river":"Zeta","section":"Lower","title":"Zeta · Lower","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/zeta/lower/","km":10.78,"split":null,"points":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -185,7 +191,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=17"></script>
+  <script type="module" src="/js/tramo.js?v=18"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

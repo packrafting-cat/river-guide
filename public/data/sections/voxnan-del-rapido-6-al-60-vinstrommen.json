@@ -27,6 +27,15 @@
     "stay": "Voxnabrucks Kanot",
     "park": "Voxnabruk - 125 VINSTRÖMMEN"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1IsGA5ceSC4a5nxgAEYnQd",
+    "title": "Only happy whent it rains - Garbage"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -119,6 +128,238 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180375448.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Rullbo kanalen",
+      "grade": null,
+      "lat": 61.76412,
+      "lon": 14.90029,
+      "pk": 4.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Taula de picnic",
+      "grade": null,
+      "lat": 61.74908,
+      "lon": 14.91113,
+      "pk": 6.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "16 Högforsen",
+      "grade": null,
+      "lat": 61.74914,
+      "lon": 14.91155,
+      "pk": 6.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 61.7345,
+      "lon": 14.93325,
+      "pk": 9.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa Molino Storlugnströmmen",
+      "grade": null,
+      "lat": 61.71088,
+      "lon": 15.00044,
+      "pk": 14.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "25 Storlugnströmmen",
+      "grade": null,
+      "lat": 61.71077,
+      "lon": 15.00329,
+      "pk": 14.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Åkarlsströmmen",
+      "grade": null,
+      "lat": 61.70251,
+      "lon": 15.02909,
+      "pk": 16.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente rapido 35",
+      "grade": null,
+      "lat": 61.6752,
+      "lon": 15.0559,
+      "pk": 20.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio",
+      "grade": null,
+      "lat": 61.67492,
+      "lon": 15.05547,
+      "pk": 20.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 61.67455,
+      "lon": 15.05509,
+      "pk": 20.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "38 Krokströmmen",
+      "grade": null,
+      "lat": 61.65684,
+      "lon": 15.06305,
+      "pk": 22.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "39 Clase II",
+      "grade": "II",
+      "lat": 61.63114,
+      "lon": 15.11592,
+      "pk": 26.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "40 Clase II",
+      "grade": "II",
+      "lat": 61.63079,
+      "lon": 15.12871,
+      "pk": 27.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "CAMP HyLströmmen",
+      "grade": null,
+      "lat": 61.50712,
+      "lon": 15.29748,
+      "pk": 48.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Puebte sobre el 53 Hylströmmen",
+      "grade": null,
+      "lat": 61.50668,
+      "lon": 15.29982,
+      "pk": 49.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "53 Hylströmmen OFARBAR!!!",
+      "grade": null,
+      "lat": 61.50648,
+      "lon": 15.29979,
+      "pk": 49.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "CAMP Blommaberg",
+      "grade": null,
+      "lat": 61.50119,
+      "lon": 15.36682,
+      "pk": 53.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "60 Vinströmmen",
+      "grade": null,
+      "lat": 61.46777,
+      "lon": 15.43361,
+      "pk": 59.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fotos",
+      "grade": null,
+      "lat": 61.46724,
+      "lon": 15.43896,
+      "pk": 60.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bici escondida",
+      "grade": null,
+      "lat": 61.46868,
+      "lon": 15.43862,
+      "pk": 60.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking i",
+      "grade": null,
+      "lat": 61.46912,
+      "lon": 15.43705,
+      "pk": 60.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "PArk4Night fabuloso",
+      "grade": null,
+      "lat": 61.46901,
+      "lon": 15.43784,
+      "pk": 60.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Supermarket",
+      "grade": null,
+      "lat": 61.74108,
+      "lon": 15.1621,
+      "pk": 97.7,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 117.18,

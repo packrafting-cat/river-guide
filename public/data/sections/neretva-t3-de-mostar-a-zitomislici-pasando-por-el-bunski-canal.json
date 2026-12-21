@@ -25,6 +25,15 @@
       "name": "Whitewater Bosnia"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "25ugoarRZ6IaZegrjNxGOx",
+    "title": "Get Up - Stand Up - Bob Marley and the wailers"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -196,6 +205,208 @@
     "trailCode": "https://thetrailcode.com/rios/neretva/mostar-a-zitomislici"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.34829,
+      "lon": 17.81082,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 43.34806,
+      "lon": 17.81045,
+      "pk": 0.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.34407,
+      "lon": 17.81059,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 43.34359,
+      "lon": 17.81076,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.34219,
+      "lon": 17.81169,
+      "pk": 0.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Koski Mehmed pašina džamija",
+      "grade": null,
+      "lat": 43.33867,
+      "lon": 17.81475,
+      "pk": 1.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte vecchio di Mostar",
+      "grade": null,
+      "lat": 43.33725,
+      "lon": 17.81505,
+      "pk": 1.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lucki Most",
+      "grade": null,
+      "lat": 43.33525,
+      "lon": 17.81614,
+      "pk": 1.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 43.32936,
+      "lon": 17.81783,
+      "pk": 2.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.32656,
+      "lon": 17.81902,
+      "pk": 2.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Franje Blazevica",
+      "grade": null,
+      "lat": 43.30324,
+      "lon": 17.82657,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida de la depuradora",
+      "grade": null,
+      "lat": 43.29628,
+      "lon": 17.82542,
+      "pk": 6.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Isla",
+      "grade": null,
+      "lat": 43.29058,
+      "lon": 17.83017,
+      "pk": 7.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del tren",
+      "grade": null,
+      "lat": 43.28205,
+      "lon": 17.83197,
+      "pk": 8.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Precioso canal",
+      "grade": null,
+      "lat": 43.24147,
+      "lon": 17.83301,
+      "pk": 13.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Buna",
+      "grade": null,
+      "lat": 43.24065,
+      "lon": 17.83425,
+      "pk": 13.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del canal",
+      "grade": null,
+      "lat": 43.23778,
+      "lon": 17.83342,
+      "pk": 13.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 43.2365,
+      "lon": 17.83338,
+      "pk": 13.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 43.21391,
+      "lon": 17.796,
+      "pk": 18.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.20629,
+      "lon": 17.78888,
+      "pk": 19.62,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.95,

@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7GVvj4zJNVuBJSl6StEfn5",
+    "title": "Steely Dan - only a fool would say that"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

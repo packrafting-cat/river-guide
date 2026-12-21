@@ -33,6 +33,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "27tNWlhdAryQY04Gb2ZhUI",
+    "title": "Katy Perry - Roar"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -115,6 +124,18 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pont du Gard",
+      "grade": null,
+      "lat": 43.94739,
+      "lon": 4.53519,
+      "pk": 5.46,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.65,

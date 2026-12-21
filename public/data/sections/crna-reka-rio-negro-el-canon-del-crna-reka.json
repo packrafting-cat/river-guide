@@ -73,6 +73,208 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.kml",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/b4a4a222-25c0-11f0-a556-1f7cf1718559"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "camino hacia el Cañon",
+      "grade": null,
+      "lat": 40.97462,
+      "lon": 21.64294,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del cañón",
+      "grade": null,
+      "lat": 40.97872,
+      "lon": 21.6582,
+      "pk": 2.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primeros rápidos",
+      "grade": null,
+      "lat": 40.98009,
+      "lon": 21.65721,
+      "pk": 2.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.9987,
+      "lon": 21.66123,
+      "pk": 4.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 41.00823,
+      "lon": 21.66545,
+      "pk": 5.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.00826,
+      "lon": 21.66567,
+      "pk": 5.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Largos rápidos",
+      "grade": null,
+      "lat": 41.01142,
+      "lon": 21.67349,
+      "pk": 6.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Final largos rápidos",
+      "grade": null,
+      "lat": 41.01836,
+      "lon": 21.67745,
+      "pk": 7.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente derecha",
+      "grade": null,
+      "lat": 41.02227,
+      "lon": 21.67783,
+      "pk": 7.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 41.02319,
+      "lon": 21.67764,
+      "pk": 8.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.03357,
+      "lon": 21.67506,
+      "pk": 9.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente izquierda",
+      "grade": null,
+      "lat": 41.04257,
+      "lon": 21.6738,
+      "pk": 10.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "inicio de camino",
+      "grade": null,
+      "lat": 41.05789,
+      "lon": 21.67569,
+      "pk": 12.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vistas",
+      "grade": null,
+      "lat": 41.06405,
+      "lon": 21.67599,
+      "pk": 12.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino",
+      "grade": null,
+      "lat": 41.0746,
+      "lon": 21.67008,
+      "pk": 14.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 41.08022,
+      "lon": 21.67009,
+      "pk": 15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 41.08133,
+      "lon": 21.66855,
+      "pk": 15.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.08162,
+      "lon": 21.66845,
+      "pk": 15.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ültimos rápidos",
+      "grade": null,
+      "lat": 41.08319,
+      "lon": 21.66797,
+      "pk": 15.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 41.08765,
+      "lon": 21.6673,
+      "pk": 15.88,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 16.14,

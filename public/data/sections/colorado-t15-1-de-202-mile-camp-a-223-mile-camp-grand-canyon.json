@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -195,6 +200,478 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camp RM202",
+      "grade": null,
+      "lat": 36.05234,
+      "lon": -113.34979,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Spring Canyon",
+      "grade": null,
+      "lat": 36.01886,
+      "lon": -113.35209,
+      "pk": 3.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Below Spring Canyon Camp",
+      "grade": null,
+      "lat": 36.01531,
+      "lon": -113.35007,
+      "pk": 4.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "205 Mile Creek",
+      "grade": null,
+      "lat": 36.00868,
+      "lon": -113.33977,
+      "pk": 5.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "205 Mile (Kolb) Rapid (6)",
+      "grade": null,
+      "lat": 36.00688,
+      "lon": -113.34316,
+      "pk": 5.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "205 Mile Camp",
+      "grade": null,
+      "lat": 36.00626,
+      "lon": -113.34172,
+      "pk": 5.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Flats at RM206",
+      "grade": null,
+      "lat": 35.99865,
+      "lon": -113.33986,
+      "pk": 6.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Indian Canyon Camp",
+      "grade": null,
+      "lat": 35.98931,
+      "lon": -113.34153,
+      "pk": 7.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Indian Canyon",
+      "grade": null,
+      "lat": 35.98889,
+      "lon": -113.34355,
+      "pk": 7.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Big Bar Camp",
+      "grade": null,
+      "lat": 35.97904,
+      "lon": -113.33272,
+      "pk": 8.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "209 Mile Canyon",
+      "grade": null,
+      "lat": 35.96971,
+      "lon": -113.31891,
+      "pk": 10.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Granite Park Camp",
+      "grade": null,
+      "lat": 35.96844,
+      "lon": -113.31661,
+      "pk": 10.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Granite Canyon",
+      "grade": null,
+      "lat": 35.96767,
+      "lon": -113.31664,
+      "pk": 11.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "209 Mile Rapid (5) (large hole)",
+      "grade": null,
+      "lat": 35.96774,
+      "lon": -113.31814,
+      "pk": 11.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "209.8 Mile Camp",
+      "grade": null,
+      "lat": 35.96017,
+      "lon": -113.31909,
+      "pk": 12.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "210.2 Mile Camp",
+      "grade": null,
+      "lat": 35.95645,
+      "lon": -113.32462,
+      "pk": 12.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fall Canyon",
+      "grade": null,
+      "lat": 35.93505,
+      "lon": -113.32573,
+      "pk": 15.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fall Canyon",
+      "grade": null,
+      "lat": 35.93346,
+      "lon": -113.32721,
+      "pk": 15.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lower Fall Canyon",
+      "grade": null,
+      "lat": 35.93247,
+      "lon": -113.32732,
+      "pk": 15.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Little Bastard (LB) Rapid (3)",
+      "grade": null,
+      "lat": 35.9253,
+      "lon": -113.32931,
+      "pk": 16.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "213.1 Mile Camp",
+      "grade": null,
+      "lat": 35.9185,
+      "lon": -113.33476,
+      "pk": 17.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Pumpkin Spring Pool",
+      "grade": null,
+      "lat": 35.91638,
+      "lon": -113.33388,
+      "pk": 17.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Pumpkin Springs Camp",
+      "grade": null,
+      "lat": 35.91504,
+      "lon": -113.33437,
+      "pk": 17.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "214 Mile Creek",
+      "grade": null,
+      "lat": 35.90225,
+      "lon": -113.32603,
+      "pk": 19.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "214 Mile Camp",
+      "grade": null,
+      "lat": 35.9023,
+      "lon": -113.32447,
+      "pk": 19.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "215 Mile Canyon",
+      "grade": null,
+      "lat": 35.89527,
+      "lon": -113.3124,
+      "pk": 21.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Three Springs Canyon",
+      "grade": null,
+      "lat": 35.88572,
+      "lon": -113.30791,
+      "pk": 22.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Three Springs Rapid (2)",
+      "grade": null,
+      "lat": 35.88555,
+      "lon": -113.30943,
+      "pk": 22.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Opposite 3 Springs Camp",
+      "grade": null,
+      "lat": 35.88452,
+      "lon": -113.31016,
+      "pk": 22.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "217 Mile Rapid (5)",
+      "grade": null,
+      "lat": 35.86119,
+      "lon": -113.31216,
+      "pk": 24.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "217 Mile Canyon",
+      "grade": null,
+      "lat": 35.85912,
+      "lon": -113.31072,
+      "pk": 25.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "217 Mile Rapid Camp",
+      "grade": null,
+      "lat": 35.8579,
+      "lon": -113.31246,
+      "pk": 25.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Trail Canyon",
+      "grade": null,
+      "lat": 35.83906,
+      "lon": -113.32765,
+      "pk": 27.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Upper 220 Mile",
+      "grade": null,
+      "lat": 35.83286,
+      "lon": -113.32779,
+      "pk": 28.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "220 Mile Canyon",
+      "grade": null,
+      "lat": 35.83111,
+      "lon": -113.32809,
+      "pk": 28.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Middle 220 Mile Camp",
+      "grade": null,
+      "lat": 35.83137,
+      "lon": -113.32624,
+      "pk": 28.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower 220 Mile Camp",
+      "grade": null,
+      "lat": 35.8306,
+      "lon": -113.32686,
+      "pk": 28.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Wide Island",
+      "grade": null,
+      "lat": 35.82914,
+      "lon": -113.32677,
+      "pk": 29.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Granite Spring Rapid (2)",
+      "grade": null,
+      "lat": 35.82424,
+      "lon": -113.3298,
+      "pk": 29.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Granite Spring Rapid (2)",
+      "grade": null,
+      "lat": 35.82503,
+      "lon": -113.33166,
+      "pk": 29.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 35.81721,
+      "lon": -113.33236,
+      "pk": 30.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "221 Mile Camp RM221",
+      "grade": null,
+      "lat": 35.81391,
+      "lon": -113.33048,
+      "pk": 31.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "222 Mile Creek",
+      "grade": null,
+      "lat": 35.80533,
+      "lon": -113.32943,
+      "pk": 31.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "222 Mile Camp",
+      "grade": null,
+      "lat": 35.80447,
+      "lon": -113.33269,
+      "pk": 32.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "22 Mile Rapid (3)",
+      "grade": null,
+      "lat": 35.78584,
+      "lon": -113.34522,
+      "pk": 34.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "224 Mile Camp",
+      "grade": null,
+      "lat": 35.78427,
+      "lon": -113.34583,
+      "pk": 34.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "224.9 Mile Camp",
+      "grade": null,
+      "lat": 35.77532,
+      "lon": -113.35975,
+      "pk": 36.51,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 36.52,

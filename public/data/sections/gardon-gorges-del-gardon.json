@@ -30,6 +30,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6zC0mpGYwbNTpk9SKwh08f",
+    "title": "Eric Clapton - Wonderful Tonight"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -156,6 +165,48 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9c4e4b03f58295e6f04"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Russan",
+      "grade": null,
+      "lat": 43.9316,
+      "lon": 4.32015,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Sant Nicolas",
+      "grade": null,
+      "lat": 43.94189,
+      "lon": 4.37718,
+      "pk": 10.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa de la Baume",
+      "grade": null,
+      "lat": 43.93873,
+      "lon": 4.43123,
+      "pk": 17.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa / salto final. Clase III",
+      "grade": null,
+      "lat": 43.9511,
+      "lon": 4.47873,
+      "pk": 21.95,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.11,

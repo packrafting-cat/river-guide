@@ -26,6 +26,11 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

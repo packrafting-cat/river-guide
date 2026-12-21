@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1k1H6tegr7l3urQdHsGzFZ",
+    "title": "Vuela - Jarabe de Palo"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -127,6 +136,208 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Orna",
+      "grade": null,
+      "lat": 42.73385,
+      "lon": -0.81421,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque/desembarque",
+      "grade": null,
+      "lat": 42.71964,
+      "lon": -0.80683,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio de pescadores",
+      "grade": null,
+      "lat": 42.71967,
+      "lon": -0.80659,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela",
+      "grade": null,
+      "lat": 42.71783,
+      "lon": -0.80429,
+      "pk": 2.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Granja de Santa Lucia",
+      "grade": null,
+      "lat": 42.70652,
+      "lon": -0.7895,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking rafting",
+      "grade": null,
+      "lat": 42.70089,
+      "lon": -0.79001,
+      "pk": 4.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.70074,
+      "lon": -0.78951,
+      "pk": 4.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 42.70049,
+      "lon": -0.7895,
+      "pk": 4.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio de la Foz verde.",
+      "grade": null,
+      "lat": 42.69932,
+      "lon": -0.78873,
+      "pk": 4.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase IV 1",
+      "grade": "IV",
+      "lat": 42.6971,
+      "lon": -0.78572,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "TODO 3",
+      "grade": null,
+      "lat": 42.68454,
+      "lon": -0.78202,
+      "pk": 7.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paredes mas altas y estrechas",
+      "grade": null,
+      "lat": 42.68035,
+      "lon": -0.78129,
+      "pk": 7.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "TODO 2",
+      "grade": null,
+      "lat": 42.67912,
+      "lon": -0.78224,
+      "pk": 7.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "TODO 1",
+      "grade": null,
+      "lat": 42.67603,
+      "lon": -0.78106,
+      "pk": 8.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida del cañón",
+      "grade": null,
+      "lat": 42.67318,
+      "lon": -0.78357,
+      "pk": 8.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.66989,
+      "lon": -0.78312,
+      "pk": 9.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Posible salida",
+      "grade": null,
+      "lat": 42.66707,
+      "lon": -0.78241,
+      "pk": 9.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso al río",
+      "grade": null,
+      "lat": 42.66587,
+      "lon": -0.78339,
+      "pk": 9.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vado con camino",
+      "grade": null,
+      "lat": 42.65995,
+      "lon": -0.78189,
+      "pk": 10.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa y aforo. Solo transitable con mucho volumen y con rebu...",
+      "grade": null,
+      "lat": 42.65593,
+      "lon": -0.78595,
+      "pk": 10.8,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.83,

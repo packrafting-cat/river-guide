@@ -1,6 +1,6 @@
 {
  "pages": 1557,
- "missing": 447,
+ "missing": 1536,
  "list": [
   {
    "t": "Material",
@@ -69,6 +69,39 @@
    "example": "/ajustes/"
   },
   {
+   "t": "Créditos",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Rápidos, peligros y waypoints",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "avísanos de cualquier cambio →",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "¿Has bajado este tramo o tienes información?",
    "pages": 645,
    "langs": [
@@ -91,8 +124,151 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Fuentes y créditos",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Datos del tramo:",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Meteo:",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Perfil:",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "altitudes del GPS o de Open-Meteo (Copernicus DEM).",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Mapas:",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "© colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Todas las fuentes que usa la guía, con sus licencias:",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "/fuentes/",
+   "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Leyenda del mapa",
    "pages": 645,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Información enlazada:",
+   "pages": 620,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": ". Solo enlazamos: el contenido es de cada fuente.",
+   "pages": 620,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Fotos:",
+   "pages": 615,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Packrafting.cat (Google Fotos), salvo que se indique otra cosa.",
+   "pages": 615,
    "langs": [
     "en",
     "ca",
@@ -113,8 +289,206 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Trazado:",
+   "pages": 600,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Ruta aportada por",
+   "pages": 516,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Sergi Tur",
+   "pages": 500,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "· Packrafting.cat",
+   "pages": 500,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
+   "pages": 500,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Cauce (OpenStreetMap, orientativo)",
    "pages": 488,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "track GPS grabado en el descenso (publicado en",
+   "pages": 469,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "(Datos propios, sin API pública: solo enlazamos)",
+   "pages": 458,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "PK calculado sobre el track del tramo. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
+   "pages": 353,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "Rápidos y puntos:",
+   "pages": 353,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "waypoints del track grabado; el PK lo calcula la guía sobre el trazado.",
+   "pages": 353,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "Waypoint del track GPS",
+   "pages": 353,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "Caudal:",
+   "pages": 331,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
+   "t": "🎵 Música",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "🎵 Banda sonora del tramo",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Música:",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "reproductor de Spotify.",
+   "pages": 298,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "La canción que elegimos para este descenso:",
+   "pages": 294,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
+   "pages": 292,
    "langs": [
     "en",
     "ca",
@@ -146,6 +520,28 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
+   "t": "📍 Interés",
+   "pages": 290,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "(© Todos los derechos reservados: solo enlazamos)",
+   "pages": 287,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
    "t": "Recomendaciones de Packrafting.cat. Más detalles en",
    "pages": 270,
    "langs": [
@@ -166,6 +562,28 @@
     "it"
    ],
    "example": "/rios/abiskojakka/abisko-canyon/"
+  },
+  {
+   "t": "🌉 Puente",
+   "pages": 253,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "🌊 Rápido",
+   "pages": 230,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
    "t": "Club, guías o contacto local",
@@ -223,6 +641,28 @@
    "example": "/rios/acheront/aqueronte-springs/"
   },
   {
+   "t": "Rangos de caudal:",
+   "pages": 172,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Packrafting.cat y, si se indica, Rivermap.",
+   "pages": 172,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Dónde dormir",
    "pages": 158,
    "langs": [
@@ -243,6 +683,17 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/"
+  },
+  {
+   "t": ". Valores en tiempo real sin validar.",
+   "pages": 150,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Días en el río por mes",
@@ -267,7 +718,73 @@
    "example": "/rios/ara/broto-fiscal/"
   },
   {
+   "t": "hoja de rutas de Packrafting.cat.",
+   "pages": 129,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "cauce de",
+   "pages": 129,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
+   "t": "(ODbL)",
+   "pages": 129,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
+   "t": "© colaboradores de OpenStreetMap.",
+   "pages": 129,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
+   "t": "(Licence Ouverte (Etalab))",
+   "pages": 118,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
    "t": "Bibliografía",
+   "pages": 113,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
+   "t": "Bibliografía:",
    "pages": 113,
    "langs": [
     "en",
@@ -311,6 +828,28 @@
    "example": "/rios/acheront/aqueronte-springs/"
   },
   {
+   "t": "⛺ Acampada",
+   "pages": 106,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "Rivières nature en France",
+   "pages": 105,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "📚 Rivières nature en France",
    "pages": 104,
    "langs": [
@@ -320,6 +859,17 @@
     "it"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "🟢 Embarque alt.",
+   "pages": 94,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
   },
   {
    "t": "Vídeos (1)",
@@ -355,6 +905,17 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
+   "t": "⚠️ Peligro",
+   "pages": 64,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tiloguite-gorgas/"
+  },
+  {
    "t": "2 compañeros",
    "pages": 62,
    "langs": [
@@ -377,6 +938,50 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
+   "t": "Rápido",
+   "pages": 56,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
+   "t": "🧱 Presa / azud",
+   "pages": 55,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/t4-gorges-de-saint-georges/"
+  },
+  {
+   "t": "🚶 Porteo",
+   "pages": 54,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Rápidos y puntos (1)",
+   "pages": 52,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
+  },
+  {
    "t": "Vídeos (2)",
    "pages": 47,
    "langs": [
@@ -386,6 +991,83 @@
     "it"
    ],
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "Topo Dirk©",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "Disponible",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "Pídelo",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "(donativo para Packrafting.cat ·",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "qué son",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "Topo:",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": ", de Dirk Höwing.",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "Vídeos (3)",
@@ -410,6 +1092,39 @@
    "example": "/rios/ara/torla-broto/"
   },
   {
+   "t": "· Lees Ferry. Valores en tiempo real sin validar.",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "Camping",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/"
+  },
+  {
+   "t": "Rápidos y puntos (2)",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tiloguite-gorgas/"
+  },
+  {
    "t": "15 compañeros",
    "pages": 31,
    "langs": [
@@ -419,6 +1134,39 @@
     "it"
    ],
    "example": "/rios/colorado/t1-grand-canyon-lees-ferry-a-soap-creek-camp-marble-canyon/"
+  },
+  {
+   "t": "🚰 Agua potable",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/acheront/aqueronte-springs/"
+  },
+  {
+   "t": "Rapidos",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "Rápidos y puntos (5)",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t3-janovas-empezando-en-el-puente-de-liguearre-de-ara/"
   },
   {
    "t": "4 compañeros",
@@ -476,6 +1224,17 @@
    "example": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/"
   },
   {
+   "t": "Rápidos y puntos (4)",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cemit/canyon-cijevna/"
+  },
+  {
    "t": "Ródano › Durance",
    "pages": 21,
    "langs": [
@@ -531,6 +1290,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Rápidos y puntos (7)",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
    "t": "6 compañeros",
    "pages": 18,
    "langs": [
@@ -553,6 +1323,17 @@
    "example": "/cuencas/ebro/"
   },
   {
+   "t": "Rápidos y puntos (3)",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
    "t": "Datos en tiempo real de la demarcación Galicia-Costa (ES014): Augas de Galicia",
    "pages": 17,
    "langs": [
@@ -562,6 +1343,17 @@
     "it"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "· A252 Escaló. Valores en tiempo real sin validar.",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
   },
   {
    "t": "Ver más fotos (14)",
@@ -584,6 +1376,28 @@
     "it"
    ],
    "example": "/rios/aude/puicheric-tourozelle/"
+  },
+  {
+   "t": "un colaborador de Packrafting.cat",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
+  },
+  {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
   },
   {
    "t": "Ver más fotos (8)",
@@ -630,6 +1444,17 @@
    "example": "/rios/allier/p19-dallet-joze/"
   },
   {
+   "t": "Rapid",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
    "t": "Packraft Río Noguera Pallaresa día 1",
    "pages": 14,
    "langs": [
@@ -639,6 +1464,39 @@
     "it"
    ],
    "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
+   "t": "Rápidos y puntos (8)",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
+   "t": "Rápidos y puntos (6)",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/t4-gorges-de-saint-georges/"
+  },
+  {
+   "t": "Rápidos y puntos (10)",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/"
   },
   {
    "t": "Ver más fotos (23)",
@@ -661,6 +1519,39 @@
     "it"
    ],
    "example": "/rios/drac/clasico-mekong-camping-a-puente/"
+  },
+  {
+   "t": "Tobogan",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/fontauliere-ardeche/todo-ruta-domingo/"
+  },
+  {
+   "t": "Live - I alone",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
+  },
+  {
+   "t": "Canción del tramo: Live - I alone",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/"
   },
   {
    "t": "Ebro › Segre › Cinca",
@@ -729,6 +1620,28 @@
    "example": "/cuencas/garona/"
   },
   {
+   "t": "Primer rápido",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
+   "t": "Rápidos y puntos (14)",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t2-broto-a-fiscal/"
+  },
+  {
    "t": "Rowild PlayList Galicia Packraft Tour",
    "pages": 11,
    "langs": [
@@ -738,6 +1651,28 @@
     "it"
    ],
    "example": "/rios/burbia/"
+  },
+  {
+   "t": "🔴 Desembarque alt.",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
+   "t": "Al sur del Pirineo",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "Ver más fotos (15)",
@@ -751,6 +1686,17 @@
    "example": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/"
   },
   {
+   "t": "Augas de Galicia",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
    "t": "Ver más fotos (44)",
    "pages": 10,
    "langs": [
@@ -762,6 +1708,17 @@
    "example": "/rios/cabe/t1-alto-cabe/"
   },
   {
+   "t": "ACA (Catalunya)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
+  },
+  {
    "t": "Línea recta de embarque a desembarque (no es el recorrido)",
    "pages": 10,
    "langs": [
@@ -771,6 +1728,72 @@
     "it"
    ],
    "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
+  },
+  {
+   "t": "Desembarque la silla",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
+  },
+  {
+   "t": "Parking Silla",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
+  },
+  {
+   "t": "Inicio Piramides",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
+  },
+  {
+   "t": "Parking Mirador Tramo Piramides",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
+  },
+  {
+   "t": "Rafting Esera. Los mejores y punto! ;-)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
+  },
+  {
+   "t": "Puente romanico de Besians",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/despues-piramides-perrarua/"
   },
   {
    "t": "Ver más fotos (47)",
@@ -883,6 +1906,17 @@
    "example": "/rios/bukovica/lower/"
   },
   {
+   "t": "Rápidos y puntos (9)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch/"
+  },
+  {
    "t": "Ver más fotos (64)",
    "pages": 9,
    "langs": [
@@ -982,6 +2016,17 @@
    "example": "/cuencas/soca-isonzo/"
   },
   {
+   "t": "Rápidos y puntos (16)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
    "t": "Rowild packraft Playlist Marruecos 2024",
    "pages": 8,
    "langs": [
@@ -991,6 +2036,28 @@
     "it"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
+  },
+  {
+   "t": "Isla",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/t5-l-entre-2-gorges/"
+  },
+  {
+   "t": "Embarque alternativo",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/deza/t5-bajo-deza/"
   },
   {
    "t": "Ver más fotos (2)",
@@ -1004,6 +2071,17 @@
    "example": "/rios/doubs/presa-grobois-a-saint-hippolyte/"
   },
   {
+   "t": "· Station Embrun [La Clapière] (Durance)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
    "t": "Ver más fotos (31)",
    "pages": 8,
    "langs": [
@@ -1013,6 +2091,61 @@
     "it"
    ],
    "example": "/rios/ebro/xerta-tortosa/"
+  },
+  {
+   "t": "· A059 Gállego Santa Eulalia. Valores en tiempo real sin validar.",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/campo-eslalom-murillo/"
+  },
+  {
+   "t": "Parking rafting",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "III+",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii-2/"
+  },
+  {
+   "t": "Primer puente",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gyronde/t1-vallouise-les-vigneaux/"
+  },
+  {
+   "t": "Campo Eslalom",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gyronde-durance/ruta-completa-porteando-el-infranqueable/"
   },
   {
    "t": "Youtube packraft Explorers",
@@ -1070,6 +2203,39 @@
    "example": "/rios/noguera-pallaresa/baro-collegats/"
   },
   {
+   "t": "Pont de Santa Caterina",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Pont de les Vernedes",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "· Kršovec. Valores en tiempo real sin validar.",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
+  },
+  {
    "t": "Ulla › Deza",
    "pages": 7,
    "langs": [
@@ -1125,6 +2291,28 @@
    "example": "/libros/"
   },
   {
+   "t": "Rapido",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
+   "t": "Afluente",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
    "t": "16 compañeros",
    "pages": 7,
    "langs": [
@@ -1158,6 +2346,28 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
+   "t": "· Seuil de St Georges - Axat",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/t4-gorges-de-saint-georges/"
+  },
+  {
+   "t": "Puente peatonal",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/t5-l-entre-2-gorges/"
+  },
+  {
    "t": "Ver más fotos (68)",
    "pages": 7,
    "langs": [
@@ -1178,6 +2388,94 @@
     "it"
    ],
    "example": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/"
+  },
+  {
+   "t": "Rápido que porteamos",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Tobogan entrada kayaks",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Inicio del embudo",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Piscinas",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Pasarela sobre río Gállego",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Parking 2",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Red Hot Chili Peppers - Give it Away",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
+  },
+  {
+   "t": "Canción del tramo: Red Hot Chili Peppers - Give it Away",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/gallego/clasico-presa-pantano-pena-murillo/"
   },
   {
    "t": "Andoni Put · Kayak Ganges",
@@ -1213,6 +2511,501 @@
    "example": "/rios/kuusinkijoki/"
   },
   {
+   "t": "Tip 1: Possible punto preparación para no mojarse por el cho...",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Fotos del chorro",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "El chorro",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Mirador del aliviadero",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Aliviadero",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Punto 2 seco donde canviarse",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Puente con rapido estrecho debajo. Entrada",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Embarque con posible entrada salto medio metro",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Camino paralelo al rio",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Puente del medidor",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Ola del medidor",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Entrada al patriarca",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Puente Rio Mijares",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Salida del patriarca despues del puente. Se puede repetir!",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Salida para repetir",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Camino alternativo pero con mucha elevación",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Ràpido el Cagarro. 2 saltos possibles clase III i el paso de...",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "rapido Eyaculator",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "No esta indicado pero hay camino",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Salto de la cañas",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Parking mas grande",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Parking mirador estrecho Chillapajaros",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Dentro del tunel hay un mirador del salto de la cañas para h...",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Cable para bajar o salir del rio",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/"
+  },
+  {
+   "t": "Drosaje con mucho volumen puede ser peligroso",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Puente Yeti Emotions",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Desembarque lavadora scouting o porteo",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Lavadora",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Roc Roi balcon fotos Lavadora",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Aguas tranquilas despues de lavadora",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Inicion rapidos",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Rapids Moleta clase III+",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Rapido Totem calse IV",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Muro clase III",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "800 class IV",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Rapidos clase III",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "parking",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Pont de Gulleri",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Angel clase III",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "La Sirga clase III+",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Illa clase III+",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Rapido Pedra nova clase III",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Rapido 4 español",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Pont carretera",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
+   "t": "Camping Kayak Noguera Pallaresa",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/noguera-pallaresa/clasico-llavorsi-rialp-sort/"
+  },
+  {
    "t": "Excursión a Slap Boka",
    "pages": 7,
    "langs": [
@@ -1222,6 +3015,39 @@
     "it"
    ],
    "example": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/"
+  },
+  {
+   "t": "Only happy whent it rains - Garbage",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
+  },
+  {
+   "t": "· Nybro SMHI's station. Valores en tiempo real sin validar.",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
+  },
+  {
+   "t": "Canción del tramo: Only happy whent it rains - Garbage",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
   },
   {
    "t": "Bojana › Lago Skadar › Morača",
@@ -1356,6 +3182,28 @@
    "example": "/libros/"
   },
   {
+   "t": "Camino de salida",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
+   "t": "🚪 Escape",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p3-joncheres-chapeauroux/"
+  },
+  {
    "t": "Ver más fotos (12)",
    "pages": 6,
    "langs": [
@@ -1365,6 +3213,50 @@
     "it"
    ],
    "example": "/rios/ara/torla-broto/"
+  },
+  {
+   "t": "Playa",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aude/puicheric-tourozelle/"
+  },
+  {
+   "t": "Soap Creek Rapids",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "Rapids",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "· Deza. Valores en tiempo real sin validar.",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/deza/t1-train-section/"
   },
   {
    "t": "Ver más fotos (45)",
@@ -1400,7 +3292,7 @@
    "example": "/rios/koritnica/"
   },
   {
-   "t": "Packrafting sur l'Orb avec un débit de juste 1m³/s.",
+   "t": "Fotos espectaculares",
    "pages": 6,
    "langs": [
     "en",
@@ -1408,1899 +3300,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/orb/"
-  },
-  {
-   "t": "Packraft río Orb Rápido del Molino clase III",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/orb/"
-  },
-  {
-   "t": "Packrafting río Orb francia Segundo Tobogán presa de Maynard",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/orb/"
-  },
-  {
-   "t": "Andoni Put · Kayak Ubaye [ Les Thuiles - Ex-Infrans - Classic - Ex-Infrans du bas ]",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ubaye/"
-  },
-  {
-   "t": "Adour › Nive",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/adour/"
-  },
-  {
-   "t": "Arachthos › Metsovitikos",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/arachthos/"
-  },
-  {
-   "t": "Bojana › Lago Skadar › Cijevna/Cem",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/bojana-drin-buna/"
-  },
-  {
-   "t": "Deva › Cares",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/cantabrico-occidental/"
-  },
-  {
-   "t": "Chorokhi › Machakhela",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/coruh-chorokhi/"
-  },
-  {
-   "t": "Danubio › Sava",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Drin › Shala",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/drin/"
-  },
-  {
-   "t": "Duero › Esla",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/duero/"
-  },
-  {
-   "t": "Duero › Esla › Porma",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/duero/"
-  },
-  {
-   "t": "Duero › Paiva",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/duero-douro/"
-  },
-  {
-   "t": "Ebro › Gallego",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Segre › Noguera Ribagorçana",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ulla › Arnego",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/galicia-costa/"
-  },
-  {
-   "t": "Po › Sesia › Sermenza",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/po/"
-  },
-  {
-   "t": "Subir a la Cathedrale y visitar Taghia",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
-  },
-  {
-   "t": "Andoni Put · Kayak Alaknanda [ Middle & Lower ]",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/"
-  },
-  {
-   "t": "Ver más fotos (60)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aveyron/sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey/"
-  },
-  {
-   "t": "Ver más fotos (82)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bergantes/bajada-con-luis/"
-  },
-  {
-   "t": "Topoguia video Carlos Izquierdo",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/"
-  },
-  {
-   "t": "Ver más fotos (11)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/tortosa-amposta-3/"
-  },
-  {
-   "t": "Ver más fotos (13)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/gandara/tramo-0/"
-  },
-  {
-   "t": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/"
-  },
-  {
-   "t": "Descenso Río Jerte piraguas",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/jerte/alto-jerte/"
-  },
-  {
-   "t": "Rafting en Gredos. Gecko Turismo Activo aventura jerte",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/jerte/alto-jerte/"
-  },
-  {
-   "t": "Ver más fotos (76)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lumi-i-shales/t1-de-nderlysaj-a-ura-e-re/"
-  },
-  {
-   "t": "Intercuenca Mediterraneo Norte",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
-  },
-  {
-   "t": "Ver más fotos (134)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mar/peninsula-de-musandam/"
-  },
-  {
-   "t": "Ver más fotos (19)",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mijares/tramo-despues-embalse-sitjar/"
-  },
-  {
-   "t": "A tocar de l'aigua. La noguera Pallaresa",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
-  },
-  {
-   "t": "Upper Soca, Koritnica, ...erste Versuche im neuen Alpacka Valkyrie, European Packraft MeetUp 2023",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/soca/"
-  },
-  {
-   "t": "Kajaking in Slovenia (upper soca) at different water level",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/soca/"
-  },
-  {
-   "t": "Danubio › Sava › Kupa › Korana › Mrežnica",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Dee › Tryweryn",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/dee/"
-  },
-  {
-   "t": "Duero › Tormes",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/duero/"
-  },
-  {
-   "t": "Ebro › Ega › Urederra",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ganges › Alaknanda",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ganges/"
-  },
-  {
-   "t": "Ganges › Bhagirathi",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ganges/"
-  },
-  {
-   "t": "Ganges › Alaknanda › Pindar",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ganges/"
-  },
-  {
-   "t": "Loira › Vienne",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/loira/"
-  },
-  {
-   "t": "Miño › Sil › Lor",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Miño › Sil › Cabe",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Oum Er-Rbia › El Abid › Ahansal › Melloul",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/oum-er-rbia/"
-  },
-  {
-   "t": "Po › Dora Baltea › Ayasse",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/po/"
-  },
-  {
-   "t": "Rioni › Tskhenitskhali",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rioni/"
-  },
-  {
-   "t": "Ródano › Saona › Doubs",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Gardon",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Isère",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Isère › Drac › Séveraisse",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Sorgue",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Isère › Drac › Souloise",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Tajo › Alagon › Jerte",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/tajo/"
-  },
-  {
-   "t": "Vjosa › Voidomatis",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/vjosa-aoos/"
-  },
-  {
-   "t": "Ver más fotos (38)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/"
-  },
-  {
-   "t": "Ver más fotos (29)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
-  },
-  {
-   "t": "Packraft gorges Ardeche Rainbow Arco Iris Arc de Sant Martí",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "Ver más fotos (24)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ayasse/pontboset-frontiere/"
-  },
-  {
-   "t": "Ebro › Guadalope › Bergantes › Calders",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bergantes/bajada-con-carlos/"
-  },
-  {
-   "t": "Carlos Izquierdo Cabriel en Vimeo",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabriel/contreras-presa-de-miralsol-a-puente-de-vadocanas/"
-  },
-  {
-   "t": "Ver más fotos (3)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cinca/congosto-de-las-devotas/"
-  },
-  {
-   "t": "Ver más fotos (54)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t11-de-granite-narrows-a-matkab-hotel-camp/"
-  },
-  {
-   "t": "Ver más fotos (127)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t4-grand-canyon-eminence-camp-a-kwagunt-camp/"
-  },
-  {
-   "t": "Ver más fotos (79)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t6-grand-canyon-cardenas-camp-a-cremation-camp/"
-  },
-  {
-   "t": "Ver más fotos (109)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/deza/t1-train-section/"
-  },
-  {
-   "t": "Andoni Put · Kayak Durance [ Briançon Gorge - L'Argentière - Sunshine Run ]",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/durance/"
-  },
-  {
-   "t": "Ver más fotos (9)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/desfiladero-de-los-hocinos/"
-  },
-  {
-   "t": "Ver más fotos (18)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/jerea/cascada-del-penon-de-tobalina/"
-  },
-  {
-   "t": "Gargantas del Infierno",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/jerte/alto-jerte/"
-  },
-  {
-   "t": "Ver más fotos (16)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mandakini/t1-lower-mandakini/"
-  },
-  {
-   "t": "Ver más fotos (20)",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/melloul/puente-de-hierro-catedral/"
-  },
-  {
-   "t": "Packraft rio NIve/Errobi",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/nive-irrobi/"
-  },
-  {
-   "t": "Ebro › Segre › Noguera Pallaresa › Llau De Comalga",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/"
-  },
-  {
-   "t": "cualquier compañero",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/borradores/"
-  },
-  {
-   "t": "Rowild Packraft",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/colaboradores/"
-  },
-  {
-   "t": "Adour › Gave de Pau",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/adour/"
-  },
-  {
-   "t": "Adour › Gave de Pau › Ousse",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/adour/"
-  },
-  {
-   "t": "Aliákmonas › Venetikos › Mileapotamos",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/aliakmonas/"
-  },
-  {
-   "t": "Aliákmonas › Venetikos",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/aliakmonas/"
-  },
-  {
-   "t": "Bojana › Lago Skadar › Morača › Mala Rijeka",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/bojana-drin-buna/"
-  },
-  {
-   "t": "Bojana › Lago Skadar › Morača › Mrtvica",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/bojana-drin-buna/"
-  },
-  {
-   "t": "Bojana › Lago Skadar › Morača › Mrtvica › Sjevernica (por confirmar)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/bojana-drin-buna/"
-  },
-  {
-   "t": "Bojana › Lago Skadar › Morača › Zeta",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/bojana-drin-buna/"
-  },
-  {
-   "t": "Sella › Ponga",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/cantabrico-occidental/"
-  },
-  {
-   "t": "Clyde › Leven › Loch Lomond › Falloch",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/clyde/"
-  },
-  {
-   "t": "Colorado › San Juan",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/colorado/"
-  },
-  {
-   "t": "Intercuenca Mediterraneo Norte › Rec D'en Barral",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/cuencas-internas-de-cataluna/"
-  },
-  {
-   "t": "Llobregat › Cardener",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/cuencas-internas-de-cataluna/"
-  },
-  {
-   "t": "Francoli › D'anguera › Rasa Dels Prats › Barranc Del Tossal Gros",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/cuencas-internas-de-cataluna/"
-  },
-  {
-   "t": "Danubio › Inn",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Sava › Drina › Piva › Komarnica",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Isar › Loisach",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Inn › Salzach › Saalach",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Inn › Sanna",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Sava › Una › Unac",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Danubio › Sava › Vrbas",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Dordoña › Vézère",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/dordona/"
-  },
-  {
-   "t": "Duero › Esla › Porma › Arroyo De Pinzon",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/duero/"
-  },
-  {
-   "t": "Ebro › Jerea",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Najerilla",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › Nela",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ebro › De Siurana",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Ganges › Alaknanda › Mandakini",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/ganges/"
-  },
-  {
-   "t": "Garona › Tarn › Aveyron",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/garona/"
-  },
-  {
-   "t": "Garona › Lot",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/garona/"
-  },
-  {
-   "t": "Glomma › Gudbrandsdalslågen",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/glomma/"
-  },
-  {
-   "t": "Usumacinta › Tulijá › Shumulja",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/grijalva-usumacinta/"
-  },
-  {
-   "t": "Grijalva › La Venta",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/grijalva-usumacinta/"
-  },
-  {
-   "t": "Guadalquivir › Guadiato",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/guadalquivir/"
-  },
-  {
-   "t": "Humber › Trent",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/humber/"
-  },
-  {
-   "t": "Sonella O Rio Seco › Barranc De Ratils › Barranc Del Salvador › Barranco De Beniparrel",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/jucar/"
-  },
-  {
-   "t": "Mijares › Rambla De La Viuda",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/jucar/"
-  },
-  {
-   "t": "Kalix › Kaitum",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/kalix/"
-  },
-  {
-   "t": "Koutajoki › Kuusinkijoki",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/koutajoki-kovda/"
-  },
-  {
-   "t": "Miño › Sil",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Miño › Sil › Cua › Burbia",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Miño › Sil › Cabrera",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Neretva › Bregava",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/neretva/"
-  },
-  {
-   "t": "Paatsjoki › lago Inari › Juutuanjoki",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/paatsjoki-pasvik/"
-  },
-  {
-   "t": "Po › Sesia › Sermenza › Egua",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/po/"
-  },
-  {
-   "t": "Po › Sesia › Sorba",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/po/"
-  },
-  {
-   "t": "Rin › Aar",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rin/"
-  },
-  {
-   "t": "Rioni › Lukhunistkali",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rioni/"
-  },
-  {
-   "t": "Rioni › Tekhuri",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rioni/"
-  },
-  {
-   "t": "Ródano › Durance › Ubaye › Bachelard",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Ródano › Arve › Giffre",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Seman › Osum",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/seman/"
-  },
-  {
-   "t": "Tay › Loch Tay › Dochart",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/tay/"
-  },
-  {
-   "t": "Tay › Tummel",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/tay/"
-  },
-  {
-   "t": "Torne › Torneträsk › Abiskojåkka",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/torne/"
-  },
-  {
-   "t": "Vardar › Crna Reka",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/vardar/"
-  },
-  {
-   "t": "Vjosa › Langarica",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/vjosa-aoos/"
-  },
-  {
-   "t": "recorrido 36, p. 105",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Ver más fotos (42)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
-  },
-  {
-   "t": "The Trail Code · Lower",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arachthos/"
-  },
-  {
-   "t": "Ver más fotos (33)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/"
-  },
-  {
-   "t": "Pacraft surfing a las gorgas del Ardeche",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "Packraft río Ardèche",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "El impresionante del río Arnego",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Ver más fotos (83)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bergantes/bajada-con-carlos/"
-  },
-  {
-   "t": "Andoni Put · Kayak Bhagirathi",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bhagirathi/"
-  },
-  {
-   "t": "Rivermap · Upper",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bukovica/"
-  },
-  {
-   "t": "Kayak Cabe Upper and Lower Andoni Put",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabe/"
-  },
-  {
-   "t": "Ver más fotos (85)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t12-de-matkab-hotel-a-fern-glen-canyon-camp/"
-  },
-  {
-   "t": "Ver más fotos (198)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon/"
-  },
-  {
-   "t": "Ver más fotos (111)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/t8-crystal-camp-a-bass-camp/"
-  },
-  {
-   "t": "Kayaking in Galicia | Deza | Upper + Classic 3&4 @ 48m³",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/deza/"
-  },
-  {
-   "t": "Andoni Put · Kayak Dora Baltea [ Pré-Saint-Didier - Morgex & Leverogne - Chavonne ]",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dora-baltea/"
-  },
-  {
-   "t": "Drac Packraft Mekong Festival",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drac/clasico-mekong-camping-a-puente/"
-  },
-  {
-   "t": "France 2020-07-25: Packrafting / Kayaking Drôme",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
-  },
-  {
-   "t": "On descend la Drôme en Brompton et Packraft !!",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
-  },
-  {
-   "t": "50km en Packraft sur la Drôme",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/"
-  },
-  {
-   "t": "Ver más fotos (36)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/hoces-del-alto-ebro-y-rudron/"
-  },
-  {
-   "t": "Ver más fotos (25)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ebro/primaveral-del-ebre-2026-kayak-espada-millars/"
-  },
-  {
-   "t": "Ver más fotos (62)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/esla/t1-de-cremenes-a-sabero/"
-  },
-  {
-   "t": "Ver más fotos (37)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ganges/dia-3-wet-ganges-expedition-india/"
-  },
-  {
-   "t": "Datos en tiempo real de la demarcación Guadalquivir (ES050): Confederación Hidrográfica del Guadalquivir",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guadalquivir/clasico-despues-embalse-del-tranco/"
-  },
-  {
-   "t": "Rowild Packraft · GUIL RIVER AIGUILLES - L'ANGE GARDIEN",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/"
-  },
-  {
-   "t": "Packraft Foz de Lumbier, la Ola",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/irati/foz-de-lumbier/"
-  },
-  {
-   "t": "Kutkajoki Upper Caide Youtube",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/kitkajoki/"
-  },
-  {
-   "t": "Caide yOUTUBE",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/kitkajoki/"
-  },
-  {
-   "t": "Ver más fotos (48)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
-  },
-  {
-   "t": "Rowild Video Melloul",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/melloul/"
-  },
-  {
-   "t": "Ver más fotos (81)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/"
-  },
-  {
-   "t": "Packraft Rio NIve",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/nive-irrobi/"
-  },
-  {
-   "t": "Bikerafting Finestres Montrebei",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/"
-  },
-  {
-   "t": "Andoni Put · Kayak Middle Pindar",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/pindar/"
-  },
-  {
-   "t": "Caide youtube Savinajoki",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/savinajoki-koutajoki/"
-  },
-  {
-   "t": "Kayak tram final del riu Segre",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/segre/"
-  },
-  {
-   "t": "Rowild Packraft Sermenza",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/"
-  },
-  {
-   "t": "Packraft Severaisse",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/"
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
   }
  ]
 }

@@ -21,6 +21,11 @@
   "duration": "2h30m",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -84,6 +89,248 @@
   },
   "companions": [],
   "companionsOthers": 8,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.35064,
+      "lon": 78.9759,
+      "pk": 0.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de Tilwara",
+      "grade": null,
+      "lat": 30.34401,
+      "lon": 78.97422,
+      "pk": 0.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Tilwara bridge",
+      "grade": null,
+      "lat": 30.34346,
+      "lon": 78.97355,
+      "pk": 0.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.33768,
+      "lon": 78.96764,
+      "pk": 1.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.33561,
+      "lon": 78.96864,
+      "pk": 2.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.33342,
+      "lon": 78.96798,
+      "pk": 2.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.33019,
+      "lon": 78.96772,
+      "pk": 2.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.32609,
+      "lon": 78.96838,
+      "pk": 3.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.32359,
+      "lon": 78.96686,
+      "pk": 3.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.3205,
+      "lon": 78.96569,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.31874,
+      "lon": 78.96727,
+      "pk": 4.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Nanu Rápido",
+      "grade": null,
+      "lat": 30.31726,
+      "lon": 78.9698,
+      "pk": 4.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.31695,
+      "lon": 78.97032,
+      "pk": 4.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.3153,
+      "lon": 78.96999,
+      "pk": 4.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.31081,
+      "lon": 78.97168,
+      "pk": 5.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.31231,
+      "lon": 78.97477,
+      "pk": 5.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.31269,
+      "lon": 78.97652,
+      "pk": 6.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.3126,
+      "lon": 78.97888,
+      "pk": 6.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.30185,
+      "lon": 78.97744,
+      "pk": 7.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.3,
+      "lon": 78.97865,
+      "pk": 8.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.29804,
+      "lon": 78.97667,
+      "pk": 8.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.29603,
+      "lon": 78.97803,
+      "pk": 8.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.29473,
+      "lon": 78.97917,
+      "pk": 8.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Foot bridge Rudrapayag",
+      "grade": null,
+      "lat": 30.28863,
+      "lon": 78.97944,
+      "pk": 9.64,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.67,

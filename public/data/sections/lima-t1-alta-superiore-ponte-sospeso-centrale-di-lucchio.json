@@ -25,6 +25,15 @@
       "name": "Rafting Rockonda"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3bE5slaVEfaDreqARl6k4M",
+    "title": "Yellow Ledbetter - Pearl Jam"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -151,6 +160,38 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.04855,
+      "lon": 10.76247,
+      "pk": 0.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte Di Castruccio",
+      "grade": null,
+      "lat": 44.03911,
+      "lon": 10.75004,
+      "pk": 2.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Desembarque central de Lucchio",
+      "grade": null,
+      "lat": 44.03994,
+      "lon": 10.72584,
+      "pk": 4.55,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.55,

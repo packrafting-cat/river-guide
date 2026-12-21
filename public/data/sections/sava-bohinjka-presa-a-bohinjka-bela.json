@@ -21,6 +21,11 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

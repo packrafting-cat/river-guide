@@ -29,6 +29,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "03kCR9HZpX5muU7D8xYPOL",
+    "title": "Sara Bareilles - Many the miles"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -165,6 +174,178 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7550"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.93069,
+      "lon": 3.70291,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarreig",
+      "grade": null,
+      "lat": 43.92747,
+      "lon": 3.70836,
+      "pk": 0.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Picnic Area",
+      "grade": null,
+      "lat": 43.92144,
+      "lon": 3.72265,
+      "pk": 1.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapide de la S",
+      "grade": null,
+      "lat": 43.91683,
+      "lon": 3.727,
+      "pk": 2.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 43.91305,
+      "lon": 3.73701,
+      "pk": 4.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorgas",
+      "grade": null,
+      "lat": 43.91208,
+      "lon": 3.73621,
+      "pk": 4.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorgas",
+      "grade": null,
+      "lat": 43.86318,
+      "lon": 3.72047,
+      "pk": 10.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 43.84224,
+      "lon": 3.69455,
+      "pk": 16.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.84301,
+      "lon": 3.69582,
+      "pk": 16.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tramo en bici",
+      "grade": null,
+      "lat": 43.84972,
+      "lon": 3.70603,
+      "pk": 18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.89038,
+      "lon": 3.73153,
+      "pk": 23.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.92162,
+      "lon": 3.72514,
+      "pk": 28.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente",
+      "grade": null,
+      "lat": 43.92176,
+      "lon": 3.72474,
+      "pk": 28.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa, Azud de Laroque",
+      "grade": null,
+      "lat": 43.92173,
+      "lon": 3.72439,
+      "pk": 28.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Base nautique",
+      "grade": null,
+      "lat": 43.92222,
+      "lon": 3.72328,
+      "pk": 28.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sainte Marie Madeleine",
+      "grade": null,
+      "lat": 43.92249,
+      "lon": 3.7231,
+      "pk": 28.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.92583,
+      "lon": 3.71557,
+      "pk": 29.16,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 30.69,

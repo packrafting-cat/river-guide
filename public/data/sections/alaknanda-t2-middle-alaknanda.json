@@ -21,6 +21,11 @@
   "duration": "3h30m",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -85,6 +90,258 @@
     "kml": "https://drive.google.com/uc?export=download&id=1-tHdAOT48nufMWnynUt7C4vSzsIwIcMA",
     "trailCode": "https://thetrailcode.com/rios/alaknanda/alaknanda-adventure-resort-al-puente-de-narsu-lagasari"
   },
+  "points": [
+    {
+      "type": "camp",
+      "name": "Alaknanda Adventure Resort and Rafting Camp",
+      "grade": null,
+      "lat": 30.29825,
+      "lon": 79.29707,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29565,
+      "lon": 79.29736,
+      "pk": 0.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29407,
+      "lon": 79.29405,
+      "pk": 0.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29555,
+      "lon": 79.28681,
+      "pk": 1.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29446,
+      "lon": 79.27753,
+      "pk": 2.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29098,
+      "lon": 79.27275,
+      "pk": 3.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.28928,
+      "lon": 79.26963,
+      "pk": 3.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.28921,
+      "lon": 79.26923,
+      "pk": 3.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.28973,
+      "lon": 79.2682,
+      "pk": 3.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.29209,
+      "lon": 79.2614,
+      "pk": 4.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Rahee Bridge",
+      "grade": null,
+      "lat": 30.28567,
+      "lon": 79.24651,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.28395,
+      "lon": 79.24556,
+      "pk": 6.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.27784,
+      "lon": 79.23644,
+      "pk": 7.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26661,
+      "lon": 79.21912,
+      "pk": 9.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26399,
+      "lon": 79.2162,
+      "pk": 10.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26462,
+      "lon": 79.21531,
+      "pk": 10.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26499,
+      "lon": 79.21371,
+      "pk": 10.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26704,
+      "lon": 79.21045,
+      "pk": 11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26794,
+      "lon": 79.20441,
+      "pk": 11.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26814,
+      "lon": 79.19456,
+      "pk": 12.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26879,
+      "lon": 79.19133,
+      "pk": 12.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.27025,
+      "lon": 79.18779,
+      "pk": 13.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.26825,
+      "lon": 79.17858,
+      "pk": 14.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.26956,
+      "lon": 79.17083,
+      "pk": 15.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.28544,
+      "lon": 79.16805,
+      "pk": 17.17,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17.28,

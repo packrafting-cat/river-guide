@@ -21,6 +21,15 @@
     "park": "Jouarres l'Étang",
     "do": "Kayak rio Aude y la via verde del Canal Du Midi"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3DV0DO7GweUc75R38P6mOe",
+    "title": "Faith No More - Cuckoo for Caca"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -127,6 +132,18 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "232 Mile Camp",
+      "grade": null,
+      "lat": 35.77557,
+      "lon": -113.36011,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.74,

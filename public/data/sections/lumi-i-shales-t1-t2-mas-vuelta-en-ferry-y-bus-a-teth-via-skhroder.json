@@ -23,6 +23,15 @@
   "extra": {
     "stay": "Bar caffe camping “NATYRA”"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5ISnW7BWKRID5Qw93CwTrf",
+    "title": "Sweet hitch-hiker - Creedence Clearware Revival"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -155,6 +164,108 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.33904,
+      "lon": 19.77197,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.30949,
+      "lon": 19.79324,
+      "pk": 6.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.28823,
+      "lon": 19.79649,
+      "pk": 8.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del cañon",
+      "grade": null,
+      "lat": 42.28426,
+      "lon": 19.79812,
+      "pk": 9.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sendero",
+      "grade": null,
+      "lat": 42.22919,
+      "lon": 19.80788,
+      "pk": 16.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.20008,
+      "lon": 19.80567,
+      "pk": 21.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio sendero",
+      "grade": null,
+      "lat": 42.2002,
+      "lon": 19.80577,
+      "pk": 21.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.199,
+      "lon": 19.80714,
+      "pk": 21.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.1983,
+      "lon": 19.80748,
+      "pk": 21.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.1978,
+      "lon": 19.8079,
+      "pk": 22.05,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.2,

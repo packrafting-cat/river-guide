@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "BTT, Ascenso al Triglav"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "70LcF31zb1H0PyJoS1Sx1r",
+    "title": "Radiohead - Creep"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -145,6 +154,38 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27872,
+      "lon": 13.56251,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 46.27572,
+      "lon": 13.5699,
+      "pk": 0.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27442,
+      "lon": 13.57206,
+      "pk": 1.03,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.03,

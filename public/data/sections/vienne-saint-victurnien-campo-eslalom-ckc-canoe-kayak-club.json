@@ -22,6 +22,15 @@
       "name": "CKC Canoë Kayak Club"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2yov5ZvEDLxgelHXWSWB21",
+    "title": "Boby McFerrin - Don't worry be happy"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

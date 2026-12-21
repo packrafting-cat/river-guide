@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -101,6 +106,118 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Liguerre de Ara",
+      "grade": null,
+      "lat": 42.47904,
+      "lon": -0.08064,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Dos ramas. La izquierda con un final mas spicy, la derecha rápido más largo",
+      "grade": null,
+      "lat": 42.47388,
+      "lon": -0.04349,
+      "pk": 3.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante de Lacort",
+      "grade": null,
+      "lat": 42.47266,
+      "lon": -0.02879,
+      "pk": 5.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo",
+      "grade": null,
+      "lat": 42.46635,
+      "lon": -0.00119,
+      "pk": 8.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro. Paso sifonado Janovas",
+      "grade": null,
+      "lat": 42.46645,
+      "lon": -0.00052,
+      "pk": 8.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del puente Colgante de Janovas. Clase III",
+      "grade": "III",
+      "lat": 42.46585,
+      "lon": 0.00149,
+      "pk": 8.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante Janovas",
+      "grade": null,
+      "lat": 42.46587,
+      "lon": 0.00179,
+      "pk": 8.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del cañón de janovas",
+      "grade": null,
+      "lat": 42.46573,
+      "lon": 0.00251,
+      "pk": 8.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido interesante. Clase III",
+      "grade": "III",
+      "lat": 42.457,
+      "lon": 0.04908,
+      "pk": 13.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A-1604",
+      "grade": null,
+      "lat": 42.45012,
+      "lon": 0.05691,
+      "pk": 15.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Sobre El Río Ara",
+      "grade": null,
+      "lat": 42.44421,
+      "lon": 0.066,
+      "pk": 16.12,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 16.15,

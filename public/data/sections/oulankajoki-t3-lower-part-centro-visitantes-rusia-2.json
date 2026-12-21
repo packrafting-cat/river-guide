@@ -28,6 +28,15 @@
     "eat": "Basecamp Oulanka",
     "park": "(93850) Kuusamo - 115 Jäkälämutkantie"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2bCQHF9gdG5BNDVuEIEnNk",
+    "title": "Michael Jackson - Smooth criminal"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -118,6 +127,178 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Karkunhierro trail portage",
+      "grade": null,
+      "lat": 66.36733,
+      "lon": 29.31967,
+      "pk": 0.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 66.36735,
+      "lon": 29.3206,
+      "pk": 0.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Kiutagongas rapids clase V. Portear",
+      "grade": null,
+      "lat": 66.36782,
+      "lon": 29.32774,
+      "pk": 1.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Picnic",
+      "grade": null,
+      "lat": 66.3679,
+      "lon": 29.3304,
+      "pk": 1.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barbacoa",
+      "grade": null,
+      "lat": 66.36762,
+      "lon": 29.33434,
+      "pk": 1.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Area acampada",
+      "grade": null,
+      "lat": 66.36914,
+      "lon": 29.3375,
+      "pk": 1.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Otro rapido complicado",
+      "grade": null,
+      "lat": 66.36961,
+      "lon": 29.33685,
+      "pk": 1.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Embarque alternativo para portear rapidos",
+      "grade": null,
+      "lat": 66.37067,
+      "lon": 29.33673,
+      "pk": 1.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fuego area picnic",
+      "grade": null,
+      "lat": 66.35688,
+      "lon": 29.37084,
+      "pk": 4.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 1",
+      "grade": null,
+      "lat": 66.35662,
+      "lon": 29.3706,
+      "pk": 4.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente 2 Karkunhierros trail",
+      "grade": null,
+      "lat": 66.35644,
+      "lon": 29.37137,
+      "pk": 5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque/desembarque",
+      "grade": null,
+      "lat": 66.35003,
+      "lon": 29.45572,
+      "pk": 9.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking pista",
+      "grade": null,
+      "lat": 66.34881,
+      "lon": 29.45733,
+      "pk": 9.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Ansakamppa Refugio",
+      "grade": null,
+      "lat": 66.34881,
+      "lon": 29.44307,
+      "pk": 10.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Picnic area",
+      "grade": null,
+      "lat": 66.34826,
+      "lon": 29.44527,
+      "pk": 10.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aitanniti",
+      "grade": null,
+      "lat": 66.32888,
+      "lon": 29.53152,
+      "pk": 17.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio con fuegoa",
+      "grade": null,
+      "lat": 66.32887,
+      "lon": 29.5316,
+      "pk": 17.45,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 25.47,

@@ -21,6 +21,11 @@
   "duration": "3–4 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -297,6 +302,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/sainte-enimie-a-la-malene"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Cascade de saint Chély",
+      "grade": null,
+      "lat": 44.3361,
+      "lon": 3.38359,
+      "pk": 5.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Château de la Caze",
+      "grade": null,
+      "lat": 44.33566,
+      "lon": 3.3584,
+      "pk": 8.54,
+      "desc": "Castillo-hotel junto al Tarn. https://chateaudelacaze.com/eng/contact Google Maps: https://www.google.com/maps?q=44.3356613,3.3583986",
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.89,

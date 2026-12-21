@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -101,6 +110,48 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 41.91841,
+      "lon": 0.17583,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ferrocarril",
+      "grade": null,
+      "lat": 41.9188,
+      "lon": 0.1757,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "NO pasar canal izquierdo",
+      "grade": null,
+      "lat": 41.82414,
+      "lon": 0.13885,
+      "pk": 13.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A1235",
+      "grade": null,
+      "lat": 41.72589,
+      "lon": 0.13686,
+      "pk": 27.04,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 27.19,

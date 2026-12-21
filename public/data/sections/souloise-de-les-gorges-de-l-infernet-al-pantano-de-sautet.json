@@ -27,6 +27,15 @@
     "stay": "Riviers du Drac Camping",
     "do": "Les sources de les Guillardes, la via ferrata de les Etroits"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3cdmLOVYY9vht4a1THRJcZ",
+    "title": "Lukas Graham - You are not there"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

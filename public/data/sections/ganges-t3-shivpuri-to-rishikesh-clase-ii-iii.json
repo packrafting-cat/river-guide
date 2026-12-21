@@ -21,6 +21,11 @@
   "duration": "2h30m",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -67,6 +72,198 @@
   },
   "companions": [],
   "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Return to Sender 2nd Rapid | Grade III",
+      "grade": "III",
+      "lat": 30.13231,
+      "lon": 78.39048,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Roller Coaster clase III",
+      "grade": "III",
+      "lat": 30.12109,
+      "lon": 78.3889,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sandhya beach",
+      "grade": null,
+      "lat": 30.12121,
+      "lon": 78.38712,
+      "pk": 2.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tee Of Rapid",
+      "grade": null,
+      "lat": 30.11995,
+      "lon": 78.37939,
+      "pk": 2.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.11672,
+      "lon": 78.37708,
+      "pk": 3.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parry River",
+      "grade": null,
+      "lat": 30.11713,
+      "lon": 78.37677,
+      "pk": 3.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.11761,
+      "lon": 78.37559,
+      "pk": 3.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Club House Rapid",
+      "grade": null,
+      "lat": 30.11769,
+      "lon": 78.37019,
+      "pk": 3.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inititation Rapid clase II",
+      "grade": "II",
+      "lat": 30.12505,
+      "lon": 78.35807,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Neelkanth Bridge",
+      "grade": null,
+      "lat": 30.12685,
+      "lon": 78.35354,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Osho Ganga Dham",
+      "grade": null,
+      "lat": 30.13061,
+      "lon": 78.34789,
+      "pk": 6.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Double Trouble clase II",
+      "grade": "II",
+      "lat": 30.13496,
+      "lon": 78.33668,
+      "pk": 7.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Neem beach",
+      "grade": null,
+      "lat": 30.13338,
+      "lon": 78.33131,
+      "pk": 8.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lakshman Jhula",
+      "grade": null,
+      "lat": 30.12621,
+      "lon": 78.33,
+      "pk": 9.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hill Turn Rapid",
+      "grade": null,
+      "lat": 30.125,
+      "lon": 78.32522,
+      "pk": 9.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ram Jhula",
+      "grade": null,
+      "lat": 30.12335,
+      "lon": 78.31443,
+      "pk": 10.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embarcadero orilla izquierda",
+      "grade": null,
+      "lat": 30.12201,
+      "lon": 78.31396,
+      "pk": 11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embarcadero orilla derecha Ganges",
+      "grade": null,
+      "lat": 30.12257,
+      "lon": 78.31149,
+      "pk": 11.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking taxis Rikshaws",
+      "grade": null,
+      "lat": 30.12269,
+      "lon": 78.31057,
+      "pk": 11.24,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.49,

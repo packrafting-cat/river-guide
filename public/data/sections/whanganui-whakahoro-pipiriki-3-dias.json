@@ -24,6 +24,9 @@
     "stay": "Refugios y zonas de acampada a lo largo del río: John Coull Hut y Tieke Kainga (refugio y camping)",
     "do": "Caminata al Bridge to Nowhere (unos 40 min, día 2); cueva Puraroto con cascada, poco antes del final"
   },
+  "author": {
+    "name": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

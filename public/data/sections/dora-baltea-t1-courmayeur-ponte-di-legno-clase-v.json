@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5YBVDvTSSSiqv7KZDeUlXA",
+    "title": "Renegades of Funk - Rage Against The Machine"
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,

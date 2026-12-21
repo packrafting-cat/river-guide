@@ -27,6 +27,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -206,6 +215,118 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente EDF",
+      "grade": null,
+      "lat": 42.77202,
+      "lon": 2.21297,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Central hidoreléctica",
+      "grade": null,
+      "lat": 42.77179,
+      "lon": 2.21246,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.77752,
+      "lon": 2.2183,
+      "pk": 0.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Parking empresas rafting",
+      "grade": null,
+      "lat": 42.77847,
+      "lon": 2.21867,
+      "pk": 0.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido entrada Gorgas St Gerorges",
+      "grade": null,
+      "lat": 42.78337,
+      "lon": 2.22065,
+      "pk": 1.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorges St Georges",
+      "grade": null,
+      "lat": 42.78359,
+      "lon": 2.22104,
+      "pk": 1.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido salida Gorges St Georges",
+      "grade": null,
+      "lat": 42.78743,
+      "lon": 2.22249,
+      "pk": 2.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente EDF",
+      "grade": null,
+      "lat": 42.78795,
+      "lon": 2.22235,
+      "pk": 2.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa medidor caudal",
+      "grade": null,
+      "lat": 42.79048,
+      "lon": 2.2216,
+      "pk": 2.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan en la orilla derecha",
+      "grade": null,
+      "lat": 42.79048,
+      "lon": 2.22167,
+      "pk": 2.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Auxat",
+      "grade": null,
+      "lat": 42.79507,
+      "lon": 2.2252,
+      "pk": 3.03,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.17,

@@ -27,6 +27,11 @@
     },
     "park": "Área AC Tortosa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

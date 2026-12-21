@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -174,6 +179,488 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "(Upper) Blacktail Camp",
+      "grade": null,
+      "lat": 36.23993,
+      "lon": -112.47133,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "122 Mile Canyon",
+      "grade": null,
+      "lat": 36.24473,
+      "lon": -112.50626,
+      "pk": 3.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "122 Mile Canyon Camp",
+      "grade": null,
+      "lat": 36.24417,
+      "lon": -112.50791,
+      "pk": 3.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Forster Camp",
+      "grade": null,
+      "lat": 36.24453,
+      "lon": -112.51677,
+      "pk": 4.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Forster Rapid (5)",
+      "grade": null,
+      "lat": 36.24589,
+      "lon": -112.51751,
+      "pk": 4.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Forster Camp",
+      "grade": null,
+      "lat": 36.24844,
+      "lon": -112.5208,
+      "pk": 4.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "124.1 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.25438,
+      "lon": -112.52641,
+      "pk": 5.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "126.4 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.25431,
+      "lon": -112.52789,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "126.4 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.26069,
+      "lon": -112.53017,
+      "pk": 6.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 36.26579,
+      "lon": -112.52946,
+      "pk": 7.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Fossil Camp",
+      "grade": null,
+      "lat": 36.27079,
+      "lon": -112.52579,
+      "pk": 7.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Fossil Rapid (5)",
+      "grade": null,
+      "lat": 36.27121,
+      "lon": -112.52365,
+      "pk": 8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Fossil Camp",
+      "grade": null,
+      "lat": 36.27747,
+      "lon": -112.51802,
+      "pk": 8.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "126.4 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.28063,
+      "lon": -112.50715,
+      "pk": 9.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Randy's Rock Camp",
+      "grade": null,
+      "lat": 36.2837,
+      "lon": -112.50264,
+      "pk": 10.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "127 Mile o Randys Rock Rapid (3)",
+      "grade": null,
+      "lat": 36.28439,
+      "lon": -112.5026,
+      "pk": 10.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "127 Mile Canyon",
+      "grade": null,
+      "lat": 36.28893,
+      "lon": -112.49795,
+      "pk": 11.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "127 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.28919,
+      "lon": -112.49999,
+      "pk": 11.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 36.30064,
+      "lon": -112.49494,
+      "pk": 12.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "127.6 Mile Canyon",
+      "grade": null,
+      "lat": 36.30114,
+      "lon": -112.49631,
+      "pk": 12.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Narrows Camp",
+      "grade": null,
+      "lat": 36.30118,
+      "lon": -112.49547,
+      "pk": 12.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "128 mile creek",
+      "grade": null,
+      "lat": 36.3086,
+      "lon": -112.48494,
+      "pk": 13.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "128 Mile Rapid (4)",
+      "grade": null,
+      "lat": 36.30991,
+      "lon": -112.48627,
+      "pk": 13.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Specter Chasm",
+      "grade": null,
+      "lat": 36.31515,
+      "lon": -112.47964,
+      "pk": 14.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Specter Rapid (6)",
+      "grade": null,
+      "lat": 36.31529,
+      "lon": -112.47794,
+      "pk": 14.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bedrock Canyon",
+      "grade": null,
+      "lat": 36.32771,
+      "lon": -112.4597,
+      "pk": 16.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Bedrock Rapid (7)",
+      "grade": null,
+      "lat": 36.3297,
+      "lon": -112.46215,
+      "pk": 17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Bedrock Camp",
+      "grade": null,
+      "lat": 36.33617,
+      "lon": -112.45583,
+      "pk": 17.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Galloway Camp",
+      "grade": null,
+      "lat": 36.34368,
+      "lon": -112.45402,
+      "pk": 18.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Galloway Canyon",
+      "grade": null,
+      "lat": 36.34405,
+      "lon": -112.45229,
+      "pk": 18.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Deubendorff Rapid (7)",
+      "grade": null,
+      "lat": 36.34454,
+      "lon": -112.45497,
+      "pk": 18.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Stone Creek Canyon",
+      "grade": null,
+      "lat": 36.34747,
+      "lon": -112.4521,
+      "pk": 19.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Talking Heads Camp",
+      "grade": null,
+      "lat": 36.36279,
+      "lon": -112.46107,
+      "pk": 21.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Midle Granite Gorge",
+      "grade": null,
+      "lat": 36.36684,
+      "lon": -112.46431,
+      "pk": 21.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Racetrack Camp",
+      "grade": null,
+      "lat": 36.36911,
+      "lon": -112.46631,
+      "pk": 21.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tapeats Creek",
+      "grade": null,
+      "lat": 36.37258,
+      "lon": -112.46765,
+      "pk": 22.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tapeheads Rapid (5)",
+      "grade": null,
+      "lat": 36.37044,
+      "lon": -112.46981,
+      "pk": 22.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Tapeats Camp",
+      "grade": null,
+      "lat": 36.37144,
+      "lon": -112.4712,
+      "pk": 22.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "134 Mile rapid",
+      "grade": null,
+      "lat": 36.37446,
+      "lon": -112.4775,
+      "pk": 23.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bonita Creek",
+      "grade": null,
+      "lat": 36.37612,
+      "lon": -112.47671,
+      "pk": 23.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above Owl Eyes Camp",
+      "grade": null,
+      "lat": 36.37711,
+      "lon": -112.48262,
+      "pk": 23.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "135 Mile Rapid",
+      "grade": null,
+      "lat": 36.37841,
+      "lon": -112.48496,
+      "pk": 23.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Granite Narrows",
+      "grade": null,
+      "lat": 36.38516,
+      "lon": -112.49981,
+      "pk": 25.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Junebug Camp",
+      "grade": null,
+      "lat": 36.38672,
+      "lon": -112.50378,
+      "pk": 25.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Across Deer Creek Camp",
+      "grade": null,
+      "lat": 36.38746,
+      "lon": -112.5073,
+      "pk": 26.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Deer Creek FallsCeer Creck Falls Stop",
+      "grade": null,
+      "lat": 36.38879,
+      "lon": -112.50796,
+      "pk": 26.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Deer Creek Falls Rapid",
+      "grade": null,
+      "lat": 36.38829,
+      "lon": -112.50871,
+      "pk": 26.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Oc's Camp",
+      "grade": null,
+      "lat": 36.38821,
+      "lon": -112.51291,
+      "pk": 26.68,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 26.68,

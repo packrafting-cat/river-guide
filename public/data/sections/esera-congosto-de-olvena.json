@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "20I8RduZC2PWMWTDCZuuAN",
+    "title": "Take me out - Franz Ferdinand"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -107,6 +116,168 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 42.12432,
+      "lon": 0.31105,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.11707,
+      "lon": 0.29566,
+      "pk": 1.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paredes escalada",
+      "grade": null,
+      "lat": 42.11707,
+      "lon": 0.29529,
+      "pk": 1.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.11662,
+      "lon": 0.2951,
+      "pk": 1.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.1167,
+      "lon": 0.29488,
+      "pk": 1.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio canal Aragón Catalunya",
+      "grade": null,
+      "lat": 42.11421,
+      "lon": 0.29316,
+      "pk": 1.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 42.11435,
+      "lon": 0.29293,
+      "pk": 1.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "PELIGRO",
+      "grade": null,
+      "lat": 42.11436,
+      "lon": 0.29301,
+      "pk": 1.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pinturas rupestres",
+      "grade": null,
+      "lat": 42.10743,
+      "lon": 0.28743,
+      "pk": 2.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.1052,
+      "lon": 0.28796,
+      "pk": 3.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sendero de bajada al río?",
+      "grade": null,
+      "lat": 42.10531,
+      "lon": 0.28763,
+      "pk": 3.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de San Andres",
+      "grade": null,
+      "lat": 42.10539,
+      "lon": 0.28516,
+      "pk": 3.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de la Sierra",
+      "grade": null,
+      "lat": 42.10568,
+      "lon": 0.26274,
+      "pk": 5.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cueva del Moro",
+      "grade": null,
+      "lat": 42.10496,
+      "lon": 0.26052,
+      "pk": 5.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.10008,
+      "lon": 0.24795,
+      "pk": 7.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del diablo",
+      "grade": null,
+      "lat": 42.10018,
+      "lon": 0.24784,
+      "pk": 7.03,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.55,

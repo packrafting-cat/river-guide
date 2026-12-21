@@ -28,6 +28,15 @@
     "stay": "Campings de la confluencia con el Tara",
     "eat": "andela Tavern"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "79EctjVa6Z8tDmjnGWC03c",
+    "title": "Linda Rondstadt - Crazy"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -119,6 +128,38 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.29431,
+      "lon": 18.85168,
+      "pk": 2.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.32994,
+      "lon": 18.85106,
+      "pk": 6.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Campings",
+      "grade": null,
+      "lat": 43.34783,
+      "lon": 18.84046,
+      "pk": 9.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.13,

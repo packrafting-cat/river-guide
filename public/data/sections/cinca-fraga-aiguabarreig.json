@@ -23,6 +23,15 @@
   "extra": {
     "park": "Área Autocaravanas la Granga d'Escarp"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1x1XQqhBViz4opcpwc7FVs",
+    "title": "Steely Dan - Reelin' in the years"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -87,6 +96,28 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Monestir de Santa Maria d'Escarp",
+      "grade": null,
+      "lat": 41.4309,
+      "lon": 0.35561,
+      "pk": 2.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 41.5194,
+      "lon": 0.34805,
+      "pk": 13.38,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 26.12,

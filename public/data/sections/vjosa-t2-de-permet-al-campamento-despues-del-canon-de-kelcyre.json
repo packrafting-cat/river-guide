@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -123,6 +128,88 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.23395,
+      "lon": 20.35711,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.2476,
+      "lon": 20.33269,
+      "pk": 3.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.28712,
+      "lon": 20.23703,
+      "pk": 15.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.30624,
+      "lon": 20.20535,
+      "pk": 18.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Blue Eye",
+      "grade": null,
+      "lat": 40.30554,
+      "lon": 20.18279,
+      "pk": 21.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cañón de Kelcyre",
+      "grade": null,
+      "lat": 40.30134,
+      "lon": 20.1736,
+      "pk": 22.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.29657,
+      "lon": 20.16148,
+      "pk": 23.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waterfalls",
+      "grade": null,
+      "lat": 40.29639,
+      "lon": 20.1612,
+      "pk": 23.25,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 26.26,

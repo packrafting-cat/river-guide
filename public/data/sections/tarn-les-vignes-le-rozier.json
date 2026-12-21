@@ -30,6 +30,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7wsCBrBldsIOlz8scW7DZW",
+    "title": "Manel - Imagina't un nen"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -130,6 +139,28 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 44.27922,
+      "lon": 3.22951,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "cAMPING",
+      "grade": null,
+      "lat": 44.19153,
+      "lon": 3.20342,
+      "pk": 11.14,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.16,

@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6yCjhDzcVIfxvTjBKhhn7P",
+    "title": "No Doubt - Sunday Morning"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -157,6 +166,98 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.77578,
+      "lon": 19.39529,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Camino ver en OpenStreetMap",
+      "grade": null,
+      "lat": 42.77431,
+      "lon": 19.39336,
+      "pk": 0.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.77378,
+      "lon": 19.39297,
+      "pk": 0.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 42.76544,
+      "lon": 19.39058,
+      "pk": 1.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.76473,
+      "lon": 19.3905,
+      "pk": 1.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.75517,
+      "lon": 19.39147,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente con medidor",
+      "grade": null,
+      "lat": 42.71948,
+      "lon": 19.36983,
+      "pk": 7.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Mrtvica",
+      "grade": null,
+      "lat": 42.71903,
+      "lon": 19.3676,
+      "pk": 7.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso",
+      "grade": null,
+      "lat": 42.71021,
+      "lon": 19.37257,
+      "pk": 9.01,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.41,

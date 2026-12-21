@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -289,6 +294,428 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Clear Creek Camp",
+      "grade": null,
+      "lat": 36.08168,
+      "lon": -112.03396,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Creek Camp",
+      "grade": null,
+      "lat": 36.08306,
+      "lon": -112.03902,
+      "pk": 0.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Zoroaster Rapid (5)",
+      "grade": null,
+      "lat": 36.0836,
+      "lon": -112.04108,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Zoroaster Camp",
+      "grade": null,
+      "lat": 36.08296,
+      "lon": -112.0416,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "85 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.08551,
+      "lon": -112.04479,
+      "pk": 1.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "85 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.08623,
+      "lon": -112.04603,
+      "pk": 1.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cremation Creeek",
+      "grade": null,
+      "lat": 36.09152,
+      "lon": -112.06351,
+      "pk": 2.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Cremation Camp",
+      "grade": null,
+      "lat": 36.10009,
+      "lon": -112.08256,
+      "pk": 4.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Cremation Camp",
+      "grade": null,
+      "lat": 36.10013,
+      "lon": -112.08388,
+      "pk": 5.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Black BridgePuente colgante Kaibab",
+      "grade": null,
+      "lat": 36.10099,
+      "lon": -112.0894,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bright Angel Creek",
+      "grade": null,
+      "lat": 36.09987,
+      "lon": -112.09187,
+      "pk": 5.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bright Angel Trail",
+      "grade": null,
+      "lat": 36.09721,
+      "lon": -112.09579,
+      "pk": 6.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Bright Angel Trail Bridge",
+      "grade": null,
+      "lat": 36.09783,
+      "lon": -112.09552,
+      "pk": 6.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pipe Creek",
+      "grade": null,
+      "lat": 36.09799,
+      "lon": -112.11091,
+      "pk": 7.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bright Angel trail",
+      "grade": null,
+      "lat": 36.09695,
+      "lon": -112.11196,
+      "pk": 7.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Pipe Creek Rapid (3)",
+      "grade": null,
+      "lat": 36.0991,
+      "lon": -112.11222,
+      "pk": 7.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Pipe Creek Camp",
+      "grade": null,
+      "lat": 36.09833,
+      "lon": -112.11587,
+      "pk": 8.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Horn Creek",
+      "grade": null,
+      "lat": 36.0978,
+      "lon": -112.134,
+      "pk": 10.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Horn Creek Rapid (8)",
+      "grade": null,
+      "lat": 36.09945,
+      "lon": -112.13434,
+      "pk": 10.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper 91 Mile Creek Camp",
+      "grade": null,
+      "lat": 36.10559,
+      "lon": -112.14534,
+      "pk": 11.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "91 Mile Creek Camp",
+      "grade": null,
+      "lat": 36.10638,
+      "lon": -112.14676,
+      "pk": 11.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "91 Mile Creek",
+      "grade": null,
+      "lat": 36.10762,
+      "lon": -112.14684,
+      "pk": 11.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Trinity Creek Camp",
+      "grade": null,
+      "lat": 36.10658,
+      "lon": -112.15313,
+      "pk": 12.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above Salt Creek Camp",
+      "grade": null,
+      "lat": 36.10122,
+      "lon": -112.1639,
+      "pk": 13.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salt Creek",
+      "grade": null,
+      "lat": 36.09879,
+      "lon": -112.16914,
+      "pk": 13.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Salt Creek Camp",
+      "grade": null,
+      "lat": 36.09957,
+      "lon": -112.17013,
+      "pk": 13.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salt Creek Rapids (3)",
+      "grade": null,
+      "lat": 36.09962,
+      "lon": -112.17069,
+      "pk": 13.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Granite Camp",
+      "grade": null,
+      "lat": 36.09749,
+      "lon": -112.18194,
+      "pk": 15.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Granite Rapid (8)",
+      "grade": null,
+      "lat": 36.09847,
+      "lon": -112.18312,
+      "pk": 15.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Monument Creek",
+      "grade": null,
+      "lat": 36.09672,
+      "lon": -112.18443,
+      "pk": 15.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower granite Camp",
+      "grade": null,
+      "lat": 36.09816,
+      "lon": -112.1845,
+      "pk": 15.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "94 Mile Creek",
+      "grade": null,
+      "lat": 36.09763,
+      "lon": -112.19882,
+      "pk": 16.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Hermit Camp",
+      "grade": null,
+      "lat": 36.09922,
+      "lon": -112.20897,
+      "pk": 17.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hermit Creek trail",
+      "grade": null,
+      "lat": 36.09869,
+      "lon": -112.20968,
+      "pk": 17.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hermit Rapid (8)",
+      "grade": null,
+      "lat": 36.10006,
+      "lon": -112.2094,
+      "pk": 17.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hermit Rapids Campground",
+      "grade": null,
+      "lat": 36.10002,
+      "lon": -112.21081,
+      "pk": 17.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Travertine Canyon",
+      "grade": null,
+      "lat": 36.10271,
+      "lon": -112.2189,
+      "pk": 18.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bull Schist Camp",
+      "grade": null,
+      "lat": 36.10757,
+      "lon": -112.22367,
+      "pk": 19.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Schist Camp",
+      "grade": null,
+      "lat": 36.10785,
+      "lon": -112.22552,
+      "pk": 19.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Boucher Camp",
+      "grade": null,
+      "lat": 36.11482,
+      "lon": -112.23056,
+      "pk": 20.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Boucher Creek",
+      "grade": null,
+      "lat": 36.11545,
+      "lon": -112.23137,
+      "pk": 20.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Down Boucher Camp",
+      "grade": null,
+      "lat": 36.11678,
+      "lon": -112.23092,
+      "pk": 20.5,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 20.5,

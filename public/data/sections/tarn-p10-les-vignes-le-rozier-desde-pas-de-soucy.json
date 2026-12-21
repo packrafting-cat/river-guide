@@ -30,6 +30,11 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -323,6 +328,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/les-vignes-al-puente-de-le-rozier"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 44.27922,
+      "lon": 3.22951,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "cAMPING",
+      "grade": null,
+      "lat": 44.19153,
+      "lon": 3.20342,
+      "pk": 11.14,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.16,

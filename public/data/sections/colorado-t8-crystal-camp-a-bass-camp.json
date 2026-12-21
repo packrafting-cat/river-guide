@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -216,6 +221,358 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Upper Boucher Camp",
+      "grade": null,
+      "lat": 36.11499,
+      "lon": -112.23067,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Boucher Rapid (4)",
+      "grade": null,
+      "lat": 36.11597,
+      "lon": -112.22986,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Down Boucher Camp",
+      "grade": null,
+      "lat": 36.11735,
+      "lon": -112.23114,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Crystal Rapid (8)",
+      "grade": null,
+      "lat": 36.1347,
+      "lon": -112.24284,
+      "pk": 2.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Crystal Creek",
+      "grade": null,
+      "lat": 36.13585,
+      "lon": -112.24349,
+      "pk": 2.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Crystal Rapid (8)",
+      "grade": null,
+      "lat": 36.13458,
+      "lon": -112.24444,
+      "pk": 2.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Above Tuna Rapids Camp",
+      "grade": null,
+      "lat": 36.14211,
+      "lon": -112.258,
+      "pk": 4.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tuna Creek",
+      "grade": null,
+      "lat": 36.14357,
+      "lon": -112.25679,
+      "pk": 4.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tuna Creek Rapid (6)",
+      "grade": null,
+      "lat": 36.14311,
+      "lon": -112.2585,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Lower Tuna (Willie's Necktie) Rapid (4)",
+      "grade": null,
+      "lat": 36.1457,
+      "lon": -112.26278,
+      "pk": 4.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Tuna Camp",
+      "grade": null,
+      "lat": 36.14494,
+      "lon": -112.26438,
+      "pk": 4.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Nixon Rock",
+      "grade": null,
+      "lat": 36.14498,
+      "lon": -112.26541,
+      "pk": 4.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Agate Rapid (3)",
+      "grade": null,
+      "lat": 36.14403,
+      "lon": -112.28008,
+      "pk": 6.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sapphire Canyon",
+      "grade": null,
+      "lat": 36.14502,
+      "lon": -112.29151,
+      "pk": 7.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Sapphire Rapid (7)",
+      "grade": null,
+      "lat": 36.14708,
+      "lon": -112.29215,
+      "pk": 7.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Turquoise Canyon",
+      "grade": null,
+      "lat": 36.15275,
+      "lon": -112.3028,
+      "pk": 8.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Turquoise Rapid (3)",
+      "grade": null,
+      "lat": 36.15357,
+      "lon": -112.30291,
+      "pk": 8.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "New Shady Grove Camp",
+      "grade": null,
+      "lat": 36.16556,
+      "lon": -112.30639,
+      "pk": 10.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "103 Mile Camp",
+      "grade": null,
+      "lat": 36.16853,
+      "lon": -112.30695,
+      "pk": 10.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Emerald Camp",
+      "grade": null,
+      "lat": 36.17957,
+      "lon": -112.30862,
+      "pk": 11.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Emerald Canyon",
+      "grade": null,
+      "lat": 36.18034,
+      "lon": -112.3077,
+      "pk": 11.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Emerald Rapid (5)",
+      "grade": null,
+      "lat": 36.18001,
+      "lon": -112.30931,
+      "pk": 11.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ruby Rapid (5)",
+      "grade": null,
+      "lat": 36.1895,
+      "lon": -112.31541,
+      "pk": 12.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Serpentine Rapid (7)",
+      "grade": null,
+      "lat": 36.19349,
+      "lon": -112.3191,
+      "pk": 13.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ruby Canyon",
+      "grade": null,
+      "lat": 36.19313,
+      "lon": -112.32066,
+      "pk": 13.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Serpentine Rapid (7)",
+      "grade": null,
+      "lat": 36.20266,
+      "lon": -112.32528,
+      "pk": 14.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Serpentine Canyon",
+      "grade": null,
+      "lat": 36.2022,
+      "lon": -112.32608,
+      "pk": 14.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Hotauta Camp",
+      "grade": null,
+      "lat": 36.22721,
+      "lon": -112.33691,
+      "pk": 17.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bass Canyon",
+      "grade": null,
+      "lat": 36.2287,
+      "lon": -112.33914,
+      "pk": 17.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Ross Wheeler Camp",
+      "grade": null,
+      "lat": 36.22947,
+      "lon": -112.33887,
+      "pk": 17.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hotauta Canyon",
+      "grade": null,
+      "lat": 36.2306,
+      "lon": -112.33743,
+      "pk": 17.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Bass Rapid (4)",
+      "grade": null,
+      "lat": 36.23075,
+      "lon": -112.33897,
+      "pk": 18.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Parkins Inscription Camp",
+      "grade": null,
+      "lat": 36.23314,
+      "lon": -112.33945,
+      "pk": 18.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bass Crossing Camp",
+      "grade": null,
+      "lat": 36.23705,
+      "lon": -112.34221,
+      "pk": 18.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bass Camp",
+      "grade": null,
+      "lat": 36.23796,
+      "lon": -112.34472,
+      "pk": 19.06,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.06,

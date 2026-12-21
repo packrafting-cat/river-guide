@@ -89,6 +89,28 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Embarque debajo del salto de Piode",
+      "grade": null,
+      "lat": 45.77056,
+      "lon": 8.05032,
+      "pk": null,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 45.79249,
+      "lon": 8.11707,
+      "pk": null,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/sesia/piode-scopello-desembarque-confirmado/",

@@ -26,6 +26,15 @@
     },
     "stay": "Base de Govin Kayak Gredos"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1bhKFWkQ4cQtk9GOgx7jb5",
+    "title": "Patty Drew - Hard to handle"
+  },
   "grade": "III (IV)",
   "gmin": 3,
   "gmax": 3,
@@ -148,6 +157,188 @@
   },
   "companions": [],
   "companionsOthers": 6,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.34137,
+      "lon": -5.32441,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.33451,
+      "lon": -5.35043,
+      "pk": 2.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.33543,
+      "lon": -5.35988,
+      "pk": 3.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso al río",
+      "grade": null,
+      "lat": 40.3338,
+      "lon": -5.36993,
+      "pk": 4.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Paso de la presa de la piscifactoria",
+      "grade": null,
+      "lat": 40.33059,
+      "lon": -5.38172,
+      "pk": 5.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos de la piscifactoria",
+      "grade": null,
+      "lat": 40.32961,
+      "lon": -5.38866,
+      "pk": 6.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pariking",
+      "grade": null,
+      "lat": 40.33049,
+      "lon": -5.39541,
+      "pk": 6.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque desembarque alternativo",
+      "grade": null,
+      "lat": 40.33037,
+      "lon": -5.39509,
+      "pk": 6.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque / desembarque alternativo",
+      "grade": null,
+      "lat": 40.32814,
+      "lon": -5.39954,
+      "pk": 7.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.32798,
+      "lon": -5.39947,
+      "pk": 7.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.32369,
+      "lon": -5.41022,
+      "pk": 8.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Toboganes",
+      "grade": null,
+      "lat": 40.32311,
+      "lon": -5.42914,
+      "pk": 10.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.32893,
+      "lon": -5.44132,
+      "pk": 12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.32914,
+      "lon": -5.44429,
+      "pk": 12.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.32835,
+      "lon": -5.45315,
+      "pk": 13.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido que portee",
+      "grade": null,
+      "lat": 40.32809,
+      "lon": -5.45425,
+      "pk": 13.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Base Govin Kayak Gredos",
+      "grade": null,
+      "lat": 40.32806,
+      "lon": -5.46393,
+      "pk": 14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Último rápido",
+      "grade": null,
+      "lat": 40.32719,
+      "lon": -5.46526,
+      "pk": 14.09,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.16,

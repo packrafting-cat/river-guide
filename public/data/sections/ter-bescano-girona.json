@@ -25,6 +25,15 @@
       "name": "Club Kayak Salt-Ter"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2ceA7CWWx6yIHdzppN8nLF",
+    "title": "Foo Fighters - February Stars"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

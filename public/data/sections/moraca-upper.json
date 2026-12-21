@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6yCjhDzcVIfxvTjBKhhn7P",
+    "title": "No Doubt - Sunday Morning"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -114,6 +123,128 @@
     "kml": "https://drive.google.com/uc?export=download&id=12rABZAIhbKIbodSEy-fkT7icLeIAVHKw",
     "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77f1"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido potente",
+      "grade": null,
+      "lat": 42.8681,
+      "lon": 19.30979,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Ratinje",
+      "grade": null,
+      "lat": 42.85357,
+      "lon": 19.32264,
+      "pk": 2.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.84887,
+      "lon": 19.33148,
+      "pk": 3.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.84878,
+      "lon": 19.33145,
+      "pk": 3.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Boulder garden rapid",
+      "grade": null,
+      "lat": 42.8462,
+      "lon": 19.3361,
+      "pk": 3.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.8361,
+      "lon": 19.34632,
+      "pk": 5.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.83613,
+      "lon": 19.34646,
+      "pk": 5.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.8242,
+      "lon": 19.36872,
+      "pk": 7.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.82428,
+      "lon": 19.36878,
+      "pk": 8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio rápido larguisimo Boulder Garden",
+      "grade": null,
+      "lat": 42.8167,
+      "lon": 19.38346,
+      "pk": 9.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.78773,
+      "lon": 19.39266,
+      "pk": 13.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal en mal estado",
+      "grade": null,
+      "lat": 42.77567,
+      "lon": 19.39528,
+      "pk": 15.39,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.4,

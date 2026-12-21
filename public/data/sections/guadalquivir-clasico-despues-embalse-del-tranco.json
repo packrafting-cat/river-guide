@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -113,6 +118,288 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286475822.kml",
     "trailCode": "https://thetrailcode.com/rios/guadalquivir/del-puente-de-los-agustines-al-puente-de-ortega"
   },
+  "points": [
+    {
+      "type": "water",
+      "name": "Fuente Charco del Aceite",
+      "grade": null,
+      "lat": 38.17879,
+      "lon": -2.83117,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Agua de la presa",
+      "grade": null,
+      "lat": 38.17877,
+      "lon": -2.83136,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de los Agustines",
+      "grade": null,
+      "lat": 38.17893,
+      "lon": -2.83559,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Low head dam -> Se puede navegar",
+      "grade": null,
+      "lat": 38.17898,
+      "lon": -2.83594,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 38.17941,
+      "lon": -2.83677,
+      "pk": 0.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18068,
+      "lon": -2.8419,
+      "pk": 0.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18077,
+      "lon": -2.84308,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18126,
+      "lon": -2.84394,
+      "pk": 1.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18194,
+      "lon": -2.84531,
+      "pk": 1.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Molino de Saro",
+      "grade": null,
+      "lat": 38.18264,
+      "lon": -2.85017,
+      "pk": 1.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.1841,
+      "lon": -2.85194,
+      "pk": 2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vivienda rural Natao",
+      "grade": null,
+      "lat": 38.19087,
+      "lon": -2.86638,
+      "pk": 3.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18855,
+      "lon": -2.87202,
+      "pk": 4.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18593,
+      "lon": -2.87753,
+      "pk": 4.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18627,
+      "lon": -2.88061,
+      "pk": 5.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18657,
+      "lon": -2.88206,
+      "pk": 5.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18588,
+      "lon": -2.88468,
+      "pk": 5.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Rompecalzas",
+      "grade": null,
+      "lat": 38.18579,
+      "lon": -2.88535,
+      "pk": 5.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 38.18614,
+      "lon": -2.88668,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque alternativo 1",
+      "grade": null,
+      "lat": 38.18577,
+      "lon": -2.89096,
+      "pk": 6.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 38.18469,
+      "lon": -2.89314,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 38.18408,
+      "lon": -2.89583,
+      "pk": 6.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque alternativo",
+      "grade": null,
+      "lat": 38.17953,
+      "lon": -2.91063,
+      "pk": 8.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 38.17997,
+      "lon": -2.91186,
+      "pk": 8.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida evitando el bloqueo",
+      "grade": null,
+      "lat": 38.18147,
+      "lon": -2.92058,
+      "pk": 9.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 38.18279,
+      "lon": -2.92116,
+      "pk": 9.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bloqueo total del río",
+      "grade": null,
+      "lat": 38.18121,
+      "lon": -2.92155,
+      "pk": 9.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ortega",
+      "grade": null,
+      "lat": 38.1755,
+      "lon": -2.92741,
+      "pk": 10.8,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.8,

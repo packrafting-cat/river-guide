@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -78,6 +83,58 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Central hidroelectrica",
+      "grade": null,
+      "lat": 40.26139,
+      "lon": 20.4676,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.25894,
+      "lon": 20.46485,
+      "pk": 0.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Impresionante y estrecho cañón",
+      "grade": null,
+      "lat": 40.25387,
+      "lon": 20.45296,
+      "pk": 2.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuentes termales",
+      "grade": null,
+      "lat": 40.24476,
+      "lon": 20.43392,
+      "pk": 4.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de piedra",
+      "grade": null,
+      "lat": 40.24436,
+      "lon": 20.43246,
+      "pk": 4.62,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.09,

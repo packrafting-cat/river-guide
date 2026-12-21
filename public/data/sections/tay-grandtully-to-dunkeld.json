@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -174,6 +179,148 @@
     "trailCode": "https://thetrailcode.com/rios/tay/grandtully-a-dunkeld"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Último rapido tramo anterior clase III",
+      "grade": "III",
+      "lat": 56.65926,
+      "lon": -3.7736,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A827",
+      "grade": null,
+      "lat": 56.65892,
+      "lon": -3.75472,
+      "pk": 1.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pinatcree Island",
+      "grade": null,
+      "lat": 56.65737,
+      "lon": -3.7532,
+      "pk": 1.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Wes Mains Island",
+      "grade": null,
+      "lat": 56.65528,
+      "lon": -3.74862,
+      "pk": 1.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Haugh Island",
+      "grade": null,
+      "lat": 56.65158,
+      "lon": -3.72274,
+      "pk": 3.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Balnaguard Burn",
+      "grade": null,
+      "lat": 56.64885,
+      "lon": -3.70163,
+      "pk": 4.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Balnamuir Burn",
+      "grade": null,
+      "lat": 56.64702,
+      "lon": -3.6958,
+      "pk": 5.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Logierait Viaduct",
+      "grade": null,
+      "lat": 56.64672,
+      "lon": -3.68358,
+      "pk": 6.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "River Tummel",
+      "grade": null,
+      "lat": 56.64081,
+      "lon": -3.66824,
+      "pk": 7.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lamb Island",
+      "grade": null,
+      "lat": 56.63266,
+      "lon": -3.65136,
+      "pk": 9.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Dalguise Viaduct",
+      "grade": null,
+      "lat": 56.6126,
+      "lon": -3.63905,
+      "pk": 11.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Dowally Island",
+      "grade": null,
+      "lat": 56.61209,
+      "lon": -3.63489,
+      "pk": 12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A9",
+      "grade": null,
+      "lat": 56.57555,
+      "lon": -3.62183,
+      "pk": 16.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Dunkeld Bridge",
+      "grade": null,
+      "lat": 56.56375,
+      "lon": -3.58522,
+      "pk": 19.93,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

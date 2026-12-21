@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -96,6 +101,198 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.51907,
+      "lon": 42.64027,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51175,
+      "lon": 42.63746,
+      "pk": 2.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.50886,
+      "lon": 42.63833,
+      "pk": 3.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.5026,
+      "lon": 42.63856,
+      "pk": 4.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluentes orilla izquierda",
+      "grade": null,
+      "lat": 42.50206,
+      "lon": 42.63885,
+      "pk": 4.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.50041,
+      "lon": 42.6375,
+      "pk": 4.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla izquierda",
+      "grade": null,
+      "lat": 42.49605,
+      "lon": 42.63431,
+      "pk": 4.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla derecha",
+      "grade": null,
+      "lat": 42.4959,
+      "lon": 42.63285,
+      "pk": 5.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla izquierda",
+      "grade": null,
+      "lat": 42.49263,
+      "lon": 42.62909,
+      "pk": 5.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aluente orilla izquierda",
+      "grade": null,
+      "lat": 42.49035,
+      "lon": 42.6235,
+      "pk": 6.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.46191,
+      "lon": 42.5966,
+      "pk": 10.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Okatse river. Okatse canyon",
+      "grade": null,
+      "lat": 42.44112,
+      "lon": 42.55847,
+      "pk": 15.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco por la derecha",
+      "grade": null,
+      "lat": 42.43681,
+      "lon": 42.56003,
+      "pk": 15.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.43153,
+      "lon": 42.56441,
+      "pk": 16.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Isla",
+      "grade": null,
+      "lat": 42.42883,
+      "lon": 42.55979,
+      "pk": 17.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco por la derecha",
+      "grade": null,
+      "lat": 42.41988,
+      "lon": 42.54051,
+      "pk": 19.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.41876,
+      "lon": 42.49196,
+      "pk": 23.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Hostel Bridge",
+      "grade": null,
+      "lat": 42.41484,
+      "lon": 42.47911,
+      "pk": 25.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "POsible desembarque Hostel bridge",
+      "grade": null,
+      "lat": 42.41406,
+      "lon": 42.47622,
+      "pk": 25.48,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 26.02,

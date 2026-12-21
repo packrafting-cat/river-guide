@@ -29,6 +29,15 @@
     "park": "Coves de Benifallet",
     "do": "Via ferrata Penyaflor"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6ADbZPiWZNsaCiIvsg5iq6",
+    "title": "Manel - Benvolgut"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -85,6 +94,78 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "info",
+      "name": "Fi del camí de barrufemes. Inici de pista",
+      "grade": null,
+      "lat": 41.00804,
+      "lon": 0.56591,
+      "pk": 7.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Castell de Miravet",
+      "grade": null,
+      "lat": 41.03568,
+      "lon": 0.59395,
+      "pk": 12.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Escales de pujada a MIravet",
+      "grade": null,
+      "lat": 41.03501,
+      "lon": 0.59527,
+      "pk": 12.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Església Vella",
+      "grade": null,
+      "lat": 41.03564,
+      "lon": 0.59604,
+      "pk": 12.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador",
+      "grade": null,
+      "lat": 41.03584,
+      "lon": 0.59641,
+      "pk": 12.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bars",
+      "grade": null,
+      "lat": 41.037,
+      "lon": 0.59763,
+      "pk": 12.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embarcador de Miravet",
+      "grade": null,
+      "lat": 41.03671,
+      "lon": 0.59932,
+      "pk": 13.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

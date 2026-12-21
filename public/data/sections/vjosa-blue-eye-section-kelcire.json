@@ -25,6 +25,15 @@
       "name": "Rowild packraft"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3GfOAdcoc3X5GPiiXmpBjK",
+    "title": "Blur - Song two"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -86,6 +95,18 @@
     "trailCode": "https://thetrailcode.com/rios/vjosa/la-playa-aguas-arriba-de-kelcyre-al-puente-de-dragot"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Blue eye",
+      "grade": null,
+      "lat": 40.30567,
+      "lon": 20.18307,
+      "pk": 21.77,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 33.02,

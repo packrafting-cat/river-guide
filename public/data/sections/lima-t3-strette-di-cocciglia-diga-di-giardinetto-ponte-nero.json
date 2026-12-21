@@ -25,6 +25,15 @@
       "name": "Rafting Rockonda"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3bE5slaVEfaDreqARl6k4M",
+    "title": "Yellow Ledbetter - Pearl Jam"
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -147,6 +156,28 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "PELIGRO. PORTEO ESTRECHO DE COCCIGLIA",
+      "grade": null,
+      "lat": 44.0432,
+      "lon": 10.66439,
+      "pk": 0.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.03791,
+      "lon": 10.6629,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.5,

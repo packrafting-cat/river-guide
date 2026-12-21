@@ -18,6 +18,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -97,6 +102,478 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Historic Navajo Bridge",
+      "grade": null,
+      "lat": 36.81729,
+      "lon": -111.63166,
+      "pk": 7.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping area",
+      "grade": null,
+      "lat": 36.80995,
+      "lon": -111.63567,
+      "pk": 8.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Badger creek rapids",
+      "grade": null,
+      "lat": 36.77332,
+      "lon": -111.65603,
+      "pk": 13.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Areas",
+      "grade": null,
+      "lat": 36.76374,
+      "lon": -111.66251,
+      "pk": 14.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Area",
+      "grade": null,
+      "lat": 36.76266,
+      "lon": -111.66324,
+      "pk": 14.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping area",
+      "grade": null,
+      "lat": 36.75491,
+      "lon": -111.66708,
+      "pk": 15.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping area",
+      "grade": null,
+      "lat": 36.75232,
+      "lon": -111.67324,
+      "pk": 15.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Soap Creek Rapids",
+      "grade": null,
+      "lat": 36.73812,
+      "lon": -111.69373,
+      "pk": 18.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping area",
+      "grade": null,
+      "lat": 36.72953,
+      "lon": -111.69459,
+      "pk": 19.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.72603,
+      "lon": -111.69953,
+      "pk": 20.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.72193,
+      "lon": -111.70758,
+      "pk": 20.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.7009,
+      "lon": -111.71146,
+      "pk": 23.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Sheer Wall rapids",
+      "grade": null,
+      "lat": 36.69889,
+      "lon": -111.71266,
+      "pk": 23.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.68095,
+      "lon": -111.73886,
+      "pk": 26.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "House Rock Rapids",
+      "grade": null,
+      "lat": 36.67319,
+      "lon": -111.74011,
+      "pk": 27.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.67304,
+      "lon": -111.74076,
+      "pk": 27.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.65665,
+      "lon": -111.74459,
+      "pk": 29.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rock",
+      "grade": null,
+      "lat": 36.65339,
+      "lon": -111.75075,
+      "pk": 30.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.6482,
+      "lon": -111.76033,
+      "pk": 31.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.63823,
+      "lon": -111.76079,
+      "pk": 32.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.63737,
+      "lon": -111.76096,
+      "pk": 32.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.62981,
+      "lon": -111.76402,
+      "pk": 33.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.61771,
+      "lon": -111.75799,
+      "pk": 35.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.61262,
+      "lon": -111.76025,
+      "pk": 35.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.60416,
+      "lon": -111.76527,
+      "pk": 36.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "23 mile rapids",
+      "grade": null,
+      "lat": 36.59849,
+      "lon": -111.76853,
+      "pk": 37.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "23,5 mile rapids",
+      "grade": null,
+      "lat": 36.59461,
+      "lon": -111.77192,
+      "pk": 37.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Georgie rapid",
+      "grade": null,
+      "lat": 36.58519,
+      "lon": -111.78244,
+      "pk": 39.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.5821,
+      "lon": -111.78613,
+      "pk": 39.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 36.58185,
+      "lon": -111.78771,
+      "pk": 40.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hansgrouagh Richards Rapid",
+      "grade": null,
+      "lat": 36.57822,
+      "lon": -111.79227,
+      "pk": 40.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cave springs rapids",
+      "grade": null,
+      "lat": 36.57446,
+      "lon": -111.80173,
+      "pk": 41.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.56821,
+      "lon": -111.81058,
+      "pk": 42.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "27 mile rapids",
+      "grade": null,
+      "lat": 36.56208,
+      "lon": -111.81542,
+      "pk": 43.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.53402,
+      "lon": -111.82964,
+      "pk": 47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.53136,
+      "lon": -111.83399,
+      "pk": 47.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.53029,
+      "lon": -111.83464,
+      "pk": 47.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.52679,
+      "lon": -111.84012,
+      "pk": 48.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.51814,
+      "lon": -111.847,
+      "pk": 49.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.51595,
+      "lon": -111.8478,
+      "pk": 49.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cave",
+      "grade": null,
+      "lat": 36.50004,
+      "lon": -111.85882,
+      "pk": 51.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camp",
+      "grade": null,
+      "lat": 36.47001,
+      "lon": -111.8406,
+      "pk": 56.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Black Bridge South Kaibab Trail",
+      "grade": null,
+      "lat": 36.10091,
+      "lon": -112.08926,
+      "pk": 141.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Horn Creek rapids",
+      "grade": null,
+      "lat": 36.09966,
+      "lon": -112.13475,
+      "pk": 146.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.09856,
+      "lon": -112.18334,
+      "pk": 150.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Upset Rapids",
+      "grade": null,
+      "lat": 36.35524,
+      "lon": -112.69866,
+      "pk": 241.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Lava Falls Rapids",
+      "grade": null,
+      "lat": 36.19766,
+      "lon": -113.08342,
+      "pk": 288.59,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 362.67,

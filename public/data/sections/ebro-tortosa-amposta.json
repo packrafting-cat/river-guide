@@ -23,6 +23,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0sBJA2OCEECMs0HsdIQhvR",
+    "title": "OneRepublic - West Coast"
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

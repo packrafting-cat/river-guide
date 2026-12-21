@@ -27,6 +27,15 @@
     "park": "Parking en la salida",
     "do": "Pasarelas camino natural de Montfalco"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1wlKw9NAWVWpx7OIAyg9EA",
+    "title": "Soundgarden - Fell On Black Days"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,

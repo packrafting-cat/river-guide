@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": "Gorges del Ter",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -114,6 +123,128 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Garburator II",
+      "grade": "II",
+      "lat": 41.98397,
+      "lon": 2.52913,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Toad Rapid IV - III+",
+      "grade": "IV - III+",
+      "lat": 41.98441,
+      "lon": 2.52973,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 41.98453,
+      "lon": 2.53018,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada alternativa",
+      "grade": null,
+      "lat": 41.98374,
+      "lon": 2.54122,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Primer Puente",
+      "grade": null,
+      "lat": 41.98384,
+      "lon": 2.54164,
+      "pk": 1.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.98454,
+      "lon": 2.54326,
+      "pk": 1.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Powerhouse Rapid",
+      "grade": null,
+      "lat": 41.98593,
+      "lon": 2.54875,
+      "pk": 1.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Triton",
+      "grade": null,
+      "lat": 41.98449,
+      "lon": 2.55009,
+      "pk": 1.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 41.98442,
+      "lon": 2.55298,
+      "pk": 2.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 41.98578,
+      "lon": 2.57158,
+      "pk": 5.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 41.98481,
+      "lon": 2.58088,
+      "pk": 6.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de la Casanova",
+      "grade": null,
+      "lat": 41.98318,
+      "lon": 2.58453,
+      "pk": 6.39,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

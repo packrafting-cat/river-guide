@@ -65,6 +65,178 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259734826.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259734826.kml"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Cascadas de Agua Azul",
+      "grade": null,
+      "lat": 17.25659,
+      "lon": -92.1148,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Concesion Slide First drop",
+      "grade": null,
+      "lat": 17.25749,
+      "lon": -92.11559,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Segundo (III)",
+      "grade": "III",
+      "lat": 17.25875,
+      "lon": -92.11552,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Alta izquierda (III-IV)",
+      "grade": "III-IV",
+      "lat": 17.25789,
+      "lon": -92.11711,
+      "pk": 0.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ponte Listo (III-IV)",
+      "grade": "III-IV",
+      "lat": 17.27551,
+      "lon": -92.12571,
+      "pk": 2.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Scouting y punto de seguridad",
+      "grade": null,
+      "lat": 17.27646,
+      "lon": -92.12506,
+      "pk": 3.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Bolow Ajaw, inicio de las cinco cascadas finales",
+      "grade": null,
+      "lat": 17.27715,
+      "lon": -92.12475,
+      "pk": 3.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 1 primer salto linea derecha",
+      "grade": null,
+      "lat": 17.27817,
+      "lon": -92.12482,
+      "pk": 3.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 1 segundo salto",
+      "grade": null,
+      "lat": 17.2785,
+      "lon": -92.125,
+      "pk": 3.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 2",
+      "grade": null,
+      "lat": 17.2799,
+      "lon": -92.12564,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 3",
+      "grade": null,
+      "lat": 17.28103,
+      "lon": -92.12585,
+      "pk": 3.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo por la derecha",
+      "grade": null,
+      "lat": 17.28142,
+      "lon": -92.12494,
+      "pk": 3.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 4",
+      "grade": null,
+      "lat": 17.2816,
+      "lon": -92.12576,
+      "pk": 3.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 5",
+      "grade": null,
+      "lat": 17.28281,
+      "lon": -92.12557,
+      "pk": 3.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Gallito (III)",
+      "grade": "III",
+      "lat": 17.28122,
+      "lon": -92.1209,
+      "pk": 4.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Coqueton (IV)",
+      "grade": "IV",
+      "lat": 17.28,
+      "lon": -92.12049,
+      "pk": 4.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Volteo (III)",
+      "grade": "III",
+      "lat": 17.27658,
+      "lon": -92.11847,
+      "pk": 4.98,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.64,

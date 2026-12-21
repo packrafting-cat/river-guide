@@ -27,6 +27,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1EB8LB1Hu5T4C8Zk9z1Ckh",
+    "title": "Fucking in the bushes - Oasis"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -217,6 +226,108 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.39724,
+      "lon": 6.48172,
+      "pk": 0.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.39793,
+      "lon": 6.48046,
+      "pk": 0.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.39796,
+      "lon": 6.47756,
+      "pk": 0.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.40042,
+      "lon": 6.4753,
+      "pk": 1.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.39967,
+      "lon": 6.47182,
+      "pk": 1.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Isla",
+      "grade": null,
+      "lat": 44.40362,
+      "lon": 6.46555,
+      "pk": 2.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente derecha",
+      "grade": null,
+      "lat": 44.40552,
+      "lon": 6.46227,
+      "pk": 2.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Isla 2",
+      "grade": null,
+      "lat": 44.40712,
+      "lon": 6.45929,
+      "pk": 3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.40727,
+      "lon": 6.4584,
+      "pk": 3.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Precioso cañon con doble puente",
+      "grade": null,
+      "lat": 44.43138,
+      "lon": 6.43438,
+      "pk": 7.03,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.98,

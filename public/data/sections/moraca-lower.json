@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6yCjhDzcVIfxvTjBKhhn7P",
+    "title": "No Doubt - Sunday Morning"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -123,6 +132,88 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.55856,
+      "lon": 19.34097,
+      "pk": 0.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.55732,
+      "lon": 19.34046,
+      "pk": 0.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.54008,
+      "lon": 19.33584,
+      "pk": 3.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente autopista",
+      "grade": null,
+      "lat": 42.53088,
+      "lon": 19.34613,
+      "pk": 4.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.51612,
+      "lon": 19.34489,
+      "pk": 6.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mala Rijeka afluente",
+      "grade": null,
+      "lat": 42.51405,
+      "lon": 19.34695,
+      "pk": 6.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.5136,
+      "lon": 19.3462,
+      "pk": 6.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Parking Camping titograd",
+      "grade": null,
+      "lat": 42.48769,
+      "lon": 19.30936,
+      "pk": 12.25,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.25,

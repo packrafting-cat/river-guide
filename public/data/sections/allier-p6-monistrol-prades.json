@@ -30,6 +30,11 @@
       "note": "e · Haut Allier (pp. 41–46)"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -121,6 +126,78 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/monistrol-a-prades"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-034 Trou du Curé",
+      "grade": null,
+      "lat": 44.97333,
+      "lon": 3.64431,
+      "pk": 0.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-033 La Benne",
+      "grade": null,
+      "lat": 44.98025,
+      "lon": 3.63962,
+      "pk": 1.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-032 La Table",
+      "grade": null,
+      "lat": 44.98104,
+      "lon": 3.63702,
+      "pk": 1.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-028 Roche qui Pleure",
+      "grade": null,
+      "lat": 44.98289,
+      "lon": 3.63519,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-029 Baraque à Ponnet",
+      "grade": null,
+      "lat": 44.98958,
+      "lon": 3.62721,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-031 Petite Grille",
+      "grade": null,
+      "lat": 45.00778,
+      "lon": 3.63089,
+      "pk": 5.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-030 Grande Grille",
+      "grade": null,
+      "lat": 45.017,
+      "lon": 3.62354,
+      "pk": 6.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.83,

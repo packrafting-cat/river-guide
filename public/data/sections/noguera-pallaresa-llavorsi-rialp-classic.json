@@ -23,6 +23,10 @@
   "extra": {
     "stay": "Camping Noguera Pallaresa"
   },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -157,6 +161,268 @@
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Primer puente",
+      "grade": null,
+      "lat": 42.49497,
+      "lon": 1.21177,
+      "pk": 0.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Drosaje con mucho volumen puede ser peligroso",
+      "grade": null,
+      "lat": 42.49474,
+      "lon": 1.21039,
+      "pk": 0.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Yeti Emotions",
+      "grade": null,
+      "lat": 42.49156,
+      "lon": 1.21073,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Desembarque lavadora scouting o porteo",
+      "grade": null,
+      "lat": 42.48366,
+      "lon": 1.20662,
+      "pk": 1.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lavadora",
+      "grade": null,
+      "lat": 42.48329,
+      "lon": 1.20696,
+      "pk": 1.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Roc Roi balcon fotos Lavadora",
+      "grade": null,
+      "lat": 42.48323,
+      "lon": 1.20702,
+      "pk": 1.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aguas tranquilas despues de lavadora",
+      "grade": null,
+      "lat": 42.48251,
+      "lon": 1.20642,
+      "pk": 2.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicion rapidos",
+      "grade": null,
+      "lat": 42.47919,
+      "lon": 1.2039,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids Moleta clase III+",
+      "grade": "III+",
+      "lat": 42.46906,
+      "lon": 1.20103,
+      "pk": 3.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido Totem calse IV",
+      "grade": "IV",
+      "lat": 42.46764,
+      "lon": 1.19445,
+      "pk": 4.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Muro clase III",
+      "grade": "III",
+      "lat": 42.46771,
+      "lon": 1.19135,
+      "pk": 4.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "800 class IV",
+      "grade": "IV",
+      "lat": 42.46668,
+      "lon": 1.18399,
+      "pk": 5.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos clase III",
+      "grade": "III",
+      "lat": 42.46284,
+      "lon": 1.17699,
+      "pk": 6.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "parking",
+      "grade": null,
+      "lat": 42.46204,
+      "lon": 1.17512,
+      "pk": 6.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Gulleri",
+      "grade": null,
+      "lat": 42.46211,
+      "lon": 1.17461,
+      "pk": 6.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Angel clase III",
+      "grade": "III",
+      "lat": 42.4601,
+      "lon": 1.17068,
+      "pk": 6.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "La Sirga clase III+",
+      "grade": "III+",
+      "lat": 42.45823,
+      "lon": 1.1685,
+      "pk": 6.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Illa clase III+",
+      "grade": "III+",
+      "lat": 42.45613,
+      "lon": 1.16281,
+      "pk": 7.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido Pedra nova clase III",
+      "grade": "III",
+      "lat": 42.45255,
+      "lon": 1.15553,
+      "pk": 8.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido 4 español",
+      "grade": null,
+      "lat": 42.45226,
+      "lon": 1.15337,
+      "pk": 8.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont carretera",
+      "grade": null,
+      "lat": 42.45054,
+      "lon": 1.15132,
+      "pk": 8.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Santa Caterina",
+      "grade": null,
+      "lat": 42.44536,
+      "lon": 1.13774,
+      "pk": 10.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de les Vernedes",
+      "grade": null,
+      "lat": 42.43731,
+      "lon": 1.13139,
+      "pk": 11.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 42.42688,
+      "lon": 1.13235,
+      "pk": 12.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Kayak Noguera Pallaresa",
+      "grade": null,
+      "lat": 42.41926,
+      "lon": 1.13393,
+      "pk": 13.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Campo Eslalom",
+      "grade": null,
+      "lat": 42.4121,
+      "lon": 1.13232,
+      "pk": 14.37,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -21,6 +21,11 @@
   "duration": "2–3 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -297,6 +302,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/la-malene-al-desembarcadero-anterior-al-pas-de-soucy"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Les Détroits — casa de huéspedes",
+      "grade": null,
+      "lat": 44.29987,
+      "lon": 3.27787,
+      "pk": 4.74,
+      "desc": "Referencia junto al cañón. https://www.lesdetroits.fr/ Google Maps: https://www.google.com/maps?q=44.2998670,3.2778680",
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cirque des Baumes — salida anterior (consultar permiso)",
+      "grade": null,
+      "lat": 44.30754,
+      "lon": 3.25046,
+      "pk": 7.36,
+      "desc": "Salida alternativa previa al caos, documentada en https://www.sup06.regepe.com/node/95. Confirmar acceso. Google Maps: https://www.google.com/maps?q=44.3075400,3.2504600",
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.22,

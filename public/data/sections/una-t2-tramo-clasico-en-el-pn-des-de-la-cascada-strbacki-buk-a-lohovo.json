@@ -25,6 +25,15 @@
     "eat": "Eko Selo Natura Art",
     "do": "Visita a la cascada Strbacki Bu y otros lugares del parque nacional del río Una como Martin Brod o Kulen Vakuf."
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "56hwcJKj0M40A3qdhV3177",
+    "title": "Time Bomb - Rancid"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -216,6 +225,78 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Gran salto. Las empresas tiran los raftings y bajan por la c...",
+      "grade": null,
+      "lat": 44.65547,
+      "lon": 16.01117,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarelas",
+      "grade": null,
+      "lat": 44.65654,
+      "lon": 16.00996,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto fotogénico con las gran cascada de fondo",
+      "grade": null,
+      "lat": 44.6566,
+      "lon": 16.0089,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Zona bastante continuada de rápidos poza",
+      "grade": null,
+      "lat": 44.65828,
+      "lon": 16.00292,
+      "pk": 0.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente. Se puede subir y saltar al agua como hacen las compa...",
+      "grade": null,
+      "lat": 44.71149,
+      "lon": 15.94732,
+      "pk": 9.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto",
+      "grade": null,
+      "lat": 44.73318,
+      "lon": 15.92908,
+      "pk": 12.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ültima cascada diferentes linias",
+      "grade": null,
+      "lat": 44.73401,
+      "lon": 15.92811,
+      "pk": 12.53,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.74,

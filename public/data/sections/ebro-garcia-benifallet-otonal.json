@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2W7dvnZHuATpy9jKot6wS3",
+    "title": "Macaco - Volar"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -160,6 +169,18 @@
     "trailCode": "https://thetrailcode.com/rios/ebro/garcia-a-benifallet"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Riu Siurana",
+      "grade": null,
+      "lat": 41.13108,
+      "lon": 0.64758,
+      "pk": 0.95,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

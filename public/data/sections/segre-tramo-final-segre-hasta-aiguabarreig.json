@@ -26,6 +26,15 @@
       "url": "http://clubkayakmitjana.es/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6DCDZBINprvTa1gztWtUuj",
+    "title": "Brass Against The Machine - Take the Power Back"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -116,6 +125,38 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "portage",
+      "name": "Porteig per assut. Amb caic/packraft d'aigua es pot fer el s...",
+      "grade": null,
+      "lat": 41.50016,
+      "lon": 0.48302,
+      "pk": 5.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpids més importants del recorregut",
+      "grade": null,
+      "lat": 41.47347,
+      "lon": 0.44876,
+      "pk": 9.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja arribada",
+      "grade": null,
+      "lat": 41.4276,
+      "lon": 0.35019,
+      "pk": 21.17,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

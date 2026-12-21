@@ -29,6 +29,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5T8EDUDqKcs6OSOwEsfqG7",
+    "title": "Queen - Don't stop me now"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -149,6 +158,48 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Playa 1",
+      "grade": null,
+      "lat": 44.38143,
+      "lon": 4.41365,
+      "pk": 2.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.38401,
+      "lon": 4.41363,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont d'Arc",
+      "grade": null,
+      "lat": 44.38186,
+      "lon": 4.41622,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "MIrador",
+      "grade": null,
+      "lat": 44.37813,
+      "lon": 4.4188,
+      "pk": 3.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 27.45,

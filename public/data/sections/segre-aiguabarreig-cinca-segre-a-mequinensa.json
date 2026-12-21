@@ -23,6 +23,15 @@
   "extra": {
     "park": "Aiguabarreig"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6io0LJIP9ntX35hTfaxwQG",
+    "title": "Eric Clapton - Lay Down Sally"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

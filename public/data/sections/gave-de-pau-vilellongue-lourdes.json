@@ -23,6 +23,15 @@
   "extra": {
     "park": "(65100) Lourdes - 32 D921B"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2iuZJX9X9P0GKaE93xcPjk",
+    "title": "Maroon 5 - Sugar"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -120,6 +129,188 @@
     "trailCode": "https://thetrailcode.com/rios/gave-de-pau/villelongue-a-lourdes"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Afluente Gave de Cauterets",
+      "grade": null,
+      "lat": 42.96195,
+      "lon": -0.06416,
+      "pk": 0.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Desnivel",
+      "grade": null,
+      "lat": 42.98153,
+      "lon": -0.07247,
+      "pk": 2.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 42.99086,
+      "lon": -0.07648,
+      "pk": 4.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogán",
+      "grade": null,
+      "lat": 42.99104,
+      "lon": -0.07599,
+      "pk": 4.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada Afluente Gave de Azun",
+      "grade": null,
+      "lat": 43.00231,
+      "lon": -0.08097,
+      "pk": 5.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa",
+      "grade": null,
+      "lat": 43.00502,
+      "lon": -0.08116,
+      "pk": 5.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.00527,
+      "lon": -0.08129,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.00547,
+      "lon": -0.08159,
+      "pk": 5.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Le Pont De Fer via verde",
+      "grade": null,
+      "lat": 43.02223,
+      "lon": -0.08278,
+      "pk": 7.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogán",
+      "grade": null,
+      "lat": 43.02788,
+      "lon": -0.07325,
+      "pk": 8.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 43.02803,
+      "lon": -0.07317,
+      "pk": 8.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "El arbol caido de la foto satelite ya no esta",
+      "grade": null,
+      "lat": 43.05823,
+      "lon": -0.04298,
+      "pk": 13.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque desembarque alternativo",
+      "grade": null,
+      "lat": 43.0686,
+      "lon": -0.04143,
+      "pk": 15.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.06831,
+      "lon": -0.04197,
+      "pk": 15.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Park4night",
+      "grade": null,
+      "lat": 43.07793,
+      "lon": -0.04087,
+      "pk": 16.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso por la orilla izquierda",
+      "grade": null,
+      "lat": 43.08134,
+      "lon": -0.04623,
+      "pk": 16.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Azud. Precaución",
+      "grade": null,
+      "lat": 43.08143,
+      "lon": -0.04656,
+      "pk": 16.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Parking empresa autobuses",
+      "grade": null,
+      "lat": 43.08805,
+      "lon": -0.04993,
+      "pk": 18.32,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.32,

@@ -28,6 +28,15 @@
     "eat": "La pizzeria del riuet",
     "park": "Camping Llavorsí"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3LpnzPxkMI6XS4JCbhNeek",
+    "title": "Live - I alone"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

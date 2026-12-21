@@ -26,6 +26,15 @@
     },
     "stay": "Albergue de Xagoaza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5JJDu0Z5DKe7mR31MGksSg",
+    "title": "The offspring - Come Out And Play"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Ascenso al Triglav"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5EWPGh7jbTNO2wakv8LjUI",
+    "title": "Lynyrd Skynyrd - Free Bird"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -180,6 +189,188 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.33519,
+      "lon": 13.63647,
+      "pk": 1.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Scouting",
+      "grade": null,
+      "lat": 46.33728,
+      "lon": 13.62232,
+      "pk": 2.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 46.33723,
+      "lon": 13.62206,
+      "pk": 2.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida permite repetir secció",
+      "grade": null,
+      "lat": 46.33763,
+      "lon": 13.6196,
+      "pk": 2.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.337,
+      "lon": 13.59893,
+      "pk": 4.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tramo clase IV, estrecha entrada a la Gorga, el agua de pres...",
+      "grade": "IV",
+      "lat": 46.33328,
+      "lon": 13.59383,
+      "pk": 5.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Entrada tunel permite portear Gorga Upper Soca",
+      "grade": null,
+      "lat": 46.33335,
+      "lon": 13.59331,
+      "pk": 5.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente scouting Gorga",
+      "grade": null,
+      "lat": 46.33309,
+      "lon": 13.59242,
+      "pk": 5.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida del tunel, Preciosas fotos",
+      "grade": null,
+      "lat": 46.33301,
+      "lon": 13.59122,
+      "pk": 5.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 2",
+      "grade": null,
+      "lat": 46.33225,
+      "lon": 13.5886,
+      "pk": 6.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque Camping",
+      "grade": null,
+      "lat": 46.33025,
+      "lon": 13.57524,
+      "pk": 7.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Comida",
+      "grade": null,
+      "lat": 46.33259,
+      "lon": 13.57298,
+      "pk": 7.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 46.33333,
+      "lon": 13.57454,
+      "pk": 8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente para saltar con agua",
+      "grade": null,
+      "lat": 46.33192,
+      "lon": 13.57606,
+      "pk": 8.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos Pablea!",
+      "grade": null,
+      "lat": 46.3309,
+      "lon": 13.57557,
+      "pk": 8.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de practicar ideal",
+      "grade": null,
+      "lat": 46.32988,
+      "lon": 13.57526,
+      "pk": 8.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tienda kayaks",
+      "grade": null,
+      "lat": 46.32382,
+      "lon": 13.5528,
+      "pk": 11.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canviadores",
+      "grade": null,
+      "lat": 46.32452,
+      "lon": 13.5533,
+      "pk": 11.06,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14,

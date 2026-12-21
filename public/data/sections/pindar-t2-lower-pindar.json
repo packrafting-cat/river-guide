@@ -21,6 +21,11 @@
   "duration": "4h30",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -106,6 +111,368 @@
     "trailCode": "https://thetrailcode.com/rios/pindar/raghav-a-karnaprayag"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.13502,
+      "lon": 79.38064,
+      "pk": 0.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14042,
+      "lon": 79.37784,
+      "pk": 0.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.14275,
+      "lon": 79.37646,
+      "pk": 1.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.14502,
+      "lon": 79.37505,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14657,
+      "lon": 79.37602,
+      "pk": 1.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.15004,
+      "lon": 79.37686,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.15201,
+      "lon": 79.37054,
+      "pk": 2.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.15811,
+      "lon": 79.36552,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.16025,
+      "lon": 79.36649,
+      "pk": 4.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.16724,
+      "lon": 79.35875,
+      "pk": 5.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.17321,
+      "lon": 79.35376,
+      "pk": 6.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.17105,
+      "lon": 79.34616,
+      "pk": 7.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.17144,
+      "lon": 79.3438,
+      "pk": 7.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.17157,
+      "lon": 79.34327,
+      "pk": 7.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.17337,
+      "lon": 79.3385,
+      "pk": 8.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.17391,
+      "lon": 79.33457,
+      "pk": 8.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.19192,
+      "lon": 79.31837,
+      "pk": 11.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.19402,
+      "lon": 79.30986,
+      "pk": 12.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rapdios",
+      "grade": null,
+      "lat": 30.19667,
+      "lon": 79.30781,
+      "pk": 12.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.19607,
+      "lon": 79.30431,
+      "pk": 13.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.19558,
+      "lon": 79.29909,
+      "pk": 13.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.20257,
+      "lon": 79.28834,
+      "pk": 15.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.20303,
+      "lon": 79.28634,
+      "pk": 15.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.20096,
+      "lon": 79.279,
+      "pk": 16.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.20939,
+      "lon": 79.27811,
+      "pk": 17.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 30.22986,
+      "lon": 79.25696,
+      "pk": 21.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.23297,
+      "lon": 79.25839,
+      "pk": 21.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.24026,
+      "lon": 79.25084,
+      "pk": 22.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.24357,
+      "lon": 79.24701,
+      "pk": 23.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.24648,
+      "lon": 79.23904,
+      "pk": 24.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.2509,
+      "lon": 79.23844,
+      "pk": 24.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.25266,
+      "lon": 79.22153,
+      "pk": 26.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.25932,
+      "lon": 79.21856,
+      "pk": 27.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.26139,
+      "lon": 79.21732,
+      "pk": 27.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.26234,
+      "lon": 79.21616,
+      "pk": 27.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Confluencia Alaknanda",
+      "grade": null,
+      "lat": 30.26391,
+      "lon": 79.21598,
+      "pk": 27.89,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.05,

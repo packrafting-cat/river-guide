@@ -27,8 +27,12 @@
   <meta name="twitter:title" content="Bukovica · Upper · The River Guide">
   <meta name="twitter:description" content="Grado III-IV · Savnik, Montenegro">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=20">
+  <link rel="stylesheet" href="/css/app.css?v=21">
   <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=12">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,7 +79,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#galeria">Galería</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#galeria">Galería</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#creditos">Créditos</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -87,13 +91,13 @@
     <p class="note">Recomendaciones de Packrafting.cat. Más detalles en <a href="https://blog.packrafting.cat/packraft-en-el-rio-bukovica" target="_blank" rel="noopener">el artículo del blog</a>.</p>
   </details>
           </section>
-          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+          <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
               <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
               <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>—</td><td class="mono">42.95452, 19.15954</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.954525,19.159535" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.954525,19.159535" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.954525,19.159535&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>7,5 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>—</td><td class="mono">42.95624, 19.09312</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.956241,19.093121" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.956241,19.093121" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.956241,19.093121&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
             </table></div>
             
-            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
+            <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Bukovica%20%C2%B7%20Upper">avísanos de cualquier cambio →</a></p>
           </section>
           
           
@@ -156,6 +160,8 @@
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-bukovica" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://rivermap.org/map/?inf=5191#sKD---9BOJMTggTIzYvExp7oyYxeDG" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/rivermap.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</a><a class="btn " href="https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/a92e8eac-400a-11f1-8093-1f3521885710" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</a><a class="btn " href="https://www.riverapp.net/en/river/68a77611c721ca3f26c5bdaf" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/bukovica/sector-superior-hasta-el-inicio-del-bukovica-inferior" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://photos.app.goo.gl/8AnfZie5qjLUaPVy6" target="_blank" rel="noopener">Más fotos</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
+          
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#rivermap">Rivermap</a>, <a href="/fuentes/#whitewater-guide">whitewater.guide</a>, <a href="/fuentes/#riverapp">RiverApp</a> <small>(Datos propios, sin API pública: solo enlazamos)</small>, <a href="/fuentes/#trailcode">The Trail Code</a> <small>(© Todos los derechos reservados: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> Packrafting.cat (Google Fotos), salvo que se indique otra cosa.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -166,7 +172,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"bukovica-upper","start":[42.954525,19.159535],"end":[42.956241,19.093121],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":3,"gmax":4,"grade":"III-IV","profileRef":null,"color":"#e0671f","flow":{"min":"25","good":"35","max":"45","units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null,"ranges":[{"src":"Rivermap","on":"q","min":25,"gmin":35,"gmax":35,"max":45},{"src":"whitewater.guide","on":"q","min":25,"max":45,"gmin":30,"gmax":40}]},"links":{"rivermap":"https://rivermap.org/map/?inf=5191#sKD---9BOJMTggTIzYvExp7oyYxeDG"},"image":"https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","imageAlt":"Bukovica · Upper","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","https://lh3.googleusercontent.com/pw/AP1GczNE4kj1754uGf3a34c8E6V5C4eSm0YQMrM45ufNn6Ouds-q6TeAbxKZXAKzBJPQITlhfBJYu6gTBP4hXeZIBrCQ2mDVJoifF8tzSLSp3TARdKwy3DQw","https://lh3.googleusercontent.com/pw/AP1GczP42UO2d1CHsAL9ihQpJR2UD5gSLUZUvIINxJIGgXwJ_Pl1EwxNOEN7iMZnD82onUHXBinyDNvD-ve29387NaxbQ91tPemHQ8SJIotAFBKptmE74_Yl","https://lh3.googleusercontent.com/pw/AP1GczNLtl0XERNhaNDjrGFnZI3giWUd3kxLZNRQnJ_2AQYTcUxewBM3LksFy6de_VlUTM2F1EKADHPKD0OBfR9-rMhHILJyxKCo1ylyUDrg4FY3NP7pxfrt","https://lh3.googleusercontent.com/pw/AP1GczP7f1taLkxev0cNn5VSTHIBog_zmvVGeqpyIihNlFeDcV-5rWbABez9i_EyvCo8ZdUr0_aERTga5ukBmgB9Yq7QHm4DPUJKhmcVkhC-vEeL0NtrVUmH","https://lh3.googleusercontent.com/pw/AP1GczPxftz8SGY1vFcKuX5rYNZX0RClgfg3KdqXaUt0sqBTIk6zg1887jAeae678_w0PpiwXwEgATJs6bzY9UDcWFsNZwKEKiE2YaIFe4PIWm82SUcLvlcZ","https://lh3.googleusercontent.com/pw/AP1GczMcnqxGHsiszVfmZKMYbxjTFrYonv_TK7kmGCgmoITAeR7dCaw-pltifnSu1qp3JClmGP3IcetEUAHxXBvvDCqrDbmilXX-WIfFc53VjITaJ5ayE5CG"],"albums":["https://photos.app.goo.gl/8AnfZie5qjLUaPVy6"],"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-bukovica","draft":true,"blogState":"draft","river":"Bukovica","section":"Upper","title":"Bukovica · Upper","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/bukovica/upper/","km":7.49,"split":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"bukovica-upper","start":[42.954525,19.159535],"end":[42.956241,19.093121],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":3,"gmax":4,"grade":"III-IV","profileRef":null,"color":"#e0671f","flow":{"min":"25","good":"35","max":"45","units":null,"gauge":null,"gaugeUrl":null,"stations":null,"station":null,"ranges":[{"src":"Rivermap","on":"q","min":25,"gmin":35,"gmax":35,"max":45},{"src":"whitewater.guide","on":"q","min":25,"max":45,"gmin":30,"gmax":40}]},"links":{"rivermap":"https://rivermap.org/map/?inf=5191#sKD---9BOJMTggTIzYvExp7oyYxeDG"},"image":"https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","imageAlt":"Bukovica · Upper","imageCaption":null,"gallery":["https://lh3.googleusercontent.com/pw/AP1GczMWVWz7kWpWJnYCKOslNbb4CtOuO6xh8CYG2fKHXE5V6-1RUuKTwfoBJ-BA__JP39XbSVCHvu7mb-Stl2uztNjMjrYjUno954Un9H7u629VY2sfKi94","https://lh3.googleusercontent.com/pw/AP1GczNE4kj1754uGf3a34c8E6V5C4eSm0YQMrM45ufNn6Ouds-q6TeAbxKZXAKzBJPQITlhfBJYu6gTBP4hXeZIBrCQ2mDVJoifF8tzSLSp3TARdKwy3DQw","https://lh3.googleusercontent.com/pw/AP1GczP42UO2d1CHsAL9ihQpJR2UD5gSLUZUvIINxJIGgXwJ_Pl1EwxNOEN7iMZnD82onUHXBinyDNvD-ve29387NaxbQ91tPemHQ8SJIotAFBKptmE74_Yl","https://lh3.googleusercontent.com/pw/AP1GczNLtl0XERNhaNDjrGFnZI3giWUd3kxLZNRQnJ_2AQYTcUxewBM3LksFy6de_VlUTM2F1EKADHPKD0OBfR9-rMhHILJyxKCo1ylyUDrg4FY3NP7pxfrt","https://lh3.googleusercontent.com/pw/AP1GczP7f1taLkxev0cNn5VSTHIBog_zmvVGeqpyIihNlFeDcV-5rWbABez9i_EyvCo8ZdUr0_aERTga5ukBmgB9Yq7QHm4DPUJKhmcVkhC-vEeL0NtrVUmH","https://lh3.googleusercontent.com/pw/AP1GczPxftz8SGY1vFcKuX5rYNZX0RClgfg3KdqXaUt0sqBTIk6zg1887jAeae678_w0PpiwXwEgATJs6bzY9UDcWFsNZwKEKiE2YaIFe4PIWm82SUcLvlcZ","https://lh3.googleusercontent.com/pw/AP1GczMcnqxGHsiszVfmZKMYbxjTFrYonv_TK7kmGCgmoITAeR7dCaw-pltifnSu1qp3JClmGP3IcetEUAHxXBvvDCqrDbmilXX-WIfFc53VjITaJ5ayE5CG"],"albums":["https://photos.app.goo.gl/8AnfZie5qjLUaPVy6"],"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-bukovica","draft":true,"blogState":"draft","river":"Bukovica","section":"Upper","title":"Bukovica · Upper","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/bukovica/upper/","km":7.49,"split":null,"points":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -197,7 +203,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=17"></script>
+  <script type="module" src="/js/tramo.js?v=18"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

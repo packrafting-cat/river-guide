@@ -31,6 +31,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3spdoTYpuCpmq19tuD0bOe",
+    "title": "Frank Sinatra - My way"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -119,6 +128,18 @@
     "trailCode": "https://thetrailcode.com/rios/doubs/soulce-cernay-a-la-confluencia-con-el-dessoubre"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 47.3188,
+      "lon": 6.81421,
+      "pk": 5.99,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.67,

@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -107,6 +112,148 @@
     "kml": "https://drive.google.com/uc?export=download&id=15gdlfBZzOhNlh_KjiC-9mQaYZaY1LFSx"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Primer rápido clase II+",
+      "grade": "II+",
+      "lat": 40.00881,
+      "lon": -0.23257,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "2n Rápido",
+      "grade": null,
+      "lat": 40.00747,
+      "lon": -0.23284,
+      "pk": 0.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "3r Rápido",
+      "grade": null,
+      "lat": 40.00678,
+      "lon": -0.23289,
+      "pk": 0.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpido",
+      "grade": null,
+      "lat": 40.00274,
+      "lon": -0.23447,
+      "pk": 0.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.00034,
+      "lon": -0.23465,
+      "pk": 1.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Acceso bajada para ver la presa Low Head Dam",
+      "grade": null,
+      "lat": 39.99861,
+      "lon": -0.2332,
+      "pk": 1.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Bloqueo de arboles",
+      "grade": null,
+      "lat": 39.99907,
+      "lon": -0.23187,
+      "pk": 1.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Low head DAM -> portear o establecer seguridad",
+      "grade": null,
+      "lat": 39.99897,
+      "lon": -0.23142,
+      "pk": 1.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Rápido de la central",
+      "grade": null,
+      "lat": 39.99896,
+      "lon": -0.23108,
+      "pk": 1.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Posible punto de escape",
+      "grade": null,
+      "lat": 39.99857,
+      "lon": -0.22923,
+      "pk": 1.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pasadizo por estructura artificial",
+      "grade": null,
+      "lat": 39.99857,
+      "lon": -0.22647,
+      "pk": 1.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Compuertas del Millars",
+      "grade": null,
+      "lat": 39.99751,
+      "lon": -0.21867,
+      "pk": 2.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 39.99723,
+      "lon": -0.21814,
+      "pk": 2.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vaya impide paso en coche",
+      "grade": null,
+      "lat": 39.99589,
+      "lon": -0.21394,
+      "pk": 2.81,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.01,

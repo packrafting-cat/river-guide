@@ -28,6 +28,15 @@
     "park": "Calle Pizarro Carcaboso junto al cole",
     "do": "Gargantas del Infierno"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7Al0ADUt8SCPiQIBbTcNdR",
+    "title": "Spin the Black Circle - Pearl Jam"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -156,6 +165,28 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.13383,
+      "lon": -5.90593,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.1127,
+      "lon": -5.94431,
+      "pk": 4.64,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.64,

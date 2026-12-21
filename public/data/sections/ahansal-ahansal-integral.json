@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2aIB1CdRRG7YLBu9hNw9nR",
+    "title": "Marylin Manson - The beautiful People"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -67,6 +76,18 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "info",
+      "name": "Aiguabarrei amb riu Melloul",
+      "grade": null,
+      "lat": 32.00037,
+      "lon": -6.15635,
+      "pk": 27.91,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 80.35,

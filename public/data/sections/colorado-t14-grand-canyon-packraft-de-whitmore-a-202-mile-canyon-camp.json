@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -159,6 +164,218 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Lower Whitmore Camp",
+      "grade": null,
+      "lat": 36.14305,
+      "lon": -113.20261,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Whitmore Rapid (3)",
+      "grade": null,
+      "lat": 36.14434,
+      "lon": -113.20094,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Whitmore Wash Camp",
+      "grade": null,
+      "lat": 36.14583,
+      "lon": -113.20158,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.12134,
+      "lon": -113.20177,
+      "pk": 2.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Granite Island Camp",
+      "grade": null,
+      "lat": 36.11886,
+      "lon": -113.20202,
+      "pk": 2.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "190.7 mile Camp",
+      "grade": null,
+      "lat": 36.11413,
+      "lon": -113.20605,
+      "pk": 3.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Fat City Camp",
+      "grade": null,
+      "lat": 36.10592,
+      "lon": -113.21679,
+      "pk": 4.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Fat City Camp",
+      "grade": null,
+      "lat": 36.09735,
+      "lon": -113.22059,
+      "pk": 5.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "192 Mile Canyon",
+      "grade": null,
+      "lat": 36.09625,
+      "lon": -113.21996,
+      "pk": 6.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "193.3 mile Camp",
+      "grade": null,
+      "lat": 36.08967,
+      "lon": -113.23257,
+      "pk": 7.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Boulder Wash",
+      "grade": null,
+      "lat": 36.0923,
+      "lon": -113.23832,
+      "pk": 8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Hualapai Acres Camp",
+      "grade": null,
+      "lat": 36.08916,
+      "lon": -113.25351,
+      "pk": 9.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "194 Mile Canyon",
+      "grade": null,
+      "lat": 36.08993,
+      "lon": -113.26099,
+      "pk": 10.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Froggy Fault Camp",
+      "grade": null,
+      "lat": 36.09692,
+      "lon": -113.29208,
+      "pk": 13.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "196 mile Creek",
+      "grade": null,
+      "lat": 36.09555,
+      "lon": -113.29141,
+      "pk": 13.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Froggy Camp",
+      "grade": null,
+      "lat": 36.09517,
+      "lon": -113.29355,
+      "pk": 13.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parashant Wash",
+      "grade": null,
+      "lat": 36.09428,
+      "lon": -113.32282,
+      "pk": 16.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Parashant Camp",
+      "grade": null,
+      "lat": 36.09362,
+      "lon": -113.32303,
+      "pk": 16.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Parashant Camp",
+      "grade": null,
+      "lat": 36.08763,
+      "lon": -113.32451,
+      "pk": 17.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "202 Canyon Hike",
+      "grade": null,
+      "lat": 36.05257,
+      "lon": -113.34973,
+      "pk": 22.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "202 Mile Camp RM202",
+      "grade": null,
+      "lat": 36.05226,
+      "lon": -113.35046,
+      "pk": 22.25,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.25,

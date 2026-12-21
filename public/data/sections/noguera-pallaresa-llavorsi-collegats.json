@@ -26,6 +26,15 @@
       "url": "https://riu.sort.cat/el-riu/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "59WN2psjkt1tyaxjspN8fp",
+    "title": "Rage Against The Machine - Killing in the name of"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

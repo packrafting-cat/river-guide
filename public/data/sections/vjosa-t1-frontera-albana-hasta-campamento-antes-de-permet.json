@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -134,6 +139,118 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.11223,
+      "lon": 20.53987,
+      "pk": 2.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.12906,
+      "lon": 20.51181,
+      "pk": 6.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto con hueco",
+      "grade": null,
+      "lat": 40.13108,
+      "lon": 20.50497,
+      "pk": 6.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.13974,
+      "lon": 20.49061,
+      "pk": 9.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.15091,
+      "lon": 20.48183,
+      "pk": 10.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.15124,
+      "lon": 20.4815,
+      "pk": 10.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.16139,
+      "lon": 20.4754,
+      "pk": 13.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque para campamento y dormir",
+      "grade": null,
+      "lat": 40.1679,
+      "lon": 20.45708,
+      "pk": 15.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Campament",
+      "grade": null,
+      "lat": 40.16731,
+      "lon": 20.45584,
+      "pk": 15.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.17605,
+      "lon": 20.449,
+      "pk": 16.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bici Escondida",
+      "grade": null,
+      "lat": 40.19021,
+      "lon": 20.44582,
+      "pk": 18.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 38.52,

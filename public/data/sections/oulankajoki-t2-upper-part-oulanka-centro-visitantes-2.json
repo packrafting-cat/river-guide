@@ -25,6 +25,15 @@
     "eat": "Basecamp Oulanka",
     "park": "(98995) Salla - 61 Oulangantie"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5Lhjlnly9Ynhf52ojQS534",
+    "title": "Nina Simone - My baby just cares for me"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -97,6 +106,388 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179143621.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179143621.kml"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Canyon",
+      "grade": null,
+      "lat": 66.45731,
+      "lon": 28.997,
+      "pk": 0.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canyon",
+      "grade": null,
+      "lat": 66.45569,
+      "lon": 28.99908,
+      "pk": 0.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bonitas paredes",
+      "grade": null,
+      "lat": 66.45343,
+      "lon": 29.00333,
+      "pk": 0.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cañon",
+      "grade": null,
+      "lat": 66.449,
+      "lon": 29.06322,
+      "pk": 3.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pista Salida",
+      "grade": null,
+      "lat": 66.4501,
+      "lon": 29.07041,
+      "pk": 4.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Posible salida",
+      "grade": null,
+      "lat": 66.44845,
+      "lon": 29.07173,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casa con carretera de salida",
+      "grade": null,
+      "lat": 66.44626,
+      "lon": 29.09514,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Casa privadas posible desembarque",
+      "grade": null,
+      "lat": 66.44751,
+      "lon": 29.10627,
+      "pk": 5.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 66.44558,
+      "lon": 29.10509,
+      "pk": 5.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casas con pista de salida",
+      "grade": null,
+      "lat": 66.4432,
+      "lon": 29.11212,
+      "pk": 6.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casas con pista de salida",
+      "grade": null,
+      "lat": 66.44332,
+      "lon": 29.11405,
+      "pk": 6.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Puente tramo final circular",
+      "grade": null,
+      "lat": 66.43783,
+      "lon": 29.12903,
+      "pk": 7.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Area picnic con fuego",
+      "grade": null,
+      "lat": 66.43759,
+      "lon": 29.13242,
+      "pk": 7.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vistas del Cañon",
+      "grade": null,
+      "lat": 66.43587,
+      "lon": 29.13518,
+      "pk": 7.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Fin camino desvio Karkunhierros para ver el Cañon",
+      "grade": null,
+      "lat": 66.43345,
+      "lon": 29.13888,
+      "pk": 8.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Precioso Cañon aguas bravas",
+      "grade": null,
+      "lat": 66.43363,
+      "lon": 29.14179,
+      "pk": 8.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio Pikkuköngäs.Full of sharp rocks - End small drop.Low ...",
+      "grade": null,
+      "lat": 66.4329,
+      "lon": 29.14791,
+      "pk": 8.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente ruta Karkunhierros",
+      "grade": null,
+      "lat": 66.43176,
+      "lon": 29.1561,
+      "pk": 8.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio Savilampi. Refugio Top muy bien equipado",
+      "grade": null,
+      "lat": 66.43191,
+      "lon": 29.15649,
+      "pk": 8.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 66.43381,
+      "lon": 29.156,
+      "pk": 9.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Karkunhierros trail",
+      "grade": null,
+      "lat": 66.43529,
+      "lon": 29.1601,
+      "pk": 9.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embarcadero",
+      "grade": null,
+      "lat": 66.43497,
+      "lon": 29.16302,
+      "pk": 9.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Posible desembarque y salida del primer tramo. Alternativa a...",
+      "grade": null,
+      "lat": 66.43507,
+      "lon": 29.16346,
+      "pk": 9.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Picnic Area, barbacoa y area acampada",
+      "grade": null,
+      "lat": 66.40957,
+      "lon": 29.18844,
+      "pk": 12.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque y refugio top",
+      "grade": null,
+      "lat": 66.40864,
+      "lon": 29.1904,
+      "pk": 12.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente karkunhierros trail",
+      "grade": null,
+      "lat": 66.40841,
+      "lon": 29.19046,
+      "pk": 12.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Opcion 1",
+      "grade": null,
+      "lat": 66.40758,
+      "lon": 29.19014,
+      "pk": 12.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Tomar decision: 4 caminos. POrteo por puentes o 3 pasos",
+      "grade": null,
+      "lat": 66.40921,
+      "lon": 29.19168,
+      "pk": 12.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente Karkunhierros",
+      "grade": null,
+      "lat": 66.40801,
+      "lon": 29.19186,
+      "pk": 13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente Karkunhierros",
+      "grade": null,
+      "lat": 66.40896,
+      "lon": 29.19323,
+      "pk": 13.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Taivalköngäs Rapids minimo clase IV",
+      "grade": "IV",
+      "lat": 66.40817,
+      "lon": 29.19463,
+      "pk": 13.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Opción 2",
+      "grade": null,
+      "lat": 66.40745,
+      "lon": 29.19241,
+      "pk": 13.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Opcion 3",
+      "grade": null,
+      "lat": 66.40776,
+      "lon": 29.19507,
+      "pk": 13.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Area picnic y acampada karkunhierros",
+      "grade": null,
+      "lat": 66.39098,
+      "lon": 29.24893,
+      "pk": 17.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Karkunhierros trail",
+      "grade": null,
+      "lat": 66.38507,
+      "lon": 29.26123,
+      "pk": 18.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Gran area acampada",
+      "grade": null,
+      "lat": 66.37217,
+      "lon": 29.29352,
+      "pk": 20.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 66.3721,
+      "lon": 29.28835,
+      "pk": 20.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente carretera principal",
+      "grade": null,
+      "lat": 66.36939,
+      "lon": 29.31164,
+      "pk": 22.2,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.33,

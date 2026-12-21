@@ -26,6 +26,11 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -130,6 +135,98 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Primeros Travertinos",
+      "grade": null,
+      "lat": 44.8875,
+      "lon": 15.91667,
+      "pk": 1.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waterfall 'Fezine Luke'",
+      "grade": null,
+      "lat": 44.88909,
+      "lon": 15.91996,
+      "pk": 1.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Travertinos",
+      "grade": null,
+      "lat": 44.89621,
+      "lon": 15.93069,
+      "pk": 2.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente M-42",
+      "grade": null,
+      "lat": 44.89736,
+      "lon": 15.93453,
+      "pk": 3.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Travertinos",
+      "grade": null,
+      "lat": 44.89979,
+      "lon": 15.93858,
+      "pk": 3.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Primera isla, zona de arboles",
+      "grade": null,
+      "lat": 44.90195,
+      "lon": 15.9421,
+      "pk": 3.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Segunda Isla",
+      "grade": null,
+      "lat": 44.90457,
+      "lon": 15.95255,
+      "pk": 4.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Željezniški most. Puente Ferrocarril",
+      "grade": null,
+      "lat": 44.89651,
+      "lon": 16.04614,
+      "pk": 13.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Crna Ruka. Blue eye",
+      "grade": null,
+      "lat": 44.87009,
+      "lon": 16.10299,
+      "pk": 20.06,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 23.62,

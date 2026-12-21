@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1Omt5bfz1tZUCqd26HxbS0",
+    "title": "Leon Bridges - Beyond"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -106,6 +115,18 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking Embarcadero de Xerta",
+      "grade": null,
+      "lat": 40.90416,
+      "lon": 0.49222,
+      "pk": 12.21,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

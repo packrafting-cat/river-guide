@@ -28,6 +28,11 @@
     "eat": "Refuxio Merza",
     "park": "Capilla de San Paio de Merza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -216,6 +221,88 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75282,
+      "lon": -8.25179,
+      "pk": 0.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75307,
+      "lon": -8.25499,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75522,
+      "lon": -8.25979,
+      "pk": 1.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75685,
+      "lon": -8.25834,
+      "pk": 1.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75794,
+      "lon": -8.25781,
+      "pk": 1.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75907,
+      "lon": -8.25856,
+      "pk": 1.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Último rápido",
+      "grade": null,
+      "lat": 42.76087,
+      "lon": -8.25835,
+      "pk": 1.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte da Carixa",
+      "grade": null,
+      "lat": 42.76093,
+      "lon": -8.25814,
+      "pk": 1.89,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 2.05,

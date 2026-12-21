@@ -28,6 +28,15 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7mVoBnU3mxV5Q6n4DmOv6K",
+    "title": "Gone Daddy Gone - Violent Femmes"
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -174,6 +183,218 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.89076,
+      "lon": 8.06541,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.89064,
+      "lon": 8.06555,
+      "pk": 0.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Put in Falls (IV+)",
+      "grade": null,
+      "lat": 45.89031,
+      "lon": 8.06584,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Embarque alternativo solo tobogán.",
+      "grade": null,
+      "lat": 45.89005,
+      "lon": 8.06605,
+      "pk": 0.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogán de Putin Falls",
+      "grade": null,
+      "lat": 45.88996,
+      "lon": 8.06619,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Poza del tobogán",
+      "grade": null,
+      "lat": 45.8899,
+      "lon": 8.06632,
+      "pk": 0.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Junky Rapids (IV-V)",
+      "grade": "IV-V",
+      "lat": 45.88969,
+      "lon": 8.06653,
+      "pk": 0.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "1r Tobogán",
+      "grade": null,
+      "lat": 45.88949,
+      "lon": 8.06688,
+      "pk": 0.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Segundo tobogán",
+      "grade": null,
+      "lat": 45.88926,
+      "lon": 8.06724,
+      "pk": 0.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Falls (IV to IV+)",
+      "grade": "IV",
+      "lat": 45.88875,
+      "lon": 8.06816,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "3r Tobogán",
+      "grade": null,
+      "lat": 45.88724,
+      "lon": 8.06805,
+      "pk": 0.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "4t Tobogán",
+      "grade": null,
+      "lat": 45.88545,
+      "lon": 8.06673,
+      "pk": 0.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "acceso al río",
+      "grade": null,
+      "lat": 45.88415,
+      "lon": 8.06654,
+      "pk": 0.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.88318,
+      "lon": 8.0668,
+      "pk": 1.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Switch (IV a IV+)",
+      "grade": "IV",
+      "lat": 45.88229,
+      "lon": 8.06551,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Boogie (IV)",
+      "grade": "IV",
+      "lat": 45.88178,
+      "lon": 8.06612,
+      "pk": 1.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Crack Drop (IV+)",
+      "grade": "IV+",
+      "lat": 45.88134,
+      "lon": 8.06653,
+      "pk": 1.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "No Paddle (IV to IV+)",
+      "grade": "IV",
+      "lat": 45.88103,
+      "lon": 8.06666,
+      "pk": 1.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "El último tobogán (IV)",
+      "grade": "IV",
+      "lat": 45.88086,
+      "lon": 8.06663,
+      "pk": 1.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cylinder Drop (V)",
+      "grade": "V",
+      "lat": 45.8803,
+      "lon": 8.06687,
+      "pk": 1.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 45.88029,
+      "lon": 8.06681,
+      "pk": 1.47,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.5,

@@ -27,6 +27,11 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -165,6 +170,158 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Rápido del Milenio. Se recomienda porteo, la piedra sifona",
+      "grade": null,
+      "lat": 44.72922,
+      "lon": 6.76376,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer rápido de la triple chute",
+      "grade": null,
+      "lat": 44.72886,
+      "lon": 6.76368,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.72761,
+      "lon": 6.76387,
+      "pk": 0.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido con gran desnivel y en la orilla derecha hay un drosaje/cueva",
+      "grade": null,
+      "lat": 44.72726,
+      "lon": 6.7638,
+      "pk": 0.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Embarque alternativo despues de la triple chute. Pequeño parking en la carretera",
+      "grade": null,
+      "lat": 44.72714,
+      "lon": 6.76396,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente D902",
+      "grade": null,
+      "lat": 44.71938,
+      "lon": 6.7615,
+      "pk": 1.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Medidor de Caudal del Guil- 50cm",
+      "grade": null,
+      "lat": 44.71939,
+      "lon": 6.76169,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Le Veyer",
+      "grade": null,
+      "lat": 44.71548,
+      "lon": 6.75085,
+      "pk": 2.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrente",
+      "grade": null,
+      "lat": 44.71506,
+      "lon": 6.74994,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrente de Bromousse",
+      "grade": null,
+      "lat": 44.71409,
+      "lon": 6.74837,
+      "pk": 2.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Bramousse",
+      "grade": null,
+      "lat": 44.7118,
+      "lon": 6.74292,
+      "pk": 3.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.71168,
+      "lon": 6.7425,
+      "pk": 3.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estación de bus de Bramousse",
+      "grade": null,
+      "lat": 44.71135,
+      "lon": 6.74166,
+      "pk": 3.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de la Grille",
+      "grade": null,
+      "lat": 44.70412,
+      "lon": 6.72253,
+      "pk": 5.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rápido que porteamos por cansancio",
+      "grade": null,
+      "lat": 44.70411,
+      "lon": 6.71972,
+      "pk": 5.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.08,

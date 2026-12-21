@@ -23,6 +23,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5LZgxhJ8Xdhr2WUJjPEJW4",
+    "title": "Sepultura - Propaganda"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -105,6 +114,38 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "info",
+      "name": "Punta de la Banya",
+      "grade": null,
+      "lat": 40.57889,
+      "lon": 0.59388,
+      "pk": 2.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Antic Xiringuito",
+      "grade": null,
+      "lat": 40.58032,
+      "lon": 0.60517,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cases de pescadors flotants",
+      "grade": null,
+      "lat": 40.58503,
+      "lon": 0.61367,
+      "pk": 5.07,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -27,6 +27,15 @@
     "stay": "Casa con Encanto",
     "eat": "Casa SAN MARTIN"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0zGpnpZkyhz4hBjrjfmFvQ",
+    "title": "Seven Day Fool - Etta James"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -178,6 +187,118 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.74724,
+      "lon": -8.05074,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Zona de arboles",
+      "grade": null,
+      "lat": 42.74769,
+      "lon": -8.05068,
+      "pk": 0.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Primera sección rápidos intensos. Arboles",
+      "grade": null,
+      "lat": 42.74827,
+      "lon": -8.04975,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75118,
+      "lon": -8.06781,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.7575,
+      "lon": -8.07457,
+      "pk": 4.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76241,
+      "lon": -8.07745,
+      "pk": 5.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.77126,
+      "lon": -8.09667,
+      "pk": 8.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente EP-6009",
+      "grade": null,
+      "lat": 42.77267,
+      "lon": -8.10215,
+      "pk": 9.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.7779,
+      "lon": -8.10209,
+      "pk": 10.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.79037,
+      "lon": -8.11446,
+      "pk": 13.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido final clase IV",
+      "grade": "IV",
+      "lat": 42.79055,
+      "lon": -8.11426,
+      "pk": 13.4,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.52,

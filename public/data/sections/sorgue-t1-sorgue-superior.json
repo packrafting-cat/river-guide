@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -135,6 +140,88 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7558",
     "trailCode": "https://thetrailcode.com/rios/sorgue/fontaine-de-vaucluse-a-l-isle-sur-la-sorgue"
   },
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 43.91981,
+      "lon": 5.12627,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente acueducto",
+      "grade": null,
+      "lat": 43.91537,
+      "lon": 5.11283,
+      "pk": 1.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogán",
+      "grade": null,
+      "lat": 43.91533,
+      "lon": 5.11238,
+      "pk": 1.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "No pasar",
+      "grade": null,
+      "lat": 43.91463,
+      "lon": 5.11208,
+      "pk": 1.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.91204,
+      "lon": 5.10737,
+      "pk": 2.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "No pasar",
+      "grade": null,
+      "lat": 43.90594,
+      "lon": 5.09793,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Paso por presa",
+      "grade": null,
+      "lat": 43.90909,
+      "lon": 5.0873,
+      "pk": 4.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 43.9168,
+      "lon": 5.07226,
+      "pk": 6.12,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.22,

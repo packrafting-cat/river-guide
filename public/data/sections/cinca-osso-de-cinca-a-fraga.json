@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -100,6 +105,128 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Isla",
+      "grade": null,
+      "lat": 41.64245,
+      "lon": 0.19259,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Río Alcanadre",
+      "grade": null,
+      "lat": 41.61745,
+      "lon": 0.20522,
+      "pk": 6.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ripas de Ballobar",
+      "grade": null,
+      "lat": 41.61608,
+      "lon": 0.20621,
+      "pk": 6.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ojo entrada en Acequia",
+      "grade": null,
+      "lat": 41.61246,
+      "lon": 0.21479,
+      "pk": 7.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del AVE",
+      "grade": null,
+      "lat": 41.60958,
+      "lon": 0.22079,
+      "pk": 7.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ojo no irse por la Acequa",
+      "grade": null,
+      "lat": 41.60884,
+      "lon": 0.22253,
+      "pk": 7.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Monstruo colector de agua. Que feo por dios!",
+      "grade": null,
+      "lat": 41.60261,
+      "lon": 0.23776,
+      "pk": 9.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 41.58537,
+      "lon": 0.27947,
+      "pk": 14.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zaidin Falls",
+      "grade": null,
+      "lat": 41.58301,
+      "lon": 0.28304,
+      "pk": 14.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zaidin Falls",
+      "grade": null,
+      "lat": 41.56802,
+      "lon": 0.29707,
+      "pk": 16.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zaidin falls",
+      "grade": null,
+      "lat": 41.56182,
+      "lon": 0.30687,
+      "pk": 17.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ziadin falls ;-)",
+      "grade": null,
+      "lat": 41.55839,
+      "lon": 0.31289,
+      "pk": 18.59,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 23.19,

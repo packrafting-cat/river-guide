@@ -21,6 +21,11 @@
   "duration": "2h30m",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -112,6 +117,108 @@
   },
   "companions": [],
   "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Welcome to Shivpuri: 1st Rapid | Grade III",
+      "grade": "III",
+      "lat": 30.13758,
+      "lon": 78.39855,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Return to Sender 2nd Rapid | Grade III",
+      "grade": "III",
+      "lat": 30.13248,
+      "lon": 78.39066,
+      "pk": 1.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Sahil Dubai Safari Rapid : 3rd Rapid",
+      "grade": null,
+      "lat": 30.12886,
+      "lon": 78.39202,
+      "pk": 1.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Roller Coaster: 4th Rapid | Grade III",
+      "grade": "III",
+      "lat": 30.12101,
+      "lon": 78.3889,
+      "pk": 2.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tee Off Rapid : 5th Rapid",
+      "grade": null,
+      "lat": 30.12013,
+      "lon": 78.3797,
+      "pk": 3.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Golf Course: 6th Rapid | Grade III+",
+      "grade": "III+",
+      "lat": 30.11777,
+      "lon": 78.37576,
+      "pk": 4.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Clubhouse Rapid : 7th Rapid | Grade II",
+      "grade": "II",
+      "lat": 30.11824,
+      "lon": 78.36918,
+      "pk": 4.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Initiation Rapid : 8th Rapid | Grade II",
+      "grade": "II",
+      "lat": 30.12493,
+      "lon": 78.35828,
+      "pk": 6.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "NEELKANTH BRIDGE",
+      "grade": null,
+      "lat": 30.12688,
+      "lon": 78.35351,
+      "pk": 6.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Double Trouble : 9th Rapid | Grade II",
+      "grade": "II",
+      "lat": 30.13489,
+      "lon": 78.33674,
+      "pk": 8.7,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.2,

@@ -25,6 +25,15 @@
       "name": "Rafting Rockonda"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3bE5slaVEfaDreqARl6k4M",
+    "title": "Yellow Ledbetter - Pearl Jam"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -152,6 +161,38 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.03655,
+      "lon": 10.64812,
+      "pk": 2.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Aporte de agua de la central",
+      "grade": null,
+      "lat": 44.02684,
+      "lon": 10.64195,
+      "pk": 3.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente militare",
+      "grade": null,
+      "lat": 44.02535,
+      "lon": 10.64111,
+      "pk": 3.62,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.65,

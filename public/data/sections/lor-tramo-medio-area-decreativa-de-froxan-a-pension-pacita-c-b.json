@@ -26,6 +26,15 @@
     },
     "stay": "Albergue de Xagoaza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2VxeLyX666F8uXCJ0dZF8B",
+    "title": "Lady Gaga - Shallow"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

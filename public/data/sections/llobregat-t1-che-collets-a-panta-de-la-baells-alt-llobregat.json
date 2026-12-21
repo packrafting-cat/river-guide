@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "topo": {
+    "name": "Llobregat",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

@@ -30,6 +30,10 @@
     "park": "Camping Liza",
     "do": "Excursión a Slap Boka"
   },
+  "spotify": {
+    "id": "5z6xHjCZr7a7AIcy8sPBKy",
+    "title": "Alien Ant Farm - Smooth criminal"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -74,6 +78,28 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.21084,
+      "lon": 13.63538,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 46.1823,
+      "lon": 13.71821,
+      "pk": 13.45,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.63,

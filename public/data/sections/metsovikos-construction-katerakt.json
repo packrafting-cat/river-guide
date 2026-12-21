@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "spotify": {
+    "id": "7fcfNW0XxTWlwVlftzfDOR",
+    "title": "Walk - Pantera"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

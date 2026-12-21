@@ -26,6 +26,15 @@
     },
     "stay": "Albergue de Xagoaza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "58zsLZPvfflaiIbNWoA22O",
+    "title": "Rag'n'Bone man - Human"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

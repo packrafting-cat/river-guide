@@ -27,6 +27,11 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -127,6 +132,188 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 43.74382,
+      "lon": 3.56399,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada du Cabrier",
+      "grade": null,
+      "lat": 43.74347,
+      "lon": 3.56164,
+      "pk": 0.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 43.73965,
+      "lon": 3.55892,
+      "pk": 0.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Segundo rápido",
+      "grade": null,
+      "lat": 43.7268,
+      "lon": 3.55059,
+      "pk": 2.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase IV",
+      "grade": "IV",
+      "lat": 43.72467,
+      "lon": 3.55104,
+      "pk": 2.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada a las gorgas",
+      "grade": null,
+      "lat": 43.72442,
+      "lon": 3.55162,
+      "pk": 2.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Atención al rápido",
+      "grade": null,
+      "lat": 43.72391,
+      "lon": 3.5521,
+      "pk": 2.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.72157,
+      "lon": 3.55348,
+      "pk": 2.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.71603,
+      "lon": 3.55293,
+      "pk": 3.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.71469,
+      "lon": 3.55298,
+      "pk": 3.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.71423,
+      "lon": 3.55304,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.71282,
+      "lon": 3.55292,
+      "pk": 3.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.7116,
+      "lon": 3.55283,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 43.71022,
+      "lon": 3.55361,
+      "pk": 4.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido final",
+      "grade": null,
+      "lat": 43.70967,
+      "lon": 3.55445,
+      "pk": 4.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont",
+      "grade": null,
+      "lat": 43.70916,
+      "lon": 3.55572,
+      "pk": 4.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont du Diable",
+      "grade": null,
+      "lat": 43.70797,
+      "lon": 3.55711,
+      "pk": 4.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del diablo",
+      "grade": null,
+      "lat": 43.70762,
+      "lon": 3.55737,
+      "pk": 4.66,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.82,

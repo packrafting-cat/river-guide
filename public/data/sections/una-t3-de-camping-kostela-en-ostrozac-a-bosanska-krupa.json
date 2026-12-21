@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -67,6 +72,88 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232302766.kml"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Zona de cascadas / travertines",
+      "grade": null,
+      "lat": 44.49089,
+      "lon": 16.13821,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascadas",
+      "grade": null,
+      "lat": 44.49456,
+      "lon": 16.13533,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de picnic",
+      "grade": null,
+      "lat": 44.50968,
+      "lon": 16.12645,
+      "pk": 2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 44.51625,
+      "lon": 16.12557,
+      "pk": 2.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 44.53567,
+      "lon": 16.11163,
+      "pk": 5.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada / Rápido",
+      "grade": null,
+      "lat": 44.55828,
+      "lon": 16.10286,
+      "pk": 7.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 44.56498,
+      "lon": 16.09276,
+      "pk": 9.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Kuen Vakuf",
+      "grade": null,
+      "lat": 44.56256,
+      "lon": 16.08913,
+      "pk": 9.67,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.7,

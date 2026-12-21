@@ -18,6 +18,15 @@
   "duration": null,
   "transport": "Packraft trek",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3G6hD9B2ZHOsgf4WfNu7X1",
+    "title": "Lorde - Team"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -63,6 +72,28 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Precioso puente",
+      "grade": null,
+      "lat": 59.04605,
+      "lon": 11.77333,
+      "pk": 1.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio",
+      "grade": null,
+      "lat": 59.05206,
+      "lon": 11.73683,
+      "pk": 10.72,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.61,

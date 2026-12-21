@@ -23,6 +23,15 @@
     },
     "do": "La zona esta llena de sitios top para visitar como el MIrador de l'Abellà, Tavertet, el mirador de Ter"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6wpGqhRvJGNNXwWlPmkMyO",
+    "title": "U2 - I still haven't found what I'm looking for"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -163,6 +172,88 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Església Sant Romà de Sau",
+      "grade": null,
+      "lat": 41.9728,
+      "lon": 2.39287,
+      "pk": 0.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Morro de l'Abella",
+      "grade": null,
+      "lat": 41.99085,
+      "lon": 2.39056,
+      "pk": 2.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Monestir de Sant Pere de Casserres",
+      "grade": null,
+      "lat": 42.00144,
+      "lon": 2.34069,
+      "pk": 8.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador del Ter",
+      "grade": null,
+      "lat": 42.00344,
+      "lon": 2.33779,
+      "pk": 8.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "MIrador del meandre del Ter",
+      "grade": null,
+      "lat": 42.00597,
+      "lon": 2.33994,
+      "pk": 9.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salt del Cabrit",
+      "grade": null,
+      "lat": 42.01195,
+      "lon": 2.33773,
+      "pk": 10.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salt d'en Nara",
+      "grade": null,
+      "lat": 42.01562,
+      "lon": 2.34032,
+      "pk": 10.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Font dels Bassalots",
+      "grade": null,
+      "lat": 41.97642,
+      "lon": 2.3964,
+      "pk": 18.47,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -26,6 +26,15 @@
     },
     "park": "Parking i Park4Night de Salida"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6OQWPkRPWVMzTQsHOjIZVD",
+    "title": "The Black Keys - Lonely boy"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -159,6 +168,48 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 39.33178,
+      "lon": 20.63674,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tsimenténia géphyra Achéronta",
+      "grade": null,
+      "lat": 39.33188,
+      "lon": 20.63689,
+      "pk": 2.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Infranqueable",
+      "grade": null,
+      "lat": 39.33203,
+      "lon": 20.63695,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Caminando por Acheron Springs",
+      "grade": null,
+      "lat": 39.3268,
+      "lon": 20.62523,
+      "pk": 3.9,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.77,

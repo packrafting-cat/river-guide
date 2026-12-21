@@ -26,6 +26,15 @@
     },
     "stay": "Camping Noguera Pallaresa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5nwhbih6hJpP1T3RppPElh",
+    "title": "Manel - Els guapos són els raros"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -148,6 +157,108 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pont de Gerri",
+      "grade": null,
+      "lat": 42.3242,
+      "lon": 1.06588,
+      "pk": 0.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Gerri",
+      "grade": null,
+      "lat": 42.32364,
+      "lon": 1.06593,
+      "pk": 0.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Monestir de Santa Maria de Gerri",
+      "grade": null,
+      "lat": 42.32216,
+      "lon": 1.06665,
+      "pk": 0.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Riu Mayor",
+      "grade": null,
+      "lat": 42.30927,
+      "lon": 1.06243,
+      "pk": 1.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada al congost de collegats",
+      "grade": null,
+      "lat": 42.29947,
+      "lon": 1.03737,
+      "pk": 4.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "l'Argenteria",
+      "grade": null,
+      "lat": 42.29213,
+      "lon": 1.03543,
+      "pk": 5.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranc de l'infern",
+      "grade": null,
+      "lat": 42.28122,
+      "lon": 1.03824,
+      "pk": 6.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Cable para pasar al otro lado",
+      "grade": null,
+      "lat": 42.27986,
+      "lon": 1.03645,
+      "pk": 7.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La Bauma",
+      "grade": null,
+      "lat": 42.27343,
+      "lon": 1.03493,
+      "pk": 8.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Font de la Figuereta",
+      "grade": null,
+      "lat": 42.27099,
+      "lon": 1.02779,
+      "pk": 8.91,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

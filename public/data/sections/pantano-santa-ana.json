@@ -28,6 +28,15 @@
     "park": "Embarque",
     "do": "Via ferrata de la Savina"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1WDT7IsWah1ABFyE6KywYD",
+    "title": "Red Hot Chilli Peppers - Scar Tissue"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

@@ -29,6 +29,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6tsojOQ5wHaIjKqIryLZK6",
+    "title": "Foo Fighters - All my life"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -92,6 +101,188 @@
   },
   "companions": [],
   "companionsOthers": 6,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente scouting 3",
+      "grade": null,
+      "lat": 44.81951,
+      "lon": 6.18752,
+      "pk": 3.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Picnic Area",
+      "grade": null,
+      "lat": 44.82012,
+      "lon": 6.19601,
+      "pk": 4.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Dos opciones: camino derecha rio o izquierda. En 2024 un des...",
+      "grade": null,
+      "lat": 44.81933,
+      "lon": 6.20507,
+      "pk": 4.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente scouting rapido clase III/IV",
+      "grade": "III/IV",
+      "lat": 44.82004,
+      "lon": 6.21898,
+      "pk": 6.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente agua dulce",
+      "grade": null,
+      "lat": 44.82361,
+      "lon": 6.23268,
+      "pk": 7.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 44.82441,
+      "lon": 6.23334,
+      "pk": 7.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Puente embarque",
+      "grade": null,
+      "lat": 44.82434,
+      "lon": 6.23313,
+      "pk": 7.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 2",
+      "grade": null,
+      "lat": 44.82644,
+      "lon": 6.2265,
+      "pk": 7.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 3, espectacular",
+      "grade": null,
+      "lat": 44.82614,
+      "lon": 6.22672,
+      "pk": 7.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio tramo clase II/IV",
+      "grade": "II/IV",
+      "lat": 44.82032,
+      "lon": 6.21965,
+      "pk": 8.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso más complicado del rio",
+      "grade": null,
+      "lat": 44.82006,
+      "lon": 6.21789,
+      "pk": 9.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "afluente lado derecho",
+      "grade": null,
+      "lat": 44.81936,
+      "lon": 6.21389,
+      "pk": 9.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Tramo aprox con bloqueo total rio en 2024 obligado porteo4",
+      "grade": null,
+      "lat": 44.81937,
+      "lon": 6.21033,
+      "pk": 9.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente izquierda rio",
+      "grade": null,
+      "lat": 44.81949,
+      "lon": 6.1936,
+      "pk": 10.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente scouting 2",
+      "grade": null,
+      "lat": 44.82107,
+      "lon": 6.17304,
+      "pk": 12.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente scouting 1",
+      "grade": null,
+      "lat": 44.82134,
+      "lon": 6.16233,
+      "pk": 13.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Medidor nivel debajo del puente",
+      "grade": null,
+      "lat": 44.82459,
+      "lon": 6.14901,
+      "pk": 15.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Carteles indicando hay que salir despues del puente. Hay res...",
+      "grade": null,
+      "lat": 44.82457,
+      "lon": 6.14923,
+      "pk": 15.16,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.18,

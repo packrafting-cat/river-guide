@@ -21,6 +21,11 @@
   "duration": "3h",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -100,6 +105,328 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Tharali",
+      "grade": null,
+      "lat": 30.07318,
+      "lon": 79.50041,
+      "pk": 0.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 30.07644,
+      "lon": 79.4948,
+      "pk": 0.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Prnamati afluente",
+      "grade": null,
+      "lat": 30.07682,
+      "lon": 79.49505,
+      "pk": 0.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.07861,
+      "lon": 79.49326,
+      "pk": 1.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.07933,
+      "lon": 79.49231,
+      "pk": 1.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.08135,
+      "lon": 79.49158,
+      "pk": 1.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.08472,
+      "lon": 79.4858,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.08787,
+      "lon": 79.48127,
+      "pk": 3.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.08989,
+      "lon": 79.47895,
+      "pk": 3.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.0908,
+      "lon": 79.47552,
+      "pk": 3.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.08665,
+      "lon": 79.47026,
+      "pk": 4.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.08932,
+      "lon": 79.46273,
+      "pk": 5.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.09149,
+      "lon": 79.4604,
+      "pk": 5.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Kulsari Bridge",
+      "grade": null,
+      "lat": 30.09179,
+      "lon": 79.45751,
+      "pk": 5.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.09455,
+      "lon": 79.45111,
+      "pk": 6.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.09659,
+      "lon": 79.43716,
+      "pk": 8.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Confluencia Chor Gad River",
+      "grade": null,
+      "lat": 30.0981,
+      "lon": 79.43662,
+      "pk": 8.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.10533,
+      "lon": 79.43429,
+      "pk": 9.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.10824,
+      "lon": 79.43221,
+      "pk": 10.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11116,
+      "lon": 79.42934,
+      "pk": 10.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11197,
+      "lon": 79.4298,
+      "pk": 10.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11477,
+      "lon": 79.42856,
+      "pk": 11.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11582,
+      "lon": 79.42685,
+      "pk": 11.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11702,
+      "lon": 79.42605,
+      "pk": 11.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11794,
+      "lon": 79.42543,
+      "pk": 11.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 30.11857,
+      "lon": 79.42376,
+      "pk": 11.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11984,
+      "lon": 79.41054,
+      "pk": 13.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Baram Gad River",
+      "grade": null,
+      "lat": 30.11841,
+      "lon": 79.40657,
+      "pk": 13.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.11859,
+      "lon": 79.40605,
+      "pk": 13.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.12051,
+      "lon": 79.40247,
+      "pk": 14.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.12302,
+      "lon": 79.39751,
+      "pk": 14.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.12816,
+      "lon": 79.39132,
+      "pk": 15.59,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 16.75,

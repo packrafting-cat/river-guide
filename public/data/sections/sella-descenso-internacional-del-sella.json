@@ -23,6 +23,15 @@
   "extra": {
     "do": "Arrions y Ribadellas"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3twYwf9MIPgQUgynBhrX0I",
+    "title": "Els Pets - Bon dia!"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -76,6 +85,48 @@
     "trailCode": "https://thetrailcode.com/rios/sella/arriondas-hasta-santianes"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Arriondas",
+      "grade": null,
+      "lat": 43.38949,
+      "lon": -5.18334,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela de Fuentes",
+      "grade": null,
+      "lat": 43.40178,
+      "lon": -5.14045,
+      "pk": 4.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Toraño",
+      "grade": null,
+      "lat": 43.41155,
+      "lon": -5.12312,
+      "pk": 7.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de San Roman",
+      "grade": null,
+      "lat": 43.43171,
+      "lon": -5.06367,
+      "pk": 15.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.97,

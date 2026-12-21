@@ -23,6 +23,15 @@
       "url": "http://www.cnmigsegre.cat/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6L89mwZXSOwYl76YXfX13s",
+    "title": "Green day - Basket Case"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

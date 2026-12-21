@@ -21,6 +21,11 @@
   "duration": "3h30",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -66,6 +71,208 @@
   },
   "companions": [],
   "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Danieles Dip rapid clase II",
+      "grade": "II",
+      "lat": 30.07486,
+      "lon": 78.50063,
+      "pk": 0.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Singtali Jhulapul",
+      "grade": null,
+      "lat": 30.06728,
+      "lon": 78.49076,
+      "pk": 1.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Kodiyala beach",
+      "grade": null,
+      "lat": 30.06626,
+      "lon": 78.4913,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Butterfly. Clase II",
+      "grade": "II",
+      "lat": 30.0617,
+      "lon": 78.47947,
+      "pk": 4.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido The Great Wall. Clase IV",
+      "grade": "IV",
+      "lat": 30.06518,
+      "lon": 78.47308,
+      "pk": 5.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del puente de Mala, clase II",
+      "grade": "II",
+      "lat": 30.08355,
+      "lon": 78.43396,
+      "pk": 10.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Malakunthi Bridge",
+      "grade": null,
+      "lat": 30.08604,
+      "lon": 78.43465,
+      "pk": 10.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Asa Beach",
+      "grade": null,
+      "lat": 30.09006,
+      "lon": 78.4341,
+      "pk": 11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ziro Falls",
+      "grade": null,
+      "lat": 30.09459,
+      "lon": 78.43656,
+      "pk": 11.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Marine's Drive Starting Point",
+      "grade": null,
+      "lat": 30.09524,
+      "lon": 78.43433,
+      "pk": 11.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pink Beach",
+      "grade": null,
+      "lat": 30.09729,
+      "lon": 78.43343,
+      "pk": 11.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Hugs Kisses",
+      "grade": null,
+      "lat": 30.10071,
+      "lon": 78.4345,
+      "pk": 12.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mama bhanja beach",
+      "grade": null,
+      "lat": 30.10345,
+      "lon": 78.43552,
+      "pk": 12.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido black money. Clase II",
+      "grade": "II",
+      "lat": 30.11194,
+      "lon": 78.43822,
+      "pk": 13.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Colgante",
+      "grade": null,
+      "lat": 30.11299,
+      "lon": 78.43485,
+      "pk": 13.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mices I",
+      "grade": null,
+      "lat": 30.11388,
+      "lon": 78.42641,
+      "pk": 14.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mices II",
+      "grade": "II",
+      "lat": 30.11502,
+      "lon": 78.42432,
+      "pk": 15.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mices III",
+      "grade": "III",
+      "lat": 30.11694,
+      "lon": 78.42307,
+      "pk": 15.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Crossfire clase III",
+      "grade": "III",
+      "lat": 30.12468,
+      "lon": 78.41938,
+      "pk": 16.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Body surfing",
+      "grade": null,
+      "lat": 30.13175,
+      "lon": 78.41533,
+      "pk": 17.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.92,

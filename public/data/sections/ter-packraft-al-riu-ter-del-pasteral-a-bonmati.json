@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": "El Ter",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -176,6 +185,78 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Salto de 4m?",
+      "grade": null,
+      "lat": 41.98685,
+      "lon": 2.61246,
+      "pk": 0.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa del Ter",
+      "grade": null,
+      "lat": 41.98709,
+      "lon": 2.6123,
+      "pk": 0.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Sant Julià",
+      "grade": null,
+      "lat": 41.96212,
+      "lon": 2.63707,
+      "pk": 4.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid with some play potential",
+      "grade": null,
+      "lat": 41.96212,
+      "lon": 2.63737,
+      "pk": 4.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Weir with a Sticky hole",
+      "grade": null,
+      "lat": 41.96256,
+      "lon": 2.64941,
+      "pk": 5.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Class III? El cementeri",
+      "grade": "III",
+      "lat": 41.96654,
+      "lon": 2.67279,
+      "pk": 8.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Bonmatí",
+      "grade": null,
+      "lat": 41.96904,
+      "lon": 2.67202,
+      "pk": 8.41,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

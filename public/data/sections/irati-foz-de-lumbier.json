@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1mea3bSkSGXuIRvnydlB5b",
+    "title": "Coldplay - Viva la vida"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -117,6 +126,78 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Confluencia con el rio Salazar",
+      "grade": null,
+      "lat": 42.63896,
+      "lon": -1.31706,
+      "pk": 1.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos entrada Foz de Lumbier",
+      "grade": null,
+      "lat": 42.63591,
+      "lon": -1.30653,
+      "pk": 2.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via verde de Irati",
+      "grade": null,
+      "lat": 42.6361,
+      "lon": -1.30567,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de Aspra, via verde antiguo ferrocarril",
+      "grade": null,
+      "lat": 42.62977,
+      "lon": -1.30063,
+      "pk": 3.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tuneles via verde",
+      "grade": null,
+      "lat": 42.62556,
+      "lon": -1.30252,
+      "pk": 3.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del Diablo",
+      "grade": null,
+      "lat": 42.6252,
+      "lon": -1.30293,
+      "pk": 3.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente autovia",
+      "grade": null,
+      "lat": 42.61694,
+      "lon": -1.29016,
+      "pk": 5.68,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.14,

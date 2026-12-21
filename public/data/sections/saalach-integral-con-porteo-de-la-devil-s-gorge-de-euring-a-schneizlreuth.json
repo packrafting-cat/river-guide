@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "BusRafting",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -130,6 +135,388 @@
     "riverApp": "https://www.riverapp.net/en/river/51b60b15e4b047688ee9cfaa"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.47362,
+      "lon": 12.8278,
+      "pk": 2.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.47922,
+      "lon": 12.82869,
+      "pk": 3.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.48448,
+      "lon": 12.82565,
+      "pk": 4.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.487,
+      "lon": 12.82331,
+      "pk": 4.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.48842,
+      "lon": 12.81752,
+      "pk": 5.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.49578,
+      "lon": 12.7982,
+      "pk": 6.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.50305,
+      "lon": 12.77999,
+      "pk": 8.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.51116,
+      "lon": 12.75774,
+      "pk": 10.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.52232,
+      "lon": 12.75035,
+      "pk": 11.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.52212,
+      "lon": 12.74913,
+      "pk": 11.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.53723,
+      "lon": 12.7274,
+      "pk": 14.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.54529,
+      "lon": 12.71996,
+      "pk": 15.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan en lado derecho",
+      "grade": null,
+      "lat": 47.55177,
+      "lon": 12.72306,
+      "pk": 16.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.55529,
+      "lon": 12.72433,
+      "pk": 16.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio Gorga",
+      "grade": null,
+      "lat": 47.55874,
+      "lon": 12.72214,
+      "pk": 17.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.55927,
+      "lon": 12.72124,
+      "pk": 17.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Ojo presa!",
+      "grade": null,
+      "lat": 47.56166,
+      "lon": 12.71559,
+      "pk": 17.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Tobogan central",
+      "grade": null,
+      "lat": 47.56187,
+      "lon": 12.71537,
+      "pk": 17.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.56374,
+      "lon": 12.71407,
+      "pk": 18.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.57654,
+      "lon": 12.70822,
+      "pk": 19.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.5832,
+      "lon": 12.70102,
+      "pk": 20.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Incio eslalom Lofer. Clase III-IV",
+      "grade": "III-IV",
+      "lat": 47.58499,
+      "lon": 12.69914,
+      "pk": 21.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal",
+      "grade": null,
+      "lat": 47.58523,
+      "lon": 12.69921,
+      "pk": 21.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Medidor con colores Verde, amarillo rojo indicando el nivel ...",
+      "grade": null,
+      "lat": 47.58841,
+      "lon": 12.69526,
+      "pk": 21.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo Devil's Gorge",
+      "grade": null,
+      "lat": 47.58852,
+      "lon": 12.69498,
+      "pk": 21.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente del diable. Rápido ,ás complicado del eslalom",
+      "grade": null,
+      "lat": 47.5888,
+      "lon": 12.69591,
+      "pk": 21.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.60346,
+      "lon": 12.70435,
+      "pk": 23.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido rocoso con desnivel",
+      "grade": null,
+      "lat": 47.60444,
+      "lon": 12.70482,
+      "pk": 23.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.62703,
+      "lon": 12.72189,
+      "pk": 27.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.64408,
+      "lon": 12.73134,
+      "pk": 29.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.64466,
+      "lon": 12.73136,
+      "pk": 29.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 47.6455,
+      "lon": 12.73143,
+      "pk": 29.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 47.64637,
+      "lon": 12.73157,
+      "pk": 29.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.65007,
+      "lon": 12.7321,
+      "pk": 30.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.65548,
+      "lon": 12.74172,
+      "pk": 31.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.66333,
+      "lon": 12.75625,
+      "pk": 32.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 47.66311,
+      "lon": 12.7563,
+      "pk": 32.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Frontera alemano-austriaca",
+      "grade": null,
+      "lat": 47.66313,
+      "lon": 12.75726,
+      "pk": 32.8,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 37.69,

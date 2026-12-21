@@ -29,6 +29,15 @@
       "title": "Rivières nature en France"
     }
   ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0gmbgwZ8iqyMPmXefof8Yf",
+    "title": "Nickelback - How you remind me"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -150,6 +159,78 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca3be4b03f58295e7a7c"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 44.06234,
+      "lon": 6.85477,
+      "pk": 0.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido entrada al puente",
+      "grade": null,
+      "lat": 44.06145,
+      "lon": 6.85553,
+      "pk": 0.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Casca Amen",
+      "grade": null,
+      "lat": 44.05424,
+      "lon": 6.84918,
+      "pk": 1.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada Amen",
+      "grade": null,
+      "lat": 44.05389,
+      "lon": 6.84952,
+      "pk": 1.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.03082,
+      "lon": 6.82549,
+      "pk": 5.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Miradores",
+      "grade": null,
+      "lat": 44.03868,
+      "lon": 6.83186,
+      "pk": 8.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Espectacular puente",
+      "grade": null,
+      "lat": 44.06085,
+      "lon": 6.85523,
+      "pk": 13.82,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.63,

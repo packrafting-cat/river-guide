@@ -28,6 +28,11 @@
     "eat": "Refuxio Merza",
     "park": "Capilla de San Paio de Merza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -215,6 +220,168 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 42.73472,
+      "lon": -8.23016,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.73542,
+      "lon": -8.23174,
+      "pk": 0.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente P0-205",
+      "grade": null,
+      "lat": 42.7361,
+      "lon": -8.23128,
+      "pk": 0.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.73818,
+      "lon": -8.23187,
+      "pk": 0.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente tren alta velocidad",
+      "grade": null,
+      "lat": 42.74031,
+      "lon": -8.23127,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa de Saidres",
+      "grade": null,
+      "lat": 42.74729,
+      "lon": -8.23175,
+      "pk": 1.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal de Saidres",
+      "grade": null,
+      "lat": 42.74792,
+      "lon": -8.23213,
+      "pk": 1.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase IV, con desnivel final muy potente",
+      "grade": "IV",
+      "lat": 42.75362,
+      "lon": -8.23268,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente y cascada del canal que desagua aquí",
+      "grade": null,
+      "lat": 42.75468,
+      "lon": -8.23291,
+      "pk": 2.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75593,
+      "lon": -8.23315,
+      "pk": 2.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75755,
+      "lon": -8.23578,
+      "pk": 3.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75857,
+      "lon": -8.23676,
+      "pk": 3.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.75671,
+      "lon": -8.23988,
+      "pk": 3.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75645,
+      "lon": -8.24227,
+      "pk": 3.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Evitar canal izquierdo",
+      "grade": null,
+      "lat": 42.75529,
+      "lon": -8.24465,
+      "pk": 4.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Acceso pista bajada al puente",
+      "grade": null,
+      "lat": 42.75504,
+      "lon": -8.24649,
+      "pk": 4.93,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.02,
