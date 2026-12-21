@@ -179,6 +179,9 @@ L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sa
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
 let all = [];
+// Si la zona de un tramo es un río con página (p. ej. «Ara»), la miga lleva a la página del río.
+const slugify = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const areaRiver = (a) => { const k = slugify(a); return k && all.some((x) => slugify(x.r) === k) ? k : ''; };
 
 /** Pulsar un tramo: panel lateral o ficha completa, según los ajustes. */
 async function openTramo(id) {
@@ -460,7 +463,9 @@ function detailHtml(d) {
       <p class="crumbs">${[
         d.country && `<a href="${placePath(d.country)}" data-crumb="pais" title="Filtrar el mapa por ${esc(d.country)}">${esc(d.country)}</a>`,
         d.country && d.region && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
-        d.area && `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`,
+        d.area && (areaRiver(d.area)
+          ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
+          : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
       ].filter(Boolean).join(' › ')}${d.country ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>

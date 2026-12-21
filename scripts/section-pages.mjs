@@ -91,6 +91,8 @@ function creditsHtml(s) {
 }
 
 export const riverSlug = (s) => slug(s.river) || 'rio';
+// Ríos con página: si la columna Zona es un río (p. ej. «Ara»), el lugar enlaza a su página y no a una búsqueda.
+let RIVER_SLUGS = new Set();
 /** Ruta de la página completa: /rios/<río>/<tramo>/ (el tramo es el id fijo sin el prefijo del río). */
 export function pagePath(s) {
   const r = riverSlug(s);
@@ -122,7 +124,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=14">
+  <link rel="stylesheet" href="/css/tramo.css?v=15">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -219,10 +221,12 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
         <div>
           <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc((KIND[s.kind] || 'Otro') + (s.craft === 'kayak' ? ' · kayak' : ''))}</small>` : ''}</h1>
           ${place ? `<p class="tr-place">${[
-            s.area && `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`,
-            s.region && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
             s.country && `<a href="${placePath(s.country)}" title="Rutas de packraft y kayak en ${esc(s.country)}">${esc(s.country)}</a>`,
-          ].filter(Boolean).join(', ')}</p>` : ''}
+            s.region && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
+            s.area && (RIVER_SLUGS.has(slug(s.area))
+              ? `<a href="/rios/${slug(s.area)}/" title="Río ${esc(s.area)}: todos sus tramos">${esc(s.area)}</a>`
+              : `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`),
+          ].filter(Boolean).join('<span class="sep">›</span>')}</p>` : ''}
         </div>
         <div class="tr-actions">
           <a class="btn primary" href="${mapHref}" data-to-map>Ver en el mapa</a>
@@ -831,6 +835,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   const descentsOf = (x) => [...new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])].sort().reverse();
+  RIVER_SLUGS = new Set(sections.map((x) => riverSlug(x)));
   const byRiver = new Map();
   for (const s of sections) {
     s.page = s.page || pagePath(s);
