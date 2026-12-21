@@ -121,7 +121,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/tramo.css?v=14">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -350,7 +350,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=19"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=20"></script>');
 }
 
 const mainBasin = (list) => {
