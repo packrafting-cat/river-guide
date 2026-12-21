@@ -9,7 +9,8 @@ export const SUPPORT = {
   member: 'https://www.packrafting.cat/hazte-socio/',
   instagram: 'https://www.instagram.com/packrafting_cat/',
   // Comunidad de WhatsApp (64): el mismo enlace que en /eventos/, /colaboradores/ y el pie.
-  whatsapp: `https://wa.me/34679525437?text=${encodeURIComponent('Hola, quiero unirme a la comunidad de WhatsApp de Packrafting.cat')}`,
+  whatsapp: 'https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy',
+  whatsappInfo: 'https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft',
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ls = {
@@ -88,7 +89,8 @@ export function supportBlock({ heading = 'h3' } = {}) {
     <div class="cm-support-row">
       <a class="btn coffee" href="${SUPPORT.coffee}" target="_blank" rel="noopener">☕ Invítanos a un café</a>
       <a class="btn" href="${SUPPORT.member}" target="_blank" rel="noopener">🛶 Hazte socio</a>
-      <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Comunidad de WhatsApp</a>
+      <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Unirme al WhatsApp</a>
+      <a class="btn" href="${SUPPORT.whatsappInfo}" target="_blank" rel="noopener">Comunidad de WhatsApp: qué es</a>
       <a class="btn" href="/borradores/">♥ Vota los próximos artículos</a>
       <a class="btn" href="${SUPPORT.instagram}" target="_blank" rel="noopener">✉️ Contacto</a>
     </div>

@@ -7,7 +7,7 @@ import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=12';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=5';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';

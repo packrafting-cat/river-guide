@@ -375,12 +375,14 @@ function materialPage(data, t, site) {
 }
 
 // Enlaces fijos de la asociación (64 · WhatsApp, 65 · app antigua, 63 · calendario del blog).
-export const WHATSAPP = `https://wa.me/34679525437?text=${encodeURIComponent('Hola, quiero unirme a la comunidad de WhatsApp de Packrafting.cat')}`;
+// Comunidad de WhatsApp: página del blog que la explica + enlace directo de invitación al grupo.
+export const WHATSAPP = 'https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy';
+export const WHATSAPP_INFO = 'https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft';
 const APPSHEET = 'https://www.appsheet.com/start/b62ea1fd-40ce-4af6-9dfe-9ca7d7a1498a?platform=desktop';
 const CAL_BLOG = 'https://blog.packrafting.cat/calendario-packraft-y-kayak-2027';
 const CAL_ADD = 'https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com';
 const waBox = (txt = 'Quedadas, salidas, pedidos conjuntos, avisos de eventos y dudas: la comunidad de Packrafting.cat está en WhatsApp.') =>
-  `<aside class="wa-box"><p><b>💬 Comunidad de WhatsApp</b><br>${esc(txt)}</p><a class="btn wa-btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Quiero unirme</a></aside>`;
+  `<aside class="wa-box"><p><b>💬 Comunidad de WhatsApp</b><br>${esc(txt)}</p><span class="wa-actions"><a class="btn wa-btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Quiero unirme</a><a class="btn" href="${esc(WHATSAPP_INFO)}" target="_blank" rel="noopener">Más información</a></span></aside>`;
 const heroX = (h1, lead, extra = '') => `<section class="hero-guide hero-index"><div class="wrap"><p class="eyebrow">The River Guide by Packrafting.cat</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
 
 /** /eventos/ (63): calendario de eventos de packraft y kayak (pestaña «Eventos», importada de la hoja del calendario). */

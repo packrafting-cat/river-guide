@@ -987,6 +987,34 @@ function bookRefs(get) {
   }
   return out.length ? out : undefined;
 }
+/** Portada del libro (columna «Portada (URL)» de la pestaña Libros): se descarga una vez a public/img/libros/<id>.<ext>
+ *  para no depender del enlace externo (hotlinking, enlaces que caducan). Si la URL cambia, se vuelve a bajar.
+ *  Si la descarga falla, se usa la URL tal cual. data-cache/book-covers.json guarda qué URL corresponde a cada archivo. */
+async function localCover(b) {
+  if (!b.cover) return null;
+  const dir = path.join(ROOT, 'public', 'img', 'libros');
+  const idx = path.join(CACHE, 'book-covers.json');
+  let seen = {};
+  try { seen = JSON.parse(await readFile(idx, 'utf8')); } catch { /* primera vez */ }
+  const prev = seen[b.id];
+  if (prev && prev.src === b.cover && existsSync(path.join(dir, prev.file))) return `/img/libros/${prev.file}`;
+  try {
+    const res = await fetch(b.cover, { headers: { 'User-Agent': 'Mozilla/5.0 (The River Guide by Packrafting.cat)', Accept: 'image/*' }, signal: AbortSignal.timeout(20000) });
+    const type = res.headers.get('content-type') || '';
+    if (!res.ok || !/^image\//.test(type)) throw new Error(`HTTP ${res.status} ${type}`);
+    const ext = /png/.test(type) ? 'png' : /webp/.test(type) ? 'webp' : 'jpg';
+    const file = `${b.id}.${ext}`;
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, file), Buffer.from(await res.arrayBuffer()));
+    seen[b.id] = { src: b.cover, file };
+    await writeFile(idx, JSON.stringify(seen, null, 2) + '\n');
+    console.log(`Portada de «${b.title}» guardada en /img/libros/${file}.`);
+    return `/img/libros/${file}`;
+  } catch (e) {
+    console.log(`Portada de «${b.title}»: no se pudo descargar (${e.message}); se enlaza la URL original.`);
+    return b.cover;
+  }
+}
 async function writeExtras(sections) {
   if (EVENTS) await writeIfChanged(path.join(OUT, 'eventos.json'), EVENTS);
   await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
@@ -996,6 +1024,7 @@ async function writeExtras(sections) {
     cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.note || null });
   }
   const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
+  for (const b of books) b.cover = await localCover(b);
   await writeIfChanged(path.join(OUT, 'libros.json'), books);
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
