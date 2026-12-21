@@ -498,7 +498,7 @@ function colabsPage(list, t, site) {
 /** /libros/ (33): bibliografía con los tramos donde se cita cada libro (pestaña «Libros»). */
 function booksPage(all, t, site) {
   const total = all.reduce((a, b) => a + b.tramos.length, 0);
-  // Primero los libros citados en tramos de la guía (más citas antes); después el resto por título.
+  // Primero los libros con tramos de la guía (más citas antes); después el resto por título.
   const list = [...all].sort((a, b) => (b.tramos.length > 0) - (a.tramos.length > 0) || b.tramos.length - a.tramos.length || a.title.localeCompare(b.title, 'es'));
   const cited = list.filter((b) => b.tramos.length);
   const idxLinks = (arr) => arr.map((b) => `<a class="src-chip" href="#${esc(b.id)}">${esc(b.title)}${b.zone ? ` · ${esc(b.zone)}` : ''}</a>`).join('');
@@ -510,8 +510,8 @@ function booksPage(all, t, site) {
   <main class="wrap idx">
     <style>.book-index .src-chip{text-decoration:none}.book-index .src-chip:hover{color:#1d6fa5}.book-index-h{font-weight:700;margin:10px 0 6px}</style>
     <nav class="sect book-index" aria-label="Índice de libros">
-      <p class="muted">${list.length} libros y guías${cited.length ? `, ${cited.length} citados en tramos de la guía` : ''}.</p>
-      ${cited.length ? `<p class="book-index-h">📍 Citados en la guía</p><p class="src-chips">${idxLinks(cited)}</p><p class="book-index-h">📚 Otras guías de referencia</p>` : ''}
+      <p class="muted">${list.length} libros y guías${cited.length ? `, ${cited.length} con tramos de la guía` : ''}.</p>
+      ${cited.length ? `<p class="book-index-h">📍 Con tramos en la guía</p><p class="src-chips">${idxLinks(cited)}</p><p class="book-index-h">📚 Otras guías de referencia</p>` : ''}
       <p class="src-chips">${idxLinks(list.filter((b) => !b.tramos.length))}</p>
     </nav>
     ${list.map((b) => `<section class="sect book" id="${esc(b.id)}">
@@ -521,7 +521,7 @@ function booksPage(all, t, site) {
           ${b.description ? `<p>${esc(b.description)}</p>` : ''}
           <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', b.tramos.length && `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
         </div></div>
-      ${b.tramos.length ? `<details${b.tramos.length <= 12 ? ' open' : ''}><summary>Tramos de la guía que aparecen en el libro</summary><ul class="book-list">${b.tramos.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${[[b.tramos.filter((x) => !x.byRiver), 'Tramos de la guía que aparecen en el libro'], [b.tramos.filter((x) => x.byRiver), 'Tramos de la guía en ríos que trata el libro']].filter(([l]) => l.length).map(([l, h]) => `<details${l.length <= 12 ? ' open' : ''}><summary>${h} (${l.length})</summary><ul class="book-list">${l.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>`).join('')}
     </section>`).join('')}
     <p class="muted">¿Conoces otra guía o libro de ríos? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · libro')}">Recomiéndanoslo</a>.</p>
   </main>

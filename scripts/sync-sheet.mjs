@@ -435,7 +435,7 @@ function buildSection(get, id, sourceRow) {
     // Packrafts usados en el tramo (35/70): desplegable múltiple con los nombres de la pestaña «Packrafts».
     boatNames: clean(get('Packrafts')) || undefined,
     // Bibliografía (33): libros de la pestaña «Libros» citados en sus columnas de «Rutas» (Riviers Nature, Libro1…).
-    books: bookRefs(get),
+    books: bookRefs(get, river, clean(get('País'))),
     author: routeAuthor && !/@/.test(routeAuthor) ? { name: routeAuthor, org: 'Packrafting.cat' } : authorOf(get('Persona')) || undefined,
     // 55 · «Revisado por» (nombres separados por comas) y «Fecha revisión».
     reviewed: reviewedOf(get('Revisado por'), get('Fecha revisión')) || undefined,
@@ -994,6 +994,9 @@ async function loadExtras(token) {
       lang: r.Idioma || null, isbn: r.ISBN || null, zone: r.Zona || null, col: r['Columna en Rutas'] || null,
       names: (r['Nombres en la hoja'] || r['Título']).split(/\s*;\s*/).filter(Boolean), url: url(r.Enlace), cover: url(r['Portada (URL)']),
       description: r['Descripción'] || null, ours: SI.test(r['Lo tenemos (s/n)'] || ''), publish: SI.test(r['Publicar (s/n)'] || 's'),
+      // «Ríos que trata»: ríos de la columna Río de «Rutas» (separados por «;»); «Países»: limita a esos países.
+      rivers: (r['Ríos que trata'] || '').split(/\s*;\s*/).map(nameKey).filter(Boolean),
+      countries: (r['Países'] || '').split(/\s*;\s*/).map(nameKey).filter(Boolean),
     }));
     // 52 · Pestaña «Puntos» (rápidos, peligros… con PK). 39 · Pestaña «Spotify» (canción → pista).
     PUNTOS = await readTab(token, 'Puntos');
@@ -1007,16 +1010,21 @@ async function loadExtras(token) {
   } catch (e) { console.log(`Eventos/Colaboradores/Libros: ${e.message}`); }
 }
 /** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
-function bookRefs(get) {
+function bookRefs(get, river, country) {
   const out = [];
+  const rk = nameKey(river || ''), ck = nameKey(country || '');
   for (const b of BOOKS) {
-    if (!b.col || !b.publish) continue;
-    const v = clean(get(b.col));
-    if (!hasValue(v) || /^\d+$/.test(v)) continue; // «1» suelto: no se sabe qué libro es
-    const name = b.names.find((n) => nameKey(v).includes(nameKey(n)));
-    if (!name) continue;
-    const note = v.slice(v.toLowerCase().indexOf(name.toLowerCase()) + name.length).replace(/^\s*\(\d{4}\)\s*/, '').replace(/^[\s,.:;–-]+/, '').trim();
-    out.push({ id: b.id, title: b.title, ...(note ? { note } : {}) });
+    if (!b.publish) continue;
+    // 1) Cita en su columna de «Rutas» (con recorrido y página).
+    const v = b.col ? clean(get(b.col)) : null;
+    const name = hasValue(v) && !/^\d+$/.test(v) ? b.names.find((n) => nameKey(v).includes(nameKey(n))) : null; // «1» suelto: no se sabe qué libro es
+    if (name) {
+      const note = v.slice(v.toLowerCase().indexOf(name.toLowerCase()) + name.length).replace(/^\s*\(\d{4}\)\s*/, '').replace(/^[\s,.:;–-]+/, '').trim();
+      out.push({ id: b.id, title: b.title, ...(note ? { note } : {}) });
+      continue;
+    }
+    // 2) El libro trata el río (pestaña «Libros», columna «Ríos que trata»), aunque la fila no lo cite.
+    if (rk && b.rivers?.includes(rk) && (!b.countries?.length || b.countries.includes(ck))) out.push({ id: b.id, title: b.title, river: true, note: 'trata este río' });
   }
   return out.length ? out : undefined;
 }
@@ -1054,9 +1062,9 @@ async function writeExtras(sections) {
   const cites = new Map();
   for (const s of sections) for (const r of s.books || []) {
     if (!cites.has(r.id)) cites.set(r.id, []);
-    cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.note || null });
+    cites.get(r.id).push({ id: s.id, r: s.river, s: s.section, page: s.page || null, note: r.river ? null : (r.note || null), ...(r.river ? { byRiver: true } : {}) });
   }
-  const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
+  const books = BOOKS.filter((b) => b.publish).map(({ col, names, publish, rivers, countries, ...b }) => ({ ...b, tramos: (cites.get(b.id) || []).sort((x, y) => x.r.localeCompare(y.r, 'es') || x.s.localeCompare(y.s, 'es')) }));
   for (const b of books) b.cover = await localCover(b);
   await writeIfChanged(path.join(OUT, 'libros.json'), books);
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
