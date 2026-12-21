@@ -1278,10 +1278,13 @@ function sectionsFromRows(rows) {
 
   const used = new Map();
   const sections = [];
+  const planned = plannedRivers();
   for (const [i, r] of rows.slice(1).entries()) {
     const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
     if (isSeparator(get)) continue;
+    // Planificación guardada como histórico (p. ej. las etapas previstas del Colorado): ni ficha ni calendario.
+    if (planned.has(descentKey(get('Río'), '')) && clean(get('Map')) !== '1' && !(num(get('#')) > 0) && !(num(get('Km1')) > 0)) continue;
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
     const fixed = clean(get('id') || get('ID')).toLowerCase();
     // Un id fijo válido se respeta tal cual (algunos antiguos acaban en «-»); si no, se normaliza.
@@ -1323,6 +1326,12 @@ function loadRepeatAliases() {
     const j = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
     return new Map(Object.entries(j.unir || {}).map(([a, b]) => [repeatKey(a), repeatKey(b)]));
   } catch (e) { console.warn(`tramos-repetidos.json: ${e.message}`); return new Map(); }
+}
+function plannedRivers() {
+  try {
+    const j = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    return new Set((j.ignorarPlanificados || []).map((r) => descentKey(r, '')));
+  } catch { return new Set(); }
 }
 function mergeRepeats(sections) {
   const alias = loadRepeatAliases();
