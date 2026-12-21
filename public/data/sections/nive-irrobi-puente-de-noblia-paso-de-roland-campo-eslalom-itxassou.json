@@ -70,6 +70,7 @@
   "gpxId": null,
   "flatwater": false,
   "verified": true,
+  "done": true,
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",

@@ -57,6 +57,7 @@
   "gpxId": "1aFfLfJho9sBEDtjEDnwszEuPtm7Qxoxz",
   "flatwater": false,
   "verified": true,
+  "done": false,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",

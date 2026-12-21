@@ -67,6 +67,7 @@
   "gpxId": null,
   "flatwater": false,
   "verified": true,
+  "done": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
@@ -152,7 +153,29 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a6d13b48-27e2-11e9-90ed-4b430ca2f700"
   },
   "companions": [
-    "josep-vilella"
+    "josep-vilella",
+    "dirk-howing",
+    "edu-porras",
+    "vanessa-boldu",
+    "luis-mora",
+    "lluis-carbo",
+    "angel-benedito",
+    "daniel-velilla",
+    "raul-colom",
+    "carlos-izquierdo",
+    "laia-vidal",
+    "renzo",
+    "cesar-uso",
+    "manuel-barrachina",
+    "ivan-casanovas",
+    "juan-mut",
+    "daniel-morales",
+    "raquel-linares",
+    "jaume-gil",
+    "alex-carmona",
+    "marta-breto",
+    "diego-carmona",
+    "jean-couderc"
   ],
   "countries": [
     "España",
@@ -180,5 +203,146 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 7,2 m/km y dificultad"
-  }
+  },
+  "variants": [
+    {
+      "id": "noguera-pallaresa-congost-de-collegats",
+      "name": "Congost de Collegats",
+      "putIn": "Parking Pont de Baena",
+      "takeOut": "Font de la Figuereta",
+      "start": [
+        42.31269,
+        1.0609
+      ],
+      "end": [
+        42.2712,
+        1.02789
+      ],
+      "km": 7.59,
+      "grade": "III",
+      "done": false,
+      "track": true,
+      "gps": true,
+      "loop": false,
+      "days": [],
+      "drop": 43,
+      "grad": 5.7,
+      "links": {
+        "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121577575.gpx",
+        "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121577575.kml",
+        "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-noguera-pallaresa-pont-de-baena-congost-de-collegats-font-de-la-figuereta-121577575",
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    },
+    {
+      "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
+      "name": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
+      "putIn": "Aparcamiento Gerri de la Sal",
+      "takeOut": "Font de la Figuereta",
+      "start": [
+        42.32441,
+        1.06622
+      ],
+      "end": [
+        42.27178,
+        1.02771
+      ],
+      "km": 8.91,
+      "grade": "II-III",
+      "done": true,
+      "track": true,
+      "gps": true,
+      "loop": false,
+      "days": [
+        "2025-08-06",
+        "2026-09-15"
+      ],
+      "drop": 52,
+      "grad": 5.8,
+      "links": {
+        "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.gpx",
+        "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230736713.kml",
+        "wikiloc": "https://loc.wiki/t/230736713?wa=sc",
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    },
+    {
+      "id": "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
+      "name": "Congost de Collegats. Pont Arbolo a Font de la Figuereta",
+      "putIn": "Pont Arboló",
+      "takeOut": "Font de la Figuereta",
+      "start": [
+        42.324722,
+        1.065888
+      ],
+      "end": [
+        42.418547,
+        1.133218
+      ],
+      "km": 14.36,
+      "grade": "II-III",
+      "done": true,
+      "track": true,
+      "gps": false,
+      "loop": false,
+      "days": [
+        "2026-09-25"
+      ],
+      "drop": null,
+      "grad": null,
+      "links": {
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    },
+    {
+      "id": "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
+      "name": "Congost de Collegats.Baena a Font de la Figuereta",
+      "putIn": "Pont de Baena",
+      "takeOut": "Font de la Figuereta",
+      "start": [
+        42.313128,
+        1.060977
+      ],
+      "end": [
+        42.418547,
+        1.133218
+      ],
+      "km": 15.85,
+      "grade": "II-III",
+      "done": true,
+      "track": true,
+      "gps": false,
+      "loop": false,
+      "days": [
+        "2026-09-26"
+      ],
+      "drop": null,
+      "grad": null,
+      "links": {
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    }
+  ],
+  "points": [
+    {
+      "type": "takeout",
+      "name": "Desembarque alternativo: Font de la Figuereta",
+      "grade": null,
+      "lat": 42.418547,
+      "lon": 1.133218,
+      "pk": 13.64,
+      "desc": "Variante «Congost de Collegats. Pont Arbolo a Font de la Figuereta»",
+      "src": "variante"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo: Parking Pont de Baena",
+      "grade": null,
+      "lat": 42.31269,
+      "lon": 1.0609,
+      "pk": 29.51,
+      "desc": "Variante «Congost de Collegats»",
+      "src": "variante"
+    }
+  ]
 }

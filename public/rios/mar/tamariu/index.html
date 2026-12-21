@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=16">
+  <link rel="stylesheet" href="/css/tramo.css?v=17">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"España","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/"},{"@type":"ListItem","position":3,"name":"Cataluña","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/cataluna/"},{"@type":"ListItem","position":4,"name":"Mar","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/"},{"@type":"ListItem","position":5,"name":"Tamariu","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/tamariu/"}]}</script>
@@ -81,6 +81,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
+      
       <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#musica">🎵 Música</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
@@ -102,8 +103,10 @@
             <p class="note">PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Mar%20%C2%B7%20Tamariu">avísanos de cualquier cambio →</a></p>
           </section>
           
+          
           <section id="peligros" class="tr-block tr-hazard"><h2>⚠️ Rápidos, peligros y puntos de interés</h2><p>Cova del Gispert</p></section>
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
@@ -170,7 +173,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"mar-tamariu","start":[41.918137,3.207853],"end":null,"track":true,"loop":true,"kind":"sea","flatwater":true,"gmin":1,"gmax":1,"grade":"AT","profileRef":null,"color":"#4fb3d9","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Mar · Tamariu","imageCaption":null,"gallery":null,"albums":null,"highlights":"Cova del Gispert","blog":"https://blog.packrafting.cat/kayak-costa-brava-tamariu","draft":true,"blogState":"draft","river":"Mar","section":"Tamariu","title":"Mar · Tamariu","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/tamariu/","km":10.02,"split":null,"points":[{"t":"info","n":"Aiguablava","g":null,"pk":4.63,"la":41.93395,"lo":3.21622},{"t":"info","n":"Cala dels Tries","g":null,"pk":5.04,"la":41.9362,"lo":3.21414},{"t":"info","n":"Platja Fonda","g":null,"pk":5.9,"la":41.94189,"lo":3.2172},{"t":"info","n":"Cala Malaret","g":null,"pk":6.57,"la":41.93795,"lo":3.21562}]}</script>
+  <script type="application/json" id="tramo-data">{"id":"mar-tamariu","start":[41.918137,3.207853],"end":null,"track":true,"loop":true,"kind":"sea","flatwater":true,"gmin":1,"gmax":1,"grade":"AT","profileRef":null,"color":"#4fb3d9","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Mar · Tamariu","imageCaption":null,"gallery":null,"albums":null,"highlights":"Cova del Gispert","blog":"https://blog.packrafting.cat/kayak-costa-brava-tamariu","draft":true,"blogState":"draft","river":"Mar","section":"Tamariu","title":"Mar · Tamariu","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/tamariu/","km":10.02,"split":null,"points":[{"t":"info","n":"Aiguablava","g":null,"pk":4.63,"la":41.93395,"lo":3.21622},{"t":"info","n":"Cala dels Tries","g":null,"pk":5.04,"la":41.9362,"lo":3.21414},{"t":"info","n":"Platja Fonda","g":null,"pk":5.9,"la":41.94189,"lo":3.2172},{"t":"info","n":"Cala Malaret","g":null,"pk":6.57,"la":41.93795,"lo":3.21562}],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -203,7 +206,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=23"></script>
+  <script type="module" src="/js/tramo.js?v=24"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

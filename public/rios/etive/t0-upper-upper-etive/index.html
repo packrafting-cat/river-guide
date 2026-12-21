@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=16">
+  <link rel="stylesheet" href="/css/tramo.css?v=17">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Reino Unido","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/reino-unido/"},{"@type":"ListItem","position":3,"name":"Escocia","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/reino-unido/escocia/"},{"@type":"ListItem","position":4,"name":"Etive","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/etive/"},{"@type":"ListItem","position":5,"name":"T0 Upper Upper Etive","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/etive/t0-upper-upper-etive/"}]}</script>
@@ -81,6 +81,7 @@
       </header>
       <div id="cm-bar-slot"></div>
       
+      <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
       <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#bibliografia">📚 Bibliografía</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
@@ -99,7 +100,9 @@
           </section>
           
           
+          
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+            
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
           </section>
 
@@ -172,7 +175,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"etive-t0-upper-upper-etive","start":[56.655622,-4.815275],"end":[56.651519,-4.840502],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":33.3,"grad":23,"top":44,"src":"RiverApp"},"color":"#e0671f","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Linne nam Beathach at Victoria Bridge","gaugeUrl":"https://waterlevels.sepa.org.uk/Station/133131","stations":[{"src":"sepa","id":"133131","api":true,"name":"SEPA (Escocia)","url":"https://waterlevels.sepa.org.uk/Station/133131","label":"Linne nam Beathach at Victoria Bridge"}],"station":{"src":"sepa","id":"133131","api":true},"ranges":null},"links":null,"image":null,"imageFull":null,"imageAlt":"Etive · T0 Upper Upper Etive","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia","draft":true,"blogState":"draft","river":"Etive","section":"T0 Upper Upper Etive","title":"Etive · T0 Upper Upper Etive","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/etive/t0-upper-upper-etive/","km":1.85,"split":null,"points":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"etive-t0-upper-upper-etive","start":[56.655622,-4.815275],"end":[56.651519,-4.840502],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":4,"gmax":4,"grade":"IV","profileRef":{"drop":33.3,"grad":23,"top":44,"src":"RiverApp"},"color":"#e0671f","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"Linne nam Beathach at Victoria Bridge","gaugeUrl":"https://waterlevels.sepa.org.uk/Station/133131","stations":[{"src":"sepa","id":"133131","api":true,"name":"SEPA (Escocia)","url":"https://waterlevels.sepa.org.uk/Station/133131","label":"Linne nam Beathach at Victoria Bridge"}],"station":{"src":"sepa","id":"133131","api":true},"ranges":null},"links":null,"image":null,"imageFull":null,"imageAlt":"Etive · T0 Upper Upper Etive","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia","draft":true,"blogState":"draft","river":"Etive","section":"T0 Upper Upper Etive","title":"Etive · T0 Upper Upper Etive","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/etive/t0-upper-upper-etive/","km":1.85,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -205,7 +208,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=23"></script>
+  <script type="module" src="/js/tramo.js?v=24"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

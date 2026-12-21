@@ -73,6 +73,7 @@
   "gpxId": null,
   "flatwater": false,
   "verified": true,
+  "done": true,
   "blogState": "published",
   "source": {
     "sheet": "Rutas",
@@ -233,5 +234,131 @@
     "max": 12.5,
     "text": "8,5–12,5 h (varias jornadas)",
     "basis": "pendiente media de 7,2 m/km y dificultad"
-  }
+  },
+  "variants": [
+    {
+      "id": "noguera-pallaresa-rialp-sort",
+      "name": "Rialp - Sort",
+      "putIn": "Área Autocaravanas",
+      "takeOut": "Camp de regates l'Aigüerola",
+      "start": [
+        42.45066,
+        1.1507
+      ],
+      "end": [
+        42.41145,
+        1.13192
+      ],
+      "km": 6.18,
+      "grade": "II-III",
+      "done": false,
+      "track": true,
+      "gps": true,
+      "loop": false,
+      "days": [],
+      "drop": 44,
+      "grad": 7.1,
+      "links": {
+        "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178801007.gpx",
+        "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178801007.kml",
+        "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-noguera-pallaresa-rialp-sort-178801007",
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    },
+    {
+      "id": "noguera-pallaresa-sort-gerri-de-la-sal",
+      "name": "Sort-Gerri de la Sal",
+      "putIn": "Camp de regates l'Aigüerola",
+      "takeOut": "Puente de Gerri de la Sal",
+      "start": [
+        42.495564,
+        1.214548
+      ],
+      "end": null,
+      "km": 0,
+      "grade": "III-IV",
+      "done": false,
+      "track": false,
+      "gps": false,
+      "loop": false,
+      "days": [],
+      "drop": null,
+      "grad": null,
+      "links": {}
+    },
+    {
+      "id": "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
+      "name": "De camping Montardit a la Figuereta",
+      "putIn": "Camí camping Orri de Pallars",
+      "takeOut": "Font de la Figuereta",
+      "start": [
+        42.3749,
+        1.11283
+      ],
+      "end": [
+        42.27186,
+        1.02774
+      ],
+      "km": 17.51,
+      "grade": "III-IV",
+      "done": true,
+      "track": true,
+      "gps": true,
+      "loop": false,
+      "days": [
+        "2026-08-01",
+        "2026-10-09"
+      ],
+      "drop": 121,
+      "grad": 6.9,
+      "links": {
+        "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286732637.gpx",
+        "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286732637.kml",
+        "wikiloc": "https://loc.wiki/t/286732637?wa=sc",
+        "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
+      }
+    }
+  ],
+  "points": [
+    {
+      "type": "putin",
+      "name": "Embarque alternativo: Área Autocaravanas",
+      "grade": null,
+      "lat": 42.45066,
+      "lon": 1.1507,
+      "pk": 8.7,
+      "desc": "Variante «Rialp - Sort»",
+      "src": "variante"
+    },
+    {
+      "type": "takeout",
+      "name": "Desembarque alternativo: Camp de regates l'Aigüerola",
+      "grade": null,
+      "lat": 42.41145,
+      "lon": 1.13192,
+      "pk": 14.44,
+      "desc": "Variante «Rialp - Sort»",
+      "src": "variante"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo: Camí camping Orri de Pallars",
+      "grade": null,
+      "lat": 42.3749,
+      "lon": 1.11283,
+      "pk": 19.26,
+      "desc": "Variante «De camping Montardit a la Figuereta»",
+      "src": "variante"
+    },
+    {
+      "type": "takeout",
+      "name": "Desembarque alternativo: Font de la Figuereta",
+      "grade": null,
+      "lat": 42.27186,
+      "lon": 1.02774,
+      "pk": 36.92,
+      "desc": "Variante «De camping Montardit a la Figuereta»",
+      "src": "variante"
+    }
+  ]
 }

@@ -11,7 +11,7 @@
     "price": "",
     "logo": null,
     "description": "Guía europea de ríos de aguas bravas con tramos, dificultad y caudal en tiempo real de los medidores.",
-    "tramos": 190,
+    "tramos": 189,
     "order": 1
   },
   {
@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 244,
+    "tramos": 243,
     "order": 2
   },
   {
@@ -41,7 +41,7 @@
     "price": "Gratis + premium",
     "logo": null,
     "description": "App de niveles y caudales con decenas de miles de estaciones y miles de tramos de aguas bravas.",
-    "tramos": 163,
+    "tramos": 162,
     "order": 3
   },
   {
@@ -56,7 +56,7 @@
     "price": "",
     "logo": null,
     "description": "Base de datos francesa de topos de ríos de aguas bravas.",
-    "tramos": 342,
+    "tramos": 341,
     "order": 4
   },
   {
@@ -71,7 +71,7 @@
     "price": "",
     "logo": null,
     "description": "Guía de ríos de aguas bravas de España.",
-    "tramos": 26,
+    "tramos": 25,
     "order": 5
   },
   {
@@ -146,7 +146,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Mapas propios con embarque, desembarque y puntos de interés.",
-    "tramos": 448,
+    "tramos": 447,
     "order": 10
   },
   {
@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 201,
+    "tramos": 200,
     "order": 11
   },
   {

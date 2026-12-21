@@ -2884,46 +2884,6 @@
         "byRiver": true
       },
       {
-        "id": "noguera-pallaresa-congost-de-collegats",
-        "r": "Noguera Pallaresa",
-        "s": "Congost de Collegats",
-        "page": "/rios/noguera-pallaresa/congost-de-collegats/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
-        "r": "Noguera Pallaresa",
-        "s": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
-        "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
-        "r": "Noguera Pallaresa",
-        "s": "Congost de Collegats. Pont Arbolo a Font de la Figuereta",
-        "page": "/rios/noguera-pallaresa/congost-de-collegats-pont-arbolo-a-font-de-la-figuereta/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
-        "r": "Noguera Pallaresa",
-        "s": "Congost de Collegats.Baena a Font de la Figuereta",
-        "page": "/rios/noguera-pallaresa/congost-de-collegats-baena-a-font-de-la-figuereta/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
-        "r": "Noguera Pallaresa",
-        "s": "De camping Montardit a la Figuereta",
-        "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta/",
-        "note": null,
-        "byRiver": true
-      },
-      {
         "id": "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
         "r": "Noguera Pallaresa",
         "s": "Eslálom Camp regates Aigüerola - Curso Packraft Rowild",
@@ -2948,26 +2908,10 @@
         "byRiver": true
       },
       {
-        "id": "noguera-pallaresa-rialp-sort",
-        "r": "Noguera Pallaresa",
-        "s": "Rialp - Sort",
-        "page": "/rios/noguera-pallaresa/rialp-sort/",
-        "note": null,
-        "byRiver": true
-      },
-      {
         "id": "noguera-pallaresa-sort-collegats",
         "r": "Noguera Pallaresa",
         "s": "Sort- Collegats",
         "page": "/rios/noguera-pallaresa/sort-collegats/",
-        "note": null,
-        "byRiver": true
-      },
-      {
-        "id": "noguera-pallaresa-sort-gerri-de-la-sal",
-        "r": "Noguera Pallaresa",
-        "s": "Sort-Gerri de la Sal",
-        "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
         "note": null,
         "byRiver": true
       },
