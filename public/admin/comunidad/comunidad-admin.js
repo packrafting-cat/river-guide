@@ -10,6 +10,21 @@ const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, head
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
+const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',other:'Otros ajustes'};
+const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo']);
+const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+function cpItem(c,closed=false){
+ const p=c.payload?.photo, image=https(p?.url||c.payload?.url), source=https(p?.source);
+ const automatic=autoKinds.has(c.kind);
+ const isPrivacy=c.kind==='unpublish'||c.kind==='noindex';
+ const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
+ return `<div class="item cp-proposal-item"><div class="meta"><span class="tag">Compañero</span><b>${esc(c.label)}</b> · ${esc(cpKinds[c.kind]||c.kind)} · ${date(c.date)}${closed?`<span class="tag ${c.status==='done'?'okk':'rej'}">${c.status==='done'?'✓ aprobada / hecha':'descartada'}</span>`:''}<a class="goto" href="/companeros/${encodeURIComponent(c.companion)}/" target="_blank" rel="noopener">Abrir perfil ↗</a></div>
+ ${c.name||c.email?`<p class="meta">Propuesta por ${esc(c.name||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`:''}
+ ${c.text?`<p>${esc(c.text)}</p>`:''}
+ ${image?`<p><a href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a> ${source?`· <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}</p>`:''}
+ ${p?.title||p?.credit?`<p class="meta">${esc(p.title||'')} ${esc(p.credit||'')}</p>`:''}
+ ${!closed?`<p class="meta">${isPrivacy?'Verifica que la petición corresponde a la persona interesada. ':''}${note}</p><div class="acts"><button class="ok" onclick="rgSet('companion',${c.id},'done')">${automatic?'Aprobar y aplicar':c.kind==='noindex'?'Confirmar preferencia':'Marcar como hecho'}</button><button class="no" onclick="rgSet('companion',${c.id},'rejected')">Descartar</button><a href="/admin/companeros/fotos/?c=${encodeURIComponent(c.companion)}" target="_blank" rel="noopener">Selector de fotos ↗</a></div>`:''}</div>`;
+}
 const goto = (sid) => `<a class="goto" href="/?t=${encodeURIComponent(sid)}" target="_blank" rel="noopener">Abrir el tramo ↗</a>`;
 
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
@@ -20,8 +35,9 @@ $('#conn').addEventListener('click', async () => {
 });
 
 async function setStatus(kind, id, status) {
+  if(kind==='companion'&&status==='done'&&!confirm('¿Confirmas que has revisado la propuesta, incluida la identidad y los permisos?'))return;
   const r = await api(`admin/${kind}/${id}`, { method: 'POST', body: JSON.stringify({ status }) });
-  if (!r.ok) alert('No se ha podido guardar.');
+  if (!r.ok) {const j=await r.json().catch(()=>({}));alert(j.error||'No se ha podido guardar.');}
   load();
 }
 window.rgSet = setStatus;
@@ -38,9 +54,12 @@ async function load() {
   $('#reviewed').hidden = !all;
   $('#reviewed').innerHTML = !all ? '' : d.reviewed.length ? d.reviewed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')} <span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>${goto(c.sid)}</div><p>${esc(c.text)}</p>
     <div class="acts">${c.status === 'ok' ? `<button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Retirar</button>` : `<button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button>`}</div></div>`).join('') : '<p class="empty">Todavía no hay comentarios revisados.</p>';
-  $('#corrections').innerHTML = d.corrections.length ? d.corrections.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${goto(c.sid)}</div><p>${esc(c.text)}</p>
-    <div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join('') : '<p class="empty">No hay correcciones abiertas.</p>';
-  $('#closed').innerHTML = d.closed.length ? d.closed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${c.status === 'done' ? '✓ hecha' : '✗ descartada'}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button onclick="rgSet('correction', ${c.id}, 'open')">Reabrir</button></div></div>`).join('') : '<p class="empty">Ninguna todavía.</p>';
+  // The same corrections queue combines route corrections and companion proposals.
+  const queue=[...d.corrections,...(d.companionProposals||[])].sort((a,b)=>a.date.localeCompare(b.date));
+  $('#corrections').innerHTML=queue.length?queue.map(c=>c.type==='companion'?cpItem(c):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join(''):'<p class="empty">No hay correcciones abiertas.</p>';
+  const closed=[...d.closed,...(d.companionClosed||[])].sort((a,b)=>(b.updated||b.date).localeCompare(a.updated||a.date)).slice(0,30);
+  $('#closed').innerHTML=closed.length?closed.map(c=>c.type==='companion'?cpItem(c,true):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${c.status==='done'?'✓ hecha':'✗ descartada'}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button onclick="rgSet('correction', ${c.id}, 'open')">Reabrir</button></div></div>`).join(''):'<p class="empty">Ninguna todavía.</p>';
+
 }
 
 $('#showAll').addEventListener('change', load);
@@ -59,3 +78,4 @@ function paintDev(on) { const b = $('#dev'); b.className = on ? 'on' : ''; b.tex
 
 fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); load(); }).catch(load);
 pushState().then((st) => paintDev(!!st.admin)).catch(() => {});
+

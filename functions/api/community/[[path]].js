@@ -21,6 +21,7 @@
  * solo lo ve el administrador.
  */
 import { notifyAdmins, isAdmin } from '../../_lib/push.js';
+import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
@@ -36,6 +37,8 @@ async function schema(db) {
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS ratings (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, cid TEXT, stars INTEGER, text TEXT, name TEXT, status TEXT, created TEXT, updated TEXT, ip TEXT, UNIQUE (sid, cid))'),
     db.prepare('CREATE TABLE IF NOT EXISTS votes (sid TEXT, cid TEXT, created TEXT, ip TEXT, PRIMARY KEY (sid, cid))'),
+    db.prepare('CREATE TABLE IF NOT EXISTS companion_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, companion TEXT NOT NULL, label TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, text TEXT, name TEXT, email TEXT, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, text TEXT, email TEXT, status TEXT, created TEXT, ip TEXT)'),
   ]);
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
@@ -64,8 +67,8 @@ async function limited(db, ip) {
   if (!ip) return false;
   const since = new Date(Date.now() - 3600e3).toISOString();
   const q = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ip = ? AND created > ?`).bind(ip, since).first();
-  const [a, b, c] = await Promise.all([q('ratings'), q('votes'), q('corrections')]);
-  return a.n + b.n + c.n >= 30;
+  const [a, b, c, d] = await Promise.all([q('ratings'), q('votes'), q('corrections'), q('companion_proposals')]);
+  return a.n + b.n + c.n + d.n >= 30;
 }
 
 async function body(request) {
@@ -151,6 +154,64 @@ async function correction(request, env, db) {
   return json({ ok: true });
 }
 
+/** Suggestions are pending until an administrator explicitly approves them. */
+async function publishedCompanion(env, request, id) {
+  const r = await env.ASSETS.fetch(new URL('/data/companeros.json',request.url));
+  if(!r.ok)return null;
+  const list=await r.json();
+  return Array.isArray(list)?list.find(c=>c.id===id)||null:null;
+}
+async function companionProposal(request,env,db) {
+  const b=await body(request);
+  if(b.web)return json({ok:true});
+  const p=normalizeProposal(b);
+  if(p.error)return json({error:p.error},400);
+  const c=await publishedCompanion(env,request,p.id);
+  if(!c)return json({error:'Perfil no disponible.'},404);
+  const ip=await ipHash(request);
+  if(await limited(db,ip))return json({error:'Demasiados envíos seguidos. Prueba dentro de un rato.'},429);
+  const cid=/^[\w-]{16,64}$/.test(String(b.cid||''))?await sha(`rg-cid:${b.cid}`):null;
+  if(!cid)return json({error:'Identificador no válido.'},400);
+  // No proposal photo URLs are fetched by the server, nor are they sent to other visitors.
+  await db.prepare("INSERT INTO companion_proposals (companion,label,kind,payload,text,name,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,'open',?,?,?)").bind(p.id,c.name,p.kind,JSON.stringify(p.data),p.text,p.name,p.email,now(),ip,cid).run();
+  await notifyAdmins(db,{title:`Propuesta de compañero · ${c.name}`,body:proposalKinds[p.kind],url:'/admin/comunidad/'}).catch(()=>{});
+  return json({ok:true,pending:true});
+}
+async function proposalList(db,open,since=null) {
+  const where=since?'created > ?':open?"status = 'open'":"status <> 'open'";
+  const q=db.prepare(`SELECT id,companion,label,kind,payload,text,name,email,status,created AS date,updated FROM companion_proposals WHERE ${where} ORDER BY id ${open?'ASC':'DESC'} LIMIT ${open?500:30}`);
+  const result=await (since?q.bind(since):q).all();
+  return result.results.map(x=>({...x,payload:JSON.parse(x.payload),type:'companion'}));
+}
+async function moderateCompanion(request,env,db,id) {
+  const {status}=await body(request);
+  if(!['done','rejected'].includes(status))return json({error:'Estado no válido.'},400);
+  const proposal=await db.prepare("SELECT * FROM companion_proposals WHERE id=? AND status='open'").bind(id).first();
+  if(!proposal)return json({error:'La propuesta ya se ha revisado o no existe.'},409);
+  if(status==='rejected'||!photoKinds.has(proposal.kind)){
+    await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
+    return json({ok:true});
+  }
+  const c=await publishedCompanion(env,request,proposal.companion);
+  if(!c)return json({error:'El perfil ya no es público. Descarta la propuesta o revisa la hoja.'},409);
+  const data=await db.prepare("SELECT body FROM companions_admin WHERE key='data'").first();
+  if(!data||!JSON.parse(data.body).companions?.some(x=>x.id===proposal.companion&&x.publish===true))return json({error:'La lista privada aún no confirma que el compañero está publicado.'},409);
+  const key='photo:'+proposal.companion;
+  const prev=await db.prepare('SELECT body FROM companions_admin WHERE key=?').bind(key).first();
+  const current=prev?JSON.parse(prev.body):{};
+  let patch;
+  try{patch=photoProposalPatch(proposal.kind,JSON.parse(proposal.payload),current)}catch(e){return json({error:e.message},409)}
+  const desired=JSON.stringify({...current,...patch}),updated=now();
+  // Compare-and-swap to avoid losing edits made in the photo selector while moderating.
+  // Both statements form a single atomic D1 batch; only close when the new photo state is persisted.
+  const result=await db.batch([
+    db.prepare("INSERT INTO companions_admin (key,body,updated) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM companion_proposals WHERE id=? AND status='open') ON CONFLICT(key) DO UPDATE SET body=excluded.body,updated=excluded.updated WHERE companions_admin.body=?").bind(key,desired,updated,id,prev?.body||''),
+    db.prepare("UPDATE companion_proposals SET status='done',updated=? WHERE id=? AND status='open' AND EXISTS (SELECT 1 FROM companions_admin WHERE key=? AND body=?)").bind(updated,id,key,desired)
+  ]);
+  if(!result[1]?.meta?.changes)return json({error:'La selección cambió mientras revisabas. Recarga e inténtalo de nuevo.'},409);
+  return json({ok:true});
+}
+
 /** Aportaciones de este navegador (identificado por su cid). */
 async function mine(request, db) {
   const cid = new URL(request.url).searchParams.get('cid') || '';
@@ -159,11 +220,12 @@ async function mine(request, db) {
   const r = await db.prepare('SELECT sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
   const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
   const c = await db.prepare('SELECT sid, text, status, created AS date FROM corrections WHERE cid = ? ORDER BY id DESC').bind(hc).all();
-  return json({ ratings: r.results, votes: v.results, corrections: c.results });
+  const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
+  return json({ ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results });
 }
 
 // ------------------------------------------------------------ administración
-async function admin(request, db, route) {
+async function admin(request, env, db, route) {
   const u = new URL(request.url);
   if (request.method === 'GET' && route === 'admin') {
     const c = await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' ORDER BY date").all();
@@ -173,14 +235,16 @@ async function admin(request, db, route) {
       ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
       : [];
     const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals });
+    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false) });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();
     const c = await db.prepare("SELECT id, sid, stars, text, name, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' AND COALESCE(updated, created) > ? ORDER BY date").bind(since).all();
     const k = await db.prepare('SELECT id, sid, text, email, created AS date FROM corrections WHERE created > ? ORDER BY id').bind(since).all();
-    return json({ comments: c.results, corrections: k.results, now: now() });
+    return json({ comments: c.results, corrections: k.results, companionProposals:await proposalList(db,true,since), now: now() });
   }
+  const cp = route.match(/^admin\/companion\/(\d+)$/);
+  if(request.method==='POST'&&cp)return moderateCompanion(request,env,db,Number(cp[1]));
   const m = route.match(/^admin\/(comment|correction)\/(\d+)$/);
   if (request.method === 'POST' && m) {
     const { status } = await body(request);
@@ -202,20 +266,22 @@ export async function onRequest({ request, env, params }) {
   try {
     if (Math.random() < 0.02) {
       const old = new Date(Date.now() - 7 * 864e5).toISOString();
-      await db.batch(['ratings', 'votes', 'corrections'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
+      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
     }
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
     if (m === 'GET' && route === 'mine') return mine(request, db);
     if (m === 'POST' && route === 'rate') return rate(request, env, db);
     if (m === 'POST' && route === 'vote') return vote(request, env, db);
+    if (m === 'POST' && route === 'companion-proposal') return companionProposal(request, env, db);
     if (m === 'POST' && route === 'correction') return correction(request, env, db);
     if (route === 'admin' || route.startsWith('admin/')) {
       if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
-      return admin(request, db, route);
+      return admin(request, env, db, route);
     }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {
     return json({ error: String((e && e.message) || e) }, 500);
   }
 }
+

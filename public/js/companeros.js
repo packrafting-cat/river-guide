@@ -1,5 +1,6 @@
 // /companeros/: ficha de cada compañero de ruta con selector arriba, datos, mapa de sus tramos y cronología.
 // Solo salen los compañeros que han aceptado aparecer (Publicar = s en la pestaña «Compañeros»; /data/companeros.json).
+import { proposeCompanion } from './companion-proposals.js';
 import { gradeColor } from './config.js';
 import { loadIndex, esc } from './data.js';
 import { companionPath, companionRoute, directoryResults, monthGrid, shiftMonth } from './companion-directory.js';
@@ -78,6 +79,7 @@ async function main() {
     for (const e of days) for (const o of e.p || []) if (o !== cur.id) mates.set(o, (mates.get(o) || 0) + 1);
     const pById = new Map(people.map((c) => [c.id, c]));
     box.innerHTML = `
+      <div class="cp-directory">
       <div class="cp-tools">
         <label class="cp-search"><span>Buscar compañero</span><input id="cp-q" type="search" placeholder="Nombre o apellido…" autocomplete="off"></label>
         <label class="cp-sort"><span>Ordenar por</span><select id="cp-sort">${ORDERS.map(([id,label]) => `<option value="${id}"${id===order?' selected':''}>${label}</option>`).join('')}</select></label>
@@ -87,19 +89,20 @@ async function main() {
       <nav id="cp-results" class="cp-pick" aria-label="Elegir compañero"></nav>
       <p class="muted" id="cp-empty" hidden>No se han encontrado compañeros.</p>
       <label id="cp-select-label" class="cp-select">Compañero <select id="cp-sel"></select></label>
+      </div>
       <section class="sect cp-head">
-        ${avatar(cur, 112, 'cp-av cp-big')}
+        <div class="cp-avatar-actions">${avatar(cur, 112, 'cp-av cp-big')}<button type="button" class="btn cp-avatar-change" data-propose="avatar">Proponer nuevo avatar</button></div>
         <div><h2>${esc(cur.name)}</h2>
           <dl class="stats cp-stats"><div><dt>Descensos</dt><dd>${days.length}</dd></div><div><dt>Días en el río</dt><dd>${new Set(days.map((e) => e.d)).size}</dd></div><div><dt>Ríos</dt><dd>${rivers.length}</dd></div><div><dt>Km juntos</dt><dd>${fmtKm(km)}</dd></div><div><dt>Países</dt><dd>${countries.length}</dd></div></dl>
           ${days.length ? `<p class="muted">De ${fmtDate(days.at(-1).d)} a ${fmtDate(days[0].d)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
           ${cur.expert?.length ? `<p>🧭 <b>Experto local</b> en ${cur.expert.map((r) => `<a href="/?${new URLSearchParams({ q: r })}">${esc(r)}</a>`).join(', ')}</p>` : ''}
           ${cur.boats?.length ? `<p>🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
-          <p class="cp-actions"><button type="button" class="btn" id="cp-share">Compartir perfil</button> <a class="btn" href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice</a> <a class="btn" href="/rios/?con=${encodeURIComponent(cur.id)}">Sus ríos</a></p><p id="cp-share-status" role="status" class="muted" hidden></p>
+          <p class="cp-actions"><button type="button" class="btn" id="cp-share">Compartir perfil</button> <button type="button" class="btn" data-propose="other">Proponer cambios</button> <a class="btn" href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice</a> <a class="btn" href="/rios/?con=${encodeURIComponent(cur.id)}">Sus ríos</a></p><p id="cp-share-status" role="status" class="muted" hidden></p>
         </div>
       </section>
       <section class="sect"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div></section>
       ${mates.size ? `<section class="sect"><h2>Con quién más ha remado</h2><p class="cp-mates">${[...mates].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, n]) => pById.get(id) && `<a class="cp-chip" href="${profileHref(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).filter(Boolean).join('')}</p></section>` : ''}
-      <section class="sect cp-gallery"><h2>Galería${cur.gallery.length ? ` <small>${cur.gallery.length}</small>` : ''}</h2>${cur.gallery.length ? `<div class="cp-gallery-grid">${cur.gallery.filter(p=>safePhoto(p.url)).map(p=>`<figure><a href="${esc(photothumb(safePhoto(p.url),1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url),650))}" alt="${esc(p.title||cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title||p.credit?`<figcaption>${esc(p.title||'')}${p.credit&&p.credit!==p.title?`<small>${esc(p.credit)}</small>`:''}</figcaption>`:''}</figure>`).join('')}</div>` : '<p class="muted">Todavía no hay fotos destacadas.</p>'}</section>
+      <section class="sect cp-gallery"><div class="cp-gallery-head"><h2>Galería${cur.gallery.length ? ` <small>${cur.gallery.length}</small>` : ''}</h2><div class="cp-actions"><button class="btn" type="button" data-propose="add-photo">+ Proponer foto</button>${cur.gallery.length ? '<button class="btn" type="button" data-propose="remove-photo">Solicitar retirar foto</button>' : ''}</div></div>${cur.gallery.length ? `<div class="cp-gallery-grid">${cur.gallery.filter(p=>safePhoto(p.url)).map(p=>`<figure><a href="${esc(photothumb(safePhoto(p.url),1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url),650))}" alt="${esc(p.title||cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title||p.credit?`<figcaption>${esc(p.title||'')}${p.credit&&p.credit!==p.title?`<small>${esc(p.credit)}</small>`:''}</figcaption>`:''}</figure>`).join('')}</div>` : '<p class="muted">Todavía no hay fotos destacadas.</p>'}</section>
       <section class="sect" id="cp-calendar"><h2>Calendario de descensos</h2><div id="cp-calendar-body"></div></section>
       <section class="sect"><h2>Cronología</h2>
         ${years.map((y) => `<h3>${y}</h3><ol class="cp-tl">${days.filter((e) => e.d.startsWith(y)).map((e) => {
@@ -127,6 +130,7 @@ async function main() {
     if (e.target.id === 'cp-sel' && e.target.value) location.href = profileHref(e.target.value);
   });
   box.addEventListener('click', async (e) => {
+    const proposal = e.target.closest('[data-propose]'); if(proposal){proposeCompanion(cur,proposal.dataset.propose);return;}
     const viewButton = e.target.closest('[data-cp-view]');
     if (viewButton) { view = viewButton.dataset.cpView; savePrefs({view,order}); renderPicker(); return; }
     if (!e.target.closest('#cp-share')) return;
