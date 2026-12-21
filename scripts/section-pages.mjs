@@ -91,6 +91,8 @@ function creditsHtml(s) {
 }
 
 export const riverSlug = (s) => slug(s.river) || 'rio';
+// Ríos con página: si la columna Zona es un río (p. ej. «Ara»), el lugar enlaza a su página y no a una búsqueda.
+let RIVER_SLUGS = new Set();
 /** Ruta de la página completa: /rios/<río>/<tramo>/ (el tramo es el id fijo sin el prefijo del río). */
 export function pagePath(s) {
   const r = riverSlug(s);
@@ -221,7 +223,9 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
           ${place ? `<p class="tr-place">${[
             s.country && `<a href="${placePath(s.country)}" title="Rutas de packraft y kayak en ${esc(s.country)}">${esc(s.country)}</a>`,
             s.region && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
-            s.area && `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`,
+            s.area && (RIVER_SLUGS.has(slug(s.area))
+              ? `<a href="/rios/${slug(s.area)}/" title="Río ${esc(s.area)}: todos sus tramos">${esc(s.area)}</a>`
+              : `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`),
           ].filter(Boolean).join('<span class="sep">›</span>')}</p>` : ''}
         </div>
         <div class="tr-actions">
@@ -831,6 +835,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   const descentsOf = (x) => [...new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])].sort().reverse();
+  RIVER_SLUGS = new Set(sections.map((x) => riverSlug(x)));
   const byRiver = new Map();
   for (const s of sections) {
     s.page = s.page || pagePath(s);
