@@ -1297,7 +1297,7 @@ function sectionsFromRows(rows) {
 
   const used = new Map();
   const sections = [];
-  const { planned, generalRows } = ignoreRules();
+  const { planned, generalRows, noPage } = ignoreRules();
   for (const [i, r] of rows.slice(1).entries()) {
     const sourceRow = i + 2;
     const get = (name) => { const i = col.get(name); return i == null ? '' : r[i] ?? ''; };
@@ -1305,6 +1305,8 @@ function sectionsFromRows(rows) {
     // Planificación guardada como histórico (p. ej. las etapas previstas del Colorado): ni ficha ni calendario.
     // Filas generales del río («Río Ebro. Todos los tramos»): no son un tramo.
     if (generalRows.some((t) => descentKey('', get('Tramo')).includes(t))) continue;
+    // Descenso sin ficha («sinFicha»): cuenta en el calendario, las estadísticas y los compañeros, pero no se publica.
+    if (noPage.has(descentKey(get('Río'), get('Tramo')))) { companionRow(get, null, sourceRow); calendarRow(get, null, sourceRow); continue; }
     if (planned.has(descentKey(get('Río'), '')) && clean(get('Map')) !== '1' && !(num(get('#')) > 0) && !(num(get('Km1')) > 0)) continue;
     // ID estable: columna «id» si existe; si no, río + tramo (+ sufijo si se repite).
     const fixed = clean(get('id') || get('ID')).toLowerCase();
@@ -1354,8 +1356,9 @@ function ignoreRules() {
     return {
       planned: new Set((j.ignorarPlanificados || []).map((r) => descentKey(r, ''))),
       generalRows: (j.ignorarTramos || []).map((t) => descentKey('', t).slice(1)).filter(Boolean),
+      noPage: new Set((j.sinFicha || []).map(repeatKey)),
     };
-  } catch { return { planned: new Set(), generalRows: [] }; }
+  } catch { return { planned: new Set(), generalRows: [], noPage: new Set() }; }
 }
 function mergeRepeats(sections) {
   const alias = loadRepeatAliases();

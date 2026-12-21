@@ -1,5 +1,5 @@
 {
-  "_info": "Descensos repetidos con otro nombre de tramo: «Río|Tramo de la fila repetida» → «Río|Tramo de la ficha que queda». Las filas con el mismo río y tramo se unen solas. «ignorarPlanificados»: ríos cuyas filas con Map distinto de 1 y sin descensos ni km (# y Km1 vacíos o 0) son planificación guardada como histórico en la hoja; no generan ficha ni salen en el calendario. Lo lee scripts/sync-sheet.mjs. «ignorarTramos»: textos que, si aparecen en el nombre del tramo, indican una fila general del río (p. ej. «Río Ebro. Todos los tramos»): no genera ficha ni sale en el calendario.",
+  "_info": "Descensos repetidos con otro nombre de tramo: «Río|Tramo de la fila repetida» → «Río|Tramo de la ficha que queda». Las filas con el mismo río y tramo se unen solas. «ignorarPlanificados»: ríos cuyas filas con Map distinto de 1 y sin descensos ni km (# y Km1 vacíos o 0) son planificación guardada como histórico en la hoja; no generan ficha ni salen en el calendario. Lo lee scripts/sync-sheet.mjs. «ignorarTramos»: textos que, si aparecen en el nombre del tramo, indican una fila general del río (p. ej. «Río Ebro. Todos los tramos»): no genera ficha ni sale en el calendario. «sinFicha»: filas «Río|Tramo» que cuentan como descenso (calendario, estadísticas, compañeros) pero no tienen ficha ni salen en el mapa.",
   "unir": {
     "Gállego|Entrada frontera Zaragoza - Huesca a Playa de Murillo": "Gállego|Clásico -Presa Pantano Peña - Murillo",
     "Ésera|Integral de Campo a Perarrua": "Ésera|Integral- Campo a Perrarua",
@@ -41,5 +41,8 @@
   ],
   "ignorarTramos": [
     "Todos los tramos"
+  ],
+  "sinFicha": [
+    "Sermenza|Lower Sermenza – Boccioleto a Balmuccia"
   ]
 }
