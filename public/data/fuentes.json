@@ -240,33 +240,33 @@
     "order": 16
   },
   {
-    "id": "whitewater-guidebook",
-    "name": "Whitewater Guidebook",
-    "type": "Web",
-    "coverage": "Bosnia y Herzegovina / internacional",
-    "web": "https://www.whitewaterguidebook.com/bosnia/",
+    "id": "sierra-rios",
+    "name": "Sierra Ríos · Guidebook Mexican Whitewater: Norte",
+    "type": "Guía (libro y web)",
+    "coverage": "México (Barrancas del Cobre: Sonora, Chihuahua, Sinaloa)",
+    "web": "https://www.sierrarios.org/PagesGeneral/RioList.html",
     "flow": false,
     "api": "",
-    "license": "©; enlazar y resumir hechos, sin copiar textos o fotos",
-    "price": "Gratis",
+    "license": "Datos de tramos (nombres, km, clase, cotas) tomados de la lista pública de ríos; el texto de la guía es de sus autores y no se reproduce",
+    "price": "Libro de pago",
     "logo": null,
-    "description": "Guía de aguas bravas: fichas con grado, distancia, temporada y accesos. Referencia del tramo Glavatičevo–Konjic.",
-    "tramos": 1,
-    "order": 74
+    "description": "Guía de 68 tramos de aguas bravas en las cuencas del Sonora, Yaqui, Mayo, Fuerte, Sinaloa y Conchos (4.498 km).",
+    "tramos": 0,
+    "order": 20
   },
   {
-    "id": "bh-white-water",
-    "name": "BH White Water",
-    "type": "Web y mapas",
-    "coverage": "Bosnia y Herzegovina",
-    "web": "https://white-water.ba/",
-    "flow": false,
+    "id": "mayan-whitewater",
+    "name": "Mayan Whitewater · estaciones",
+    "type": "Mapa de medidores (KML en Google My Maps)",
+    "coverage": "Sur de México y Centroamérica (Chiapas, Guatemala, Belice, El Salvador, Honduras, Nicaragua)",
+    "web": "https://www.mayanwhitewater.com/geoxml/mwwmapAll.html",
+    "flow": true,
     "api": "",
-    "license": "Licencia de reutilización no confirmada; enlazar a la guía original",
+    "license": "Cada estación es de su organismo (NOAA HADS, INSIVUMEH, INDE/AMM, MARN/SNET, CENAOS/COPECO, Conagua, Weather Underground); solo enlazamos",
     "price": "Gratis",
     "logo": null,
-    "description": "Guía de la comunidad local: 16 ríos, dificultad, accesos, peligros, niveles observados y GPX/KML descargables.",
-    "tramos": 12,
-    "order": 75
+    "description": "170 estaciones de nivel, caudal y lluvia recopiladas por Mayan Whitewater, con enlace a la fuente oficial de cada una.",
+    "tramos": 0,
+    "order": 21
   }
 ]

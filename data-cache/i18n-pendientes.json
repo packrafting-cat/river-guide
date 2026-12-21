@@ -1,6 +1,6 @@
 {
  "pages": 1595,
- "missing": 1584,
+ "missing": 1589,
  "list": [
   {
    "t": "Material",
@@ -267,17 +267,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": ". Solo enlazamos: el contenido es de cada fuente.",
-   "pages": 632,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "Sentido de la corriente",
    "pages": 622,
    "langs": [
@@ -302,6 +291,17 @@
   {
    "t": "crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.",
    "pages": 616,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": ". Solo enlazamos: el contenido es de cada fuente.",
+   "pages": 614,
    "langs": [
     "en",
     "ca",
@@ -1070,6 +1070,17 @@
    "example": "/rios/ara/torla-broto/"
   },
   {
+   "t": "BH White Water",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/biostica/biostica/"
+  },
+  {
    "t": "· Lees Ferry. Valores en tiempo real sin validar.",
    "pages": 34,
    "langs": [
@@ -1618,6 +1629,17 @@
     "it"
    ],
    "example": "/rios/ara/t2-broto-a-fiscal/"
+  },
+  {
+   "t": "bh-white-water. Solo enlazamos: el contenido es de cada fuente.",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/biostica/biostica/"
   },
   {
    "t": "Rowild PlayList Galicia Packraft Tour",
@@ -3204,6 +3226,17 @@
    "example": "/rios/aude/puicheric-tourozelle/"
   },
   {
+   "t": ", bh-white-water. Solo enlazamos: el contenido es de cada fuente.",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bregava/de-do-a-stolac/"
+  },
+  {
    "t": "Soap Creek Rapids",
    "pages": 6,
    "langs": [
@@ -3268,39 +3301,6 @@
     "it"
    ],
    "example": "/rios/koritnica/"
-  },
-  {
-   "t": "Dominik Szmajda",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/"
-  },
-  {
-   "t": "Fotos espectaculares",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
-  },
-  {
-   "t": "Las gorgas estan muy cerca de la salida",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
   }
  ]
 }
