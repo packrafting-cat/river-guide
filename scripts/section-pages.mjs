@@ -309,7 +309,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
         if (!s.gallery?.length) return '';
         const all = tramoPhotos(s);
         return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
-          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u.mosaic || u.thumb || u.src)}" alt="${esc(u.alt || title)}" referrerpolicy="no-referrer"></button>`).join('')}</div>
+          <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u.mosaic || u.thumb || u.src)}" alt="${esc(u.alt || title)}" referrerpolicy="no-referrer"${u.url ? ` onerror="this.parentElement.textContent='Ver foto en Wikiloc'"` : ''}></button>`).join('')}</div>
           ${all.length > 3 ? `<p class="gal-actions"><button type="button" class="btn" data-gal-more aria-expanded="false">Ver más fotos (${all.length - 3})</button></p>` : ''}
           <p class="note">${s.gallery.some(u => typeof u === 'object' && u.url) ? 'Fotos aportadas por el autor de la ruta · originales en Wikiloc disponibles en el visor.' : 'Fotos de Packrafting.cat en Google Fotos.'}${(s.albums || []).map((u, i) => ` <a class="gphotos" href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum en Google Fotos${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
         </section>`;

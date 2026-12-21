@@ -67,7 +67,7 @@ function toggleMosaic(force) {
   const m = root.querySelector('.lb-mosaic');
   const open = force ?? m.hidden;
   if (open && !m.childElementCount) {
-    m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(it.mosaic || it.thumb || it.src)}" alt="${esc(it.alt || '')}" referrerpolicy="no-referrer"></button>`).join('');
+    m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img loading="lazy" src="${esc(it.mosaic || it.thumb || it.src)}" alt="${esc(it.alt || '')}" referrerpolicy="no-referrer"${it.url ? ` onerror="this.parentElement.textContent='Ver foto en Wikiloc'"` : ''}></button>`).join('');
   }
   m.hidden = !open;
   root.classList.toggle('mosaic', open);
@@ -79,6 +79,8 @@ function show(i) {
   at = (i + items.length) % items.length;
   const it = items[at];
   // Muestra al instante la versión pequeña (ya en caché) y cambia a la grande cuando llega.
+  img.style.display = '';
+  img.onerror = () => { if (items[at] === it && it.url) img.style.display = 'none'; };
   img.src = it.thumb || it.src;
   if (it.thumb && it.thumb !== it.src) {
     const big = new Image();
@@ -87,7 +89,7 @@ function show(i) {
     big.src = it.src;
   }
   img.alt = it.alt || '';
-  cap.innerHTML = [it.caption && esc(it.caption), it.credit && `<small>${esc(it.credit)}</small>`, it.url && /^https:\/\/www\.wikiloc\.com\//.test(it.url) && `<a href="${esc(it.url)}" target="_blank" rel="noopener">Ver original en Wikiloc</a>`].filter(Boolean).join(' ');
+  cap.innerHTML = [it.caption && esc(it.caption), it.credit && `<small>${esc(it.credit)}</small>`, it.url && /^https:\/\/www\.wikiloc\.com\//.test(it.url) && `<a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Ver original en Wikiloc</a>`].filter(Boolean).join(' ');
   cap.hidden = !it.caption && !it.credit && !it.url;
   const many = items.length > 1;
   prev.hidden = next.hidden = count.hidden = !many;
