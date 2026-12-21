@@ -32,7 +32,7 @@ const hasImg = (s) => !!s.image && !PLACEHOLDER_IMG.test(s.image);
 // Miniatura de la imagen destacada (o un hueco con icono si no tiene).
 const thumbUrl = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w160-h120-c' : u);
 const thumb = (s) => (hasImg(s)
-  ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48" onerror="this.style.visibility='hidden'">`
+  ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">`
   : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48">`);
 const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
@@ -293,7 +293,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
         ${crew(e)}
         ${e.rivers.length && !e.sections.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
         <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
-        ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<img class="th" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
+        ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">` : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
       </div>
     </article>`;
   const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();

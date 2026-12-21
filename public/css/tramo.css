@@ -220,3 +220,7 @@
 .tr-psvg .pmk-n { fill: #33434d; stroke: #fff; stroke-width: 1; }
 .tr-psvg text.pmk-nt { font-size: 8.5px; font-weight: 700; fill: #fff; }
 .tr-psvg .pmk text { pointer-events: none; }
+
+/* Logo de relleno en la cabecera de la página del tramo */
+.tr-hero-logo { display: grid; place-items: center; }
+.tr-hero-logo img { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 18px; padding: 7px; opacity: .92; box-shadow: 0 4px 18px rgba(0,0,0,.25); }

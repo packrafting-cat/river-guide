@@ -1,3 +1,4 @@
+import { realImage } from './config.js?v=2';
 /**
  * Visor de fotos a pantalla completa (lightbox), preparado para galerías.
  *
@@ -133,7 +134,7 @@ export function tramoPhotos(d) {
   const base = (u) => String(u || '').replace(/=[^/=]*$/, '');
   const list = [];
   const google = (u) => /^https:\/\/lh3\.googleusercontent\.com\//.test(u || '');
-  if (d.image) list.push({ src: d.imageFull || d.image, thumb: d.image, mosaic: google(d.image) ? `${base(d.image)}=w400-h300-c` : d.image, alt, caption: d.imageCaption || alt, key: base(d.image) });
+  if (realImage(d.image)) list.push({ src: d.imageFull || d.image, thumb: d.image, mosaic: google(d.image) ? `${base(d.image)}=w400-h300-c` : d.image, alt, caption: d.imageCaption || alt, key: base(d.image) });
   for (const u of d.gallery || []) {
     if (u && typeof u === 'object' && /^https:\/\//.test(u.src || '') && !list.some(x => x.key === u.src)) {
       list.push({ src: u.src, thumb: u.thumb || u.src, mosaic: u.thumb || u.src, alt: u.caption || alt, caption: u.caption, credit: u.credit, url: u.url, key: u.src });

@@ -1,8 +1,8 @@
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle } from './track-draw.js?v=2';
-import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
+import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder } from './config.js?v=2';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
-import { openGallery, tramoPhotos } from './gallery.js';
+import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=15';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
@@ -501,7 +501,7 @@ function detailHtml(d) {
   const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `
-    ${d.image ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="hero hero-empty"></div>'}
+    ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
     <div class="detail-pad">
       <p class="crumbs">${[
         d.country && `<a href="${placePath(d.country)}" data-crumb="pais" title="Filtrar el mapa por ${esc(d.country)}">${esc(d.country)}</a>`,
@@ -575,6 +575,8 @@ async function select(id, { fly = true } = {}) {
       L.marker([p.lat, p.lon], { icon: L.divIcon({ className: `pt-marker pt-${p.type}`, html: ico, iconSize: [22, 22], iconAnchor: [11, 11] }), keyboard: false })
         .bindTooltip(`${p.pk != null ? `PK ${String(Math.round(p.pk * 10) / 10).replace('.', ',')} · ` : ''}${esc(p.name || lab)}${p.grade ? ` (${esc(p.grade)})` : ''}`).addTo(selectionLayer);
     }
+    // Si la foto no carga, se cambia por el logo de relleno (y deja de abrir el visor).
+    body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
     mountFlow(body.querySelector('[data-flow-live]'), d);

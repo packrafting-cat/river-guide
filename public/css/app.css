@@ -535,3 +535,8 @@ a.cm-btn { text-decoration: none; }
 .tr-spotify iframe { border: 0; border-radius: 12px; display: block; }
 .tr-credits ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
 .tr-credits li { margin: 3px 0; }
+
+/* Cabecera de relleno con el logo (tramos sin foto: pendientes, propuestos o sin imagen destacada) */
+.hero-logo { height: 120px; display: grid; place-items: center; background: linear-gradient(160deg, var(--deep) 0%, var(--deep-2) 60%, #145a63 100%); }
+.hero-logo img { width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 16px; padding: 6px; opacity: .92; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+.mi-th-logo { object-fit: contain; background: #fff; padding: 4px; box-sizing: border-box; opacity: .85; }

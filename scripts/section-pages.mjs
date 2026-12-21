@@ -29,12 +29,12 @@ function gradeColor(g) {
   if (g === 4) return '#e0671f';
   return '#1b1b1b';
 }
-const PLACEHOLDER_IMG = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl/;
+const PLACEHOLDER_IMG = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl|^https?:\/\/(www\.)?packrafting\.cat\/content\//;
 const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
 const thumbSrc = (s) => (s.image && !PLACEHOLDER_IMG.test(s.image)
   ? (/^https:\/\/lh3\.googleusercontent\.com\//.test(s.image) ? s.image.replace(/=[^/=]*$/, '') + '=w160-h160-c' : s.image)
   : `${LOGO}=w160-h160-c`);
-const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER_IMG.test(s.image) ? '' : ' th-logo'}" src="${esc(thumbSrc(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER_IMG.test(s.image) ? '' : ' th-logo'}" src="${esc(thumbSrc(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">`;
 const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 const SRC_ICON = {"rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
@@ -125,7 +125,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=15">
+  <link rel="stylesheet" href="/css/tramo.css?v=16">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -215,7 +215,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   return withMeta(t.head, { title: `${title} · The River Guide`, desc: summary(s) || `Tramo de río para packraft y kayak: ${title}.`, url, image: ogImage(s, site), noindex: !s.verified,
     extraHead: crumbsLd([...crumbs, [s.page, s.section]], site) }) + `
   <main class="tramo">
-    ${s.image ? `<button type="button" class="tr-hero" data-gallery style="--hero-bg:url('${esc(s.image)}')" title="Ver la foto en grande"><img src="${esc(s.image)}" alt="${esc(data.imageAlt)}" referrerpolicy="no-referrer"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : '<div class="tr-hero tr-hero-empty"></div>'}
+    ${s.image && !PLACEHOLDER_IMG.test(s.image) ? `<button type="button" class="tr-hero" data-gallery style="--hero-bg:url('${esc(s.image)}')" title="Ver la foto en grande"><img src="${esc(s.image)}" alt="${esc(data.imageAlt)}" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='tr-hero tr-hero-empty tr-hero-logo';d.innerHTML='&lt;img src=&quot;${LOGO}=w240-h240&quot; alt=&quot;&quot; referrerpolicy=&quot;no-referrer&quot;&gt;';this.closest('.tr-hero').replaceWith(d)"><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : `<div class="tr-hero tr-hero-empty tr-hero-logo" role="img" aria-label="Packrafting.cat: tramo sin foto todavía"><img src="${LOGO}=w240-h240" alt="" referrerpolicy="no-referrer"></div>`}
     <div class="wrap">
       <nav class="tr-crumbs" aria-label="Migas de pan">${crumbs.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('<span>›</span>')}<span>›</span><b>${esc(s.section)}</b></nav>
       <header class="tr-head">
@@ -357,7 +357,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=22"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=23"></script>');
 }
 
 const mainBasin = (list) => {

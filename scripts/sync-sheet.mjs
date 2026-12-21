@@ -383,7 +383,8 @@ function buildSection(get, id, sourceRow) {
   const hasPost = !!blogState;
   // La elegida en el asistente manda si la hoja solo tiene el relleno; si no, la de la hoja (con artículo).
   const featureSrc = pick?.feature && (sheetIsPlaceholder || pick.force) ? pick.feature
-    : (hasPost || (routeAuthor && !sheetIsPlaceholder)) && sheetImg && !BROKEN_IMG.test(sheetImg) ? sheetImg : null;
+    : (hasPost || routeAuthor) && !sheetIsPlaceholder ? sheetImg : null;
+  // Sin foto real (falta, es el logo/miniatura de relleno o es de la web antigua) → null: la app pinta el logo.
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
   const rmUnits = clean(get('Rivermap Units')) || null;

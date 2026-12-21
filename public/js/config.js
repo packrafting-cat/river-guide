@@ -1,4 +1,13 @@
 // Configuración general de The River Guide by Packrafting.cat
+
+// Logo de relleno: se muestra siempre que un tramo (verificado, pendiente o propuesto) no tiene
+// imagen destacada, tiene el logo/miniatura de relleno de la hoja o su imagen no carga.
+export const PLACEHOLDER_LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
+const PLACEHOLDER_RE = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4YcJezl|^https?:\/\/(www\.)?packrafting\.cat\/content\//;
+/** La imagen si es una foto real; null si falta, es el relleno o es de la web antigua. */
+export const realImage = (u) => (u && /^https?:\/\//.test(u) && !PLACEHOLDER_RE.test(u) ? u : null);
+/** Cabecera de relleno con el logo de Packrafting.cat (ficha del mapa). */
+export const heroPlaceholder = (cls = 'hero hero-empty hero-logo') => `<div class="${cls}" role="img" aria-label="Packrafting.cat: tramo sin foto todavía"><img src="${PLACEHOLDER_LOGO}=w240-h240" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
 export const CONFIG = {
   appName: 'The River Guide',
   by: 'Packrafting.cat',

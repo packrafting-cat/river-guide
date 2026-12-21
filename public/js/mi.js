@@ -1,4 +1,5 @@
 // /mi/: favoritos, tramos seguidos y aportaciones de este navegador a la comunidad.
+import { realImage, PLACEHOLDER_LOGO } from './config.js?v=2';
 import { labels as companionLabels } from './companion-proposals.js';
 import { cid, favorites, toggleFav } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
@@ -11,7 +12,7 @@ const ST = { ok: ['publicado', 'ok'], pending: ['pendiente de revisar', 'pend'],
 const tag = (s) => { const [l, c] = ST[s] || [s, '']; return `<span class="mi-tag ${c}">${esc(l)}</span>`; };
 
 let index = new Map();
-const thumb = (s) => (s?.im ? `<img class="mi-th" src="${esc(s.im.replace(/=[^/=]*$/, ''))}=w120-h90-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '<span class="mi-th mi-th-empty"></span>');
+const thumb = (s) => (realImage(s?.im) ? `<img class="mi-th" src="${esc(s.im.replace(/=[^/=]*$/, ''))}=w120-h90-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${PLACEHOLDER_LOGO}=w120-h120';this.classList.add('mi-th-logo')">` : `<img class="mi-th mi-th-logo" src="${PLACEHOLDER_LOGO}=w120-h120" alt="" loading="lazy" referrerpolicy="no-referrer">`);
 const card = (id, extra = '') => {
   const s = index.get(id);
   return `<li class="mi-item">${thumb(s)}<div class="mi-body"><a href="/?t=${encodeURIComponent(id)}"><b>${esc(s ? s.r : id)}</b>${s ? ` · ${esc(s.s)}` : ''}</a>${s ? `<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small>` : ''}${extra}</div></li>`;
