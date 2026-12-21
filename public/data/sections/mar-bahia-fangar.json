@@ -23,6 +23,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1XnPVbzLhuBv0sHaCTgyoi",
+    "title": "Nirvana - The man who sold the world"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

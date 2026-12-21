@@ -21,6 +21,17 @@
   "duration": "6",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -135,6 +146,258 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Carajuan",
+      "grade": null,
+      "lat": 43.79181,
+      "lon": 6.43213,
+      "pk": 0.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.79147,
+      "lon": 6.42913,
+      "pk": 0.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio rápido jardín de rocas medianas",
+      "grade": null,
+      "lat": 43.7955,
+      "lon": 6.41189,
+      "pk": 2.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.79296,
+      "lon": 6.40978,
+      "pk": 2.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Peatonal de Tusset",
+      "grade": null,
+      "lat": 43.79036,
+      "lon": 6.40748,
+      "pk": 2.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Arbol en puente paso estrecho entre dos grandes bloques de piedra",
+      "grade": null,
+      "lat": 43.78977,
+      "lon": 6.40587,
+      "pk": 3.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.79034,
+      "lon": 6.40048,
+      "pk": 3.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Belvédère du Couloir Samson",
+      "grade": null,
+      "lat": 43.78952,
+      "lon": 6.39592,
+      "pk": 3.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del Solitario. Clase IV o IV+ según volumen",
+      "grade": "IV",
+      "lat": 43.78927,
+      "lon": 6.39672,
+      "pk": 3.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hole. Hay que pasar lo mas a la derecha posible",
+      "grade": null,
+      "lat": 43.78914,
+      "lon": 6.39658,
+      "pk": 3.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada tunel",
+      "grade": null,
+      "lat": 43.78742,
+      "lon": 6.3955,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso estrecho por el margen izquierdo, bloqueo casi completo por gran bloque de rocas y ar",
+      "grade": null,
+      "lat": 43.78596,
+      "lon": 6.39406,
+      "pk": 4.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La gran visera. Baume des Pigeons",
+      "grade": null,
+      "lat": 43.78408,
+      "lon": 6.39239,
+      "pk": 4.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida primer tunel y entrada segundo tunel",
+      "grade": null,
+      "lat": 43.78264,
+      "lon": 6.39219,
+      "pk": 4.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida segundo tunel",
+      "grade": null,
+      "lat": 43.78113,
+      "lon": 6.39159,
+      "pk": 5.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Bloqueo en poza. El packraft solo cabe d'espaldas y inclinado. Porteo con mas agua?",
+      "grade": null,
+      "lat": 43.77996,
+      "lon": 6.39157,
+      "pk": 5.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Paso por donde dejan las rocas y los arboles. Cuerdas haciendo de puente entre las dos ori",
+      "grade": null,
+      "lat": 43.77877,
+      "lon": 6.39131,
+      "pk": 5.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Interesante paso estrecho con desnivel pegado a orilla izquieda",
+      "grade": null,
+      "lat": 43.7727,
+      "lon": 6.38762,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Dos pasos en orilla izquierda y derecha. Izquierda ideal con mas agua. Derecha paso compli",
+      "grade": null,
+      "lat": 43.77157,
+      "lon": 6.38546,
+      "pk": 6.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de playas en orilla derecha antes de la Mezla",
+      "grade": null,
+      "lat": 43.74644,
+      "lon": 6.37831,
+      "pk": 9.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa de la mezcla",
+      "grade": null,
+      "lat": 43.74265,
+      "lon": 6.37872,
+      "pk": 9.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La mezcla",
+      "grade": null,
+      "lat": 43.73984,
+      "lon": 6.37884,
+      "pk": 10.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del Estellier. Infranqueable con el nivel de agua bajo",
+      "grade": null,
+      "lat": 43.74296,
+      "lon": 6.34189,
+      "pk": 14.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Sendero al embudo y porteo Estellier",
+      "grade": null,
+      "lat": 43.74306,
+      "lon": 6.34063,
+      "pk": 14.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Playa desembarque, edificio y cable on boyas cruzando el río",
+      "grade": null,
+      "lat": 43.74293,
+      "lon": 6.34314,
+      "pk": 14.14,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.14,

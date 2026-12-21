@@ -29,6 +29,15 @@
     "park": "Gite la Cathedrale",
     "do": "Subir a la Cathedrale y visitar Taghia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3geRffSf6eAruhg23RkpKV",
+    "title": "R.E.M - Drive"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

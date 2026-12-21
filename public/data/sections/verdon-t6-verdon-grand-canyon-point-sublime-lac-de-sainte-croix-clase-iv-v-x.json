@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -195,6 +206,168 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264",
     "trailCode": "https://thetrailcode.com/rios/verdon/couloir-samson-a-pont-de-galetas"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Belvedere de Trescaire haut",
+      "grade": null,
+      "lat": 43.78045,
+      "lon": 6.39042,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Defile des Baumes Feres",
+      "grade": null,
+      "lat": 43.75357,
+      "lon": 6.37895,
+      "pk": 4.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso al sendero Martel",
+      "grade": null,
+      "lat": 43.7519,
+      "lon": 6.37849,
+      "pk": 4.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Breche Imbert",
+      "grade": null,
+      "lat": 43.74511,
+      "lon": 6.37853,
+      "pk": 5.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Balcon de la Mescla",
+      "grade": null,
+      "lat": 43.74181,
+      "lon": 6.38177,
+      "pk": 5.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador de la Mescla, accesible por sendero",
+      "grade": null,
+      "lat": 43.74009,
+      "lon": 6.37897,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La Mescla - Aiguabarreig",
+      "grade": null,
+      "lat": 43.73983,
+      "lon": 6.37875,
+      "pk": 6.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Belvedere de Fayet",
+      "grade": null,
+      "lat": 43.7347,
+      "lon": 6.36343,
+      "pk": 8.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Etroit des Cavaliers",
+      "grade": null,
+      "lat": 43.73627,
+      "lon": 6.35342,
+      "pk": 8.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Passerelle de l'Estellier",
+      "grade": null,
+      "lat": 43.74303,
+      "lon": 6.3415,
+      "pk": 10.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Falaise de Baucher",
+      "grade": null,
+      "lat": 43.74817,
+      "lon": 6.32552,
+      "pk": 11.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Le Styx",
+      "grade": null,
+      "lat": 43.75304,
+      "lon": 6.32421,
+      "pk": 12.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Imbut",
+      "grade": null,
+      "lat": 43.75696,
+      "lon": 6.31856,
+      "pk": 13.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascade Saint Maurin",
+      "grade": null,
+      "lat": 43.797,
+      "lon": 6.25798,
+      "pk": 21.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Belvedere de Galetas",
+      "grade": null,
+      "lat": 43.80103,
+      "lon": 6.25627,
+      "pk": 21.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont du Galetas Aiguines Francia",
+      "grade": null,
+      "lat": 43.80172,
+      "lon": 6.24941,
+      "pk": 22.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.77,

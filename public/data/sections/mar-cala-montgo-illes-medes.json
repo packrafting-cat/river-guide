@@ -23,6 +23,15 @@
     },
     "do": "Camí de ronda"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3t4p9vIhemAhCMr6hfL2pa",
+    "title": "Chris Cornell - Billy Jean"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -62,6 +71,108 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182858120.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Cova de la Sal",
+      "grade": null,
+      "lat": 42.10347,
+      "lon": 3.18067,
+      "pk": 1.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Punta Milà",
+      "grade": null,
+      "lat": 42.10387,
+      "lon": 3.18169,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Viuda",
+      "grade": null,
+      "lat": 42.10374,
+      "lon": 3.18249,
+      "pk": 2.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador Punta Ventosa",
+      "grade": null,
+      "lat": 42.10145,
+      "lon": 3.18449,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Roca Pardalera",
+      "grade": null,
+      "lat": 42.10114,
+      "lon": 3.18473,
+      "pk": 2.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cova de Tomás Ras",
+      "grade": null,
+      "lat": 42.09253,
+      "lon": 3.19065,
+      "pk": 3.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Covas del Frare",
+      "grade": null,
+      "lat": 42.09051,
+      "lon": 3.19143,
+      "pk": 4.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Ferriol",
+      "grade": null,
+      "lat": 42.08324,
+      "lon": 3.19499,
+      "pk": 5.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Rostella",
+      "grade": null,
+      "lat": 42.08272,
+      "lon": 3.1982,
+      "pk": 6.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La foradada",
+      "grade": null,
+      "lat": 42.08139,
+      "lon": 3.1997,
+      "pk": 6.28,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

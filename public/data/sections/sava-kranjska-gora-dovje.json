@@ -26,6 +26,15 @@
     },
     "stay": "Camping Kamne"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6ADSaE87h8Y3lccZlBJdXH",
+    "title": "U2 - With or withoutyou"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -81,6 +90,48 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Picnic area",
+      "grade": null,
+      "lat": 46.47949,
+      "lon": 13.86967,
+      "pk": 5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via verde",
+      "grade": null,
+      "lat": 46.47874,
+      "lon": 13.87157,
+      "pk": 5.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 46.46065,
+      "lon": 13.96361,
+      "pk": 13.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 46.46474,
+      "lon": 13.95758,
+      "pk": 13.85,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 21.36,

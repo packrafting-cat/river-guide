@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -246,6 +251,268 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Main Nankoweap Camp",
+      "grade": null,
+      "lat": 36.2967,
+      "lon": -111.86078,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower nankoweap Camp",
+      "grade": null,
+      "lat": 36.29502,
+      "lon": -111.8586,
+      "pk": 0.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Kwagunt Rapid",
+      "grade": null,
+      "lat": 36.26333,
+      "lon": -111.82745,
+      "pk": 4.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Kwagunt Camp",
+      "grade": null,
+      "lat": 36.26157,
+      "lon": -111.82677,
+      "pk": 5.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Kwagunt Camp",
+      "grade": null,
+      "lat": 36.25525,
+      "lon": -111.8261,
+      "pk": 5.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Malgosa Camp",
+      "grade": null,
+      "lat": 36.24273,
+      "lon": -111.82491,
+      "pk": 7.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Opposite Malgosa Camp",
+      "grade": null,
+      "lat": 36.24001,
+      "lon": -111.82379,
+      "pk": 7.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Awatubi Camp",
+      "grade": null,
+      "lat": 36.23291,
+      "lon": -111.82189,
+      "pk": 8.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "59 Mile Camp",
+      "grade": null,
+      "lat": 36.22914,
+      "lon": -111.81925,
+      "pk": 8.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Awatubi Camp",
+      "grade": null,
+      "lat": 36.22777,
+      "lon": -111.81662,
+      "pk": 9.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "60 mile Ledge Camp",
+      "grade": null,
+      "lat": 36.2077,
+      "lon": -111.80476,
+      "pk": 11.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "61.1 mile Camp",
+      "grade": null,
+      "lat": 36.20223,
+      "lon": -111.80107,
+      "pk": 12.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Olsd Fish Camp",
+      "grade": null,
+      "lat": 36.19724,
+      "lon": -111.79907,
+      "pk": 12.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above LCR Camp",
+      "grade": null,
+      "lat": 36.19522,
+      "lon": -111.80025,
+      "pk": 13.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Litle Colorado River",
+      "grade": null,
+      "lat": 36.19209,
+      "lon": -111.79774,
+      "pk": 13.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.19067,
+      "lon": -111.80464,
+      "pk": 14.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below LCR Camp",
+      "grade": null,
+      "lat": 36.18986,
+      "lon": -111.80678,
+      "pk": 14.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.18243,
+      "lon": -111.8131,
+      "pk": 15.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Crash Canyon Camp",
+      "grade": null,
+      "lat": 36.17988,
+      "lon": -111.81449,
+      "pk": 15.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.16198,
+      "lon": -111.81132,
+      "pk": 17.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Carbon Camp",
+      "grade": null,
+      "lat": 36.15107,
+      "lon": -111.81639,
+      "pk": 18.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lava Canyon Camp",
+      "grade": null,
+      "lat": 36.13977,
+      "lon": -111.81707,
+      "pk": 20.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Lava canyon Rapid",
+      "grade": null,
+      "lat": 36.13834,
+      "lon": -111.81656,
+      "pk": 20.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapids",
+      "grade": null,
+      "lat": 36.11116,
+      "lon": -111.82895,
+      "pk": 23.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Tanner Camp",
+      "grade": null,
+      "lat": 36.10326,
+      "lon": -111.8336,
+      "pk": 25.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tanner Rapids",
+      "grade": null,
+      "lat": 36.10355,
+      "lon": -111.83472,
+      "pk": 25.26,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 25.26,

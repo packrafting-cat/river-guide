@@ -27,6 +27,21 @@
     "park": "Jouarres l'Étang",
     "do": "Lago de Jouarres y via verde del Canal de Midi"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "65iBjEuahF9UMaovP6ouX1",
+    "title": "Linda Ronstadt - That will be the day"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -106,6 +121,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9bee4b03f58295e6ec0"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.24322,
+      "lon": 2.66481,
+      "pk": 5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa",
+      "grade": null,
+      "lat": 43.24378,
+      "lon": 2.66539,
+      "pk": 5.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.45,

@@ -23,6 +23,19 @@
     },
     "stay": "Camping Armalygal"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0uppYCG86ajpV2hSR3dJJ0",
+    "title": "Red Hot Chili Peppers - Give it Away"
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -226,6 +239,98 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.38297,
+      "lon": -0.74218,
+      "pk": 0.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rápido que porteamos",
+      "grade": null,
+      "lat": 42.38211,
+      "lon": -0.74245,
+      "pk": 0.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan entrada kayaks",
+      "grade": null,
+      "lat": 42.37139,
+      "lon": -0.73928,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking rafting",
+      "grade": null,
+      "lat": 42.37105,
+      "lon": -0.73926,
+      "pk": 2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del embudo",
+      "grade": null,
+      "lat": 42.35753,
+      "lon": -0.74005,
+      "pk": 4.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Piscinas",
+      "grade": null,
+      "lat": 42.33622,
+      "lon": -0.74754,
+      "pk": 7.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 42.33455,
+      "lon": -0.74291,
+      "pk": 7.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela sobre río Gállego",
+      "grade": null,
+      "lat": 42.33466,
+      "lon": -0.74023,
+      "pk": 7.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking 2",
+      "grade": null,
+      "lat": 42.33137,
+      "lon": -0.74241,
+      "pk": 8.11,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.27,

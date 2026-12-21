@@ -21,6 +21,11 @@
   "duration": "3–4 h (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -92,6 +97,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/vieille-brioude-a-pont-d-auzon"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-041 La Bageasse – ROE9867",
+      "grade": null,
+      "lat": 45.28031,
+      "lon": 3.4072,
+      "pk": 2.41,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.87,

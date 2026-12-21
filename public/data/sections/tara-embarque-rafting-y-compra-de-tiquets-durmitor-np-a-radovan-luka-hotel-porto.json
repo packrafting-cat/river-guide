@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -134,6 +139,28 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente sobre el río Tara",
+      "grade": null,
+      "lat": 43.15064,
+      "lon": 19.29485,
+      "pk": 2.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pista de acceso",
+      "grade": null,
+      "lat": 43.21515,
+      "lon": 19.07943,
+      "pk": 25.63,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 26.04,

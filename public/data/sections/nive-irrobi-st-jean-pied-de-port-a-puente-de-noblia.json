@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0Glt1F8CjYER9OksWxUTVv",
+    "title": "Manel - Ai Dolors!"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -149,6 +164,338 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 43.18581,
+      "lon": -1.25662,
+      "pk": 2.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.19186,
+      "lon": -1.25429,
+      "pk": 3.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.19431,
+      "lon": -1.25588,
+      "pk": 3.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.20977,
+      "lon": -1.27859,
+      "pk": 6.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ferrocarril",
+      "grade": null,
+      "lat": 43.21413,
+      "lon": -1.29294,
+      "pk": 7.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rapide Harrondaya clase IV. Porteable",
+      "grade": null,
+      "lat": 43.21517,
+      "lon": -1.29389,
+      "pk": 8.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Doble puente ferrocarril y carretera",
+      "grade": null,
+      "lat": 43.22536,
+      "lon": -1.30137,
+      "pk": 9.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Nive des Aldudes",
+      "grade": null,
+      "lat": 43.22733,
+      "lon": -1.3029,
+      "pk": 9.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente ferrocarril",
+      "grade": null,
+      "lat": 43.2276,
+      "lon": -1.30229,
+      "pk": 9.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.23022,
+      "lon": -1.30148,
+      "pk": 10.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Tobogan con rebufo. Se puede hacer con el volumen adecuado",
+      "grade": null,
+      "lat": 43.23903,
+      "lon": -1.30175,
+      "pk": 11.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.24385,
+      "lon": -1.30742,
+      "pk": 11.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida alternativa",
+      "grade": null,
+      "lat": 43.24331,
+      "lon": -1.30775,
+      "pk": 12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.25318,
+      "lon": -1.32048,
+      "pk": 13.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.2559,
+      "lon": -1.32044,
+      "pk": 14.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 43.25794,
+      "lon": -1.31953,
+      "pk": 14.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 43.26023,
+      "lon": -1.32086,
+      "pk": 14.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 43.26368,
+      "lon": -1.32621,
+      "pk": 15.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente ferrocarril",
+      "grade": null,
+      "lat": 43.26627,
+      "lon": -1.33231,
+      "pk": 16.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.26786,
+      "lon": -1.34533,
+      "pk": 17.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.26902,
+      "lon": -1.34687,
+      "pk": 17.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 43.27106,
+      "lon": -1.34745,
+      "pk": 17.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.30312,
+      "lon": -1.35756,
+      "pk": 22.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.30856,
+      "lon": -1.38302,
+      "pk": 25.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 43.30891,
+      "lon": -1.388,
+      "pk": 25.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada al paso de Roland",
+      "grade": null,
+      "lat": 43.31286,
+      "lon": -1.39911,
+      "pk": 26.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Playa porteo",
+      "grade": null,
+      "lat": 43.31354,
+      "lon": -1.40006,
+      "pk": 26.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Paso de Roland. Clase IV",
+      "grade": "IV",
+      "lat": 43.3142,
+      "lon": -1.40005,
+      "pk": 26.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking y vistas Paso de Roland",
+      "grade": null,
+      "lat": 43.31441,
+      "lon": -1.40063,
+      "pk": 26.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino explorar Paso de Roland",
+      "grade": null,
+      "lat": 43.31562,
+      "lon": -1.40246,
+      "pk": 27.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Park4Night",
+      "grade": null,
+      "lat": 43.32006,
+      "lon": -1.40467,
+      "pk": 27.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada campo slalom",
+      "grade": null,
+      "lat": 43.32042,
+      "lon": -1.40321,
+      "pk": 27.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Fin campo eslalom",
+      "grade": null,
+      "lat": 43.32229,
+      "lon": -1.4009,
+      "pk": 28.01,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.26,

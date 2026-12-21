@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -146,6 +157,248 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rapide de la Grille",
+      "grade": null,
+      "lat": 44.70419,
+      "lon": 6.72182,
+      "pk": 0.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Segunda parte del rápido de la Grille",
+      "grade": null,
+      "lat": 44.70403,
+      "lon": 6.71963,
+      "pk": 0.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.70267,
+      "lon": 6.71784,
+      "pk": 0.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.70186,
+      "lon": 6.71678,
+      "pk": 0.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aquí abandone al romper la pala",
+      "grade": null,
+      "lat": 44.70094,
+      "lon": 6.71556,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrente/afluente seco",
+      "grade": null,
+      "lat": 44.70065,
+      "lon": 6.71459,
+      "pk": 0.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio rápidos del túnel",
+      "grade": null,
+      "lat": 44.70014,
+      "lon": 6.71365,
+      "pk": 0.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos del túnel",
+      "grade": null,
+      "lat": 44.69918,
+      "lon": 6.71159,
+      "pk": 1.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel de Ruvenost",
+      "grade": null,
+      "lat": 44.69933,
+      "lon": 6.71105,
+      "pk": 1.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking del tunnel",
+      "grade": null,
+      "lat": 44.69774,
+      "lon": 6.70861,
+      "pk": 1.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.69434,
+      "lon": 6.70606,
+      "pk": 1.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrent de Garnier",
+      "grade": null,
+      "lat": 44.69389,
+      "lon": 6.70575,
+      "pk": 1.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.69255,
+      "lon": 6.70426,
+      "pk": 2.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.69213,
+      "lon": 6.70343,
+      "pk": 2.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.69084,
+      "lon": 6.70217,
+      "pk": 2.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.68953,
+      "lon": 6.7007,
+      "pk": 2.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.68867,
+      "lon": 6.70019,
+      "pk": 2.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrent de la Valette",
+      "grade": null,
+      "lat": 44.68655,
+      "lon": 6.69882,
+      "pk": 2.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.68576,
+      "lon": 6.69899,
+      "pk": 3.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.68482,
+      "lon": 6.69855,
+      "pk": 3.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.68361,
+      "lon": 6.69796,
+      "pk": 3.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.68285,
+      "lon": 6.69767,
+      "pk": 3.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Últimos rápidos",
+      "grade": null,
+      "lat": 44.68193,
+      "lon": 6.69777,
+      "pk": 3.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking del desembarque",
+      "grade": null,
+      "lat": 44.68172,
+      "lon": 6.6973,
+      "pk": 3.5,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.67,

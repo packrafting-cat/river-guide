@@ -21,6 +21,11 @@
   "duration": "2–3 h (referencia)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

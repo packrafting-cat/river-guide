@@ -27,6 +27,21 @@
     "stay": "Camping Le Ventadour",
     "park": "Camping le Ventadour"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2NF8A7C6tICScdRaZ0BrEe",
+    "title": "Katchi - Ofenbach"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -119,6 +134,38 @@
     "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.6615,
+      "lon": 4.29738,
+      "pk": 4.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto",
+      "grade": null,
+      "lat": 44.6571,
+      "lon": 4.30503,
+      "pk": 5.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 44.65851,
+      "lon": 4.31687,
+      "pk": 7.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.39,

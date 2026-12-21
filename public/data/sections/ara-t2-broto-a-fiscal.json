@@ -24,6 +24,15 @@
     "stay": "Camping Oto, 12€ la furgoneta en el parking exterior de furgo",
     "do": "Cascada del Sorrosal, Parque Nacional de Ordesa Monte Perdido"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -142,6 +151,278 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido inicial giro barranco Sorrosal",
+      "grade": null,
+      "lat": 42.60348,
+      "lon": -0.12378,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Pasarela Peatonal",
+      "grade": null,
+      "lat": 42.60257,
+      "lon": -0.123,
+      "pk": 0.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Área de pícnic",
+      "grade": null,
+      "lat": 42.60185,
+      "lon": -0.1228,
+      "pk": 0.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.60138,
+      "lon": -0.12293,
+      "pk": 0.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de Yosa",
+      "grade": null,
+      "lat": 42.58671,
+      "lon": -0.11966,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de San Martín",
+      "grade": null,
+      "lat": 42.57574,
+      "lon": -0.12261,
+      "pk": 3.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de Buesa",
+      "grade": null,
+      "lat": 42.56496,
+      "lon": -0.12216,
+      "pk": 4.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de la Artica",
+      "grade": null,
+      "lat": 42.56462,
+      "lon": -0.12484,
+      "pk": 4.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco del Chate",
+      "grade": null,
+      "lat": 42.55658,
+      "lon": -0.12149,
+      "pk": 6.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco de la Guega",
+      "grade": null,
+      "lat": 42.55439,
+      "lon": -0.12372,
+      "pk": 6.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Río",
+      "grade": null,
+      "lat": 42.54772,
+      "lon": -0.12984,
+      "pk": 7.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.53809,
+      "lon": -0.14117,
+      "pk": 9.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Río Forcos. Fin tramo clase II. Inicio rápidos clase III y un III+ o 4 según guias",
+      "grade": "II",
+      "lat": 42.53654,
+      "lon": -0.14259,
+      "pk": 9.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.53292,
+      "lon": -0.14141,
+      "pk": 9.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.53002,
+      "lon": -0.1404,
+      "pk": 10.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco del Lugar",
+      "grade": null,
+      "lat": 42.52841,
+      "lon": -0.13588,
+      "pk": 10.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.52731,
+      "lon": -0.13549,
+      "pk": 10.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.52391,
+      "lon": -0.13558,
+      "pk": 11.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51974,
+      "lon": -0.13133,
+      "pk": 11.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51859,
+      "lon": -0.13053,
+      "pk": 11.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51497,
+      "lon": -0.12957,
+      "pk": 12.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51107,
+      "lon": -0.1279,
+      "pk": 12.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51,
+      "lon": -0.12801,
+      "pk": 12.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.5069,
+      "lon": -0.1262,
+      "pk": 13.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.50404,
+      "lon": -0.12169,
+      "pk": 13.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Nacional 260",
+      "grade": null,
+      "lat": 42.50114,
+      "lon": -0.11933,
+      "pk": 14.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Fiscal",
+      "grade": null,
+      "lat": 42.49914,
+      "lon": -0.11734,
+      "pk": 14.4,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.43,

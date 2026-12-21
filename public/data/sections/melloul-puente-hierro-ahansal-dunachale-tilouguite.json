@@ -29,6 +29,15 @@
     "park": "Gite la Cathedrale",
     "do": "Subir a la Cathedrale y visitar Taghia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0Puj4YlTm6xNzDDADXHMI9",
+    "title": "Beastie Boys - Sabotage"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -88,6 +97,38 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Puente de hierro",
+      "grade": null,
+      "lat": 32.03711,
+      "lon": -6.1338,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ahansal",
+      "grade": null,
+      "lat": 32.00023,
+      "lon": -6.1563,
+      "pk": 5.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.00238,
+      "lon": -6.16481,
+      "pk": 6.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.78,

@@ -25,6 +25,11 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -109,6 +114,88 @@
   },
   "companions": [],
   "companionsOthers": 6,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa de Pumares",
+      "grade": null,
+      "lat": 42.4032,
+      "lon": -6.85978,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "1r Rápido",
+      "grade": null,
+      "lat": 42.40454,
+      "lon": -6.86372,
+      "pk": 0.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "2n Rápido",
+      "grade": null,
+      "lat": 42.40497,
+      "lon": -6.86606,
+      "pk": 0.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "3r Rápido",
+      "grade": null,
+      "lat": 42.40495,
+      "lon": -6.87791,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "4t Rápido",
+      "grade": null,
+      "lat": 42.40638,
+      "lon": -6.88257,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.4072,
+      "lon": -6.88439,
+      "pk": 2.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.40771,
+      "lon": -6.8868,
+      "pk": 2.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cañón de Sobradelo",
+      "grade": null,
+      "lat": 42.40747,
+      "lon": -6.89228,
+      "pk": 2.73,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.89,

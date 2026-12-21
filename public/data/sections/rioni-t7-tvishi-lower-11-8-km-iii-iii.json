@@ -266,6 +266,178 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/289843511.kml",
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/35428fb2-4242-11e8-aa0e-ab09b9e4cccb"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Boulder Garden",
+      "grade": null,
+      "lat": 42.52654,
+      "lon": 42.79416,
+      "pk": 0.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.52046,
+      "lon": 42.79991,
+      "pk": 1.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51442,
+      "lon": 42.80616,
+      "pk": 2.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.51241,
+      "lon": 42.80444,
+      "pk": 2.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.50836,
+      "lon": 42.80062,
+      "pk": 3.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente?",
+      "grade": null,
+      "lat": 42.50773,
+      "lon": 42.80026,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gran bloque de piedra en el cauce del río",
+      "grade": null,
+      "lat": 42.50641,
+      "lon": 42.80007,
+      "pk": 3.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.50485,
+      "lon": 42.79537,
+      "pk": 3.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.50347,
+      "lon": 42.79301,
+      "pk": 4.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.50183,
+      "lon": 42.79206,
+      "pk": 4.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.49933,
+      "lon": 42.7904,
+      "pk": 4.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.48763,
+      "lon": 42.78113,
+      "pk": 6.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.48552,
+      "lon": 42.77916,
+      "pk": 6.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.47657,
+      "lon": 42.76494,
+      "pk": 8.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.47724,
+      "lon": 42.75911,
+      "pk": 8.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.47653,
+      "lon": 42.75566,
+      "pk": 9.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.47572,
+      "lon": 42.75362,
+      "pk": 9.51,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.72,

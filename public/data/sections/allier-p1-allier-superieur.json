@@ -21,6 +21,18 @@
   "duration": "1 h (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III (IV+)",
   "gmin": 2,
   "gmax": 3,

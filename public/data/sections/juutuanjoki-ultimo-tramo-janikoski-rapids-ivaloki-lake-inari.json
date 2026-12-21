@@ -24,6 +24,15 @@
     "stay": "Basecamp Oulanka",
     "park": "Donde quieras, Wild camping"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5FUnxIKnKlX5KMZKz5kQYt",
+    "title": "Dave Matthews Band - Satellite"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

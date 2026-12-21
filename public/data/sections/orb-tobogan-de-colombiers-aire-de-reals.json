@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "34gCuhDGsG4bRPIf9bb02f",
+    "title": "Ed Sheeran - Thinking Out Loud"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -265,6 +280,258 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Tobogan presa Barrage de Colombiers",
+      "grade": null,
+      "lat": 43.5722,
+      "lon": 3.00331,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via Verda",
+      "grade": null,
+      "lat": 43.57531,
+      "lon": 3.0003,
+      "pk": 0.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente sumergible. Atención!",
+      "grade": null,
+      "lat": 43.57311,
+      "lon": 3.00024,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parada autobus",
+      "grade": null,
+      "lat": 43.57454,
+      "lon": 2.99734,
+      "pk": 0.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via Verde Passa Pais",
+      "grade": null,
+      "lat": 43.57426,
+      "lon": 2.99739,
+      "pk": 0.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bus",
+      "grade": null,
+      "lat": 43.56812,
+      "lon": 2.9757,
+      "pk": 3.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Privat Alquiler Kayaks",
+      "grade": null,
+      "lat": 43.56616,
+      "lon": 2.97488,
+      "pk": 3.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Suspendido de Tarassac",
+      "grade": null,
+      "lat": 43.56422,
+      "lon": 2.97499,
+      "pk": 3.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "rápido",
+      "grade": null,
+      "lat": 43.56204,
+      "lon": 2.9709,
+      "pk": 3.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Playa camping",
+      "grade": null,
+      "lat": 43.56143,
+      "lon": 2.97074,
+      "pk": 4.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.56131,
+      "lon": 2.97321,
+      "pk": 4.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Jaur",
+      "grade": null,
+      "lat": 43.55919,
+      "lon": 2.97354,
+      "pk": 4.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro segun nivel puente sumergible",
+      "grade": null,
+      "lat": 43.54691,
+      "lon": 2.9773,
+      "pk": 7.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Vieussan y Medidor caudal",
+      "grade": null,
+      "lat": 43.5374,
+      "lon": 2.97554,
+      "pk": 10.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.53846,
+      "lon": 2.97987,
+      "pk": 10.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Ceps",
+      "grade": null,
+      "lat": 43.51452,
+      "lon": 2.99148,
+      "pk": 14.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.49773,
+      "lon": 3.02761,
+      "pk": 19.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Roquebrun",
+      "grade": null,
+      "lat": 43.49943,
+      "lon": 3.02826,
+      "pk": 19.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa",
+      "grade": null,
+      "lat": 43.49892,
+      "lon": 3.03015,
+      "pk": 19.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 43.47892,
+      "lon": 3.04245,
+      "pk": 23.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa",
+      "grade": null,
+      "lat": 43.4506,
+      "lon": 3.04462,
+      "pk": 28.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.45119,
+      "lon": 3.04694,
+      "pk": 29.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan con curva",
+      "grade": null,
+      "lat": 43.44879,
+      "lon": 3.06819,
+      "pk": 31.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aire de relais",
+      "grade": null,
+      "lat": 43.43733,
+      "lon": 3.08448,
+      "pk": 33.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Campo de Eslalon de Relais",
+      "grade": null,
+      "lat": 43.43825,
+      "lon": 3.08548,
+      "pk": 33.41,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 35.17,

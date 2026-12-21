@@ -23,6 +23,15 @@
   "extra": {
     "stay": "Bar caffe camping “NATYRA”"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5ISnW7BWKRID5Qw93CwTrf",
+    "title": "Sweet hitch-hiker - Creedence Clearware Revival"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -157,6 +166,138 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping i Parking",
+      "grade": null,
+      "lat": 42.35594,
+      "lon": 19.77792,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pista accesible con coche normal hasta Ura e Re",
+      "grade": null,
+      "lat": 42.35361,
+      "lon": 19.77823,
+      "pk": 0.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.3391,
+      "lon": 19.77213,
+      "pk": 2.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio tramo clase IV-V dependiente nivel de agua",
+      "grade": "IV-V",
+      "lat": 42.33892,
+      "lon": 19.77202,
+      "pk": 2.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Acceso embarque alternativo",
+      "grade": null,
+      "lat": 42.33146,
+      "lon": 19.77478,
+      "pk": 3.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Park4night para 4x4",
+      "grade": null,
+      "lat": 42.32712,
+      "lon": 19.77673,
+      "pk": 3.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.3267,
+      "lon": 19.7763,
+      "pk": 3.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante",
+      "grade": null,
+      "lat": 42.30947,
+      "lon": 19.79327,
+      "pk": 6.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.30416,
+      "lon": 19.79643,
+      "pk": 7.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Restaurante",
+      "grade": null,
+      "lat": 42.30406,
+      "lon": 19.79703,
+      "pk": 7.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Shala door",
+      "grade": null,
+      "lat": 42.29506,
+      "lon": 19.79583,
+      "pk": 8.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Gran sifón hay que portear",
+      "grade": null,
+      "lat": 42.29458,
+      "lon": 19.7957,
+      "pk": 8.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ura e re",
+      "grade": null,
+      "lat": 42.28828,
+      "lon": 19.79671,
+      "pk": 9.09,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.11,

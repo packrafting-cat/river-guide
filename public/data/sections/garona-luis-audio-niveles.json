@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "0XdmB84JfiqDXofFXJAnxU",
+    "title": "Creedence Clearwater Revival - Before you acuse me"
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -89,6 +100,58 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.73851,
+      "lon": 0.72328,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.75842,
+      "lon": 0.69391,
+      "pk": 3.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont deth Lop",
+      "grade": null,
+      "lat": 42.75989,
+      "lon": 0.69282,
+      "pk": 3.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Hèr",
+      "grade": null,
+      "lat": 42.77224,
+      "lon": 0.68735,
+      "pk": 5.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal",
+      "grade": null,
+      "lat": 42.77931,
+      "lon": 0.69119,
+      "pk": 6.68,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

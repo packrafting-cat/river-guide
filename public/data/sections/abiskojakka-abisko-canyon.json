@@ -23,6 +23,15 @@
   "extra": {
     "do": "Inicio del tramo norte del Kungsleden"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "25tZHMv3ctlzqDaHAeuU9c",
+    "title": "Pink Floyd - The great gig on the Sky"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -63,6 +72,18 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Tunel xungo de cojones",
+      "grade": null,
+      "lat": 68.35955,
+      "lon": 18.77524,
+      "pk": 3.02,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.41,

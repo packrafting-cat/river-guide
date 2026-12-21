@@ -481,3 +481,43 @@ a.cm-btn { text-decoration: none; }
 .mat-pc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .mat-group { margin: 18px 0 8px; }
 .mat-card:target { outline: 3px solid var(--accent); }
+
+/* Comunidad de WhatsApp (64) */
+.wa-box { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #e9f8ee; border: 1px solid #bfe6cc; border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; }
+.wa-box p { margin: 0; }
+.btn.wa-btn { background: #25d366; border-color: #25d366; color: #fff; }
+/* /eventos/ (63) */
+.ev-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ev { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 10px; padding: 10px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.ev-date { font-weight: 700; color: var(--accent); }
+.ev-main { display: flex; flex-direction: column; }
+.ev-main small { color: var(--muted); }
+.ev-st { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.ev-ok { background: #e2f5e8; color: #1c7a3c; }
+.ev-est { background: #fff3d6; color: #8a5a00; }
+.ev-ann { background: #eef0f3; color: #555; }
+@media (max-width: 640px) { .ev { grid-template-columns: 1fr; gap: 4px; } }
+/* /colaboradores/ (69) */
+.col-card.col-top { border: 2px solid var(--accent); }
+/* /libros/ (33) */
+.book-head { display: flex; gap: 18px; align-items: flex-start; }
+.book-cover { width: 96px; height: 136px; object-fit: cover; border-radius: 6px; flex: none; background: #f2efe7; }
+.book-ph { display: grid; place-items: center; font-size: 40px; }
+.book-list { columns: 2 280px; padding-left: 18px; }
+.book-list small { color: var(--muted); }
+.idx.narrow { max-width: 760px; }
+
+/* 52 · Rápidos, peligros y puntos con PK · 39 Spotify · 53 créditos */
+.pts-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
+.pts-list li { padding: 3px 0; border-bottom: 1px dashed #e3e8eb; }
+.pts-list li b { display: inline-block; min-width: 56px; color: #3c4d57; font-variant-numeric: tabular-nums; }
+.pts-list .pt-hazard { color: #a1281b; }
+.pts-more { font-size: 13px; margin: 6px 0 0; }
+.pt-grade { font-style: normal; font-size: 11px; font-weight: 700; background: #2378c8; color: #fff; border-radius: 4px; padding: 0 5px; }
+.pt-desc { display: block; color: #5b6b74; font-size: 12.5px; }
+.pt-src { font-size: 10px; background: #eef2f4; color: #5b6b74; border-radius: 4px; padding: 0 4px; }
+.pt-marker { display: flex; align-items: center; justify-content: center; font-size: 14px; background: #fff; border-radius: 50%; border: 2px solid #2378c8; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.pt-marker.pt-hazard { border-color: #c0392b; } .pt-marker.pt-weir, .pt-marker.pt-portage { border-color: #e0671f; }
+.tr-spotify iframe { border: 0; border-radius: 12px; display: block; }
+.tr-credits ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.tr-credits li { margin: 3px 0; }

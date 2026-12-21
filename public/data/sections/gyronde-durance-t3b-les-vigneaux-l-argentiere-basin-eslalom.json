@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6BS4GvW3CLW7DFaMklIUbN",
+    "title": "Bob Marley - Don't rock my boat"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

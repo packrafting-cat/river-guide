@@ -181,3 +181,26 @@
 .cp-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #dfe7eb; }
 .cp-ini { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: #0d4f6c; background: #d9ecf4; }
 .cp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.wp-pt { background: #eef2f4; color: #24343d; }
+.wp-pt.pt-hazard { background: #fde8e6; color: #a1281b; } .wp-pt.pt-rapid { background: #e5f0fb; color: #1b5d9c; }
+.wp-pt.pt-weir, .wp-pt.pt-portage { background: #fdeee3; color: #9a4410; }
+.tr-wps td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Tabla de puntos al estilo Trailcode: PK · Punto · Tipo (icono) · Lat/Lon */
+.tr-wps .wp-pk { white-space: nowrap; font-variant-numeric: tabular-nums; width: 64px; }
+.tr-wps .wp-name b { font-weight: 700; }
+.tr-wps .wp-ico { text-align: center; width: 76px; }
+.tr-wps .wp-ico small { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.wp-ic { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; background: #eef2f4; }
+.wp-ic.wp-in { background: #2f9e5b; color: #fff; font-size: 13px; } .wp-ic.wp-out { background: #fff; border: 1px solid var(--line); }
+.wp-ic.pt-hazard { background: #fde8e6; } .wp-ic.pt-rapid { background: #e5f0fb; } .wp-ic.pt-weir, .wp-ic.pt-portage { background: #fdeee3; }
+.tr-wps .wp-ll a.mono { font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: #9fb6c3; text-underline-offset: 3px; white-space: nowrap; }
+.tr-wps .wp-ll .wp-go { display: flex; gap: 10px; font-size: 12px; margin-top: 3px; }
+.tr-wps tr.pt-row[data-ll] { cursor: pointer; }
+.tr-wps tr.pt-row[data-ll]:hover td, .tr-wps tr.on td { background: #f3f8fa; }
+.tr-wps tr.pt-hazard .wp-name b { color: #a1281b; }
+@media (max-width: 560px) {
+  .tr-wps .wp-ico small { display: none; } .tr-wps .wp-ico { width: 40px; }
+  .tr-wps td { padding: 8px 5px; }
+  .tr-wps .wp-ll a.mono { white-space: normal; display: inline-block; max-width: 9ch; font-size: 11.5px; }
+  .tr-wps .wp-ll .wp-go { flex-direction: column; gap: 2px; }
+}

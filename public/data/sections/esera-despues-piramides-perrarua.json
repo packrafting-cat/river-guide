@@ -25,6 +25,15 @@
       "name": "Freddy de Rafting Esera"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3Wrjm47oTz2sjIgck11l5e",
+    "title": "Maneskin - Beggin'"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -84,6 +93,98 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437de5782af3c9c9aa8f9"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.39387,
+      "lon": 0.3956,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.3884,
+      "lon": 0.39748,
+      "pk": 3.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque la silla",
+      "grade": null,
+      "lat": 42.36607,
+      "lon": 0.38181,
+      "pk": 6.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Silla",
+      "grade": null,
+      "lat": 42.36553,
+      "lon": 0.382,
+      "pk": 6.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio Piramides",
+      "grade": null,
+      "lat": 42.35868,
+      "lon": 0.37977,
+      "pk": 7.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Mirador Tramo Piramides",
+      "grade": null,
+      "lat": 42.34815,
+      "lon": 0.38335,
+      "pk": 8.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rafting Esera. Los mejores y punto! ;-)",
+      "grade": null,
+      "lat": 42.30658,
+      "lon": 0.3658,
+      "pk": 15.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente romanico de Besians",
+      "grade": null,
+      "lat": 42.2865,
+      "lon": 0.35529,
+      "pk": 19.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.28619,
+      "lon": 0.35571,
+      "pk": 19.33,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.57,

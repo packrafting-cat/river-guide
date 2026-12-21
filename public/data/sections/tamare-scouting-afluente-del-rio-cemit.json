@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -79,6 +84,78 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d8233856-2925-11e9-b3c9-ab18fa6fd325"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Tuberia",
+      "grade": null,
+      "lat": 42.47886,
+      "lon": 19.58139,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.47277,
+      "lon": 19.57048,
+      "pk": 1.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.46546,
+      "lon": 19.56365,
+      "pk": 2.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Blue eye Tamare",
+      "grade": null,
+      "lat": 42.46348,
+      "lon": 19.56101,
+      "pk": 2.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tamarë",
+      "grade": null,
+      "lat": 42.46303,
+      "lon": 19.5615,
+      "pk": 2.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.46155,
+      "lon": 19.56105,
+      "pk": 3.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.45473,
+      "lon": 19.56119,
+      "pk": 3.9,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.16,

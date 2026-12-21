@@ -23,6 +23,15 @@
     },
     "do": "Visita al cap de creus, Cadaques i Portlligat"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2HEgBBls7l0smWTxPx0MtZ",
+    "title": "Nancy Sinatra - This boots are made for walking"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -75,6 +84,128 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182045995.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Platja d'en Ballesta",
+      "grade": null,
+      "lat": 42.29734,
+      "lon": 3.28842,
+      "pk": 0.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja de s'Alqueria",
+      "grade": null,
+      "lat": 42.29907,
+      "lon": 3.28923,
+      "pk": 1.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja de Talladofins",
+      "grade": null,
+      "lat": 42.30216,
+      "lon": 3.28965,
+      "pk": 2.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja des Jonquet",
+      "grade": null,
+      "lat": 42.30368,
+      "lon": 3.28654,
+      "pk": 2.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja de Sant Lluís",
+      "grade": null,
+      "lat": 42.30696,
+      "lon": 3.28919,
+      "pk": 3.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja Guillola",
+      "grade": null,
+      "lat": 42.30715,
+      "lon": 3.29467,
+      "pk": 4.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Torta",
+      "grade": null,
+      "lat": 42.31022,
+      "lon": 3.30146,
+      "pk": 5.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Seca",
+      "grade": null,
+      "lat": 42.31152,
+      "lon": 3.30274,
+      "pk": 6.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Jugadora",
+      "grade": null,
+      "lat": 42.31711,
+      "lon": 3.31098,
+      "pk": 9.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona naturista de Cala Jugadora",
+      "grade": null,
+      "lat": 42.31767,
+      "lon": 3.31251,
+      "pk": 9.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cova de l'infern",
+      "grade": null,
+      "lat": 42.31737,
+      "lon": 3.31973,
+      "pk": 10.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Punt de descans",
+      "grade": null,
+      "lat": 42.32209,
+      "lon": 3.32169,
+      "pk": 11.36,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

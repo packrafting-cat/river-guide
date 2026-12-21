@@ -18,6 +18,15 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2kh0u2d2YKQ7BCqeLPdHk6",
+    "title": "Breakout - Foo fighters"
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -101,6 +110,178 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Lago Bohinj",
+      "grade": null,
+      "lat": 46.2782,
+      "lon": 13.88652,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Precioso cañón inicial",
+      "grade": null,
+      "lat": 46.27811,
+      "lon": 13.89126,
+      "pk": 0.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.26975,
+      "lon": 13.91253,
+      "pk": 2.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Presa que rebufa",
+      "grade": null,
+      "lat": 46.27204,
+      "lon": 13.9123,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27496,
+      "lon": 13.92326,
+      "pk": 4.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Presa que rebufa. Push",
+      "grade": null,
+      "lat": 46.27499,
+      "lon": 13.92334,
+      "pk": 4.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27372,
+      "lon": 13.93248,
+      "pk": 5.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27651,
+      "lon": 13.94767,
+      "pk": 6.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.27965,
+      "lon": 13.95296,
+      "pk": 7.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.28078,
+      "lon": 13.9618,
+      "pk": 7.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Rebufo",
+      "grade": null,
+      "lat": 46.28384,
+      "lon": 13.9758,
+      "pk": 9.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.28702,
+      "lon": 13.97995,
+      "pk": 9.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.2853,
+      "lon": 14.00517,
+      "pk": 12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.29829,
+      "lon": 14.03778,
+      "pk": 15.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ferrocarril",
+      "grade": null,
+      "lat": 46.29858,
+      "lon": 14.03761,
+      "pk": 15.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.30441,
+      "lon": 14.05306,
+      "pk": 17.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 46.31166,
+      "lon": 14.06262,
+      "pk": 18.74,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.74,

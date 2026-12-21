@@ -140,6 +140,108 @@
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/sort-a-la-font-de-la-figuereta"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente viejo",
+      "grade": null,
+      "lat": 42.45072,
+      "lon": 1.15126,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente nacional",
+      "grade": null,
+      "lat": 42.45052,
+      "lon": 1.15126,
+      "pk": 0.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 42.4483,
+      "lon": 1.14395,
+      "pk": 0.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Santa Caterina",
+      "grade": null,
+      "lat": 42.44538,
+      "lon": 1.13773,
+      "pk": 1.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking area autocaravanas",
+      "grade": null,
+      "lat": 42.43903,
+      "lon": 1.13371,
+      "pk": 2.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de les Vernedes",
+      "grade": null,
+      "lat": 42.43727,
+      "lon": 1.13142,
+      "pk": 2.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Playa para porteo o scouting oir la izquierda del tobogan",
+      "grade": null,
+      "lat": 42.42721,
+      "lon": 1.13198,
+      "pk": 3.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Mirador para fotos tobogan",
+      "grade": null,
+      "lat": 42.42668,
+      "lon": 1.13211,
+      "pk": 3.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan. Hacer scouting antes. Con niveles de verano ok. En ...",
+      "grade": null,
+      "lat": 42.42687,
+      "lon": 1.1323,
+      "pk": 4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Campo Eslalom Sort la Aiguerola",
+      "grade": null,
+      "lat": 42.41138,
+      "lon": 1.13202,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

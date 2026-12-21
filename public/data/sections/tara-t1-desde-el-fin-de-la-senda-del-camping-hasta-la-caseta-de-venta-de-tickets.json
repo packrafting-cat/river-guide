@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "00hVU6kDP67JHurfwG2dtq",
+    "title": "Rise against - Hero of war"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -218,6 +225,348 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Inicio del camino de bajada por camping-guesthouse",
+      "grade": null,
+      "lat": 43.05207,
+      "lon": 19.38533,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rapido porteable",
+      "grade": null,
+      "lat": 43.08002,
+      "lon": 19.37743,
+      "pk": 4.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.08191,
+      "lon": 19.37685,
+      "pk": 4.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rapido porteable",
+      "grade": null,
+      "lat": 43.08979,
+      "lon": 19.37942,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rapido porteable",
+      "grade": null,
+      "lat": 43.09213,
+      "lon": 19.37857,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.09201,
+      "lon": 19.37798,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.09428,
+      "lon": 19.3768,
+      "pk": 5.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.09706,
+      "lon": 19.37359,
+      "pk": 6.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.10141,
+      "lon": 19.36818,
+      "pk": 7.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel",
+      "grade": null,
+      "lat": 43.11052,
+      "lon": 19.3599,
+      "pk": 8.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.11306,
+      "lon": 19.36021,
+      "pk": 8.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Scouting",
+      "grade": null,
+      "lat": 43.11339,
+      "lon": 19.36077,
+      "pk": 8.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Caseta Compra tickets rio",
+      "grade": null,
+      "lat": 43.1376,
+      "lon": 19.30326,
+      "pk": 14.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Caseta i picni comprar tiquets",
+      "grade": null,
+      "lat": 43.13839,
+      "lon": 19.30014,
+      "pk": 15.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking inicio Tramo 2",
+      "grade": null,
+      "lat": 43.13889,
+      "lon": 19.29938,
+      "pk": 15.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.14501,
+      "lon": 19.29619,
+      "pk": 15.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tirolinas",
+      "grade": null,
+      "lat": 43.14887,
+      "lon": 19.29696,
+      "pk": 16.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Espectacular puente sobre el Tara",
+      "grade": null,
+      "lat": 43.15046,
+      "lon": 19.29531,
+      "pk": 16.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tirolinas",
+      "grade": null,
+      "lat": 43.15053,
+      "lon": 19.29498,
+      "pk": 16.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tirolinas",
+      "grade": null,
+      "lat": 43.15262,
+      "lon": 19.29329,
+      "pk": 16.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de salida",
+      "grade": null,
+      "lat": 43.17685,
+      "lon": 19.25341,
+      "pk": 21.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente marge derecho",
+      "grade": null,
+      "lat": 43.22644,
+      "lon": 19.13709,
+      "pk": 33.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casa y camino salida",
+      "grade": null,
+      "lat": 43.21509,
+      "lon": 19.10817,
+      "pk": 36.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino salida",
+      "grade": null,
+      "lat": 43.22094,
+      "lon": 19.09341,
+      "pk": 37.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino salida",
+      "grade": null,
+      "lat": 43.22136,
+      "lon": 19.09285,
+      "pk": 37.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.2183,
+      "lon": 19.08051,
+      "pk": 39.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de salida",
+      "grade": null,
+      "lat": 43.21426,
+      "lon": 19.05708,
+      "pk": 41.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Limite del parque nacional",
+      "grade": null,
+      "lat": 43.25073,
+      "lon": 19.00888,
+      "pk": 47.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Incio del rio como frontera entre Bosnia y Montenegro",
+      "grade": null,
+      "lat": 43.25111,
+      "lon": 19.00799,
+      "pk": 47.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.3154,
+      "lon": 18.95671,
+      "pk": 58.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Grab camp",
+      "grade": null,
+      "lat": 43.35027,
+      "lon": 18.92483,
+      "pk": 63.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio tramo comercial raftings",
+      "grade": null,
+      "lat": 43.35119,
+      "lon": 18.92461,
+      "pk": 63.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.34885,
+      "lon": 18.84518,
+      "pk": 71.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.34754,
+      "lon": 18.84087,
+      "pk": 72.01,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 72.01,

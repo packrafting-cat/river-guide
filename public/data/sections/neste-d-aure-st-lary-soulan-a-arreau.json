@@ -24,6 +24,19 @@
     "park": "(65240) Arreau - 12 Chemin de Fréchet",
     "do": "Esquí en St Lary, Spas de la zona como Balnea"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5WnjB31SuC0AgmDJYTeXTv",
+    "title": "Lawerence- Whatcha Want"
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -217,6 +230,128 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/197217874.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.81365,
+      "lon": 0.31712,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.81984,
+      "lon": 0.31981,
+      "pk": 0.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.8211,
+      "lon": 0.32031,
+      "pk": 0.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.82372,
+      "lon": 0.32282,
+      "pk": 1.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.82969,
+      "lon": 0.32817,
+      "pk": 1.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.83787,
+      "lon": 0.33196,
+      "pk": 2.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela",
+      "grade": null,
+      "lat": 42.83812,
+      "lon": 0.33268,
+      "pk": 2.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Base De Loisirs d’Agos",
+      "grade": null,
+      "lat": 42.84248,
+      "lon": 0.33914,
+      "pk": 3.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.85613,
+      "lon": 0.34224,
+      "pk": 5.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.86944,
+      "lon": 0.34845,
+      "pk": 7.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.88023,
+      "lon": 0.34848,
+      "pk": 8.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.89641,
+      "lon": 0.35421,
+      "pk": 10.64,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.68,

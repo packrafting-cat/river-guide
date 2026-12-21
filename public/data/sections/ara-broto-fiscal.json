@@ -24,6 +24,14 @@
     "stay": "Camping Oto",
     "do": "Cascada del Sorrosal y via Ferrata"
   },
+  "spotify": {
+    "id": "5r43qanLhUCdBj8HN3fa6B",
+    "title": "One Republic - Shunshine"
+  },
+  "topo": {
+    "name": "Ara",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -104,6 +112,108 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.kml",
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.60256,
+      "lon": -0.12303,
+      "pk": 0.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ermita de San Blas",
+      "grade": null,
+      "lat": 42.59705,
+      "lon": -0.12267,
+      "pk": 0.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "1r Tramo",
+      "grade": null,
+      "lat": 42.58778,
+      "lon": -0.11915,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 42.57523,
+      "lon": -0.1225,
+      "pk": 3.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Zona de rapidos",
+      "grade": null,
+      "lat": 42.55343,
+      "lon": -0.12374,
+      "pk": 6.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 42.53651,
+      "lon": -0.14306,
+      "pk": 9.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 42.52891,
+      "lon": -0.13589,
+      "pk": 10.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 42.52571,
+      "lon": -0.13478,
+      "pk": 10.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.50122,
+      "lon": -0.11933,
+      "pk": 14.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.50015,
+      "lon": -0.12001,
+      "pk": 14.14,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 14.37,

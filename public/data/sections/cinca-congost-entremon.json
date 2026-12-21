@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "59WVntWmghQXfST8TZRUW9",
+    "title": "Katy Perry - Thinking of you"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

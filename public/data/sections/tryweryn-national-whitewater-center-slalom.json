@@ -21,6 +21,15 @@
     "stay": "Llangollen Hostel",
     "park": "Wern Isaf Farm"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4FHK61cKWXpUIDMwKlnhwd",
+    "title": "Misfits - Great Balls Of Fire"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -75,6 +84,128 @@
     "trailCode": "https://thetrailcode.com/rios/tryweryn/la-presa-de-llyn-celyn-al-centro-de-aguas-bravas"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 52.94436,
+      "lon": -3.66452,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Puente inicio del camino que sigue el rio",
+      "grade": null,
+      "lat": 52.9445,
+      "lon": -3.6632,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 1",
+      "grade": null,
+      "lat": 52.946,
+      "lon": -3.65668,
+      "pk": 0.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Isla accesible por puente con dos opciones de rio. Gradas",
+      "grade": null,
+      "lat": 52.94619,
+      "lon": -3.65631,
+      "pk": 0.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 2",
+      "grade": null,
+      "lat": 52.94644,
+      "lon": -3.65618,
+      "pk": 0.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "PArking",
+      "grade": null,
+      "lat": 52.94694,
+      "lon": -3.65652,
+      "pk": 0.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 52.94699,
+      "lon": -3.65445,
+      "pk": 0.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos clase IV",
+      "grade": "IV",
+      "lat": 52.94723,
+      "lon": -3.6534,
+      "pk": 1.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tienda de material kayak",
+      "grade": null,
+      "lat": 52.94725,
+      "lon": -3.65183,
+      "pk": 1.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Servicio de bus",
+      "grade": null,
+      "lat": 52.94719,
+      "lon": -3.65214,
+      "pk": 1.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "PArking",
+      "grade": null,
+      "lat": 52.94733,
+      "lon": -3.65149,
+      "pk": 1.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cafeteria, lavabos, cambiadores y centro nacional",
+      "grade": null,
+      "lat": 52.94696,
+      "lon": -3.65184,
+      "pk": 1.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.37,

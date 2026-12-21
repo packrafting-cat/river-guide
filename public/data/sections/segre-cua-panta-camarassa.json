@@ -27,6 +27,15 @@
     },
     "park": "Parking del pont"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4ofwffwvvnbSkrMSCKQDaC",
+    "title": "Gorge Ezra - Shotgun"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -74,6 +83,68 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa d'Alòs",
+      "grade": null,
+      "lat": 41.90651,
+      "lon": 0.89304,
+      "pk": 2.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Penjant de Camarasa",
+      "grade": null,
+      "lat": 41.90764,
+      "lon": 0.8948,
+      "pk": 2.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpid 1",
+      "grade": null,
+      "lat": 41.90092,
+      "lon": 0.88617,
+      "pk": 2.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpid2",
+      "grade": null,
+      "lat": 41.90026,
+      "lon": 0.88416,
+      "pk": 3.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid 3",
+      "grade": null,
+      "lat": 41.89772,
+      "lon": 0.88056,
+      "pk": 3.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont del Pastor Parking",
+      "grade": null,
+      "lat": 41.89216,
+      "lon": 0.88167,
+      "pk": 4.22,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

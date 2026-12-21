@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Gorgas upper Soca. Velika korita Soče"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5EWPGh7jbTNO2wakv8LjUI",
+    "title": "Lynyrd Skynyrd - Free Bird"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -162,6 +171,178 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.33455,
+      "lon": 13.64495,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 46.33081,
+      "lon": 13.6422,
+      "pk": 0.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 46.33085,
+      "lon": 13.64091,
+      "pk": 0.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.33518,
+      "lon": 13.63647,
+      "pk": 1.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lavabos",
+      "grade": null,
+      "lat": 46.33753,
+      "lon": 13.62314,
+      "pk": 2.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente de los primeros rapidos",
+      "grade": null,
+      "lat": 46.33727,
+      "lon": 13.62232,
+      "pk": 2.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Picnic",
+      "grade": null,
+      "lat": 46.33744,
+      "lon": 13.62212,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 46.3374,
+      "lon": 13.62157,
+      "pk": 2.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 46.33719,
+      "lon": 13.62169,
+      "pk": 2.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "RApido",
+      "grade": null,
+      "lat": 46.3368,
+      "lon": 13.60825,
+      "pk": 3.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont",
+      "grade": null,
+      "lat": 46.337,
+      "lon": 13.59875,
+      "pk": 4.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido entrada gorgas",
+      "grade": null,
+      "lat": 46.33329,
+      "lon": 13.59375,
+      "pk": 5.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada tunel",
+      "grade": null,
+      "lat": 46.33334,
+      "lon": 13.59339,
+      "pk": 5.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de las gorgas del Soca",
+      "grade": null,
+      "lat": 46.3331,
+      "lon": 13.59243,
+      "pk": 5.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tunel lateral",
+      "grade": null,
+      "lat": 46.33302,
+      "lon": 13.59155,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Salida tunel",
+      "grade": null,
+      "lat": 46.33301,
+      "lon": 13.59122,
+      "pk": 5.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.33029,
+      "lon": 13.57995,
+      "pk": 6.37,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.86,

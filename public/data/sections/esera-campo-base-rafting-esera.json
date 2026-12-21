@@ -25,6 +25,19 @@
       "name": "Freddy de Rafting Esera"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0cntShbC3GmWXygfH98brk",
+    "title": "NOFX - Don't call me white"
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -124,6 +137,418 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente previo",
+      "grade": null,
+      "lat": 42.41349,
+      "lon": 0.3929,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Rulo de la llera?",
+      "grade": null,
+      "lat": 42.41388,
+      "lon": 0.39297,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Poza de campo",
+      "grade": null,
+      "lat": 42.40427,
+      "lon": 0.38998,
+      "pk": 0.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Las pulgas",
+      "grade": null,
+      "lat": 42.404,
+      "lon": 0.39388,
+      "pk": 1.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "La ola",
+      "grade": null,
+      "lat": 42.39724,
+      "lon": 0.39734,
+      "pk": 2.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de piedra",
+      "grade": null,
+      "lat": 42.39425,
+      "lon": 0.396,
+      "pk": 2.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 1",
+      "grade": null,
+      "lat": 42.3939,
+      "lon": 0.39561,
+      "pk": 2.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Muro de las lamentaciones",
+      "grade": null,
+      "lat": 42.3937,
+      "lon": 0.39545,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 2",
+      "grade": null,
+      "lat": 42.39105,
+      "lon": 0.39464,
+      "pk": 2.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente romanico",
+      "grade": null,
+      "lat": 42.3887,
+      "lon": 0.39741,
+      "pk": 3.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente 3",
+      "grade": null,
+      "lat": 42.38839,
+      "lon": 0.39751,
+      "pk": 3.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Antiguo asud derruido",
+      "grade": null,
+      "lat": 42.38786,
+      "lon": 0.39738,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ultima sonrisa",
+      "grade": null,
+      "lat": 42.38483,
+      "lon": 0.39414,
+      "pk": 3.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de a nacional",
+      "grade": null,
+      "lat": 42.38431,
+      "lon": 0.39373,
+      "pk": 3.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Doble ola",
+      "grade": null,
+      "lat": 42.37039,
+      "lon": 0.38537,
+      "pk": 5.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La piedra",
+      "grade": null,
+      "lat": 42.36843,
+      "lon": 0.38299,
+      "pk": 6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La silla",
+      "grade": null,
+      "lat": 42.36639,
+      "lon": 0.38184,
+      "pk": 6.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 42.36612,
+      "lon": 0.38176,
+      "pk": 6.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking de la Silla",
+      "grade": null,
+      "lat": 42.36553,
+      "lon": 0.38197,
+      "pk": 6.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La peladilla",
+      "grade": null,
+      "lat": 42.36219,
+      "lon": 0.38043,
+      "pk": 6.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada a piramides",
+      "grade": null,
+      "lat": 42.35946,
+      "lon": 0.37956,
+      "pk": 7.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La puerta",
+      "grade": null,
+      "lat": 42.35875,
+      "lon": 0.3797,
+      "pk": 7.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Rulo comehombres",
+      "grade": null,
+      "lat": 42.35778,
+      "lon": 0.37959,
+      "pk": 7.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Plantas carnivoras",
+      "grade": null,
+      "lat": 42.35678,
+      "lon": 0.37931,
+      "pk": 7.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "liminar",
+      "grade": null,
+      "lat": 42.35347,
+      "lon": 0.38076,
+      "pk": 7.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Doble grada",
+      "grade": null,
+      "lat": 42.35374,
+      "lon": 0.37913,
+      "pk": 7.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "LA chicaneeliminar",
+      "grade": null,
+      "lat": 42.35312,
+      "lon": 0.38076,
+      "pk": 7.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La chicane",
+      "grade": null,
+      "lat": 42.34952,
+      "lon": 0.38115,
+      "pk": 8.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ultimo caos",
+      "grade": null,
+      "lat": 42.34553,
+      "lon": 0.38127,
+      "pk": 8.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque posible",
+      "grade": null,
+      "lat": 42.32792,
+      "lon": 0.36776,
+      "pk": 11.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "LA gruta",
+      "grade": null,
+      "lat": 42.32795,
+      "lon": 0.36723,
+      "pk": 11.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Corriente Simpson",
+      "grade": null,
+      "lat": 42.32368,
+      "lon": 0.37087,
+      "pk": 12.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aleta de Tiburon",
+      "grade": null,
+      "lat": 42.32086,
+      "lon": 0.35785,
+      "pk": 13.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "El caos",
+      "grade": null,
+      "lat": 42.32045,
+      "lon": 0.36062,
+      "pk": 14.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La mano",
+      "grade": null,
+      "lat": 42.31713,
+      "lon": 0.36453,
+      "pk": 14.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La mano",
+      "grade": null,
+      "lat": 42.31549,
+      "lon": 0.36427,
+      "pk": 14.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Doble grada",
+      "grade": null,
+      "lat": 42.31407,
+      "lon": 0.36605,
+      "pk": 15.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "POrtafolios",
+      "grade": null,
+      "lat": 42.309,
+      "lon": 0.36573,
+      "pk": 15.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Carvana Freddy",
+      "grade": null,
+      "lat": 42.30909,
+      "lon": 0.36487,
+      "pk": 15.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.30899,
+      "lon": 0.36464,
+      "pk": 16.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente",
+      "grade": null,
+      "lat": 42.30675,
+      "lon": 0.36545,
+      "pk": 16.33,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 16.37,

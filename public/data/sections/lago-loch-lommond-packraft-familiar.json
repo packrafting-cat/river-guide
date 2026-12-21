@@ -18,6 +18,15 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2vfCSwToh0Am0O4zgHXfn7",
+    "title": "Nirvana - Oh me"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -69,6 +78,18 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179281983.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Island",
+      "grade": null,
+      "lat": 56.15084,
+      "lon": -4.64761,
+      "pk": 0.57,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "Escocia",
     "Reino Unido"

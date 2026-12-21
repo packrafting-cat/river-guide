@@ -21,6 +21,18 @@
   "duration": "1–1 h 30 (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Gorges de l’Allier (pp. 48–52)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -92,6 +104,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/plage-de-prades-a-camping-la-graviere"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-052 Chapelle Sainte-Marie-des-Chazes",
+      "grade": null,
+      "lat": 45.04595,
+      "lon": 3.59162,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.18,

@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Raft+Bike",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1L94M3KIu7QluZe63g64rv",
+    "title": "Pearl Jam - Alive"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -72,6 +81,148 @@
     "kml": "https://drive.google.com/uc?export=download&id=1P-VUNFQKb06C_-XN4pxmb-fWbK4DNg_b"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Salto, paso nivel IV mínimo. hay que assegurar y scouting. Yo iba solo y me lo salte",
+      "grade": "IV",
+      "lat": 42.40038,
+      "lon": 19.31162,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Piedra bloque que tapona todo el rio excepto por debajo (peligro sifon).",
+      "grade": null,
+      "lat": 42.40111,
+      "lon": 19.30815,
+      "pk": 0.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Se puede salir por la izquierda, sino te quedarias atrapado entre las paredes",
+      "grade": null,
+      "lat": 42.40112,
+      "lon": 19.30821,
+      "pk": 0.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Con poca agua no tenia peligro. Mucha basura acumulada. Con mucha agua igual no se ve la p",
+      "grade": null,
+      "lat": 42.40109,
+      "lon": 19.30808,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto de metro y medio 3 metros segun nivel. Muy estrecho. Poca profuncidad con poca agua.",
+      "grade": null,
+      "lat": 42.3999,
+      "lon": 19.30561,
+      "pk": 0.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente ferrocarril",
+      "grade": null,
+      "lat": 42.39704,
+      "lon": 19.30046,
+      "pk": 1.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "No recuerdo si era aquí pero grandes bloque de piedra bloquean paso solo",
+      "grade": null,
+      "lat": 42.39125,
+      "lon": 19.2878,
+      "pk": 2.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "se puede pasar saliendo del packraft, nadando y poniendo packraft de lado. Con agua...",
+      "grade": null,
+      "lat": 42.39121,
+      "lon": 19.28777,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.38779,
+      "lon": 19.28607,
+      "pk": 2.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de baño en verano",
+      "grade": null,
+      "lat": 42.38486,
+      "lon": 19.2806,
+      "pk": 3.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Niagara Falls. Amb poca aigua impossible saltar i és un bon salt amb aigua nivell V?",
+      "grade": null,
+      "lat": 42.38346,
+      "lon": 19.2792,
+      "pk": 3.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bici lligada al aigua",
+      "grade": null,
+      "lat": 42.38491,
+      "lon": 19.28022,
+      "pk": 3.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Scouting. Podreis ver que no hay casi salidas del cañon sobretodo esta zona",
+      "grade": null,
+      "lat": 42.39596,
+      "lon": 19.2995,
+      "pk": 5.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking coche para hacer scouting del cañon",
+      "grade": null,
+      "lat": 42.39645,
+      "lon": 19.30033,
+      "pk": 5.98,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.83,

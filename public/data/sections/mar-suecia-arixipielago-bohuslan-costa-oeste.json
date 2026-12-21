@@ -26,6 +26,15 @@
       "url": "https://tjornkajak.se/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3ZNh83m2dpg14glKuAVLue",
+    "title": "J.J. Cale - I'm a Gipsy man"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -63,6 +72,48 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179346473.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Beach",
+      "grade": null,
+      "lat": 58.9136,
+      "lon": 11.20185,
+      "pk": 1.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping resort",
+      "grade": null,
+      "lat": 58.91311,
+      "lon": 11.20144,
+      "pk": 1.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bivouac 1 ocupado",
+      "grade": null,
+      "lat": 58.86311,
+      "lon": 11.07328,
+      "pk": 14.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bivouac and campfire",
+      "grade": null,
+      "lat": 58.86214,
+      "lon": 11.07486,
+      "pk": 14.57,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.98,

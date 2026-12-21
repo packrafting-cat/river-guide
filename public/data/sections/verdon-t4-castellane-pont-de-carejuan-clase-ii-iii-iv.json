@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -140,6 +151,98 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f5e4b03f58295e7264",
     "trailCode": "https://thetrailcode.com/rios/verdon/castellane-a-pont-de-carejuan"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Castellane",
+      "grade": null,
+      "lat": 43.84561,
+      "lon": 6.51424,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Du roc",
+      "grade": null,
+      "lat": 43.84552,
+      "lon": 6.51657,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco",
+      "grade": null,
+      "lat": 43.83378,
+      "lon": 6.49322,
+      "pk": 2.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Taloire",
+      "grade": null,
+      "lat": 43.8302,
+      "lon": 6.45498,
+      "pk": 6.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.82941,
+      "lon": 6.42851,
+      "pk": 9.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 43.82244,
+      "lon": 6.43299,
+      "pk": 10.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Boulder Garden",
+      "grade": null,
+      "lat": 43.81249,
+      "lon": 6.43718,
+      "pk": 11.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Soleils",
+      "grade": null,
+      "lat": 43.80563,
+      "lon": 6.44116,
+      "pk": 12.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont du Carajuan",
+      "grade": null,
+      "lat": 43.7918,
+      "lon": 6.4321,
+      "pk": 15.28,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.29,

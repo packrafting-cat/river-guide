@@ -26,6 +26,15 @@
       "url": "https://riu.sort.cat/el-riu/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5kqIPrATaCc2LqxVWzQGbk",
+    "title": "Lukas Graham - 7 years"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

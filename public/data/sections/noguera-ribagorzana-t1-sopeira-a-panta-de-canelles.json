@@ -21,6 +21,10 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,

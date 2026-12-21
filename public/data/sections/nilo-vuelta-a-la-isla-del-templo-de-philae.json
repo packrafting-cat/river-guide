@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -152,6 +157,78 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/199350936.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Puerto",
+      "grade": null,
+      "lat": 24.03402,
+      "lon": 32.88342,
+      "pk": 0.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Old Nubian Guest House",
+      "grade": null,
+      "lat": 24.0315,
+      "lon": 32.88453,
+      "pk": 0.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fotos",
+      "grade": null,
+      "lat": 24.03074,
+      "lon": 32.88426,
+      "pk": 0.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Sunset Fotos",
+      "grade": null,
+      "lat": 24.02828,
+      "lon": 32.88427,
+      "pk": 1.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fotos templo",
+      "grade": null,
+      "lat": 24.02644,
+      "lon": 32.88509,
+      "pk": 1.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Templo",
+      "grade": null,
+      "lat": 24.02512,
+      "lon": 32.88457,
+      "pk": 1.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Port Philae Island",
+      "grade": null,
+      "lat": 24.02373,
+      "lon": 32.88399,
+      "pk": 1.67,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.29,

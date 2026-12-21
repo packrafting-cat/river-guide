@@ -7,7 +7,7 @@ import { getSettings, fmtFlow } from './settings.js?v=3';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
-const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días']];
+const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año']];
 const cache = new Map();
 const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 
@@ -154,7 +154,8 @@ export function mountFlow(el, d) {
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
       ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days))}
-      ${x.since && Date.now() - x.since < st.days * 864e5 * 0.9 ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }))}: la guía va guardando las lecturas.</p>` : ''}
+      ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); desde entonces, las lecturas que guarda la guía.</p>`
+        : x.since && Date.now() - x.since < st.days * 864e5 * 0.9 ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (hasta 400 días).</p>` : ''}
       <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${esc(x.source.license)})</span>` : ''}.
         Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`;
     body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = Number(b.dataset.days); load(); }));
@@ -197,7 +198,7 @@ function chart(series, on, range, days) {
   const ticksY = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v, Math.abs(hi - lo) < 3 ? 2 : Math.abs(hi) < 30 ? 1 : 0)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
   const nT = Math.max(3, Math.min(days <= 1 ? Math.round(W / 90) : days <= 7 ? days : Math.round(W / 110), 12));
   const ticksX = Array.from({ length: nT + 1 }, (_, k) => t0 + ((t1 - t0) * k) / nT).slice(1, -1)
-    .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(days <= 1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }))}</text>`).join('');
+    .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(days <= 1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', days > 120 ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }))}</text>`).join('');
   return `<div class="fl-chart" data-t0="${t0}" data-t1="${t1}" data-lo="${lo}" data-hi="${hi}">
     <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} de los últimos ${days} días">
       <g class="grid">${ticksY}</g>${zones}

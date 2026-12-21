@@ -26,6 +26,15 @@
     },
     "do": "Descenso del Cinca"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0gzqZ9d1jIKo9psEIthwXe",
+    "title": "U2 - Beautiful Day"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

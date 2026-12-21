@@ -23,6 +23,18 @@
   "extra": {
     "stay": "Camping Le Vivier (Monistrol) — guía, comprobar apertura"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -98,6 +110,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/alleyras-a-monistrol-d-allier"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-036 Poutès – ROE28711",
+      "grade": null,
+      "lat": 44.9471,
+      "lon": 3.67298,
+      "pk": 3.78,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.51,

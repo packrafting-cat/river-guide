@@ -22,6 +22,11 @@
       "name": "Totem Adventure"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -138,7 +143,7 @@
     "trailCode": "https://thetrailcode.com/rios/dora-baltea/leverogne-a-villeneuve"
   },
   "companions": [],
-  "companionsOthers": 1,
+  "companionsOthers": 4,
   "countries": null,
   "track": null,
   "page": "/rios/dora-baltea/t7-leverogne-chavonne-clase-iii-iv-iv/",

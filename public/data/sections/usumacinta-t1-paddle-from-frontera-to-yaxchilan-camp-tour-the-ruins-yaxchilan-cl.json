@@ -60,6 +60,48 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259741299.kml",
     "trailCode": "https://thetrailcode.com/rios/usumacinta/frontera-corozal-a-yaxchilan"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Cataratas Arroyo Yaxchilán",
+      "grade": null,
+      "lat": 16.85135,
+      "lon": -90.93025,
+      "pk": 7.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gran Plaza",
+      "grade": null,
+      "lat": 16.89921,
+      "lon": -90.96392,
+      "pk": 18.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Edificio",
+      "grade": null,
+      "lat": 16.89842,
+      "lon": -90.96518,
+      "pk": 18.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La Pequeña Acropolis",
+      "grade": null,
+      "lat": 16.9002,
+      "lon": -90.96687,
+      "pk": 18.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.2,

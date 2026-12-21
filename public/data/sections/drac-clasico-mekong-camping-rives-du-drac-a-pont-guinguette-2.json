@@ -26,6 +26,21 @@
     },
     "stay": "Les Rives du Drac"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0NSbiBKXoODbsPwjSivfBr",
+    "title": "Red Hot Chili Peppers - I Could Have Lied"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -131,6 +146,38 @@
   },
   "companions": [],
   "companionsOthers": 6,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Tobogan artificial",
+      "grade": null,
+      "lat": 44.67231,
+      "lon": 6.07688,
+      "pk": 1.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan 2",
+      "grade": null,
+      "lat": 44.67642,
+      "lon": 6.07349,
+      "pk": 1.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Lloc vam sortir al primer festival",
+      "grade": null,
+      "lat": 44.73556,
+      "lon": 6.00408,
+      "pk": 11.25,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.38,

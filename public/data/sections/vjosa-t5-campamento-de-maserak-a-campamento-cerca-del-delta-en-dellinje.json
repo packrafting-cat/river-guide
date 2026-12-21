@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -117,6 +122,18 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "info",
+      "name": "Parada para comer",
+      "grade": null,
+      "lat": 40.63441,
+      "lon": 19.46224,
+      "pk": 22.47,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 34.68,

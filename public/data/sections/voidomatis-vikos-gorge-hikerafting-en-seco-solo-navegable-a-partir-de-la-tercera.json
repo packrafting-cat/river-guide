@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -126,6 +131,38 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "water",
+      "name": "Voidomatis springs",
+      "grade": null,
+      "lat": 39.94549,
+      "lon": 20.71554,
+      "pk": 1.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorga de Vikos",
+      "grade": null,
+      "lat": 39.95738,
+      "lon": 20.707,
+      "pk": 3.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Papingo",
+      "grade": null,
+      "lat": 39.94458,
+      "lon": 20.68738,
+      "pk": 6.34,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.35,

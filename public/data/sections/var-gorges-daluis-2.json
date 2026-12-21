@@ -23,6 +23,21 @@
   "extra": {
     "do": "Gorges de cians"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0gmbgwZ8iqyMPmXefof8Yf",
+    "title": "Nickelback - How you remind me"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -145,6 +160,118 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca3be4b03f58295e7a7c"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Central hidroelectrica",
+      "grade": null,
+      "lat": 44.06248,
+      "lon": 6.85461,
+      "pk": 1.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio del rápido",
+      "grade": null,
+      "lat": 44.06215,
+      "lon": 6.85454,
+      "pk": 1.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Agujero final rápido. No engancha. Eddie orilla derecha fina...",
+      "grade": null,
+      "lat": 44.06152,
+      "lon": 6.85549,
+      "pk": 1.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Belvédère du Pont de la Mariée",
+      "grade": null,
+      "lat": 44.06086,
+      "lon": 6.8553,
+      "pk": 1.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada Amen",
+      "grade": null,
+      "lat": 44.05388,
+      "lon": 6.84949,
+      "pk": 2.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino abandono cañón",
+      "grade": null,
+      "lat": 44.05402,
+      "lon": 6.84893,
+      "pk": 2.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de los grandes bloques de piedra",
+      "grade": null,
+      "lat": 44.04597,
+      "lon": 6.84447,
+      "pk": 3.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Point Sublime",
+      "grade": null,
+      "lat": 44.04483,
+      "lon": 6.84377,
+      "pk": 3.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tete de la Femme",
+      "grade": null,
+      "lat": 44.04023,
+      "lon": 6.83716,
+      "pk": 5.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela Peatonal",
+      "grade": null,
+      "lat": 44.03792,
+      "lon": 6.83713,
+      "pk": 5.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Route du Liouc",
+      "grade": null,
+      "lat": 44.03068,
+      "lon": 6.82606,
+      "pk": 6.5,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.2,

@@ -23,6 +23,21 @@
     },
     "stay": "Les Rives du Drac"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5S9Os6xwdncvFEhj0RJRHv",
+    "title": "Dave Matthews Band - Ants marching"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -133,6 +148,78 @@
   },
   "companions": [],
   "companionsOthers": 6,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.66391,
+      "lon": 6.62567,
+      "pk": 1.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Canal derecho rapido podenten classe III-IV con volumen",
+      "grade": "III-IV",
+      "lat": 44.61841,
+      "lon": 6.54523,
+      "pk": 12.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Oco rebufo agujero salida canal derecho",
+      "grade": null,
+      "lat": 44.61773,
+      "lon": 6.54504,
+      "pk": 12.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Clase IV RAbiouse",
+      "grade": "IV",
+      "lat": 44.61752,
+      "lon": 6.54505,
+      "pk": 12.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking ALTERNATIVO",
+      "grade": null,
+      "lat": 44.56091,
+      "lon": 6.51285,
+      "pk": 20.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Buen rapido",
+      "grade": null,
+      "lat": 44.5614,
+      "lon": 6.51236,
+      "pk": 20.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Buen rapido y ola",
+      "grade": null,
+      "lat": 44.55137,
+      "lon": 6.48559,
+      "pk": 23,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 23.2,

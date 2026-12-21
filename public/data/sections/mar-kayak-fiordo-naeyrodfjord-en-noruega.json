@@ -26,6 +26,15 @@
     },
     "stay": "Nærøyfjorden Camping"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2cCWbBmadLbKvr9xddC79R",
+    "title": "Nickelback - Too bad"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -148,6 +157,58 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179343941.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Parking camping",
+      "grade": null,
+      "lat": 60.91891,
+      "lon": 6.86818,
+      "pk": 0.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Zona acampada",
+      "grade": null,
+      "lat": 60.92266,
+      "lon": 6.87594,
+      "pk": 0.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Playa acampada",
+      "grade": null,
+      "lat": 60.9352,
+      "lon": 6.90106,
+      "pk": 2.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada",
+      "grade": null,
+      "lat": 60.93344,
+      "lon": 6.90336,
+      "pk": 3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Zona acampada",
+      "grade": null,
+      "lat": 60.92968,
+      "lon": 6.88463,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.75,

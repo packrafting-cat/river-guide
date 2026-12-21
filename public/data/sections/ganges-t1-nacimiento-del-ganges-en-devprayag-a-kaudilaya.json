@@ -21,6 +21,11 @@
   "duration": "4h30m",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -65,7 +70,139 @@
     "kml": "https://drive.google.com/uc?export=download&id=16vpDSrjNphydG4ejYtn9estSC9qacEij"
   },
   "companions": [],
-  "companionsOthers": 13,
+  "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.14819,
+      "lon": 78.59782,
+      "pk": 0.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14713,
+      "lon": 78.59794,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Confluencia de los rios Baghirati i Alakanda. Nacimiento del río Ganges.",
+      "grade": null,
+      "lat": 30.1453,
+      "lon": 78.59764,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.14455,
+      "lon": 78.59712,
+      "pk": 0.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.13173,
+      "lon": 78.59591,
+      "pk": 1.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.1295,
+      "lon": 78.59814,
+      "pk": 2.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.12392,
+      "lon": 78.59645,
+      "pk": 3.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.1115,
+      "lon": 78.58929,
+      "pk": 5.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.10583,
+      "lon": 78.58244,
+      "pk": 6.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.08042,
+      "lon": 78.5872,
+      "pk": 10.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.06615,
+      "lon": 78.60182,
+      "pk": 13.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.06543,
+      "lon": 78.59593,
+      "pk": 14.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.0664,
+      "lon": 78.5638,
+      "pk": 19.91,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 30.11,

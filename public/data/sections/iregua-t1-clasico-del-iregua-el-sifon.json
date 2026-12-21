@@ -18,6 +18,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "topo": {
+    "name": "Iruega",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

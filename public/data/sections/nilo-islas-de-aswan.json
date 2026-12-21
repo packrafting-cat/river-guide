@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,
@@ -188,6 +193,118 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/199510029.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Embarcadero Camping",
+      "grade": null,
+      "lat": 24.0564,
+      "lon": 32.8743,
+      "pk": 0.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 24.0565,
+      "lon": 32.87407,
+      "pk": 0.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 24.05519,
+      "lon": 32.87284,
+      "pk": 0.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ferry Isla Sehel",
+      "grade": null,
+      "lat": 24.06077,
+      "lon": 32.87587,
+      "pk": 1.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mezquita",
+      "grade": null,
+      "lat": 24.06024,
+      "lon": 32.87005,
+      "pk": 3.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bañito",
+      "grade": null,
+      "lat": 24.05718,
+      "lon": 32.86661,
+      "pk": 4.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Poblado muy azul bonito, tipo mediterranio",
+      "grade": null,
+      "lat": 24.06181,
+      "lon": 32.86493,
+      "pk": 5.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa Fiesta",
+      "grade": null,
+      "lat": 24.06523,
+      "lon": 32.86475,
+      "pk": 5.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camellos",
+      "grade": null,
+      "lat": 24.0705,
+      "lon": 32.86539,
+      "pk": 6.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa desierto. Super bonita!",
+      "grade": null,
+      "lat": 24.07108,
+      "lon": 32.86582,
+      "pk": 6.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso estrecho tráfico de Barcos",
+      "grade": null,
+      "lat": 24.07617,
+      "lon": 32.87505,
+      "pk": 7.54,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.94,

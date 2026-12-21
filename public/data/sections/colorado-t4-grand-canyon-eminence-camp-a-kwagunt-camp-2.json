@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -232,6 +237,158 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "President harding Camp",
+      "grade": null,
+      "lat": 36.39258,
+      "lon": -111.84669,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "President harding Rapids",
+      "grade": null,
+      "lat": 36.39307,
+      "lon": -111.84823,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Eminence Camp",
+      "grade": null,
+      "lat": 36.38715,
+      "lon": -111.84842,
+      "pk": 0.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above taylor Camp",
+      "grade": null,
+      "lat": 36.38379,
+      "lon": -111.85532,
+      "pk": 1.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Willie Taylor Camp",
+      "grade": null,
+      "lat": 36.38379,
+      "lon": -111.85863,
+      "pk": 1.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Duck n Quack Camp",
+      "grade": null,
+      "lat": 36.37105,
+      "lon": -111.8904,
+      "pk": 5.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Sadle Camp",
+      "grade": null,
+      "lat": 36.36842,
+      "lon": -111.88952,
+      "pk": 5.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Sadle Camp",
+      "grade": null,
+      "lat": 36.3676,
+      "lon": -111.88876,
+      "pk": 5.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Dinosaur Camp",
+      "grade": null,
+      "lat": 36.34234,
+      "lon": -111.86695,
+      "pk": 9.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "51.5 mile Camp",
+      "grade": null,
+      "lat": 36.31891,
+      "lon": -111.86144,
+      "pk": 12.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Litle Nankoweap Camp",
+      "grade": null,
+      "lat": 36.31027,
+      "lon": -111.86418,
+      "pk": 13.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Nankoweap Rapid",
+      "grade": null,
+      "lat": 36.30783,
+      "lon": -111.85894,
+      "pk": 13.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Nankoweap Camp",
+      "grade": null,
+      "lat": 36.30038,
+      "lon": -111.85746,
+      "pk": 14.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Nankoweap Camp",
+      "grade": null,
+      "lat": 36.29508,
+      "lon": -111.85859,
+      "pk": 15.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Nankoweap Camp",
+      "grade": null,
+      "lat": 36.29659,
+      "lon": -111.86081,
+      "pk": 15.19,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.19,

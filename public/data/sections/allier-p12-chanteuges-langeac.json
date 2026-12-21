@@ -21,6 +21,18 @@
   "duration": "45 min–1 h (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Gorges de l’Allier (pp. 48–52)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -92,6 +104,18 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/camping-la-graviere-a-langeac"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-037 Île d’Amour – ROE9949",
+      "grade": null,
+      "lat": 45.09381,
+      "lon": 3.5045,
+      "pk": 4.7,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.73,

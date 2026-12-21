@@ -22,6 +22,15 @@
     "eat": "Basecamp Oulanka",
     "park": "(98995) - Carretera sense nom"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5jw1zzcYFivmuJK52JrnMK",
+    "title": "Jeey Lee Lewis - Great Balls of Fire"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -154,6 +163,108 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Parking entrada norte Karkunhierros trail",
+      "grade": null,
+      "lat": 66.51883,
+      "lon": 29.05495,
+      "pk": 0.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Karkunhierros trail inicio",
+      "grade": null,
+      "lat": 66.51888,
+      "lon": 29.05755,
+      "pk": 0.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Laavu refugio",
+      "grade": null,
+      "lat": 66.52013,
+      "lon": 29.06429,
+      "pk": 0.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 66.51815,
+      "lon": 29.08483,
+      "pk": 2.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Perttumakoski refugio y entrada salida del rio alternativa",
+      "grade": null,
+      "lat": 66.49364,
+      "lon": 29.16773,
+      "pk": 8.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Karkunhierros trail",
+      "grade": null,
+      "lat": 66.49243,
+      "lon": 29.16772,
+      "pk": 8.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente karkunhierros",
+      "grade": null,
+      "lat": 66.48893,
+      "lon": 29.15891,
+      "pk": 9.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente derecha",
+      "grade": null,
+      "lat": 66.47337,
+      "lon": 29.16904,
+      "pk": 10.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canyon",
+      "grade": null,
+      "lat": 66.4622,
+      "lon": 29.18788,
+      "pk": 12.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rupakivi Rocks",
+      "grade": null,
+      "lat": 66.45076,
+      "lon": 29.18894,
+      "pk": 13.96,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17.5,

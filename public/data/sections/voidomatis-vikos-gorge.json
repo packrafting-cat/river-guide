@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0TTLWFiI1M6gMACVb10d7x",
+    "title": "Severina - Uzbuna"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -109,6 +118,48 @@
     "riverApp": "https://www.riverapp.net/en/river/68396e1b4ee7d325bf99bc82"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Contactar com Dimitros del camping para hacer el taxi Shuttl...",
+      "grade": null,
+      "lat": 39.95046,
+      "lon": 20.70682,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Springs. Antes no hay agua",
+      "grade": null,
+      "lat": 39.94556,
+      "lon": 20.71545,
+      "pk": 1.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente des del que se puede saltar",
+      "grade": null,
+      "lat": 39.94455,
+      "lon": 20.68739,
+      "pk": 6.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 39.96995,
+      "lon": 20.66141,
+      "pk": 12.12,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.12,

@@ -26,6 +26,13 @@
     },
     "do": "Escalada y excursiones por el Mijares. Montanejos"
   },
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "2KnT3cEqvv4r9RyQixb8dI",
+    "title": "Creedence Clearwater Revival - I put a spell on you"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -67,6 +74,108 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de madera Río Mijares",
+      "grade": null,
+      "lat": 40.13563,
+      "lon": -0.62011,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "bloques de piedras",
+      "grade": null,
+      "lat": 40.13006,
+      "lon": -0.61601,
+      "pk": 0.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Frontera Aragó Valencia",
+      "grade": null,
+      "lat": 40.12548,
+      "lon": -0.60956,
+      "pk": 1.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Antigua zona de acampada",
+      "grade": null,
+      "lat": 40.12155,
+      "lon": -0.61171,
+      "pk": 2.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 40.12067,
+      "lon": -0.61121,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.12014,
+      "lon": -0.61078,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estación de aforo",
+      "grade": null,
+      "lat": 40.11561,
+      "lon": -0.60561,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 40.11387,
+      "lon": -0.60112,
+      "pk": 3.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Caos final",
+      "grade": null,
+      "lat": 40.10971,
+      "lon": -0.59991,
+      "pk": 4.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Alternativo para solo caos",
+      "grade": null,
+      "lat": 40.1091,
+      "lon": -0.59717,
+      "pk": 4.6,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.07,

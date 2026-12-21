@@ -4,10 +4,10 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor } from './config.js';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml } from './tramo-info.js?v=9';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=6';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksHtml, pointsListHtml, keyPoints, authorHtml, spotifyHtml, topoHtml, POINT_TYPE } from './tramo-info.js?v=12';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
 import { getSettings, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=5';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
@@ -386,6 +386,9 @@ function detailHtml(d) {
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
     d.transport && ['Transporte', transportHtml(d.transport)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
+    d.books?.length && ['Bibliografía', booksHtml(d.books)],
+    d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
+    d.author && ['Ruta aportada por', authorHtml(d.author)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !d.slalom && d.track?.loop && ['Track', d.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
     ['Tipo', KIND_LABEL[d.kind] + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : '')],
@@ -431,13 +434,15 @@ function detailHtml(d) {
         ${d.track ? `<p class="note">${d.track.source === 'gpx' ? 'La línea azul del mapa es el track GPS grabado durante el descenso.' : 'La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.'}</p>` : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
-      ${d.highlights ? `<section class="block"><h3>Rápidos y puntos de interés</h3><p>${esc(d.highlights)}</p></section>` : ''}
+      ${d.highlights || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${d.highlights ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
       ${extraHtml(d)}
       ${flow}
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
+      ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}
+      ${d.page ? `<p class="source"><a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a></p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}
@@ -474,6 +479,12 @@ async function select(id, { fly = true } = {}) {
     const d = await loadSection(id);
     if (state.selected !== id) return;
     body.innerHTML = detailHtml(d);
+    // 52 · Rápidos, peligros y otros puntos en el mapa (solo los situados).
+    for (const p of (d.points || []).filter((x) => x.lat != null && /hazard|rapid|weir|portage/.test(x.type))) {
+      const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
+      L.marker([p.lat, p.lon], { icon: L.divIcon({ className: `pt-marker pt-${p.type}`, html: ico, iconSize: [22, 22], iconAnchor: [11, 11] }), keyboard: false })
+        .bindTooltip(`${p.pk != null ? `PK ${String(Math.round(p.pk * 10) / 10).replace('.', ',')} · ` : ''}${esc(p.name || lab)}${p.grade ? ` (${esc(p.grade)})` : ''}`).addTo(selectionLayer);
+    }
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
     mountFlow(body.querySelector('[data-flow-live]'), d);

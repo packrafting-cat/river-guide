@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7aewPE2qqi9OlnG4HSDZnO",
+    "title": "The Crow - Darkness"
+  },
   "grade": "I",
   "gmin": 1,
   "gmax": 1,

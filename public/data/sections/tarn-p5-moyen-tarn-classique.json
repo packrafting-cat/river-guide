@@ -21,6 +21,11 @@
   "duration": "2–3 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -110,6 +115,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/la-retencion-de-la-vernede-al-puente-de-la-d998-en-cocures"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Château du Miral",
+      "grade": null,
+      "lat": 44.35581,
+      "lon": 3.64122,
+      "pk": 1.41,
+      "desc": "Castillo sobre el Tarn. https://www.chateauxlozere.fr/_chateaux.php?chateau=050-06-Miral Google Maps: https://www.google.com/maps?q=44.3558090,3.6412240",
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Confluencia de Runes",
+      "grade": null,
+      "lat": 44.35306,
+      "lon": 3.63778,
+      "pk": 1.82,
+      "desc": "Confluencia bajo el castillo, OSM. Google Maps: https://www.google.com/maps?q=44.3530556,3.6377778",
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.19,

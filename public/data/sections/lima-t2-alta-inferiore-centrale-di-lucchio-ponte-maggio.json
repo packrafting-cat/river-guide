@@ -25,6 +25,15 @@
       "name": "Rafting Rockonda"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3bE5slaVEfaDreqARl6k4M",
+    "title": "Yellow Ledbetter - Pearl Jam"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -151,6 +160,38 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Acceso al embarque",
+      "grade": null,
+      "lat": 44.04235,
+      "lon": 10.72399,
+      "pk": 0.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.0434,
+      "lon": 10.71955,
+      "pk": 0.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente di Maggio",
+      "grade": null,
+      "lat": 44.04334,
+      "lon": 10.68131,
+      "pk": 4.91,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.02,

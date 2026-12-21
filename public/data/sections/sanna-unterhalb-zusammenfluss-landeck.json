@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -124,6 +129,148 @@
     "riverApp": "https://www.riverapp.net/en/river/51b60958e4b082f2a4737080"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.12646,
+      "lon": 10.4986,
+      "pk": 0.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 47.12731,
+      "lon": 10.49874,
+      "pk": 0.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.12782,
+      "lon": 10.49865,
+      "pk": 0.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 47.13,
+      "lon": 10.50516,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.13434,
+      "lon": 10.51154,
+      "pk": 2.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de Pians",
+      "grade": null,
+      "lat": 47.13397,
+      "lon": 10.51312,
+      "pk": 2.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.13639,
+      "lon": 10.52653,
+      "pk": 3.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.13808,
+      "lon": 10.53248,
+      "pk": 4.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.13894,
+      "lon": 10.53596,
+      "pk": 4.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente autopista",
+      "grade": null,
+      "lat": 47.14082,
+      "lon": 10.54169,
+      "pk": 4.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 47.14035,
+      "lon": 10.54644,
+      "pk": 5.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.14071,
+      "lon": 10.554,
+      "pk": 5.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 47.14337,
+      "lon": 10.5617,
+      "pk": 6.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "presa final",
+      "grade": null,
+      "lat": 47.1437,
+      "lon": 10.56341,
+      "pk": 6.52,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.61,

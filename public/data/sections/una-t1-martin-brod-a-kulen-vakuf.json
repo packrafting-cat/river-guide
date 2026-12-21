@@ -68,6 +68,58 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232301062.kml",
     "trailCode": "https://thetrailcode.com/rios/una/martin-brod-a-kulen-vakuf"
   },
+  "points": [
+    {
+      "type": "escape",
+      "name": "Access or Exit point",
+      "grade": null,
+      "lat": 44.88407,
+      "lon": 15.90253,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Access or Exit point",
+      "grade": null,
+      "lat": 44.89676,
+      "lon": 16.04543,
+      "pk": 13.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Access or Exit point",
+      "grade": null,
+      "lat": 44.888,
+      "lon": 16.15796,
+      "pk": 25.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid class III",
+      "grade": "III",
+      "lat": 44.8999,
+      "lon": 16.16162,
+      "pk": 26.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Exit point, accommodation",
+      "grade": null,
+      "lat": 44.91246,
+      "lon": 16.15755,
+      "pk": 28.88,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.88,

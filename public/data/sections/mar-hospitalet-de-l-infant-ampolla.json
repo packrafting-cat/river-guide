@@ -27,6 +27,15 @@
     },
     "do": "Kayak al far"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6hHBJPGcMxwOku2S4xr7OF",
+    "title": "Lax'n'Busto - Miami Beach"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

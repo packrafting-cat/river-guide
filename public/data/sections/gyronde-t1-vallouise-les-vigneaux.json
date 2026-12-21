@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6BS4GvW3CLW7DFaMklIUbN",
+    "title": "Bob Marley - Don't rock my boat"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -92,6 +101,158 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de la Valloise",
+      "grade": null,
+      "lat": 44.8395,
+      "lon": 6.49463,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa en la confluencia Gyr y Onde",
+      "grade": null,
+      "lat": 44.8405,
+      "lon": 6.49344,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente Ruisseau de la Champarie",
+      "grade": null,
+      "lat": 44.83717,
+      "lon": 6.49906,
+      "pk": 0.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Presa a portear",
+      "grade": null,
+      "lat": 44.83663,
+      "lon": 6.49955,
+      "pk": 0.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo",
+      "grade": null,
+      "lat": 44.83662,
+      "lon": 6.49995,
+      "pk": 0.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.83484,
+      "lon": 6.50054,
+      "pk": 0.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parada de bus",
+      "grade": null,
+      "lat": 44.83295,
+      "lon": 6.50804,
+      "pk": 1.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Primer puente",
+      "grade": null,
+      "lat": 44.83084,
+      "lon": 6.50875,
+      "pk": 1.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos del puente",
+      "grade": null,
+      "lat": 44.83076,
+      "lon": 6.50879,
+      "pk": 1.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.82953,
+      "lon": 6.5103,
+      "pk": 1.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos del lago",
+      "grade": null,
+      "lat": 44.8278,
+      "lon": 6.5141,
+      "pk": 2.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos cerca de la carretera",
+      "grade": null,
+      "lat": 44.82781,
+      "lon": 6.5164,
+      "pk": 2.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos de la mina",
+      "grade": null,
+      "lat": 44.82667,
+      "lon": 6.52135,
+      "pk": 2.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del Camping",
+      "grade": null,
+      "lat": 44.82585,
+      "lon": 6.52632,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela de madera",
+      "grade": null,
+      "lat": 44.8247,
+      "lon": 6.52958,
+      "pk": 3.62,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.63,

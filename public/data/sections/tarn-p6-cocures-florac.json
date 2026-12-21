@@ -21,6 +21,11 @@
   "duration": "1–2 h (estimación)",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -105,6 +110,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc",
     "trailCode": "https://thetrailcode.com/rios/tarn/cocures-al-pont-du-tarn-en-florac"
   },
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping Chantemerle",
+      "grade": null,
+      "lat": 44.34537,
+      "lon": 3.61061,
+      "pk": 0,
+      "desc": "Alojamiento cercano a La Pontèse. Verificar apertura. Google Maps: https://www.google.com/maps?q=44.3453700,3.6106100",
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Camping Pont du Tarn",
+      "grade": null,
+      "lat": 44.33625,
+      "lon": 3.58781,
+      "pk": 3.53,
+      "desc": "Camping en margen izquierda, ref. de crecida oficial. https://www.reperesdecrues.developpement-durable.gouv.fr/site/camping-municipal-le-pont-du-tarn Google Maps: https://www.google.com/maps?q=44.3362541,3.5878073",
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.53,

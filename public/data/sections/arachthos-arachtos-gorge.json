@@ -27,6 +27,15 @@
     "stay": "Via Natura Rafting Tzoumerka",
     "park": "Via Natura Rafting Tzoumerka"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0zxj7dVhYZq5ACyaDx5XIo",
+    "title": "Eric Clapton - Layla"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -120,6 +129,58 @@
     "trailCode": "https://thetrailcode.com/rios/arachthos/del-puente-de-politsa-a-la-playa-de-via-natura-en-plaka"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "2 puentes",
+      "grade": null,
+      "lat": 39.512,
+      "lon": 21.00683,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Klifki Waterfall",
+      "grade": null,
+      "lat": 39.49693,
+      "lon": 21.00996,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Katarráktēs Klíphkēs",
+      "grade": null,
+      "lat": 39.49678,
+      "lon": 21.00951,
+      "pk": 2.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Plaka Bridge",
+      "grade": null,
+      "lat": 39.46063,
+      "lon": 21.03005,
+      "pk": 7.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Via Natura Camping",
+      "grade": null,
+      "lat": 39.45289,
+      "lon": 21.03509,
+      "pk": 8.72,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.72,

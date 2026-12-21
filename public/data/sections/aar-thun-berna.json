@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Bikeraft",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2rbDhOo9Fh61Bbu23T2qCk",
+    "title": "Lady Gaga - Always remember us this way"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,

@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -209,6 +224,88 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 42.83159,
+      "lon": 2.21044,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.83397,
+      "lon": 2.2068,
+      "pk": 0.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.8348,
+      "lon": 2.20572,
+      "pk": 0.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.83553,
+      "lon": 2.20503,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido paso por la izquierda",
+      "grade": null,
+      "lat": 42.83592,
+      "lon": 2.20473,
+      "pk": 0.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos clase IV",
+      "grade": "IV",
+      "lat": 42.83792,
+      "lon": 2.20376,
+      "pk": 0.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.83906,
+      "lon": 2.20253,
+      "pk": 1.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Túnel carretera",
+      "grade": null,
+      "lat": 42.84281,
+      "lon": 2.20321,
+      "pk": 1.56,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.87,

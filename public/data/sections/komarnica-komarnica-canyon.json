@@ -26,6 +26,10 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "spotify": {
+    "id": "0C9jZPUv4SuaXkuEQw6L40",
+    "title": "Smash Mouth - I'm a believer"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -99,6 +103,38 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.01221,
+      "lon": 18.94178,
+      "pk": 11.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Final de la pista con vistas al puente",
+      "grade": null,
+      "lat": 43.01297,
+      "lon": 18.94024,
+      "pk": 11.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ojo! No seguir la pista, hay que entrar antes al camino de bajada",
+      "grade": null,
+      "lat": 43.01329,
+      "lon": 18.93522,
+      "pk": 12.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 12.78,

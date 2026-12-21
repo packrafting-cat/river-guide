@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0tgVpDi06FyKpA1z0VMD4v",
+    "title": "Ed Sheeran - Perfect"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -161,6 +170,88 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "La Lavadora",
+      "grade": null,
+      "lat": 41.51075,
+      "lon": 0.34878,
+      "pk": 1.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A2",
+      "grade": null,
+      "lat": 41.50871,
+      "lon": 0.34978,
+      "pk": 1.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente AP2",
+      "grade": null,
+      "lat": 41.49105,
+      "lon": 0.34881,
+      "pk": 3.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Observatorio",
+      "grade": null,
+      "lat": 41.46149,
+      "lon": 0.34709,
+      "pk": 7.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Antigua Asud? Ola",
+      "grade": null,
+      "lat": 41.45391,
+      "lon": 0.35396,
+      "pk": 8.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarreig",
+      "grade": null,
+      "lat": 41.42844,
+      "lon": 0.34995,
+      "pk": 12.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 41.42785,
+      "lon": 0.35012,
+      "pk": 12.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking desembarque 1",
+      "grade": null,
+      "lat": 41.42759,
+      "lon": 0.35017,
+      "pk": 12.51,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

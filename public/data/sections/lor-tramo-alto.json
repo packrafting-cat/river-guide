@@ -27,6 +27,15 @@
     "stay": "Albergue Municipal Vilamartin",
     "eat": "Guigurri"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2VxeLyX666F8uXCJ0dZF8B",
+    "title": "Lady Gaga - Shallow"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -148,6 +157,168 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Primer Puente carretera LU-651",
+      "grade": null,
+      "lat": 42.61372,
+      "lon": -7.18041,
+      "pk": 1.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rego de trabancado",
+      "grade": null,
+      "lat": 42.61223,
+      "lon": -7.18482,
+      "pk": 1.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte das Arandainas",
+      "grade": null,
+      "lat": 42.61125,
+      "lon": -7.18514,
+      "pk": 1.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de Pendella",
+      "grade": null,
+      "lat": 42.60271,
+      "lon": -7.19594,
+      "pk": 3.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fervenza da Albardaira",
+      "grade": null,
+      "lat": 42.59632,
+      "lon": -7.19628,
+      "pk": 3.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla izquierda",
+      "grade": null,
+      "lat": 42.59599,
+      "lon": -7.20061,
+      "pk": 4.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Area Recreativa de Traspando",
+      "grade": null,
+      "lat": 42.59063,
+      "lon": -7.20425,
+      "pk": 5.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte de Traspando",
+      "grade": null,
+      "lat": 42.58876,
+      "lon": -7.20962,
+      "pk": 5.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte de Sudrios",
+      "grade": null,
+      "lat": 42.58504,
+      "lon": -7.21141,
+      "pk": 6.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aflunte orilla derecha. Rio Louzara",
+      "grade": null,
+      "lat": 42.58439,
+      "lon": -7.21124,
+      "pk": 6.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Baldomir",
+      "grade": null,
+      "lat": 42.57702,
+      "lon": -7.21827,
+      "pk": 7.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte De Baldomir",
+      "grade": null,
+      "lat": 42.57552,
+      "lon": -7.21947,
+      "pk": 7.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fervenza do Rexio",
+      "grade": null,
+      "lat": 42.57445,
+      "lon": -7.22571,
+      "pk": 8.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla derecha",
+      "grade": null,
+      "lat": 42.57375,
+      "lon": -7.2245,
+      "pk": 8.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte da Rastradeira",
+      "grade": null,
+      "lat": 42.55958,
+      "lon": -7.23295,
+      "pk": 12.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte do Bao",
+      "grade": null,
+      "lat": 42.55159,
+      "lon": -7.2421,
+      "pk": 14.38,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 15.94,

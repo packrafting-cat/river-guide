@@ -26,6 +26,15 @@
     },
     "park": "Camping Noguera Pallaresa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5JUXJ7nzuLjMVBhm1RRgAU",
+    "title": "Manel - Captatio benvolentiae"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

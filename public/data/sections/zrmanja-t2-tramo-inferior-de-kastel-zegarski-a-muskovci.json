@@ -21,6 +21,15 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5zb7npjQqoJ7Kcpq4yD9qn",
+    "title": "You want it darker - Leonard Cohen"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -120,6 +129,98 @@
     "riverApp": "https://www.riverapp.net/en/river/59e4cd7f5782af5bfb6ead3d",
     "trailCode": "https://thetrailcode.com/rios/zrmanja/del-puente-de-kastel-zegarski-al-puente-metalico-de-muskovci"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Aiguabarrei Krupa Zrmanja",
+      "grade": null,
+      "lat": 44.18643,
+      "lon": 15.81464,
+      "pk": 4.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waterfall Visoki buk (na Zrmanji)",
+      "grade": null,
+      "lat": 44.18833,
+      "lon": 15.81291,
+      "pk": 4.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waterfall",
+      "grade": null,
+      "lat": 44.18866,
+      "lon": 15.81284,
+      "pk": 4.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.19066,
+      "lon": 15.81117,
+      "pk": 5.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.19217,
+      "lon": 15.80768,
+      "pk": 5.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.19249,
+      "lon": 15.79934,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.19406,
+      "lon": 15.79359,
+      "pk": 6.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.19436,
+      "lon": 15.78954,
+      "pk": 7.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.1939,
+      "lon": 15.7867,
+      "pk": 7.32,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.02,

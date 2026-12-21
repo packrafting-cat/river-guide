@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "11LmqTE2naFULdEP94AUBa",
+    "title": "Nirvana - Hearth-shaped box"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -191,6 +200,328 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping del festival",
+      "grade": null,
+      "lat": 45.19636,
+      "lon": 15.43024,
+      "pk": 0.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 1",
+      "grade": null,
+      "lat": 45.20967,
+      "lon": 15.43293,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 2",
+      "grade": null,
+      "lat": 45.2116,
+      "lon": 15.43236,
+      "pk": 2.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Cascada 3. Porteo por molino",
+      "grade": null,
+      "lat": 45.21895,
+      "lon": 15.43516,
+      "pk": 3.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 4",
+      "grade": null,
+      "lat": 45.21918,
+      "lon": 15.43568,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 5",
+      "grade": null,
+      "lat": 45.22119,
+      "lon": 15.43665,
+      "pk": 3.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 6",
+      "grade": null,
+      "lat": 45.22206,
+      "lon": 15.43734,
+      "pk": 3.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 7",
+      "grade": null,
+      "lat": 45.22269,
+      "lon": 15.43727,
+      "pk": 3.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 8",
+      "grade": null,
+      "lat": 45.23416,
+      "lon": 15.43713,
+      "pk": 5.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 9",
+      "grade": null,
+      "lat": 45.23541,
+      "lon": 15.43229,
+      "pk": 5.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 10",
+      "grade": null,
+      "lat": 45.23962,
+      "lon": 15.42504,
+      "pk": 6.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 11",
+      "grade": null,
+      "lat": 45.25104,
+      "lon": 15.42129,
+      "pk": 8.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 12",
+      "grade": null,
+      "lat": 45.25625,
+      "lon": 15.41849,
+      "pk": 9.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 13. La mas fuerte de las navegables con dos saltos s...",
+      "grade": null,
+      "lat": 45.25557,
+      "lon": 15.41259,
+      "pk": 9.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 14",
+      "grade": null,
+      "lat": 45.26565,
+      "lon": 15.39574,
+      "pk": 11.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 16",
+      "grade": null,
+      "lat": 45.26774,
+      "lon": 15.39523,
+      "pk": 11.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 17",
+      "grade": null,
+      "lat": 45.2684,
+      "lon": 15.3954,
+      "pk": 12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 18",
+      "grade": null,
+      "lat": 45.27546,
+      "lon": 15.39544,
+      "pk": 12.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 19",
+      "grade": null,
+      "lat": 45.28183,
+      "lon": 15.39528,
+      "pk": 13.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 20",
+      "grade": null,
+      "lat": 45.28844,
+      "lon": 15.39454,
+      "pk": 14.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 21",
+      "grade": null,
+      "lat": 45.29424,
+      "lon": 15.39535,
+      "pk": 14.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 22",
+      "grade": null,
+      "lat": 45.29617,
+      "lon": 15.39539,
+      "pk": 15.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 23",
+      "grade": null,
+      "lat": 45.30025,
+      "lon": 15.39537,
+      "pk": 15.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 24",
+      "grade": null,
+      "lat": 45.30155,
+      "lon": 15.39528,
+      "pk": 15.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 25",
+      "grade": null,
+      "lat": 45.30388,
+      "lon": 15.39494,
+      "pk": 16.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 26",
+      "grade": null,
+      "lat": 45.3073,
+      "lon": 15.39459,
+      "pk": 16.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 27",
+      "grade": null,
+      "lat": 45.31916,
+      "lon": 15.39313,
+      "pk": 18.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 28",
+      "grade": null,
+      "lat": 45.32315,
+      "lon": 15.39566,
+      "pk": 18.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 29",
+      "grade": null,
+      "lat": 45.32466,
+      "lon": 15.39987,
+      "pk": 18.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 30",
+      "grade": null,
+      "lat": 45.3293,
+      "lon": 15.40264,
+      "pk": 19.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 31",
+      "grade": null,
+      "lat": 45.33676,
+      "lon": 15.40381,
+      "pk": 20.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cascada 32",
+      "grade": null,
+      "lat": 45.34446,
+      "lon": 15.4034,
+      "pk": 21.48,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 22.01,

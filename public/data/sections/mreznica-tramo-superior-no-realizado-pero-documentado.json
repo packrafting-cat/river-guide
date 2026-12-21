@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -191,6 +196,18 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Empresas de rafting",
+      "grade": null,
+      "lat": 45.17464,
+      "lon": 15.45112,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.15,

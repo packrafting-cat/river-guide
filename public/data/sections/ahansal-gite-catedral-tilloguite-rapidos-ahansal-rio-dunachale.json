@@ -29,6 +29,15 @@
     "park": "Gite la Cathedrale",
     "do": "Subir a la Cathedrale y visitar Taghia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0O2UONKvVfdwDyefKh5Yo1",
+    "title": "The Offspring - Let the bad times roll"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -120,6 +129,278 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 31.99602,
+      "lon": -6.14994,
+      "pk": 0.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Ojo puente con nivel agua alta portear no es suficiente alto",
+      "grade": null,
+      "lat": 31.9977,
+      "lon": -6.15237,
+      "pk": 0.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Melloul",
+      "grade": null,
+      "lat": 32.00045,
+      "lon": -6.15625,
+      "pk": 0.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.00236,
+      "lon": -6.16478,
+      "pk": 1.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00801,
+      "lon": -6.17897,
+      "pk": 4.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.02184,
+      "lon": -6.20104,
+      "pk": 8.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos Tiloguite",
+      "grade": null,
+      "lat": 32.02212,
+      "lon": -6.20142,
+      "pk": 9.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.02414,
+      "lon": -6.20201,
+      "pk": 9.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Medidor Caudal",
+      "grade": null,
+      "lat": 32.02605,
+      "lon": -6.20395,
+      "pk": 9.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.0262,
+      "lon": -6.20499,
+      "pk": 9.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 32.02587,
+      "lon": -6.20535,
+      "pk": 9.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.01542,
+      "lon": -6.23376,
+      "pk": 13.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.01201,
+      "lon": -6.23572,
+      "pk": 14.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido me cago en la puta",
+      "grade": null,
+      "lat": 32.01153,
+      "lon": -6.24181,
+      "pk": 15.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00598,
+      "lon": -6.24499,
+      "pk": 15.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casa Bereber",
+      "grade": null,
+      "lat": 32.00224,
+      "lon": -6.27288,
+      "pk": 19.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido Ostia Puta",
+      "grade": null,
+      "lat": 32.00276,
+      "lon": -6.27273,
+      "pk": 19.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.00281,
+      "lon": -6.27355,
+      "pk": 19.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00273,
+      "lon": -6.2747,
+      "pk": 19.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00415,
+      "lon": -6.27696,
+      "pk": 20.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00538,
+      "lon": -6.27849,
+      "pk": 20.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00672,
+      "lon": -6.27913,
+      "pk": 20.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00727,
+      "lon": -6.28113,
+      "pk": 20.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 32.00276,
+      "lon": -6.28377,
+      "pk": 21.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Horseshoe",
+      "grade": null,
+      "lat": 32.00402,
+      "lon": -6.2867,
+      "pk": 21.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco",
+      "grade": null,
+      "lat": 31.99927,
+      "lon": -6.29334,
+      "pk": 24.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 31.99797,
+      "lon": -6.30283,
+      "pk": 25.39,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 25.45,

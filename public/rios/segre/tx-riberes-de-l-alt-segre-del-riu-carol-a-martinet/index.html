@@ -27,8 +27,12 @@
   <meta name="twitter:title" content="Segre · TX Riberes de l&#39;Alt Segre del Riu Carol a Martinet · The River Guide">
   <meta name="twitter:description" content="Grado II-III · Cataluña, España">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=19">
+  <link rel="stylesheet" href="/css/app.css?v=21">
   <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,21 +79,21 @@
       </header>
       <div id="cm-bar-slot"></div>
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#creditos">Créditos</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>· SAIH Ebro ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Ebro › Segre</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#2378c8">II-III</span></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Topo Dirk©</dt><dd>📘 <b>Disponible</b> · <a href="https://blog.packrafting.cat/topos-dirk-mapas-rios-aguas-bravas-packraft-kayak" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="/fuentes/#topos-dirk">qué son</a>)</small></dd></div><div><dt>Tipo</dt><dd>Río</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>· SAIH Ebro ↗</small></a><span class="basin-chain" title="Del río principal al afluente">Ebro › Segre</span></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
             
           </section>
-          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+          <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
-              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
-              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Puente de Soler</td><td class="mono">42.39753, 1.89882</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=42.397526,1.898818" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=42.397526,1.898818" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.397526,1.898818&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+              <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
+              <tbody><tr class="pt-row wp-start" data-ll="42.397526,1.898818" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b><small class="pt-desc">Puente de Soler</small></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=42.397526,1.898818" target="_blank" rel="noopener" title="Abrir en Google Maps">42.39753, 1.89882</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=42.397526,1.898818" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=42.397526,1.898818&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
             </table></div>
             <p class="note">Falta la coordenada del desembarque en la hoja.</p>
-            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
+            <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Segre%20%C2%B7%20TX%20Riberes%20de%20l'Alt%20Segre%20del%20Riu%20Carol%20a%20Martinet">avísanos de cualquier cambio →</a></p>
           </section>
           
           
@@ -147,6 +151,8 @@
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-kayak-alt-segre" target="_blank" rel="noopener">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · recorrido</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/rio-segre" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/52dab838e4b083961d4633c8" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1PIR_Rx_21akGwz422gXfAKpn0GnMjUE" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
+          
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>, <a href="/fuentes/#eaux-vives">Eaux-Vives.org</a>, <a href="/fuentes/#riverapp">RiverApp</a> <small>(Datos propios, sin API pública: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Topo:</b> <a href="/fuentes/#topos-dirk">Topos Dirk©</a>, de Dirk Höwing.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> Packrafting.cat (Google Fotos), salvo que se indique otra cosa.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -157,7 +163,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet","start":[42.397526,1.898818],"end":null,"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":null,"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm","imageAlt":"Segre · TX Riberes de l'Alt Segre del Riu Carol a Martinet","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-kayak-alt-segre","draft":true,"blogState":"draft","river":"Segre","section":"TX Riberes de l'Alt Segre del Riu Carol a Martinet","title":"Segre · TX Riberes de l'Alt Segre del Riu Carol a Martinet","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/","km":null,"split":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet","start":[42.397526,1.898818],"end":null,"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":null,"links":null,"image":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w1600-h1600-no-gm","imageFull":"https://lh3.googleusercontent.com/pw/AP1GczMxw8kj-sddsYn8oA4YcJezl-69ijC6M1gigMITRRjlizP2GVnDO3XVP0UlYJXMyowIq1SWFj5Ufqb9CmQbCz1ppxS7g_dZ9hUhpE8Par1OCEBp02lBBY1UUYDolzCcduITzjLYjOUffbPI99G6U4Su_g=w2400-h2400-no-gm","imageAlt":"Segre · TX Riberes de l'Alt Segre del Riu Carol a Martinet","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-kayak-alt-segre","draft":true,"blogState":"draft","river":"Segre","section":"TX Riberes de l'Alt Segre del Riu Carol a Martinet","title":"Segre · TX Riberes de l'Alt Segre del Riu Carol a Martinet","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/","km":null,"split":null,"points":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -168,9 +174,13 @@
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
         <a href="/material/">Material</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/colaboradores/">Colaboradores</a>
+        <a href="/libros/">Libros</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
-        <a href="https://go.packrafting.cat/app" target="_blank" rel="noopener">App de rutas</a>
+        <a href="/app-antigua/">App antigua (AppSheet)</a>
+        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -184,7 +194,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=17"></script>
+  <script type="module" src="/js/tramo.js?v=19"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

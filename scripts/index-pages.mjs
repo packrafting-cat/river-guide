@@ -374,6 +374,130 @@ function materialPage(data, t, site) {
   ` + t.foot;
 }
 
+// Enlaces fijos de la asociación (64 · WhatsApp, 65 · app antigua, 63 · calendario del blog).
+export const WHATSAPP = `https://wa.me/34679525437?text=${encodeURIComponent('Hola, quiero unirme a la comunidad de WhatsApp de Packrafting.cat')}`;
+const APPSHEET = 'https://www.appsheet.com/start/b62ea1fd-40ce-4af6-9dfe-9ca7d7a1498a?platform=desktop';
+const CAL_BLOG = 'https://blog.packrafting.cat/calendario-packraft-y-kayak-2027';
+const CAL_ADD = 'https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com';
+const waBox = (txt = 'Quedadas, salidas, pedidos conjuntos, avisos de eventos y dudas: la comunidad de Packrafting.cat está en WhatsApp.') =>
+  `<aside class="wa-box"><p><b>💬 Comunidad de WhatsApp</b><br>${esc(txt)}</p><a class="btn wa-btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Quiero unirme</a></aside>`;
+const heroX = (h1, lead, extra = '') => `<section class="hero-guide hero-index"><div class="wrap"><p class="eyebrow">The River Guide by Packrafting.cat</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
+
+/** /eventos/ (63): calendario de eventos de packraft y kayak (pestaña «Eventos», importada de la hoja del calendario). */
+function eventsPage(list, t, site) {
+  const cn = (() => { try { return new Intl.DisplayNames(['es'], { type: 'region' }); } catch { return null; } })();
+  const country = (c) => (c && cn ? cn.of(c) || c : c || '');
+  const flag = (c) => (/^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((x) => 0x1f1a5 + x.charCodeAt(0))) : '');
+  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return { y, m, d: dd }; };
+  const range = (e) => { const a = d(e.start), b = d(e.end); return a.m === b.m ? (a.d === b.d ? `${a.d} ${MONTHS[a.m - 1]}` : `${a.d}–${b.d} ${MONTHS[a.m - 1]}`) : `${a.d} ${MONTHS[a.m - 1].slice(0, 3)}. – ${b.d} ${MONTHS[b.m - 1].slice(0, 3)}.`; };
+  const st = (e) => (/confirm/i.test(e.status || '') ? ['ok', 'Confirmado'] : /estim|orientat|aprox/i.test(e.status || '') ? ['est', 'Fecha estimada'] : ['ann', 'Por confirmar']);
+  const months = new Map();
+  for (const e of list) { const k = e.start.slice(0, 7); if (!months.has(k)) months.set(k, []); months.get(k).push(e); }
+  const countries = [...new Set(list.map((e) => e.country).filter(Boolean))].sort((a, b) => country(a).localeCompare(country(b), 'es'));
+  const row = (e) => { const [cls, lab] = st(e); return `<li class="ev" data-c="${esc(e.country || '')}" data-f="${e.featured ? 1 : 0}" data-s="${cls}" data-end="${esc(e.end)}">
+      <span class="ev-date">${range(e)}</span>
+      <span class="ev-main"><span>${e.featured ? '⭐ ' : ''}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.name)}</b> ↗</a>` : `<b>${esc(e.name)}</b>`}</span><small>${[e.country && `${flag(e.country)} ${esc(country(e.country))}`, e.org && esc(e.org)].filter(Boolean).join(' · ')}</small></span>
+      <span class="ev-st ev-${cls}">${lab}</span></li>`; };
+  return meta(t.head, {
+    title: 'Eventos de packraft y kayak · The River Guide by Packrafting.cat',
+    desc: `Calendario de ${list.length} eventos de packraft y kayak: encuentros, festivales, cursos y expediciones en España y en el mundo.`,
+    url: `${site}/eventos/`,
+  }) + heroX('Eventos', `Encuentros, festivales, cursos y expediciones de packraft y kayak: ${list.length} eventos, con su fecha y su estado.`,
+    `<div class="cta"><a class="btn primary big" href="${CAL_ADD}" target="_blank" rel="noopener">📅 Añadir a mi calendario</a><a class="btn big ghost" href="${CAL_BLOG}" target="_blank" rel="noopener">📖 Calendario en el blog</a></div>`) + `
+  <main class="wrap idx" id="eventos">
+    <form class="mat-bar mat-form" data-ev-form>
+      <label>País <select name="c"><option value="">Todos</option>${countries.map((c) => `<option value="${esc(c)}">${flag(c)} ${esc(country(c))}</option>`).join('')}</select></label>
+      <label><input type="checkbox" name="f"> Solo destacados</label>
+      <label><input type="checkbox" name="ok"> Solo confirmados</label>
+      <label><input type="checkbox" name="past"> Mostrar los ya pasados</label>
+    </form>
+    ${[...months].map(([k, l]) => { const [y, m] = k.split('-').map(Number); return `<section class="sect ev-month" data-month="${k}"><h2>${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} ${y} <small>${l.length}</small></h2><ul class="ev-list">${l.map(row).join('')}</ul></section>`; }).join('')}
+    <p class="muted">Fechas orientativas en los eventos «por confirmar» o «estimados»: comprueba siempre la web del organizador. ¿Falta un evento? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · evento')}">Escríbenos</a>.</p>
+    ${waBox('Avisamos de los eventos y organizamos el viaje juntos en la comunidad de WhatsApp de Packrafting.cat.')}
+  </main>
+  <script>
+    (() => { const f = document.querySelector('[data-ev-form]'); const today = new Date().toISOString().slice(0, 10);
+      const run = () => { const v = Object.fromEntries(new FormData(f));
+        document.querySelectorAll('.ev').forEach((e) => { e.hidden = (v.c && e.dataset.c !== v.c) || (v.f && e.dataset.f !== '1') || (v.ok && e.dataset.s !== 'ok') || (!v.past && e.dataset.end < today); });
+        document.querySelectorAll('.ev-month').forEach((m) => { m.hidden = ![...m.querySelectorAll('.ev')].some((e) => !e.hidden); }); };
+      f.addEventListener('input', run); run(); })();
+  </script>
+  ` + t.foot;
+}
+
+/** /colaboradores/ (69): empresas, marcas y proyectos amigos (pestaña «Colaboradores»). */
+function colabsPage(list, t, site) {
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const card = (c) => {
+    const icon = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(c.web))}&sz=64` : '');
+    return `<article class="src-card col-card${c.featured ? ' col-top' : ''}" id="${esc(c.id)}">
+      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
+      ${c.description ? `<p>${esc(c.description)}</p>` : ''}
+      ${c.together ? `<p class="muted">🤝 ${esc(c.together)}</p>` : ''}
+      <p class="src-chips">${[c.type && `<span class="src-chip">${esc(c.type)}</span>`, c.zone && `<span class="src-chip">📍 ${esc(c.zone)}</span>`].filter(Boolean).join('')}</p>
+      <p class="src-foot"><span>${c.instagram ? `<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}</span>${c.web ? `<a href="${esc(c.web)}" target="_blank" rel="noopener">${esc(host(c.web))} ↗</a>` : ''}</p>
+    </article>`;
+  };
+  const top = list.filter((c) => c.featured), rest = list.filter((c) => !c.featured);
+  return meta(t.head, {
+    title: 'Colaboradores · The River Guide by Packrafting.cat',
+    desc: 'Empresas, marcas, escuelas y proyectos que colaboran con la Asociación Packrafting.cat y The River Guide.',
+    url: `${site}/colaboradores/`,
+  }) + heroX('Colaboradores', 'Las empresas, marcas, escuelas y proyectos que nos ayudan a hacer posible The River Guide y las actividades de la Asociación Packrafting.cat. Gracias.') + `
+  <main class="wrap idx">
+    ${top.length ? `<section class="sect"><h2>Destacados</h2><div class="src-grid">${top.map(card).join('')}</div></section>` : ''}
+    ${rest.length ? `<section class="sect"><h2>También colaboran</h2><div class="src-grid">${rest.map(card).join('')}</div></section>` : ''}
+    <p class="muted">¿Quieres colaborar con Packrafting.cat? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('Colaborar con Packrafting.cat')}">Escríbenos</a> o <a href="https://www.packrafting.cat/hazte-socio/" target="_blank" rel="noopener">hazte socio</a>.</p>
+    ${waBox()}
+  </main>
+  ` + t.foot;
+}
+
+/** /libros/ (33): bibliografía con los tramos donde se cita cada libro (pestaña «Libros»). */
+function booksPage(list, t, site) {
+  const total = list.reduce((a, b) => a + b.tramos.length, 0);
+  return meta(t.head, {
+    title: 'Libros y bibliografía · The River Guide by Packrafting.cat',
+    desc: `Guías y libros de ríos que usamos en The River Guide, con los ${total} tramos donde se citan.`,
+    url: `${site}/libros/`,
+  }) + heroX('Libros y bibliografía', 'Las guías en papel que usamos para preparar los descensos y en qué tramos de la guía aparece cada una.') + `
+  <main class="wrap idx">
+    ${list.map((b) => `<section class="sect book" id="${esc(b.id)}">
+      <div class="book-head">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="book-cover book-ph">📚</span>'}
+        <div><h2>${esc(b.title)}</h2>
+          <p class="muted">${[b.author, b.publisher, b.year, b.lang, b.isbn && `ISBN ${b.isbn}`].filter(Boolean).map(esc).join(' · ')}</p>
+          ${b.description ? `<p>${esc(b.description)}</p>` : ''}
+          <p class="src-chips">${[b.zone && `<span class="src-chip">📍 ${esc(b.zone)}</span>`, b.ours && '<span class="src-chip flow">📗 Lo tenemos</span>', `<span class="src-chip">${b.tramos.length} ${b.tramos.length === 1 ? 'tramo' : 'tramos'}</span>`].filter(Boolean).join('')}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">Más información ↗</a>` : ''}</p>
+        </div></div>
+      ${b.tramos.length ? `<details${b.tramos.length <= 12 ? ' open' : ''}><summary>Tramos de la guía que aparecen en el libro</summary><ul class="book-list">${b.tramos.map((x) => `<li>${x.page ? `<a href="${esc(x.page)}">${esc(x.r)} · ${esc(x.s)}</a>` : `${esc(x.r)} · ${esc(x.s)}`}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
+    </section>`).join('')}
+    <p class="muted">¿Conoces otra guía o libro de ríos? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · libro')}">Recomiéndanoslo</a>.</p>
+  </main>
+  ` + t.foot;
+}
+
+/** /app-antigua/ (65): explicación de la primera app de rutas (AppSheet) antes de enlazarla. */
+function oldAppPage(t, site) {
+  return meta(t.head, {
+    title: 'La app antigua de rutas · The River Guide by Packrafting.cat',
+    desc: 'La primera app de rutas de Packrafting.cat, hecha con AppSheet: qué es, en qué se diferencia de The River Guide y cómo abrirla.',
+    url: `${site}/app-antigua/`,
+  }) + heroX('La app antigua de rutas', 'Antes de The River Guide, las rutas de Packrafting.cat se consultaban en una app hecha con AppSheet. Sigue disponible.') + `
+  <main class="wrap idx narrow">
+    <section class="sect">
+      <h2>Qué es</h2>
+      <p>Es la primera app de rutas de la Asociación Packrafting.cat, construida con AppSheet (Google) sobre la misma hoja de cálculo de rutas que usa hoy The River Guide.</p>
+      <h2>¿Cuál uso?</h2>
+      <p><b>The River Guide</b> (esta web) es la versión nueva: no hay que instalar nada, funciona en el móvil y en el ordenador, y añade mapa con trazados, fichas completas, caudal en tiempo real, meteo, calendario, expediciones y avisos. La app antigua se mantiene para quien ya la usaba.</p>
+      <p>AppSheet puede pedirte iniciar sesión con una cuenta de Google para abrirla.</p>
+      <p class="cta"><a class="btn primary big" href="/">Ir a The River Guide</a> <a class="btn big" href="${esc(APPSHEET)}" target="_blank" rel="noopener">Abrir la app antigua (AppSheet) ↗</a></p>
+    </section>
+    ${waBox()}
+  </main>
+  ` + t.foot;
+}
+
 function sourcesPage(list, t, site) {
   const groupOf = (x) => (SOURCE_GROUPS.find(([, , re]) => re.test(x.type)) || SOURCE_GROUPS[0])[0];
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -497,6 +621,13 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);
+  const evData = await readFile(path.join(publicDir, 'data', 'eventos.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (evData?.length && await writeIfChanged(path.join(publicDir, 'eventos', 'index.html'), withPic(eventsPage(evData, await template(publicDir, 'eventos'), site), pic(10)))) n++;
+  const colData = await readFile(path.join(publicDir, 'data', 'colaboradores.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (colData?.length && await writeIfChanged(path.join(publicDir, 'colaboradores', 'index.html'), withPic(colabsPage(colData, await template(publicDir, 'colaboradores'), site), pic(11)))) n++;
+  const bookData = await readFile(path.join(publicDir, 'data', 'libros.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (bookData?.length && await writeIfChanged(path.join(publicDir, 'libros', 'index.html'), withPic(booksPage(bookData, await template(publicDir, 'libros'), site), pic(12)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'app-antigua', 'index.html'), oldAppPage(await template(publicDir, 'app-antigua'), site))) n++;
   if (matData && await writeIfChanged(path.join(publicDir, 'material', 'index.html'), withPic(materialPage(matData, await template(publicDir, 'material'), site), pic(9)))) n++;
   if (srcList?.length && await writeIfChanged(path.join(publicDir, 'fuentes', 'index.html'), withPic(sourcesPage(srcList, await template(publicDir, 'fuentes'), site), pic(8)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'borradores', 'index.html'), withPic(draftsPage(list.filter((s) => s.blogState !== 'published'), await template(publicDir, 'borradores'), site), pic(7)))) n++;

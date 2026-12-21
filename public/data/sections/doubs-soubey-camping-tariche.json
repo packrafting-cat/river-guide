@@ -25,6 +25,21 @@
       "name": "Canoe Kayak Goumoise"
     }
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2YlZnw2ikdb837oKMKjBkW",
+    "title": "Megan Trainor - like I'm gona lose you"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

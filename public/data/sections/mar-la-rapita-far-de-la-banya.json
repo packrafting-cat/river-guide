@@ -26,6 +26,15 @@
       "url": "mailto:info@packrafting.cat"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1Q1b8eVkUPGlpSArl8JAVw",
+    "title": "Neil Young - Heart of Gold"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,

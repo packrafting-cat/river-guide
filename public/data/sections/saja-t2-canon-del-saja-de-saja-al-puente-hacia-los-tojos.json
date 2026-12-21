@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 64, p. 153"
+    }
+  ],
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

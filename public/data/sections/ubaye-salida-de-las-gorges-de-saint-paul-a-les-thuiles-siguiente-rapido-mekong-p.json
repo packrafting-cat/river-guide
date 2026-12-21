@@ -21,6 +21,12 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -114,6 +120,298 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente D902",
+      "grade": null,
+      "lat": 44.50926,
+      "lon": 6.7465,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.50907,
+      "lon": 6.746,
+      "pk": 0.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.50792,
+      "lon": 6.74539,
+      "pk": 0.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.50707,
+      "lon": 6.74531,
+      "pk": 0.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.50555,
+      "lon": 6.74516,
+      "pk": 0.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.50432,
+      "lon": 6.74403,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.50268,
+      "lon": 6.74179,
+      "pk": 1.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.50254,
+      "lon": 6.74133,
+      "pk": 1.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.49987,
+      "lon": 6.73999,
+      "pk": 1.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 44.4984,
+      "lon": 6.74029,
+      "pk": 1.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente riu Sec",
+      "grade": null,
+      "lat": 44.4949,
+      "lon": 6.7415,
+      "pk": 1.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 44.49328,
+      "lon": 6.74256,
+      "pk": 2.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ubayette",
+      "grade": null,
+      "lat": 44.47087,
+      "lon": 6.76052,
+      "pk": 5.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase III",
+      "grade": "III",
+      "lat": 44.44397,
+      "lon": 6.74287,
+      "pk": 8.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.42475,
+      "lon": 6.73878,
+      "pk": 11.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.42013,
+      "lon": 6.73847,
+      "pk": 12.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.41785,
+      "lon": 6.73688,
+      "pk": 12.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.41328,
+      "lon": 6.72969,
+      "pk": 13.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.40467,
+      "lon": 6.72022,
+      "pk": 14.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.39139,
+      "lon": 6.6882,
+      "pk": 18.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrent de Burianne",
+      "grade": null,
+      "lat": 44.39049,
+      "lon": 6.67236,
+      "pk": 19.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.38919,
+      "lon": 6.66834,
+      "pk": 19.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.38387,
+      "lon": 6.65803,
+      "pk": 20.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.38426,
+      "lon": 6.65144,
+      "pk": 21.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.3848,
+      "lon": 6.64857,
+      "pk": 21.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Desnivel",
+      "grade": null,
+      "lat": 44.38587,
+      "lon": 6.62497,
+      "pk": 23.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente le Bachelard",
+      "grade": null,
+      "lat": 44.38457,
+      "lon": 6.61905,
+      "pk": 23.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrent de la Berarde",
+      "grade": null,
+      "lat": 44.38899,
+      "lon": 6.58462,
+      "pk": 27.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.39176,
+      "lon": 6.57118,
+      "pk": 28.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.36,

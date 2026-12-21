@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -200,6 +215,158 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente del tren rojo",
+      "grade": null,
+      "lat": 42.7982,
+      "lon": 2.22754,
+      "pk": 0.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal",
+      "grade": null,
+      "lat": 42.80397,
+      "lon": 2.23177,
+      "pk": 1.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Neuf Auxat",
+      "grade": null,
+      "lat": 42.80454,
+      "lon": 2.23468,
+      "pk": 1.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Viejo Auxat",
+      "grade": null,
+      "lat": 42.80483,
+      "lon": 2.23528,
+      "pk": 1.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Tren rojo",
+      "grade": null,
+      "lat": 42.80735,
+      "lon": 2.23688,
+      "pk": 1.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente tren rojo",
+      "grade": null,
+      "lat": 42.80991,
+      "lon": 2.23612,
+      "pk": 2.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont d'Alies",
+      "grade": null,
+      "lat": 42.81184,
+      "lon": 2.23909,
+      "pk": 2.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Alies",
+      "grade": null,
+      "lat": 42.81231,
+      "lon": 2.23953,
+      "pk": 2.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Guingueta Alies",
+      "grade": null,
+      "lat": 42.81254,
+      "lon": 2.23988,
+      "pk": 2.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente tren rojo",
+      "grade": null,
+      "lat": 42.81459,
+      "lon": 2.23169,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente estación ferrocarril",
+      "grade": null,
+      "lat": 42.81708,
+      "lon": 2.22932,
+      "pk": 3.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Isla",
+      "grade": null,
+      "lat": 42.82269,
+      "lon": 2.22615,
+      "pk": 4.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.82229,
+      "lon": 2.22785,
+      "pk": 4.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente St Martin de Lys",
+      "grade": null,
+      "lat": 42.82732,
+      "lon": 2.22603,
+      "pk": 5.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente ferrocarril rojo",
+      "grade": null,
+      "lat": 42.83161,
+      "lon": 2.21022,
+      "pk": 7.22,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.23,

@@ -27,6 +27,15 @@
     "stay": "Albergue de Xagoaza",
     "eat": "A de Rafael (Casa Lodeiro) - Cociña tradicional"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0mjAU3yKR1QnXnHtjGJqTM",
+    "title": "OneRepublic - Rescue me"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

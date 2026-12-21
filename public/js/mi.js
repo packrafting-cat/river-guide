@@ -1,5 +1,5 @@
 // /mi/: favoritos, tramos seguidos y aportaciones de este navegador a la comunidad.
-import { cid, favorites, toggleFav } from './comunidad.js?v=4';
+import { cid, favorites, toggleFav } from './comunidad.js?v=5';
 import { pushState, setFollow } from './push.js?v=3';
 
 const $ = (s) => document.querySelector(s);

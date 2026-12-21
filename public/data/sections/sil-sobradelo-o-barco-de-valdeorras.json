@@ -28,6 +28,15 @@
     "eat": "Guigurri",
     "do": "Cañon del río Dil"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "22skzmqfdWrjJylampe0kt",
+    "title": "The Heist - Can't Hold Us"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -119,6 +128,28 @@
   },
   "companions": [],
   "companionsOthers": 4,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Surtidor agua central hidroelectrica",
+      "grade": null,
+      "lat": 42.41401,
+      "lon": -6.91902,
+      "pk": 0.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.41428,
+      "lon": -6.98676,
+      "pk": 7.87,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.21,

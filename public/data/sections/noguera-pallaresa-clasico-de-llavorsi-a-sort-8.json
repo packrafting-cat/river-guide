@@ -28,6 +28,19 @@
     "eat": "La pizzeria del riuet",
     "park": "Camping Llavorsí"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3LpnzPxkMI6XS4JCbhNeek",
+    "title": "Live - I alone"
+  },
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -160,6 +173,7 @@
     "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
   },
   "companions": [],
+  "companionsOthers": 20,
   "countries": [
     "España",
     "Catalunya"

@@ -21,6 +21,16 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "spotify": {
+    "id": "5zzF36KuTsYNN3XiTyAUu2",
+    "title": "Stone Temple Pilots - meatplow"
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,

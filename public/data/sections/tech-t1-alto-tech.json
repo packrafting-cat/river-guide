@@ -176,6 +176,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024",
     "trailCode": "https://thetrailcode.com/rios/tech/le-tech-al-puente-de-la-d3-hacia-saint-laurent-de-cerdans"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.42021,
+      "lon": 2.57574,
+      "pk": 2.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont du Loup",
+      "grade": null,
+      "lat": 42.43473,
+      "lon": 2.59584,
+      "pk": 6.25,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.7,

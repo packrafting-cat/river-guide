@@ -29,6 +29,15 @@
     "park": "Parking en la salida",
     "do": "Pasarelas camino natural de Montfalco"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5lWRaa0fBxDE5yU91npPq7",
+    "title": "No doubt - I'm just a Girl"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -113,6 +122,178 @@
     "trailCode": "https://thetrailcode.com/rios/noguera-ribagorzana/del-retorno-de-montanana-al-puente-del-seguer"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Entrada al Congost de Montrebei",
+      "grade": null,
+      "lat": 42.08071,
+      "lon": 0.6823,
+      "pk": 5.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Església de la Pertusa",
+      "grade": null,
+      "lat": 42.0442,
+      "lon": 0.67258,
+      "pk": 9.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via Ferrata Olmo Soler",
+      "grade": null,
+      "lat": 42.04422,
+      "lon": 0.67101,
+      "pk": 9.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embarcador de Montfalcó",
+      "grade": null,
+      "lat": 42.04255,
+      "lon": 0.65787,
+      "pk": 11.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ermita de Santa Quiteria",
+      "grade": null,
+      "lat": 42.0502,
+      "lon": 0.65959,
+      "pk": 12.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Albergue de Montfalcó",
+      "grade": null,
+      "lat": 42.05216,
+      "lon": 0.65536,
+      "pk": 13.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.05387,
+      "lon": 0.65368,
+      "pk": 13.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente de Montfalcó",
+      "grade": null,
+      "lat": 42.05536,
+      "lon": 0.65629,
+      "pk": 14.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarelas de Montfalcó",
+      "grade": null,
+      "lat": 42.06631,
+      "lon": 0.67083,
+      "pk": 16.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont del Seguer",
+      "grade": null,
+      "lat": 42.06824,
+      "lon": 0.67377,
+      "pk": 16.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador",
+      "grade": null,
+      "lat": 42.0757,
+      "lon": 0.68056,
+      "pk": 17.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont penjat de Mont rebei",
+      "grade": null,
+      "lat": 42.08895,
+      "lon": 0.68568,
+      "pk": 19.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "La Masieta",
+      "grade": null,
+      "lat": 42.09649,
+      "lon": 0.69684,
+      "pk": 21.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking La Masieta",
+      "grade": null,
+      "lat": 42.09741,
+      "lon": 0.69752,
+      "pk": 21.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking de la Masieta. Pagament",
+      "grade": null,
+      "lat": 42.09733,
+      "lon": 0.69823,
+      "pk": 21.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mirador de les Llúdrigues",
+      "grade": null,
+      "lat": 42.09983,
+      "lon": 0.69703,
+      "pk": 21.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Central hidroeléctrica",
+      "grade": null,
+      "lat": 42.12232,
+      "lon": 0.70468,
+      "pk": 25.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

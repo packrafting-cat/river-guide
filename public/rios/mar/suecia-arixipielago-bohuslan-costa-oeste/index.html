@@ -27,8 +27,13 @@
   <meta name="twitter:title" content="Mar · Suecia Arixipielago Bohuslan costa oeste · The River Guide">
   <meta name="twitter:description" content="Aguas tranquilas · 28 km · Kosterhavet NAtional Park, Suecia">
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
-  <link rel="stylesheet" href="/css/app.css?v=19">
+  <link rel="stylesheet" href="/css/app.css?v=21">
   <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=13">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <meta name="robots" content="noindex">
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
@@ -75,25 +80,25 @@
       </header>
       <div id="cm-bar-slot"></div>
       <p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#musica">🎵 Música</a><a href="#creditos">Créditos</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd><span data-km="28">28 km</span></dd></div><div><dt>Total</dt><dd><span title="Distancia total del GPX: el río más la aproximación o la vuelta."><span data-km="28.98">29 km</span></span></dd></div><div><dt>Duración</dt><dd>≈ 7–9,5 h (varias jornadas) <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de aguas sin corriente. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Descenso de varios días con el material a bordo."><span aria-hidden="true">⛺</span> Travesía de varios días</span></dd></div><div><dt>Track</dt><dd><span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span></dd></div><div><dt>Tipo</dt><dd>Mar</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/mar/" title="Todos los tramos de la cuenca">Mar</a></dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>7 de julio de 2023</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#4fb3d9">AT · aguas tranquilas</span></dd></div><div><dt>Distancia</dt><dd><span data-km="28">28 km</span></dd></div><div><dt>Total</dt><dd><span title="Distancia total del GPX: el río más la aproximación o la vuelta."><span data-km="28.98">29 km</span></span></dd></div><div><dt>Duración</dt><dd>≈ 7–9,5 h (varias jornadas) <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de aguas sin corriente. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Descenso de varios días con el material a bordo."><span aria-hidden="true">⛺</span> Travesía de varios días</span></dd></div><div><dt>Ruta aportada por</dt><dd>Sergi Tur <small>· Packrafting.cat</small></dd></div><div><dt>Track</dt><dd><span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span></dd></div><div><dt>Tipo</dt><dd>Mar</dd></div><div><dt>Valoración</dt><dd><span class="stars">★★★★☆</span></dd></div><div><dt>Aguas bravas</dt><dd><span class="stars">★☆☆☆☆</span></dd></div><div><dt>Paisaje</dt><dd><span class="stars">★★★★★</span></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/mar/" title="Todos los tramos de la cuenca">Mar</a></dd></div><div><dt>Descensos</dt><dd>1</dd></div><div><dt>Último descenso</dt><dd>7 de julio de 2023</dd></div></dl>
             <details class="tr-extra" open>
     <summary>📍 Información práctica <small>🤝</small></summary>
     <dl><div><dt><span aria-hidden="true">🤝</span> Club, guías o contacto local</dt><dd><a href="https://tjornkajak.se/" target="_blank" rel="noopener">Tjörns Kayak Club ↗</a></dd></div></dl>
     <p class="note">Recomendaciones de Packrafting.cat.</p>
   </details>
           </section>
-          <section id="puntos" class="tr-block"><h2>Waypoints del río</h2>
+          <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints <small>6</small></h2>
             <div class="tr-table-wrap"><table class="tr-wps">
-              <thead><tr><th>PK</th><th>Tipo</th><th>Punto</th><th>Coordenadas</th><th>Ir</th></tr></thead>
-              <tbody><tr><td>0 km</td><td><span class="wp-type wp-in">Embarque</span></td><td>Parking de Salida</td><td class="mono">58.92305, 11.19788</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=58.923047,11.197878" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=58.923047,11.197878" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=58.923047,11.197878&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr><tr><td>29 km</td><td><span class="wp-type wp-out">Desembarque</span></td><td>Wild camping with fire in remote Island</td><td class="mono">58.92539, 11.19775</td><td class="wp-go"><a href="https://www.google.com/maps/search/?api=1&query=58.925394,11.197752" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=58.925394,11.197752" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=58.925394,11.197752&navigate=yes" target="_blank" rel="noopener">Waze</a></td></tr></tbody>
+              <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
+              <tbody><tr class="pt-row wp-start" data-ll="58.923047,11.197878" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b><small class="pt-desc">Parking de Salida</small></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.923047,11.197878" target="_blank" rel="noopener" title="Abrir en Google Maps">58.92305, 11.19788</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=58.923047,11.197878" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=58.923047,11.197878&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr><tr class="pt-row pt-info" data-ll="58.9136,11.20185" tabindex="0" title="Ver en el mapa"><td class="wp-pk">1,67</td><td class="wp-name"><b>Beach</b> <small class="pt-src" title="Waypoint del track GPS">GPX</small></td><td class="wp-ico"><span class="wp-ic pt-info" title="Interés" aria-label="Interés">📍</span><small>Interés</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.9136,11.20185" target="_blank" rel="noopener" title="Abrir en Google Maps">58.91360, 11.20185</a></td></tr><tr class="pt-row pt-camp" data-ll="58.91311,11.20144" tabindex="0" title="Ver en el mapa"><td class="wp-pk">1,68</td><td class="wp-name"><b>Camping resort</b> <small class="pt-src" title="Waypoint del track GPS">GPX</small></td><td class="wp-ico"><span class="wp-ic pt-camp" title="Acampada" aria-label="Acampada">⛺</span><small>Acampada</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.91311,11.20144" target="_blank" rel="noopener" title="Abrir en Google Maps">58.91311, 11.20144</a></td></tr><tr class="pt-row pt-camp" data-ll="58.86311,11.07328" tabindex="0" title="Ver en el mapa"><td class="wp-pk">14,43</td><td class="wp-name"><b>Bivouac 1 ocupado</b> <small class="pt-src" title="Waypoint del track GPS">GPX</small></td><td class="wp-ico"><span class="wp-ic pt-camp" title="Acampada" aria-label="Acampada">⛺</span><small>Acampada</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.86311,11.07328" target="_blank" rel="noopener" title="Abrir en Google Maps">58.86311, 11.07328</a></td></tr><tr class="pt-row pt-camp" data-ll="58.86214,11.07486" tabindex="0" title="Ver en el mapa"><td class="wp-pk">14,57</td><td class="wp-name"><b>Bivouac and campfire</b> <small class="pt-src" title="Waypoint del track GPS">GPX</small></td><td class="wp-ico"><span class="wp-ic pt-camp" title="Acampada" aria-label="Acampada">⛺</span><small>Acampada</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.86214,11.07486" target="_blank" rel="noopener" title="Abrir en Google Maps">58.86214, 11.07486</a></td></tr><tr class="pt-row wp-end" data-ll="58.925394,11.197752" tabindex="0" title="Ver en el mapa"><td class="wp-pk">28,98</td><td class="wp-name"><b>Fin</b><small class="pt-desc">Wild camping with fire in remote Island</small></td><td class="wp-ico"><span class="wp-ic wp-out" title="Desembarque" aria-label="Desembarque">🏁</span><small>Desembarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=58.925394,11.197752" target="_blank" rel="noopener" title="Abrir en Google Maps">58.92539, 11.19775</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=58.925394,11.197752" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=58.925394,11.197752&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
             </table></div>
             
-            <p class="note">Pronto: rápidos, peligros y otros puntos de interés con su punto kilométrico.</p>
+            <p class="note">PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Mar%20%C2%B7%20Suecia%20Arixipielago%20Bohuslan%20costa%20oeste">avísanos de cualquier cambio →</a></p>
           </section>
           
           
@@ -151,6 +156,8 @@
           </section>
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn " href="https://www.wikiloc.com/kayaking-canoeing-trails/advanced-elements-kayak-roseberg-costa-oeste-suecia-arxipielago-bhusland-179346473" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/wikiloc.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Track en Wikiloc</a></div></section>
+          <section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2><div class="tr-spotify"><iframe title="Canción del tramo: J.J. Cale - I&#39;m a Gipsy man" src="https://open.spotify.com/embed/track/3ZNh83m2dpg14glKuAVLue?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><p class="note">La canción que elegimos para este descenso: <b>J.J. Cale - I&#39;m a Gipsy man</b>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur <small>· Packrafting.cat</small>.</li><li><b>Trazado:</b> track GPS grabado en el descenso (publicado en <a href="/fuentes/#wikiloc">Wikiloc</a>).</li><li><b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Música:</b> reproductor de Spotify.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -161,7 +168,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"mar-suecia-arixipielago-bohuslan-costa-oeste","start":[58.923047,11.197878],"end":[58.925394,11.197752],"track":true,"loop":true,"kind":"sea","flatwater":true,"gmin":1,"gmax":1,"grade":"AT","profileRef":null,"color":"#4fb3d9","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Mar · Suecia Arixipielago Bohuslan costa oeste","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Mar","section":"Suecia Arixipielago Bohuslan costa oeste","title":"Mar · Suecia Arixipielago Bohuslan costa oeste","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/suecia-arixipielago-bohuslan-costa-oeste/","km":28.98,"split":null}</script>
+  <script type="application/json" id="tramo-data">{"id":"mar-suecia-arixipielago-bohuslan-costa-oeste","start":[58.923047,11.197878],"end":[58.925394,11.197752],"track":true,"loop":true,"kind":"sea","flatwater":true,"gmin":1,"gmax":1,"grade":"AT","profileRef":null,"color":"#4fb3d9","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Mar · Suecia Arixipielago Bohuslan costa oeste","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Mar","section":"Suecia Arixipielago Bohuslan costa oeste","title":"Mar · Suecia Arixipielago Bohuslan costa oeste","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/mar/suecia-arixipielago-bohuslan-costa-oeste/","km":28.98,"split":null,"points":[{"t":"info","n":"Beach","g":null,"pk":1.67,"la":58.9136,"lo":11.20185},{"t":"camp","n":"Camping resort","g":null,"pk":1.68,"la":58.91311,"lo":11.20144},{"t":"camp","n":"Bivouac 1 ocupado","g":null,"pk":14.43,"la":58.86311,"lo":11.07328},{"t":"camp","n":"Bivouac and campfire","g":null,"pk":14.57,"la":58.86214,"lo":11.07486}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -172,9 +179,13 @@
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
         <a href="/material/">Material</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/colaboradores/">Colaboradores</a>
+        <a href="/libros/">Libros</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
-        <a href="https://go.packrafting.cat/app" target="_blank" rel="noopener">App de rutas</a>
+        <a href="/app-antigua/">App antigua (AppSheet)</a>
+        <a href="https://wa.me/34679525437?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20Packrafting.cat" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
         <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
       </nav>
       <nav aria-label="Redes sociales" class="social">
@@ -188,7 +199,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=17"></script>
+  <script type="module" src="/js/tramo.js?v=19"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Raft+Bike",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1zB4vmk8tFRmM9UULNzbLB",
+    "title": "Thunder - Imagine Dragons"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -173,6 +182,18 @@
     "riverApp": "https://www.riverapp.net/en/river/59e4cda55782af5bfb6eaf06"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "putin",
+      "name": "Desembarque alternativo",
+      "grade": null,
+      "lat": 43.44002,
+      "lon": 16.74975,
+      "pk": 12.97,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.42,

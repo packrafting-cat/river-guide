@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -155,6 +166,88 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Rochas",
+      "grade": null,
+      "lat": 44.77793,
+      "lon": 6.85982,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.77166,
+      "lon": 6.84166,
+      "pk": 2.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrente",
+      "grade": null,
+      "lat": 44.77023,
+      "lon": 6.83839,
+      "pk": 2.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Torrent du Villar",
+      "grade": null,
+      "lat": 44.76579,
+      "lon": 6.82946,
+      "pk": 3.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Ville Viele",
+      "grade": null,
+      "lat": 44.76214,
+      "lon": 6.821,
+      "pk": 4.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "L'Aigue Agnelle",
+      "grade": null,
+      "lat": 44.76159,
+      "lon": 6.81762,
+      "pk": 4.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Desnivel",
+      "grade": null,
+      "lat": 44.75632,
+      "lon": 6.79619,
+      "pk": 6.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Fort Queyras",
+      "grade": null,
+      "lat": 44.75594,
+      "lon": 6.79228,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.47,

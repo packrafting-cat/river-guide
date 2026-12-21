@@ -25,6 +25,15 @@
       "name": "Rafting Esera. Fredy"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6BS4GvW3CLW7DFaMklIUbN",
+    "title": "Bob Marley - Don't rock my boat"
+  },
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
@@ -88,6 +97,38 @@
     "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "inicio rápido infranqueable solo expertos. Clase V, V+",
+      "grade": "V",
+      "lat": 44.82226,
+      "lon": 6.5364,
+      "pk": 0.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Fin del rápido infranqueable",
+      "grade": null,
+      "lat": 44.82125,
+      "lon": 6.54218,
+      "pk": 0.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio zona aguas mas tranquilas",
+      "grade": null,
+      "lat": 44.82081,
+      "lon": 6.5453,
+      "pk": 0.92,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 1.17,

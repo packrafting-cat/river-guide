@@ -21,6 +21,11 @@
   "duration": "8h",
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -88,7 +93,109 @@
     "kml": "https://drive.google.com/uc?export=download&id=1FRR55x2GuimUGfQyotcV29s0V_iwkc4V"
   },
   "companions": [],
-  "companionsOthers": 13,
+  "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido del Pillow",
+      "grade": null,
+      "lat": 30.22042,
+      "lon": 78.68229,
+      "pk": 0.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.21306,
+      "lon": 78.67986,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.19331,
+      "lon": 78.64308,
+      "pk": 7.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14459,
+      "lon": 78.60132,
+      "pk": 15.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14512,
+      "lon": 78.5987,
+      "pk": 16.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Nacimiento del Ganges",
+      "grade": null,
+      "lat": 30.14516,
+      "lon": 78.59764,
+      "pk": 16.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14064,
+      "lon": 78.5966,
+      "pk": 16.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parada a comer",
+      "grade": null,
+      "lat": 30.13924,
+      "lon": 78.59705,
+      "pk": 16.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente en construcción en 2026",
+      "grade": null,
+      "lat": 30.11722,
+      "lon": 78.58686,
+      "pk": 20.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.08047,
+      "lon": 78.58715,
+      "pk": 26.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 29.78,

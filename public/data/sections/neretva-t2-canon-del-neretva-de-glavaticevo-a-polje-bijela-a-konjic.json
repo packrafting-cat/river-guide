@@ -26,6 +26,15 @@
     },
     "eat": "Dva Ribara"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1v2zyAJrChw5JnfafSkwkJ",
+    "title": "Shiny Happy People - REM"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -190,6 +199,78 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236299272.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Cascada orilla izquierda Sistica 12m",
+      "grade": null,
+      "lat": 43.54573,
+      "lon": 18.06914,
+      "pk": 1.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Orilla derecha afluente Rakit",
+      "grade": null,
+      "lat": 43.55429,
+      "lon": 18.0706,
+      "pk": 2.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 43.57654,
+      "lon": 18.04817,
+      "pk": 6.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del tramo de cañón 3km",
+      "grade": null,
+      "lat": 43.58571,
+      "lon": 18.0429,
+      "pk": 7.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase III",
+      "grade": "III",
+      "lat": 43.59879,
+      "lon": 18.03933,
+      "pk": 8.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque/desembarque",
+      "grade": null,
+      "lat": 43.61432,
+      "lon": 18.01364,
+      "pk": 12.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.62621,
+      "lon": 18.00515,
+      "pk": 13.87,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17,

@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Excursión a Slap Boka"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4EchqUKQ3qAQuRNKmeIpnf",
+    "title": "The Offspring - The Kids Aren't Allright"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -132,6 +141,98 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 46.3325,
+      "lon": 13.57305,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Restaurante y recepción",
+      "grade": null,
+      "lat": 46.33212,
+      "lon": 13.57474,
+      "pk": 0.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Una de mis secciones preferidas de aguas bravas en Soca",
+      "grade": null,
+      "lat": 46.33092,
+      "lon": 13.57554,
+      "pk": 0.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 46.3302,
+      "lon": 13.57532,
+      "pk": 0.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente tienda kayak",
+      "grade": null,
+      "lat": 46.32491,
+      "lon": 13.55348,
+      "pk": 3.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cambiadores",
+      "grade": null,
+      "lat": 46.32455,
+      "lon": 13.55344,
+      "pk": 3.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque desembarque",
+      "grade": null,
+      "lat": 46.32448,
+      "lon": 13.55325,
+      "pk": 3.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tienda kayak",
+      "grade": null,
+      "lat": 46.32368,
+      "lon": 13.55268,
+      "pk": 3.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.31512,
+      "lon": 13.49454,
+      "pk": 8.38,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.38,

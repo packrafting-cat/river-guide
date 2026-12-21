@@ -26,6 +26,22 @@
     },
     "stay": "Base de Govin Kayak Gredos"
   },
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 183, p. 311"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6QAsrXPnMSXIbV0yEJHlEX",
+    "title": "Metallica - Nothing else matters"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -127,6 +143,108 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Arco",
+      "grade": null,
+      "lat": 40.39897,
+      "lon": -4.79671,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Sifón",
+      "grade": null,
+      "lat": 40.39868,
+      "lon": -4.79581,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.40174,
+      "lon": -4.79289,
+      "pk": 0.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.40294,
+      "lon": -4.79068,
+      "pk": 0.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.40233,
+      "lon": -4.79032,
+      "pk": 0.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del cabezazo",
+      "grade": null,
+      "lat": 40.40085,
+      "lon": -4.78642,
+      "pk": 1.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de la isla",
+      "grade": null,
+      "lat": 40.3994,
+      "lon": -4.78181,
+      "pk": 1.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.39352,
+      "lon": -4.78395,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.39434,
+      "lon": -4.77539,
+      "pk": 3.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Nueva",
+      "grade": null,
+      "lat": 40.39856,
+      "lon": -4.76968,
+      "pk": 4.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.15,

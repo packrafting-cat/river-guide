@@ -27,6 +27,15 @@
     "stay": "ALBERGUE SANTA OLAIA",
     "eat": "Cafeteria MaryPepa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0zGpnpZkyhz4hBjrjfmFvQ",
+    "title": "Seven Day Fool - Etta James"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -178,6 +187,188 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "hazard",
+      "name": "1r rápido sucio con arboles y rocas",
+      "grade": null,
+      "lat": 42.74769,
+      "lon": -8.05065,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Arboles, rápidos iniciales intensos",
+      "grade": null,
+      "lat": 42.74808,
+      "lon": -8.04968,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.749,
+      "lon": -8.05177,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.75098,
+      "lon": -8.06668,
+      "pk": 2.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.7512,
+      "lon": -8.06782,
+      "pk": 2.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75429,
+      "lon": -8.07677,
+      "pk": 4.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75595,
+      "lon": -8.07602,
+      "pk": 4.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75653,
+      "lon": -8.0755,
+      "pk": 4.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.75763,
+      "lon": -8.07441,
+      "pk": 4.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.76242,
+      "lon": -8.07745,
+      "pk": 5.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.76379,
+      "lon": -8.07698,
+      "pk": 5.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76472,
+      "lon": -8.0799,
+      "pk": 6.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76483,
+      "lon": -8.08125,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.76326,
+      "lon": -8.08363,
+      "pk": 6.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76622,
+      "lon": -8.08982,
+      "pk": 7.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76741,
+      "lon": -8.09423,
+      "pk": 8.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.77126,
+      "lon": -8.09665,
+      "pk": 8.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente EP-6302",
+      "grade": null,
+      "lat": 42.77265,
+      "lon": -8.10217,
+      "pk": 9.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.57,

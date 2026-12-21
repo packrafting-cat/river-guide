@@ -23,6 +23,21 @@
   "extra": {
     "stay": "Camping Glandasse"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4THrHKyBL0yaDDw9yg37Zk",
+    "title": "Cake- I will survive"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -146,6 +161,158 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Cascada afluente embarque",
+      "grade": null,
+      "lat": 44.75785,
+      "lon": 5.35546,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.75941,
+      "lon": 5.3514,
+      "pk": 0.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del ferrocarril",
+      "grade": null,
+      "lat": 44.76132,
+      "lon": 5.34738,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente D93",
+      "grade": null,
+      "lat": 44.76492,
+      "lon": 5.33811,
+      "pk": 1.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.76363,
+      "lon": 5.28662,
+      "pk": 6.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Pontaix",
+      "grade": null,
+      "lat": 44.75066,
+      "lon": 5.26473,
+      "pk": 9.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela Pontaix",
+      "grade": null,
+      "lat": 44.74947,
+      "lon": 5.26377,
+      "pk": 9.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.749,
+      "lon": 5.26358,
+      "pk": 10,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del Ferrocarril",
+      "grade": null,
+      "lat": 44.74767,
+      "lon": 5.26405,
+      "pk": 10.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente d'Aurel",
+      "grade": null,
+      "lat": 44.69857,
+      "lon": 5.2606,
+      "pk": 16.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente la Roanne",
+      "grade": null,
+      "lat": 44.69718,
+      "lon": 5.25866,
+      "pk": 16.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.6962,
+      "lon": 5.24643,
+      "pk": 17.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.68985,
+      "lon": 5.23787,
+      "pk": 18.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.69339,
+      "lon": 5.20413,
+      "pk": 22.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Saillans",
+      "grade": null,
+      "lat": 44.69543,
+      "lon": 5.19721,
+      "pk": 23.37,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 23.37,

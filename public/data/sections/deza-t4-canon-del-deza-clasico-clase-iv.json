@@ -29,6 +29,11 @@
     "park": "Capilla de San Paio de Merza",
     "do": "Miradoiro da Fervenza do Toxa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -167,6 +172,28 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 42.76569,
+      "lon": -8.27206,
+      "pk": 2.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto 3m",
+      "grade": null,
+      "lat": 42.76638,
+      "lon": -8.2793,
+      "pk": 3.23,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.48,

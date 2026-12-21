@@ -28,6 +28,11 @@
     "eat": "Casa SAN MARTIN",
     "park": "Capilla de San Paio de Merza"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -209,6 +214,188 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Río Deza",
+      "grade": null,
+      "lat": 42.68143,
+      "lon": -8.20665,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pista acceso puente Taboada y al río",
+      "grade": null,
+      "lat": 42.68155,
+      "lon": -8.20586,
+      "pk": 0.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.68241,
+      "lon": -8.20751,
+      "pk": 0.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 42.6823,
+      "lon": -8.20664,
+      "pk": 0.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.68476,
+      "lon": -8.19949,
+      "pk": 1.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.69,
+      "lon": -8.19898,
+      "pk": 1.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.69383,
+      "lon": -8.20635,
+      "pk": 2.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela. Puente",
+      "grade": null,
+      "lat": 42.69546,
+      "lon": -8.20958,
+      "pk": 3.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Posible Parking alternativo",
+      "grade": null,
+      "lat": 42.69638,
+      "lon": -8.20783,
+      "pk": 3.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "rápido",
+      "grade": null,
+      "lat": 42.69664,
+      "lon": -8.20755,
+      "pk": 3.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente autopista AP-53",
+      "grade": null,
+      "lat": 42.70153,
+      "lon": -8.20754,
+      "pk": 4.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.71024,
+      "lon": -8.20523,
+      "pk": 5.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase -IV",
+      "grade": null,
+      "lat": 42.717,
+      "lon": -8.20979,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.71803,
+      "lon": -8.20867,
+      "pk": 6.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Salto que porteamos",
+      "grade": null,
+      "lat": 42.72816,
+      "lon": -8.22327,
+      "pk": 8.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente metalico",
+      "grade": null,
+      "lat": 42.72845,
+      "lon": -8.22367,
+      "pk": 8.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.73473,
+      "lon": -8.23012,
+      "pk": 9.85,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.73611,
+      "lon": -8.23127,
+      "pk": 9.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.86,

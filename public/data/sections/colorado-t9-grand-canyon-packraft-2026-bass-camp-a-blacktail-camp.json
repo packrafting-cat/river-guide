@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -174,6 +179,348 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Bass Camp",
+      "grade": null,
+      "lat": 36.23798,
+      "lon": -112.34474,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Shinumo Falls",
+      "grade": null,
+      "lat": 36.2381,
+      "lon": -112.34904,
+      "pk": 0.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Shinumo Creek Camp",
+      "grade": null,
+      "lat": 36.23722,
+      "lon": -112.34881,
+      "pk": 0.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Shinumo Rapid (4)",
+      "grade": null,
+      "lat": 36.23687,
+      "lon": -112.34995,
+      "pk": 0.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "109 Mile Rapid (2)",
+      "grade": null,
+      "lat": 36.2386,
+      "lon": -112.35341,
+      "pk": 0.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "110 Mile Camp",
+      "grade": null,
+      "lat": 36.24289,
+      "lon": -112.35679,
+      "pk": 1.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "110 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.24291,
+      "lon": -112.36091,
+      "pk": 1.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Copper Canyon",
+      "grade": null,
+      "lat": 36.24209,
+      "lon": -112.37246,
+      "pk": 2.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hakatai Canyon",
+      "grade": null,
+      "lat": 36.24509,
+      "lon": -112.38411,
+      "pk": 3.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Hakatai Rapid (4)",
+      "grade": null,
+      "lat": 36.24443,
+      "lon": -112.38546,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Walthenberg Canyon",
+      "grade": null,
+      "lat": 36.23992,
+      "lon": -112.406,
+      "pk": 6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Waltenberg Camp",
+      "grade": null,
+      "lat": 36.23926,
+      "lon": -112.40621,
+      "pk": 6.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Walthenberg Rapid (6)",
+      "grade": null,
+      "lat": 36.23843,
+      "lon": -112.40675,
+      "pk": 6.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "113 Mile Rock (2)",
+      "grade": null,
+      "lat": 36.23569,
+      "lon": -112.41232,
+      "pk": 6.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rancid Tuna Rapid",
+      "grade": null,
+      "lat": 36.23096,
+      "lon": -112.41952,
+      "pk": 7.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Garnet Camp",
+      "grade": null,
+      "lat": 36.21523,
+      "lon": -112.4242,
+      "pk": 9.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Garnet Canyon",
+      "grade": null,
+      "lat": 36.21363,
+      "lon": -112.4232,
+      "pk": 9.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Garnet Camp",
+      "grade": null,
+      "lat": 36.21275,
+      "lon": -112.42473,
+      "pk": 9.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "116.3 Mile Camp",
+      "grade": null,
+      "lat": 36.20057,
+      "lon": -112.43538,
+      "pk": 11.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Elves Chasm",
+      "grade": null,
+      "lat": 36.19681,
+      "lon": -112.4507,
+      "pk": 13.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Elves Chasm Camp",
+      "grade": null,
+      "lat": 36.19778,
+      "lon": -112.45055,
+      "pk": 13.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Elves Chasm rapid",
+      "grade": null,
+      "lat": 36.1983,
+      "lon": -112.45124,
+      "pk": 13.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Elves Right Camp",
+      "grade": null,
+      "lat": 36.20253,
+      "lon": -112.45588,
+      "pk": 13.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Stephen Aisle",
+      "grade": null,
+      "lat": 36.2088,
+      "lon": -112.45543,
+      "pk": 14.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Elves Right Camp",
+      "grade": null,
+      "lat": 36.21175,
+      "lon": -112.45395,
+      "pk": 14.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Stephen Aisle Camp",
+      "grade": null,
+      "lat": 36.21415,
+      "lon": -112.4553,
+      "pk": 15.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "119.1 Mile Camp",
+      "grade": null,
+      "lat": 36.22304,
+      "lon": -112.45505,
+      "pk": 16.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 36.22604,
+      "lon": -112.45647,
+      "pk": 16.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Big Dune Camp",
+      "grade": null,
+      "lat": 36.22801,
+      "lon": -112.45638,
+      "pk": 16.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "119.8 Mile Right Camp",
+      "grade": null,
+      "lat": 36.23313,
+      "lon": -112.45966,
+      "pk": 17.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "120 Mile Camp",
+      "grade": null,
+      "lat": 36.23792,
+      "lon": -112.46661,
+      "pk": 18.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "(Upper) Blacktail Camp",
+      "grade": null,
+      "lat": 36.2402,
+      "lon": -112.47161,
+      "pk": 18.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Blacktail Camp",
+      "grade": null,
+      "lat": 36.24034,
+      "lon": -112.47334,
+      "pk": 18.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Blacktail Rapid (3)",
+      "grade": null,
+      "lat": 36.23917,
+      "lon": -112.47224,
+      "pk": 18.65,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.65,

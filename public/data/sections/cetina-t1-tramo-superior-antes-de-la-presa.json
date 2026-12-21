@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1zB4vmk8tFRmM9UULNzbLB",
+    "title": "Thunder - Imagine Dragons"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -100,6 +109,18 @@
     "riverApp": "https://www.riverapp.net/en/river/59e4cda55782af5bfb6eaf06"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 43.533,
+      "lon": 16.74479,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.52,

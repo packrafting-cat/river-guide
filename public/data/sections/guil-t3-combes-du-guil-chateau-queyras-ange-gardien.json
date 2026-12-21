@@ -21,6 +21,17 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -168,6 +179,128 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Pasquet",
+      "grade": null,
+      "lat": 44.75593,
+      "lon": 6.79226,
+      "pk": 0.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via Ferrata",
+      "grade": null,
+      "lat": 44.75461,
+      "lon": 6.79052,
+      "pk": 0.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.75411,
+      "lon": 6.78529,
+      "pk": 0.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.74417,
+      "lon": 6.77255,
+      "pk": 2.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "escape",
+      "name": "Punto de escape por la orilla derecha subiendo al edificio que se ve en la vista satelite",
+      "grade": null,
+      "lat": 44.74372,
+      "lon": 6.77173,
+      "pk": 2.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.74232,
+      "lon": 6.77153,
+      "pk": 2.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Sifón completo del río. Porteo",
+      "grade": null,
+      "lat": 44.74142,
+      "lon": 6.77169,
+      "pk": 2.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 44.74101,
+      "lon": 6.77171,
+      "pk": 2.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque/desembarque Ange Gardien",
+      "grade": null,
+      "lat": 44.73728,
+      "lon": 6.7692,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.72972,
+      "lon": 6.7643,
+      "pk": 4.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Rápido del Millenium. Porteo recomendado",
+      "grade": null,
+      "lat": 44.72891,
+      "lon": 6.76369,
+      "pk": 4.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Triple chute",
+      "grade": null,
+      "lat": 44.72769,
+      "lon": 6.76387,
+      "pk": 4.36,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.4,

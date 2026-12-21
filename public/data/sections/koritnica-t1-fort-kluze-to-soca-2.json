@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Ascenso al Triglav"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4ePP9So5xRzspjLFVVbj90",
+    "title": "Spin Doctors . Two Princess"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -159,6 +168,68 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Fotos espectaculares",
+      "grade": null,
+      "lat": 46.36022,
+      "lon": 13.59037,
+      "pk": 0.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 46.3596,
+      "lon": 13.59177,
+      "pk": 0.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Las gorgas estan muy cerca de la salida",
+      "grade": null,
+      "lat": 46.35827,
+      "lon": 13.59151,
+      "pk": 0.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.35463,
+      "lon": 13.58713,
+      "pk": 1.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.33955,
+      "lon": 13.57301,
+      "pk": 3.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos finales",
+      "grade": null,
+      "lat": 46.33075,
+      "lon": 13.57557,
+      "pk": 5.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.29,

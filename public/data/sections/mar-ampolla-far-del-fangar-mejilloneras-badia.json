@@ -24,6 +24,15 @@
     },
     "do": "Restaurante Mirador Bahia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "4UJmPSJsBsIR1U0N79BU1g",
+    "title": "Nirvana - Lake of fire"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -118,6 +127,48 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Far del Fangar",
+      "grade": null,
+      "lat": 40.79055,
+      "lon": 0.76784,
+      "pk": 5.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Islas de poca profundidad",
+      "grade": null,
+      "lat": 40.78821,
+      "lon": 0.72287,
+      "pk": 10.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 40.77264,
+      "lon": 0.74428,
+      "pk": 13.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Restaurante flotante Badia Mar",
+      "grade": null,
+      "lat": 40.77263,
+      "lon": 0.74456,
+      "pk": 13.36,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

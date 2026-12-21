@@ -26,6 +26,15 @@
     "park": "Cepan",
     "do": "Visitar la població de Berat, rafting o Cañones"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7x8dCjCr0x6x2lXKujYD34",
+    "title": "Foo Figthers - The pretender"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

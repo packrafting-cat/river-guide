@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -198,6 +203,58 @@
     "trailCode": "https://thetrailcode.com/rios/tay/otterstone-lodge-a-thistlebrig"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa artificial. Buenas olas para surfear",
+      "grade": null,
+      "lat": 56.48313,
+      "lon": -3.43473,
+      "pk": 0.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro restos metalicos de la presa",
+      "grade": null,
+      "lat": 56.48253,
+      "lon": -3.43458,
+      "pk": 0.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos clase II. Alguna que otra ola de surf",
+      "grade": "II",
+      "lat": 56.48192,
+      "lon": -3.42879,
+      "pk": 0.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mill",
+      "grade": null,
+      "lat": 56.47871,
+      "lon": -3.43968,
+      "pk": 2.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "último rápido",
+      "grade": null,
+      "lat": 56.47217,
+      "lon": -3.44916,
+      "pk": 3.7,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

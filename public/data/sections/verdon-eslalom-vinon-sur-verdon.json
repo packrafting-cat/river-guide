@@ -18,6 +18,21 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5sS3YQJO7irGVZRoUyPI7S",
+    "title": "Eddi Vedder - Drive (R.E.M.))"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

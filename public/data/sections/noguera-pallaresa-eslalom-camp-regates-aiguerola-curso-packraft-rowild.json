@@ -23,6 +23,11 @@
       "url": "https://riu.sort.cat/el-riu/"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

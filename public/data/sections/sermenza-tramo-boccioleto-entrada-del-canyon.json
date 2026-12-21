@@ -28,6 +28,15 @@
     "eat": "Bar Ristorante Pizzeria Le Due A Di Bet A.&Gradina M",
     "park": "RIVERSOUL Rafting, Canyoning, Canoa & kayak"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5FAve3Cads5c1iHBo92K6u",
+    "title": "Americana - The Offspring"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -168,7 +177,7 @@
     "trailCode": "https://thetrailcode.com/rios/sermenza/boccioleto-a-balmuccia"
   },
   "companions": [],
-  "companionsOthers": 1,
+  "companionsOthers": 4,
   "countries": null,
   "track": {
     "km": 2.2,

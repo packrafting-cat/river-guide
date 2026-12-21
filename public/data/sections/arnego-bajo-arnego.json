@@ -27,6 +27,15 @@
     "stay": "ALBERGUE SANTA OLAIA",
     "eat": "Cafeteria MaryPepa"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0zGpnpZkyhz4hBjrjfmFvQ",
+    "title": "Seven Day Fool - Etta James"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -177,6 +186,118 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.77584,
+      "lon": -8.10417,
+      "pk": 0.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "1r Puente",
+      "grade": null,
+      "lat": 42.77789,
+      "lon": -8.10204,
+      "pk": 0.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Poza",
+      "grade": null,
+      "lat": 42.78756,
+      "lon": -8.11542,
+      "pk": 3.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente EP-6306",
+      "grade": null,
+      "lat": 42.79039,
+      "lon": -8.11445,
+      "pk": 3.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase IV",
+      "grade": "IV",
+      "lat": 42.79073,
+      "lon": -8.11402,
+      "pk": 3.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Área recreativa Arnego. Pícnic",
+      "grade": null,
+      "lat": 42.79127,
+      "lon": -8.11324,
+      "pk": 4.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.79166,
+      "lon": -8.11374,
+      "pk": 4.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente sigfonado",
+      "grade": null,
+      "lat": 42.79154,
+      "lon": -8.11335,
+      "pk": 4.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.79291,
+      "lon": -8.11488,
+      "pk": 4.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.79733,
+      "lon": -8.11378,
+      "pk": 5.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.79962,
+      "lon": -8.11295,
+      "pk": 5.69,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.14,

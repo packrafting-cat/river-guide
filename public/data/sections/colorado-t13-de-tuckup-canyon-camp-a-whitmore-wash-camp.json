@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -305,6 +310,348 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Tuckup Camp",
+      "grade": null,
+      "lat": 36.27868,
+      "lon": -112.87607,
+      "pk": 0.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "165.7 Mile Camp",
+      "grade": null,
+      "lat": 36.27617,
+      "lon": -112.87813,
+      "pk": 0.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "National Canyon",
+      "grade": null,
+      "lat": 36.25687,
+      "lon": -112.89193,
+      "pk": 2.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "National Rapid (2)",
+      "grade": null,
+      "lat": 36.25746,
+      "lon": -112.89337,
+      "pk": 3.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below National Camp",
+      "grade": null,
+      "lat": 36.25401,
+      "lon": -112.89781,
+      "pk": 3.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Fern Glen Camp",
+      "grade": null,
+      "lat": 36.25854,
+      "lon": -112.91799,
+      "pk": 5.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fern Glen Canyon",
+      "grade": null,
+      "lat": 36.25906,
+      "lon": -112.9181,
+      "pk": 5.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Fern Glen Rapid (2)",
+      "grade": null,
+      "lat": 36.25825,
+      "lon": -112.91921,
+      "pk": 5.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Stairway Canyon",
+      "grade": null,
+      "lat": 36.23946,
+      "lon": -112.96036,
+      "pk": 10.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Stairway Canyon Camp",
+      "grade": null,
+      "lat": 36.23718,
+      "lon": -112.96032,
+      "pk": 10.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mohawk Canyon",
+      "grade": null,
+      "lat": 36.2322,
+      "lon": -112.96572,
+      "pk": 10.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Mohawk Camp",
+      "grade": null,
+      "lat": 36.23403,
+      "lon": -112.96757,
+      "pk": 11.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "172.6 Mile Camp",
+      "grade": null,
+      "lat": 36.23078,
+      "lon": -112.97954,
+      "pk": 12.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Cove Camp",
+      "grade": null,
+      "lat": 36.23924,
+      "lon": -113.01396,
+      "pk": 15.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Cove Camp",
+      "grade": null,
+      "lat": 36.23823,
+      "lon": -113.01593,
+      "pk": 15.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Saddle Horse Canyon",
+      "grade": null,
+      "lat": 36.22425,
+      "lon": -113.04592,
+      "pk": 18.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Honga Spring Camp",
+      "grade": null,
+      "lat": 36.2121,
+      "lon": -113.04924,
+      "pk": 19.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Anvil Camp",
+      "grade": null,
+      "lat": 36.20609,
+      "lon": -113.0617,
+      "pk": 21.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above Lava Camp",
+      "grade": null,
+      "lat": 36.1984,
+      "lon": -113.07806,
+      "pk": 23.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Prospect Canyon",
+      "grade": null,
+      "lat": 36.19708,
+      "lon": -113.0822,
+      "pk": 23.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Lava Falls Rapid (9)",
+      "grade": null,
+      "lat": 36.19766,
+      "lon": -113.08319,
+      "pk": 23.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Lower Lava Rapid (4)",
+      "grade": null,
+      "lat": 36.19487,
+      "lon": -113.08835,
+      "pk": 24.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Lower Lava Camp",
+      "grade": null,
+      "lat": 36.19381,
+      "lon": -113.08953,
+      "pk": 24.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hells Hollow",
+      "grade": null,
+      "lat": 36.16984,
+      "lon": -113.12311,
+      "pk": 28.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper Chevron Camp",
+      "grade": null,
+      "lat": 36.16978,
+      "lon": -113.1259,
+      "pk": 28.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "183.3 Mile (Below Old Helipad) Camp",
+      "grade": null,
+      "lat": 36.1673,
+      "lon": -113.13387,
+      "pk": 29.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "184.9 Mile Camp",
+      "grade": null,
+      "lat": 36.17386,
+      "lon": -113.157,
+      "pk": 31.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Upper 185 Mile Camp",
+      "grade": null,
+      "lat": 36.16645,
+      "lon": -113.16832,
+      "pk": 33.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "186.4 Mile Camp",
+      "grade": null,
+      "lat": 36.16068,
+      "lon": -113.17561,
+      "pk": 34.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Whitmore Helipad Camp",
+      "grade": null,
+      "lat": 36.15505,
+      "lon": -113.19078,
+      "pk": 35.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "187 Mile Rapid",
+      "grade": null,
+      "lat": 36.15409,
+      "lon": -113.19498,
+      "pk": 36.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Whitmore Rapid (3)",
+      "grade": null,
+      "lat": 36.14647,
+      "lon": -113.2011,
+      "pk": 37.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Whitmore Wash Camp",
+      "grade": null,
+      "lat": 36.14519,
+      "lon": -113.20123,
+      "pk": 37.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Lower Whitmore Camp",
+      "grade": null,
+      "lat": 36.14263,
+      "lon": -113.20251,
+      "pk": 37.79,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 37.79,

@@ -25,6 +25,22 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 10, p. 77"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5UW4tA4j23YL6kDfRw3rWT",
+    "title": "Wet leg - mangetout"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -164,6 +180,358 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente N-120",
+      "grade": null,
+      "lat": 42.48324,
+      "lon": -7.59389,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Canaval",
+      "grade": null,
+      "lat": 42.48257,
+      "lon": -7.59489,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Paso clase IV inicial presa. Por la derecha",
+      "grade": null,
+      "lat": 42.48273,
+      "lon": -7.59638,
+      "pk": 0.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo y/o scouting del primer paso",
+      "grade": null,
+      "lat": 42.48271,
+      "lon": -7.59652,
+      "pk": 0.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Primeros dos desniveles",
+      "grade": null,
+      "lat": 42.48324,
+      "lon": -7.59905,
+      "pk": 0.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Dos desniveles extra",
+      "grade": null,
+      "lat": 42.48309,
+      "lon": -7.60118,
+      "pk": 0.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.48286,
+      "lon": -7.60133,
+      "pk": 0.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Inicio del kilometro de rápidos de clase IV, con el paso del encadenado",
+      "grade": "IV",
+      "lat": 42.48168,
+      "lon": -7.60258,
+      "pk": 0.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.48118,
+      "lon": -7.6031,
+      "pk": 0.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.48071,
+      "lon": -7.60335,
+      "pk": 1.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Gran bloque centro izquierda inicio del encadenado",
+      "grade": null,
+      "lat": 42.48049,
+      "lon": -7.60338,
+      "pk": 1.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo",
+      "grade": null,
+      "lat": 42.48038,
+      "lon": -7.60355,
+      "pk": 1.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Dos arboles forman puente",
+      "grade": null,
+      "lat": 42.48042,
+      "lon": -7.60333,
+      "pk": 1.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Primer boof entrada al encadenado",
+      "grade": null,
+      "lat": 42.48037,
+      "lon": -7.60327,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Eddie de descanso",
+      "grade": null,
+      "lat": 42.48034,
+      "lon": -7.60323,
+      "pk": 1.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso reomendado despues del Eddie",
+      "grade": null,
+      "lat": 42.48027,
+      "lon": -7.60329,
+      "pk": 1.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gran bloque de piedra des de donde hacer scouting del Encadenado",
+      "grade": null,
+      "lat": 42.48026,
+      "lon": -7.60351,
+      "pk": 1.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Tobogán boof con rebufo",
+      "grade": null,
+      "lat": 42.48027,
+      "lon": -7.6034,
+      "pk": 1.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "último desnivel",
+      "grade": null,
+      "lat": 42.48017,
+      "lon": -7.60345,
+      "pk": 1.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47969,
+      "lon": -7.60353,
+      "pk": 1.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47926,
+      "lon": -7.60381,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio tramo aguas tranquilas, final del Encadenado",
+      "grade": null,
+      "lat": 42.47909,
+      "lon": -7.60392,
+      "pk": 1.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47756,
+      "lon": -7.60579,
+      "pk": 1.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47677,
+      "lon": -7.60593,
+      "pk": 1.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47577,
+      "lon": -7.60638,
+      "pk": 1.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47449,
+      "lon": -7.60804,
+      "pk": 1.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.4745,
+      "lon": -7.61143,
+      "pk": 2.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Largo Rápido",
+      "grade": null,
+      "lat": 42.47419,
+      "lon": -7.61439,
+      "pk": 2.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tramo de aguas tranquilas",
+      "grade": null,
+      "lat": 42.47432,
+      "lon": -7.6159,
+      "pk": 2.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47381,
+      "lon": -7.6182,
+      "pk": 2.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47327,
+      "lon": -7.62003,
+      "pk": 3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47194,
+      "lon": -7.62093,
+      "pk": 3.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.47111,
+      "lon": -7.62176,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "ültimo paso en represa delante del puente final",
+      "grade": null,
+      "lat": 42.46478,
+      "lon": -7.62804,
+      "pk": 4.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Areas LU-4105",
+      "grade": null,
+      "lat": 42.46438,
+      "lon": -7.62826,
+      "pk": 4.24,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.25,

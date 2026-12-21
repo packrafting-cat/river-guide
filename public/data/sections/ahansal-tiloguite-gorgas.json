@@ -25,6 +25,15 @@
       "name": "Chrif Abdoo de la gite_la_cathedrale"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "0Pie5DFAHHxpkONFUsAI6s",
+    "title": "Nirvana - Aneurysm"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -121,6 +130,128 @@
   },
   "companions": [],
   "companionsOthers": 7,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Puente, Salto de rigor",
+      "grade": null,
+      "lat": 32.02619,
+      "lon": -6.20498,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Casita BEreber",
+      "grade": null,
+      "lat": 32.00219,
+      "lon": -6.27285,
+      "pk": 9.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "pUENTE+¡¡¡+",
+      "grade": null,
+      "lat": 32.00281,
+      "lon": -6.27356,
+      "pk": 9.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 32.00278,
+      "lon": -6.27356,
+      "pk": 9.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Salto con rebufo. Chicken line por la izquierda",
+      "grade": null,
+      "lat": 31.99767,
+      "lon": -6.28227,
+      "pk": 12.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Bivouac",
+      "grade": null,
+      "lat": 31.99785,
+      "lon": -6.2973,
+      "pk": 14.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente abandono opcion 1. Pista accesible en coche en lado d...",
+      "grade": null,
+      "lat": 31.99794,
+      "lon": -6.3029,
+      "pk": 15.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente izquierda",
+      "grade": null,
+      "lat": 31.98884,
+      "lon": -6.33505,
+      "pk": 20.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gorgas",
+      "grade": null,
+      "lat": 31.99675,
+      "lon": -6.34089,
+      "pk": 22.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canyon",
+      "grade": null,
+      "lat": 31.99807,
+      "lon": -6.36634,
+      "pk": 25.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mas Cañoñ Wow",
+      "grade": null,
+      "lat": 32.01864,
+      "lon": -6.39182,
+      "pk": 29.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 32.02643,
+      "lon": -6.39069,
+      "pk": 30.99,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 31.18,

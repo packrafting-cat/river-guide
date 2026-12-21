@@ -195,3 +195,62 @@ function expertHtml(x, s) {
 export function boatsHtml(list) {
   return (list || []).map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">🛶 ${esc(b.name)}</a>` : `🛶 ${esc(b.name)}`)).join(', ');
 }
+
+// Bibliografía (33): libros donde aparece el tramo, con el recorrido o la página si la hoja los da.
+export function booksHtml(list) {
+  return (list || []).map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">📚 ${esc(b.title)}</a>${b.note ? ` <small>${esc(b.note)}</small>` : ''}`).join('<br>');
+}
+
+// ---------------------------------------------------------------- 52 · rápidos, peligros y puntos con PK
+export const POINT_TYPE = {
+  hazard: ['⚠️', 'Peligro'], rapid: ['🌊', 'Rápido'], weir: ['🧱', 'Presa / azud'], portage: ['🚶', 'Porteo'],
+  putin: ['🟢', 'Embarque alt.'], takeout: ['🔴', 'Desembarque alt.'], escape: ['🚪', 'Escape'], bridge: ['🌉', 'Puente'],
+  water: ['🚰', 'Agua potable'], camp: ['⛺', 'Acampada'], info: ['📍', 'Interés'],
+};
+const pkFmt = (k) => (k == null ? '—' : `${String(Math.round(k * 10) / 10).replace('.', ',')} km`);
+/** Puntos clave (rápidos, peligros, presas y porteos) para el resumen. */
+export const keyPoints = (pts) => (pts || []).filter((p) => /hazard|rapid|weir|portage/.test(p.type));
+/** Lista compacta para el panel del mapa: «PK · icono nombre (grado)». */
+export function pointsListHtml(pts, { max = 8, more = '' } = {}) {
+  if (!pts?.length) return '';
+  const list = pts.slice(0, max);
+  return `<ol class="pts-list">${list.map((p) => {
+    const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
+    return `<li class="pt-${esc(p.type)}"><b>${pkFmt(p.pk)}</b> <span title="${esc(lab)}">${ico}</span> ${esc(p.name || lab)}${p.grade ? ` <i class="pt-grade">${esc(p.grade)}</i>` : ''}</li>`;
+  }).join('')}</ol>${pts.length > max ? `<p class="pts-more">${more || `y ${pts.length - max} puntos más`}</p>` : ''}`;
+}
+/** Filas de la tabla de la ficha completa (se mezclan con embarque y desembarque por PK). */
+export function pointRows(pts, gmaps) {
+  return (pts || []).map((p) => {
+    const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
+    const ll = p.lat != null ? [p.lat, p.lon] : null;
+    return { pk: p.pk, ll, cls: `pt-row pt-${p.type}`, html: `<td class="wp-pk">${pk2(p.pk)}</td>`
+      + `<td class="wp-name"><b>${esc(p.name || lab)}</b>${p.grade ? ` <i class="pt-grade">${esc(p.grade)}</i>` : ''}${p.src === 'gpx' ? ' <small class="pt-src" title="Waypoint del track GPS">GPX</small>' : ''}${p.desc ? `<small class="pt-desc">${esc(p.desc)}</small>` : ''}</td>`
+      + `<td class="wp-ico"><span class="wp-ic pt-${esc(p.type)}" title="${esc(lab)}" aria-label="${esc(lab)}">${ico}</span><small>${esc(lab)}</small></td>`
+      + `<td class="wp-ll">${ll ? `<a class="mono" href="${gmaps(ll)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</a>` : '—'}</td>` };
+  });
+}
+/** PK con dos decimales («20,86»). */
+export const pk2 = (k) => (k == null ? '—' : (Math.round(k * 100) / 100).toFixed(2).replace('.', ','));
+
+// ---------------------------------------------------------------- 55 · autoría
+export function authorHtml(a) {
+  if (!a) return '';
+  if (!a.name) return 'un colaborador de Packrafting.cat';
+  const who = a.id ? `<a href="/companeros/?c=${encodeURIComponent(a.id)}">${esc(a.name)}</a>` : esc(a.name);
+  return `${who}${a.org ? ` <small>· ${esc(a.org)}</small>` : ''}`;
+}
+
+// ---------------------------------------------------------------- 39 · canción de Spotify
+export function spotifyHtml(sp, { lazy = true } = {}) {
+  if (!sp?.id) return '';
+  const src = `https://open.spotify.com/embed/track/${encodeURIComponent(sp.id)}?utm_source=generator&amp;theme=0`;
+  return `<div class="tr-spotify"><iframe title="${esc(sp.title ? `Canción del tramo: ${sp.title}` : 'Canción del tramo en Spotify')}" src="${src}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"${lazy ? ' loading="lazy"' : ''}></iframe></div>`;
+}
+
+// ---------------------------------------------------------------- 41 · Topos Dirk©
+export const TOPOS_DIRK = { info: '/fuentes/#topos-dirk', order: 'https://blog.packrafting.cat/topos-dirk-mapas-rios-aguas-bravas-packraft-kayak' };
+export function topoHtml(t, s) {
+  if (!t) return '';
+  return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
+}

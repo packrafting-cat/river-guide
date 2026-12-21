@@ -27,6 +27,15 @@
     "stay": "Voxnabrucks Kanot",
     "park": "Voxnabruk - 125 VINSTRÖMMEN"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1IsGA5ceSC4a5nxgAEYnQd",
+    "title": "Only happy whent it rains - Garbage"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -90,6 +99,38 @@
     "trailCode": "https://thetrailcode.com/rios/voxnan/voxnabruk-a-edsbyn"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Voxna",
+      "grade": null,
+      "lat": 61.3629,
+      "lon": 15.52566,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente carretera 296",
+      "grade": null,
+      "lat": 61.33591,
+      "lon": 15.54232,
+      "pk": 7.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 61.34007,
+      "lon": 15.56314,
+      "pk": 9.2,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 30.72,

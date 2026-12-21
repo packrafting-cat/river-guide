@@ -84,6 +84,48 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
     "trailCode": "https://thetrailcode.com/rios/cinca/albalate-de-cinca-a-fraga"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Río Alcanadre",
+      "grade": null,
+      "lat": 41.61753,
+      "lon": 0.20512,
+      "pk": 15.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Alta velocidad",
+      "grade": null,
+      "lat": 41.6096,
+      "lon": 0.22077,
+      "pk": 17.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente N-2 en Fraga",
+      "grade": null,
+      "lat": 41.52488,
+      "lon": 0.34567,
+      "pk": 33.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Fraga",
+      "grade": null,
+      "lat": 41.52267,
+      "lon": 0.34552,
+      "pk": 33.34,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 33.54,

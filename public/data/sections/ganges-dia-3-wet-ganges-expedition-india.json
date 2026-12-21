@@ -21,6 +21,11 @@
   "duration": "5h",
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -111,7 +116,279 @@
     "wwGuide": "https://whitewater.guide/regions/33807004-4242-11e8-aa0e-4776fb24e4a1/sections/342c809c-4242-11e8-aa0e-d3d4b04f9ce6"
   },
   "companions": [],
-  "companionsOthers": 13,
+  "companionsOthers": 16,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Desembarque logística la recogen en 4x4",
+      "grade": null,
+      "lat": 30.07264,
+      "lon": 78.50157,
+      "pk": 1.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Daniels Dip",
+      "grade": null,
+      "lat": 30.07434,
+      "lon": 78.50049,
+      "pk": 1.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Kodiyala beach",
+      "grade": null,
+      "lat": 30.06728,
+      "lon": 78.49087,
+      "pk": 3.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Kodiyala beach",
+      "grade": null,
+      "lat": 30.06624,
+      "lon": 78.49156,
+      "pk": 3.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Butterfly",
+      "grade": null,
+      "lat": 30.0649,
+      "lon": 78.48943,
+      "pk": 3.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "The Wall, rápido clase IV. El rápido más fuerte de la expedición",
+      "grade": "IV",
+      "lat": 30.06506,
+      "lon": 78.47313,
+      "pk": 6.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de Mala",
+      "grade": null,
+      "lat": 30.0834,
+      "lon": 78.4341,
+      "pk": 11.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Mala Bridge",
+      "grade": null,
+      "lat": 30.08569,
+      "lon": 78.4343,
+      "pk": 11.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Hugs Kisses",
+      "grade": null,
+      "lat": 30.10067,
+      "lon": 78.43438,
+      "pk": 13.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido black money",
+      "grade": null,
+      "lat": 30.11031,
+      "lon": 78.43851,
+      "pk": 14.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de la cerimonia de casamiento",
+      "grade": null,
+      "lat": 30.11279,
+      "lon": 78.43475,
+      "pk": 15.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mice 1",
+      "grade": null,
+      "lat": 30.11367,
+      "lon": 78.42689,
+      "pk": 15.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mice 2",
+      "grade": null,
+      "lat": 30.11457,
+      "lon": 78.4248,
+      "pk": 16.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Three Blind Mice 3",
+      "grade": null,
+      "lat": 30.11681,
+      "lon": 78.42293,
+      "pk": 16.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Cross Fire",
+      "grade": null,
+      "lat": 30.12485,
+      "lon": 78.41935,
+      "pk": 17.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Body surfing",
+      "grade": null,
+      "lat": 30.13187,
+      "lon": 78.41531,
+      "pk": 18.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rafting starting point km 16 Shipvuri",
+      "grade": null,
+      "lat": 30.13854,
+      "lon": 78.39965,
+      "pk": 20.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido de Shipvuri o Godd Morning",
+      "grade": null,
+      "lat": 30.13782,
+      "lon": 78.39857,
+      "pk": 20.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Return to Sender",
+      "grade": null,
+      "lat": 30.13271,
+      "lon": 78.39051,
+      "pk": 21.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rollercoaster rapid",
+      "grade": null,
+      "lat": 30.12092,
+      "lon": 78.389,
+      "pk": 22.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Tea off",
+      "grade": null,
+      "lat": 30.12015,
+      "lon": 78.37961,
+      "pk": 23.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Golf Course",
+      "grade": null,
+      "lat": 30.11769,
+      "lon": 78.37565,
+      "pk": 24.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Club House",
+      "grade": null,
+      "lat": 30.11731,
+      "lon": 78.37129,
+      "pk": 24.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Cash Flow",
+      "grade": null,
+      "lat": 30.11891,
+      "lon": 78.36724,
+      "pk": 25.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Jail No Bail",
+      "grade": null,
+      "lat": 30.12537,
+      "lon": 78.35738,
+      "pk": 26.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "NeelKanth bridge",
+      "grade": null,
+      "lat": 30.1268,
+      "lon": 78.35353,
+      "pk": 26.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Double Trouble",
+      "grade": null,
+      "lat": 30.13488,
+      "lon": 78.33671,
+      "pk": 28.79,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 29.28,

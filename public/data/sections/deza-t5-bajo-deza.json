@@ -27,6 +27,11 @@
     "stay": "Casa con Encanto",
     "eat": "A de Rafael (Casa Lodeiro) - Cociña tradicional"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -152,6 +157,148 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Central hidroeléctrica de Merza",
+      "grade": null,
+      "lat": 42.76555,
+      "lon": -8.28186,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Porteo obligatorio. Puente sifonado",
+      "grade": null,
+      "lat": 42.77347,
+      "lon": -8.29683,
+      "pk": 2.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Acceso al embarque alternativo",
+      "grade": null,
+      "lat": 42.77669,
+      "lon": -8.30101,
+      "pk": 2.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking embarque alternativo",
+      "grade": null,
+      "lat": 42.77464,
+      "lon": -8.30288,
+      "pk": 2.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque alternativo",
+      "grade": null,
+      "lat": 42.77245,
+      "lon": -8.30345,
+      "pk": 2.96,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.77062,
+      "lon": -8.30536,
+      "pk": 3.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76993,
+      "lon": -8.30538,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.7686,
+      "lon": -8.30671,
+      "pk": 3.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76599,
+      "lon": -8.30993,
+      "pk": 3.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.7628,
+      "lon": -8.31355,
+      "pk": 4.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76253,
+      "lon": -8.31679,
+      "pk": 4.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76329,
+      "lon": -8.32424,
+      "pk": 5.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76395,
+      "lon": -8.32471,
+      "pk": 5.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.76551,
+      "lon": -8.32385,
+      "pk": 5.76,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.01,

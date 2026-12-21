@@ -27,6 +27,11 @@
     "stay": "Casa con Encanto",
     "eat": "Pulpería Rubio en Silleda"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -209,6 +214,198 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Ponte Taboada de ferrocarril",
+      "grade": null,
+      "lat": 42.68044,
+      "lon": -8.2073,
+      "pk": 0.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Río Deza",
+      "grade": null,
+      "lat": 42.68147,
+      "lon": -8.2067,
+      "pk": 0.49,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela",
+      "grade": null,
+      "lat": 42.69543,
+      "lon": -8.20957,
+      "pk": 3.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.69661,
+      "lon": -8.20754,
+      "pk": 4.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.72816,
+      "lon": -8.22325,
+      "pk": 9.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.72844,
+      "lon": -8.22366,
+      "pk": 9.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "O pozo Negro",
+      "grade": null,
+      "lat": 42.72866,
+      "lon": -8.22399,
+      "pk": 9.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque/desembarque",
+      "grade": null,
+      "lat": 42.73426,
+      "lon": -8.23021,
+      "pk": 10.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa antigua de Saidres",
+      "grade": null,
+      "lat": 42.7347,
+      "lon": -8.23012,
+      "pk": 10.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso camino bajada al río",
+      "grade": null,
+      "lat": 42.73518,
+      "lon": -8.23163,
+      "pk": 10.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 42.73543,
+      "lon": -8.23175,
+      "pk": 10.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 42.74734,
+      "lon": -8.23186,
+      "pk": 12.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Puente con cascada del agua que cae del canal",
+      "grade": null,
+      "lat": 42.75464,
+      "lon": -8.23267,
+      "pk": 12.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Escoger todo el rato ramales derechos izquierda arboles",
+      "grade": null,
+      "lat": 42.7559,
+      "lon": -8.24263,
+      "pk": 14.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Mosteiro de Carboeiro",
+      "grade": null,
+      "lat": 42.7553,
+      "lon": -8.24625,
+      "pk": 15.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de bajada al río",
+      "grade": null,
+      "lat": 42.75473,
+      "lon": -8.24689,
+      "pk": 15.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte do Demo",
+      "grade": null,
+      "lat": 42.75454,
+      "lon": -8.24762,
+      "pk": 15.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.75907,
+      "lon": -8.25859,
+      "pk": 16.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ponte da Carixa",
+      "grade": null,
+      "lat": 42.76094,
+      "lon": -8.25817,
+      "pk": 17.16,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17.32,

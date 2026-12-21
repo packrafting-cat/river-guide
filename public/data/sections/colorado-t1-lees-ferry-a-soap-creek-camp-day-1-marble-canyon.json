@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "22skzmqfdWrjJylampe0kt",
+    "title": "Can't Hold Us - Maclemore"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -275,6 +284,178 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 36.86559,
+      "lon": -111.58832,
+      "pk": 0.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Long Dugway trail",
+      "grade": null,
+      "lat": 36.86232,
+      "lon": -111.59006,
+      "pk": 0.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paria Riffle",
+      "grade": null,
+      "lat": 36.86134,
+      "lon": -111.59365,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paria River",
+      "grade": null,
+      "lat": 36.85926,
+      "lon": -111.60111,
+      "pk": 1.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Lees Ferry down",
+      "grade": null,
+      "lat": 36.85684,
+      "lon": -111.60401,
+      "pk": 1.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio Secret beach trail",
+      "grade": null,
+      "lat": 36.85638,
+      "lon": -111.60438,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Secret beach",
+      "grade": null,
+      "lat": 36.85016,
+      "lon": -111.61057,
+      "pk": 2.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Cathedral Wash Rapid",
+      "grade": null,
+      "lat": 36.83857,
+      "lon": -111.61681,
+      "pk": 4.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 36.82371,
+      "lon": -111.62787,
+      "pk": 6.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Old Navajo Bridge",
+      "grade": null,
+      "lat": 36.81767,
+      "lon": -111.63125,
+      "pk": 7.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Navajo Bridge",
+      "grade": null,
+      "lat": 36.81715,
+      "lon": -111.63156,
+      "pk": 7.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Six Mile Camp",
+      "grade": null,
+      "lat": 36.80044,
+      "lon": -111.64445,
+      "pk": 9.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Badger Creek rapid (5)",
+      "grade": null,
+      "lat": 36.77358,
+      "lon": -111.65577,
+      "pk": 13.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Jackass camp",
+      "grade": null,
+      "lat": 36.77183,
+      "lon": -111.65577,
+      "pk": 13.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Badger Camp",
+      "grade": null,
+      "lat": 36.77244,
+      "lon": -111.65726,
+      "pk": 13.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Jackass camp",
+      "grade": null,
+      "lat": 36.76353,
+      "lon": -111.66258,
+      "pk": 14.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Soap Creek Rapids",
+      "grade": null,
+      "lat": 36.738,
+      "lon": -111.69369,
+      "pk": 18.31,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.31,

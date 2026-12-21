@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "3yrSvpt2l1xhsV9Em88Pul",
+    "title": "Van Morrison - Brown Eyed Girl"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

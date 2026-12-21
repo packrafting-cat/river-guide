@@ -21,6 +21,11 @@
   "duration": "5h",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -85,7 +90,299 @@
     "trailCode": "https://thetrailcode.com/rios/bhagirathi/koteshwar-a-devprayag"
   },
   "companions": [],
-  "companionsOthers": 13,
+  "companionsOthers": 16,
+  "points": [
+    {
+      "type": "info",
+      "name": "Estructuras metalicas enmedio del río",
+      "grade": null,
+      "lat": 30.26512,
+      "lon": 78.50621,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estructuras metalicas enmedio del río",
+      "grade": null,
+      "lat": 30.26385,
+      "lon": 78.50719,
+      "pk": 0.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.25414,
+      "lon": 78.50929,
+      "pk": 1.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.24965,
+      "lon": 78.5116,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.25348,
+      "lon": 78.52315,
+      "pk": 3.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.25225,
+      "lon": 78.52536,
+      "pk": 4.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.24826,
+      "lon": 78.52909,
+      "pk": 5.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.23938,
+      "lon": 78.53592,
+      "pk": 6.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.23155,
+      "lon": 78.55628,
+      "pk": 8.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.22336,
+      "lon": 78.56302,
+      "pk": 9.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gran bloque de piedra ene el cauce",
+      "grade": null,
+      "lat": 30.21676,
+      "lon": 78.56277,
+      "pk": 10.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.20128,
+      "lon": 78.56197,
+      "pk": 12.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio de un precioso cañon",
+      "grade": null,
+      "lat": 30.19318,
+      "lon": 78.57677,
+      "pk": 14.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.19291,
+      "lon": 78.57726,
+      "pk": 14.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.19182,
+      "lon": 78.57983,
+      "pk": 14.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Crux de la sección",
+      "grade": null,
+      "lat": 30.19126,
+      "lon": 78.58302,
+      "pk": 14.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Segunda parte, ojo con el hueco volcador",
+      "grade": null,
+      "lat": 30.19038,
+      "lon": 78.58382,
+      "pk": 15.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.18824,
+      "lon": 78.58519,
+      "pk": 15.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 30.17975,
+      "lon": 78.58702,
+      "pk": 16.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.16645,
+      "lon": 78.60029,
+      "pk": 18.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.16356,
+      "lon": 78.59972,
+      "pk": 18.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.15764,
+      "lon": 78.60178,
+      "pk": 19.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.15352,
+      "lon": 78.6011,
+      "pk": 19.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.15161,
+      "lon": 78.59924,
+      "pk": 20.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.15111,
+      "lon": 78.5987,
+      "pk": 20.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido Confluence Rapid",
+      "grade": null,
+      "lat": 30.14801,
+      "lon": 78.59791,
+      "pk": 20.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.14711,
+      "lon": 78.59785,
+      "pk": 20.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 30.14485,
+      "lon": 78.59782,
+      "pk": 20.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Bridge",
+      "grade": null,
+      "lat": 30.14062,
+      "lon": 78.59678,
+      "pk": 21.46,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 21.63,

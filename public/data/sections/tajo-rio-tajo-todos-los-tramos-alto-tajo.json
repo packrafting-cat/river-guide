@@ -21,6 +21,9 @@
     "stay": "Camping la Serradora",
     "do": "Montañas Vacias"
   },
+  "author": {
+    "name": null
+  },
   "grade": "I-III",
   "gmin": 1,
   "gmax": 3,

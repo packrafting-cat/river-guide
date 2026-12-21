@@ -23,6 +23,17 @@
   "extra": {
     "park": "Se puede dormir cerca del puente de embarque"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -132,6 +143,178 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido alternativo",
+      "grade": null,
+      "lat": 44.56112,
+      "lon": 6.51245,
+      "pk": 0.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente hierro antiguo y estrecho",
+      "grade": null,
+      "lat": 44.56108,
+      "lon": 6.51229,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido interessante clase III",
+      "grade": "III",
+      "lat": 44.56135,
+      "lon": 6.51237,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estación de tren",
+      "grade": null,
+      "lat": 44.56707,
+      "lon": 6.49684,
+      "pk": 1.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estacion",
+      "grade": null,
+      "lat": 44.6746,
+      "lon": 6.61545,
+      "pk": 18.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gil! Último tramo es una combinación posible. Ver mapa 2024",
+      "grade": null,
+      "lat": 44.66833,
+      "lon": 6.60639,
+      "pk": 19.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Punto embarque",
+      "grade": null,
+      "lat": 44.66964,
+      "lon": 6.60517,
+      "pk": 19.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio campo slalom",
+      "grade": null,
+      "lat": 44.65204,
+      "lon": 6.58551,
+      "pk": 24.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Fin campo slalom",
+      "grade": null,
+      "lat": 44.65035,
+      "lon": 6.58349,
+      "pk": 24.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Playa embarque repetir Rabioux",
+      "grade": null,
+      "lat": 44.62165,
+      "lon": 6.54722,
+      "pk": 29.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque scouting de la Rabioux",
+      "grade": null,
+      "lat": 44.62145,
+      "lon": 6.54699,
+      "pk": 29.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal alternativo 1",
+      "grade": null,
+      "lat": 44.62016,
+      "lon": 6.54632,
+      "pk": 29.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal alternativo 2",
+      "grade": null,
+      "lat": 44.6188,
+      "lon": 6.5459,
+      "pk": 30.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping no tengo claro si funciona pero hay una base de rafting en 2024",
+      "grade": null,
+      "lat": 44.61808,
+      "lon": 6.54481,
+      "pk": 30.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Le rabioux",
+      "grade": null,
+      "lat": 44.61752,
+      "lon": 6.54518,
+      "pk": 30.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Oco agujero rebufo con volumen si se coge canal alternativa",
+      "grade": null,
+      "lat": 44.61762,
+      "lon": 6.54513,
+      "pk": 30.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque para repetir Rabioux",
+      "grade": null,
+      "lat": 44.61738,
+      "lon": 6.54446,
+      "pk": 30.26,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 38.07,

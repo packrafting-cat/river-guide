@@ -24,6 +24,15 @@
     "stay": "Llangollen Hostel",
     "park": "Wern Isaf Farm"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6Uy6K3KdmUdAfelUp0SeXn",
+    "title": "Sara Bareilles - Brave"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

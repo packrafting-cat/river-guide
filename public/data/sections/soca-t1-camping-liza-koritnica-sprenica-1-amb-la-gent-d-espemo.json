@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Excursión a Slap Boka"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "02ZdZqhpfrPnxwyakXgxB8",
+    "title": "The Presidents of USA - Lump"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -133,6 +142,128 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 46.3326,
+      "lon": 13.57249,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Supension Bridge",
+      "grade": null,
+      "lat": 46.33188,
+      "lon": 13.57608,
+      "pk": 0.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 46.33085,
+      "lon": 13.57557,
+      "pk": 0.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ola y zona de practicas",
+      "grade": null,
+      "lat": 46.32985,
+      "lon": 13.57522,
+      "pk": 0.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "bonitas paredes en la izquierda",
+      "grade": null,
+      "lat": 46.32785,
+      "lon": 13.57388,
+      "pk": 0.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Picnic y cascada",
+      "grade": null,
+      "lat": 46.3215,
+      "lon": 13.56244,
+      "pk": 2.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paredes",
+      "grade": null,
+      "lat": 46.32405,
+      "lon": 13.56116,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Prijon",
+      "grade": null,
+      "lat": 46.324,
+      "lon": 13.554,
+      "pk": 3.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Prijon Sports center",
+      "grade": null,
+      "lat": 46.32387,
+      "lon": 13.55299,
+      "pk": 3.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Duchas y lavabos",
+      "grade": null,
+      "lat": 46.31536,
+      "lon": 13.49464,
+      "pk": 8.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 46.31567,
+      "lon": 13.49438,
+      "pk": 8.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Slap Boka",
+      "grade": null,
+      "lat": 46.31507,
+      "lon": 13.49451,
+      "pk": 8.49,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 11.46,

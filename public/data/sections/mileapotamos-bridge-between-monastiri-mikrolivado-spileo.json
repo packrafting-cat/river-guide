@@ -85,6 +85,48 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/1d49cfc4-e067-11ed-b3de-4fcc2781513a",
     "trailCode": "https://thetrailcode.com/rios/mileapotamos/mikrolivado-a-spilaio"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 39.94913,
+      "lon": 21.24785,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vado",
+      "grade": null,
+      "lat": 39.99747,
+      "lon": 21.27449,
+      "pk": 12.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque 1",
+      "grade": null,
+      "lat": 39.99766,
+      "lon": 21.27438,
+      "pk": 12.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente historico. My bonito. Visitar",
+      "grade": null,
+      "lat": 39.99614,
+      "lon": 21.28558,
+      "pk": 13.57,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 13.57,

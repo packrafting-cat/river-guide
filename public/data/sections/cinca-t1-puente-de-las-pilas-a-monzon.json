@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -62,6 +66,168 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
     "trailCode": "https://thetrailcode.com/rios/cinca/del-puente-de-las-pilas-al-antiguo-embarcadero-de-monzon"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de las Pilas",
+      "grade": null,
+      "lat": 42.06609,
+      "lon": 0.21696,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Presa inicial porteable.",
+      "grade": null,
+      "lat": 42.06578,
+      "lon": 0.21631,
+      "pk": 0.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Barranco del Ariño",
+      "grade": null,
+      "lat": 42.04723,
+      "lon": 0.18832,
+      "pk": 3.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal de ariestolas",
+      "grade": null,
+      "lat": 42.04117,
+      "lon": 0.18455,
+      "pk": 4.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto de Arias",
+      "grade": null,
+      "lat": 42.04115,
+      "lon": 0.18392,
+      "pk": 4.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acequia izquierda del Vero",
+      "grade": null,
+      "lat": 42.01526,
+      "lon": 0.17364,
+      "pk": 7.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Río Vero",
+      "grade": null,
+      "lat": 41.99029,
+      "lon": 0.16992,
+      "pk": 10.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A-22",
+      "grade": null,
+      "lat": 41.95453,
+      "lon": 0.182,
+      "pk": 15.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto puente A-22",
+      "grade": null,
+      "lat": 41.95389,
+      "lon": 0.18086,
+      "pk": 15.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acequia de los Paules",
+      "grade": null,
+      "lat": 41.95327,
+      "lon": 0.18083,
+      "pk": 15.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto acequia",
+      "grade": null,
+      "lat": 41.94773,
+      "lon": 0.17188,
+      "pk": 16.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acequia",
+      "grade": null,
+      "lat": 41.94773,
+      "lon": 0.17134,
+      "pk": 16.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "No pasar Acequia",
+      "grade": null,
+      "lat": 41.93131,
+      "lon": 0.17152,
+      "pk": 18.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acequia",
+      "grade": null,
+      "lat": 41.92615,
+      "lon": 0.16927,
+      "pk": 19.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "PuenTe Ferrocarril",
+      "grade": null,
+      "lat": 41.9188,
+      "lon": 0.17546,
+      "pk": 20.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente N-240",
+      "grade": null,
+      "lat": 41.91847,
+      "lon": 0.17585,
+      "pk": 20.64,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 20.7,

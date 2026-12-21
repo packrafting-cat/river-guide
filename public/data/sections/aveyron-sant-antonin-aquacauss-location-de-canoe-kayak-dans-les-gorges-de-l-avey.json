@@ -23,6 +23,21 @@
       "url": "https://www.facebook.com/CDCK12/"
     }
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1B10XgaxSXRLAFq967oMpF",
+    "title": "Hero - Family of the year"
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

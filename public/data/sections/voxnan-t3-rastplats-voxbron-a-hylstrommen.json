@@ -27,6 +27,15 @@
     "stay": "Voxnabrucks Kanot",
     "park": "Voxnabruk - 125 VINSTRÖMMEN"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1IsGA5ceSC4a5nxgAEYnQd",
+    "title": "Only happy whent it rains - Garbage"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -106,6 +115,78 @@
     "trailCode": "https://thetrailcode.com/rios/voxnan/voxbron-al-refugio-de-hylstrommen"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Refugio, picnic y lavabos.",
+      "grade": null,
+      "lat": 61.67473,
+      "lon": 15.05464,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.66797,
+      "lon": 15.05894,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase III",
+      "grade": "III",
+      "lat": 61.65704,
+      "lon": 15.06266,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.63162,
+      "lon": 15.11498,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 61.62986,
+      "lon": 15.13367,
+      "pk": 7.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase V Hylstrommen",
+      "grade": "V",
+      "lat": 61.50652,
+      "lon": 15.29983,
+      "pk": 28.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio",
+      "grade": null,
+      "lat": 61.50697,
+      "lon": 15.29693,
+      "pk": 28.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 28.35,

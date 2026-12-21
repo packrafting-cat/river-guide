@@ -25,6 +25,15 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "5UW4tA4j23YL6kDfRw3rWT",
+    "title": "Wet leg - mangetout"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -164,6 +173,408 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Areas",
+      "grade": null,
+      "lat": 42.46439,
+      "lon": -7.62823,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Primera represa rápido con desnivel",
+      "grade": null,
+      "lat": 42.46383,
+      "lon": -7.62814,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.46254,
+      "lon": -7.6284,
+      "pk": 0.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.46202,
+      "lon": -7.62857,
+      "pk": 0.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.46139,
+      "lon": -7.62889,
+      "pk": 0.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.45919,
+      "lon": -7.63028,
+      "pk": 0.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.45176,
+      "lon": -7.62979,
+      "pk": 1.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.45005,
+      "lon": -7.63138,
+      "pk": 1.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.44835,
+      "lon": -7.63305,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.44792,
+      "lon": -7.63312,
+      "pk": 2.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.44718,
+      "lon": -7.63319,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del puente del ferrocarril",
+      "grade": null,
+      "lat": 42.44622,
+      "lon": -7.63327,
+      "pk": 2.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del ferrocarril",
+      "grade": null,
+      "lat": 42.44578,
+      "lon": -7.63309,
+      "pk": 2.27,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44483,
+      "lon": -7.63288,
+      "pk": 2.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44392,
+      "lon": -7.63347,
+      "pk": 2.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.4434,
+      "lon": -7.63488,
+      "pk": 2.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44271,
+      "lon": -7.63705,
+      "pk": 2.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44333,
+      "lon": -7.63859,
+      "pk": 2.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44269,
+      "lon": -7.64118,
+      "pk": 3.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44234,
+      "lon": -7.64235,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44221,
+      "lon": -7.64452,
+      "pk": 3.53,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.44066,
+      "lon": -7.64546,
+      "pk": 3.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.43999,
+      "lon": -7.64558,
+      "pk": 3.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.43887,
+      "lon": -7.64717,
+      "pk": 4.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.43939,
+      "lon": -7.64991,
+      "pk": 4.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.43817,
+      "lon": -7.6513,
+      "pk": 4.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.43806,
+      "lon": -7.65176,
+      "pk": 4.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.4374,
+      "lon": -7.65356,
+      "pk": 4.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.43737,
+      "lon": -7.65457,
+      "pk": 4.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido largo",
+      "grade": null,
+      "lat": 42.43786,
+      "lon": -7.65508,
+      "pk": 4.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.43899,
+      "lon": -7.65648,
+      "pk": 4.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.4396,
+      "lon": -7.65795,
+      "pk": 5.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.44002,
+      "lon": -7.65912,
+      "pk": 5.23,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.4382,
+      "lon": -7.66153,
+      "pk": 5.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Low head dam",
+      "grade": null,
+      "lat": 42.43738,
+      "lon": -7.66138,
+      "pk": 5.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.43053,
+      "lon": -7.66295,
+      "pk": 6.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido crux clase IV, largo y rocoso",
+      "grade": "IV",
+      "lat": 42.43023,
+      "lon": -7.66273,
+      "pk": 6.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.42861,
+      "lon": -7.66212,
+      "pk": 6.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ültimo rápido",
+      "grade": null,
+      "lat": 42.42791,
+      "lon": -7.66192,
+      "pk": 6.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente peatonal",
+      "grade": null,
+      "lat": 42.42447,
+      "lon": -7.66257,
+      "pk": 7.2,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.22,

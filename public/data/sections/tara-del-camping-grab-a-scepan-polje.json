@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -143,6 +148,68 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Camping Grab",
+      "grade": null,
+      "lat": 43.35023,
+      "lon": 18.92434,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente derecha del río",
+      "grade": null,
+      "lat": 43.35929,
+      "lon": 18.90537,
+      "pk": 2.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente orilla derecha",
+      "grade": null,
+      "lat": 43.35401,
+      "lon": 18.8961,
+      "pk": 3.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Pista hacia el camping",
+      "grade": null,
+      "lat": 43.34919,
+      "lon": 18.85079,
+      "pk": 7.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 43.34899,
+      "lon": 18.849,
+      "pk": 7.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Scepan Polje. Frontera Montenegro Bosnia",
+      "grade": null,
+      "lat": 43.34878,
+      "lon": 18.84521,
+      "pk": 7.53,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.59,

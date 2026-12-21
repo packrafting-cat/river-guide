@@ -29,6 +29,15 @@
     "park": "Calle Pizarro Carcaboso junto al cole",
     "do": "Gargantas del Infierno"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7Al0ADUt8SCPiQIBbTcNdR",
+    "title": "Spin the Black Circle - Pearl Jam"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -155,6 +164,188 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 40.19798,
+      "lon": -5.80238,
+      "pk": 0.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante",
+      "grade": null,
+      "lat": 40.19852,
+      "lon": -5.80349,
+      "pk": 0.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 40.19838,
+      "lon": -5.80373,
+      "pk": 0.21,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.19706,
+      "lon": -5.80554,
+      "pk": 0.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Cabezuela",
+      "grade": null,
+      "lat": 40.19611,
+      "lon": -5.80683,
+      "pk": 0.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.19577,
+      "lon": -5.80724,
+      "pk": 0.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.19381,
+      "lon": -5.80889,
+      "pk": 0.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.19218,
+      "lon": -5.80928,
+      "pk": 1.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.19159,
+      "lon": -5.80938,
+      "pk": 1.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 40.19038,
+      "lon": -5.80942,
+      "pk": 1.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa/vado",
+      "grade": null,
+      "lat": 40.1901,
+      "lon": -5.80927,
+      "pk": 1.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.18836,
+      "lon": -5.81471,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Playa",
+      "grade": null,
+      "lat": 40.18144,
+      "lon": -5.82555,
+      "pk": 3.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Peesa",
+      "grade": null,
+      "lat": 40.18001,
+      "lon": -5.82698,
+      "pk": 3.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.17959,
+      "lon": -5.82795,
+      "pk": 3.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Peesa",
+      "grade": null,
+      "lat": 40.1788,
+      "lon": -5.83186,
+      "pk": 4.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.17867,
+      "lon": -5.83285,
+      "pk": 4.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Rápido presa",
+      "grade": null,
+      "lat": 40.1761,
+      "lon": -5.83338,
+      "pk": 4.63,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.71,

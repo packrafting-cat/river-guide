@@ -27,6 +27,15 @@
     "stay": "Voxnabrucks Kanot",
     "park": "Voxnabruk - 125 VINSTRÖMMEN"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "1IsGA5ceSC4a5nxgAEYnQd",
+    "title": "Only happy whent it rains - Garbage"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -295,6 +304,78 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238644526.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.50609,
+      "lon": 15.31155,
+      "pk": 0.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.50277,
+      "lon": 15.32818,
+      "pk": 1.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 61.50311,
+      "lon": 15.33845,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 61.48237,
+      "lon": 15.39669,
+      "pk": 6.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.46752,
+      "lon": 15.43244,
+      "pk": 9.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Park4night",
+      "grade": null,
+      "lat": 61.4684,
+      "lon": 15.44006,
+      "pk": 9.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 61.36292,
+      "lon": 15.52534,
+      "pk": 27.16,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 27.24,

@@ -25,6 +25,15 @@
       "name": "Club kayak rioja"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2R6UrJ8uWbSIiHWmvRQvN8",
+    "title": "Metallica _ Whiskey in the Jar"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -115,6 +124,108 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Entrada alternativa 3. O desembarque. Refugio con barbacoas",
+      "grade": null,
+      "lat": 42.18096,
+      "lon": -2.87175,
+      "pk": 2.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking 1 desembarque",
+      "grade": null,
+      "lat": 42.18201,
+      "lon": -2.86271,
+      "pk": 3.92,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de la Hiedra",
+      "grade": null,
+      "lat": 42.18325,
+      "lon": -2.86061,
+      "pk": 4.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking 2. Desembarque",
+      "grade": null,
+      "lat": 42.18405,
+      "lon": -2.85891,
+      "pk": 4.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso de las cañas. Dos opciones paso, izquiera y derecha. Pa...",
+      "grade": null,
+      "lat": 42.18529,
+      "lon": -2.85848,
+      "pk": 4.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Salto de la manta. Se puede portear o salir antes por la izq...",
+      "grade": null,
+      "lat": 42.18874,
+      "lon": -2.85744,
+      "pk": 4.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Recomendable assegurar, se monta un buen rebufo",
+      "grade": null,
+      "lat": 42.18878,
+      "lon": -2.85739,
+      "pk": 5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona por investigar. no realizada",
+      "grade": null,
+      "lat": 42.19224,
+      "lon": -2.85606,
+      "pk": 5.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Parking desembarque 3",
+      "grade": null,
+      "lat": 42.19264,
+      "lon": -2.8556,
+      "pk": 5.76,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.19266,
+      "lon": -2.85177,
+      "pk": 6.17,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.05,

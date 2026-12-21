@@ -21,6 +21,13 @@
   "duration": null,
   "transport": "Packraft trek",
   "extra": null,
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "7bu0znpSbTks0O6I98ij0W",
+    "title": "The Smashing Pumpkins - Tonight Tonight"
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -83,6 +90,48 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pasarela de los Pescadores",
+      "grade": null,
+      "lat": 40.6542,
+      "lon": -1.99125,
+      "pk": 1.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto del Periodista",
+      "grade": null,
+      "lat": 40.66411,
+      "lon": -2.00583,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso de las Gradas",
+      "grade": null,
+      "lat": 40.66578,
+      "lon": -2.005,
+      "pk": 3.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente del Berro",
+      "grade": null,
+      "lat": 40.66377,
+      "lon": -2.00962,
+      "pk": 4.26,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.26,

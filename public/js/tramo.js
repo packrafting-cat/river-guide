@@ -6,10 +6,10 @@ import { drawTrack } from './track-draw.js';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=4';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=5';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=6';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=7';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
@@ -57,6 +57,30 @@ if (el && window.L && data.start) {
     .bindTooltip('Inicio (embarque)').addTo(own);
   const endMk = data.end && L.circleMarker(data.end, { radius: 7, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
     .bindTooltip('Fin (desembarque)').addTo(own);
+  // 52 · Rápidos, peligros, presas y porteos con su PK.
+  const PT = { hazard: '⚠️', rapid: '🌊', weir: '🧱', portage: '🚶', putin: '🟢', takeout: '🔴', escape: '🚪', bridge: '🌉', water: '🚰', camp: '⛺', info: '📍' };
+  const pkTxt = (k) => (k == null ? '' : `PK ${String(Math.round(k * 10) / 10).replace('.', ',')} · `);
+  const hx = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  for (const p of data.points || []) {
+    L.marker([p.la, p.lo], { icon: L.divIcon({ className: `pt-marker pt-${p.t}`, html: PT[p.t] || '📍', iconSize: [22, 22], iconAnchor: [11, 11] }), keyboard: false })
+      .bindTooltip(`${pkTxt(p.pk)}${hx(p.n || '')}${p.g ? ` (${hx(p.g)})` : ''}`).addTo(own);
+  }
+  // Pulsar una fila de la tabla de puntos centra el mapa en ese punto (como en Trailcode).
+  let ptMk = null;
+  for (const tr of document.querySelectorAll('#puntos tr[data-ll]')) {
+    const go = (e) => {
+      if (e.target.closest('a')) return;
+      const ll = tr.dataset.ll.split(',').map(Number);
+      ptMk?.remove();
+      ptMk = L.circleMarker(ll, { radius: 16, color: '#ffd400', weight: 3, fill: false, interactive: false }).addTo(map);
+      map.setView(ll, Math.max(map.getZoom(), 15));
+      document.getElementById('mapa')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('#puntos tr.on').forEach((x) => x.classList.remove('on'));
+      tr.classList.add('on');
+    };
+    tr.addEventListener('click', go);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+  }
   // El tramo siempre por encima de los demás; los puntos de embarque y desembarque, arriba del todo.
   const ownToFront = () => {
     own.eachLayer((l) => { if (l instanceof L.Path && !(l instanceof L.CircleMarker)) l.bringToFront(); });

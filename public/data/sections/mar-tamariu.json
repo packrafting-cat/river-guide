@@ -22,6 +22,15 @@
       "name": "Kayaking Costa Brava"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "3MjrueDQKVr6xDDseZwhEd",
+    "title": "Royal Blood - Figure It Out"
+  },
   "grade": "AT",
   "gmin": 1,
   "gmax": 1,
@@ -61,6 +70,48 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182867791.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Aiguablava",
+      "grade": null,
+      "lat": 41.93395,
+      "lon": 3.21622,
+      "pk": 4.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala dels Tries",
+      "grade": null,
+      "lat": 41.9362,
+      "lon": 3.21414,
+      "pk": 5.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja Fonda",
+      "grade": null,
+      "lat": 41.94189,
+      "lon": 3.2172,
+      "pk": 5.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cala Malaret",
+      "grade": null,
+      "lat": 41.93795,
+      "lon": 3.21562,
+      "pk": 6.57,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

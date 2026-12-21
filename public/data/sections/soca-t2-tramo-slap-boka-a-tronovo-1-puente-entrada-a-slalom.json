@@ -29,6 +29,15 @@
     "park": "Camping Liza",
     "do": "Venecia"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6ZzeXWwDvMzrgCWt9RwBj1",
+    "title": "Soundgarden - Pretty noose"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -140,6 +149,48 @@
   },
   "companions": [],
   "companionsOthers": 5,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Possible desembarque",
+      "grade": null,
+      "lat": 46.28546,
+      "lon": 13.51979,
+      "pk": 5.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 46.28359,
+      "lon": 13.52288,
+      "pk": 5.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Zona de grandes bloques y sifones",
+      "grade": null,
+      "lat": 46.28354,
+      "lon": 13.53928,
+      "pk": 7.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente entrada Eslalom",
+      "grade": null,
+      "lat": 46.28513,
+      "lon": 13.54907,
+      "pk": 8.27,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.48,

@@ -25,6 +25,15 @@
       "name": "RiverGuru"
     }
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2SiXAy7TuUkycRVbbWDEpo",
+    "title": "You Shook Me All Night long -AC/DC"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -150,6 +159,178 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de Santa Ana",
+      "grade": null,
+      "lat": 42.79432,
+      "lon": -0.73323,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.77081,
+      "lon": -0.74136,
+      "pk": 3.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.74149,
+      "lon": -0.74549,
+      "pk": 7.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Iglesia de San Martín",
+      "grade": null,
+      "lat": 42.73877,
+      "lon": -0.75067,
+      "pk": 7.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Hecho",
+      "grade": null,
+      "lat": 42.73846,
+      "lon": -0.75071,
+      "pk": 7.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.7385,
+      "lon": -0.74871,
+      "pk": 7.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.72658,
+      "lon": -0.75263,
+      "pk": 9.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.72636,
+      "lon": -0.75267,
+      "pk": 9.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.72512,
+      "lon": -0.75278,
+      "pk": 9.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "afluente Osía",
+      "grade": null,
+      "lat": 42.67117,
+      "lon": -0.73511,
+      "pk": 16.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.62757,
+      "lon": -0.72072,
+      "pk": 22.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Embún",
+      "grade": null,
+      "lat": 42.62674,
+      "lon": -0.72384,
+      "pk": 22.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.59244,
+      "lon": -0.73443,
+      "pk": 27.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aforo",
+      "grade": null,
+      "lat": 42.57691,
+      "lon": -0.75473,
+      "pk": 30.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.57626,
+      "lon": -0.75516,
+      "pk": 30.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.57581,
+      "lon": -0.75544,
+      "pk": 30.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarreig Subordán Aragón",
+      "grade": null,
+      "lat": 42.55692,
+      "lon": -0.77681,
+      "pk": 33.31,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 34.16,

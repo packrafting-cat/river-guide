@@ -27,6 +27,15 @@
     "stay": "Albergue Peregrinos Santa Olaia en Silleda",
     "eat": "Pulpería Rubio en Silleda"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "7jlsJdutXm9AAT5lKYjjdy",
+    "title": "Cold Black Night - Fleetwood Mac"
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,

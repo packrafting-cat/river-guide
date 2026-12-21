@@ -21,6 +21,11 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -122,6 +127,268 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pont Artesa",
+      "grade": null,
+      "lat": 41.90298,
+      "lon": 1.04124,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Font de Salgar",
+      "grade": null,
+      "lat": 41.89183,
+      "lon": 1.01912,
+      "pk": 2.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Entrada al Congostde Malagastre",
+      "grade": null,
+      "lat": 41.8927,
+      "lon": 1.01725,
+      "pk": 2.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Castell de Malagastre",
+      "grade": null,
+      "lat": 41.8939,
+      "lon": 1.01636,
+      "pk": 2.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Santuari de Santa Maria de Salgar",
+      "grade": null,
+      "lat": 41.89329,
+      "lon": 1.01308,
+      "pk": 3.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Riu Boix",
+      "grade": null,
+      "lat": 41.90807,
+      "lon": 1.01097,
+      "pk": 4.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Castell de Rubio",
+      "grade": null,
+      "lat": 41.90634,
+      "lon": 0.99713,
+      "pk": 6.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Congost",
+      "grade": null,
+      "lat": 41.90706,
+      "lon": 0.9971,
+      "pk": 6.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Església de Sant Feliu",
+      "grade": null,
+      "lat": 41.91223,
+      "lon": 0.96089,
+      "pk": 10.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Font del Pont",
+      "grade": null,
+      "lat": 41.91236,
+      "lon": 0.95648,
+      "pk": 10.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cami del Congost del Mu",
+      "grade": null,
+      "lat": 41.91285,
+      "lon": 0.94614,
+      "pk": 11.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Font de l'Espadella",
+      "grade": null,
+      "lat": 41.91268,
+      "lon": 0.94574,
+      "pk": 11.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Porteo",
+      "grade": null,
+      "lat": 41.90825,
+      "lon": 0.89529,
+      "pk": 16.15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Penjant de Camarasa",
+      "grade": null,
+      "lat": 41.90762,
+      "lon": 0.89482,
+      "pk": 16.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarelas",
+      "grade": null,
+      "lat": 41.90705,
+      "lon": 0.89437,
+      "pk": 16.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa del Congost",
+      "grade": null,
+      "lat": 41.90644,
+      "lon": 0.89303,
+      "pk": 16.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa d'Alòs",
+      "grade": null,
+      "lat": 41.90619,
+      "lon": 0.89232,
+      "pk": 16.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Rentrada al riu",
+      "grade": null,
+      "lat": 41.9062,
+      "lon": 0.89209,
+      "pk": 16.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont",
+      "grade": null,
+      "lat": 41.90613,
+      "lon": 0.89136,
+      "pk": 16.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarrei Segre - Noguera",
+      "grade": null,
+      "lat": 41.90584,
+      "lon": 0.89038,
+      "pk": 16.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Cova de l'Arena",
+      "grade": null,
+      "lat": 41.90573,
+      "lon": 0.89019,
+      "pk": 16.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Presa de Camarasa",
+      "grade": null,
+      "lat": 41.90805,
+      "lon": 0.88717,
+      "pk": 16.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápid",
+      "grade": null,
+      "lat": 41.90088,
+      "lon": 0.88635,
+      "pk": 17.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápid",
+      "grade": null,
+      "lat": 41.90002,
+      "lon": 0.88372,
+      "pk": 17.65,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápid 3",
+      "grade": null,
+      "lat": 41.89778,
+      "lon": 0.88059,
+      "pk": 18.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont del Pastor",
+      "grade": null,
+      "lat": 41.89232,
+      "lon": 0.88176,
+      "pk": 18.76,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

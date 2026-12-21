@@ -27,6 +27,15 @@
     "stay": "Camping Oto",
     "do": "Cascada del Sorrosal y via Ferrata"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "05NYcsjJwOYq4jIiKPVj9p",
+    "title": "The Black Crowes - Hard to Handle"
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -137,6 +146,98 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido de la Chicane clase IV+",
+      "grade": "IV+",
+      "lat": 42.63925,
+      "lon": -0.10607,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Embarque con salto en la poza",
+      "grade": null,
+      "lat": 42.63851,
+      "lon": -0.10632,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona tranquila inicial",
+      "grade": null,
+      "lat": 42.6333,
+      "lon": -0.10949,
+      "pk": 0.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de la Glera",
+      "grade": null,
+      "lat": 42.63032,
+      "lon": -0.10814,
+      "pk": 0.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Presa. Los packrafts porteamos los kayaks se tiraron. Posibl...",
+      "grade": null,
+      "lat": 42.63008,
+      "lon": -0.10823,
+      "pk": 1.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del puño",
+      "grade": null,
+      "lat": 42.62958,
+      "lon": -0.10837,
+      "pk": 1.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.61788,
+      "lon": -0.11437,
+      "pk": 2.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido del Ven ven",
+      "grade": null,
+      "lat": 42.61322,
+      "lon": -0.1172,
+      "pk": 3.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Último rápido muy largo y con muchas maniobras. Exigente fís...",
+      "grade": null,
+      "lat": 42.60932,
+      "lon": -0.11815,
+      "pk": 3.83,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 4.64,

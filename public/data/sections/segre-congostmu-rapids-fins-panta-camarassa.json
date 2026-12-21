@@ -21,6 +21,15 @@
   "duration": null,
   "transport": "Bikeraft",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "6hHBJPGcMxwOku2S4xr7OF",
+    "title": "Lax'n'Busto - Miami Beach"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -107,6 +116,98 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking alternativo",
+      "grade": null,
+      "lat": 41.91157,
+      "lon": 0.95215,
+      "pk": 0.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Penjant de CamarasaP",
+      "grade": null,
+      "lat": 41.90765,
+      "lon": 0.89455,
+      "pk": 5.69,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarelas",
+      "grade": null,
+      "lat": 41.90666,
+      "lon": 0.89358,
+      "pk": 5.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 41.90096,
+      "lon": 0.88609,
+      "pk": 6.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 41.90002,
+      "lon": 0.88368,
+      "pk": 7.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido 3",
+      "grade": null,
+      "lat": 41.89771,
+      "lon": 0.88052,
+      "pk": 7.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont del Pastor PArking",
+      "grade": null,
+      "lat": 41.89226,
+      "lon": 0.88171,
+      "pk": 8.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Platja de Camarasa",
+      "grade": null,
+      "lat": 41.88102,
+      "lon": 0.8769,
+      "pk": 9.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Xiringuito a l'estiu",
+      "grade": null,
+      "lat": 41.87952,
+      "lon": 0.87791,
+      "pk": 10.11,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

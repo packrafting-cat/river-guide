@@ -21,6 +21,18 @@
   "duration": "1 h 30 (EVO)",
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Haut Allier (pp. 41–46)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -104,6 +116,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/st-etienne-du-vigan-a-pont-de-joncheres"
   },
+  "points": [
+    {
+      "type": "rapid",
+      "name": "ALL-WP-027 Triple Chute",
+      "grade": null,
+      "lat": 44.77755,
+      "lon": 3.80327,
+      "pk": 3.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "ALL-WP-048 Pont de Jonchères – referencia CNL",
+      "grade": null,
+      "lat": 44.79317,
+      "lon": 3.78806,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 5.64,

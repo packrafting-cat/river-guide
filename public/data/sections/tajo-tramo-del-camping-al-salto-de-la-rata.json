@@ -24,6 +24,13 @@
     "stay": "Camping la Serradora",
     "do": "Montañas Vacias"
   },
+  "author": {
+    "name": null
+  },
+  "spotify": {
+    "id": "11DjZQEZ69EXLo77HVj6yW",
+    "title": "Creedence - Green River"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -86,6 +93,58 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Playa Camping La Serradora",
+      "grade": null,
+      "lat": 40.59339,
+      "lon": -1.92981,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Playa Puente del Martinete",
+      "grade": null,
+      "lat": 40.60002,
+      "lon": -1.9471,
+      "pk": 1.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro Sifón",
+      "grade": null,
+      "lat": 40.60012,
+      "lon": -1.95486,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer Salto",
+      "grade": null,
+      "lat": 40.60245,
+      "lon": -1.95657,
+      "pk": 2.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Santo de la Rata",
+      "grade": null,
+      "lat": 40.60258,
+      "lon": -1.95661,
+      "pk": 2.9,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 3.36,

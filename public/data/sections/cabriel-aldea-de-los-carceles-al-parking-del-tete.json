@@ -23,6 +23,15 @@
   "extra": {
     "park": "Parking del Tete"
   },
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "2CYqXSe4pzCqpSWZvqgE39",
+    "title": "Johnny Cash - Personal Jesus"
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -170,6 +179,238 @@
   },
   "companions": [],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente aldea de los carceles",
+      "grade": null,
+      "lat": 39.41498,
+      "lon": -1.49971,
+      "pk": 0.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente derruido",
+      "grade": null,
+      "lat": 39.41502,
+      "lon": -1.49746,
+      "pk": 0.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ola",
+      "grade": null,
+      "lat": 39.42271,
+      "lon": -1.48727,
+      "pk": 1.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 39.4231,
+      "lon": -1.48496,
+      "pk": 1.83,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ola",
+      "grade": null,
+      "lat": 39.41926,
+      "lon": -1.48202,
+      "pk": 2.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gradas",
+      "grade": null,
+      "lat": 39.41851,
+      "lon": -1.48323,
+      "pk": 2.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Ola",
+      "grade": null,
+      "lat": 39.41233,
+      "lon": -1.48714,
+      "pk": 3.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Grada",
+      "grade": null,
+      "lat": 39.40447,
+      "lon": -1.48924,
+      "pk": 4.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Azud de los carceles III - Ola y molino Noria hidraulica de ...",
+      "grade": null,
+      "lat": 39.40041,
+      "lon": -1.48652,
+      "pk": 5.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Grada",
+      "grade": null,
+      "lat": 39.39761,
+      "lon": -1.47547,
+      "pk": 8.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Atención puente sin espacio para pasar debajo, obligatorio p...",
+      "grade": null,
+      "lat": 39.39078,
+      "lon": -1.45276,
+      "pk": 13.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Playa embarque/desembarque Raftings",
+      "grade": null,
+      "lat": 39.36941,
+      "lon": -1.44862,
+      "pk": 19.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Area de picnic",
+      "grade": null,
+      "lat": 39.3693,
+      "lon": -1.44838,
+      "pk": 19.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Tamayo",
+      "grade": null,
+      "lat": 39.36886,
+      "lon": -1.44899,
+      "pk": 19.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Bifurcación dos tramos rapidos del molino III",
+      "grade": "III",
+      "lat": 39.3611,
+      "lon": -1.45437,
+      "pk": 21.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Grada del tramo derechi",
+      "grade": null,
+      "lat": 39.36078,
+      "lon": -1.45273,
+      "pk": 21.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos tramo izquierdo. Tren de olas",
+      "grade": null,
+      "lat": 39.36145,
+      "lon": -1.45245,
+      "pk": 21.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 39.36175,
+      "lon": -1.45131,
+      "pk": 21.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 39.36148,
+      "lon": -1.44945,
+      "pk": 21.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "weir",
+      "name": "Antigua central eléctrica",
+      "grade": null,
+      "lat": 39.36128,
+      "lon": -1.44844,
+      "pk": 21.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pista",
+      "grade": null,
+      "lat": 39.36108,
+      "lon": -1.44813,
+      "pk": 21.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking raftings. El Retorno",
+      "grade": null,
+      "lat": 39.37751,
+      "lon": -1.4302,
+      "pk": 25.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "bifurcación. Aquí hay cobertura mòbil, En el tete no la hay",
+      "grade": null,
+      "lat": 39.37536,
+      "lon": -1.4264,
+      "pk": 25.38,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 29.16,

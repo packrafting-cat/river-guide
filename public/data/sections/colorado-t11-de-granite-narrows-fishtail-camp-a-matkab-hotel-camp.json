@@ -21,6 +21,11 @@
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -158,6 +163,228 @@
   },
   "companions": [],
   "companionsOthers": 15,
+  "points": [
+    {
+      "type": "camp",
+      "name": "Oc's Camp",
+      "grade": null,
+      "lat": 36.38829,
+      "lon": -112.5129,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Oc's Camp",
+      "grade": null,
+      "lat": 36.38819,
+      "lon": -112.5131,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Ponchos Camp",
+      "grade": null,
+      "lat": 36.39093,
+      "lon": -112.52157,
+      "pk": 0.91,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Football Field Camp",
+      "grade": null,
+      "lat": 36.39127,
+      "lon": -112.52245,
+      "pk": 1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Backeddy Camp",
+      "grade": null,
+      "lat": 36.39166,
+      "lon": -112.52357,
+      "pk": 1.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Doris Rapid (4)",
+      "grade": null,
+      "lat": 36.39677,
+      "lon": -112.53168,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "139.1 Mile Camp",
+      "grade": null,
+      "lat": 36.39974,
+      "lon": -112.54446,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "138.5 Mile Rapid (3)",
+      "grade": null,
+      "lat": 36.40009,
+      "lon": -112.54591,
+      "pk": 3.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Fishtail Canyon",
+      "grade": null,
+      "lat": 36.40136,
+      "lon": -112.55488,
+      "pk": 4.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Fishtail Rapid (4)",
+      "grade": null,
+      "lat": 36.40022,
+      "lon": -112.5557,
+      "pk": 4.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Keyhole Camp",
+      "grade": null,
+      "lat": 36.39875,
+      "lon": -112.56692,
+      "pk": 5.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "140 mile Canyon",
+      "grade": null,
+      "lat": 36.39668,
+      "lon": -112.56752,
+      "pk": 5.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "141 Mile Rapid (2)",
+      "grade": null,
+      "lat": 36.39757,
+      "lon": -112.5746,
+      "pk": 6.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above Kanab Camp",
+      "grade": null,
+      "lat": 36.39057,
+      "lon": -112.62699,
+      "pk": 10.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Kanab Creek",
+      "grade": null,
+      "lat": 36.39355,
+      "lon": -112.63094,
+      "pk": 11.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Kanab Rapid (3)",
+      "grade": null,
+      "lat": 36.39161,
+      "lon": -112.63064,
+      "pk": 11.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Below Kanab Camp",
+      "grade": null,
+      "lat": 36.38741,
+      "lon": -112.64358,
+      "pk": 12.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Above Olo Camp",
+      "grade": null,
+      "lat": 36.37451,
+      "lon": -112.64973,
+      "pk": 14.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Olo Canyon",
+      "grade": null,
+      "lat": 36.37102,
+      "lon": -112.64626,
+      "pk": 14.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Matkatamiba Rapid (2)",
+      "grade": null,
+      "lat": 36.34322,
+      "lon": -112.67437,
+      "pk": 18.37,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Panameta /Matkatamiba Canyoning",
+      "grade": null,
+      "lat": 36.34087,
+      "lon": -112.67973,
+      "pk": 18.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Matkat Hotel Camp",
+      "grade": null,
+      "lat": 36.34071,
+      "lon": -112.6814,
+      "pk": 19.14,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 19.14,

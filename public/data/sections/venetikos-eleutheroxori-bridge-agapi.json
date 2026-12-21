@@ -78,6 +78,18 @@
     "riverApp": "https://www.riverapp.net/en/river/6a81d98fb29c0f3cc3cb52dd",
     "trailCode": "https://thetrailcode.com/rios/venetikos/del-puente-de-la-eo15-a-la-salida-antes-del-aliakmon"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.05125,
+      "lon": 21.48061,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 9.24,

@@ -21,6 +21,21 @@
   "duration": null,
   "transport": "Packraft trek",
   "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
+  "spotify": {
+    "id": "34gCuhDGsG4bRPIf9bb02f",
+    "title": "Ed Sheeran - Thinking Out Loud"
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -138,6 +153,38 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido estrecho y técnica",
+      "grade": null,
+      "lat": 43.43765,
+      "lon": 3.0873,
+      "pk": 0.25,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Agujero",
+      "grade": null,
+      "lat": 43.43754,
+      "lon": 3.08755,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido largo clase III",
+      "grade": "III",
+      "lat": 43.43711,
+      "lon": 3.08893,
+      "pk": 0.4,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 0.46,

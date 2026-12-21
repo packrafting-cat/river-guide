@@ -26,6 +26,18 @@
     },
     "stay": "Camping Au Fil de l’Eau (Chilhac); municipal Lavoûte-Chilhac — guía, comprobar apertura"
   },
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "note": "e · Gorges de l’Allier (pp. 48–52)"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
@@ -103,6 +115,28 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
     "trailCode": "https://thetrailcode.com/rios/allier/langeac-a-lavoute-chilhac"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "ALL-WP-038 Chambon de Cerzat – ROE9934",
+      "grade": null,
+      "lat": 45.14125,
+      "lon": 3.47293,
+      "pk": 7.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "ALL-WP-039 Moulin de Chilhac – ROE35892",
+      "grade": null,
+      "lat": 45.15526,
+      "lon": 3.42901,
+      "pk": 13.36,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17.51,

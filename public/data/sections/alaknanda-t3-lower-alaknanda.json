@@ -21,6 +21,11 @@
   "duration": "5h",
   "transport": "Dos coches",
   "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -103,7 +108,279 @@
     "trailCode": "https://thetrailcode.com/rios/alaknanda/rampur-a-ramkund-snan-ghat"
   },
   "companions": [],
-  "companionsOthers": 13,
+  "companionsOthers": 16,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Primer rápido",
+      "grade": null,
+      "lat": 30.2231,
+      "lon": 78.68197,
+      "pk": 0.22,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pillow. Gran cojín",
+      "grade": null,
+      "lat": 30.2204,
+      "lon": 78.6823,
+      "pk": 0.67,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.21873,
+      "lon": 78.68098,
+      "pk": 0.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.21307,
+      "lon": 78.67994,
+      "pk": 1.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.20996,
+      "lon": 78.67876,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.21164,
+      "lon": 78.6678,
+      "pk": 3.26,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.2052,
+      "lon": 78.65473,
+      "pk": 4.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.19861,
+      "lon": 78.64355,
+      "pk": 7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.1945,
+      "lon": 78.64487,
+      "pk": 7.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 30.19332,
+      "lon": 78.64307,
+      "pk": 7.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.19174,
+      "lon": 78.64146,
+      "pk": 8.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.18985,
+      "lon": 78.63872,
+      "pk": 8.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.18797,
+      "lon": 78.63686,
+      "pk": 8.64,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.18562,
+      "lon": 78.63387,
+      "pk": 9.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.17922,
+      "lon": 78.62164,
+      "pk": 10.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.17788,
+      "lon": 78.62069,
+      "pk": 10.62,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.17072,
+      "lon": 78.62097,
+      "pk": 11.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.16506,
+      "lon": 78.61954,
+      "pk": 12.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.16221,
+      "lon": 78.61908,
+      "pk": 12.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.14957,
+      "lon": 78.61567,
+      "pk": 14.04,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.14836,
+      "lon": 78.60736,
+      "pk": 14.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Primer puente Devprayag",
+      "grade": null,
+      "lat": 30.14453,
+      "lon": 78.60135,
+      "pk": 15.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Zona de baño sagrado Nacimiento ganges",
+      "grade": null,
+      "lat": 30.14548,
+      "lon": 78.59776,
+      "pk": 16.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Bhaghirati",
+      "grade": null,
+      "lat": 30.14576,
+      "lon": 78.59765,
+      "pk": 16.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Nacimiento del Ganges",
+      "grade": null,
+      "lat": 30.14525,
+      "lon": 78.59751,
+      "pk": 16.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 30.14467,
+      "lon": 78.59705,
+      "pk": 16.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Tercer puente de Devprayag",
+      "grade": null,
+      "lat": 30.14063,
+      "lon": 78.59674,
+      "pk": 16.85,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 17.02,
