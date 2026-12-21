@@ -439,11 +439,11 @@ function detailHtml(d) {
       ${flow}
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
-      ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
-      ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.page ? `<p class="source"><a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a></p>` : ''}
       ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
+      ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
+      ${SET.hide.apoyo ? '' : supportBlock()}
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
       ${shareHtml(d)}
     </div>`;
