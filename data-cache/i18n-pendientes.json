@@ -1,6 +1,6 @@
 {
  "pages": 1595,
- "missing": 1546,
+ "missing": 1584,
  "list": [
   {
    "t": "Material",
@@ -290,7 +290,7 @@
   },
   {
    "t": "Fotos:",
-   "pages": 615,
+   "pages": 616,
    "langs": [
     "en",
     "ca",
@@ -300,8 +300,8 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Packrafting.cat (Google Fotos), salvo que se indique otra cosa.",
-   "pages": 615,
+   "t": "crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.",
+   "pages": 616,
    "langs": [
     "en",
     "ca",
@@ -312,18 +312,7 @@
   },
   {
    "t": "Trazado:",
-   "pages": 611,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
-   "pages": 500,
+   "pages": 612,
    "langs": [
     "en",
     "ca",
@@ -334,6 +323,17 @@
   },
   {
    "t": "· Packrafting.cat",
+   "pages": 501,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por Sergi Tur",
    "pages": 500,
    "langs": [
     "en",
@@ -355,8 +355,19 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. También está en Wikiloc.",
+   "pages": 471,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "track GPS grabado en el descenso (publicado en",
-   "pages": 469,
+   "pages": 470,
    "langs": [
     "en",
     "ca",
@@ -378,7 +389,7 @@
   },
   {
    "t": "PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 353,
+   "pages": 354,
    "langs": [
     "en",
     "ca",
@@ -389,7 +400,7 @@
   },
   {
    "t": "Rápidos y puntos:",
-   "pages": 353,
+   "pages": 354,
    "langs": [
     "en",
     "ca",
@@ -400,7 +411,7 @@
   },
   {
    "t": "waypoints del track grabado; el PK lo calcula la guía sobre el trazado.",
-   "pages": 353,
+   "pages": 354,
    "langs": [
     "en",
     "ca",
@@ -411,7 +422,7 @@
   },
   {
    "t": "Waypoint del track GPS",
-   "pages": 353,
+   "pages": 354,
    "langs": [
     "en",
     "ca",
@@ -433,7 +444,7 @@
   },
   {
    "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 304,
+   "pages": 303,
    "langs": [
     "en",
     "ca",
@@ -509,8 +520,8 @@
    "example": "/borradores/"
   },
   {
-   "t": "📍 Información práctica",
-   "pages": 290,
+   "t": "Interés",
+   "pages": 291,
    "langs": [
     "en",
     "ca",
@@ -520,7 +531,7 @@
    "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
-   "t": "Interés",
+   "t": "📍 Información práctica",
    "pages": 290,
    "langs": [
     "en",
@@ -762,6 +773,28 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
+   "t": "Track GPS del descenso",
+   "pages": 113,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
+  },
+  {
+   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
+   "pages": 113,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
+  },
+  {
    "t": "Bibliografía",
    "pages": 113,
    "langs": [
@@ -782,28 +815,6 @@
     "it"
    ],
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
-  },
-  {
-   "t": "Track GPS del descenso",
-   "pages": 112,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
-  },
-  {
-   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
-   "pages": 112,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "Furgo / autocaravana",
@@ -1345,17 +1356,6 @@
    "example": "/rios/aude/puicheric-tourozelle/"
   },
   {
-   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
-  },
-  {
    "t": "Ver más fotos (8)",
    "pages": 16,
    "langs": [
@@ -1376,6 +1376,17 @@
     "it"
    ],
    "example": "/cuencas/loira/"
+  },
+  {
+   "t": "hoja de rutas de Packrafting.cat · ruta aportada por un colaborador de Packrafting.cat.",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bergantes/forcall-frontera-castello-teruel/"
   },
   {
    "t": "7 compañeros",
@@ -1620,17 +1631,6 @@
    "example": "/rios/burbia/"
   },
   {
-   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
-  },
-  {
    "t": "Desembarque alt.",
    "pages": 11,
    "langs": [
@@ -1675,17 +1675,6 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
-   "t": "Ver más fotos (44)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabe/t1-alto-cabe/"
-  },
-  {
    "t": "ACA (Catalunya)",
    "pages": 10,
    "langs": [
@@ -1695,6 +1684,17 @@
     "it"
    ],
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
+  },
+  {
+   "t": "Línea recta de embarque a desembarque (no es el recorrido)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dora-baltea/t2-ponte-di-legno-champex-clase-iv-v/"
   },
   {
    "t": "Desembarque la silla",
@@ -1871,6 +1871,17 @@
     "it"
    ],
    "example": "/rios/bukovica/lower/"
+  },
+  {
+   "t": "Ver más fotos (44)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cabe/t1-alto-cabe/"
   },
   {
    "t": "Rápidos y puntos (9)",
@@ -2091,6 +2102,17 @@
     "it"
    ],
    "example": "/rios/ganges/t3-shivpuri-to-rishikesh-clase-ii-iii-2/"
+  },
+  {
+   "t": "Ver más fotos (21)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
   },
   {
    "t": "Primer puente",
@@ -2454,17 +2476,6 @@
     "it"
    ],
    "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
-  },
-  {
-   "t": "Ver más fotos (21)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/guil/t1-de-abries-a-aiguilles/"
   },
   {
    "t": "Caide Youtube",
@@ -3226,6 +3237,17 @@
    "example": "/rios/deza/t1-train-section/"
   },
   {
+   "t": "Ésera – Integral- Campo a Perrarua",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/esera/integral-campo-a-perrarua/"
+  },
+  {
    "t": "Ver más fotos (45)",
    "pages": 6,
    "langs": [
@@ -3279,28 +3301,6 @@
     "it"
    ],
    "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
-  },
-  {
-   "t": "Rapidos finales",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
-  },
-  {
-   "t": "Yellow Ledbetter - Pearl Jam",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   }
  ]
 }

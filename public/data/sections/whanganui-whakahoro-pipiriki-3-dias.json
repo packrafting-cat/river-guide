@@ -43,6 +43,8 @@
   "date": "2026-11-23",
   "wikilocId": "298130093",
   "gpxId": "1dEGYSRWndrchAmTzD0wqFyldyEy21Q7B",
+  "publicGpx": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.gpx",
+  "publicKml": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.kml",
   "flatwater": false,
   "verified": true,
   "blogState": null,
@@ -177,7 +179,7 @@
     }
   ],
   "albums": null,
-  "imageCaption": null,
+  "imageCaption": "Fotografía aportada por Borja Ramos (Wikiloc · brj 7)",
   "imageAlt": "Vista de la vegetación y el barranco en el entorno del Whanganui",
   "videos": null,
   "links": {
@@ -185,19 +187,6 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.kml"
   },
-  "countries": null,
-  "track": {
-    "km": 95.88,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/whanganui/whakahoro-pipiriki-3-dias/",
-  "engagement": null,
-  "profile": null,
-  "split": null,
-  "durationEst": null,
-  "publicGpx": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.gpx",
-  "publicKml": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/whanganui-whakahoro-pipiriki-3-dias.kml",
   "points": [
     {
       "type": "bridge",
@@ -229,5 +218,22 @@
       "desc": null,
       "src": "gpx"
     }
-  ]
+  ],
+  "countries": null,
+  "track": {
+    "km": 95.88,
+    "matched": true,
+    "source": "gpx"
+  },
+  "page": "/rios/whanganui/whakahoro-pipiriki-3-dias/",
+  "engagement": null,
+  "profile": {
+    "km": 95,
+    "drop": 61,
+    "grad": 0.6,
+    "top": 3.9,
+    "src": "gpx"
+  },
+  "split": null,
+  "durationEst": null
 }

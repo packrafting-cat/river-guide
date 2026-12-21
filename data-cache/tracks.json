@@ -4781,11 +4781,12 @@
   "at": "2026-12-16T18:53:11.178Z"
  },
  "whanganui-whakahoro-pipiriki-3-dias": {
-  "key": "d9bbed67e910",
-  "status": "fail",
-  "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 1,
-  "at": "2026-12-21T09:52:55.027Z"
+  "key": "09bc630f4c07",
+  "status": "ok",
+  "km": 95.88,
+  "matched": true,
+  "source": "gpx",
+  "at": "2026-12-21T10:42:34.611Z"
  },
  "zeta-lower": {
   "key": "6979c4744c4c",
