@@ -1,6 +1,6 @@
 {
  "pages": 1557,
- "missing": 1536,
+ "missing": 1535,
  "list": [
   {
    "t": "Material",
@@ -1005,17 +1005,6 @@
   },
   {
    "t": "Disponible",
-   "pages": 46,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Pídelo",
    "pages": 46,
    "langs": [
     "en",
@@ -3293,6 +3282,17 @@
   },
   {
    "t": "Fotos espectaculares",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/t1-fort-kluze-a-la-entrada-al-canon-final-abandono-por-rajada-de-packr/"
+  },
+  {
+   "t": "Las gorgas estan muy cerca de la salida",
    "pages": 6,
    "langs": [
     "en",
