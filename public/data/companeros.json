@@ -161,6 +161,26 @@
     ]
   },
   {
+    "id": "dirk-howing",
+    "name": "Dirk Howing",
+    "avatar": null,
+    "socio": true,
+    "role": "destacado",
+    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
+    "descents": 33,
+    "days": 24,
+    "first": "2025-08-06",
+    "last": "2026-12-20",
+    "rivers": 11,
+    "km": 386,
+    "countries": [
+      "España",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Francia"
+    ]
+  },
+  {
     "id": "chris-cuozzo",
     "name": "Chris Cuozzo",
     "avatar": null,
@@ -178,26 +198,6 @@
       "Italia",
       "Francia",
       "India"
-    ]
-  },
-  {
-    "id": "dirk-howing",
-    "name": "Dirk Howing",
-    "avatar": null,
-    "socio": true,
-    "role": "destacado",
-    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
-    "descents": 31,
-    "days": 22,
-    "first": "2025-08-06",
-    "last": "2026-09-27",
-    "rivers": 10,
-    "km": 379,
-    "countries": [
-      "España",
-      "Bosnia y Herzegovina",
-      "Montenegro",
-      "Francia"
     ]
   },
   {
@@ -605,6 +605,22 @@
     ]
   },
   {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 10,
+    "days": 6,
+    "first": "2025-04-05",
+    "last": "2026-12-20",
+    "rivers": 4,
+    "km": 62,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "amit",
     "name": "Amit",
     "avatar": null,
@@ -660,22 +676,6 @@
     "km": 122,
     "countries": [
       "India"
-    ]
-  },
-  {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 9,
-    "days": 5,
-    "first": "2025-04-05",
-    "last": "2026-08-30",
-    "rivers": 4,
-    "km": 59,
-    "countries": [
-      "España"
     ]
   },
   {

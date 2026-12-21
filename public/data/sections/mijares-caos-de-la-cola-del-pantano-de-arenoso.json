@@ -260,7 +260,8 @@
     "https://lh3.googleusercontent.com/pw/AP1GczNWDGRPyGBaXIxPn3lDMlIvT8IUHyhNqEdq7qLCvO7HSokRrVlpBJqHWvDHiraOGTZZCbsN_xud0ZfOngU25EzgKg8H4t-DYs4BEwi0cRU8shSLQSu7"
   ],
   "albums": [
-    "https://photos.app.goo.gl/JPLAJ7mGN1Gndv5H9"
+    "https://photos.app.goo.gl/JPLAJ7mGN1Gndv5H9",
+    "https://photos.app.goo.gl/CMZb7QSohszgzd3YA"
   ],
   "imageCaption": null,
   "imageAlt": null,
@@ -271,11 +272,37 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "photos": "https://photos.app.goo.gl/JPLAJ7mGN1Gndv5H9",
+    "photos2": "https://photos.app.goo.gl/CMZb7QSohszgzd3YA",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121566826.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121566826.kml",
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2d2ee194-c03c-11ee-9c23-3b5ac9950927"
   },
-  "companions": [],
+  "companions": [
+    "dirk-howing"
+  ],
+  "repeats": 2,
+  "points": [
+    {
+      "type": "putin",
+      "name": "Campo de fútbol de la Monzona",
+      "grade": null,
+      "lat": 40.11977,
+      "lon": -0.6095,
+      "pk": 0.39,
+      "desc": "Embarque utilizado en el descenso del 19/12/2026.",
+      "src": "hoja"
+    },
+    {
+      "type": "takeout",
+      "name": "Cerca del puente de Puebla de Arenoso",
+      "grade": null,
+      "lat": 40.10737,
+      "lon": -0.59284,
+      "pk": 2.8,
+      "desc": "Desembarque utilizado en el descenso del 19/12/2026.",
+      "src": "hoja"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 2.8,

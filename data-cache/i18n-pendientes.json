@@ -1,5 +1,5 @@
 {
- "pages": 1563,
+ "pages": 1564,
  "missing": 1109,
  "list": [
   {
@@ -422,7 +422,7 @@
   },
   {
    "t": "PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 272,
+   "pages": 273,
    "langs": [
     "en",
     "ca",
@@ -477,7 +477,7 @@
   },
   {
    "t": "Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos):",
-   "pages": 261,
+   "pages": 260,
    "langs": [
     "en",
     "ca",
@@ -609,7 +609,7 @@
   },
   {
    "t": "Con",
-   "pages": 206,
+   "pages": 208,
    "langs": [
     "en",
     "ca",
@@ -1082,7 +1082,7 @@
   },
   {
    "t": "Embarque alt.",
-   "pages": 69,
+   "pages": 70,
    "langs": [
     "en",
     "ca",
@@ -1741,6 +1741,17 @@
    "example": "/rios/biostica/biostica/"
   },
   {
+   "t": "Dirk Howing",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/dirk-howing/"
+  },
+  {
    "t": "Ródano › Durance",
    "pages": 20,
    "langs": [
@@ -1838,17 +1849,6 @@
     "it"
    ],
    "example": "/rios/durance/slalom-l-argentiere-la-bessee/"
-  },
-  {
-   "t": "Dirk Howing",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Edu Porras",
@@ -2456,6 +2456,17 @@
    "example": "/rios/dochart/falls-of-dochart/"
   },
   {
+   "t": "Desembarque alt.",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
    "t": "Ester",
    "pages": 11,
    "langs": [
@@ -2597,17 +2608,6 @@
     "it"
    ],
    "example": "/rios/dochart/falls-of-dochart/"
-  },
-  {
-   "t": "Desembarque alt.",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
   },
   {
    "t": "Andoni",
@@ -3204,6 +3204,17 @@
    "example": "/rios/nive-irrobi/puente-de-noblia-paso-de-roland-campo-eslalom-itxassou/"
   },
   {
+   "t": "Josemi Fortea",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/josemi-fortea/"
+  },
+  {
    "t": "Ulla › Deza",
    "pages": 7,
    "langs": [
@@ -3282,17 +3293,6 @@
   },
   {
    "t": "Mayan White Water",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rutas de packraft y kayak en México",
    "pages": 7,
    "langs": [
     "en",
