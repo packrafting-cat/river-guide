@@ -166,7 +166,6 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !s.slalom && s.track?.loop && ['Track', s.split?.mode === 'canal' ? '<span class="loop-badge" title="Se baja el río y se vuelve remando por el canal: todo el recorrido es en el agua.">↻ Ruta circular por el agua</span>' : '<span class="loop-badge" title="El GPX empieza y acaba en el mismo sitio: incluye la vuelta (a pie, en bici…), no solo el descenso. El trazado solo por el cauce está pendiente.">↻ Ruta circular</span>'],
-    ['Tipo', KIND[s.kind] + (s.craft === 'kayak' ? ' · kayak' : '')],
     s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
     s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
     s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
@@ -213,7 +212,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
       <nav class="tr-crumbs" aria-label="Migas de pan">${crumbs.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('<span>›</span>')}<span>›</span><b>${esc(s.section)}</b></nav>
       <header class="tr-head">
         <div>
-          <h1>${esc(s.river)} <span>· ${esc(s.section)}</span></h1>
+          <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc((KIND[s.kind] || 'Otro') + (s.craft === 'kayak' ? ' · kayak' : ''))}</small>` : ''}</h1>
           ${place ? `<p class="tr-place">${[
             s.area && `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`,
             s.region && `<a href="/?${new URLSearchParams(s.country ? { pais: s.country, region: s.region } : { region: s.region })}" title="Ver en el mapa los tramos de ${esc(s.region)}">${esc(s.region)}</a>`,
