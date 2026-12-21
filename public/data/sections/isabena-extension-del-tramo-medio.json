@@ -52,7 +52,7 @@
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",
