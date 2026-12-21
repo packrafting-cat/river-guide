@@ -1,4 +1,4 @@
-// Página de un río (/rios/<río>/, backlog 99): mapa con todos los tramos coloreados por clase y
+// Página de un río (/rios/<río>/, backlog 99), y también de país, región y cuenca (56): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
 import { mountFlowStatus } from './flow-live.js?v=7';
 
@@ -27,6 +27,12 @@ if (el && window.L && secs.length) {
   const go = (s) => () => { location.href = s.p; };
   const lineLayer = L.layerGroup().addTo(map);
   const pinLayer = L.layerGroup().addTo(map);
+  // Muchos tramos (país, región, cuenca): un solo fichero con todos los trazados en vez de uno por tramo.
+  const many = secs.filter((s) => s.t).length > 12;
+  const allTracks = many ? fetch('/data/tracks-all.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null;
+  const trackOf = (s) => (many
+    ? allTracks.then((all) => (all[s.id]?.c ? { coords: all[s.id].c } : null))
+    : fetch(`/data/tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
   for (const s of secs) {
     bounds.extend(s.s);
     if (s.e) bounds.extend(s.e);
@@ -35,7 +41,7 @@ if (el && window.L && secs.length) {
     L.circleMarker(s.s, { radius: 7, color: '#fff', weight: 2, fillColor: s.c, fillOpacity: 1 })
       .bindTooltip(`${tip(s)}<br><small>Embarque · toca para abrir la ficha</small>`).on('click', go(s)).addTo(pinLayer);
     if (s.t) {
-      fetch(`/data/tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)).then((t) => {
+      trackOf(s).then((t) => {
         if (!t?.coords?.length) return;
         if (dash) lineLayer.removeLayer(dash);
         L.polyline(t.coords, { color: '#fff', weight: 8, opacity: 0.85, interactive: false }).addTo(lineLayer);

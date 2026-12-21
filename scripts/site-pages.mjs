@@ -13,7 +13,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { buildIndexPages } from './index-pages.mjs';
-import { buildSectionPages, riverSlug, basinGroups } from './section-pages.mjs';
+import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable } from './section-pages.mjs';
 import { basinPath } from '../public/js/basins.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -158,6 +158,11 @@ function sitemap(sections, site, lastmod) {
   for (const [p, list] of byRiver) pages.push({ p, t: newest(list) });
   pages.push({ p: '/cuencas/', t: all });
   for (const [name, list] of basinGroups(verified)) pages.push({ p: basinPath(name), t: newest(list) });
+  pages.push({ p: '/paises/', t: all });
+  for (const g of placeGroups(sections)) {
+    if (placeIndexable(g)) pages.push({ p: g.path, t: newest(g.list.filter((s) => s.verified)) });
+    for (const r of g.regions.values()) if (placeIndexable(r)) pages.push({ p: r.path, t: newest(r.list.filter((s) => s.verified)) });
+  }
   for (const s of verified) pages.push({ p: s.page, t: lastmod[s.id] });
 
   const loc = (lang, p) => `${site}${lang === 'es' ? '' : `/${lang}`}${p}`;
