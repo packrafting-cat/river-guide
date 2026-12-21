@@ -8,6 +8,14 @@ import { simplify } from './river-tracks.mjs';
  * remando por el canal de Llangollen). También vale poner «canal» en la columna Transporte. */
 const WATER_RETURN = new Set(['dee-horseshoe-llangollen', 'dee-repeticion-tramo-clasico-horseshoe-llangollen']);
 
+/** Circulares en las que la detección sale al revés (GPX mal grabado): el río es la otra parte del GPX.
+ * Se intercambian río y tierra: el río pasa a ser lo que se había tomado por aproximación (o vuelta).
+ * rev: el GPX recorre el río aguas arriba; las flechas de la corriente se dibujan al revés. */
+const SWAP_SPLIT = new Set(['bergantes-forcall-frontera-castello-teruel']);
+const swap = (sp) => (sp.before >= sp.after
+  ? { ...sp, river: sp.before, before: 0, after: Math.round((sp.river + sp.after) * 10) / 10, src: 'manual', rev: true }
+  : { ...sp, river: sp.after, before: Math.round((sp.before + sp.river) * 10) / 10, after: 0, src: 'manual', rev: true });
+
 /**
  * Reparte el GPX `t` (/data/tracks/<id>.json) del tramo `s` entre el río y la parte en tierra (a pie, en
  * bici…). El río va del punto del GPX más cercano al embarque de la hoja al más cercano al desembarque
@@ -19,6 +27,11 @@ const WATER_RETURN = new Set(['dee-horseshoe-llangollen', 'dee-repeticion-tramo-
  * El modo en tierra sale de la columna Transporte.
  */
 export function gpsSplit(s, t) {
+  const sp = detectSplit(s, t);
+  return sp && SWAP_SPLIT.has(s.id) ? swap(sp) : sp;
+}
+
+function detectSplit(s, t) {
   if (!s.track || s.kind !== 'river' || s.slalom) return null;
   if (!t || t.source !== 'GPX' || !(t.coords?.length >= 10)) return null;
   const c = t.coords, d = [0];

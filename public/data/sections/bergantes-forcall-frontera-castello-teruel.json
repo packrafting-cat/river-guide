@@ -176,11 +176,12 @@
     "src": "gpx"
   },
   "split": {
-    "river": 16.4,
-    "before": 23.3,
-    "after": 0,
+    "river": 23.3,
+    "before": 0,
+    "after": 16.4,
     "mode": "car",
-    "src": "auto"
+    "src": "manual",
+    "rev": true
   },
   "durationEst": null
 }
