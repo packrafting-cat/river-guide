@@ -121,7 +121,48 @@ function saveLayers() {
   try { localStorage.setItem('rg-capa', [...layersOn].join(',')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
+// Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
+// de Mayan Whitewater. Datos de las pestañas «Sierra Ríos» y «Estaciones MWW»; se cargan al activarlas.
+const guidesLayer = L.layerGroup();
+const stationsLayer = L.layerGroup();
+const extLoaded = { guias: false, estaciones: false };
+const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
+async function loadExternal(key) {
+  if (extLoaded[key]) return;
+  extLoaded[key] = true;
+  if (key === 'guias') {
+    const d = await fetch('/data/guias-externas.json').then((r) => r.json()).catch(() => null);
+    if (!d) return;
+    for (const s of d.sections) {
+      if (!s.start) continue;
+      const m = L.circleMarker(s.start, { radius: 6, color: '#b45309', weight: 2, fillColor: '#fbbf24', fillOpacity: 0.85, dashArray: '3 2' });
+      const facts = [s.km && `${s.km} km`, s.grade && `clase ${s.grade}`, s.gradient && `${s.gradient} m/km`, s.days && `${s.days} días`, s.portages && `porteos: ${s.portages}`].filter(Boolean).join(' · ');
+      m.bindPopup(`<b>${esc(s.section)}</b>${s.basin ? ` <small>(cuenca ${esc(s.basin)})</small>` : ''}<br>${esc(s.from || '?')} → ${esc(s.to || '?')}<br>${esc(facts)}`
+        + `${s.shuttle ? `<br><small>Shuttle: ${esc(s.shuttle)}</small>` : ''}`
+        + `<br><small>Ubicación aproximada (sin verificar). Fuente: ${extLink(d.source.url, d.source.name)}</small>`);
+      if (s.end) m.on('popupopen', () => { if (!m._line) m._line = L.polyline([s.start, s.end], { color: '#b45309', weight: 2, dashArray: '4 6' }); guidesLayer.addLayer(m._line); })
+        .on('popupclose', () => m._line && guidesLayer.removeLayer(m._line));
+      guidesLayer.addLayer(m);
+    }
+  } else {
+    const d = await fetch('/data/estaciones-externas.json').then((r) => r.json()).catch(() => null);
+    if (!d) return;
+    for (const s of d.stations) {
+      const flow = /caudal|nivel/i.test(s.kind || '');
+      const m = L.circleMarker([s.lat, s.lon], { radius: 5, color: '#fff', weight: 1.5, fillColor: flow ? '#0e7490' : '#7c3aed', fillOpacity: 0.9 });
+      m.bindPopup(`<b>${esc(s.name)}</b>${s.river ? `<br>${esc(s.river)}` : ''}<br><small>${esc(s.kind || '')}${s.country ? ` · ${esc(s.country)}` : ''}</small>`
+        + `<br>${extLink(s.url, `Ver en ${s.agency || 'la fuente'}`)}<br><small>Recopilada por ${extLink(d.source.url, d.source.name)}</small>`);
+      stationsLayer.addLayer(m);
+    }
+  }
+}
 map.on('overlayadd overlayremove', async (e) => {
+  const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
+  if (ext) {
+    if (e.type === 'overlayadd') { layersOn.add(ext); await loadExternal(ext); } else layersOn.delete(ext);
+    saveLayers();
+    return;
+  }
   const key = e.layer === cluster ? 'puntos' : e.layer === tracksLayer ? 'trazados' : null;
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
@@ -132,7 +173,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer }, { position: 'topright' }).addTo(map);
+  { 'Puntos de inicio': cluster, 'Trazados (GPS o cauce)': tracksLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
 
 const selectionLayer = L.layerGroup().addTo(map);
 const markers = new Map();
@@ -583,6 +624,8 @@ function initialView() {
     } else state.exp = '';
   }
   if (layersOn.has('puntos')) map.addLayer(cluster);
+  if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
+  if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) {
     map.addLayer(tracksLayer);
     fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => { tracksData = d; renderTracks(filtered()); });
