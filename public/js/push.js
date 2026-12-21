@@ -73,7 +73,8 @@ export async function setFollow(sid, on, flow) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'server');
   stateCache = null;
-  return on;
+  // Con flow devuelve la respuesta (incluye «now»: cómo está el caudal ahora); sin flow, on como siempre.
+  return typeof flow === 'boolean' ? j : on;
 }
 
 export const pushSupport = () => (isIOS && !standalone ? 'ios' : supported ? 'ok' : 'no');

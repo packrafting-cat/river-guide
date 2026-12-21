@@ -177,6 +177,17 @@ function bindForm(block, d) {
   });
 }
 
+/** 54 · Primera línea del mensaje al activar el aviso: cómo está el caudal ahora mismo. */
+export function flowNowText(n) {
+  if (!n) return '';
+  const v = `${n.on === 'q' ? 'caudal' : 'nivel'} ${Number(n.value).toLocaleString('es-ES', { maximumFractionDigits: n.value < 10 ? 2 : 1 })} ${n.unit}`;
+  const ref = n.range ? ` (${n.range}, según ${n.src})` : '';
+  if (n.stale) return `La última lectura de la estación es de hace más de 3 horas (${v}${ref}).\n\n`;
+  if (n.inRange) return `🌊 Ahora mismo ya está en su punto: ${v}${ref}. Como ya está dentro, el primer aviso llegará la próxima vez que salga del rango y vuelva a entrar.\n\n`;
+  const lv = { vlow: 'por debajo del mínimo', low: 'bajo', high: 'alto', vhigh: 'por encima del máximo' }[n.level] || 'fuera del rango';
+  return `Ahora mismo está ${lv}: ${v}${ref}.\n\n`;
+}
+
 const pushBlocked = (support) => {
   if (support === 'ios') { alert('En iPhone y iPad, para recibir avisos añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono.'); return true; }
   if (support === 'no') { alert('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return true; }
@@ -204,8 +215,8 @@ async function bindFollow(btn, d, fbtn) {
     fbtn.disabled = true;
     // Activar el aviso por caudal sigue el tramo; quitarlo deja el tramo seguido.
     try {
-      await setFollow(d.id, true, on); paintFlow(on); paint(true);
-      if (on) alert('Te avisaremos cuando el caudal de este tramo entre en su punto (lo miramos cada hora). Seguirás recibiendo también los avisos de cambios de la ficha.\n\nEl aviso es orientativo: comprueba siempre el caudal, la previsión y el estado del río antes de salir.');
+      const res = await setFollow(d.id, true, on); paintFlow(on); paint(true);
+      if (on) alert(`${flowNowText(res?.now)}Te avisaremos cuando el caudal de este tramo entre en su punto (lo miramos cada hora). Seguirás recibiendo también los avisos de cambios de la ficha.\n\nEl aviso es orientativo: comprueba siempre el caudal, la previsión y el estado del río antes de salir.`);
     } catch (e) { pushError(e); }
     fbtn.disabled = false;
   });

@@ -98,6 +98,28 @@ async function alertList(env, request) {
   return list;
 }
 
+/**
+ * Cómo está ahora el tramo, para decírselo a quien acaba de activar el aviso (no envía nada ni cambia el
+ * estado guardado). Devuelve { level, inRange, value, on, unit, range, t, stale } o null si no hay datos.
+ */
+export async function flowNow(db, env, request, sid) {
+  const tr = (await alertList(env, request)).get(sid);
+  if (!tr) return null;
+  let last = null;
+  for (const key of tr.stations) {
+    const l = await lastOf(db, key);
+    if (l && (!last || l.t > last.t)) last = l;
+  }
+  const j = judge(last, tr.ranges);
+  if (!j || !j.level) return null;
+  const r = j.r;
+  return {
+    level: j.level, inRange: isIn(j.level), value: j.v, on: j.on, unit: j.on === 'q' ? 'm³/s' : 'm', t: j.t,
+    stale: Date.now() - j.t > STALE, src: r.src,
+    range: r.gmin != null ? `ideal ${nf(r.gmin)}–${fmt(r.gmax, j.on)}` : [r.min != null && `mín. ${fmt(r.min, j.on)}`, r.max != null && `máx. ${fmt(r.max, j.on)}`].filter(Boolean).join(' · '),
+  };
+}
+
 /** Evalúa los tramos con aviso por caudal y guarda los mensajes que toca enviar. */
 export async function flowAlerts(db, env, request) {
   const dry = new URL(request.url).searchParams.get('dry') === '1';

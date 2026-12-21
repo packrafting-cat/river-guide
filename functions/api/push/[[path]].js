@@ -26,7 +26,7 @@
  */
 
 import { enc, fromB64u, schema, vapid, saveMessage, pushTo, isAdmin } from '../../_lib/push.js';
-import { flowAlerts } from '../../_lib/flow-alerts.js';
+import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'river-guide-notify';
@@ -92,7 +92,7 @@ async function state(request, db) {
   return json({ subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
 }
 
-async function follow(request, db) {
+async function follow(request, env, db) {
   const { endpoint, sid, on, flow } = await request.json();
   if (!endpoint || !/^[a-z0-9-]{1,140}$/.test(String(sid || ''))) return json({ error: 'datos no válidos' }, 400);
   const sub = await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first();
@@ -106,7 +106,10 @@ async function follow(request, db) {
   } else {
     await db.prepare('DELETE FROM follows WHERE endpoint = ? AND sid = ?').bind(endpoint, sid).run();
   }
-  return json({ ok: true, following: !!on, flow: !!on && flow === true });
+  // Al activar el aviso por caudal, cómo está el tramo ahora mismo (para decirlo en la ficha).
+  let now = null;
+  if (on && flow === true) now = await flowNow(db, env, request, sid).catch(() => null);
+  return json({ ok: true, following: !!on, flow: !!on && flow === true, ...(now ? { now } : {}) });
 }
 
 /** Marca este dispositivo como el del administrador (recibe avisos de correcciones y comentarios). */
@@ -172,7 +175,7 @@ export async function onRequest(context) {
     if (m === 'POST' && route === 'subscribe') return subscribe(request, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
     if (m === 'POST' && route === 'state') return state(request, db);
-    if (m === 'POST' && route === 'follow') return follow(request, db);
+    if (m === 'POST' && route === 'follow') return follow(request, env, db);
     if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);
     if (m === 'POST' && route === 'notify') return notify(request, env, db);
     if (m === 'POST' && route === 'flow-alerts') {
