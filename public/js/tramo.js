@@ -21,6 +21,14 @@ const trackPromise = data.track
   ? fetch(`/data/tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   : Promise.resolve(null);
 
+// Variantes del tramo (otros embarques y desembarques): su trazado se pide al usarlo.
+const vTracks = new Map();
+const variantTrack = (id) => {
+  if (!vTracks.has(id)) vTracks.set(id, fetch(`/data/tracks/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  return vTracks.get(id);
+};
+let showVariantOnMap = null;
+
 // ------------------------------------------------------------------ mapa
 // Mismas capas que el mapa general: fondo (topográfico, callejero, satélite; por defecto el de /ajustes/),
 // «Este tramo» y, opcionales, los puntos de inicio y los trazados de los demás tramos.
@@ -132,6 +140,26 @@ if (el && window.L && data.start) {
         });
       }
     }).catch(() => {});
+  }
+
+  // Variantes: «Ver en el mapa» dibuja su recorrido (morado, discontinuo) con su embarque y desembarque.
+  if (data.variants?.length) {
+    const vLayer = L.layerGroup().addTo(map);
+    showVariantOnMap = async (id) => {
+      const v = data.variants.find((x) => x.id === id);
+      if (!v) return;
+      vLayer.clearLayers();
+      const t = v.track ? await variantTrack(id) : null;
+      const line = t?.coords?.length > 1 ? t.coords : [v.start, v.end].filter(Boolean);
+      const name = `<b>Variante</b><br>${esc(v.n)}${v.km ? ` · ${fmt(v.km, 1)} km` : ''}`;
+      if (line.length > 1) L.polyline(line, { color: '#7b3fa0', weight: 5, opacity: 0.85, dashArray: '9 7' }).bindTooltip(name, { sticky: true }).addTo(vLayer);
+      if (v.start) L.circleMarker(v.start, { radius: 8, color: '#fff', weight: 2, fillColor: '#7b3fa0', fillOpacity: 1 }).bindTooltip(`${name}<br>Embarque alternativo`).addTo(vLayer);
+      if (v.end) L.circleMarker(v.end, { radius: 7, color: '#7b3fa0', weight: 3, fillColor: '#fff', fillOpacity: 1 }).bindTooltip(`${name}<br>Desembarque alternativo`).addTo(vLayer);
+      map.fitBounds(L.latLngBounds(line).extend(pts), { paddingTopLeft: [50, 56], paddingBottomRight: [50, 40], maxZoom: 15 });
+      document.getElementById('mapa')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('.tr-variants li.on').forEach((x) => x.classList.remove('on'));
+      document.querySelector(`.tr-variants li[data-v="${CSS.escape(id)}"]`)?.classList.add('on');
+    };
   }
 
   // Capas de los demás tramos: se cargan la primera vez que se activan; la elección se recuerda.
@@ -445,13 +473,13 @@ function bindProfileMarks(box) {
   }
 }
 
-async function profile() {
+async function profile(trackP = trackPromise, ctx = data) {
   const box = $('#tr-profile');
   if (!box) return;
-  const t = await trackPromise;
+  const t = await trackP;
   let line = t?.coords?.length > 1 ? t.coords : null;
   const straight = !line;
-  if (!line && data.start && data.end) line = [data.start, data.end];
+  if (!line && ctx.start && ctx.end) line = [ctx.start, ctx.end];
   if (!line) { box.innerHTML = '<p class="note">Sin coordenadas de desembarque: no se puede calcular el perfil.</p>'; return; }
   // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
   // embarque y desembarque y la pendiente media con los km de la hoja.
@@ -459,11 +487,11 @@ async function profile() {
   if (t?.ele?.length === t?.coords?.length && t.ele.filter((e) => e != null).length > 5) {
     let acc = 0;
     const raw = t.coords.map((p, i) => { if (i) acc += dist(t.coords[i - 1], p); return { d: acc, e: t.ele[i] }; }).filter((x) => x.e != null);
-    const pr = riverProfile(raw.map((x) => x.d), raw.map((x) => x.e), { loop: !!data.loop, river: !data.kind || data.kind === 'river' });
+    const pr = riverProfile(raw.map((x) => x.d), raw.map((x) => x.e), { loop: !!ctx.loop, river: !ctx.kind || ctx.kind === 'river' });
     drawProfile(box, pr.d.map((d) => ({ d })), pr.e, pr.d[pr.d.length - 1], 'gps', pr.from, pr.to, line);
     return;
   }
-  const pts = straight ? [{ p: data.start, d: 0 }, { p: data.end, d: data.km || dist(data.start, data.end) }] : resample(line, 80);
+  const pts = straight ? [{ p: ctx.start, d: 0 }, { p: ctx.end, d: ctx.km || dist(ctx.start, ctx.end) }] : resample(line, 80);
   try {
     const q = new URLSearchParams({ latitude: pts.map((x) => x.p[0].toFixed(5)).join(','), longitude: pts.map((x) => x.p[1].toFixed(5)).join(',') });
     const res = await fetch(`https://api.open-meteo.com/v1/elevation?${q}`);
@@ -535,6 +563,21 @@ document.addEventListener('click', async (e) => {
 });
 
 profile();
+// Perfil de cada variante: los botones del bloque «Variantes y GPX» y los del propio perfil.
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-vmap]');
+  if (m) { showVariantOnMap?.(m.dataset.vmap); return; }
+  const b = e.target.closest('[data-vprof]');
+  if (!b) return;
+  const id = b.dataset.vprof;
+  const v = id ? data.variants?.find((x) => x.id === id) : null;
+  if (id && !v) return;
+  document.querySelectorAll('.tr-pvar [data-vprof]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vprof === id)));
+  const box = $('#tr-profile');
+  if (box) box.innerHTML = '<p class="note">Calculando el perfil…</p>';
+  profile(v ? variantTrack(id) : trackPromise, v || data);
+  if (!b.closest('.tr-pvar')) document.getElementById('perfil')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 // Selector de la previsión: Open-Meteo (tabla de 7 días) o Windy (mapa incrustado).
 // La fuente por defecto se elige en /ajustes/; el cambio en la ficha solo vale para esta visita.

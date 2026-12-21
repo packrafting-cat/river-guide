@@ -46,7 +46,7 @@ import { pagePath, descentKey } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
-import { applyPoints } from './points.mjs';
+import { applyPoints, project, distKm } from './points.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -467,6 +467,12 @@ function buildSection(get, id, sourceRow) {
     storeGpx: (clean(get('GPX')).match(/\/api\/gpx\/(p\d+)\.gpx/) || [])[1] || null,
     flatwater,
     verified: clean(get('Map')) === '1',
+    // Tramo realizado: la fila (o alguna del grupo) cuenta descensos («#»), km remados («Km1») o tiene fecha.
+    // Sin nada de eso es información de guía (tramo aún no bajado): el mapa lo marca aparte.
+    done: (num(get('#')) || 0) > 0 || (num(get('Km1')) || 0) > 0 || !!parseDate(get('Dia')),
+    // «Variante de»: nombre del tramo principal del mismo río (o «Río|Tramo»). La fila no tiene ficha
+    // propia: sus embarques, desembarques, GPX y perfil salen en la ficha del principal.
+    variantOf: clean(get('Variante de')) || undefined,
     blogState,
     // Fila de la pestaña «Rutas» de la que sale el tramo (1 = cabecera).
     source: { sheet: SHEET_RANGE, row: sourceRow },
@@ -538,6 +544,7 @@ const toIndex = (s) => ({
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
+  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
@@ -578,6 +585,8 @@ async function main() {
   }
 
   const sections = rows ? sectionsFromRows(rows) : await sectionsFromDisk();
+  // Sin la hoja, las variantes (que no tienen ficha propia) salen de la copia de la última sincronización.
+  if (!rows && existsSync(VARIANTS_FILE)) sections.push(...JSON.parse(await readFile(VARIANTS_FILE, 'utf8')));
 
   // Trazados por el cauce (solo se calculan los nuevos o los que cambian de coordenadas).
   if (!Object.keys(WLGPX).length) await loadWikilocGpx();
@@ -640,6 +649,7 @@ async function main() {
     s.split = gpsSplit(s);
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
+  await extractVariants(sections, tracks);
   if (rows) await writeRepeatRedirects(sections);
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);
@@ -1375,10 +1385,20 @@ function mergeRepeats(sections) {
     const others = Math.max(0, ...list.map((s) => s.companionsOthers || 0));
     if (others) best.companionsOthers = others;
     best.repeats = list.length; // filas (descensos) de la hoja que forman la ficha
+    best.done = list.some((s) => s.done);
+    if (!best.variantOf) best.variantOf = list.find((s) => s.variantOf)?.variantOf;
     out.push(best);
     groupId.set(k, id);
   }
   for (const id of dropped) if (!out.some((s) => s.id === id)) delete rawCoords[id];
+  // Variantes: «Variante de» apunta al tramo principal por su nombre (o «Río|Tramo»), pasando por los alias.
+  for (const s of out) {
+    if (!s.variantOf) continue;
+    const k = groupOf(s.variantOf.includes('|') ? repeatKey(s.variantOf) : descentKey(s.river, s.variantOf));
+    const pid = groupId.get(k);
+    if (pid && pid !== s.id) s.variantOfId = pid;
+    else console.warn(`Variante sin tramo principal: fila ${s.source.row} «${s.river} · ${s.section}» → «${s.variantOf}»`);
+  }
   const fix = (id) => (id && REPEATS.has(id) ? REPEATS.get(id).to : id);
   const okOf = new Map(out.map((s) => [s.id, s.verified ? 1 : 0]));
   for (const e of calendar.entries) {
@@ -1390,6 +1410,69 @@ function mergeRepeats(sections) {
   for (const p of photoPicks) p.id = fix(p.id);
   if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
   return out.sort((a, b) => a.source.row - b.source.row);
+}
+
+// ------------------------------------------------------------------ variantes de un tramo
+// Una variante (otro embarque o desembarque, otra longitud) se procesa como un tramo más (trazado, puntos,
+// perfil) y al final se quita de la lista: su ficha pasa a ser la del principal, que gana la lista
+// «Variantes y GPX» (s.variants) y sus embarques y desembarques como puntos alternativos con PK.
+const VARIANTS_FILE = path.join(CACHE, 'variant-sections.json');
+const r2 = (n) => (n == null ? null : Math.round(n * 100) / 100);
+async function extractVariants(sections, tracks) {
+  const byId = new Map(sections.map((s) => [s.id, s]));
+  const vars = sections.filter((s) => s.variantOfId && byId.has(s.variantOfId) && !byId.get(s.variantOfId).variantOfId);
+  await writeIfChanged(VARIANTS_FILE, vars.map((v) => { const c = { ...v }; delete c.variants; return c; }));
+  if (!vars.length) return;
+  const daysOf = (id) => [...new Set(calendar.entries.filter((e) => e.id === id && (e.n || e.kp)).map((e) => e.d))].sort();
+  const byP = new Map();
+  for (const v of vars) { if (!byP.has(v.variantOfId)) byP.set(v.variantOfId, []); byP.get(v.variantOfId).push(v); }
+  for (const [pid, list] of byP) {
+    const p = byId.get(pid);
+    let coords = null;
+    try { const t = JSON.parse(await readFile(path.join(TRACKS, `${pid}.json`), 'utf8')); if (t.coords?.length > 1) coords = t.coords; } catch {}
+    const pKm = tracks.get(pid)?.km || p.km || null;
+    const pts = (p.points || []).filter((q) => q.src !== 'variante');
+    const near = (a, b, km) => a && b && distKm(a, b) < km;
+    const alt = (type, ll, name, v) => {
+      if (!ll || near(ll, p.start, 0.3) || near(ll, p.end, 0.3)) return;
+      if (pts.some((q) => q.src === 'variante' && q.type === type && near([q.lat, q.lon], ll, 0.15))) return;
+      let pk = null, off = false;
+      if (coords) { const pr = project(coords, ll); if (pr.d <= 0.4) pk = r2(pr.pk * (pKm && pr.len ? pKm / pr.len : 1)); else off = true; }
+      pts.push({ type, name, grade: null, lat: ll[0], lon: ll[1], pk, desc: `Variante «${v.section}»${off ? ' · fuera del recorrido de este tramo' : ''}`, src: 'variante' });
+    };
+    for (const v of list) {
+      // Con GPX propio (no circular), el embarque y el desembarque reales son los extremos del track:
+      // en la hoja a veces están copiados de otra fila.
+      if (v.track?.loop) continue;
+      try {
+        const t = JSON.parse(await readFile(path.join(TRACKS, `${v.id}.json`), 'utf8'));
+        if (t.source === 'GPX' && t.coords?.length > 1) { v.start = t.coords[0]; v.end = t.coords.at(-1); }
+      } catch {}
+    }
+    p.variants = list.sort((a, b) => a.source.row - b.source.row).map((v) => {
+      alt('putin', v.start, `Embarque alternativo: ${v.putIn || v.section}`, v);
+      alt('takeout', v.end, `Desembarque alternativo: ${v.takeOut || v.section}`, v);
+      return {
+        id: v.id, name: v.section, putIn: v.putIn || null, takeOut: v.takeOut || null, start: v.start, end: v.end || null,
+        km: r2(v.split?.river || (!v.track?.loop && v.track?.km) || v.km), grade: v.grade || null, done: !!v.done,
+        track: !!v.track, gps: v.track?.source === 'gpx' || !!(v.gpxId || v.publicGpx || v.wikilocId), loop: !!v.track?.loop,
+        days: daysOf(v.id), drop: v.profile?.drop ?? null, grad: v.profile?.grad ?? null,
+        links: Object.fromEntries(Object.entries({ gpx: v.links?.gpx, kml: v.links?.kml, wikiloc: v.links?.wikiloc, blog: v.links?.blog }).filter(([, x]) => x)),
+      };
+    });
+    pts.sort((a, b) => (a.pk ?? 1e9) - (b.pk ?? 1e9));
+    if (pts.length) p.points = pts.slice(0, 80);
+    const cp = [...new Set([...(p.companions || []), ...list.flatMap((v) => v.companions || [])])];
+    if (cp.length) p.companions = cp;
+    if (list.some((v) => v.done)) p.done = true;
+  }
+  const ids = new Set(vars.map((v) => v.id));
+  for (const v of vars) REPEATS.set(v.id, { to: v.variantOfId, river: v.river });
+  for (const e of calendar.entries) if (ids.has(e.id)) { e.id = vars.find((v) => v.id === e.id).variantOfId; e.ok = byId.get(e.id).verified ? 1 : 0; }
+  for (const c of ROWCOMP.values()) if (ids.has(c.id)) c.id = byId.get(c.id).variantOfId;
+  for (const x of photoPicks) if (ids.has(x.id)) x.id = byId.get(x.id).variantOfId;
+  for (let i = sections.length - 1; i >= 0; i--) if (ids.has(sections[i].id)) sections.splice(i, 1);
+  console.log(`Variantes: ${vars.length} en ${byP.size} tramos (${[...byP.keys()].join(', ')}).`);
 }
 
 /** Redirecciones (Cloudflare Pages) de las fichas que se han unido a otra: /t/<id>/ y /rios/<río>/<tramo>/. */
