@@ -441,6 +441,23 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
 
 document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
 
+// Trasladar el tipo al título en las fichas HTML generadas con la plantilla anterior.
+{
+  const title = $('.tr-head h1');
+  const label = [...document.querySelectorAll('.tr-facts dt')].find((dt) => /^(tipo|type|tipus)$/i.test(dt.textContent.trim()));
+  const fact = label?.parentElement;
+  const kind = fact?.querySelector('dd')?.textContent.trim();
+  if (title && fact && kind) {
+    if (!title.querySelector('.route-kind')) {
+      const small = document.createElement('small');
+      small.className = 'route-kind';
+      small.textContent = kind;
+      title.append(' ', small);
+    }
+    fact.remove();
+  }
+}
+
 // Mantener el nuevo orden también en las fichas HTML generadas antes del cambio.
 {
   const credits = $('#creditos');
