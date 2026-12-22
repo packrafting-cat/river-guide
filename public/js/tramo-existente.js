@@ -1,6 +1,7 @@
 // ¿Este río o este tramo ya están en la guía? Compara el nombre del río (sin acentos ni «río/riu/river»)
 // y la posición del embarque y del desembarque con /data/index.json. Nunca bloquea: solo avisa.
 import { lineKm } from './point-picker.js?v=2';
+import { mainCountry } from './places.js';
 
 export const riverKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').replace(/\b(rio|riu|river|riviere|fiume|reka|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -37,8 +38,8 @@ export function riverNames(index) {
   const m = new Map();
   for (const s of index) {
     if (!s.r) continue;
-    const id = `${s.r}|${s.c}`;
-    if (!m.has(id)) m.set(id, { r: s.r, c: s.c || '', cs: s.cs || [], n: 0, k: riverKey(s.r) });
+    const c = mainCountry(s.c, s.cs), id = `${s.r}|${c}`; // el Ter sale una vez, no en España y en Catalunya
+    if (!m.has(id)) m.set(id, { r: s.r, c, cs: s.cs || [], n: 0, k: riverKey(s.r) });
     m.get(id).n++;
   }
   return [...m.values()].sort((a, b) => a.r.localeCompare(b.r, 'es') || b.n - a.n);

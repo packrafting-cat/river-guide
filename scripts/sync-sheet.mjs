@@ -39,6 +39,7 @@ import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesOf } from './countries.mjs';
+import { countryList } from '../public/js/places.js';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { gpsSplit as gpsSplitOf, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
@@ -1161,7 +1162,7 @@ async function writeCompanions(sections) {
     return {
       descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
       rivers: new Set(mine.map((e) => normName(e.r))).size, km: Math.round(mine.reduce((t, e) => t + (e.kp || 0), 0)),
-      countries: [...new Set(mine.map((e) => e.c).filter(Boolean))],
+      countries: [...new Set(mine.flatMap((e) => countryList(e.c, e.cs)))],
     };
   };
   const stats = (id) => {
@@ -1172,7 +1173,7 @@ async function writeCompanions(sections) {
     return {
       descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
       rivers: new Set(secs.map((x) => x.river)).size, km: Math.round(mine.reduce((t, x) => t + (x.kp ?? byId.get(x.id)?.km ?? 0), 0)),
-      countries: [...new Set(secs.map((x) => x.country).filter(Boolean))],
+      countries: [...new Set(secs.flatMap((x) => countryList(x.country, x.countries)))],
     };
   };
   // Público: solo quien ha aceptado.

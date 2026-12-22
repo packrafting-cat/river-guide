@@ -19,3 +19,26 @@ export function placeMapHref(country, region) {
   if (region) p.set('region', region);
   return `/?${p}`;
 }
+
+// ---- Países en los que cuenta un tramo (88). `cs` / `countries` los deduce scripts/countries.mjs.
+const PARENT = { catalunya: 'España', escocia: 'Reino Unido' };
+const isBorder = (c) => /[-–\/]/.test(c || '');
+const same = (a, b) => slug(a).replace(/^cataluna$/, 'catalunya') === slug(b).replace(/^cataluna$/, 'catalunya');
+
+/** Países donde sale un tramo, primero el que contiene al otro: España y Catalunya. «Suiza-Francia» → Suiza y Francia. */
+export function countryList(country, countries) {
+  const all = countries?.length ? countries : country ? [country] : [];
+  const parts = all.length > 1 ? all.filter((c) => !isBorder(c)) : all;
+  return [...parts].sort((a, b) => (PARENT[slug(a)] ? 1 : 0) - (PARENT[slug(b)] ? 1 : 0));
+}
+/** Países que llevan la región del tramo. En un río frontera no se sabe de cuál es: se deja en el de la hoja. */
+export function regionCountries(country, countries, region) {
+  if (!region || !country) return [];
+  return isBorder(country) ? [country] : countryList(country, countries).filter((c) => !PARENT[slug(c)] || !same(c, region));
+}
+/** ¿La región es en realidad uno de sus países? («Cataluña» en un tramo de Catalunya): no hace falta repetirla. */
+export const regionIsCountry = (region, list) => list.some((c) => PARENT[slug(c)] && same(c, region));
+/** Catalunya y Escocia: sus páginas de región repiten las de España y Reino Unido. */
+export const isInnerCountry = (c) => !!PARENT[slug(c)];
+/** País con el que se agrupa un río: el mismo río no se parte en España y Catalunya. */
+export const mainCountry = (country, countries) => (PARENT[slug(country)] && countryList(country, countries)[0]) || country || '';

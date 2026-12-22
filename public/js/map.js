@@ -11,7 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { placePath } from './places.js';
+import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
 const $ = (s) => document.querySelector(s);
@@ -599,8 +599,8 @@ function detailHtml(d) {
     ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
     <div class="detail-pad">
       <p class="crumbs">${[
-        d.country && `<a href="${placePath(d.country)}" data-crumb="pais" title="Filtrar el mapa por ${esc(d.country)}">${esc(d.country)}</a>`,
-        d.country && d.region && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
+        countryList(d.country, d.countries).map((c) => `<a href="${placePath(c)}" data-crumb="pais" data-pais="${esc(c)}" title="Filtrar el mapa por ${esc(c)}">${esc(c)}</a>`).join(' · '),
+        d.country && d.region && !regionIsCountry(d.region, countryList(d.country, d.countries)) && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
         d.area && (areaRiver(d.area)
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
           : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
@@ -684,7 +684,7 @@ async function select(id, { fly = true } = {}) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const k = a.dataset.crumb;
-      state.country = d.country || '';
+      state.country = a.dataset.pais || d.country || '';
       state.region = k === 'region' || k === 'area' ? d.region || '' : '';
       state.q = k === 'area' ? d.area : '';
       $('#q').value = state.q;

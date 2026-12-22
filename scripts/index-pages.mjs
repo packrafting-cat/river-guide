@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
+import { countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 import { stockPhoto } from '../public/js/event-photos.js';
@@ -48,7 +49,7 @@ async function template(publicDir, which) {
     .replace(' aria-current="page"', '')
     .replace(`href="/${which}/"`, `href="/${which}/" aria-current="page"`);
   const foot = html.slice(html.indexOf('<footer'));
-  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=5"></script>') };
+  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=6"></script>') };
 }
 
 function meta(head, { title, desc, url }) {
@@ -186,7 +187,7 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
+        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, ...new Set([s.country, ...(s.countries || [])]), s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}"${s.countries ? ` data-cs="${esc(countryList(s.country, s.countries).join('|'))}"` : ''} data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
@@ -338,7 +339,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=5');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=6');
 }
 
 function draftsPage(list, t, site) {
@@ -719,7 +720,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     const r = byRiver.get(key);
     r.list.push(s);
     r.km += s.km || 0;
-    if (s.country && !r.places.includes(s.country)) r.places.push(s.country);
+    for (const c of countryList(s.country, s.countries)) if (!r.places.includes(c)) r.places.push(c);
   }
   const rivers = [...byRiver.values()];
   // Fotos para la cabecera de cada índice: las de los tramos mejor valorados (una distinta por página).
@@ -744,7 +745,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=4',
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=5',
   }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
@@ -761,7 +762,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=7',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=8',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.
@@ -769,7 +770,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=12',
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=13',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=10">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).

@@ -69,7 +69,7 @@ function matchesFilters(e) {
   if (st.blog !== '' && String(e.b || 0) !== st.blog) return false;
   if (st.img !== '' && (e.im ? '1' : '0') !== st.img) return false;
   if (st.q) {
-    const hay = norm([e.r, e.s, e.c, e.rg].join(' '));
+    const hay = norm([e.r, e.s, e.c, ...(e.cs || []), e.rg].join(' '));
     if (!norm(st.q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
   }
   return true;

@@ -10,7 +10,7 @@ export async function loadIndex() {
   const res = await fetch(CONFIG.dataUrl, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`No se pudo cargar ${CONFIG.dataUrl}`);
   const list = await res.json();
-  for (const s of list) s._q = norm([s.r, s.s, s.c, s.rg, s.a, s.pi, s.to].filter(Boolean).join(' '));
+  for (const s of list) s._q = norm([s.r, s.s, s.c, ...(s.cs || []), s.rg, s.a, s.pi, s.to].filter(Boolean).join(' '));
   cache = list;
   return list;
 }
