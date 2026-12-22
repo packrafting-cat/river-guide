@@ -74,6 +74,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/fr/station/66a366b390f4352e4061b25a",
         "label": "Pont-de-Montvert [Fontchalettes]"
+      },
+      {
+        "src": "hubeau",
+        "id": "O301101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/O301101001/fiche",
+        "label": null
       }
     ]
   },

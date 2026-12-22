@@ -326,10 +326,11 @@
   },
   {
     "src": "hubeau",
-    "id": "O301552102",
+    "id": "O301101001",
     "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/O301552102/fiche",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O301101001/fiche",
     "tramos": [
+      "tarn-p1-les-sources-du-tarn",
       "tarn-p4-haut-tarn"
     ]
   },
@@ -339,6 +340,7 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O303101001/fiche",
     "tramos": [
+      "tarn-p4-haut-tarn",
       "tarn-p5-moyen-tarn-classique",
       "tarn-p6-cocures-florac"
     ]
@@ -349,32 +351,36 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102002/fiche",
     "tramos": [
-      "tarn-p7-florac-sainte-enimie"
-    ]
-  },
-  {
-    "src": "hubeau",
-    "id": "O312102201",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102201/fiche",
-    "tramos": [
-      "tarn-p8a-sainte-enimie-la-malene"
-    ]
-  },
-  {
-    "src": "hubeau",
-    "id": "O313000101",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/O313000101/fiche",
-    "tramos": [
+      "tarn-p7-florac-sainte-enimie",
+      "tarn-p8a-sainte-enimie-la-malene",
       "tarn-p8b-la-malene-pas-de-soucy"
     ]
   },
   {
     "src": "hubeau",
-    "id": "O314101101",
+    "id": "O312102003",
     "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102003/fiche",
+    "tramos": [
+      "tarn-p7-florac-sainte-enimie",
+      "tarn-p8a-sainte-enimie-la-malene",
+      "tarn-p8b-la-malene-pas-de-soucy"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O314101001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101001/fiche",
+    "tramos": [
+      "tarn-les-vignes-le-rozier"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O340101002",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O340101002/fiche",
     "tramos": [
       "tarn-les-vignes-le-rozier"
     ]
