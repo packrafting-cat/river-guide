@@ -1653,6 +1653,17 @@
    "example": "/rios/alaknanda/"
   },
   {
+   "t": "DHMZ (Croacia)",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/"
+  },
+  {
    "t": "Andoni Put · Kayak Guil [ La Misère - Château Queyras - l'Ange Gardien - Triple Chute - Maison du Roy ]",
    "pages": 5,
    "langs": [
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/cemit/canyon-cijevna/"
-  },
-  {
-   "t": "Soap Creek Rapids",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/integral-grand-canyon/"
   }
  ]
 }

@@ -55,24 +55,40 @@
   },
   "flow": {
     "gauge": "Mrežnica - Juzbašići",
-    "gaugeUrl": "https://www.riverapp.net/en/station/59e4d15d5782af5bfb6edcdb",
+    "gaugeUrl": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#4022",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
-      "src": "riverapp",
-      "id": "59e4d15d5782af5bfb6edcdb",
-      "api": false
+      "src": "dhmz",
+      "id": "4022",
+      "api": true
     },
     "stations": [
+      {
+        "src": "dhmz",
+        "id": "4022",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#4022",
+        "label": "Mrežnica - Juzbašići"
+      },
+      {
+        "src": "dhmz",
+        "id": "4042",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#4042",
+        "label": "Mrežnica - Mrzlo Polje"
+      },
       {
         "src": "riverapp",
         "id": "59e4d15d5782af5bfb6edcdb",
         "api": false,
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/59e4d15d5782af5bfb6edcdb",
-        "label": "Mrežnica - Juzbašići"
+        "label": null
       },
       {
         "src": "riverapp",

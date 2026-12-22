@@ -54,8 +54,8 @@
     "row": 357
   },
   "flow": {
-    "gauge": "Cetina - Pavića most",
-    "gaugeUrl": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=0&postajaID=584",
+    "gauge": "Cetina - Tisne Stine",
+    "gaugeUrl": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7232",
     "min": null,
     "good": null,
     "max": null,
@@ -71,18 +71,18 @@
       }
     ],
     "station": {
-      "src": "voda-hr",
-      "id": "584",
-      "api": false
+      "src": "dhmz",
+      "id": "7232",
+      "api": true
     },
     "stations": [
       {
-        "src": "voda-hr",
-        "id": "584",
-        "api": false,
-        "name": "Hrvatske vode (Croacia)",
-        "url": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=0&postajaID=584",
-        "label": "Cetina - Pavića most"
+        "src": "dhmz",
+        "id": "7232",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7232",
+        "label": "Cetina - Tisne Stine"
       },
       {
         "src": "riverapp",
@@ -90,6 +90,14 @@
         "api": false,
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/59e4d6605782af5bfb6f1942",
+        "label": null
+      },
+      {
+        "src": "voda-hr",
+        "id": "584",
+        "api": false,
+        "name": "Hrvatske vode (Croacia)",
+        "url": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=0&postajaID=584",
         "label": null
       }
     ]

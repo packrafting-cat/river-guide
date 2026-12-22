@@ -55,24 +55,40 @@
   },
   "flow": {
     "gauge": "Zrmanja - Mokro Polje",
-    "gaugeUrl": "https://www.riverapp.net/en/station/6324939a94a187dfcb2763b1",
+    "gaugeUrl": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7251",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
-      "src": "riverapp",
-      "id": "6324939a94a187dfcb2763b1",
-      "api": false
+      "src": "dhmz",
+      "id": "7251",
+      "api": true
     },
     "stations": [
+      {
+        "src": "dhmz",
+        "id": "7251",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7251",
+        "label": "Zrmanja - Mokro Polje"
+      },
+      {
+        "src": "dhmz",
+        "id": "7237",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7237",
+        "label": "Zrmanja - Žegar"
+      },
       {
         "src": "riverapp",
         "id": "6324939a94a187dfcb2763b1",
         "api": false,
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/6324939a94a187dfcb2763b1",
-        "label": "Zrmanja - Mokro Polje"
+        "label": null
       },
       {
         "src": "riverapp",

@@ -54,8 +54,8 @@
     "row": 359
   },
   "flow": {
-    "gauge": "Zrmanja - Berberov buk",
-    "gaugeUrl": "https://www.riverapp.net/en/station/59e4cd7f5782af5bfb6ead3e",
+    "gauge": "Zrmanja - Muškovci",
+    "gaugeUrl": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7401",
     "min": null,
     "good": null,
     "max": null,
@@ -71,18 +71,34 @@
       }
     ],
     "station": {
-      "src": "riverapp",
-      "id": "59e4cd7f5782af5bfb6ead3e",
-      "api": false
+      "src": "dhmz",
+      "id": "7401",
+      "api": true
     },
     "stations": [
+      {
+        "src": "dhmz",
+        "id": "7401",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7401",
+        "label": "Zrmanja - Muškovci"
+      },
+      {
+        "src": "dhmz",
+        "id": "7237",
+        "api": true,
+        "name": "DHMZ (Croacia)",
+        "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7237",
+        "label": "Zrmanja - Žegar"
+      },
       {
         "src": "riverapp",
         "id": "59e4cd7f5782af5bfb6ead3e",
         "api": false,
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/59e4cd7f5782af5bfb6ead3e",
-        "label": "Zrmanja - Berberov buk"
+        "label": null
       },
       {
         "src": "riverapp",

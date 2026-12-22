@@ -392,6 +392,26 @@
     ]
   },
   {
+    "id": "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis",
+    "river": "Cetina",
+    "section": "T2 tramo inferior después de la presa hasta Omis",
+    "grade": "II",
+    "url": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/",
+    "stations": [
+      "dhmz:7232"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 108,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "colorado-integral-grand-canyon",
     "river": "Colorado",
     "section": "Integral Grand Canyon",
@@ -2908,6 +2928,26 @@
         "gmin": null,
         "gmax": null,
         "max": 0.9
+      }
+    ]
+  },
+  {
+    "id": "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci",
+    "river": "Zrmanja",
+    "section": "T2 Tramo inferior de Kastel Zegarski a Muskovci",
+    "grade": "II",
+    "url": "/rios/zrmanja/t2-tramo-inferior-de-kastel-zegarski-a-muskovci/",
+    "stations": [
+      "dhmz:7401"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 50,
+        "gmin": 70,
+        "gmax": 110,
+        "max": 130
       }
     ]
   }

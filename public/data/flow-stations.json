@@ -143,6 +143,63 @@
     ]
   },
   {
+    "src": "dhmz",
+    "id": "4022",
+    "name": "Mrežnica - Juzbašići",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#4022",
+    "tramos": [
+      "mreznica-lower-mrzenica",
+      "mreznica-tramo-superior-no-realizado-pero-documentado"
+    ]
+  },
+  {
+    "src": "dhmz",
+    "id": "4042",
+    "name": "Mrežnica - Mrzlo Polje",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#4042",
+    "tramos": [
+      "mreznica-lower-mrzenica",
+      "mreznica-tramo-superior-no-realizado-pero-documentado"
+    ]
+  },
+  {
+    "src": "dhmz",
+    "id": "7232",
+    "name": "Cetina - Tisne Stine",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7232",
+    "tramos": [
+      "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis"
+    ]
+  },
+  {
+    "src": "dhmz",
+    "id": "7237",
+    "name": "Zrmanja - Žegar",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7237",
+    "tramos": [
+      "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski",
+      "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci"
+    ]
+  },
+  {
+    "src": "dhmz",
+    "id": "7251",
+    "name": "Zrmanja - Mokro Polje",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7251",
+    "tramos": [
+      "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski"
+    ]
+  },
+  {
+    "src": "dhmz",
+    "id": "7401",
+    "name": "Zrmanja - Muškovci",
+    "url": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7401",
+    "tramos": [
+      "zrmanja-t2-tramo-inferior-de-kastel-zegarski-a-muskovci"
+    ]
+  },
+  {
     "src": "hubeau",
     "id": "K208082001",
     "name": "Naussac [La Valette]",
