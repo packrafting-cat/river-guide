@@ -6,6 +6,8 @@
  * Solo columnas públicas: nunca «Notas». Un texto que nombra a una persona («Bajada con Luis») no se publica,
  * porque puede no haber aceptado salir; los compañeros van aparte, con su permiso.
  */
+import { transportHtml } from '../public/js/tramo-info.js';
+
 const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 const norm = (v) => clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const WITH = /(?:^|[^\p{L}])(?:con|amb|with|gent d['’]?|gente de)\s*(?:(?:el|la|los|las|en|na)\s+)?\p{Lu}/u;
@@ -59,7 +61,7 @@ export function descentInfoHtml(o) {
   const row = (t, v) => `<span class="tr-dx"><span class="muted tr-dl">${t}</span> <span>${v}</span></span>`;
   const facts = [
     o.k && row('Distancia', `${String(o.k).replace('.', ',')} km`), o.g && row('Dificultad', esc(o.g)), o.h && row('Duración', esc(o.h)),
-    o.a && row('Embarque', esc(o.a)), o.b && row('Desembarque', esc(o.b)), o.t && row('Transporte', esc(o.t)),
+    o.a && row('Embarque', esc(o.a)), o.b && row('Desembarque', esc(o.b)), o.t && row('Transporte', transportHtml(o.t)),
     o.s && row('Valoración', `<span role="img" aria-label="${o.s} de 5">${'★'.repeat(o.s)}${'☆'.repeat(Math.max(0, 5 - o.s))}</span>`),
   ].filter(Boolean);
   const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
