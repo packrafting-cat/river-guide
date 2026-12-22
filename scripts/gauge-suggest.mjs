@@ -7,6 +7,7 @@
  * Caché en data-cache/gauge-suggest.json (30 días por punto).
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { hasApiGauge } from './gauges.mjs';
 
 const API = 'https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations';
 const TTL = 30 * 864e5;
@@ -27,7 +28,7 @@ export async function suggestGauges(sections, cacheFile, { max = 60 } = {}) {
   for (const s of sections) {
     if (!s.verified || s.kind !== 'river' || !s.start || !isFrance(s)) continue;
     const st = s.flow?.station;
-    if (st?.id && st.api) continue; // ya tiene estación con API
+    if (hasApiGauge(s.flow)) continue; // ya tiene estación con API, incluso si es secundaria
     const key = `${s.start[0].toFixed(2)},${s.start[1].toFixed(2)}`;
     let c = cache[key];
     if (!c || Date.now() - c.t > TTL) {

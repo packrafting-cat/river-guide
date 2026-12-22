@@ -8,7 +8,8 @@ const short = (u) => { try { const x = new URL(u); return x.host.replace(/^www\.
 const a = await fetch('/data/auditoria.json', { cache: 'no-store' }).then((r) => r.json());
 const g = a.gauges || {};
 const withId = Object.values(g.bySource || {}).reduce((n, b) => n + b.estaciones, 0);
-const apiTramos = Object.values(g.bySource || {}).filter((b) => b.api).reduce((n, b) => n + b.tramos, 0);
+// withApi cuenta cada tramo una sola vez, aunque tenga medidores de varias fuentes.
+const apiTramos = g.withApi ?? Object.values(g.bySource || {}).filter((b) => b.api).reduce((n, b) => n + b.tramos, 0);
 $('#kpis').innerHTML = [
   [g.withGauge, 'tramos con enlace de medidor'],
   [apiTramos, 'tramos con fuente con API (caudal en directo posible)'],
@@ -25,7 +26,7 @@ $('#suggest').innerHTML = sug.length ? `<table><tr><th>Tramo</th><th>Estación p
   <td class="n">${x.km} km</td><td><span class="tag ${x.conf}">${x.conf}</span></td>
   <td class="muted">${x.now ? `<a href="${esc(x.now)}" target="_blank" rel="noopener">${esc(x.nowSrc || short(x.now))}</a>` : 'sin medidor'}</td>
   <td>${approveBtn({ rows: x.row, col: 'medidorUrl', url: x.url, label: `${x.r} · ${x.s} → ${x.name}` })} <button type="button" data-copy="${esc(x.url)}">Copiar enlace</button></td></tr>`).join('')}</table>`
-  : '<p class="muted">Todavía no hay propuestas: aparecen después de la siguiente sincronización.</p>';
+  : '<p class="muted">No hay propuestas pendientes.</p>';
 
 $('#sources').innerHTML = `<table><tr><th>Fuente</th><th class="n">Tramos</th><th class="n">Estaciones</th><th>API abierta</th></tr>${Object.entries(g.bySource || {}).map(([k, b]) => `<tr><td>${esc(b.name || k)}</td><td class="n">${b.tramos}</td><td class="n">${b.estaciones}</td><td>${b.api ? '✅' : '—'}</td></tr>`).join('')}</table>`;
 

@@ -139,26 +139,61 @@ export function flowAlertList(sections) {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** Resumen para la auditoría: tramos por fuente, enlaces sin estación concreta y tramos sin medidor. */
+/** Todas las estaciones de una ficha, con compatibilidad con el formato antiguo de una sola. */
+export function stationsForFlow(flow) {
+  if (flow?.stations?.length) return flow.stations;
+  if (flow?.station?.id) {
+    const st = gaugeStation(flow.gaugeUrl);
+    return [{ ...st, ...flow.station, url: flow.gaugeUrl || null }];
+  }
+  return gaugeStations(flow?.gaugeUrl, flow?.gauge);
+}
+
+/** Existe al menos una estación identificada con API, aunque no sea el primer enlace. */
+export function hasApiGauge(flow) {
+  return stationsForFlow(flow).some((st) => st.id && st.api);
+}
+
+/** Resumen para la auditoría: todas las fuentes por tramo, sin contar dos veces el mismo tramo o estación. */
 export function gaugeSummary(sections) {
   const bySource = {};
   const generic = [];
   const unknown = [];
   let withGauge = 0;
+  let withApi = 0;
+  const missing = [];
   for (const s of sections) {
-    const f = s.flow;
-    if (!f?.gaugeUrl) continue;
+    const stations = stationsForFlow(s.flow);
+    if (!stations.length) {
+      if (s.verified && s.kind === 'river') missing.push({ id: s.id, r: s.river, s: s.section, c: s.country });
+      continue;
+    }
     withGauge++;
-    const st = f.station || gaugeStation(f.gaugeUrl);
-    if (!st) { unknown.push({ id: s.id, r: s.river, s: s.section, url: f.gaugeUrl }); continue; }
-    const b = (bySource[st.src] ||= { name: st.name, api: st.api, n: 0, stations: new Set() });
-    b.n++;
-    if (st.id) b.stations.add(st.id); else generic.push({ id: s.id, r: s.river, s: s.section, url: f.gaugeUrl, src: st.src });
+    if (hasApiGauge(s.flow)) withApi++;
+    const hasConcrete = stations.some((st) => st.id);
+    for (const st of stations) {
+      const row = { id: s.id, r: s.river, s: s.section, url: st.url };
+      if (!st.src || st.src === 'web') {
+        if (!hasConcrete && st.url) unknown.push(row);
+        continue;
+      }
+      const b = (bySource[st.src] ||= {
+        name: st.name || SOURCES.find(([src]) => src === st.src)?.[1] || st.src,
+        api: false, tramos: new Set(), stations: new Set(),
+      });
+      b.tramos.add(s.id);
+      if (st.id) {
+        b.stations.add(st.id);
+        b.api ||= !!st.api;
+      } else if (!hasConcrete && st.url) {
+        generic.push({ ...row, src: st.src });
+      }
+    }
   }
-  const missing = sections.filter((s) => s.verified && s.kind === 'river' && !s.flow?.gaugeUrl).map((s) => ({ id: s.id, r: s.river, s: s.section, c: s.country }));
   return {
-    withGauge, missing: missing.length,
-    bySource: Object.fromEntries(Object.entries(bySource).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => [k, { name: v.name, api: v.api, tramos: v.n, estaciones: v.stations.size }])),
+    withGauge, withApi, missing: missing.length,
+    bySource: Object.fromEntries(Object.entries(bySource).sort((a, b) => b[1].tramos.size - a[1].tramos.size)
+      .map(([k, v]) => [k, { name: v.name, api: v.api, tramos: v.tramos.size, estaciones: v.stations.size }])),
     generic, unknown, missingList: missing,
   };
 }

@@ -34,13 +34,13 @@
   <header><h1>Medidores de caudal · The River Guide</h1><a href="/admin/">← Administración</a></header>
   <main>
     <div class="kpis" id="kpis"></div>
-    <p class="box help">De cada enlace de la columna <b>medidorUrl</b> la sincronización saca la fuente y el código de la estación. Con estación concreta y fuente con API, el tramo podrá mostrar el <b>caudal en tiempo real</b> (tarea 72). Para Francia (Hub'Eau) y las Cuencas Internas de Cataluña (ACA) se propone la estación oficial más probable: para aceptarla, copia su enlace en <b>medidorUrl</b> de la fila del tramo.</p>
-    <h2>Estaciones propuestas (Francia · Hub'Eau, Cataluña · ACA)</h2><div class="box" id="suggest"></div>
-    <h2>Por fuente</h2><div class="box" id="sources"></div>
-    <h2>Enlaces sin estación concreta</h2><div class="box"><p class="muted">Apuntan a un mapa o a una portada: hay que cambiarlos por el enlace de la estación concreta.</p><div id="generic"></div></div>
+    <p class="box help">De cada enlace de la columna <b>medidorUrl</b> la sincronización saca la fuente y el código de la estación. Con estación concreta y fuente con API, el tramo podrá mostrar el <b>caudal en tiempo real</b> (tarea 72). Se revisan todos los enlaces de cada tramo: si ya tiene una estación concreta con API, no se vuelve a proponer otra. Para Francia (Hub'Eau), las Cuencas Internas de Cataluña (ACA) y Eslovenia (ARSO) se propone la estación oficial más probable cuando falta; para aceptarla, añade su enlace en <b>medidorUrl</b> de la fila del tramo.</p>
+    <h2>Estaciones propuestas (Francia · Hub'Eau, Cataluña · ACA, Eslovenia · ARSO)</h2><div class="box" id="suggest"></div>
+    <h2>Por fuente</h2><div class="box"><p class="muted">Un tramo puede tener varias fuentes, pero solo cuenta una vez en cada una.</p><div id="sources"></div></div>
+    <h2>Enlaces sin estación concreta</h2><div class="box"><p class="muted">Tramos con enlaces a un mapa o portada, sin ninguna estación identificada. Añade el enlace de una estación concreta.</p><div id="generic"></div></div>
     <h2>Tramos verificados de río sin medidor</h2><div class="box"><input type="search" id="q" placeholder="Filtrar por río o país…"><div id="missing"></div></div>
     <h2>River Guru · enlaces a la portada de la guía</h2><div class="box"><p class="muted">En la columna <b>riverGuruUrl</b> estos tramos apuntan a la portada general de la guía de River Guru (kayakingspain.com/info/guia-de-kayak), no al artículo del tramo, así que la ficha ya no muestra el botón. Si River Guru tiene artículo del tramo, pon su enlace; si no, deja la celda vacía.</p><div id="rg"></div></div>
   </main>
-  <script type="module" src="/admin/medidores/medidores.js?v=2"></script>
+  <script type="module" src="/admin/medidores/medidores.js?v=3"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
  * (fuente «aca», con API). Caché del catálogo en data-cache/aca-catalog.json (7 días).
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { hasApiGauge } from './gauges.mjs';
 import { spanishBasin } from '../public/js/basins.js';
 
 const API = 'https://aplicacions.aca.gencat.cat/sdim2/apirest';
@@ -54,13 +55,12 @@ async function catalog(cacheFile) {
 }
 
 export async function suggestAcaGauges(sections, cacheFile) {
-  const mine = sections.filter((s) => s.verified && s.kind === 'river' && s.start && spanishBasin(s.basin)?.code === 'ES100');
+  const mine = sections.filter((s) => s.verified && s.kind === 'river' && s.start && spanishBasin(s.basin)?.code === 'ES100' && !hasApiGauge(s.flow));
   if (!mine.length) return [];
   const sensors = await catalog(cacheFile);
   const out = [];
   for (const s of mine) {
     const st = s.flow?.station;
-    if (st?.id && st.api) continue; // ya tiene sensor con API
     const river = norm(s.river);
     const mid = s.end ? [(s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2] : s.start;
     const cands = sensors

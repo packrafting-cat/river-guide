@@ -6,6 +6,7 @@
  * medidorUrl, que la sincronización ya reconoce (fuente «arso», con API). Caché en data-cache/arso-stations.json (7 días).
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { hasApiGauge } from './gauges.mjs';
 
 const XML = 'https://www.arso.gov.si/xml/vode/hidro_podatki_zadnji.xml';
 const TTL = 7 * 864e5;
@@ -40,7 +41,7 @@ async function stations(cacheFile) {
 }
 
 export async function suggestArsoGauges(sections, cacheFile) {
-  const todo = sections.filter((s) => s.verified && s.kind === 'river' && s.start && isSlovenia(s) && !(s.flow?.stations || []).some((x) => x.api));
+  const todo = sections.filter((s) => s.verified && s.kind === 'river' && s.start && isSlovenia(s) && !hasApiGauge(s.flow));
   if (!todo.length) return [];
   const st = await stations(cacheFile);
   const out = [];
