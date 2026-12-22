@@ -238,14 +238,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Aiguabarreig",
+      "type": "takeout",
+      "name": null,
       "grade": null,
-      "lat": 41.42844,
-      "lon": 0.34995,
-      "pk": 12.42,
+      "lat": 41.42861,
+      "lon": 0.34987,
+      "pk": 12.4,
       "desc": null,
-      "src": "gpx"
+      "src": "hoja"
     },
     {
       "type": "putin",

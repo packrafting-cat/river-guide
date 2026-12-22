@@ -351,6 +351,16 @@
       "src": "gpx"
     },
     {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.70093,
+      "lon": -8.2068,
+      "pk": 4.19,
+      "desc": null,
+      "src": "hoja"
+    },
+    {
       "type": "bridge",
       "name": "Puente autopista AP-53",
       "grade": null,

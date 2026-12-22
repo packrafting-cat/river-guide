@@ -208,6 +208,16 @@
       "src": "gpx"
     },
     {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.60123,
+      "lon": 19.37957,
+      "pk": 13.27,
+      "desc": null,
+      "src": "hoja"
+    },
+    {
       "type": "rapid",
       "name": "Rápidos",
       "grade": null,

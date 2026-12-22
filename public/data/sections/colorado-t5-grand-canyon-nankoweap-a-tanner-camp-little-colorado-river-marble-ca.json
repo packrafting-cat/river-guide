@@ -7,7 +7,7 @@
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
-  "putIn": "Kwagunt Camp",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Final del track GPS",
   "start": [
     36.29672,
@@ -312,14 +312,14 @@
       "src": "gpx"
     },
     {
-      "type": "camp",
+      "type": "putin",
       "name": "Kwagunt Camp",
       "grade": null,
-      "lat": 36.26157,
-      "lon": -111.82677,
-      "pk": 5.1,
+      "lat": 36.2619,
+      "lon": -111.82634,
+      "pk": 5.07,
       "desc": null,
-      "src": "gpx"
+      "src": "hoja"
     },
     {
       "type": "camp",

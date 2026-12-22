@@ -7,11 +7,11 @@
   "area": "Fraga",
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca",
-  "putIn": "Inicio del track GPS",
+  "putIn": "Parque del Rio Cinca - Fraga",
   "takeOut": "Aiguabarreig Segre-Cinca",
   "start": [
-    41.41318,
-    0.34701
+    41.519926,
+    0.347435
   ],
   "end": [
     41.42749,
@@ -113,9 +113,6 @@
   "companions": [
     "cesar-pasadas"
   ],
-  "auto": {
-    "start": "gpx"
-  },
   "points": [
     {
       "type": "info",
@@ -128,36 +125,43 @@
       "src": "gpx"
     },
     {
-      "type": "putin",
-      "name": "Parque del Rio Cinca - Fraga",
+      "type": "info",
+      "name": "Parking",
       "grade": null,
-      "lat": 41.51993,
-      "lon": 0.34743,
-      "pk": 13.45,
+      "lat": 41.5194,
+      "lon": 0.34805,
+      "pk": 13.38,
       "desc": null,
-      "src": "auto"
+      "src": "gpx"
     }
   ],
   "countries": null,
   "track": {
     "km": 26.12,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/cinca/fraga-aiguabarreig/",
   "engagement": null,
-  "split": null,
+  "split": {
+    "river": 12.7,
+    "before": 13.4,
+    "after": 0,
+    "mode": "bike",
+    "src": "hoja"
+  },
   "profile": {
-    "km": 26.1,
-    "drop": 10,
-    "grad": 0.4,
-    "top": 3.2,
+    "km": 14.3,
+    "drop": 28,
+    "grad": 2,
+    "top": 3.6,
     "src": "gpx"
   },
   "durationEst": {
-    "min": 5.5,
-    "max": 8,
-    "text": "5,5–8 h",
-    "basis": "pendiente media de 0,4 m/km y dificultad"
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "pendiente media de 2 m/km y dificultad y 13,4 km en bici"
   }
 }

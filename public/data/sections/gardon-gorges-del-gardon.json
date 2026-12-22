@@ -203,6 +203,16 @@
       "src": "gpx"
     },
     {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 43.93346,
+      "lon": 4.40555,
+      "pk": 14.65,
+      "desc": null,
+      "src": "hoja"
+    },
+    {
       "type": "info",
       "name": "Playa de la Baume",
       "grade": null,
