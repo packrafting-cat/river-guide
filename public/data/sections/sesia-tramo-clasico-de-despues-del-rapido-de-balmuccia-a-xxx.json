@@ -151,7 +151,8 @@
   "countries": null,
   "track": {
     "km": 5.47,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sesia/tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx/",
   "engagement": null,

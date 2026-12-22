@@ -98,7 +98,8 @@
   "countries": null,
   "track": {
     "km": 0.32,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vienne/saint-victurnien-campo-eslalom-ckc-canoe-kayak-club/",
   "engagement": null,

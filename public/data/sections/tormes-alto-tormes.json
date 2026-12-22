@@ -349,7 +349,8 @@
   "countries": null,
   "track": {
     "km": 14.16,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tormes/alto-tormes/",
   "engagement": null,

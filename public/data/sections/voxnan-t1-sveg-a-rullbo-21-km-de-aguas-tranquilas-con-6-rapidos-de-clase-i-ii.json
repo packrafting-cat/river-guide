@@ -135,7 +135,8 @@
   "countries": null,
   "track": {
     "km": 20.53,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii/",
   "engagement": null,

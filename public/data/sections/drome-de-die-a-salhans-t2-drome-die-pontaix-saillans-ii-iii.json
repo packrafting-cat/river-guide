@@ -160,7 +160,8 @@
   "countries": null,
   "track": {
     "km": 25.29,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/drome/de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii/",
   "engagement": null,

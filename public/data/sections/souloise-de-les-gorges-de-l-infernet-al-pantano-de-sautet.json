@@ -156,7 +156,8 @@
   "countries": null,
   "track": {
     "km": 5.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/",
   "engagement": null,

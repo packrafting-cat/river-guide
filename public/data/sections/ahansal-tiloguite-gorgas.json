@@ -262,7 +262,8 @@
   "countries": null,
   "track": {
     "km": 31.18,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ahansal/tiloguite-gorgas/",
   "engagement": null,

@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=17">
+  <link rel="stylesheet" href="/css/tramo.css?v=18">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Georgia","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/georgia/"},{"@type":"ListItem","position":3,"name":"Bukistsikhe / Chokhatauri","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/georgia/bukistsikhe-chokhatauri/"},{"@type":"ListItem","position":4,"name":"Supsa","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/supsa/"},{"@type":"ListItem","position":5,"name":"T1 Classic","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/supsa/t1-classic/"}]}</script>
@@ -114,11 +114,11 @@
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#2378c8"></i>Embarque</li>
               <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
-              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              <li><i class="lg-line"></i>Track GPS del descenso</li>
               
               <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
-            <p class="note"><a href="/?t=supsa-t1-classic" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. <a href="/?t=supsa-t1-classic" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Supsa <small>1</small></h2>
             <ol><li class="cur" aria-current="page"><a href="/rios/supsa/t1-classic/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNwlanA2k4F4Bd1HOxh7PCXtPCKgSE1zTqzVxYJ9L2mYzMm2WOiEO6fG1RvrjIkwsLtCZq9AMcZr3BATjdt_bjev8FdA9XoUJBMayDPT3UegyJO1D28sa7_hgGljdnnsNjAmrSp4g9hFUbjhzGkv2PCgQ=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:#2378c8">III</i><span>T1 Classic <small>6 km</small></span></a></li></ol>
@@ -144,13 +144,17 @@
             <div class="links">
               <a class="btn primary" href="https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.gpx" target="_blank" rel="noopener">Descargar GPX del descenso</a>
               <a class="btn" href="https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/294662488.kml" target="_blank" rel="noopener" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del descenso</a>
+              
+              
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               <a class="btn" href="https://loc.wiki/t/294662488?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
             </div>
             <p class="note">El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. También está en Wikiloc.</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
-            <ul class="tr-dates"><li><a href="/calendario/?dia=2026-10-31">31 de octubre de 2026</a></li></ul>
+            
+            <ul class="tr-descents" data-descents><li data-d="2026-10-31"><a class="tr-d-date" href="/calendario/?dia=2026-10-31">31 de octubre de 2026</a></li></ul>
+            <p class="tr-add"><button type="button" class="btn primary" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Supsa%20%C2%B7%20T1%20Classic" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
@@ -201,7 +205,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=26"></script>
+  <script type="module" src="/js/tramo.js?v=27"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

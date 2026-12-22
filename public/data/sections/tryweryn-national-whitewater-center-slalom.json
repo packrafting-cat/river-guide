@@ -225,7 +225,8 @@
   "countries": null,
   "track": {
     "km": 1.37,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tryweryn/national-whitewater-center-slalom/",
   "engagement": null,

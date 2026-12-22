@@ -148,7 +148,8 @@
   "countries": null,
   "track": {
     "km": 9.56,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p3-joncheres-chapeauroux/",
   "engagement": null,

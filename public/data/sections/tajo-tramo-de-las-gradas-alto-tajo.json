@@ -139,7 +139,8 @@
   "countries": null,
   "track": {
     "km": 4.26,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/",
   "engagement": null,

@@ -241,6 +241,7 @@
   "track": {
     "km": 14.63,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/var/gorges-daluis/",

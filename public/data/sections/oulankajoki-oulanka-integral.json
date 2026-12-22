@@ -103,6 +103,7 @@
   "track": {
     "km": 239.26,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/oulankajoki/oulanka-integral/",

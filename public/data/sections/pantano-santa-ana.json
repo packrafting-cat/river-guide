@@ -86,6 +86,7 @@
   "track": {
     "km": 10.17,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/pantano/santa-ana/",

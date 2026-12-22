@@ -91,7 +91,8 @@
   "countries": null,
   "track": {
     "km": 14.72,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/kitkajoki/t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach/",
   "engagement": null,

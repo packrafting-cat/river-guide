@@ -164,7 +164,8 @@
   "countries": null,
   "track": {
     "km": 8.45,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/aude/puicheric-tourozelle/",
   "engagement": null,

@@ -66,8 +66,8 @@ async function load() {
   const props = await j('/api/propuestas', { headers: auth() });
   const stats = {};
   if (com) {
-    const p = com.comments.length + com.corrections.length;
-    stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
+    const p = com.comments.length + com.corrections.length + (com.descents || []).length;
+    stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones y ${(com.descents || []).length} descensos pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
   }
   if (props) {
     const by = (st) => props.proposals.filter((x) => x.status === st).length;

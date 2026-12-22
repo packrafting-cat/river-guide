@@ -278,7 +278,8 @@
   "countries": null,
   "track": {
     "km": 17,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/neretva/t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic/",
   "engagement": null,

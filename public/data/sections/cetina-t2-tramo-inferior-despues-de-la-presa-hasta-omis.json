@@ -198,7 +198,8 @@
   "countries": null,
   "track": {
     "km": 19.42,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cetina/t2-tramo-inferior-despues-de-la-presa-hasta-omis/",
   "engagement": null,

@@ -411,7 +411,8 @@
   "countries": null,
   "track": {
     "km": 19.95,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/neretva/t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal/",
   "engagement": null,

@@ -287,7 +287,8 @@
   "countries": null,
   "track": {
     "km": 18.74,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sava-bohinjka/lago-bohinj-a-presa/",
   "engagement": null,

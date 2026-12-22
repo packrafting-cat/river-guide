@@ -247,7 +247,8 @@
   "countries": null,
   "track": {
     "km": 20.7,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cinca/t1-puente-de-las-pilas-a-monzon/",
   "engagement": null,

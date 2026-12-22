@@ -267,7 +267,8 @@
   "countries": null,
   "track": {
     "km": 13.11,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/",
   "engagement": null,

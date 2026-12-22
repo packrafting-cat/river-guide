@@ -107,7 +107,8 @@
   "countries": null,
   "track": {
     "km": 26.85,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/aoos/upper-aoos-de-vovousa-a-palioseli/",
   "engagement": {

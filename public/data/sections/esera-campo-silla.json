@@ -126,7 +126,8 @@
   "countries": null,
   "track": {
     "km": 6.46,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/campo-silla/",
   "engagement": {

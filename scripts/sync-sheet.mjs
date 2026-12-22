@@ -603,7 +603,7 @@ async function main() {
   if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
-    for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched });
+    for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched, ...(v.source ? { source: 'gpx' } : {}) }); // «gpx» y «wikiloc» son tracks grabados
   }
   // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
   try {
@@ -1561,6 +1561,9 @@ function calendarRow(get, s, row) {
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
     ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
+    // Compañeros sin nombre público (solo el número) y álbumes de fotos (solo si la fila tiene artículo, como en la ficha).
+    ...(() => { const c = ROWCOMP.get(row); const n = c ? c.ids.length - c.pub.length + c.unknown.length : 0; return n > 0 ? { po: n } : {}; })(),
+    ...(() => { const f = s?.blogState ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
   });
 }
 

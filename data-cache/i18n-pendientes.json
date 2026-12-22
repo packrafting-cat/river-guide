@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 1108,
+ "missing": 1110,
  "list": [
   {
    "t": "Material",
@@ -311,17 +311,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 406,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "hoja de rutas de Packrafting.cat · ruta aportada por",
    "pages": 394,
    "langs": [
@@ -377,6 +366,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Track GPS del descenso",
+   "pages": 357,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "(Datos propios, sin API pública: solo enlazamos)",
    "pages": 357,
    "langs": [
@@ -408,6 +408,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
+   "pages": 319,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "Bibliografía:",
@@ -609,7 +620,7 @@
   },
   {
    "t": "Con",
-   "pages": 208,
+   "pages": 209,
    "langs": [
     "en",
     "ca",
@@ -806,6 +817,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Cauce (OpenStreetMap, orientativo)",
+   "pages": 137,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
    "t": "cauce de",
    "pages": 137,
    "langs": [
@@ -982,17 +1004,6 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "Track GPS del descenso",
-   "pages": 88,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
-  },
-  {
    "t": "Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro",
    "pages": 87,
    "langs": [
@@ -1002,17 +1013,6 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
-   "pages": 86,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "White Water Pyrenees",
@@ -1280,7 +1280,7 @@
   },
   {
    "t": "Vanessa Boldú",
-   "pages": 37,
+   "pages": 38,
    "langs": [
     "en",
     "ca",
@@ -1334,6 +1334,17 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
+   "t": "y 2 compañeros más",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
    "t": "Chris Cuozzo",
    "pages": 33,
    "langs": [
@@ -1345,15 +1356,26 @@
    "example": "/companeros/chris-cuozzo/"
   },
   {
-   "t": "y 2 compañeros más",
-   "pages": 33,
+   "t": "Ángel Benedito",
+   "pages": 32,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+   "example": "/companeros/angel-benedito/"
+  },
+  {
+   "t": "Borja Ramos",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/borja-ramos/"
   },
   {
    "t": "Vídeos (2)",
@@ -1367,18 +1389,18 @@
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
-   "t": "Ángel Benedito",
-   "pages": 31,
+   "t": "y 1 compañero más",
+   "pages": 32,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/companeros/angel-benedito/"
+   "example": "/rios/deza/t1-train-section/"
   },
   {
-   "t": "Borja Ramos",
+   "t": "Carlos Izquierdo",
    "pages": 31,
    "langs": [
     "en",
@@ -1386,7 +1408,7 @@
     "fr",
     "it"
    ],
-   "example": "/companeros/borja-ramos/"
+   "example": "/companeros/carlos-izquierdo/"
   },
   {
    "t": "Iván Casanovas",
@@ -1409,28 +1431,6 @@
     "it"
    ],
    "example": "/companeros/oscar-perez/"
-  },
-  {
-   "t": "y 1 compañero más",
-   "pages": 30,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/deza/t1-train-section/"
-  },
-  {
-   "t": "Carlos Izquierdo",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/carlos-izquierdo/"
   },
   {
    "t": "Fredy",
@@ -1521,6 +1521,17 @@
    "example": "/companeros/cesar-pasadas/"
   },
   {
+   "t": "Laia Vidal",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/laia-vidal/"
+  },
+  {
    "t": "2 tramos aquí",
    "pages": 26,
    "langs": [
@@ -1585,17 +1596,6 @@
     "it"
    ],
    "example": "/companeros/edu-munoz/"
-  },
-  {
-   "t": "Laia Vidal",
-   "pages": 24,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/laia-vidal/"
   },
   {
    "t": "Rutas de packraft y kayak en Italia",
@@ -1862,6 +1862,17 @@
    "example": "/companeros/edu-porras/"
   },
   {
+   "t": "Nicolas",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/nicolas/"
+  },
+  {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
    "pages": 18,
    "langs": [
@@ -1895,7 +1906,7 @@
    "example": "/rios/colorado/integral-grand-canyon/"
   },
   {
-   "t": "Nicolas",
+   "t": "Sam",
    "pages": 17,
    "langs": [
     "en",
@@ -1903,7 +1914,7 @@
     "fr",
     "it"
    ],
-   "example": "/companeros/nicolas/"
+   "example": "/companeros/sam/"
   },
   {
    "t": "Regiones",
@@ -2014,17 +2025,6 @@
     "it"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
-  },
-  {
-   "t": "Sam",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/sam/"
   },
   {
    "t": "y 7 compañeros más",
@@ -2148,6 +2148,17 @@
    "example": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/"
   },
   {
+   "t": "Juan Mut",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/juan-mut/"
+  },
+  {
    "t": "Lluís Carbó",
    "pages": 14,
    "langs": [
@@ -2258,7 +2269,7 @@
    "example": "/companeros/alex-carmona/"
   },
   {
-   "t": "Juan Mut",
+   "t": "Josep Vilella",
    "pages": 13,
    "langs": [
     "en",
@@ -2266,7 +2277,7 @@
     "fr",
     "it"
    ],
-   "example": "/companeros/juan-mut/"
+   "example": "/companeros/josep-vilella/"
   },
   {
    "t": "Kayak Cévennes",
@@ -2346,17 +2357,6 @@
    "example": "/rios/langarica/langarica-canyon/"
   },
   {
-   "t": "Josep Vilella",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/josep-vilella/"
-  },
-  {
    "t": "Migui",
    "pages": 12,
    "langs": [
@@ -2366,6 +2366,17 @@
     "it"
    ],
    "example": "/companeros/migui/"
+  },
+  {
+   "t": "Raquel Linares",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/raquel-linares/"
   },
   {
    "t": "Ebro › Segre › Cinca",
@@ -2476,17 +2487,6 @@
     "it"
    ],
    "example": "/companeros/ester/"
-  },
-  {
-   "t": "Raquel Linares",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/raquel-linares/"
   },
   {
    "t": "Ebro › Segre",

@@ -254,7 +254,8 @@
   ],
   "track": {
     "km": 6.4,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ter/gorges-del-ter-de-susqueda-al-panta-de-pasteral/",
   "engagement": {

@@ -86,7 +86,8 @@
   ],
   "track": {
     "km": 1.15,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mar/sol-de-riu/",
   "engagement": null,

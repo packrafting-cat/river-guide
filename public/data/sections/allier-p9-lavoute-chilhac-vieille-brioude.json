@@ -129,7 +129,8 @@
   "countries": null,
   "track": {
     "km": 18.28,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p9-lavoute-chilhac-vieille-brioude/",
   "engagement": {

@@ -145,7 +145,8 @@
   "countries": null,
   "track": {
     "km": 33.54,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cinca/t3-albalate-a-fraga/",
   "engagement": null,

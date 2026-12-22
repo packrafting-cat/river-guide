@@ -70,7 +70,8 @@
   "countries": null,
   "track": {
     "km": 6.6,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/supsa/t1-classic/",
   "engagement": null,

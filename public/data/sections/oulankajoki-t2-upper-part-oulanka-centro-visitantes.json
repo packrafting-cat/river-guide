@@ -526,7 +526,8 @@
   "countries": null,
   "track": {
     "km": 22.33,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes/",
   "engagement": null,

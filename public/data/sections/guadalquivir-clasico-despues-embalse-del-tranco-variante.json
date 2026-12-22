@@ -403,7 +403,8 @@
   "countries": null,
   "track": {
     "km": 10.8,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/guadalquivir/clasico-despues-embalse-del-tranco-variante/",
   "engagement": null,

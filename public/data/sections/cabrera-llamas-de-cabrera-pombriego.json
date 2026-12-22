@@ -124,7 +124,8 @@
   "countries": null,
   "track": {
     "km": 8.53,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cabrera/llamas-de-cabrera-pombriego/",
   "engagement": null,

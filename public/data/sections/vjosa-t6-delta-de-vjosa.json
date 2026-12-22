@@ -85,7 +85,8 @@
   "countries": null,
   "track": {
     "km": 17.76,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vjosa/t6-delta-de-vjosa/",
   "engagement": null,

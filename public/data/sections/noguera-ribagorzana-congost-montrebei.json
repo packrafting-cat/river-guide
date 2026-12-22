@@ -129,6 +129,7 @@
   "track": {
     "km": 26.03,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/noguera-ribagorzana/congost-montrebei/",

@@ -188,7 +188,8 @@
   ],
   "track": {
     "km": 30.52,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ebro/garcia-benifallet-otonal/",
   "engagement": null,

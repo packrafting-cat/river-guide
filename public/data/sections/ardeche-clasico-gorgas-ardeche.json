@@ -223,7 +223,8 @@
   "countries": null,
   "track": {
     "km": 27.45,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ardeche/clasico-gorgas-ardeche/",
   "engagement": null,

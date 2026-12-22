@@ -577,7 +577,8 @@
   "countries": null,
   "track": {
     "km": 72.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tara/t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets/",
   "engagement": null,

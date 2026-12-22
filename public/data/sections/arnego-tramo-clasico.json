@@ -394,7 +394,8 @@
   "countries": null,
   "track": {
     "km": 9.57,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/arnego/tramo-clasico/",
   "engagement": null,

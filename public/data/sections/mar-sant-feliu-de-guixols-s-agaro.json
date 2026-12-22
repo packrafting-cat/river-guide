@@ -161,6 +161,7 @@
   "track": {
     "km": 15.03,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/sant-feliu-de-guixols-s-agaro/",

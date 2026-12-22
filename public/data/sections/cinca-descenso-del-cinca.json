@@ -202,7 +202,8 @@
   "countries": null,
   "track": {
     "km": 18.53,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cinca/descenso-del-cinca/",
   "engagement": null,

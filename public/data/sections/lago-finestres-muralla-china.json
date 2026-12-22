@@ -195,6 +195,7 @@
   "track": {
     "km": 8.33,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/finestres-muralla-china/",

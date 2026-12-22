@@ -260,7 +260,8 @@
   "countries": null,
   "track": {
     "km": 4.15,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
   "engagement": null,

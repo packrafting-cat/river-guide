@@ -195,7 +195,8 @@
   "countries": null,
   "track": {
     "km": 4.64,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/jerte/bajo-jerte/",
   "engagement": null,

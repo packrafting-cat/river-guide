@@ -233,7 +233,8 @@
   "countries": null,
   "track": {
     "km": 14.37,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ara/broto-fiscal/",
   "engagement": null,

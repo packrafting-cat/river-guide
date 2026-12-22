@@ -180,7 +180,8 @@
   "countries": null,
   "track": {
     "km": 0.31,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/nive-irrobi/stade-d-eaux-vives-itxassou/",
   "engagement": null,

@@ -130,7 +130,8 @@
   "countries": null,
   "track": {
     "km": 12.51,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
   "engagement": null,

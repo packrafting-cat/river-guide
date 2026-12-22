@@ -226,7 +226,8 @@
   "countries": null,
   "track": {
     "km": 6.22,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sorgue/t1-sorgue-superior/",
   "engagement": null,

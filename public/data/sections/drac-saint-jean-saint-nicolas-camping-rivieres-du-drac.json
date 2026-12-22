@@ -132,7 +132,8 @@
   "countries": null,
   "track": {
     "km": 14.41,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/drac/saint-jean-saint-nicolas-camping-rivieres-du-drac/",
   "engagement": null,

@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=17">
+  <link rel="stylesheet" href="/css/tramo.css?v=18">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Grecia","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/grecia/"},{"@type":"ListItem","position":3,"name":"Epirus","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/grecia/epirus/"},{"@type":"ListItem","position":4,"name":"Acheront","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/acheront/"},{"@type":"ListItem","position":5,"name":"Aqueronte Springs","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/acheront/aqueronte-springs/"}]}</script>
@@ -118,11 +118,11 @@
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#e0671f"></i>Embarque</li>
               <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
-              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
+              <li><i class="lg-line"></i>Track GPS del descenso</li>
               
               <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
-            <p class="note"><a href="/?t=acheront-aqueronte-springs" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">El track es el grabado durante el descenso. El mapa muestra solo el tramo por el río; con el botón «Ver en el mapa toda la ruta» de la ficha se añade la aproximación o la vuelta fuera del río (en naranja punteado). <a href="/?t=acheront-aqueronte-springs" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del Acheront <small>1</small></h2>
             <ol><li class="cur" aria-current="page"><a href="/rios/acheront/aqueronte-springs/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczOHt15Is5ND0ObH0j5tH655eAm-K3kZ20Sr93Gh8nqwNvi3p3mDmB63wY2DgjdSV_5GydvnvEShPj2-to3sw36-lM3Le2WiTe5l-4ar33nJqBGEH7MH-EEndRxSAgjrjqQ_hL_7PZzNZoM3Rk45ihKcTg=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:#e0671f">IV</i><span>Aqueronte Springs <small>5 km</small></span></a></li></ol>
@@ -152,13 +152,17 @@
             <div class="links">
               <a class="btn primary" href="https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.gpx" target="_blank" rel="noopener">Descargar GPX del descenso</a>
               <a class="btn" href="https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178585643.kml" target="_blank" rel="noopener" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del descenso</a>
+              
+              
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               <a class="btn" href="https://www.wikiloc.com/rafting-trails/packrafting-modo-turista-acheron-springs-178585643" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
             </div>
             <p class="note">El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. También está en Wikiloc.</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
-            <ul class="tr-dates"><li><a href="/calendario/?dia=2024-06-06">6 de junio de 2024</a></li></ul>
+            
+            <ul class="tr-descents" data-descents><li data-d="2024-06-06"><a class="tr-d-date" href="/calendario/?dia=2024-06-06">6 de junio de 2024</a><p class="tr-albums"><a href="https://photos.app.goo.gl/snjQccWc62fuKygN8" target="_blank" rel="noopener">📷 Álbum de fotos</a></p></li></ul>
+            <p class="tr-add"><button type="button" class="btn primary" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Acheront%20%C2%B7%20Aqueronte%20Springs" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
@@ -211,7 +215,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=26"></script>
+  <script type="module" src="/js/tramo.js?v=27"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

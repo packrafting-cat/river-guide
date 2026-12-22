@@ -417,7 +417,8 @@
   "countries": null,
   "track": {
     "km": 1.5,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/egua/ferrate-a-salto-del-cilindro/",
   "engagement": null,

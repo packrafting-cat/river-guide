@@ -213,6 +213,7 @@
   "track": {
     "km": 57.64,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/peninsula-de-musandam/",

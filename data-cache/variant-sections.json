@@ -260,7 +260,8 @@
     ],
     "track": {
       "km": 6.18,
-      "matched": true
+      "matched": true,
+      "source": "gpx"
     },
     "page": "/rios/noguera-pallaresa/rialp-sort/",
     "engagement": {
@@ -532,7 +533,8 @@
     ],
     "track": {
       "km": 7.59,
-      "matched": true
+      "matched": true,
+      "source": "gpx"
     },
     "page": "/rios/noguera-pallaresa/congost-de-collegats/",
     "engagement": {
@@ -836,7 +838,8 @@
     ],
     "track": {
       "km": 8.91,
-      "matched": true
+      "matched": true,
+      "source": "gpx"
     },
     "page": "/rios/noguera-pallaresa/congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta/",
     "engagement": {
@@ -1038,7 +1041,8 @@
     ],
     "track": {
       "km": 17.51,
-      "matched": true
+      "matched": true,
+      "source": "gpx"
     },
     "page": "/rios/noguera-pallaresa/de-camping-montardit-a-la-figuereta/",
     "engagement": null,

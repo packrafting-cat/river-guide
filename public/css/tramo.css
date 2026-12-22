@@ -78,9 +78,18 @@
 .tr-embed { width: 100%; height: 420px; border: 0; border-radius: 10px; background: var(--bg); }
 
 /* Descensos */
-.tr-dates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tr-dates a { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; }
-.tr-dates a:hover { background: var(--deep); color: #fff; }
+/* Un descenso por fila: fecha, compañeros y álbumes */
+.tr-descents { list-style: none; margin: 0; padding: 0; }
+.tr-descents li { padding: 10px 0; border-top: 1px solid var(--line); }
+.tr-descents li:first-child { padding-top: 0; border-top: 0; }
+.tr-d-date { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
+a.tr-d-date:hover { text-decoration: underline; }
+.tr-d-tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.tr-block .tr-descents p { margin: 6px 0 0; }
+.tr-albums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
+.tr-albums a { color: var(--accent-ink, #0f6f68); font-weight: 600; text-decoration: none; padding: 3px 0; }
+.tr-albums a:hover { text-decoration: underline; }
+.tr-block .tr-add { margin: 12px 0 0; }
 
 /* Otros tramos del río (columna lateral) */
 .tr-others { padding: 14px 16px !important; }

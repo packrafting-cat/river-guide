@@ -228,6 +228,7 @@
   "track": {
     "km": 4.77,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/acheront/aqueronte-springs/",

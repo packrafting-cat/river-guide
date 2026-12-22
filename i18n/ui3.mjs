@@ -946,5 +946,7 @@ export default [
   ["Río Forcos. Fin tramo clase II. Inicio rápidos clase III y un III+ o 4 según guias", "Forcos river. End of class II section. Start of class III rapids and one III+ or 4 according to guides", "Riu Forcos. Final del tram de classe II. Inici dels ràpids de classe III i un de III+ o 4 segons les guies", "Rivière Forcos. Fin du tronçon de classe II. Début des rapides de classe III et un III+ ou 4 selon les guides", "Fiume Forcos. Fine del tratto di classe II. Inizio rapide di classe III e una III+ o 4 secondo le guide"],
   ["Rápido clase IV, con desnivel final muy potente", "Class IV rapid, with a very powerful final drop", "Ràpid de classe IV, amb desnivell final molt potent", "Rapide de classe IV, avec une chute finale très puissante", "Rapida di classe IV, con dislivello finale molto potente"],
   ["~Ver {x} →", "See {x} →", "Mostra {x} →", "Voir {x} →", "Vedi {x} →"],
+  ["📷 Álbum de fotos", "📷 Photo album", "📷 Àlbum de fotos", "📷 Album photo", "📷 Album di foto"],
+  ["~📷 Álbum de fotos {n}", "📷 Photo album {n}", "📷 Àlbum de fotos {n}", "📷 Album photo {n}", "📷 Album di foto {n}"],
   ["~{x} ({n})", "{x} ({n})", "{x} ({n})", "{x} ({n})", "{x} ({n})"],
 ];

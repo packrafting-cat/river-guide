@@ -96,6 +96,7 @@
   "track": {
     "km": 19.93,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/",

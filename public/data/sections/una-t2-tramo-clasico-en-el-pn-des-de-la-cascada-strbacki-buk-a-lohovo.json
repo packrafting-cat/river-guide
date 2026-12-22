@@ -303,7 +303,8 @@
   "countries": null,
   "track": {
     "km": 12.74,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/",
   "engagement": null,

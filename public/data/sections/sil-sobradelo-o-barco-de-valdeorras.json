@@ -173,7 +173,8 @@
   "countries": null,
   "track": {
     "km": 8.21,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sil/sobradelo-o-barco-de-valdeorras/",
   "engagement": null,
