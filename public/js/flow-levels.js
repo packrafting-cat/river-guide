@@ -3,14 +3,14 @@
 import { esc } from './data.js';
 import { fmtFlow, getSettings } from './settings.js?v=3';
 
-/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en negro, los que no tienen un nivel conocido ahora. */
+/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en morado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
 export const FLOW_LEVELS = [
   { id: 'vlow', color: '#7b8790', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
   { id: 'low', color: '#1f5fd6', label: 'En mínimos', title: 'Entre el mínimo y el nivel ideal' },
   { id: 'good', color: '#1f9d4c', label: 'Ideal', title: 'En su rango ideal o dentro del rango recomendado' },
   { id: 'high', color: '#e0a800', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
   { id: 'vhigh', color: '#d0352a', label: 'Pasado', title: 'Por encima del máximo recomendado' },
-  { id: 'norange', color: '#7b8790', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
+  { id: 'norange', color: '#8e24aa', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
   { id: 'stale', color: '#000000', label: 'Lectura antigua', title: 'Tiene estación, pero sin lecturas en las últimas 6 horas' },
   { id: 'none', color: '#000000', label: 'Sin datos', title: 'Sin información de caudal en tiempo real' },
 ];

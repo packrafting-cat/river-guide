@@ -12,7 +12,7 @@ import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
 import { placePath } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=2';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -371,11 +371,14 @@ function buildChips() {
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
   $('#f-flow').innerHTML = FLOW_LEVELS.map((l) =>
     `<button type="button" class="chip" data-flow="${l.id}" title="${l.title}" aria-pressed="${state.flow.has(l.id)}"><i style="background:${l.color}"></i>${l.label}</button>`).join('');
+  // Qué significan los que no dicen si hay poca o mucha agua (en el móvil no se ve el «title» de los botones).
+  $('#f-flow-help').innerHTML = FLOW_LEVELS.slice(5).map((l) =>
+    `<li><i class="flow-dot" style="background:${l.color}"></i><span><b>${l.label}</b>: <span>${l.title}</span></span></li>`).join('');
   buildLegend();
 }
 /** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${[...FLOW_LEVELS.slice(0, 5), FLOW_LEVELS.at(-1)].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
+  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${FLOW_LEVELS.filter((l) => l.id !== 'stale').map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
   $('#legend').innerHTML = flow + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>';
 }
