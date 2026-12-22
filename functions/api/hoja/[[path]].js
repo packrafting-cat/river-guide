@@ -1,0 +1,81 @@
+/**
+ * Errores de la hoja · datos privados para /admin/hoja/ (tarea 123). No escribe en la hoja.
+ *
+ *   POST   /api/hoja/data        la sincronización deja aquí la lista. OIDC del workflow sync-data.yml (o ADMIN_TOKEN).
+ *   GET    /api/hoja             → { data, marks }                              Requiere ADMIN_TOKEN.
+ *   GET    /api/hoja/summary     → { total, counts, updated } (portada)         Requiere ADMIN_TOKEN.
+ *   PUT    /api/hoja/marks/<key> { mark: 'luego' | 'no-tramo', note }           Requiere ADMIN_TOKEN.
+ *   DELETE /api/hoja/marks/<key> quita la marca                                 Requiere ADMIN_TOKEN.
+ */
+import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
+
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+});
+function isAdmin(request, env) {
+  const a = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim(), b = String(env.ADMIN_TOKEN || '').trim();
+  if (!a || !b || a.length !== b.length) return false;
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : a === b;
+}
+const MARKS = new Set(['luego', 'no-tramo']);
+
+async function ensure(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS sheet_issues (key TEXT PRIMARY KEY, body TEXT, updated TEXT)').run();
+  await db.prepare('CREATE TABLE IF NOT EXISTS sheet_marks (key TEXT PRIMARY KEY, mark TEXT, note TEXT, updated TEXT)').run();
+}
+
+export async function onRequest({ request, env, params }) {
+  const db = env.DB;
+  if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
+  const [area = '', key = ''] = params.path || [];
+  const m = request.method;
+
+  if (m === 'POST' && area === 'data') {
+    const admin = isAdmin(request, env);
+    const reason = admin ? null : await inspectIngestOIDC(request, 'hoja', { env });
+    if (reason !== null) return json({ error: 'no autorizado', reason }, 401);
+    const text = await request.text();
+    if (text.length > 1_800_000) return json({ error: 'demasiado grande' }, 413);
+    let data;
+    try { data = JSON.parse(text); } catch { return json({ error: 'JSON no válido' }, 400); }
+    const auth = admin ? 'admin' : 'oidc';
+    if (data?.probe === true) return json({ ok: true, auth });
+    // Una lectura fallida de la hoja no debe borrar la lista anterior.
+    if (!Array.isArray(data?.rows) || !(data.checked > 0)) return json({ error: 'Datos incompletos; se conserva la última lista' }, 400);
+    await ensure(db);
+    await db.prepare('INSERT INTO sheet_issues (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated')
+      .bind('data', text, new Date().toISOString()).run();
+    return json({ ok: true, auth, rows: data.rows.length });
+  }
+
+  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
+  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  await ensure(db);
+
+  if (m === 'GET' && (!area || area === 'summary')) {
+    const row = await db.prepare('SELECT body FROM sheet_issues WHERE key = ?').bind('data').first();
+    const data = row?.body ? JSON.parse(row.body) : null;
+    const { results } = await db.prepare('SELECT key, mark, note, updated FROM sheet_marks').all();
+    const marks = Object.fromEntries((results || []).map((r) => [r.key, { mark: r.mark, note: r.note || '', updated: r.updated }]));
+    if (!area) return json({ data, marks });
+    const open = (data?.rows || []).filter((x) => !marks[x.key]);
+    const counts = {};
+    for (const x of open) for (const q of x.issues) counts[q.k] = (counts[q.k] || 0) + 1;
+    return json({ total: data ? open.length : null, counts, updated: data?.updated || null });
+  }
+  if (area === 'marks') {
+    if (!/^[a-z0-9-]{1,160}$/.test(key)) return json({ error: 'id no válido' }, 400);
+    if (m === 'PUT') {
+      let b;
+      try { b = await request.json(); } catch { return json({ error: 'JSON no válido' }, 400); }
+      if (!MARKS.has(b?.mark)) return json({ error: 'marca no válida' }, 400);
+      await db.prepare('INSERT INTO sheet_marks (key, mark, note, updated) VALUES (?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET mark = excluded.mark, note = excluded.note, updated = excluded.updated')
+        .bind(key, b.mark, String(b.note || '').slice(0, 300), new Date().toISOString()).run();
+      return json({ ok: true });
+    }
+    if (m === 'DELETE') { await db.prepare('DELETE FROM sheet_marks WHERE key = ?').bind(key).run(); return json({ ok: true }); }
+    return json({ error: 'método no permitido' }, 405);
+  }
+  return json({ error: 'no encontrado' }, 404);
+}

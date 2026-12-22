@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Errores de la hoja · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; min-width: 200px; }
+    header a { color: #cfe6f1; padding: 10px 0; }
+    main { max-width: 900px; margin: 0 auto; padding: 12px 16px 60px; }
+    [hidden] { display: none !important; }
+    a { color: #0d6b92; }
+    .muted { color: #55656f; font-size: 14px; }
+    button, .btn { font: inherit; font-size: 15px; min-height: 44px; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: #e3ebef; color: #1d2b33; text-decoration: none; display: inline-flex; align-items: center; }
+    .main { background: #0d6b92; color: #fff; }
+    :focus-visible { outline: 3px solid #f0a92e; outline-offset: 2px; }
+    #types { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    #types button[aria-pressed=true] { background: #0d4f6c; color: #fff; }
+    #types b { margin-left: 7px; font-variant-numeric: tabular-nums; }
+    .filters { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-bottom: 10px; }
+    .filters input, .filters select { font: inherit; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #b9c7cf; border-radius: 8px; background: #fff; color: inherit; }
+    .filters #q { grid-column: 1 / -1; }
+    @media (max-width: 639px) { #types { flex-wrap: nowrap; overflow-x: auto; margin: 12px -16px; padding: 3px 16px 8px; } #types button { flex: none; } }
+    @media (min-width: 640px) { .filters { grid-template-columns: 2fr 1fr 1fr; } .filters #q { grid-column: auto; } }
+    details.it { background: #fff; border-radius: 10px; margin: 8px 0; box-shadow: 0 1px 3px #0002; }
+    summary { padding: 11px 14px; cursor: pointer; list-style-position: outside; margin-left: 18px; }
+    summary b { overflow-wrap: anywhere; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .tag { font-size: 13px; padding: 1px 9px; border-radius: 99px; background: #e3ebef; }
+    .tag.bad { background: #f8dcd7; color: #7a1f12; } .tag.ok { background: #d6f0e0; color: #14532d; }
+    .body { padding: 0 14px 14px 32px; border-top: 1px solid #edf1f3; }
+    .body h3 { font-size: 15px; margin: 14px 0 4px; color: #0d4f6c; }
+    .body p { margin: 4px 0; overflow-wrap: anywhere; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .lock { background: #fff; border-radius: 10px; padding: 24px; text-align: center; margin-top: 24px; }
+    code { background: #edf1f3; padding: 1px 5px; border-radius: 4px; }
+    #msg { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin: auto; background: #1d2b33; color: #fff; padding: 12px 16px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header><h1>Errores de la hoja</h1><a href="/admin/">← Administración</a></header>
+  <main>
+    <div id="lock" class="lock" hidden>
+      <p>Esta página es solo para administración.</p>
+      <button type="button" id="unlock" class="main">Escribir la clave</button>
+      <p id="err" class="muted" role="alert"></p>
+    </div>
+    <div id="panel" hidden>
+      <p id="info" class="muted"></p>
+      <div id="types" role="group" aria-label="Tipo de error"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Río, tramo o número de fila" aria-label="Buscar por río, tramo o número de fila">
+        <select id="has" aria-label="Qué filas mostrar">
+          <option value="">Todas las filas</option>
+          <option value="n">Con descenso nuestro</option>
+          <option value="blog">Con artículo del blog</option>
+          <option value="prop">Con propuesta</option>
+          <option value="wl">Con Wikiloc o GPX</option>
+        </select>
+        <select id="mark" aria-label="Estado">
+          <option value="">Por revisar</option>
+          <option value="luego">Más tarde</option>
+          <option value="no-tramo">No son un tramo</option>
+        </select>
+      </div>
+      <p id="count" class="muted" aria-live="polite"></p>
+      <div id="list"></div>
+      <button type="button" id="more" hidden>Ver más</button>
+    </div>
+  </main>
+  <div id="msg" role="status" hidden></div>
+  <script type="module" src="/admin/hoja/hoja.js?v=1"></script>
+</body>
+</html>

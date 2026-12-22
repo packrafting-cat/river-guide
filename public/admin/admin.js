@@ -14,6 +14,7 @@ const SECTIONS = [
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/propuestas/', t: 'Rutas propuestas', d: 'Validar las rutas que aportan colaboradores (GPX + ficha) y pasarlas a la hoja', k: 'propuestas' },
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad' },
+    { href: '/admin/hoja/', t: 'Errores de la hoja', d: 'Filas que no salen en la web o tienen datos por corregir, con propuestas', k: 'hoja' },
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores' },
     { href: '/admin/fuentes/', t: 'Fuentes externas', d: 'Eaux-Vives, whitewater.guide…: ríos que faltan y enlaces propuestos', k: 'externos' },
@@ -64,7 +65,9 @@ async function load() {
     j('/api/stats?days=7', { headers: auth() }),
   ]);
   const props = await j('/api/propuestas', { headers: auth() });
+  const hoja = await j('/api/hoja/summary', { headers: auth() });
   const stats = {};
+  if (hoja?.total != null) stats.hoja = { n: hoja.total, sub: `${(hoja.counts['sin-inicio'] || 0) + (hoja.counts['inicio-roto'] || 0)} sin embarque (no salen en la web) · ${hoja.counts['sin-fin'] || 0} sin desembarque` };
   if (com) {
     const p = com.comments.length + com.corrections.length + (com.descents || []).length;
     stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones y ${(com.descents || []).length} descensos pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };

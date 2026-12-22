@@ -59,6 +59,10 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 
 La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros con permiso (`p`), número de los demás (`po`) y álbumes de fotos (`f`, solo si la fila tiene artículo). El botón «Añadir un descenso» (`public/js/descensos.js`) guarda en la D1 (tabla `descents`) la fecha y, si se quiere, compañeros y álbumes; sale en la lista al publicarlo en `/admin/comunidad/`. No suma en el calendario ni en las estadísticas, que solo cuentan la hoja.
 
+## Errores de la hoja (/admin/hoja/)
+
+`scripts/sheet-issues.mjs` revisa en cada lectura de la hoja todas las filas de «Rutas», también las que no se publican por no tener embarque, y envía la lista a la D1 con el token OIDC de la Action (`POST /api/hoja/data`). Es privada: no se escribe en `public/data`. El panel ordena por importancia, propone coordenadas (otra fila del mismo tramo, enlaces de Inicio/Fin, GPX), las copia y abre la celda. «Más tarde» y «No es un tramo» se guardan en la D1. **No escribe en la hoja.** Pruebas: `node --test scripts/sheet-issues.test.mjs`.
+
 ## Estadísticas de visitas (/admin/estadisticas/)
 
 - **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, filtra por el dominio).
