@@ -19,13 +19,14 @@ function say(t) { const m = $('#msg'); m.textContent = t; m.hidden = false; clea
 const api = (path, o = {}) => fetch('/api/hoja' + path, { ...o, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
 
 const pass = (x, skipType) => {
-  const m = marks[x.key]?.mark || '';
+  const m = marks[x.key]?.mark || (x.idea ? 'idea' : '');
   if (m !== $('#mark').value) return false;
   if (!skipType && type && !x.issues.some((q) => q.k === type)) return false;
   const h = $('#has').value;
   if (h === 'n' && !x.n) return false;
   if (h === 'blog' && !x.blog) return false;
   if (h === 'prop' && !x.props) return false;
+  if (h === 'up' && !x.up) return false;
   if (h === 'wl' && !x.wl && !x.gpx) return false;
   const q = norm($('#q').value.trim());
   return !q || (/^\d+$/.test(q) ? String(x.row) === q : norm(`${x.r} ${x.s} ${x.c}`).includes(q));
@@ -56,7 +57,8 @@ function body(x) {
     return `<p><b>${esc(t.t)}.</b> ${esc(t.d)}${q.now ? ` Ahora pone: <code>${esc(q.now)}</code>.` : ''} ${c ? link(`${SHEET}${c}${x.row}`, `Abrir la celda ${c}${x.row}`) : ''}</p>`;
   }).join('')}
   ${props.length ? `<h3>Propuesta</h3>${props.map((p) => propHtml(x, p)).join('')}` : ''}
-  ${x.w && !x.start && !gpxProps[x.key] ? `<div class="acts"><button type="button" data-gpx="${esc(x.key)}">Buscar embarque y desembarque en el GPX</button></div>` : ''}
+  ${x.up ? `<p><b>El GPX de esta ruta de Wikiloc no está subido.</b> ${link('/admin/gpx/', 'Súbelo en GPX de Wikiloc')} y el embarque y el desembarque se pondrán solos.</p>` : ''}
+  ${x.w && !x.up && !x.start && !gpxProps[x.key] ? `<div class="acts"><button type="button" data-gpx="${esc(x.key)}">Buscar embarque y desembarque en el GPX</button></div>` : ''}
   <h3>Lo que sabemos</h3>${place('Inicio', x.in, x.inUrl)}${place('Fin', x.out, x.outUrl)}
   ${x.km ? `<p><b>Distancia:</b> ${esc(String(x.km).replace('.', ','))} km</p>` : ''}
   <p>${links.join(' · ') || '<span class="muted">Sin artículo, Wikiloc ni GPX.</span>'}</p>
@@ -80,7 +82,7 @@ function render() {
   $('#list').innerHTML = list.slice(0, shown).map(item).join('');
   $('#more').hidden = list.length <= shown;
 }
-const fill = (d) => { const x = data.rows.find((y) => y.key === d.dataset.key); if (x) d.querySelector('.body').innerHTML = body(x); };
+const fill = (d) => { if (d.id === 'auto') return; const x = data.rows.find((y) => y.key === d.dataset.key); if (x) d.querySelector('.body').innerHTML = body(x); };
 $('#list').addEventListener('toggle', (e) => { if (e.target.open) fill(e.target); }, true);
 
 async function setMark(key, mark) {
@@ -127,6 +129,13 @@ async function load() {
   if (!data) { $('#panel').innerHTML = '<p>Todavía no hay datos. Aparecerán después de la próxima sincronización con la hoja.</p>'; return; }
   $('#info').textContent = `${data.checked} filas revisadas el ${new Date(data.updated).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })}. Lo que corrijas en la hoja desaparece de aquí en la siguiente sincronización.`;
   render();
+  const did = data.auto || [];
+  if (did.length) {
+    const from = { gpx: 'del GPX', fila: 'de la fila', sitio: 'del sitio de Google Maps' }, what = { ...NAMES, km: 'Distancia', map: 'Sale en el mapa' };
+    $('#auto').hidden = false;
+    $('#auto summary').innerHTML = `<b>${did.length} filas corregidas solas en la web</b> <span class="muted">no tienes que hacer nada</span>`;
+    $('#auto .body').innerHTML = did.map((x) => `<p><a href="${esc(`${SHEET}A${x.row}`)}" target="_blank" rel="noopener">${esc(x.r)} · ${esc(x.s)}</a> <span class="muted">fila ${x.row}</span><br>${x.did.map((d) => (d.what === 'map' ? what.map : `${what[d.what]} ${from[d.src] || ''}${d.row ? ` ${d.row}` : ''}`)).map(esc).join(' · ')}</p>`).join('');
+  }
 }
 $('#unlock').addEventListener('click', () => {
   const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', '');

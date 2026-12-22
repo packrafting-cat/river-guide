@@ -196,7 +196,11 @@ export async function applyPoints(sections, { tracksDir, trackKm, cacheFile, gpx
     }
     // La hoja manda: sustituye al waypoint del GPX que tenga a menos de 80 m.
     const sheet = fromSheet ? fromSheet.get(s.id) || [] : (s.points || []).filter((p) => p.src === 'hoja');
-    for (const p of sheet) {
+    // 123 · Embarques y desembarques de otras fuentes que están en el recorrido (scripts/auto-coords.mjs).
+    const auto = s.autoAlts ? s.autoAlts.map((a) => ({ type: a.type, name: a.name, grade: null, lat: +a.p[0].toFixed(5), lon: +a.p[1].toFixed(5), pk: null, desc: null, src: 'auto' }))
+      : fromSheet ? [] : (s.points || []).filter((p) => p.src === 'auto');
+    delete s.autoAlts;
+    for (const p of [...sheet, ...auto.filter((a) => !sheet.some((h) => h.type === a.type && h.lat != null && distKm([h.lat, h.lon], [a.lat, a.lon]) < 0.15))]) {
       const q = { ...p };
       if (q.lat != null && coords) {
         const pr = project(coords, [q.lat, q.lon]);

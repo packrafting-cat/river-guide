@@ -182,7 +182,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     }
     const pl = places(s, r0);
     // Un sitio lejos de su coordenada ya no es un aviso si está guardado como punto alternativo.
-    const isAlt = (p) => p && (s.points || []).some((q) => q.src === 'hoja' && q.lat != null && distKm([q.lat, q.lon], p) < 0.15);
+    const isAlt = (p) => p && (s.points || []).some((q) => (q.src === 'hoja' || q.src === 'auto') && q.lat != null && distKm([q.lat, q.lon], p) < 0.15);
     const placeFar = pl && !pl.same && (((pl.in?.d ?? 0) > PLACE_FAR && !isAlt(pl.in?.p)) || ((pl.out?.d ?? 0) > PLACE_FAR && !isAlt(pl.out?.p)));
     if (s.slalom && !kind) continue; // slalom: sin revisión de desembarque
     if (kind || fixes.length || (loop && !s.end) || placeFar) {

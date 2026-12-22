@@ -29,7 +29,8 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { updateTracks } from './river-tracks.mjs';
+import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
+import { autoRows, autoEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
@@ -49,7 +50,7 @@ import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
-import { findIssues, pendingMapLinks } from './sheet-issues.mjs';
+import { findIssues } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -595,7 +596,7 @@ async function main() {
     }
   }
 
-  const sections = rows ? sectionsFromRows(rows) : await sectionsFromDisk();
+  const sections = rows ? sectionsFromRows(await autoFixRows(rows)) : await sectionsFromDisk();
   // Sin la hoja, las variantes (que no tienen ficha propia) salen de la copia de la última sincronización.
   if (!rows && existsSync(VARIANTS_FILE)) sections.push(...JSON.parse(await readFile(VARIANTS_FILE, 'utf8')));
 
@@ -613,6 +614,11 @@ async function main() {
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched, ...(v.source ? { source: 'gpx' } : {}) }); // «gpx» y «wikiloc» son tracks grabados
+  }
+  // 123 · Si hay GPX, manda el GPX; los puntos de otras fuentes que están en el río quedan como alternativos.
+  if (rows) {
+    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
+    await autoEnds(sections, { tracksDir: TRACKS, raw: rawCoords, fixed: AUTO.fixed });
   }
   // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
   try {
@@ -695,7 +701,7 @@ async function main() {
     const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -734,7 +740,8 @@ async function followUpdates(sections) {
     if (fp.hz !== o.hz) why.push('rápidos y peligros actualizados');
     if (fp.desc !== o.desc) why.push('descripción actualizada');
     if (fp.grade !== o.grade || fp.km !== o.km) why.push('datos del tramo actualizados');
-    if (fp.put !== o.put) why.push('embarque o desembarque actualizados');
+    // Una corrección automática de coordenadas (123) no es una novedad que avisar.
+    if (fp.put !== o.put && !s.auto) why.push('embarque o desembarque actualizados');
     if (fp.flow !== o.flow) why.push('caudales actualizados');
     if (fp.ph > o.ph) why.push('fotos nuevas');
     if (why.length) {
@@ -1101,12 +1108,34 @@ async function writeExtras(sections) {
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
 
-/** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
-async function writeSheetIssues(rows) {
+/** 123 · Coordenadas que se corrigen solas: filas sin embarque válido que lo tienen en el GPX, en otra fila o en «Inicio». */
+const AUTO = { links: {}, fixes: new Map(), alias: new Map(), fixed: [] };
+async function autoFixRows(rows) {
   try {
     const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
-    const links = await resolveMapLinks(pendingMapLinks(rows), path.join(CACHE, 'maplinks.json'));
-    const res = findIssues(rows, { rules, parseDate, links });
+    AUTO.fixed = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'coordenadas-fijas.json'), 'utf8')).hojaManda || [];
+    const [a, b] = ['__inicioLink', '__finLink'].map((n) => rows[0].indexOf(n));
+    AUTO.links = await resolveMapLinks(rows.slice(1).flatMap((r) => [r[a], r[b]]).filter(Boolean), path.join(CACHE, 'maplinks.json'));
+    if (!Object.keys(WLGPX).length) await loadWikilocGpx();
+    const gpx = {};
+    for (const k of neededGpx(rows, rules)) {
+      const id = k.replace(/^\w+:/, '');
+      if (k.startsWith('wl:') && !WLGPX[id]) continue;
+      try { gpx[k] = k.startsWith('wl:') ? await storedGpx(process.env.PUSH_BASE || SITE, id) : await driveGpx(id); } catch (e) { console.log(`  GPX ${k}: ${e.message}`); }
+    }
+    const r = autoRows(rows, { links: AUTO.links, gpx, rules, fixed: AUTO.fixed });
+    AUTO.fixes = r.fixes; AUTO.alias = r.alias;
+    const by = (s) => [...r.fixes.values()].filter((f) => f.src === s).length;
+    console.log(`Filas sin embarque resueltas solas: ${r.fixes.size} (${by('gpx')} con el GPX, ${by('fila')} con otra fila, ${by('sitio')} con el sitio de «Inicio»); ${[...r.fixes.values()].filter((f) => f.show).length} pasan al mapa.`);
+    return r.rows;
+  } catch (e) { console.error(`::warning title=Coordenadas automáticas::${String(e.message).replace(/[\r\n]/g, ' ')}`); return rows; }
+}
+
+/** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
+async function writeSheetIssues(rows, sections) {
+  try {
+    const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    const res = findIssues(rows, { rules, parseDate, links: AUTO.links, fixes: AUTO.fixes, sections, noGpx: (w) => !WLGPX[w] });
     console.log(`Errores de la hoja: ${res.rows.length} filas de ${res.checked} (${Object.entries(res.counts).map(([k, n]) => `${k} ${n}`).join(', ')}).`);
     if (csvPath || !hasActionsOIDC()) { console.log('Errores de la hoja: ejecución local; no se envían.'); return; }
     const url = (process.env.PUSH_BASE || SITE).replace(/\/$/, '') + '/api/hoja/data';
@@ -1403,6 +1432,7 @@ function ignoreRules() {
 }
 function mergeRepeats(sections) {
   const alias = loadRepeatAliases();
+  for (const [a, b] of AUTO.alias) if (!alias.has(a)) alias.set(a, b); // misma ruta de Wikiloc y mismos km (123)
   const own = (s) => descentKey(s.river, s.section);
   const groupOf = (k) => { for (let i = 0; i < 6 && alias.has(k); i++) k = alias.get(k); return k; };
   const groups = new Map();
