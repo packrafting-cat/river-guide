@@ -190,3 +190,4 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 
 /* Botones del asistente siempre a la vista: la página crece mientras llegan resultados */
 .pp-wiz .pp-wiz-nav { position: sticky; bottom: 0; z-index: 500; background: #fff; margin: 16px -20px -18px; padding: 12px 20px 14px; border-top: 1px solid #e3ebef; border-radius: 0 0 14px 14px; }
+.pp-wiz .pp-wiz-nav { flex-wrap: wrap; } .pp-wiz-nav [data-err] { flex-basis: 100%; margin: 0; }

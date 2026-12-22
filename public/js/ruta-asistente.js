@@ -24,8 +24,8 @@ export async function existingHtml(f) {
   const title = r.same.length ? 'Parece que este tramo ya está en la guía' : near.length ? 'Hay un tramo que empieza o acaba en el mismo sitio' : 'Este río ya está en la guía';
   return `<div class="pp-dup${near.length ? ' strong' : ''}"><b>${title}</b>
     <p>${near.length ? 'Si es el mismo, entra en su ficha: allí puedes añadir tu descenso o completarla. Si no lo es, sigue adelante.' : '¿Tu tramo es uno de estos? Si no lo es, sigue adelante.'}</p>
-    <ul>${list.slice(0, 5).map(li).join('')}</ul>
-    ${list.length > 5 ? `<details><summary>Ver todos los tramos</summary><ul>${list.slice(5).map(li).join('')}</ul></details>` : ''}</div>`;
+    <ul>${list.slice(0, 3).map(li).join('')}</ul>
+    ${list.length > 3 ? `<details><summary>Ver todos los tramos</summary><ul>${list.slice(3).map(li).join('')}</ul></details>` : ''}</div>`;
 }
 
 const GRADE_HELP = [
@@ -174,8 +174,7 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
       <div class="pp-prog" role="progressbar" aria-label="Progreso" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="${i + 1}">${steps.map((_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div>
       <h2 tabindex="-1">${s.title}</h2>${s.help ? `<p>${s.help}</p>` : ''}
       <div class="pp-wiz-body">${s.html(f)}</div>
-      <p class="pp-msg err" data-err role="alert" hidden></p>
-      <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span>
+      <div class="pp-wiz-nav"><p class="pp-msg err" data-err role="alert" hidden></p><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span>
         ${k === 'river' ? '' : '<button type="button" class="pp-btn alt" data-skip>Saltar</button>'}
         <button type="button" class="pp-btn" data-next>${last ? 'Ver la ficha' : 'Siguiente'}</button></div></section>`;
     const body = root.querySelector('.pp-wiz-body');
@@ -191,7 +190,7 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
     s.mount?.(body, f, read);
     const go = (n) => { i = n; if (i >= steps.length) onDone(f); else draw(); };
     // Sin esto, al pulsar se dispara antes el «change» del campo, la página se mueve y el toque se pierde.
-    root.querySelector('.pp-wiz-nav').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+    root.querySelector('.pp-wiz').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
     root.querySelector('[data-back]').onclick = () => { read(); if (i) go(i - 1); else onExit(); };
     root.querySelector('[data-skip]')?.addEventListener('click', () => { onSave(f); onStep(k, f); go(i + 1); });
     root.querySelector('[data-next]').onclick = () => {
