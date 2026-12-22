@@ -162,6 +162,7 @@ async function open(id) {
       <button type="button" id="copy">📋 Instrucciones para Claude</button>
       <button type="button" id="tsv">📋 Lista de valores</button>
       <button type="button" id="imported">✔ En la hoja</button>
+      ${cur.status !== 'pending' ? '<button type="button" id="reopen" title="El autor podrá volver a editarla">↩ Volver a pendiente</button>' : ''}
       <button type="button" id="del" title="Borra la propuesta y su GPX">🗑</button>
     </div>
     <div id="out"></div>`;
@@ -186,6 +187,7 @@ async function open(id) {
   $('#approve').onclick = async () => { if (await save()) { await status('approved'); showInstructions(); } };
   $('#reject').onclick = async () => { const note = prompt('Motivo (opcional, solo para ti):', ''); if (note !== null) status('rejected', note); };
   $('#imported').onclick = () => status('imported');
+  if ($('#reopen')) $('#reopen').onclick = () => status('pending');
   $('#copy').onclick = showInstructions;
   $('#tsv').onclick = () => copy(tsv(), 'Lista «columna → valor» copiada.');
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };
