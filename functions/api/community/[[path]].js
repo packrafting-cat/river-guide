@@ -8,11 +8,14 @@
  *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
+ *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id? }], albums }] } (solo aprobados)
+ *   POST /api/community/descent            → { sid, date, companions?, albums?, cid?, web? }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
  * Administración (Authorization: Bearer ADMIN_TOKEN):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
  *   POST /api/community/admin/comment/<n>  → { status: 'ok' | 'rejected' }
+ *   POST /api/community/admin/descent/<n>  → { status: 'open' | 'ok' | 'rejected' }
  *   POST /api/community/admin/correction/<n> → { status: 'open' | 'done' | 'rejected' }
  *
  * Privacidad: no se guardan IP ni datos de navegador. «cid» es un identificador aleatorio del
@@ -21,6 +24,7 @@
  * solo lo ve el administrador.
  */
 import { notifyAdmins, isAdmin } from '../../_lib/push.js';
+import { normalizeDescent, nameKey } from '../../_lib/descents.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
@@ -40,6 +44,7 @@ async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS companion_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, companion TEXT NOT NULL, label TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, text TEXT, name TEXT, email TEXT, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, text TEXT, email TEXT, status TEXT, created TEXT, ip TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS descents (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, date TEXT NOT NULL, companions TEXT NOT NULL, albums TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
   ]);
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   ready = true;
@@ -67,8 +72,8 @@ async function limited(db, ip) {
   if (!ip) return false;
   const since = new Date(Date.now() - 3600e3).toISOString();
   const q = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ip = ? AND created > ?`).bind(ip, since).first();
-  const [a, b, c, d] = await Promise.all([q('ratings'), q('votes'), q('corrections'), q('companion_proposals')]);
-  return a.n + b.n + c.n + d.n >= 30;
+  const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents'].map(q));
+  return all.reduce((t, x) => t + x.n, 0) >= 30;
 }
 
 async function body(request) {
@@ -154,6 +159,38 @@ async function correction(request, env, db) {
   return json({ ok: true });
 }
 
+// Descensos aportados desde la ficha: solo la fecha es obligatoria. No salen hasta que se aprueban.
+async function addDescent(request, env, db) {
+  const b = await body(request);
+  if (b.web) return json({ ok: true, pending: true });
+  const s = await tramo(env, request, b.sid);
+  if (!s) return json({ error: 'tramo no encontrado' }, 400);
+  const d = normalizeDescent(b);
+  if (d.error) return json({ error: d.error }, 400);
+  const ip = await ipHash(request);
+  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  const cid = /^[\w-]{16,64}$/.test(String(b.cid || '')) ? await sha(`rg-cid:${b.cid}`) : null;
+  await db.prepare("INSERT INTO descents (sid, date, companions, albums, status, created, ip, cid) VALUES (?, ?, ?, ?, 'open', ?, ?, ?)")
+    .bind(b.sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), now(), ip, cid).run();
+  await notifyAdmins(db, { title: `Descenso nuevo · ${s.r} · ${s.s}`, body: [d.date, d.companions.join(', ')].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  return json({ ok: true, pending: true });
+}
+const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums: JSON.parse(x.albums), type: 'descent' });
+async function descentList(db, where, ...args) {
+  return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, status, created AS date, updated FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
+}
+async function publicDescents(request, env, db, sid) {
+  if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
+  const list = await descentList(db, "sid = ? AND status = 'ok' ORDER BY day DESC LIMIT 100", sid);
+  // Quien tiene ficha pública en «Compañeros» se enlaza por su nombre.
+  let people = new Map();
+  if (list.some((x) => x.companions.length)) {
+    const r = await env.ASSETS.fetch(new URL('/data/companeros.json', request.url)).catch(() => null);
+    if (r?.ok) people = new Map((await r.json()).map((c) => [nameKey(c.name), c.id]));
+  }
+  return json({ descents: list.map((x) => ({ d: x.day, crew: x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })), albums: x.albums })) }, 200, { 'cache-control': 'public, max-age=60' });
+}
+
 /** Suggestions are pending until an administrator explicitly approves them. */
 async function publishedCompanion(env, request, id) {
   const r = await env.ASSETS.fetch(new URL('/data/companeros.json',request.url));
@@ -235,16 +272,23 @@ async function admin(request, env, db, route) {
       ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
       : [];
     const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false) });
+    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false) });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();
     const c = await db.prepare("SELECT id, sid, stars, text, name, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' AND COALESCE(updated, created) > ? ORDER BY date").bind(since).all();
     const k = await db.prepare('SELECT id, sid, text, email, created AS date FROM corrections WHERE created > ? ORDER BY id').bind(since).all();
-    return json({ comments: c.results, corrections: k.results, companionProposals:await proposalList(db,true,since), now: now() });
+    return json({ comments: c.results, corrections: k.results, descents: await descentList(db, 'created > ? ORDER BY id', since), companionProposals:await proposalList(db,true,since), now: now() });
   }
   const cp = route.match(/^admin\/companion\/(\d+)$/);
   if(request.method==='POST'&&cp)return moderateCompanion(request,env,db,Number(cp[1]));
+  const ds = route.match(/^admin\/descent\/(\d+)$/);
+  if (request.method === 'POST' && ds) {
+    const { status } = await body(request);
+    if (!['open', 'ok', 'rejected'].includes(status)) return json({ error: 'estado no válido' }, 400);
+    await db.prepare('UPDATE descents SET status = ?, updated = ? WHERE id = ?').bind(status, now(), Number(ds[1])).run();
+    return json({ ok: true });
+  }
   const m = route.match(/^admin\/(comment|correction)\/(\d+)$/);
   if (request.method === 'POST' && m) {
     const { status } = await body(request);
@@ -266,10 +310,12 @@ export async function onRequest({ request, env, params }) {
   try {
     if (Math.random() < 0.02) {
       const old = new Date(Date.now() - 7 * 864e5).toISOString();
-      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
+      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
     }
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
+    if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));
+    if (m === 'POST' && route === 'descent') return addDescent(request, env, db);
     if (m === 'GET' && route === 'mine') return mine(request, db);
     if (m === 'POST' && route === 'rate') return rate(request, env, db);
     if (m === 'POST' && route === 'vote') return vote(request, env, db);

@@ -128,7 +128,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=17">
+  <link rel="stylesheet" href="/css/tramo.css?v=18">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -151,9 +151,25 @@ const waze = (p) => `https://waze.com/ul?ll=${p[0]},${p[1]}&navigate=yes`;
 const fmtCoord = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
 const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
+/** Compañero con su avatar (o inicial) y enlace a su ficha. */
+const crewChip = (c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${c.avatar
+  ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w48-h48-p' : c.avatar)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">`
+  : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`}${esc(c.name)}</a>`;
+const othersHtml = (n, crew) => (n ? ` <span class="muted">${crew.length ? 'y ' : ''}${n} ${n === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : '');
+const crewHtml = (crew, others = 0) => (crew.length || others ? `<p class="tr-crew"><span class="muted">Con</span> ${crew.map(crewChip).join('')}${othersHtml(others, crew)}</p>` : '');
+/** Un descenso de la lista: fecha, compañeros y álbumes. La misma estructura la pinta public/js/descensos.js. */
+const descentHtml = (x) => `<li data-d="${x.d}"><a class="tr-d-date" href="/calendario/?dia=${x.d}">${esc(fmtDate(x.d))}</a>${crewHtml(x.crew, x.others)}${x.albums.length
+  ? `<p class="tr-albums">${x.albums.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum de fotos${x.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}</p>` : ''}</li>`;
+/** Compañeros del tramo que no están en ningún descenso con fecha. */
+function restCrew(s, rows, all) {
+  if (!rows.length) return '';
+  const seen = new Set(rows.flatMap((x) => x.crew.map((c) => c.id)));
+  return crewHtml(all.filter((c) => !seen.has(c.id)), rows.some((x) => x.others) ? 0 : s.companionsOthers || 0);
+}
+
+function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   // Días en el río: los del calendario o, si no hay ninguno, la fecha de la hoja.
-  const days = descents.length ? descents : (/^\d{4}-\d{2}-\d{2}$/.test(s.date || '') ? [s.date] : []);
+  const days = rows.map((x) => x.d);
   const url = `${site}${s.page}`;
   const title = `${s.river} · ${s.section}`;
   const place = [s.area, s.region, s.country].filter(Boolean).join(', ');
@@ -349,13 +365,9 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
             <p class="note">${s.links?.gpx ? 'El GPX del descenso es el track registrado y aportado a Packrafting.cat. ' : s.track ? `El GPX ${s.links?.kml ? 'del cauce sale' : 'y el KML del cauce salen'} de OpenStreetMap y ${s.links?.kml ? 'es orientativo' : 'son orientativos'}. ` : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
-            ${days.length ? `<ul class="tr-dates">${days.map((d) => `<li><a href="/calendario/?dia=${d}">${esc(fmtDate(d))}</a></li>`).join('')}</ul>${(() => {
-              const crew = crewOf(s);
-              if (!crew.length && !s.companionsOthers) return '';
-              const av = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w48-h48-p' : c.avatar)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
-              return `<p class="tr-crew"><span class="muted">Con</span> ${crew.map((c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${av(c)}${esc(c.name)}</a>`).join('')}${s.companionsOthers ? ` <span class="muted">${crew.length ? 'y ' : ''}${s.companionsOthers} ${s.companionsOthers === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : ''}</p>`;
-            })()}`
-              : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
+            ${rows.length ? '' : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
+            <ul class="tr-descents" data-descents${rows.length ? '' : ' hidden'}>${rows.map((x) => descentHtml(x)).join('')}</ul>${restCrew(s, rows, crewOf(s))}
+            <p class="tr-add"><button type="button" class="btn primary" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>
           </section>
           ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
@@ -375,7 +387,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=26"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=27"></script>');
 }
 
 const mainBasin = (list) => {
@@ -837,26 +849,47 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   // Fechas de descenso de cada tramo (mismo río y nombre de tramo), de la más reciente a la más antigua.
   const calFile = path.join(publicDir, 'data', 'calendar.json');
   const byKey = new Map();
-  if (existsSync(calFile)) {
-    for (const e of JSON.parse(await readFile(calFile, 'utf8'))) {
+  const cal = existsSync(calFile) ? JSON.parse(await readFile(calFile, 'utf8')) : [];
+  {
+    for (const e of cal) {
       if (e.v) continue; // visitas sin descenso (45)
       const k = descentKey(e.r, e.s);
       if (!byKey.has(k)) byKey.set(k, new Set());
-      byKey.get(k).add(e.d);
+      byKey.get(k).add(e);
     }
   }
   // Días en el río (todas las entradas del calendario de sus tramos, por id o por nombre de río).
-  const calAll = (existsSync(calFile) ? JSON.parse(await readFile(calFile, 'utf8')) : []).filter((e) => !e.v);
+  const calAll = cal.filter((e) => !e.v);
   const daysOf = (list) => {
     const ids = new Set(list.map((x) => x.id)), rn = norm(list[0].river);
     return calAll.filter((e) => ids.has(e.id) || norm(e.r) === rn).map((e) => ({ d: e.d, id: ids.has(e.id) ? e.id : null }));
   };
   // Por nombre de río y tramo y, además, por id (el calendario lo trae desde el 18/12).
   const byId = new Map();
-  for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e.d); }
+  for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e); }
   const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
-  const descentsOf = (x) => [...new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])].sort().reverse();
+  // Un elemento por día: compañeros («p»), los que no salen con nombre («po») y álbumes («f») de sus filas.
+  const descentsOf = (x) => {
+    const byDay = new Map();
+    for (const e of new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])) {
+      const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set() };
+      for (const id of e.p || []) o.ids.add(id);
+      for (const u of e.f || []) o.albums.add(u);
+      o.others = Math.max(o.others, e.po || 0);
+      byDay.set(e.d, o);
+    }
+    const rows = [...byDay.values()].sort((a, b) => b.d.localeCompare(a.d))
+      .map((o) => ({ d: o.d, crew: [...o.ids].map((id) => people.get(id)).filter(Boolean), others: o.others, albums: [...o.albums] }));
+    // Sin nada en el calendario, la fecha de la propia ficha.
+    if (!rows.length && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) rows.push({ d: x.date, crew: (x.companions || []).map((id) => people.get(id)).filter(Boolean), others: 0, albums: [] });
+    // Con un solo descenso, los álbumes y los compañeros sin nombre de la ficha son los de ese día.
+    if (rows.length === 1) {
+      if (!rows[0].albums.length) rows[0].albums = [...new Set([x.links?.photos, x.links?.photos2].filter(Boolean))];
+      if (!rows[0].others) rows[0].others = x.companionsOthers || 0;
+    }
+    return rows;
+  };
   RIVER_SLUGS = new Set(sections.map((x) => riverSlug(x)));
   const byRiver = new Map();
   for (const s of sections) {
