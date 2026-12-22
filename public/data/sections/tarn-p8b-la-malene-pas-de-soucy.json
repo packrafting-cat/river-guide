@@ -98,6 +98,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102002/fiche",
         "label": null
+      },
+      {
+        "src": "hubeau",
+        "id": "O313000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/O313000101/fiche",
+        "label": null
       }
     ]
   },

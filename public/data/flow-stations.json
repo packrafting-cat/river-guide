@@ -114,6 +114,15 @@
   },
   {
     "src": "arso",
+    "id": "H3570",
+    "name": null,
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H3570_g_1.html",
+    "tramos": [
+      "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course"
+    ]
+  },
+  {
+    "src": "arso",
     "id": "H8031",
     "name": "Kršovec",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
@@ -369,6 +378,15 @@
   },
   {
     "src": "hubeau",
+    "id": "O301552102",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O301552102/fiche",
+    "tramos": [
+      "tarn-p4-haut-tarn"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "O303101001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O303101001/fiche",
@@ -402,9 +420,36 @@
   },
   {
     "src": "hubeau",
+    "id": "O312102201",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O312102201/fiche",
+    "tramos": [
+      "tarn-p8a-sainte-enimie-la-malene"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O313000101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O313000101/fiche",
+    "tramos": [
+      "tarn-p8b-la-malene-pas-de-soucy"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "O314101001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101001/fiche",
+    "tramos": [
+      "tarn-les-vignes-le-rozier"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O314101101",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
     "tramos": [
       "tarn-les-vignes-le-rozier"
     ]
@@ -660,6 +705,15 @@
   },
   {
     "src": "hubeau",
+    "id": "W201631001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/W201631001/fiche",
+    "tramos": [
+      "severaisse-clasico-le-bourg-a-puente-antes-presa"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "W202203001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
@@ -729,10 +783,14 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/X013001001/fiche",
     "tramos": [
+      "gyronde-t1-vallouise-les-vigneaux",
+      "gyronde-t2-rapide-des-vigneaux",
+      "gyronde-t3a-les-vigneaux-l-argentiere-confluencia-con-la-durance",
       "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
       "gyronde-durance-ruta-completa-porteando-el-infranqueable",
       "durance-t4-gorge-de-prelles-prelles-l-argentiere",
-      "durance-slalom-l-argentiere-la-bessee"
+      "durance-slalom-l-argentiere-la-bessee",
+      "gyronde-st-antoine-a-vallouise"
     ]
   },
   {
@@ -767,6 +825,15 @@
   },
   {
     "src": "hubeau",
+    "id": "X041541001",
+    "name": null,
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/X041541001/fiche",
+    "tramos": [
+      "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "X043401001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/X043401001/fiche",
@@ -775,7 +842,8 @@
       "ubaye-t0-gorges-de-st-paul",
       "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
       "ubaye-t2-ubaye-jausiers-les-thuiles",
-      "ubaye-t3-ubaye-les-thuiles-la-fresquiere"
+      "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+      "bachelard-t1-bajo-bachelard"
     ]
   },
   {

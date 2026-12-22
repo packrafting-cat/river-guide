@@ -48,7 +48,7 @@
   },
   "flow": {
     "gauge": null,
-    "gaugeUrl": null,
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H3570_g_1.html",
     "min": "30",
     "good": "50-95",
     "max": "120",
@@ -61,6 +61,21 @@
         "gmin": 50,
         "gmax": 95,
         "max": 120
+      }
+    ],
+    "station": {
+      "src": "arso",
+      "id": "H3570",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H3570",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3570_g_1.html",
+        "label": null
       }
     ]
   },

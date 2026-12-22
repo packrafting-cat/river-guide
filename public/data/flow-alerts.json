@@ -2256,6 +2256,26 @@
     ]
   },
   {
+    "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
+    "river": "Sava",
+    "section": "Camp Eslalom de Lbjiana. Tacen Whitewater Course",
+    "grade": "III-IV",
+    "url": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/",
+    "stations": [
+      "arso:H3570"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 50,
+        "gmax": 95,
+        "max": 120
+      }
+    ]
+  },
+  {
     "id": "sesia-alpine-sprint",
     "river": "Sesia",
     "section": "Alpine Sprint",
