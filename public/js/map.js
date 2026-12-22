@@ -12,7 +12,7 @@ import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
 import { placePath } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=1';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
