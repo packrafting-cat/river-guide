@@ -1,7 +1,7 @@
 // /companeros/: directorio de compañeros de ruta (vista general).
 // /companeros/<id>/: ficha dedicada de un compañero (cabecera, cifras, lo más destacado, mapa, calendario, cronología…).
 // Solo salen los compañeros que han aceptado aparecer (Publicar = s en la pestaña «Compañeros»; /data/companeros.json).
-import { proposeCompanion } from './companion-proposals.js';
+import { proposeCompanion, publishLists } from './companion-proposals.js';
 import { profileWizard } from './companion-wizard.js';
 import { shareProfile } from './companion-share.js';
 import { gradeColor } from './config.js';
@@ -55,13 +55,14 @@ function loadLeaflet() {
 }
 
 async function main() {
-  const [roster, cal, index, photos] = await Promise.all([
+  const [roster, cal, index, photos, lists] = await Promise.all([
     fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     fetch('/data/calendar.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     loadIndex().catch(() => []),
     fetch('/api/companions/public-photos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    route.id ? fetch('/api/companions/public-lists', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : {},
   ]);
-  const people = roster.map((c) => { const p = photos[c.id] || {}; return { ...c, ...(Object.hasOwn(p, 'avatar') ? { avatar: p.avatar?.url || null } : {}), gallery: Array.isArray(p.gallery) ? p.gallery : [] }; });
+  const people = roster.map((c) => { const p = photos[c.id] || {}; return { ...c, ...(Object.hasOwn(p, 'avatar') ? { avatar: p.avatar?.url || null } : {}), gallery: Array.isArray(p.gallery) ? p.gallery : [], lists: lists[c.id] || {} }; });
   if (!people.length) {
     box.innerHTML = '<p class="muted">Todavía no hay compañeros públicos. Cada compañero sale aquí cuando acepta aparecer en la guía.</p>';
     return;
@@ -189,7 +190,13 @@ function renderProfile(cur, people, cal, index) {
   const nDesc = Math.max(days.length, Number(cur.descents) || 0), kmAll = Math.max(km, Number(cur.km) || 0);
   const kpis = [['Descensos', nDesc], ['Días de río', nDays], ['Ríos', rivers.length], ['Km', Math.round(kmAll).toLocaleString('es-ES')], ['Países', countries.length], ['Años', years.length]];
   const hasCard = cur.about || Object.keys(cur.links || {}).length;
-  const jump = [['cp-mapa', 'Mapa'], ['cp-calendar', 'Calendario'], ['cp-crono', 'Cronología'], ['cp-rios', 'Ríos'], mates.size && ['cp-mates', 'Compañeros'], ['cp-galeria', 'Galería']].filter(Boolean);
+  // Ríos favoritos y ríos donde quiere ir: solo los que la persona ha publicado. En su propia ficha, además, el botón.
+  const isMe = getMe() === cur.id;
+  const fav = (cur.lists.fav || []).map((id) => byId.get(id)).filter(Boolean), go = (cur.lists.go || []).map((id) => byId.get(id)).filter(Boolean);
+  const listBox = (title, items, empty) => `<div class="cp-list-box"><h3><span>${title}</span> <small>${items.length}</small></h3>${items.length ? `<ul>${items.map((s) => `<li><a href="/?t=${encodeURIComponent(s.id)}"><b>${esc(s.r)}</b> · ${esc(s.s)}</a><small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></li>`).join('')}</ul>` : `<p class="muted">${empty}</p>`}</div>`;
+  const hasLists = fav.length || go.length || isMe;
+  const listsHTML = hasLists ? `<section class="sect" id="cp-listas"><h2>Sus listas de ríos</h2><div class="cp-lists">${listBox('★ Ríos favoritos', fav, 'Todavía no ha publicado esta lista.')}${listBox('📌 Ríos donde quiere ir', go, 'Todavía no ha publicado esta lista.')}</div>${isMe ? '<p class="cp-more"><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : ''}</section>` : '';
+  const jump = [hasLists && ['cp-listas', 'Listas'], ['cp-mapa', 'Mapa'], ['cp-calendar', 'Calendario'], ['cp-crono', 'Cronología'], ['cp-rios', 'Ríos'], mates.size && ['cp-mates', 'Compañeros'], ['cp-galeria', 'Galería']].filter(Boolean);
 
   box.innerHTML = `
     <details class="cp-others">
@@ -212,6 +219,7 @@ function renderProfile(cur, people, cal, index) {
     ${hasCard ? '' : `<aside class="cp-nudge"><span aria-hidden="true">👋</span><p><b>¿Eres ${esc(fn)}?</b> Añade una presentación corta y tus redes (Instagram, Wikiloc, YouTube…) para que la gente que rema contigo te encuentre.</p><button type="button" class="btn cp-btn-main" data-wizard>Completar mi ficha</button></aside>`}
     ${hl.length ? `<section class="sect"><h2>Lo más destacado</h2><div class="cp-hl">${hl.map(([i, t, v, s]) => `<div class="cp-hl-item"><span class="cp-hl-ico" aria-hidden="true">${i}</span><span class="cp-hl-t">${t}</span><span class="cp-hl-v">${v}</span><span class="cp-hl-s">${s}</span></div>`).join('')}</div></section>` : ''}
     <nav class="cp-jump" aria-label="En esta ficha">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>
+    ${listsHTML}
     <section class="sect" id="cp-mapa"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div>${cur.owner ? '' : `<p class="cp-more"><a href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice →</a></p>`}</section>
     <section class="sect" id="cp-calendar"><h2>Cuándo rema</h2><div id="cp-calendar-body"></div></section>
     ${mates.size ? `<section class="sect" id="cp-mates"><h2>Con quién más ha remado</h2><p class="cp-mates">${topMates.slice(0, 12).map(([id, n]) => `<a class="cp-chip" href="${profileHref(id)}">${avatar(pById.get(id), 24)}${esc(pById.get(id).name)} <small>${n}</small></a>`).join('')}</p></section>` : ''}
@@ -228,6 +236,7 @@ function renderProfile(cur, people, cal, index) {
 
   box.addEventListener('click', (e) => {
     const proposal = e.target.closest('[data-propose]'); if (proposal) { proposeCompanion(cur, proposal.dataset.propose); return; }
+    if (e.target.closest('[data-publish-lists]')) { publishLists(cur); return; }
     if (e.target.closest('[data-wizard]')) { profileWizard(cur); return; }
     if (e.target.closest('[data-soy-yo]')) { setMe(cur.id); location.href = '/mi/#yo'; return; }
     const y = e.target.closest('.cp-hl [data-year]'); if (y) document.dispatchEvent(new CustomEvent('cp-year', { detail: y.dataset.year }));
@@ -237,7 +246,7 @@ function renderProfile(cur, people, cal, index) {
       avatar: cur.avatar ? avatarUrl(cur.avatar, 400) : null,
       eyebrow: document.querySelector('.hero-guide .eyebrow')?.textContent || 'Compañero de ruta',
       stats: [['Descensos', nDesc], ['Km', fmtKm(kmAll)], ['Ríos', rivers.length], ['Países', countries.length]],
-      rivers: topRivers.map(([r]) => r),
+      rivers: fav.length ? [...new Set(fav.map((s) => s.r))] : topRivers.map(([r]) => r),
     });
   });
 }

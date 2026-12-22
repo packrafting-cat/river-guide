@@ -6,10 +6,12 @@
  *   GET  /api/companions/data       la lee el panel. Requiere ADMIN_TOKEN.
  *   GET  /api/companions/decisions  decisiones guardadas en el panel (publicar, avatar, fusiones, listas por fila).
  *   PUT  /api/companions/decisions  guarda las decisiones. Requiere ADMIN_TOKEN.
+ *   GET  /api/companions/public-lists  ríos favoritos y ríos donde quiere ir, aprobados para la ficha pública.
  *
- * Nada de esto es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
+ * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
 import { photoId, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
+import { publicLists } from '../../_lib/companion-lists.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -31,7 +33,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -61,10 +63,17 @@ export async function onRequest({ request, env, params }) {
     const row = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind(k).first();
     return row?.body ? JSON.parse(row.body) : {};
   };
-  const photos = async () => {
-    const rows = await db.prepare("SELECT key, body FROM companions_admin WHERE key LIKE 'photo:%'").all();
-    return Object.fromEntries((rows.results || []).map(x => [x.key.slice(6), JSON.parse(x.body)]));
+  const byPrefix = async (prefix) => {
+    const rows = await db.prepare('SELECT key, body FROM companions_admin WHERE key LIKE ?').bind(prefix + '%').all();
+    return Object.fromEntries((rows.results || []).map(x => [x.key.slice(prefix.length), JSON.parse(x.body)]));
   };
+  const photos = () => byPrefix('photo:');
+  if (key === 'public-lists') {
+    if (m !== 'GET') return json({ error: 'método no permitido' }, 405);
+    await ensure(db);
+    const [data, decisions, lists] = await Promise.all([read('data'), read('decisions'), byPrefix('lists:')]);
+    return json(publicLists(lists, data.companions, decisions.comp));
+  }
   if (key === 'public-photos') {
     if (m !== 'GET') return json({error: 'método no permitido'}, 405);
     await ensure(db);

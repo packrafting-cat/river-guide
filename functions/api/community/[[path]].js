@@ -25,6 +25,7 @@
  */
 import { notifyAdmins, isAdmin } from '../../_lib/push.js';
 import { normalizeDescent, nameKey } from '../../_lib/descents.js';
+import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
@@ -203,6 +204,11 @@ async function companionProposal(request,env,db) {
   if(b.web)return json({ok:true});
   const p=normalizeProposal(b);
   if(p.error)return json({error:p.error},400);
+  // Listas de ríos: se descartan los tramos que ya no están en la guía.
+  if(p.kind==='lists')for(const k of ['fav','go']){
+    const found=await Promise.all(p.data.lists[k].map(sid=>tramo(env,request,sid)));
+    p.data.lists[k]=p.data.lists[k].filter((_,i)=>found[i]);
+  }
   const c=await publishedCompanion(env,request,p.id);
   if(!c)return json({error:'Perfil no disponible.'},404);
   const ip=await ipHash(request);
@@ -225,7 +231,8 @@ async function moderateCompanion(request,env,db,id) {
   if(!['done','rejected'].includes(status))return json({error:'Estado no válido.'},400);
   const proposal=await db.prepare("SELECT * FROM companion_proposals WHERE id=? AND status='open'").bind(id).first();
   if(!proposal)return json({error:'La propuesta ya se ha revisado o no existe.'},409);
-  if(status==='rejected'||!photoKinds.has(proposal.kind)){
+  const isLists=proposal.kind==='lists';
+  if(status==='rejected'||!(isLists||photoKinds.has(proposal.kind))){
     await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
     return json({ok:true});
   }
@@ -233,11 +240,11 @@ async function moderateCompanion(request,env,db,id) {
   if(!c)return json({error:'El perfil ya no es público. Descarta la propuesta o revisa la hoja.'},409);
   const data=await db.prepare("SELECT body FROM companions_admin WHERE key='data'").first();
   if(!data||!JSON.parse(data.body).companions?.some(x=>x.id===proposal.companion&&x.publish===true))return json({error:'La lista privada aún no confirma que el compañero está publicado.'},409);
-  const key='photo:'+proposal.companion;
+  const key=(isLists?'lists:':'photo:')+proposal.companion;
   const prev=await db.prepare('SELECT body FROM companions_admin WHERE key=?').bind(key).first();
   const current=prev?JSON.parse(prev.body):{};
   let patch;
-  try{patch=photoProposalPatch(proposal.kind,JSON.parse(proposal.payload),current)}catch(e){return json({error:e.message},409)}
+  try{const data=JSON.parse(proposal.payload);patch=isLists?normalizeLists(data.lists):photoProposalPatch(proposal.kind,data,current)}catch(e){return json({error:e.message},409)}
   const desired=JSON.stringify({...current,...patch}),updated=now();
   // Compare-and-swap to avoid losing edits made in the photo selector while moderating.
   // Both statements form a single atomic D1 batch; only close when the new photo state is persisted.
