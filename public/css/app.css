@@ -366,7 +366,7 @@ body.detail-open .leaflet-right { right: 412px; }
 [data-theme=dark] .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }
 
 /* Datos del tramo: transporte y duración estimada (ficha del mapa y ficha completa) */
-.transport { white-space: nowrap; }
+.transport { white-space: normal; }
 small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted currentColor; cursor: help; }
 .lang-sw { position: relative; margin-left: 4px; }
 .lang-btn { font: inherit; font-size: 13px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 8px; cursor: pointer; white-space: nowrap; }
@@ -394,9 +394,9 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .src-chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--bg, #f3f5f6); color: var(--muted); }
 .src-chip.flow { background: #e2f1fb; color: #1d6fa5; }
 .src-foot { margin-top: auto !important; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
-.facts > div, .facts dd { min-width: 0; }
+.facts > div, .facts dd { min-width: 0; overflow-wrap: break-word; }
 .split { display: block; cursor: help; }
-.split-land { display: block; color: #5b6b76; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.split-land { display: block; color: #5b6b76; }
 
 /* Logos de las fuentes en los botones de enlace (tarea 24) */
 .btn .src-ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }
