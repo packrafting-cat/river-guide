@@ -1,6 +1,6 @@
 {
  "pages": 1605,
- "missing": 656,
+ "missing": 655,
  "list": [
   {
    "t": "Lat / Lon",
@@ -69,6 +69,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "(ODbL)",
+   "pages": 154,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
    "t": "My Maps",
    "pages": 153,
    "langs": [
@@ -78,17 +89,6 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/"
-  },
-  {
-   "t": "(ODbL)",
-   "pages": 152,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
