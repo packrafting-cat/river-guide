@@ -125,6 +125,6 @@ async function start(){
     const w=box(root,'Audiencia web','Las visitas al sitio, páginas, procedencia y fichas más abiertas se mantienen en el panel de administración protegido.');
     w.append(link('Ver estadísticas de audiencia →','/admin/estadisticas/'));
   }
-  filters.addEventListener('change',render);$('reset').addEventListener('click',()=>{filters.reset();render();});render();
+  filters.addEventListener('change',render);$('reset').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(filters);render();});render();
 }
 start().catch(e=>{$('results').replaceChildren(el('p','dash-error','No se han podido cargar los datos principales. Vuelve a intentarlo más tarde.'));console.error(e);});
