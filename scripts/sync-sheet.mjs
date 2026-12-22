@@ -50,6 +50,7 @@ import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
+import { descentInfo } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -1474,11 +1475,14 @@ function mergeRepeats(sections) {
     else console.warn(`Variante sin tramo principal: fila ${s.source.row} «${s.river} · ${s.section}» → «${s.variantOf}»`);
   }
   const fix = (id) => (id && REPEATS.has(id) ? REPEATS.get(id).to : id);
+  const cardOf = new Map(out.map((s) => [s.id, s]));
   const okOf = new Map(out.map((s) => [s.id, s.verified ? 1 : 0]));
   for (const e of calendar.entries) {
     // Filas sin coordenadas (sin ficha propia) con nombre alias: también cuentan en la ficha del grupo.
     const id = fix(e.id) || groupId.get(groupOf(descentKey(e.r, e.s || ''))) || null;
     if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
+    const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id));
+    if (x) e.x = x; // lo que este descenso tiene distinto de la ficha
   }
   for (const c of ROWCOMP.values()) c.id = fix(c.id);
   for (const p of photoPicks) p.id = fix(p.id);
@@ -1580,6 +1584,7 @@ async function writeRepeatRedirects(sections) {
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
 // nunca notas ni personas, salvo los compañeros que han aceptado salir (Publicar = s en «Compañeros», campo «p»).
 const calendar = { entries: [], invalid: [] };
+const DESCENT = new WeakMap(); // entrada del calendario → datos de su fila
 /** Página del río de Eaux-Vives a partir de un enlace que puede ser de un recorrido o de la descripción. */
 const evRiver = (u) => (u ? u.replace(/\/(parcours:\d+|description)\/?$/, '') : null);
 /** Desembarque tal cual en la hoja por id (para explicar en la auditoría por qué se descarta). */
@@ -1597,7 +1602,7 @@ function calendarRow(get, s, row) {
   const blog = url(get('blogURL'));
   const blogOk = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
   const pub = clean(get('Publish')).toLowerCase() === 's';
-  calendar.entries.push({
+  const entry = {
     d: date,
     r: river,
     s: clean(get('Tramo')) || clean(get('Section')) || null,
@@ -1628,7 +1633,17 @@ function calendarRow(get, s, row) {
     ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
     // Compañeros sin nombre público (solo el número) y álbumes de fotos (solo si la fila tiene artículo, como en la ficha).
     ...(() => { const c = ROWCOMP.get(row); const n = c ? c.ids.length - c.pub.length + c.unknown.length : 0; return n > 0 ? { po: n } : {}; })(),
-    ...(() => { const f = s?.blogState ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+    ...(() => { const f = s?.blogState || blogOk ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+  };
+  calendar.entries.push(entry);
+  // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
+  const km = num(get('km')) || num(get('Km1')), cat = clean(get('Categoría'));
+  DESCENT.set(entry, {
+    section: clean(get('Tramo')) || clean(get('Section')), km: km > 0 ? km : null,
+    grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
+    putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
+    rating: stars(get('VAL')), wikiloc: url(get('wikilocUrl')), blog: blogOk ? blog : null, blogState: pub ? 'published' : 'draft', videos: videoList(get),
+    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')),
   });
 }
 

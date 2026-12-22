@@ -134,7 +134,7 @@ async function load() {
     const from = { gpx: 'del GPX', fila: 'de la fila', sitio: 'del sitio de Google Maps' }, what = { ...NAMES, km: 'Distancia', map: 'Sale en el mapa' };
     $('#auto').hidden = false;
     $('#auto summary').innerHTML = `<b>${did.length} filas corregidas solas en la web</b> <span class="muted">no tienes que hacer nada</span>`;
-    $('#auto .body').innerHTML = did.map((x) => `<p><a href="${esc(`${SHEET}A${x.row}`)}" target="_blank" rel="noopener">${esc(x.r)} · ${esc(x.s)}</a> <span class="muted">fila ${x.row}</span><br>${x.did.map((d) => (d.what === 'map' ? what.map : `${what[d.what]} ${from[d.src] || ''}${d.row ? ` ${d.row}` : ''}`)).map(esc).join(' · ')}</p>`).join('');
+    $('#auto .body').innerHTML = did.map((x) => `<p><a href="${esc(`${SHEET}A${x.row}`)}" target="_blank" rel="noopener">${esc(x.r)} · ${esc(x.s)}</a> <span class="muted">fila ${x.row}</span><br>${x.did.map((d) => (d.what === 'map' ? what.map : d.src === 'fila' ? (d.what === 'inicio' ? `Otro descenso del tramo de la fila ${d.row}: cuenta en su ficha` : '') : `${what[d.what]} ${from[d.src] || ''}`)).filter(Boolean).map(esc).join(' · ')}</p>`).join('');
   }
 }
 $('#unlock').addEventListener('click', () => {

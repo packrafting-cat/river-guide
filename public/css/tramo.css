@@ -86,6 +86,8 @@
 a.tr-d-date:hover { text-decoration: underline; }
 .tr-d-tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); }
 .tr-block .tr-descents p { margin: 6px 0 0; }
+.tr-descents .tr-dname { font-weight: 600; overflow-wrap: anywhere; }
+.tr-descents .tr-dfacts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .tr-albums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
 .tr-albums a { color: var(--accent-ink, #0f6f68); font-weight: 600; text-decoration: none; padding: 3px 0; }
 .tr-albums a:hover { text-decoration: underline; }
