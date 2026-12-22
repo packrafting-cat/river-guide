@@ -1,9 +1,9 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=6';
-import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=2';
-import { loadIndex, findSections, riverNames, countriesOf, riverKey } from '/js/tramo-existente.js?v=2';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=7';
+import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
+import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=3';
 import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -12,6 +12,15 @@ export const pointsOf = (f) => ({
   end: f.endLat && f.endLon ? [+f.endLat, +f.endLon] : null,
 });
 export const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
+/** Aviso «río nuevo» o «país nuevo»: qué se creará si se valida la ficha (vacío si ya están en la guía). */
+export async function newHtml(f) {
+  const n = whatIsNew(await loadIndex(), f), out = [], river = esc(f.river), country = esc(countryLabel(f.country));
+  if (n.river === 'new') out.push(`<b>🆕 Río nuevo en la guía</b><p>Si se valida la ficha, crearemos la página del río ${river}.</p>${n.similar.length ? `<p>¿O es uno de estos?</p><div class="pp-sim">${n.similar.map((s) => `<button type="button" class="pp-btn alt" data-river="${esc(s.r)}" data-country="${esc(s.c)}">${esc(s.r)}</button>`).join('')}</div>` : ''}`);
+  if (n.river === 'abroad') out.push(`<b>🆕 Río nuevo en este país</b><p>Ya hay un río con ese nombre en la guía, en: ${n.where.map((c) => esc(countryLabel(c))).join(', ')}.</p><p>Si es el mismo, revisa el país. Si es otro, crearemos su página cuando se valide la ficha.</p>`);
+  if (n.country === 'new') out.push(`<b>🆕 País nuevo en la guía</b><p>Será el primer tramo en ${country}. El país se añadirá si se valida la ficha.</p>`);
+  return out.map((h) => `<div class="pp-new">${h}</div>`).join('');
+}
 
 /** Aviso «este río o tramo ya está en la guía» (vacío si no hay nada que avisar). */
 export async function existingHtml(f) {
@@ -47,15 +56,24 @@ const area = (label, k, f, ph) => `<label class="wide">${label}<textarea data-k=
 
 export const STEPS = {
   river: { title: '¿Qué río has bajado?', has: (f) => !!f.river,
-    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'list="pp-rivers" autocomplete="off" required')}<div class="pp-country">${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}<div id="pp-lock"></div></div>${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><datalist id="pp-rivers"></datalist><div id="pp-dup"></div><div id="pp-ext" aria-live="polite"></div>`,
+    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'class="pp-pais" required')}<div class="pp-country">${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}<div id="pp-lock"></div></div>${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><div id="pp-dup" aria-live="polite"></div><div id="pp-ext" aria-live="polite"></div>`,
     async mount(root, f, read) {
       const box = root.querySelector('#pp-dup'), input = root.querySelector('[data-k="river"]'), country = root.querySelector('[data-k="country"]');
+      let n = 0, shown = '';
+      const check = async () => {
+        read();
+        const i = ++n, x = { river: f.river, country: f.country };
+        const k = JSON.stringify(x);
+        if (k === shown) return;
+        const h = await newHtml(x) + (whatIsNew(await loadIndex(), x).river === 'abroad' ? '' : await existingHtml(x));
+        if (i === n && box.isConnected) { shown = k; box.innerHTML = h; }
+      };
       countryPicker(country);
-      const names = riverNames(await loadIndex());
-      const dl = root.querySelector('#pp-rivers');
-      if (dl) dl.innerHTML = names.map((n) => `<option value="${esc(n.r)}">${esc(n.c)}</option>`).join('');
-      let n = 0;
-      const check = async () => { read(); const i = ++n; const h = await existingHtml({ river: f.river, country: f.country }); if (i === n && box.isConnected) box.innerHTML = h; };
+      // Al elegir un río de la lista ya se sabe su país.
+      const put = (r, c) => { input.value = r; delete f._other; if (c && !(countriesOf(index || [], r).includes(canonicalCountry(country.value)) && c.includes('-'))) setCountry(c.includes('-') ? '' : c); };
+      let index = null;
+      const setCountry = (es) => { country.value = countryLabel(es); read(); };
+      riverPicker(input, { onPick: (o) => put(o.r, o.c) });
       // Tramos de otras guías que no tenemos: se buscan en cuanto hay río, sin esperar a nadie.
       const ext = root.querySelector('#pp-ext');
       let asked = '';
@@ -87,9 +105,11 @@ export const STEPS = {
         read();
       }
       // Si el río ya está en la guía, el país es el suyo y no se cambia, salvo que se diga que es otro río.
-      const lockBox = root.querySelector('#pp-lock'), index = await loadIndex();
+      const lockBox = root.querySelector('#pp-lock');
+      index = await loadIndex();
+      if (!root.isConnected) return;
       let own = f.country || '', auto = false; // lo que puso la persona / lo que hemos puesto nosotros
-      const setCountry = (es) => { country.value = countryLabel(es); read(); };
+      
       const lock = () => {
         const list = countriesOf(index, input.value), key = riverKey(input.value);
         const other = f._other === key;
@@ -110,19 +130,23 @@ export const STEPS = {
         }
         auto = true;
       };
+      const sync = () => { lock(); check(); discover(); };
       lockBox.addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (!b) return;
         if (b.dataset.c) setCountry(b.dataset.c);
         else if ('other' in b.dataset) { f._other = riverKey(input.value); if (countriesOf(index, input.value).includes(own)) own = ''; } else delete f._other;
-        lock(); check(); discover();
+        sync();
         if ('other' in b.dataset) country.focus();
       });
+      // Mientras se escribe, para que se vea antes de pulsar «Siguiente»; la búsqueda fuera, al parar un momento.
       let t = 0, t2 = 0;
-      input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { if (root.isConnected) lock(); }, 250); clearTimeout(t2); t2 = setTimeout(() => { if (root.isConnected) { read(); check(); discover(); } }, 900); });
-      input.addEventListener('change', () => { clearTimeout(t); clearTimeout(t2); lock(); check(); discover(); });
+      const later = (fn, ms) => setTimeout(() => { if (root.isConnected) fn(); }, ms);
+      input.addEventListener('input', () => { clearTimeout(t); clearTimeout(t2); t = later(() => { lock(); check(); }, 300); t2 = later(sync, 900); });
+      input.addEventListener('change', () => { clearTimeout(t); clearTimeout(t2); sync(); });
       country.addEventListener('change', () => { if (!country.readOnly) own = canonicalCountry(country.value); check(); discover(); });
-      if (f.river) { lock(); check(); discover(); }
+      box.addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) { put(b.dataset.river, b.dataset.country); sync(); } });
+      if (f.river) sync();
     } },
   points: { title: '¿Dónde se entra y dónde se sale?', help: 'Con estos dos puntos dibujamos el recorrido por el río.', has: (f) => !!(f.startLat && f.endLat),
     html: () => '<div id="pp-src"></div><div id="pp-pick"></div><div id="pp-dup"></div>',

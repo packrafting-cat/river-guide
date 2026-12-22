@@ -147,10 +147,17 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .pk-map .leaflet-bottom, .pk-map .leaflet-bottom.leaflet-right { bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 .pk-map .leaflet-control-attribution { font-size: 11px; line-height: 1.4; }
 
-/* Desplegable de países */
+/* Desplegables de países y de ríos */
 .pais-list { position: absolute; z-index: 1200; box-sizing: border-box; max-height: 264px; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; background: #fff; color: #0f1f2a; border: 1px solid #b5c8cf; border-radius: 10px; box-shadow: 0 8px 28px rgba(10, 30, 45, .22); font-size: 16px; }
 .pais-list li { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 8px 12px; border-radius: 7px; cursor: pointer; }
 .pais-list li:hover, .pais-list li[aria-selected="true"] { background: #e0f4f2; }
+.pais-list li { justify-content: space-between; gap: 12px; }
+.pais-list li span { overflow-wrap: anywhere; min-width: 0; }
+.pais-list li small { color: #46596a; font-size: 13px; text-align: right; flex: none; max-width: 55%; }
+.pais-list li.new small { background: #dff3e4; color: #17502c; border-radius: 99px; padding: 2px 8px; font-weight: 600; }
+.pp-new { background: #e6f5ea; color: #0f1f2a; border-left: 4px solid #2f8f55; border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.pp-new p { margin: 2px 0 6px; overflow-wrap: anywhere; }
+.pp-sim { display: flex; flex-wrap: wrap; gap: 8px; }
 .pais-list li.none { color: #46596a; cursor: default; background: none; }
 .pp-form input.pp-pais { padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2346596a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; }
 

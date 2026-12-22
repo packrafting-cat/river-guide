@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePoint } from '../public/js/point-picker.js';
 import { canonicalCountry, searchCountries, countries } from '../public/js/paises.js';
-import { findSections, riverKey } from '../public/js/tramo-existente.js';
+import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew, countriesOf } from '../public/js/tramo-existente.js';
 
 test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
   assert.deepEqual(parsePoint('42.1234, 1.5'), [42.1234, 1.5]);
@@ -53,4 +53,33 @@ test('puntos de whitewater.guide: mismo río, licencia abierta y dos puntos', as
   assert.deepEqual(got.map((x) => x.name), ['a', 'f']);
   assert.deepEqual(got[0].start, [42.5, 0.4]);
   assert.equal(openLicense({ url: 'https://creativecommons.org/licenses/by-nd/4.0/' }), false);
+});
+
+test('whatIsNew: río nuevo, mismo nombre en otro país, país nuevo y parecidos', () => {
+  const index = [
+    { r: 'Sella', c: 'España' }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] },
+    { r: 'Dee', c: 'Reino Unido', cs: ['Reino Unido', 'Escocia'] }, { r: 'Doubs', c: 'Suiza-Francia', cs: ['Suiza', 'Francia'] }, { r: 'Ter', c: 'España' },
+  ];
+  const w = (river, country) => { const x = whatIsNew(index, { river, country }); return [x.river, x.country]; };
+  assert.deepEqual(w('Río Sella', 'España'), ['known', 'known']);
+  assert.deepEqual(w('Noguera Pallaresa', 'Catalunya'), ['known', 'known']);
+  assert.deepEqual(w('Doubs', 'Francia'), ['known', 'known']);
+  assert.deepEqual(w('Dee', 'Irlanda'), ['abroad', 'new']);
+  assert.deepEqual(whatIsNew(index, { river: 'Dee', country: 'Irlanda' }).where, ['Reino Unido']);
+  assert.deepEqual(w('Valira', 'Andorra'), ['new', 'new']);
+  assert.deepEqual(w('Sella', ''), ['known', '']);
+  assert.deepEqual(whatIsNew([], { river: 'Sella', country: 'España' }).river, ''); // sin datos no se afirma nada
+  const names = riverNames(index);
+  assert.equal(names.find((n) => n.r === 'Noguera Pallaresa').n, 2);
+  assert.deepEqual(similarRivers(names, 'Selle').map((n) => n.r), ['Sella']);
+  assert.deepEqual(similarRivers(names, 'Noguera').map((n) => n.r), ['Noguera Pallaresa']);
+  assert.deepEqual(similarRivers(names, 'Tera').map((n) => n.r), []);
+  assert.deepEqual(searchRivers(names, 'pall').map((n) => n.r), ['Noguera Pallaresa']);
+});
+
+test('countriesOf: ríos frontera, Catalunya con España y nombres genéricos', () => {
+  const index = [{ r: 'Doubs', c: 'Suiza-Francia', cs: ['Suiza', 'Francia'] }, { r: 'Doubs', c: 'Francia' }, { r: 'Ter', c: 'España' }, { r: 'Ter', c: 'Catalunya', cs: ['Catalunya', 'España'] }, { r: 'Mar', c: 'Omán' }];
+  assert.deepEqual(countriesOf(index, 'Doubs').sort(), ['Francia', 'Suiza']);
+  assert.deepEqual(countriesOf(index, 'riu Ter'), ['España']);
+  assert.deepEqual(countriesOf(index, 'Mar'), []);
 });

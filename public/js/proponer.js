@@ -2,9 +2,9 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=6';
-import { runWizard, tellScreen, existingHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=3';
-import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=7';
+import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=4';
+import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
@@ -234,7 +234,7 @@ function editor(fields) {
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
     <div id="clock"></div>
-    <div id="dup"></div>
+    <div id="dup" aria-live="polite"></div>
     <div id="srcs"></div>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
@@ -255,6 +255,7 @@ function editor(fields) {
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
   $('#ficha [data-f="date"]').max = today();
   meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
+  $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
   $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
   for (const [k, sel] of [['name', '#cname'], ['email', '#cmail']]) $(sel).addEventListener('input', (e) => { state.contact[k] = e.target.value; saveDraft(state.ficha.get()); });
@@ -279,7 +280,7 @@ async function duplicates() {
   const f = state.ficha.get(), k = JSON.stringify([f.river, f.country, pointsOf(f)]);
   if (k === dupKey && box.innerHTML) return;
   dupKey = k;
-  const h = await existingHtml(f);
+  const h = await newHtml(f) + await existingHtml(f);
   if (dupKey === k && box.isConnected) box.innerHTML = h;
 }
 /** Río que ya está en la guía: el país es el suyo, salvo que se diga que es otro río (con GPX manda el track). */

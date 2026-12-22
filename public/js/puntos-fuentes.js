@@ -1,7 +1,7 @@
 // Sugerencias de embarque y desembarque para /proponer/ a partir del río, el país y el tramo ya escritos:
 // los accesos de los tramos de la guía y los tramos de whitewater.guide con licencia abierta (/api/puntos).
 // Del resto de fuentes (Eaux-Vives, RiverApp, Trail Code…) solo se enlaza la ficha: no dejan copiar sus datos.
-import { loadIndex, findSections, riverKey } from '/js/tramo-existente.js?v=2';
+import { loadIndex, findSections, riverKey } from '/js/tramo-existente.js?v=3';
 import { lineKm } from '/js/point-picker.js?v=2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

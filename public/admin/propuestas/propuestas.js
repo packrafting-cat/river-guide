@@ -1,9 +1,9 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=6';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=7';
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=1';
-import { existingHtml } from '/js/ruta-asistente.js?v=3';
+import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -159,7 +159,12 @@ async function open(id) {
     ...(edit ? { storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
-  if (!edit && !preview) existingHtml(cur.fields).then((h) => { const d = $('#dup'); if (d && cur?.id === id) d.innerHTML = h; });
+  if (!edit && !preview) Promise.all([newHtml(cur.fields), existingHtml(cur.fields)]).then((h) => {
+    const d = $('#dup');
+    if (!d || cur?.id !== id) return;
+    d.innerHTML = h.join('');
+    d.querySelectorAll('[data-river]').forEach((b) => { b.onclick = () => ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
+  });
   if (preview) {
     $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
     $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
