@@ -40,7 +40,7 @@
 /* /proponer/ */
 .pp-step { background: #fff; border-radius: 14px; box-shadow: 0 2px 14px rgba(10, 30, 45, .08); padding: 18px 20px; margin: 0 0 16px; }
 .pp-step h2 { margin: 0 0 8px; font-size: 20px; }
-.pp-drop { border: 2px dashed #9fb3bd; border-radius: 14px; padding: 34px 16px; text-align: center; cursor: pointer; background: #f6f8f9; transition: background .15s, border-color .15s; }
+.pp-drop { display: block; width: 100%; box-sizing: border-box; border: 2px dashed #9fb3bd; border-radius: 14px; padding: 34px 16px; text-align: center; cursor: pointer; background: #f6f8f9; transition: background .15s, border-color .15s; }
 .pp-drop.over, .pp-drop:hover { background: #e9f6f5; border-color: #19a7a0; }
 .pp-drop b { display: block; font-size: 19px; margin-bottom: 4px; }
 .pp-bar { position: sticky; bottom: 0; z-index: 1100; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #0b2230; color: #fff; padding: 10px 16px; border-radius: 14px 14px 0 0; margin-top: 16px; box-shadow: 0 -4px 18px rgba(0, 0, 0, .2); }
