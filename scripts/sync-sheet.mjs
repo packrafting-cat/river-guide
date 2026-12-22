@@ -507,6 +507,8 @@ function buildSection(get, id, sourceRow) {
       trailCode: url(get('trailCodeUrl')),
       whitewaterGuidebook: url(get('whitewaterGuidebookUrl')),
       bhWhiteWater: url(get('bhWhiteWaterUrl')),
+      // Descarga original de un tercero: solo enlace, no se ingiere ni se presenta como GPX propio.
+      bhWhiteWaterGpx: /^https:\/\/white-water\.ba\/static\/media\/[a-z0-9._-]+\.gpx$/i.test(clean(get('GPX'))) ? url(get('GPX')) : null,
     }).filter(([, v]) => v)),
   };
 }
