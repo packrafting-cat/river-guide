@@ -2,15 +2,17 @@ name: Diagnóstico caudal Austria
 on:
   push:
     branches: [diag-caudal-austria]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   diag:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          curl -sS --max-time 30 'https://www.data.gv.at/katalog/api/3/action/package_show?id=6772e22a-a364-47df-9cf7-0590fdde1757' | head -c 3500 | sed 's/^/RES /'; echo
-          curl -sSL --max-time 60 -o w.csv -w 'RES %{http_code} %{content_type} %{size_download}\n' https://wiski.tirol.gv.at/hydro/ogd/OGD_W.csv
-          iconv -f cp1252 -t utf8 w.csv > u.csv; head -2 u.csv | cut -c1-400 | sed 's/^/RES /'
-          grep -E '201459|202036|Magerbach' u.csv | tail -4 | sed 's/^/RES /'
-          for s in 202036 201459; do grep "$s" u.csv | tail -3 | sed 's/^/RES /'; done
+          cat > t.mjs <<'X'
+          import { ehyd } from './functions/_lib/flow-ehyd.js';
+          for (const s of ['202036', '201459']) { const { points: p } = await ehyd.fetch(s); console.log('RES', s, p.length, JSON.stringify(p.slice(-6))); }
+          X
+          node t.mjs
