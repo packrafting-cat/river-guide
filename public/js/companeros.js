@@ -142,7 +142,7 @@ function renderDirectory(people) {
 function ctaBlock(c = null) {
   const fn = c && firstName(c.name);
   const items = [
-    c ? ['🗺️', `¿Has remado con ${fn}?`, 'Aporta la ruta con tu GPX y saldrá en su ficha y en la tuya.', '/proponer/', 'Aportar una ruta'] : ['🙋', '¿Has remado con nosotros y no sales?', 'Escríbenos y te añadimos a la guía con tu ficha, tus ríos y tu calendario.', 'mailto:info@packrafting.cat?subject=Quiero%20aparecer%20en%20Compa%C3%B1eros%20de%20ruta', 'Quiero aparecer'],
+    c ? ['🗺️', `¿Has remado con ${fn}?`, 'Aporta la ruta y saldrá en su ficha y en la tuya.', '/proponer/', 'Aportar una ruta'] : ['🙋', '¿Has remado con nosotros y no sales?', 'Escríbenos y te añadimos a la guía con tu ficha, tus ríos y tu calendario.', 'mailto:info@packrafting.cat?subject=Quiero%20aparecer%20en%20Compa%C3%B1eros%20de%20ruta', 'Quiero aparecer'],
     c && !isSocio(c) ? ['🤝', 'Hazte socio', 'Apoya The River Guide y la Asociación Packrafting.cat.', 'https://www.packrafting.cat/hazte-socio/', 'Hazte socio'] : ['📅', 'Próximas salidas', 'Encuentros, cursos y viajes de la comunidad: apúntate al siguiente.', '/eventos/', 'Ver eventos'],
     ['💬', 'Comunidad de WhatsApp', 'Quedadas, caudales y dudas con la comunidad de packrafters.', 'https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft', 'Unirme'],
   ];

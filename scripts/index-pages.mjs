@@ -764,21 +764,21 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=7',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
-  // Aportar una ruta (GPX + ficha editable). Se publica solo tras la validación en /admin/propuestas/.
+  // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.
   const tPr = await template(publicDir, 'proponer');
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
-    path: 'proponer', title: 'Aporta una ruta', desc: 'Comparte un descenso en packraft o kayak con tu GPX: calculamos la ficha y la publicamos en The River Guide tras revisarla.',
-    h1: 'Aporta una ruta', lead: 'Sube el GPX de un descenso y te preparamos la ficha. Tú la completas (con ayuda de la IA si quieres) y, tras revisarla, la publicamos en la guía con tu nombre.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=3',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=3">\n  <link rel="stylesheet" href="/css/app.css')
+    path: 'proponer', title: 'Aporta una ruta', desc: 'Comparte un descenso en packraft o kayak, con o sin GPX: preparamos la ficha contigo y la publicamos en The River Guide tras revisarla.',
+    h1: 'Aporta una ruta', lead: 'Con GPX o sin él: súbelo, responde unas preguntas o cuéntalo con tus palabras. Lo revisamos y lo publicamos en la guía con tu nombre.',
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=4',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=4">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).
   const tEd = await template(publicDir, 'editar');
   if (await writeIfChanged(path.join(publicDir, 'editar', 'index.html'), shellPage(tEd, site, {
     path: 'editar', title: 'Mejora una ficha', desc: 'Corrige o completa la ficha de un tramo de The River Guide directamente sobre la ficha; revisamos los cambios antes de publicarlos.',
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
-    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=1',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=3">\n  <link rel="stylesheet" href="/css/app.css')
+    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=2',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=4">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);

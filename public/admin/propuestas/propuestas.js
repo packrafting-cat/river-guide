@@ -1,7 +1,8 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=3';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=4';
 import { thin } from '/js/gpx-stats.js?v=1';
+import { existingHtml } from '/js/ruta-asistente.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -29,9 +30,18 @@ async function load(selectId) {
   if (!r || !r.ok) { setConn(false); return; }
   setConn(true);
   all = (await r.json()).proposals;
-  renderList();
+  renderList(); renderUse();
   const want = selectId || Number(location.hash.slice(1));
   if (want && all.some((p) => p.id === want)) await open(want);
+}
+
+/** Qué opciones de /proponer/ se usan (últimos 30 días). */
+async function renderUse() {
+  const box = $('#use');
+  const d = box && await api('/uso').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!d) return;
+  const n = (k) => d.use[k] || 0;
+  box.textContent = `Últimos 30 días en /proponer/: ${n('abrir')} visitas · eligen GPX ${n('gpx')}, paso a paso ${n('guiado')}, con sus palabras ${n('texto')} (${n('audio')} audios), en blanco ${n('blanco')} · enviadas ${n('enviada-gpx')} con GPX y ${n('enviada-sin-gpx')} sin GPX`;
 }
 
 function renderList() {
@@ -39,7 +49,7 @@ function renderList() {
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
   $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
-    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story').length} cambios` : esc(p.fields.country || '¿país?')} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -121,11 +131,12 @@ async function open(id) {
     <div class="meta"><span><b>#${cur.id}</b> <span class="tag t-${cur.status}">${ST[cur.status]}</span></span>
       <span>Autor: <b>${esc(cur.name || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
       <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
-      ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : ''}
+      ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
     ${!preview && ['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
     ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
+    ${edit || preview ? '' : '<div id="dup"></div>'}
     <div id="ficha"></div>
     <div class="acts">
       <span class="grow" id="meter"></span>
@@ -142,10 +153,11 @@ async function open(id) {
     <div id="out"></div>`;
   const startFields = edit ? { ...base, ...cur.fields } : cur.fields;
   for (const [k, v] of Object.entries(startFields)) if (v === '(vacío)') delete startFields[k];
-  ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, onChange: meter,
+  ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, pick: !edit && !preview, onChange: () => { if (ficha) meter(); },
     ...(edit ? { storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
+  if (!edit && !preview) existingHtml(cur.fields).then((h) => { const d = $('#dup'); if (d && cur?.id === id) d.innerHTML = h; });
   if (preview) {
     $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
     $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
@@ -170,7 +182,9 @@ function meter() {
   renderDiff();
   if (cur?.kind === 'edit') { const n = Object.keys(diffFields(base, ficha.get())).length + (cur.gpx ? 1 : 0); $('#meter').textContent = `${n} cambio${n === 1 ? '' : 's'} respecto a la ficha publicada`; return; }
   const c = ficha.completeness();
-  $('#meter').textContent = c.missing.length ? `Falta: ${c.missing.map((k) => LABELS[k]).join(', ')}` : '✓ Ficha completa';
+  const f = ficha.get();
+  const missing = [...(f.startLat && f.endLat ? [] : ['puntos en el mapa']), ...c.missing.map((k) => LABELS[k])];
+  $('#meter').textContent = missing.length ? `Falta: ${missing.join(', ')}` : '✓ Ficha completa';
 }
 
 async function save() {
@@ -229,8 +243,8 @@ function rowValues() {
     'Persona': cur.name || '', 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
-    'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': '1',
-    'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': `${SITE}/api/gpx/${cur.gpx}.gpx`, 'KML': `${SITE}/api/gpx/${cur.gpx}.kml`,
+    'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': f.startLat && f.startLon ? '1' : '',
+    'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
     'Section': f.section, 'River': f.river, 'id': id,
   };
 }
@@ -268,7 +282,8 @@ function instructions() {
     `- Si ya hay una fila con id «${v.id}» (columna «id»), complétala: escribe solo en las celdas vacías y dime qué no coincide. Si no existe, añade una fila nueva al final.`,
     '- Escribe cada valor en la columna con esa cabecera exacta (fila 1). No toques las columnas con fórmulas ni ninguna otra.',
     '- Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
-    '- Map = 1 porque está validada; Publish = n (no hay artículo en el blog).',
+    v.Map ? '- Map = 1 porque está validada; Publish = n (no hay artículo en el blog).' : '- Deja Map vacío: la ruta no tiene embarque y no puede salir en el mapa todavía. Publish = n (no hay artículo en el blog).',
+    ...(cur.gpx ? [] : ['- No hay GPX: deja vacías las columnas «GPX» y «KML».']),
     'Valores:',
     ...lines,
     `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,

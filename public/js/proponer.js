@@ -1,7 +1,10 @@
-// /proponer/: aportar una ruta nueva a partir de un GPX. Se calcula todo lo posible, se completa la
-// ficha editándola directamente (o con ayuda de la IA) y se envía para que Packrafting.cat la valide.
+// /proponer/: aportar una ruta nueva. Cuatro entradas que acaban en la misma ficha editable: con el GPX
+// (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
+// La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=3';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=4';
+import { runWizard, tellScreen, existingHtml, missingSteps, pointsOf, today } from '/js/ruta-asistente.js?v=1';
+import { loadIndex, findSections } from '/js/tramo-existente.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
 
@@ -12,7 +15,27 @@ const MINE = 'rg-propuestas';
 const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch { return []; } };
 const remember = (p) => { try { localStorage.setItem(MINE, JSON.stringify([p, ...mine().filter((x) => x.id !== p.id)].slice(0, 50))); } catch { /* nada */ } };
 
-let state = { gpxText: null, stats: null, track: [], ficha: null, usedAi: false, id: null, key: null, status: 'pending' };
+const fresh = () => ({ gpxText: null, gpxNew: false, stats: null, track: [], ficha: null, usedAi: false, aiSafety: [], contact: {}, id: null, key: null, status: 'pending' });
+let state = fresh();
+
+// ---------- Borrador en este navegador (solo rutas nuevas sin enviar) ----------
+const DRAFT = 'rg-propuesta-borrador';
+const readDraft = () => { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch { return null; } };
+const dropDraft = () => { clearTimeout(draftTimer); try { localStorage.removeItem(DRAFT); } catch { /* nada */ } };
+let draftTimer = 0;
+function saveDraft(fields, now = false) {
+  if (state.id) return;
+  clearTimeout(draftTimer);
+  const put = () => {
+    const d = { fields, contact: state.contact, usedAi: state.usedAi, aiSafety: state.aiSafety, gpx: state.gpxText, date: new Date().toISOString() };
+    // Un GPX muy grande puede no caber: se guarda al menos lo escrito.
+    for (const x of [d, { ...d, gpx: null }]) { try { localStorage.setItem(DRAFT, JSON.stringify(x)); return; } catch { /* sin sitio */ } }
+  };
+  if (now) put(); else draftTimer = setTimeout(put, 400);
+}
+/** Cuenta de uso por opción, sin cookies ni identificador, para saber si las opciones funcionan. */
+const track = (e) => { try { navigator.sendBeacon?.('/api/propuestas/uso', JSON.stringify({ e })); } catch { /* nada */ } };
+const settingsAlias = () => { try { return JSON.parse(localStorage.getItem('rg-settings'))?.alias || ''; } catch { return ''; } };
 
 const STATUS = { pending: 'Pendiente de revisión', approved: 'Validada', rejected: 'Descartada', imported: 'Incorporada a la hoja' };
 const badge = status => `<span class="pp-status pp-${STATUS[status] ? status : 'unknown'}">${STATUS[status] || 'Consultando estado…'}</span>`;
@@ -62,36 +85,109 @@ async function mountProposal(row, p) {
     } finally { btn.disabled = false; }
   };
 }
+const OPTIONS = [
+  ['gpx', '📍', 'Tengo el GPX', 'Lo más rápido: calculamos casi toda la ficha.'],
+  ['guiado', '🧭', 'Guíame paso a paso', 'Seis preguntas cortas. Puedes saltarte casi todas.'],
+  ['texto', '💬', 'Cuéntalo con tus palabras', 'Escribe o graba un audio y la IA prepara la ficha.'],
+  ['blanco', '📝', 'Ficha en blanco', 'Rellena la ficha tal como se verá en la guía.'],
+];
 function intro() {
-  const list = mine();
+  placesFor = ''; dupKey = ''; lookedAt = '';
+  const list = mine(), draft = readDraft();
+  const dname = draft && ([draft.fields?.river, draft.fields?.section].filter(Boolean).join(' · ') || (draft.fields?.story || '').slice(0, 60));
+  state = fresh();
   root.innerHTML = `
+  ${draft && dname ? `<section class="pp-step pp-draft"><div><b>Tienes una ruta a medias</b><span>${esc(dname)}</span></div><div><button type="button" class="pp-btn" id="dgo">Continuar</button> <button type="button" class="pp-btn alt" id="ddel">Borrar</button></div></section>` : ''}
   <section class="pp-step">
-    <h2>1 · Sube el GPX de tu descenso</h2>
-    <p>Con el GPX calculamos casi toda la ficha: distancia, embarque y desembarque, desnivel, pendiente, tiempos, etapas, país y región. Después solo tienes que revisar y completar lo que falte (o pedir ayuda a la IA).</p>
-    <label class="pp-drop" id="drop"><b>⬆️ Arrastra aquí el GPX</b>o pulsa para elegirlo (de Wikiloc, Strava, Garmin, tu móvil…)<input type="file" id="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></label>
-    <p class="pp-msg" id="msg" hidden></p>
+    <h2>¿Cómo quieres contarnos la ruta?</h2>
+    <p>No hace falta tener el GPX. Elige lo que te resulte más fácil: siempre podrás completar la ficha antes de enviarla.</p>
+    <div class="pp-opts">${OPTIONS.map(([k, i, t, d]) => `<button type="button" data-opt="${k}"><span aria-hidden="true">${i}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+    <label class="pp-drop" id="drop" hidden><b>⬆️ Arrastra aquí el GPX</b>o pulsa para elegirlo (de Wikiloc, Strava, Garmin, tu móvil…)<input type="file" id="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label>
+    <p class="pp-msg" id="msg" role="status" hidden></p>
   </section>
   <section class="pp-step">
-    <h2>Cómo funciona</h2>
+    <h2>Qué pasa después</h2>
     <ol class="pp-steps-list">
-      <li><b>Subes el GPX</b> y ves al momento la ficha como quedaría en la guía.</li>
-      <li><b>Completas lo que falte</b> pulsando sobre cada apartado (o escribe la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»).</li>
-      <li><b>La enviamos a revisión:</b> nadie la ve hasta que Packrafting.cat la valida. Te damos un enlace para seguir editándola mientras tanto.</li>
+      <li>Revisas la ficha y la envías.</li>
+      <li>Packrafting.cat la valida. Hasta entonces no la ve nadie.</li>
+      <li>Te damos un enlace para seguir editándola o añadir el GPX más adelante.</li>
     </ol>
   </section>
   ${list.length ? `<section class="pp-step"><h2>Tus propuestas</h2><div id="pp-mine">${list.map(p => proposalRow(p, `<a href="/proponer/?id=${encodeURIComponent(p.id)}&key=${encodeURIComponent(p.key)}">${esc(p.name || `Propuesta ${p.id}`)}</a><small>Enviada: ${esc((p.date || '').slice(0, 10))}</small>`)).join('')}</div></section>` : ''}`;
   if (list.length) document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
-  const drop = $('#drop'), input = $('#file');
+  $('#dgo')?.addEventListener('click', () => resume(draft));
+  $('#ddel')?.addEventListener('click', () => { dropDraft(); intro(); });
+  root.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.opt)));
+  bindDrop($('#drop'), $('#file'), load);
+}
+function bindDrop(drop, input, fn) {
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
-  input.addEventListener('change', () => input.files[0] && load(input.files[0]));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) fn(e.dataTransfer.files[0]); });
+  input.addEventListener('change', () => { const f = input.files[0]; input.value = ''; if (f) fn(f); });
 }
+
+function choose(opt) {
+  track(opt);
+  if (opt === 'gpx') { $('#drop').hidden = false; $('#drop').scrollIntoView({ block: 'nearest' }); $('#file').click(); return; }
+  if (opt === 'blanco') { editor({}); top(); return; }
+  if (opt === 'guiado') { wizard({}); return; }
+  tell('');
+}
+const top = () => root.scrollIntoView({ block: 'start' });
+
+function wizard(f, opts = {}) {
+  runWizard(root, f, { ...opts,
+    onSave: (x) => saveDraft(x),
+    onStep: (k, x) => { if (k === 'points') addPlaces(x); },
+    onDone: (x) => { sectionName(x); editor(x); saveDraft(x, true); top(); },
+    onExit: opts.onExit || intro });
+}
+function tell(text) {
+  let f = { story: text };
+  tellScreen(root, { text, onExit: intro, onSave: (t) => { f = { story: t }; saveDraft(f); },
+    onReady: async (t) => {
+      f = { story: t };
+      const d = await askAi(f);
+      applyAi(f, d.fields || {});
+      saveDraft(f, true);
+      const steps = missingSteps(f);
+      const intro1 = d.error ? `${esc(d.error)} Puedes seguir a mano: tu texto está guardado.` : 'Ya tenemos la base. Nos falta esto:';
+      if (steps.length) wizard(f, { steps, intro: intro1, onExit: () => tell(t) });
+      else { sectionName(f); editor(f); top(); }
+    } });
+}
+function resume(d) {
+  state = { ...fresh(), usedAi: !!d.usedAi, aiSafety: d.aiSafety || [], contact: d.contact || {} };
+  if (d.gpx) { try { const g = readGpx(d.gpx); Object.assign(state, { gpxText: d.gpx, stats: computeStats(g), track: thin(g.pts) }); } catch { /* sin GPX */ } }
+  const f = d.fields || {};
+  editor(f); addPlaces(f); top();
+}
+
+/** Nombres de lugar (OpenStreetMap) para lo que esté vacío, a partir de los dos puntos. */
+let placesFor = '';
+function addPlaces(f) {
+  const { start, end } = pointsOf(f);
+  const id = JSON.stringify([start, end]);
+  if (!start || !end || placesFor === id) return;
+  placesFor = id;
+  placeNames({ start, end }, state.track.length ? state.track : [start]).then((pl) => {
+    if (placesFor !== id) return;
+    const cur = state.ficha ? state.ficha.get() : f;
+    const add = Object.fromEntries(Object.entries(pl).filter(([k, v]) => v && !cur[k]));
+    if (!cur.section && (cur.putIn || add.putIn) && (cur.takeOut || add.takeOut)) add.section = `${cur.putIn || add.putIn} – ${cur.takeOut || add.takeOut}`;
+    if (!Object.keys(add).length) return;
+    Object.assign(f, add);
+    if (state.ficha) state.ficha.set(add);
+  });
+}
+function sectionName(f) { if (!f.section && f.putIn && f.takeOut) f.section = `${f.putIn} – ${f.takeOut}`; }
 
 function say(t, err = false) {
   const m = $('#msg') || $('#msg2');
   if (!m) return;
   m.hidden = !t; m.textContent = t || ''; m.classList.toggle('err', err);
+  if (t && m.id === 'msg2') m.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 async function load(file) {
@@ -100,85 +196,162 @@ async function load(file) {
     const text = await file.text();
     const g = readGpx(text);
     const stats = computeStats(g);
-    state = { ...state, gpxText: text, stats, track: thin(g.pts) };
+    state = { ...fresh(), gpxText: text, stats, track: thin(g.pts), contact: state.contact };
     const fields = fieldsFromStats(stats, {
       river: guessRiver(g.name), story: [g.name, g.desc].filter(Boolean).join('\n\n'),
       wikilocUrl: wikilocLink(g) || '',
     });
     editor(fields);
-    // Nombres de lugar (OpenStreetMap): solo rellenan lo que esté vacío.
-    placeNames(stats, state.track).then((pl) => {
-      const cur = state.ficha.get();
-      const add = Object.fromEntries(Object.entries(pl).filter(([k, v]) => v && !cur[k]));
-      if (Object.keys(add).length) state.ficha.set(add);
-    });
+    saveDraft(fields, true);
+    addPlaces(fields);
+  } catch (e) { say(e.message || 'No se ha podido leer el archivo.', true); }
+}
+
+/** Añadir (o cambiar) el GPX de una ficha ya empezada: manda en distancia y puntos; lo escrito se conserva. */
+async function addGpx(file) {
+  try {
+    const text = await file.text();
+    const g = readGpx(text), stats = computeStats(g);
+    const cur = state.ficha.get(), calc = fieldsFromStats(stats, { wikilocUrl: wikilocLink(g) || '' });
+    const f = { ...calc, ...cur, ...Object.fromEntries(['km', 'startLat', 'startLon', 'endLat', 'endLon'].map((k) => [k, calc[k]])) };
+    Object.assign(state, { gpxText: text, gpxNew: true, stats, track: thin(g.pts) });
+    editor(f); saveDraft(f, true); addPlaces(f);
+    say('GPX añadido. Hemos actualizado la distancia y los puntos.');
   } catch (e) { say(e.message || 'No se ha podido leer el archivo.', true); }
 }
 
 function editor(fields) {
-  const editing = !!state.id;
+  const editing = !!state.id, open = !editing || state.status === 'pending';
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
     ${editing ? `<section class="pp-step" id="pp-existing"><h2>Estado de tu propuesta</h2>${proposalRow({ id: state.id, key: state.key })}<p><a href="/proponer/">← Tus propuestas</a></p></section>` : ''}
     ${editing && state.status !== 'pending' ? '<p class="pp-msg">Esta propuesta ya se ha revisado. Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>' : ''}
-    <p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío. ¿Prefieres contarlo con tus palabras? Escríbelo en «Texto original» (al final) y pulsa <b>✨ Ayúdame con la IA</b> (el texto lo procesa la IA de Cloudflare y solo rellena lo que esté vacío).</p>
+    ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
+    <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
+    <div id="dup"></div>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
-      <h2>${editing ? 'Tus datos' : '2 · Tus datos'}</h2>
+      <h2>Tus datos</h2>
       <div class="pp-form">
-        <label>Tu nombre o alias (saldrá como autor de la ruta)<input id="cname" maxlength="80" autocomplete="name"></label>
-        <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Tu nombre o alias (saldrá como autor de la ruta)<input id="cname" maxlength="80" autocomplete="name" value="${esc(state.contact.name ?? settingsAlias())}"></label>
+        <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email" value="${esc(state.contact.email || '')}"></label>
       </div>
-      ${editing ? '' : `<label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise, edite y publique esta ruta (con el GPX) en The River Guide. Mi email no se publica.</span></label>`}
+      ${editing ? '' : `<label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise, edite y publique esta ruta en The River Guide. Mi email no se publica.</span></label>`}
     </section>
+    <div id="aicheck"></div>
     <div class="pp-bar">
       <span class="grow" id="meter"></span>
       <button type="button" class="pp-btn ai" id="ai">✨ Ayúdame con la IA</button>
       <button type="button" class="pp-btn" id="send" ${editing && state.status !== 'pending' ? 'disabled' : ''}>${editing ? 'Guardar cambios' : 'Enviar a revisión'}</button>
     </div>`;
-  state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, onChange: meter });
-  meter();
+  state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
+    storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
+  $('#ficha [data-f="date"]').max = today();
+  meter(); aiCheck(); duplicates(); lookAtRiver();
+  if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
+  $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
+  for (const [k, sel] of [['name', '#cname'], ['email', '#cmail']]) $(sel).addEventListener('input', (e) => { state.contact[k] = e.target.value; saveDraft(state.ficha.get()); });
   if (editing) mountProposal($('#pp-existing .pp-proposal'), { id: state.id, key: state.key });
   $('#ai').addEventListener('click', ai);
   $('#send').addEventListener('click', send);
 }
 
+let pointsKey = '', dupTimer = 0;
+function changed(f) {
+  if (!state.ficha) return; // la ficha aún se está montando
+  meter(); aiCheck(); saveDraft(f);
+  clearTimeout(dupTimer); dupTimer = setTimeout(() => { duplicates(); lookAtRiver(); }, 600);
+  const p = JSON.stringify(pointsOf(f));
+  if (p !== pointsKey) { pointsKey = p; addPlaces(f); }
+}
+let dupKey = '';
+async function duplicates() {
+  const box = $('#dup');
+  if (!box || state.id) return;
+  const f = state.ficha.get(), k = JSON.stringify([f.river, f.country, pointsOf(f)]);
+  if (k === dupKey && box.innerHTML) return;
+  dupKey = k;
+  const h = await existingHtml(f);
+  if (dupKey === k && box.isConnected) box.innerHTML = h;
+}
+/** Sin puntos todavía: acerca el mapa a los tramos que ya hay de ese río. */
+let lookedAt = '';
+async function lookAtRiver() {
+  const f = state.ficha?.get();
+  if (!f?.river || f.startLat || lookedAt === f.river) return;
+  lookedAt = f.river;
+  const s = findSections(await loadIndex(), { river: f.river, country: f.country }).river.find((x) => x.p);
+  if (s) state.ficha.lookAt(s.p);
+}
+
+/** Dificultad, peligros y caudal son datos de seguridad: si los ha puesto la IA, hay que confirmarlos. */
+const SAFETY = ['difficulty', 'highlights', 'flowMin', 'flowMax'];
+function aiCheck() {
+  const box = $('#aicheck');
+  if (!box) return;
+  const f = state.ficha.get(), list = state.aiSafety.filter((k) => f[k]);
+  const key = JSON.stringify(list.map((k) => [k, f[k]]));
+  if (box.dataset.key === key) return;
+  box.dataset.key = key; // si cambia un valor, hay que volver a confirmarlo
+  box.innerHTML = list.length ? `<section class="pp-step pp-safety"><h2>⚠️ Comprueba estos datos</h2><p>Los ha rellenado la IA a partir de tu texto y son importantes para la seguridad.</p>
+    <dl>${list.map((k) => `<dt>${esc(LABELS[k])}</dt><dd>${esc(f[k])}</dd>`).join('')}</dl>
+    <label class="pp-check"><input type="checkbox" id="aiok"> <span>He comprobado que estos datos son correctos.</span></label></section>` : '';
+}
+
 function meter() {
   if (!state.ficha) return;
   const c = state.ficha.completeness();
+  if (!$('#meter')) return;
   $('#meter').innerHTML = c.missing.length ? `Ficha al ${Math.round((c.ok / c.total) * 100)} %. Falta: ${c.missing.map((k) => LABELS[k]).join(', ')}` : '✓ Ficha completa';
 }
 
-async function ai() {
-  const b = $('#ai');
-  const f = state.ficha.get();
-  b.disabled = true; b.textContent = '✨ Pensando…';
+async function askAi(f) {
   try {
     const r = await fetch('/api/propuestas/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: f.story || '', stats: state.stats, fields: f }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { say(d.error || 'La IA no ha podido ayudar ahora mismo.', true); return; }
-    // La IA solo rellena lo que está vacío (lo que ya has escrito manda).
-    const add = Object.fromEntries(Object.entries(d.fields || {}).filter(([k, v]) => v && !f[k] && k !== 'story'));
+    return r.ok ? d : { error: d.error || 'La IA no ha podido ayudar ahora mismo.' };
+  } catch { return { error: 'La IA no ha podido ayudar ahora mismo.' }; }
+}
+/** La IA solo rellena lo que está vacío (lo que ya has escrito manda). Devuelve lo añadido. */
+function applyAi(f, fields) {
+  const add = Object.fromEntries(Object.entries(fields).filter(([k, v]) => v && !f[k] && k !== 'story' && !/(Lat|Lon)$/.test(k)));
+  if (add.date && !(/^\d{4}-\d{2}-\d{2}$/.test(add.date) && add.date <= today())) delete add.date;
+  Object.assign(f, add);
+  if (Object.keys(add).length) state.usedAi = true;
+  state.aiSafety = [...new Set([...state.aiSafety, ...SAFETY.filter((k) => add[k])])];
+  return add;
+}
+async function ai() {
+  const b = $('#ai');
+  b.disabled = true; b.textContent = '✨ Pensando…';
+  const d = await askAi(state.ficha.get());
+  if (d.error) say(d.error, true);
+  else {
+    const add = applyAi({ ...state.ficha.get() }, d.fields || {});
     state.ficha.set(add);
-    state.usedAi = true;
     say(Object.keys(add).length ? `La IA ha rellenado ${Object.keys(add).length} apartados. Revísalos: puedes cambiar cualquier cosa.` : 'La IA no ha encontrado nada nuevo que añadir.');
-  } catch { say('La IA no ha podido ayudar ahora mismo.', true); }
-  finally { b.disabled = false; b.textContent = '✨ Ayúdame con la IA'; }
+  }
+  b.disabled = false; b.textContent = '✨ Ayúdame con la IA';
 }
 
 async function send() {
   const f = state.ficha.get();
   const contact = { name: $('#cname').value.trim(), email: $('#cmail').value.trim() };
   if (!state.id && !$('#consent').checked) { say('Marca la casilla de aceptación para poder enviarla.', true); $('#consent').focus(); return; }
-  if (!f.river && !f.section) { say('Pon al menos el río o el nombre del tramo.', true); return; }
+  if (!f.river) { say('Falta el nombre del río.', true); $('#ficha [data-f="river"]').focus(); return; }
+  const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
+  if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) { say('Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.', true); return; }
+  if (f.date && f.date > today()) { say('La fecha no puede ser futura.', true); return; }
+  if ($('#aiok') && !$('#aiok').checked) { say('Comprueba los datos que ha puesto la IA y marca la casilla.', true); $('#aiok').focus(); return; }
   const b = $('#send'); b.disabled = true;
   try {
     let r;
-    if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, contact, ai: state.usedAi }) });
-    else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText, fields: f, stats: state.stats, contact, ai: state.usedAi }) });
+    if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
+    else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, stats: state.stats || undefined, contact, ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
-    if (state.id) { say('✓ Cambios guardados.'); b.disabled = false; return; }
+    if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; return; }
+    dropDraft();
     const name = [f.river, f.section].filter(Boolean).join(' · ');
     remember({ id: d.id, key: d.key, name, date: new Date().toISOString() });
     const link = `${location.origin}/proponer/?id=${d.id}&key=${d.key}`;
@@ -198,11 +371,10 @@ async function openExisting(id, key) {
   const p = await r.json();
   remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
   const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
-  state = { ...state, id, key, status: p.status, stats: p.stats, track: thin(t.pts || []) };
+  state = { ...fresh(), id, key, status: p.status, contact: { name: p.name || '' }, stats: p.stats, track: thin(t.pts || []) };
   editor(p.fields);
-  if (p.name) $('#cname').value = p.name;
 }
 
 const q = new URLSearchParams(location.search);
 if (q.get('id') && q.get('key')) openExisting(Number(q.get('id')), q.get('key'));
-else intro();
+else { intro(); track('abrir'); }
