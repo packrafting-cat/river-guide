@@ -400,11 +400,11 @@ function materialPage(data, t, site) {
   const chip = (t, cls = '') => `<span class="src-chip ${cls}">${t}</span>`;
   const boatCard = (b) => `<article class="src-card mat-card" id="${esc(b.id)}" data-kind="boat" data-type="${esc(b.type || '')}" data-ours="${b.ours ? 1 : 0}">
       ${b.image ? `<img class="mat-img" src="${esc(b.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
-      <h3>${esc(b.name)}${b.version ? ` <small>${esc(b.version)}</small>` : ''}</h3>
+      <h3>${b.icon ? `<img src="${esc(b.icon)}" alt="" width="24" height="24" style="object-fit:contain;border-radius:4px;vertical-align:-5px;margin-right:6px" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(b.name)}${b.version ? ` <small>${esc(b.version)}</small>` : ''}</h3>
       ${b.description ? `<p>${esc(b.description)}</p>` : ''}
       <p class="src-chips">${[b.ours && chip('⭐ Lo usamos', 'flow'), b.type && chip(esc(b.type)), b.use && b.use !== b.type && chip(esc(b.use)), b.seats && chip(`${b.seats} ${b.seats > 1 ? 'plazas' : 'plaza'}`), b.weight && chip(`⚖️ ${kg(b.weight)}`), b.load && chip(`carga ${b.load} kg`), b.length && chip(`${b.length} cm`), b.material && chip(esc(b.material)), b.deck && chip(esc(b.deck)), b.price && chip(`≈ ${eur(b.price)}`)].filter(Boolean).join('')}</p>
       ${b.owners?.length ? `<p class="muted">Lo tienen: ${b.owners.map((o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`).join(', ')}</p>` : ''}
-      <p class="src-foot">${b.tramos ? `<span>🛶 Usado en <b>${b.tramos}</b> ${b.tramos === 1 ? 'tramo' : 'tramos'}</span>` : '<span></span>'}${b.web ? `<a href="${esc(b.web)}" target="_blank" rel="noopener">${esc(host(b.web))} ↗</a>` : ''}</p>
+      <p class="src-foot">${b.tramos ? `<span>🛶 Usado en <b>${b.tramos}</b> ${b.tramos === 1 ? 'tramo' : 'tramos'}</span>` : '<span></span>'}<span>${b.blog ? `<a href="${esc(b.blog)}" target="_blank" rel="noopener">📖 En el blog</a> ` : ''}${b.web ? `<a href="${esc(b.web)}" target="_blank" rel="noopener">${esc(host(b.web))} ↗</a>` : ''}</span></p>
     </article>`;
   const gearCard = (g) => `<article class="src-card mat-card" id="${esc(g.id)}" data-kind="gear" data-cat="${esc(g.cat)}" data-brand="${esc(g.brand || '')}" data-use="${esc(g.use || '')}" data-used="${g.used ? 1 : 0}" data-list="${esc(g.list || '')}" data-price="${g.price ?? ''}" data-weight="${g.weight ?? ''}" data-rating="${g.rating ?? ''}" data-qty="${g.qty ?? 1}" data-order="${g.order}">
       ${g.image ? `<img class="mat-img" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
@@ -678,7 +678,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
     h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales.', tabs: 'ajustes',
-    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=4',
+    body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=5',
   }), pic(4)))) n++;
   const tMi = await template(publicDir, 'mi');
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
