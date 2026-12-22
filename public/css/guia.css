@@ -236,3 +236,12 @@ a.cal-item:hover b { text-decoration: underline; }
 .idx-recent-date { margin-top:3px; }
 .idx-recent-only :is(#idx-tools,#idx-list,.idx-empty,.idx-search,.idx-cp) { display:none !important; }
 @media (max-width:720px) { .idx-recent-grid { grid-template-columns:repeat(3,minmax(260px,1fr)); overflow-x:auto; padding:2px 2px 8px; scroll-snap-type:x proximity; } .idx-recent-grid li { scroll-snap-align:start; } }
+
+/* Filtro de novedades: altas y actividad reciente. */
+.idx-recent-modes { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 10px; }
+.idx-recent-mode { font:inherit; font-size:13px; font-weight:600; color:var(--ink); background:var(--bg); border:1px solid var(--line); padding:6px 12px; border-radius:999px; cursor:pointer; }
+.idx-recent-mode[aria-pressed="true"] { color:#fff; background:#12675e; border-color:#12675e; }
+.idx-recent-kind { font-size:11px; font-weight:700; padding:2px 6px; border-radius:6px; white-space:nowrap; }
+.idx-recent-kind.is-new { color:#145c40; background:#d9f3e5; }
+.idx-recent-kind.is-descent { color:#1b5378; background:#dceef8; }
+.idx-recent-date { line-height:1.55; }

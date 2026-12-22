@@ -215,57 +215,107 @@ if (input) {
 })();
 
 
-// Últimas altas: reutilizamos el feed Atom (primera aparición, no fecha del descenso ni de edición).
-// Clonamos solo los enlaces, nunca los elementos data-q del índice, para no duplicar sus filtros.
+// Novedades: fecha de primera aparición (Atom) y fecha del descenso (calendario).
+// No clonamos los atributos data-q del índice para no alterar su búsqueda ni sus recuentos.
+function recentSelection(hits, mode, full) {
+  const filtered = hits.filter(x => mode === 'all' || x.type === mode)
+    .sort((a, b) => b.day.localeCompare(a.day) || b.date.localeCompare(a.date) || coll.compare(a.id, b.id));
+  if (full || mode !== 'all') return filtered.slice(0, full ? 50 : 3);
+  const top = filtered.slice(0, 3);
+  // En el resumen mixto damos visibilidad a los dos tipos incluso si una tanda de altas ocupa las tres primeras posiciones.
+  if (top.length === 3 && top.every(x => x.type === top[0].type)) {
+    const other = filtered.find(x => x.type !== top[0].type);
+    if (other) top[2] = other;
+  }
+  return top;
+}
 async function showRecentSections() {
   if (!listBox || isRivers || !/^\/(?:[a-z]{2}\/)?tramos\/?$/.test(location.pathname)) return;
   const full = params.get('ultimos') === '1';
   const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+  const MODES = { all: 'Todas', new: 'Nuevos tramos', descent: 'Descensos' };
+  let mode = Object.hasOwn(MODES, params.get('novedades')) ? params.get('novedades') : 'all';
   const section = document.createElement('section');
   section.className = 'idx-recent';
   section.setAttribute('aria-labelledby', 'idx-recent-heading');
-  section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">Últimos tramos añadidos</h2><a href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? 'Ver todos los tramos' : 'Ver todas las últimas rutas añadidas'} →</a></div><p class="idx-recent-loading">Cargando novedades…</p>`;
+  section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">Últimas novedades</h2><a id="idx-recent-link" href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? 'Ver todos los tramos' : 'Ver todas las novedades'} →</a></div>
+    <div class="idx-recent-modes" role="group" aria-label="Tipo de novedad">${Object.entries(MODES).map(([v, label]) => `<button type="button" class="idx-recent-mode" data-mode="${v}" aria-pressed="${v === mode}">${label}</button>`).join('')}</div>
+    <div class="idx-recent-results" aria-live="polite"><p class="idx-recent-loading">Cargando novedades…</p></div>`;
   ($('#idx-tools') || listBox).before(section);
-  try {
-    const response = await fetch('/feed.xml', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('feed');
-    const doc = new DOMParser().parseFromString(await response.text(), 'application/xml');
-    if (doc.querySelector('parsererror')) throw new Error('feed');
-    const byId = new Map(rows.map(row => [row.dataset.id, row]));
-    const hits = [];
-    for (const entry of doc.getElementsByTagNameNS('*', 'entry')) {
-      const idText = entry.getElementsByTagNameNS('*', 'id')[0]?.textContent || '';
-      const id = idText.match(/\/t\/([a-z0-9-]+)\/$/)?.[1];
-      const row = byId.get(id);
-      const card = row?.querySelector('a.card');
-      if (!card || hits.some(hit => hit.id === id)) continue;
-      hits.push({ id, card, date: entry.getElementsByTagNameNS('*', 'updated')[0]?.textContent || '' });
+  const byId = new Map(rows.map(row => [row.dataset.id, row]));
+  const getCard = id => byId.get(id)?.querySelector('a.card');
+  const [news, descents] = await Promise.allSettled([
+    fetch('/feed.xml', { cache: 'no-cache' }).then(async response => {
+      if (!response.ok) throw new Error('feed');
+      const doc = new DOMParser().parseFromString(await response.text(), 'application/xml');
+      if (doc.querySelector('parsererror')) throw new Error('feed');
+      const hits = [];
+      for (const entry of doc.getElementsByTagNameNS('*', 'entry')) {
+        const idText = entry.getElementsByTagNameNS('*', 'id')[0]?.textContent || '';
+        const id = idText.match(/\/t\/([a-z0-9-]+)\/$/)?.[1];
+        const card = getCard(id);
+        const date = entry.getElementsByTagNameNS('*', 'updated')[0]?.textContent || '';
+        if (!card || hits.some(hit => hit.id === id) || !Number.isFinite(Date.parse(date))) continue;
+        hits.push({ id, card, type: 'new', date, day: date.slice(0,10) });
+      }
+      return hits;
+    }),
+    fetch('/data/calendar.json', { cache: 'no-cache' }).then(async response => {
+      if (!response.ok) throw new Error('calendar');
+      const entries = await response.json();
+      return entries.filter(e => !e.v && Number(e.n) > 0 && e.ok && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && getCard(e.id))
+        .map(e => ({ id: e.id, card: getCard(e.id), type: 'descent', date: e.d, day: e.d, descent: e }));
+    })
+  ]);
+  const hits = [...(news.status === 'fulfilled' ? news.value : []), ...(descents.status === 'fulfilled' ? descents.value : [])];
+  const result = section.querySelector('.idx-recent-results');
+  function render() {
+    const visible = recentSelection(hits, mode, full);
+    const unavailable = (mode !== 'descent' && news.status === 'rejected') || (mode !== 'new' && descents.status === 'rejected');
+    section.querySelectorAll('[data-mode]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.mode === mode));
+    section.querySelector('#idx-recent-link').href = base + (full ? '' : '?ultimos=1' + (mode === 'all' ? '' : '&novedades=' + mode));
+    result.replaceChildren();
+    if (unavailable) {
+      const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No se han podido consultar todas las novedades.'; result.append(p);
     }
-    const visible = full ? hits : hits.slice(0, 3);
+    if (!visible.length) {
+      const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No hay novedades disponibles de este tipo.'; result.append(p);
+      return;
+    }
+    if (full) {
+      const p = document.createElement('p'); p.className = 'muted'; p.textContent = `${visible.length} últimas novedades · ordenadas por fecha`; result.append(p);
+    }
     const list = document.createElement('ol');
     list.className = 'sections ' + (full ? 'idx-recent-all' : 'idx-recent-grid');
-    for (const { card, date } of visible) {
+    for (const { card, date, type, descent } of visible) {
       const li = document.createElement('li');
       const clone = card.cloneNode(true);
-      const stamp = new Date(date);
-      if (Number.isFinite(stamp.getTime())) {
-        const small = document.createElement('small');
-        small.className = 'idx-recent-date';
-        small.textContent = 'Añadido: ' + new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' }).format(stamp);
-        clone.querySelector('.cb')?.append(small);
+      const content = clone.querySelector('.cb');
+      if (descent) {
+        const name = clone.querySelector('.nm');
+        if (name) {
+          const b = document.createElement('b'); b.textContent = descent.r || '';
+          name.replaceChildren(b, document.createTextNode(' · ' + (descent.s || '')));
+        }
+        clone.title = [descent.r, descent.s].filter(Boolean).join(' · ');
+        const facts = content?.querySelector('small');
+        if (facts) facts.textContent = [[descent.rg, descent.c].filter(Boolean).join(', '), Number.isFinite(descent.k) ? descent.k.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + ' km' : ''].filter(Boolean).join(' · ');
       }
+      const small = document.createElement('small'); small.className = 'idx-recent-date';
+      const tag = document.createElement('span'); tag.className = 'idx-recent-kind ' + (type === 'new' ? 'is-new' : 'is-descent');
+      tag.textContent = type === 'new' ? 'Nuevo tramo' : 'Descenso';
+      small.append(tag, document.createTextNode(' · ' + new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))));
+      content?.append(small);
       li.append(clone); list.append(li);
     }
-    if (!visible.length) throw new Error('empty');
-    section.querySelector('.idx-recent-loading').replaceWith(list);
-    if (full) {
-      document.body.classList.add('idx-recent-only');
-      const count = document.createElement('p'); count.className = 'muted'; count.textContent = `${hits.length} últimos tramos incorporados a la guía`;
-      section.querySelector('.idx-recent-head').after(count);
-    }
-  } catch {
-    if (full) section.querySelector('.idx-recent-loading').textContent = 'No se han podido consultar las novedades. Debajo tienes el índice completo.';
-    else section.remove();
+    result.append(list);
   }
+  if (full && hits.length) document.body.classList.add('idx-recent-only');
+  section.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    setParam('novedades', mode === 'all' ? '' : mode);
+    render();
+  }));
+  render();
 }
 showRecentSections();
