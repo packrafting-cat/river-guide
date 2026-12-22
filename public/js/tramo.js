@@ -6,6 +6,7 @@ import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-d
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
+import { mountDescents } from './descensos.js?v=1';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
@@ -680,6 +681,9 @@ document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggle
     bindCommunity(document, d);
   }
 }
+
+// Descensos de la comunidad y formulario «Añadir un descenso».
+mountDescents(data);
 
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);

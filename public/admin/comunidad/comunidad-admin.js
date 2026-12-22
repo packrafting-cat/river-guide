@@ -35,6 +35,13 @@ function cpItem(c,closed=false){
 }
 const goto = (sid) => `<a class="goto" href="/?t=${encodeURIComponent(sid)}" target="_blank" rel="noopener">Abrir el tramo ↗</a>`;
 
+function descentItem(c, closed = false) {
+  const albums = c.albums.map((u) => https(u)).filter(Boolean);
+  return `<div class="item"><div class="meta"><span class="tag">Descenso</span>${tramo(c.sid)} · ${date(c.date)}${closed ? `<span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>` : ''}${goto(c.sid)}</div>
+    <p><b>${esc(c.day.split('-').reverse().join('/'))}</b>${c.companions.length ? `\nCompañeros: ${esc(c.companions.join(', '))}` : ''}${albums.map((u) => `\n<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join('')}</p>
+    <div class="acts">${c.status !== 'ok' ? `<button class="ok" onclick="rgSet('descent', ${c.id}, 'ok')">Publicar</button>` : ''}${c.status !== 'rejected' ? `<button class="no" onclick="rgSet('descent', ${c.id}, 'rejected')">${closed ? 'Retirar' : 'Descartar'}</button>` : ''}</div></div>`;
+}
+
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
 $('#conn').addEventListener('click', async () => {
   const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
@@ -62,6 +69,8 @@ async function load() {
   $('#reviewed').hidden = !all;
   $('#reviewed').innerHTML = !all ? '' : d.reviewed.length ? d.reviewed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')} <span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>${goto(c.sid)}</div><p>${esc(c.text)}</p>
     <div class="acts">${c.status === 'ok' ? `<button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Retirar</button>` : `<button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button>`}</div></div>`).join('') : '<p class="empty">Todavía no hay comentarios revisados.</p>';
+  $('#descents').innerHTML = (d.descents || []).length ? d.descents.map((c) => descentItem(c)).join('') : '<p class="empty">No hay descensos pendientes.</p>';
+  $('#descentsClosed').innerHTML = (d.descentsClosed || []).length ? d.descentsClosed.map((c) => descentItem(c, true)).join('') : '<p class="empty">Ninguno todavía.</p>';
   // The same corrections queue combines route corrections and companion proposals.
   const queue=[...d.corrections,...(d.companionProposals||[])].sort((a,b)=>a.date.localeCompare(b.date));
   $('#corrections').innerHTML=queue.length?queue.map(c=>c.type==='companion'?cpItem(c):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join(''):'<p class="empty">No hay correcciones abiertas.</p>';
