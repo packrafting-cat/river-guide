@@ -50,7 +50,7 @@ import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
-import { descentInfo, namesIn } from './descent-info.mjs';
+import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -1481,13 +1481,14 @@ function mergeRepeats(sections) {
     // Filas sin coordenadas (sin ficha propia) con nombre alias: también cuentan en la ficha del grupo.
     const id = fix(e.id) || groupId.get(groupOf(descentKey(e.r, e.s || ''))) || null;
     if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
-    const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id), NAMES);
+    const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id));
     if (x) e.x = x; // lo que este descenso tiene distinto de la ficha
   }
   // Una descripción repetida en varios descensos es del tramo, no de ese día.
   const said = new Map(), sayKey = (e) => `${e.id}|${e.x.x}`;
   for (const e of calendar.entries) if (e.x?.x) said.set(sayKey(e), (said.get(sayKey(e)) || 0) + 1);
   for (const e of calendar.entries) if (e.x?.x && said.get(sayKey(e)) > 1) { delete e.x.x; if (!Object.keys(e.x).length) delete e.x; }
+  dropCopiedNotes(calendar.entries);
   for (const c of ROWCOMP.values()) c.id = fix(c.id);
   for (const p of photoPicks) p.id = fix(p.id);
   if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
@@ -1588,7 +1589,6 @@ async function writeRepeatRedirects(sections) {
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
 // nunca notas ni personas, salvo los compañeros que han aceptado salir (Publicar = s en «Compañeros», campo «p»).
 const calendar = { entries: [], invalid: [] };
-const NAMES = new Set(); // nombres de compañeros, para no publicarlos dentro de un texto
 const DESCENT = new WeakMap(); // entrada del calendario → datos de su fila
 /** Página del río de Eaux-Vives a partir de un enlace que puede ser de un recorrido o de la descripción. */
 const evRiver = (u) => (u ? u.replace(/\/(parcours:\d+|description)\/?$/, '') : null);
@@ -1641,7 +1641,6 @@ function calendarRow(get, s, row) {
     ...(() => { const f = s?.blogState || blogOk ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
   };
   calendar.entries.push(entry);
-  for (const x of namesIn(get('Compañeros'), get('Compañeros lista'), get('Persona'))) NAMES.add(x);
   // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
   const km = num(get('km')) || num(get('Km1')), cat = clean(get('Categoría'));
   DESCENT.set(entry, {
@@ -1649,7 +1648,7 @@ function calendarRow(get, s, row) {
     grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
     putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
     rating: stars(get('VAL')), wikiloc: url(get('wikilocUrl')), blog: blogOk ? blog : null, blogState: pub ? 'published' : 'draft', videos: videoList(get),
-    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')),
+    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')), notes: clean(get('Notas')),
   });
 }
 

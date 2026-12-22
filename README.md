@@ -27,7 +27,7 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 
 - **Incremental**: el script solo reescribe las fichas cuyo contenido ha cambiado y borra las de tramos eliminados, así que cada commit contiene únicamente lo nuevo o modificado.
 - **Comprobación barata**: antes de leer la hoja, mira la fecha de modificación del fichero en Drive; si no ha cambiado desde la última vez, termina sin hacer nada.
-- **Privacidad**: solo se publican los campos de la lista blanca de `buildSection()` en `scripts/sync-sheet.mjs`. Persona, compañeros, notas, contactos, alojamiento, etc. nunca salen de la hoja. Las imágenes destacadas, los enlaces al blog y los álbumes de fotos solo se publican si la fila tiene `Publish = s`.
+- **Privacidad**: solo se publican los campos de la lista blanca de `buildSection()` en `scripts/sync-sheet.mjs`. Persona, contactos, alojamiento, etc. nunca salen de la hoja; las «Notas», solo en los descensos y sin las frases de gestión. Las imágenes destacadas, los enlaces al blog y los álbumes de fotos solo se publican si la fila tiene `Publish = s`.
 - **Qué aparece en el mapa**: por defecto, los tramos con `Map = 1`. El filtro «Incluir tramos pendientes de revisar» muestra también los `Map = 0` que tienen coordenadas.
 - **ID de cada tramo**: `río-tramo` en formato slug (o la columna `id` si algún día se añade a la hoja, recomendado para que los enlaces no cambien al renombrar un tramo).
 
@@ -69,7 +69,7 @@ La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros c
 
 ### Varios descensos del mismo tramo
 
-Varias filas con el mismo tramo son una sola ficha con varios descensos. `scripts/descent-info.mjs` compara cada fila con la ficha y guarda en `calendar.json` (campo `x`) lo que cambia: nombre del recorrido, km, dificultad, embarque, desembarque, transporte, duración, valoración, Wikiloc, artículo, vídeos y textos. Sale debajo de la fecha en «Nuestros descensos». Nunca se publican las «Notas» ni textos que nombren a personas.
+Varias filas con el mismo tramo son una sola ficha con varios descensos. `scripts/descent-info.mjs` compara cada fila con la ficha y guarda en `calendar.json` (campo `x`) lo que cambia: nombre del recorrido, km, dificultad, embarque, desembarque, transporte, duración, valoración, Wikiloc, artículo, vídeos y textos. Sale debajo de la fecha en «Nuestros descensos». También se publican las «Notas» de los descensos y los textos que nombran a personas (decisión de Sergi, 22/12/2026); de las notas se quitan las frases de gestión de la hoja, y una nota copiada en otra fecha solo sale en la primera.
 
 ## Estadísticas de visitas (/admin/estadisticas/)
 
