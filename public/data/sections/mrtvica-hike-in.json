@@ -44,7 +44,29 @@
     "sheet": "Rutas",
     "row": 602
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Mrtvica - Međuriječje",
+    "gaugeUrl": "https://www.riverapp.net/en/station/647f50490c31075056bc77ee",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "647f50490c31075056bc77ee",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "647f50490c31075056bc77ee",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/647f50490c31075056bc77ee",
+        "label": "Mrtvica - Međuriječje"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

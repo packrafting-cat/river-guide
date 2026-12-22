@@ -49,7 +49,29 @@
     "sheet": "Rutas",
     "row": 345
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Gef_Mpourazani Station - Aoos River",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "mpourazani",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "mpourazani",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+        "label": "Gef_Mpourazani Station - Aoos River"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We",

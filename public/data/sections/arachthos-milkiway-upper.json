@@ -56,7 +56,29 @@
     "sheet": "Rutas",
     "row": 343
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Gef_Politsas Station - Arachthos river",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/politsa/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "politsa",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "politsa",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/politsa/realtime/",
+        "label": "Gef_Politsas Station - Arachthos river"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNxQbfbQjKjT7IP4xSMMvkLj30Vh90_NsA_COWxbajneVnDCG1x3uij9HZDDSy4BqQWqhyzox7deGSc3GwmzH9X7NpWrVJ4S6MVJ0DCCm1J_uP9wzNx",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNxQbfbQjKjT7IP4xSMMvkLj30Vh90_NsA_COWxbajneVnDCG1x3uij9HZDDSy4BqQWqhyzox7deGSc3GwmzH9X7NpWrVJ4S6MVJ0DCCm1J_uP9wzNx",

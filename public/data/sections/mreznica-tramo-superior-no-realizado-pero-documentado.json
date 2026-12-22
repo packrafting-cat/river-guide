@@ -49,7 +49,37 @@
     "sheet": "Rutas",
     "row": 311
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Mrežnica - Juzbašići",
+    "gaugeUrl": "https://www.riverapp.net/en/station/59e4d15d5782af5bfb6edcdb",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "59e4d15d5782af5bfb6edcdb",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "59e4d15d5782af5bfb6edcdb",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/59e4d15d5782af5bfb6edcdb",
+        "label": "Mrežnica - Juzbašići"
+      },
+      {
+        "src": "riverapp",
+        "id": "59e4d3395782af5bfb6ef2c6",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/59e4d3395782af5bfb6ef2c6",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMGhLHTRkt97xBA-nndwQV5CSsHHbr3j2ON0uG7mmek0g9zas_PXv6dOSWJiJD6gNZc7a0I9RmZomfG7adPkVz03Tj-kaf8GGL8D8oS-qJiCzX-XHRF",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMGhLHTRkt97xBA-nndwQV5CSsHHbr3j2ON0uG7mmek0g9zas_PXv6dOSWJiJD6gNZc7a0I9RmZomfG7adPkVz03Tj-kaf8GGL8D8oS-qJiCzX-XHRF",

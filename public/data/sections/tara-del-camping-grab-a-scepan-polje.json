@@ -49,7 +49,29 @@
     "sheet": "Rutas",
     "row": 315
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Tara - Đurđevića Tara",
+    "gaugeUrl": "https://www.riverapp.net/en/station/647f50460c31075056bc77e8",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "647f50460c31075056bc77e8",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "647f50460c31075056bc77e8",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/647f50460c31075056bc77e8",
+        "label": "Tara - Đurđevića Tara"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-",

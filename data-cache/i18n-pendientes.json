@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 626,
+ "missing": 630,
  "list": [
   {
    "t": "Lat / Lon",
@@ -817,6 +817,17 @@
    "example": "/libros/"
   },
   {
+   "t": "HCMR (Grecia)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
+  },
+  {
    "t": "Augas de Galicia",
    "pages": 10,
    "langs": [
@@ -1178,6 +1189,17 @@
     "it"
    ],
    "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
+   "t": "· Tara - Đurđevića Tara",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/tara/de-hotel-porto-tara-radovan-luka-a-camping-grab/"
   },
   {
    "t": "Only happy whent it rains - Garbage",
@@ -3149,17 +3171,6 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "HCMR (Grecia)",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
-  },
-  {
    "t": "The Trail Code · Lower",
    "pages": 3,
    "langs": [
@@ -3282,17 +3293,6 @@
   },
   {
    "t": "Soap Creek Rapids",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/integral-grand-canyon/"
-  },
-  {
-   "t": "Rapids",
    "pages": 3,
    "langs": [
     "en",

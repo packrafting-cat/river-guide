@@ -54,8 +54,8 @@
     "row": 359
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "Zrmanja - Berberov buk",
+    "gaugeUrl": "https://www.riverapp.net/en/station/59e4cd7f5782af5bfb6ead3e",
     "min": null,
     "good": null,
     "max": null,
@@ -68,6 +68,29 @@
         "max": 130,
         "gmin": 70,
         "gmax": 110
+      }
+    ],
+    "station": {
+      "src": "riverapp",
+      "id": "59e4cd7f5782af5bfb6ead3e",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "59e4cd7f5782af5bfb6ead3e",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/59e4cd7f5782af5bfb6ead3e",
+        "label": "Zrmanja - Berberov buk"
+      },
+      {
+        "src": "riverapp",
+        "id": "632493a794a187dfcb2763b4",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/632493a794a187dfcb2763b4",
+        "label": null
       }
     ]
   },

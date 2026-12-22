@@ -83,6 +83,14 @@
         "name": "Hrvatske vode (Croacia)",
         "url": "https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=28&postajaID=577",
         "label": "Cetina - Čikotina lađa"
+      },
+      {
+        "src": "riverapp",
+        "id": "59e4cf115782af5bfb6ec0ae",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/59e4cf115782af5bfb6ec0ae",
+        "label": null
       }
     ]
   },

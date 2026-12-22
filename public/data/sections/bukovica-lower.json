@@ -50,8 +50,8 @@
     "row": 595
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "Bukovica - Timar",
+    "gaugeUrl": "https://www.riverapp.net/en/station/68a77611c721ca3f26c5bdb0",
     "min": "25",
     "good": "30",
     "max": "45",
@@ -72,6 +72,21 @@
         "max": 45,
         "gmin": 27.5,
         "gmax": 37.5
+      }
+    ],
+    "station": {
+      "src": "riverapp",
+      "id": "68a77611c721ca3f26c5bdb0",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "68a77611c721ca3f26c5bdb0",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/68a77611c721ca3f26c5bdb0",
+        "label": "Bukovica - Timar"
       }
     ]
   },

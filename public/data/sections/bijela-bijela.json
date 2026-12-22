@@ -50,8 +50,8 @@
     "row": 596
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "Bijela - Gornja Bijela",
+    "gaugeUrl": "https://www.riverapp.net/en/station/647f504b0c31075056bc77f6",
     "min": null,
     "good": null,
     "max": null,
@@ -64,6 +64,21 @@
         "max": 60,
         "gmin": 45,
         "gmax": 55
+      }
+    ],
+    "station": {
+      "src": "riverapp",
+      "id": "647f504b0c31075056bc77f6",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "647f504b0c31075056bc77f6",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/647f504b0c31075056bc77f6",
+        "label": "Bijela - Gornja Bijela"
       }
     ]
   },

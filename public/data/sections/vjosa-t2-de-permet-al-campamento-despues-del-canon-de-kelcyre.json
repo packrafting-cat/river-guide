@@ -49,7 +49,37 @@
     "sheet": "Rutas",
     "row": 346
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Gef_Mpourazani Station - Aoos River (referencia aguas arriba, Grecia)",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "mpourazani",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "mpourazani",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+        "label": "Gef_Mpourazani Station - Aoos River (referencia aguas arriba, Grecia)"
+      },
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "hydrovjosa.eu",
+        "url": "https://www.hydrovjosa.eu/data/permet_query.php",
+        "label": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN",

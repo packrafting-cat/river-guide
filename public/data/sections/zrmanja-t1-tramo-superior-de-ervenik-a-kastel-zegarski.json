@@ -53,7 +53,37 @@
     "sheet": "Rutas",
     "row": 358
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Zrmanja - Mokro Polje",
+    "gaugeUrl": "https://www.riverapp.net/en/station/6324939a94a187dfcb2763b1",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "6324939a94a187dfcb2763b1",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "6324939a94a187dfcb2763b1",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/6324939a94a187dfcb2763b1",
+        "label": "Zrmanja - Mokro Polje"
+      },
+      {
+        "src": "riverapp",
+        "id": "59e4d8375782af5bfb6f2f3f",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/59e4d8375782af5bfb6f2f3f",
+        "label": null
+      }
+    ]
+  },
   "profileRef": {
     "drop": 74,
     "grad": 27,

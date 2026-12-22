@@ -62,25 +62,25 @@
     "row": 339
   },
   "flow": {
-    "gauge": "Gef_Mpourazani Station - Aoos River",
-    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
+    "gauge": "Aoos Pal Station - Aoos River",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/aoos-pal/realtime/",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
       "src": "hcmr",
-      "id": "mpourazani",
+      "id": "aoos-pal",
       "api": false
     },
     "stations": [
       {
         "src": "hcmr",
-        "id": "mpourazani",
+        "id": "aoos-pal",
         "api": false,
         "name": "HCMR (Grecia)",
-        "url": "https://hydro-stations.hcmr.gr/station/mpourazani/realtime/",
-        "label": "Gef_Mpourazani Station - Aoos River"
+        "url": "https://hydro-stations.hcmr.gr/station/aoos-pal/realtime/",
+        "label": "Aoos Pal Station - Aoos River"
       }
     ]
   },

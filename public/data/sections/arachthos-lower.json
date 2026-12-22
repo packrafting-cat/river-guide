@@ -56,7 +56,29 @@
     "sheet": "Rutas",
     "row": 344
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Gef_Tzari Station - Arachthos river",
+    "gaugeUrl": "https://hydro-stations.hcmr.gr/station/gef-tzari/realtime/",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hcmr",
+      "id": "gef-tzari",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "hcmr",
+        "id": "gef-tzari",
+        "api": false,
+        "name": "HCMR (Grecia)",
+        "url": "https://hydro-stations.hcmr.gr/station/gef-tzari/realtime/",
+        "label": "Gef_Tzari Station - Arachthos river"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

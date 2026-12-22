@@ -53,7 +53,29 @@
     "sheet": "Rutas",
     "row": 188
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Cijevna - Trgaj",
+    "gaugeUrl": "https://www.riverapp.net/en/station/647f504a0c31075056bc77f4",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "riverapp",
+      "id": "647f504a0c31075056bc77f4",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "riverapp",
+        "id": "647f504a0c31075056bc77f4",
+        "api": false,
+        "name": "RiverApp",
+        "url": "https://www.riverapp.net/en/station/647f504a0c31075056bc77f4",
+        "label": "Cijevna - Trgaj"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN249x17P0FPObipwwC5fKNvxjBYVyUr_S2Ab9TD-XPMcVfBSY4SFfVWmLVdcp7GRFHImBskudoQH_lIi91QdFGQJTLR-MiDNj-DhZuHKaWNs8MwZN-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN249x17P0FPObipwwC5fKNvxjBYVyUr_S2Ab9TD-XPMcVfBSY4SFfVWmLVdcp7GRFHImBskudoQH_lIi91QdFGQJTLR-MiDNj-DhZuHKaWNs8MwZN-",
