@@ -31,3 +31,12 @@
 .cal-sub{border:1px solid var(--line,#ccd5d9);border-left:4px solid #16898a;border-radius:12px;padding:1rem 1.1rem;margin:0 0 1.5rem}
 .cal-sub summary{cursor:pointer;font-weight:700;font-size:1.15rem}.cal-sub[open] summary{margin-bottom:.3rem}.cal-sub:not([open]){padding:.55rem .85rem;margin-bottom:1rem}.cal-sub-toggle{margin-left:.65rem;color:var(--muted);font-size:.85rem;font-weight:500;white-space:nowrap}.cal-sub summary:focus-visible{outline:2px solid #16898a;outline-offset:3px;border-radius:4px}.cal-sub p{margin:0 0 .75rem}.cal-sub p.muted{margin:.75rem 0 0;font-size:.85rem}.cal-sub .event-actions{align-items:center}#cal-copied{font-size:.87rem;overflow-wrap:anywhere}
 .ev-add{display:inline-flex;gap:.65rem;flex-wrap:wrap;font-size:.87rem}.ev-add .btn-link{font-size:inherit}
+
+/* Fotos de archivo: portadas uniformes y miniaturas ligeras en la agenda. */
+.event-media{margin:0;min-width:0;width:100%}
+.event-photo-credit{font-size:.72rem;line-height:1.35;color:var(--muted);padding:.3rem .6rem;overflow-wrap:anywhere}
+.event-photo-credit a{color:inherit;text-decoration:underline}
+.event-row{grid-template-columns:minmax(105px,155px) minmax(100px,132px) minmax(0,1fr) auto}
+.event-media-row .event-cover{border-radius:6px;aspect-ratio:4/3}
+.event-media-row .event-photo-credit{padding:.25rem 0 0}
+@media(max-width:600px){.event-row{grid-template-columns:minmax(72px,88px) minmax(0,1fr) auto}.event-row .event-media-row{grid-column:1;grid-row:2 / span 2}.event-row>div{grid-column:2 / -1}.event-row>.ev-tag{grid-column:2 / -1;justify-self:start}}

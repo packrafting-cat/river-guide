@@ -1,4 +1,5 @@
 // Calendario y eventos: vistas independientes, sin tocar el registro de descensos.
+import { stockPhoto } from './event-photos.js?v=1';
 import { googleUrl, toIcs, isAddable, expeditionEvents } from './calendar-export.js?v=1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -72,10 +73,24 @@ async function start(){
   $('#ev-year').insertAdjacentHTML('beforeend',options(years,y=>y));
   $('#events-heading').textContent=view==='historico'?'Eventos anteriores':view==='calendario'?'Calendario mensual':'Agenda de próximos eventos';
   $('#events-archive').hidden=view!=='historico';
+  // Portadas de eventos: conservar fotos propias, con alternativa local temática incluso si falla la foto original.
+  function eventPhoto(e, compact=false){
+    const stock=stockPhoto(e), original=e.image&&href(e.image), useStock=!original;
+    const credit='<figcaption'+(useStock?'':' hidden')+' class="event-photo-credit">Imagen ilustrativa · <a href="'+esc(stock.source)+'" target="_blank" rel="noopener" title="'+esc(stock.alt)+'">'+esc(stock.author)+'</a> · <a href="'+esc(stock.licenseUrl)+'" target="_blank" rel="noopener">'+esc(stock.license)+'</a></figcaption>';
+    return '<figure class="event-media'+(compact?' event-media-row':'')+'"><img class="event-cover" src="'+(original||esc(stock.src))+'" alt="'+(useStock?esc(stock.alt):'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-stock-src="'+esc(stock.src)+'" data-stock-alt="'+esc(stock.alt)+'">'+credit+'</figure>';
+  }
+  $('#events-panel').addEventListener('error',ev=>{
+    const img=ev.target;
+    if(!img.matches?.('img[data-stock-src]'))return;
+    const stock=img.dataset.stockSrc;
+    if(img.getAttribute('src')===stock){img.removeAttribute('data-stock-src');return;}
+    img.alt=img.dataset.stockAlt;img.src=stock;
+    img.nextElementSibling.hidden=false;
+  },true);
   // Prioridad editorial: futuras y confirmadas; una tarjeta por viaje, con enlaces a crónica y subeventos.
   function card(e){
     const children=all.filter(x=>x.parentId===e.id);
-    return '<article class="event-card" id="featured-'+esc(e.id)+'">'+(e.image&&href(e.image)?'<img class="event-cover" src="'+href(e.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+
+    return '<article class="event-card" id="featured-'+esc(e.id)+'">'+eventPhoto(e)+
       '<div class="event-card-body"><p class="event-date">'+esc(period(e))+' · '+esc(place(e)||e.expedition?.countries?.join(', ')||'')+'</p><h3>'+esc(e.name)+'</h3>'+badge(e)+
       (e.description?'<p>'+esc(e.description)+'</p>':'')+children.map(c=>'<p class="event-child"><b>'+esc(c.name)+'</b><br>'+esc(period(c))+'</p>').join('')+
       '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+'</div>'+addTo(e)+'</div></article>';
@@ -97,7 +112,7 @@ async function start(){
   }
   function row(e){
     const children=all.filter(x=>x.parentId===e.id);
-    return '<li class="event-row" id="event-'+esc(e.id)+'"><time>'+esc(period(e))+'</time><div><h3>'+esc(e.name)+'</h3><small>'+esc([place(e),e.org,types[e.type]].filter(Boolean).join(' · '))+'</small>'+
+    return '<li class="event-row" id="event-'+esc(e.id)+'"><time>'+esc(period(e))+'</time>'+eventPhoto(e,true)+'<div><h3>'+esc(e.name)+'</h3><small>'+esc([place(e),e.org,types[e.type]].filter(Boolean).join(' · '))+'</small>'+
       (e.parentId&&parents.has(e.parentId)?'<small>Parte de '+esc(parents.get(e.parentId).name)+'</small>':'')+
       (children.length?'<small>'+children.map(c=>esc(c.name)).join(' · ')+'</small>':'')+
       '<div class="event-links">'+link(e.info||e.url,'Información')+' '+link(e.registration,'Inscripción')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Expedición'):'')+
