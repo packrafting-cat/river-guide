@@ -1,5 +1,7 @@
-// Selector de país: desplegable que se filtra al escribir (sin acentos y en cualquiera de los idiomas de la
+// Selectores de país y de río: desplegable que se filtra al escribir (sin acentos y en cualquiera de los idiomas de la
 // guía). Se guarda siempre el nombre en castellano, que es el de la hoja, y se enseña en el idioma de la página.
+import { loadIndex, riverKey, riverNames, searchRivers, similarRivers } from './tramo-existente.js?v=2';
+
 const CODES = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GH GL GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
 const LANGS = ['es', 'en', 'ca', 'fr', 'it'];
 // Otros nombres que la gente escribe.
@@ -40,15 +42,19 @@ export function searchCountries(text) {
 }
 
 let seq = 0;
-/** Convierte un <input> o un texto editable en desplegable con filtro. Lanza «input» y «change» al elegir. */
-export function countryPicker(el) {
+/**
+ * Convierte un <input> o un texto editable en desplegable con filtro. Lanza «input» y «change» al elegir.
+ * find(texto) → [{ text, note, isNew, value }]; onPick(opción) antes de los eventos; all(texto) → abrir la lista entera;
+ * auto → marcar la primera opción al escribir; tidy(texto) → texto corregido al salir.
+ */
+function combo(el, { label, none, find, onPick = () => {}, all = () => false, auto = true, tidy = (t) => t }) {
   const isInput = 'value' in el;
   const get = () => (isInput ? el.value : el.textContent);
   const put = (v) => { if (isInput) el.value = v; else el.textContent = v; };
   const fire = (t) => el.dispatchEvent(new Event(t, { bubbles: true }));
-  const id = `pais-${++seq}`;
+  const id = `lista-${++seq}`;
   for (const [k, v] of Object.entries({ role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': id, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false' })) el.setAttribute(k, v);
-  if (!el.closest('label')) el.setAttribute('aria-label', 'País');
+  if (!el.closest('label')) el.setAttribute('aria-label', label);
   let box = null, items = [], at = -1;
 
   const close = () => { box?.remove(); box = null; at = -1; el.setAttribute('aria-expanded', 'false'); el.removeAttribute('aria-activedescendant'); };
@@ -69,27 +75,30 @@ export function countryPicker(el) {
     else if (o.offsetTop + o.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = o.offsetTop + o.offsetHeight - box.clientHeight;
   };
   const choose = (c) => {
-    put(c.names[lang()]);
+    put(c.text); onPick(c);
     close(); fire('input'); close(); fire('change');
     if (!isInput) { const s = getSelection(); s.selectAllChildren(el); s.collapseToEnd(); }
   };
   const open = (text) => {
-    items = searchCountries(text);
-    if (!box) { box = document.createElement('ul'); box.id = id; box.className = 'pais-list'; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'País'); document.body.appendChild(box); box.addEventListener('mousedown', (e) => e.preventDefault()); }
+    items = find(text);
+    if (!items.length && !none) { close(); return; }
+    if (!box) { box = document.createElement('ul'); box.id = id; box.className = 'pais-list'; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', label); document.body.appendChild(box); box.addEventListener('mousedown', (e) => e.preventDefault()); }
     box.replaceChildren(...items.map((c, i) => {
       const o = document.createElement('li');
-      o.id = `${id}-${i}`; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', 'false'); o.textContent = c.names[lang()];
+      o.id = `${id}-${i}`; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', 'false'); o.append(Object.assign(document.createElement('span'), { textContent: c.label || c.text }));
+      if (c.note) o.append(Object.assign(document.createElement('small'), { textContent: c.note }));
+      if (c.isNew) o.classList.add('new');
       o.addEventListener('click', () => choose(c));
       return o;
     }));
-    if (!items.length) { const o = document.createElement('li'); o.className = 'none'; o.setAttribute('role', 'presentation'); o.textContent = 'Ningún país coincide'; box.appendChild(o); }
+    if (!items.length) { const o = document.createElement('li'); o.className = 'none'; o.setAttribute('role', 'presentation'); o.textContent = none; box.appendChild(o); }
     box.scrollTop = 0; at = -1; el.removeAttribute('aria-activedescendant');
     el.setAttribute('aria-expanded', 'true');
     place();
-    if (text && items.length) mark(0);
+    if (text && items.length && auto) mark(0);
   };
-  // Con un país ya puesto se abre la lista entera, para poder cambiarlo.
-  const openAll = () => { if (!box) open(countries().some((c) => c.keys.includes(key(get()))) ? '' : get()); };
+  // Con un valor de la lista ya puesto se abre entera, para poder cambiarlo.
+  const openAll = () => { if (!box) open(all(get()) ? '' : get()); };
   el.addEventListener('focus', openAll);
   el.addEventListener('click', openAll);
   el.addEventListener('input', (e) => { if (e.isTrusted) open(get()); });
@@ -100,9 +109,34 @@ export function countryPicker(el) {
   });
   el.addEventListener('blur', () => {
     close();
-    // «espana» o «Spain» → el nombre bien escrito.
-    const t = get().trim(), v = countryLabel(canonicalCountry(t));
+    const t = get().trim(), v = tidy(t);
     if (v !== t) { put(v); fire('input'); fire('change'); close(); }
   });
   addEventListener('resize', place);
+  // Los datos de la guía pueden llegar con la lista ya abierta.
+  return { refresh: () => { if (box && document.activeElement === el) open(all(get()) ? '' : get()); } };
+}
+
+/** Desplegable de países. Marca los que aún no tienen ningún tramo en la guía. */
+export function countryPicker(el) {
+  let known = null;
+  const cb = combo(el, { label: 'País', none: 'Ningún país coincide',
+    find: (t) => searchCountries(t).map((c) => { const isNew = !!known && !known.has(key(c.es)); return { text: c.names[lang()], isNew, note: isNew ? 'nuevo en la guía' : '' }; }),
+    all: (t) => countries().some((c) => c.keys.includes(key(t))),
+    tidy: (t) => countryLabel(canonicalCountry(t)) }); // «espana» o «Spain» → el nombre bien escrito
+  loadIndex().then((index) => { if (index.length) { known = new Set(index.flatMap((s) => [s.c, ...(s.cs || [])]).filter(Boolean).map(key)); cb.refresh(); } });
+}
+
+/** Desplegable de ríos de la guía. Si lo escrito no está, ofrece los parecidos y avisa de que sería un río nuevo. */
+export function riverPicker(el, { onPick }) {
+  let names = [];
+  const cb = combo(el, { label: 'Río', none: '', auto: false, onPick: (o) => { if (o.value) onPick(o.value); },
+    find: (t) => {
+      if (!names.length) return [];
+      const text = t.trim(), k = riverKey(text), hits = searchRivers(names, text);
+      const rows = (hits.length ? hits : similarRivers(names, text)).map((n) => ({ text: n.r, note: [countryLabel(n.c), `${n.n} ${n.n === 1 ? 'tramo' : 'tramos'}`].filter(Boolean).join(' · '), value: n }));
+      if (k && !names.some((n) => n.k === k)) rows.push({ text, label: `➕ ${text}`, note: 'río nuevo en la guía', isNew: true });
+      return rows;
+    } });
+  loadIndex().then((index) => { names = riverNames(index); cb.refresh(); });
 }

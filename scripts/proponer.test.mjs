@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePoint } from '../public/js/point-picker.js';
 import { canonicalCountry, searchCountries, countries } from '../public/js/paises.js';
-import { findSections, riverKey } from '../public/js/tramo-existente.js';
+import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew } from '../public/js/tramo-existente.js';
 
 test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
   assert.deepEqual(parsePoint('42.1234, 1.5'), [42.1234, 1.5]);
@@ -38,4 +38,26 @@ test('países: filtro sin acentos, otros idiomas y nombres de la hoja', async ()
   const es = new Set(countries().map((c) => c.es));
   const index = JSON.parse(await readFile(new URL('../public/data/index.json', import.meta.url)));
   assert.deepEqual([...new Set(index.map((s) => s.c))].filter((c) => c && !c.includes('-') && !es.has(c)), []);
+});
+
+test('whatIsNew: río nuevo, mismo nombre en otro país, país nuevo y parecidos', () => {
+  const index = [
+    { r: 'Sella', c: 'España' }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] },
+    { r: 'Dee', c: 'Reino Unido', cs: ['Reino Unido', 'Escocia'] }, { r: 'Doubs', c: 'Suiza-Francia', cs: ['Suiza', 'Francia'] }, { r: 'Ter', c: 'España' },
+  ];
+  const w = (river, country) => { const x = whatIsNew(index, { river, country }); return [x.river, x.country]; };
+  assert.deepEqual(w('Río Sella', 'España'), ['known', 'known']);
+  assert.deepEqual(w('Noguera Pallaresa', 'Catalunya'), ['known', 'known']);
+  assert.deepEqual(w('Doubs', 'Francia'), ['known', 'known']);
+  assert.deepEqual(w('Dee', 'Irlanda'), ['abroad', 'new']);
+  assert.deepEqual(whatIsNew(index, { river: 'Dee', country: 'Irlanda' }).where, ['Reino Unido']);
+  assert.deepEqual(w('Valira', 'Andorra'), ['new', 'new']);
+  assert.deepEqual(w('Sella', ''), ['known', '']);
+  assert.deepEqual(whatIsNew([], { river: 'Sella', country: 'España' }).river, ''); // sin datos no se afirma nada
+  const names = riverNames(index);
+  assert.equal(names.find((n) => n.r === 'Noguera Pallaresa').n, 2);
+  assert.deepEqual(similarRivers(names, 'Selle').map((n) => n.r), ['Sella']);
+  assert.deepEqual(similarRivers(names, 'Noguera').map((n) => n.r), ['Noguera Pallaresa']);
+  assert.deepEqual(similarRivers(names, 'Tera').map((n) => n.r), []);
+  assert.deepEqual(searchRivers(names, 'pall').map((n) => n.r), ['Noguera Pallaresa']);
 });

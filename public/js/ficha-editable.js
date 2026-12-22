@@ -2,7 +2,7 @@
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=1';
-import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
+import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=2';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CATEGORIES = ['Packraft WW I-II', 'Packraft WW II', 'Packraft WW II-III', 'Packraft WW III', 'Packraft WW III-IV', 'Packraft WW IV', 'Packraft V', 'Packraft AT', 'Packraft Mar', 'Kayak'];
