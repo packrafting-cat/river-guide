@@ -216,3 +216,6 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .ds-list button:hover { background: #e9f6f5; border-color: #19a7a0; }
 .ds-list b, .ds-list small, .ds-sel b, .ds-sel small { display: block; } .ds-list small, .ds-sel small { color: #46596a; font-size: 14px; }
 .ds-sel { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; background: #e9f6f5; border-radius: 10px; padding: 8px 14px; margin: 0 0 16px; }
+/* La tarjeta es clara también en modo oscuro: bordes, campos e iconos de fecha no pueden heredar los del tema */
+.pp-step { color-scheme: light; }
+.pp-step .ds, .pp-step .ds-find { --line: #d3dde2; --panel: #fff; }
