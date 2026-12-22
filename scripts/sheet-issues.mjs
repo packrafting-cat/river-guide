@@ -19,7 +19,7 @@ export function num(v) {
   const n = Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s);
   return Number.isFinite(n) ? n : null;
 }
-const point = (la, lo) => {
+export const point = (la, lo) => {
   const a = num(la), b = num(lo);
   return a == null || b == null || Math.abs(a) > 90 || Math.abs(b) > 180 || (a === 0 && b === 0) ? null : [+a.toFixed(6), +b.toFixed(6)];
 };
@@ -29,14 +29,14 @@ const km = (a, b) => {
 };
 const letter = (i) => { let s = ''; for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
 const http = (v) => (/^https?:\/\//i.test(clean(v)) ? clean(v) : null);
-const wikilocId = (id, u) => (/^\d{4,}$/.test(clean(id)) ? clean(id)
+export const wikilocId = (id, u) => (/^\d{4,}$/.test(clean(id)) ? clean(id)
   : (clean(u).match(/loc\.wiki\/t\/(\d+)/) || clean(u).match(/[?&]id=(\d{4,})/) || clean(u).match(/-(\d{4,})(?:[/?#]|$)/) || [])[1] || null);
 
 /** Tipos de error: texto, columnas que hay que mirar y peso (los que impiden publicar, primero). */
 export const TYPES = {
   'sin-inicio': { t: 'Sin embarque', d: 'Sin coordenadas de inicio la fila no sale en la web.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 100 },
   'inicio-roto': { t: 'Embarque no válido', d: 'Hay algo escrito en las coordenadas de inicio, pero no se entiende. La fila no sale en la web.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 110 },
-  'repetida': { t: 'Repetición sin embarque', d: 'Otra fila del mismo tramo sí tiene embarque: basta con copiarlo.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 35 },
+  'repetida': { t: 'Otro descenso del mismo tramo', d: 'Otra fila del mismo tramo sí tiene embarque: basta con copiarlo.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 35 },
   'sin-fin': { t: 'Sin desembarque', d: 'Falta, no se entiende, o está pegado al embarque o a más de 80 km.', cols: ['LatitudFin', 'LongitudFin'], w: 40 },
   'fecha': { t: 'Fecha que no se entiende', d: 'El descenso no cuenta en el calendario.', cols: ['Dia'], w: 45 },
   'map': { t: 'Tiene embarque, pero Map no es 1', d: 'La ficha existe, pero no sale en el mapa ni en los índices.', cols: ['Map'], w: 30 },
@@ -51,7 +51,8 @@ export const TYPES = {
  * rows: hoja con cabecera. rules: scripts/tramos-repetidos.json. parseDate: el de la sincronización.
  * links: { enlace de Google Maps: [lat, lon] | null } de las columnas Inicio y Fin.
  */
-export function findIssues(rows, { rules = {}, parseDate, links = {} } = {}) {
+export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = new Map(), sections = [], noGpx = null } = {}) {
+  const autoOf = new Map(sections.filter((s) => s.auto && s.source?.row).map((s) => [s.source.row, s.auto])); // extremos corregidos en la web
   const col = new Map();
   rows[0].forEach((h, i) => { for (const k of [String(h), clean(h)]) if (!col.has(k)) col.set(k, i); });
   const get = (r, n) => clean(r[col.get(n)]);
@@ -79,7 +80,7 @@ export function findIssues(rows, { rules = {}, parseDate, links = {} } = {}) {
     const id = x.g('id'); if (id) ids.set(id, (ids.get(id) || 0) + 1);
   }
 
-  const out = [];
+  const out = [], auto = [];
   for (const x of list) {
     const { g, r } = x, issues = [], props = [];
     const mates = groups.get(x.key).filter((y) => y !== x);
@@ -116,16 +117,29 @@ export function findIssues(rows, { rules = {}, parseDate, links = {} } = {}) {
     if (!id || ids.get(id) > 1) add('id', id);
     const bad = r.map((v, i) => (ERR.test(clean(v)) && !NOT_FORMULA.has(clean(rows[0][i])) ? i : -1)).filter((i) => i >= 0);
     if (bad.length) issues.push({ k: 'formula', now: bad.map((i) => `${letter(i)} «${clean(rows[0][i])}»: ${clean(r[i])}`).join(' · ').slice(0, 300), at: letter(bad[0]) });
+    // Lo que la sincronización ya corrige sola no pide nada: va a «Corregidas solas».
+    const fx = fixes.get(x.row), au = autoOf.get(x.row) || {};
+    const did = [];
+    if (fx) did.push({ what: 'inicio', src: fx.src, p: fx.start, ...(fx.from ? { row: fx.from } : {}) });
+    else if (au.start) did.push({ what: 'inicio', src: au.start });
+    if (au.end) did.push({ what: 'fin', src: au.end }); else if (fx?.end) did.push({ what: 'fin', src: fx.srcEnd, p: fx.end, ...(fx.from ? { row: fx.from } : {}) });
+    if (au.km) did.push({ what: 'km', src: au.km });
+    if (fx?.show) did.push({ what: 'map', src: fx.src });
+    const solved = new Set([fx && 'sin-inicio', fx && 'inicio-roto', fx && 'repetida', (au.end || fx?.end) && 'sin-fin', au.km && 'km', fx?.show && 'map'].filter(Boolean));
+    for (let i = issues.length - 1; i >= 0; i--) if (solved.has(issues[i].k)) issues.splice(i, 1);
+    if (did.length) auto.push({ row: x.row, r: x.river, s: x.section, did });
     if (!issues.length) continue;
 
     const blog = http(g('blogURL')), pub = g('Publish').toLowerCase(), wl = wikilocId(g('wikiloc_id'), g('wikilocUrl'));
     const n = Math.max(0, Math.round(num(g('#')) || 0));
+    // Sin embarque y sin nada de donde sacarlo: es una idea o un plan, no un error que se pueda corregir.
+    const idea = issues.some((q) => q.k === 'sin-inicio') && !props.length && !n && !g('Dia') && !blog && !wl && !http(g('GPX'));
     // Lo primero, lo que no se ve en la web y hemos bajado o tiene artículo.
     const score = Math.max(...issues.map((q) => TYPES[q.k].w)) + (n ? 50 : 0)
       + (blog && /blog\.packrafting\.cat/.test(blog) ? (pub === 's' ? 40 : 30) : 0) + (g('Dia') ? 15 : 0) + (wl ? 10 : 0) + (props.length ? 10 : 0);
     out.push({
       key: id && ids.get(id) === 1 ? id : `fila-${x.row}`, row: x.row, id: id || null, r: x.river, s: x.section, c: g('País') || null,
-      score, issues, ...(props.length ? { props } : {}),
+      score, issues, ...(idea ? { idea: 1 } : {}), ...(wl && !x.start && noGpx?.(wl) ? { up: 1 } : {}), ...(props.length ? { props } : {}),
       ...(n ? { n } : {}), ...(g('Dia') ? { d: g('Dia') } : {}),
       ...(blog ? { blog, b: pub === 's' ? 1 : 2 } : {}),
       ...(http(g('wikilocUrl')) ? { wl: http(g('wikilocUrl')) } : {}), ...(wl ? { w: wl } : {}), ...(http(g('GPX')) ? { gpx: http(g('GPX')) } : {}),
@@ -138,15 +152,8 @@ export function findIssues(rows, { rules = {}, parseDate, links = {} } = {}) {
   }
   out.sort((a, b) => b.score - a.score || a.row - b.row);
   const counts = {};
-  for (const k of Object.keys(TYPES)) { const c = out.filter((x) => x.issues.some((q) => q.k === k)).length; if (c) counts[k] = c; }
+  for (const k of Object.keys(TYPES)) { const c = out.filter((x) => !x.idea && x.issues.some((q) => q.k === k)).length; if (c) counts[k] = c; }
   const cols = {};
   for (const n of new Set(Object.values(TYPES).flatMap((t) => t.cols))) if (col.has(n)) cols[n] = letter(col.get(n));
-  return { v: 1, updated: new Date().toISOString(), checked: list.length, counts, types: TYPES, cols, rows: out };
-}
-
-/** Enlaces de Google Maps de Inicio/Fin de las filas sin embarque o sin desembarque (para resolverlos con caché). */
-export function pendingMapLinks(rows) {
-  const at = (n) => rows[0].findIndex((h) => clean(h) === n);
-  const [a, b, la, lo, le, loe] = ['__inicioLink', '__finLink', 'Latitud_inicio', 'Longitud_inicio', 'LatitudFin', 'LongitudFin'].map(at);
-  return rows.slice(1).flatMap((r) => [!point(r[la], r[lo]) && r[a], !point(r[le], r[loe]) && r[b]]).filter(Boolean);
+  return { v: 2, updated: new Date().toISOString(), checked: list.length, counts, types: TYPES, cols, auto, rows: out };
 }

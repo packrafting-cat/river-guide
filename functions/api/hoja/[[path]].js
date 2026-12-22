@@ -59,10 +59,10 @@ export async function onRequest({ request, env, params }) {
     const { results } = await db.prepare('SELECT key, mark, note, updated FROM sheet_marks').all();
     const marks = Object.fromEntries((results || []).map((r) => [r.key, { mark: r.mark, note: r.note || '', updated: r.updated }]));
     if (!area) return json({ data, marks });
-    const open = (data?.rows || []).filter((x) => !marks[x.key]);
+    const open = (data?.rows || []).filter((x) => !marks[x.key] && !x.idea);
     const counts = {};
     for (const x of open) for (const q of x.issues) counts[q.k] = (counts[q.k] || 0) + 1;
-    return json({ total: data ? open.length : null, counts, updated: data?.updated || null });
+    return json({ total: data ? open.length : null, counts, auto: data?.auto?.length || 0, updated: data?.updated || null });
   }
   if (area === 'marks') {
     if (!/^[a-z0-9-]{1,160}$/.test(key)) return json({ error: 'id no válido' }, 400);

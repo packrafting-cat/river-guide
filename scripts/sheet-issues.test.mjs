@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findIssues, pendingMapLinks } from './sheet-issues.mjs';
+import { findIssues } from './sheet-issues.mjs';
 import { onRequest } from '../functions/api/hoja/[[path]].js';
 
 const H = ['Río', 'Tramo', 'Dia', 'País', 'km', 'Latitud_inicio', 'Longitud_inicio', 'LatitudFin', 'LongitudFin', 'Map', '#', 'Publish', 'blogURL', 'id', 'ubication', '__inicioLink', 'Circular'];
@@ -41,7 +41,6 @@ test('separadores, filas generales y planes no se revisan', () => {
 });
 test('enlace de Inicio → propuesta', () => {
   const rows = [row({ Río: 'A', Tramo: 'a', ...none, __inicioLink: 'https://maps.app.goo.gl/x' })];
-  assert.deepEqual(pendingMapLinks([H, ...rows]), ['https://maps.app.goo.gl/x']);
   assert.deepEqual(run(rows, { links: { 'https://maps.app.goo.gl/x': [41, 1] } }).rows[0].props[0].p, [41, 1]);
 });
 
@@ -61,16 +60,16 @@ test('API: exige la clave, guarda la lista y las marcas, y no borra con datos va
     const r = await onRequest({ env, params: { path: p ? p.split('/') : undefined }, request: new Request(`https://x.test/api/hoja/${p}`, { method, headers: { authorization: `Bearer ${tok}` }, ...(body ? { body: JSON.stringify(body) } : {}) }) });
     return [r.status, await r.json()];
   };
-  const list = run([row({ Río: 'A', Tramo: 'a', ...none, id: 'a-a' }), row({ Río: 'B', Tramo: 'b', ...none, id: 'b-b' })]);
+  const list = run([row({ Río: 'A', Tramo: 'a', ...none, id: 'a-a', '#': '1' }), row({ Río: 'B', Tramo: 'b', ...none, id: 'b-b', '#': '1' }), row({ Río: 'C', Tramo: 'idea', ...none, id: 'c-c' })]);
   assert.equal((await call('GET', '', null, 'otra'))[0], 401);
   assert.equal((await call('POST', 'data', list, 'otra'))[0], 401);
-  assert.equal((await call('POST', 'data', list))[1].rows, 2);
+  assert.equal((await call('POST', 'data', list))[1].rows, 3);
   assert.equal((await call('POST', 'data', { rows: [], checked: 0 }))[0], 400);
   assert.equal((await call('PUT', 'marks/a-a', { mark: 'otra' }))[0], 400);
   assert.equal((await call('PUT', 'marks/a-a', { mark: 'luego' }))[0], 200);
   const [, sum] = await call('GET', 'summary');
   assert.deepEqual([sum.total, sum.counts['sin-inicio']], [1, 1]);
   await call('DELETE', 'marks/a-a');
-  assert.equal((await call('GET', ''))[1].data.rows.length, 2);
+  assert.equal((await call('GET', ''))[1].data.rows.length, 3);
   assert.deepEqual((await call('GET', ''))[1].marks, {});
 });

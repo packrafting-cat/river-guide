@@ -52,6 +52,7 @@
     </div>
     <div id="panel" hidden>
       <p id="info" class="muted"></p>
+      <details id="auto" class="it" hidden><summary></summary><div class="body"></div></details>
       <div id="types" role="group" aria-label="Tipo de error"></div>
       <div class="filters">
         <input type="search" id="q" placeholder="Río, tramo o número de fila" aria-label="Buscar por río, tramo o número de fila">
@@ -61,11 +62,13 @@
           <option value="blog">Con artículo del blog</option>
           <option value="prop">Con propuesta</option>
           <option value="wl">Con Wikiloc o GPX</option>
+          <option value="up">Falta subir el GPX</option>
         </select>
         <select id="mark" aria-label="Estado">
           <option value="">Por revisar</option>
           <option value="luego">Más tarde</option>
           <option value="no-tramo">No son un tramo</option>
+          <option value="idea">Ideas sin ningún dato</option>
         </select>
       </div>
       <p id="count" class="muted" aria-live="polite"></p>
@@ -74,6 +77,6 @@
     </div>
   </main>
   <div id="msg" role="status" hidden></div>
-  <script type="module" src="/admin/hoja/hoja.js?v=1"></script>
+  <script type="module" src="/admin/hoja/hoja.js?v=3"></script>
 </body>
 </html>

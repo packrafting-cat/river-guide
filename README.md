@@ -63,6 +63,14 @@ La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros c
 
 `scripts/sheet-issues.mjs` revisa en cada lectura de la hoja todas las filas de «Rutas», también las que no se publican por no tener embarque, y envía la lista a la D1 con el token OIDC de la Action (`POST /api/hoja/data`). Es privada: no se escribe en `public/data`. El panel ordena por importancia, propone coordenadas (otra fila del mismo tramo, enlaces de Inicio/Fin, GPX), las copia y abre la celda. «Más tarde» y «No es un tramo» se guardan en la D1. **No escribe en la hoja.** Pruebas: `node --test scripts/sheet-issues.test.mjs`.
 
+### Coordenadas que se corrigen solas
+
+`scripts/auto-coords.mjs` corrige lo que se publica, sin tocar la hoja. **Si hay GPX, manda el GPX**: sus extremos son el embarque y el desembarque (cuando los de la hoja están a más de 300 m), y los puntos de la hoja o de los enlaces de Inicio/Fin que están en el recorrido (a menos de 400 m) quedan como embarque o desembarque alternativo, con PK, en la tabla, el mapa y el perfil. Las filas sin embarque lo toman de otra fila del mismo tramo, del GPX o del sitio de «Inicio». Si la hemos bajado o tiene artículo publicado, y se sabe la dificultad, pasa al mapa. El GPX no manda si lo comparten varios tramos, es circular, tiene aproximación a pie, está grabado aguas arriba o sus km difieren más de un 35 % de los de la hoja: esos casos siguen en `/admin/trazados/`. Para que en un tramo mande la hoja, añade su id a `hojaManda` en `scripts/coordenadas-fijas.json`. Pruebas: `node --test scripts/auto-coords.test.mjs`.
+
+### Varios descensos del mismo tramo
+
+Varias filas con el mismo tramo son una sola ficha con varios descensos. `scripts/descent-info.mjs` compara cada fila con la ficha y guarda en `calendar.json` (campo `x`) lo que cambia: nombre del recorrido, km, dificultad, embarque, desembarque, transporte, duración, valoración, Wikiloc, artículo, vídeos y textos. Sale debajo de la fecha en «Nuestros descensos». Nunca se publican las «Notas» ni textos que nombren a personas.
+
 ## Estadísticas de visitas (/admin/estadisticas/)
 
 - **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, filtra por el dominio).

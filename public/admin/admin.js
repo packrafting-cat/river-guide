@@ -67,7 +67,7 @@ async function load() {
   const props = await j('/api/propuestas', { headers: auth() });
   const hoja = await j('/api/hoja/summary', { headers: auth() });
   const stats = {};
-  if (hoja?.total != null) stats.hoja = { n: hoja.total, sub: `${(hoja.counts['sin-inicio'] || 0) + (hoja.counts['inicio-roto'] || 0)} sin embarque (no salen en la web) · ${hoja.counts['sin-fin'] || 0} sin desembarque` };
+  if (hoja?.total != null) stats.hoja = { n: hoja.total, sub: `${hoja.auto ? `${hoja.auto} corregidas solas · ` : ''}${(hoja.counts['sin-inicio'] || 0) + (hoja.counts['inicio-roto'] || 0)} sin embarque (no salen en la web) · ${hoja.counts['sin-fin'] || 0} sin desembarque` };
   if (com) {
     const p = com.comments.length + com.corrections.length + (com.descents || []).length;
     stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones y ${(com.descents || []).length} descensos pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };

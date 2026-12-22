@@ -29,7 +29,8 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { updateTracks } from './river-tracks.mjs';
+import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
+import { autoRows, autoEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
@@ -49,7 +50,8 @@ import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
-import { findIssues, pendingMapLinks } from './sheet-issues.mjs';
+import { descentInfo, namesIn } from './descent-info.mjs';
+import { findIssues } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -595,7 +597,7 @@ async function main() {
     }
   }
 
-  const sections = rows ? sectionsFromRows(rows) : await sectionsFromDisk();
+  const sections = rows ? sectionsFromRows(await autoFixRows(rows)) : await sectionsFromDisk();
   // Sin la hoja, las variantes (que no tienen ficha propia) salen de la copia de la última sincronización.
   if (!rows && existsSync(VARIANTS_FILE)) sections.push(...JSON.parse(await readFile(VARIANTS_FILE, 'utf8')));
 
@@ -613,6 +615,11 @@ async function main() {
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
     const c = JSON.parse(await readFile(path.join(CACHE, 'tracks.json'), 'utf8'));
     for (const [id, v] of Object.entries(c)) if (v.status === 'ok' && existsSync(path.join(TRACKS, `${id}.json`))) tracks.set(id, { km: v.km, matched: v.matched, ...(v.source ? { source: 'gpx' } : {}) }); // «gpx» y «wikiloc» son tracks grabados
+  }
+  // 123 · Si hay GPX, manda el GPX; los puntos de otras fuentes que están en el río quedan como alternativos.
+  if (rows) {
+    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
+    await autoEnds(sections, { tracksDir: TRACKS, raw: rawCoords, fixed: AUTO.fixed });
   }
   // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
   try {
@@ -695,7 +702,7 @@ async function main() {
     const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -734,7 +741,8 @@ async function followUpdates(sections) {
     if (fp.hz !== o.hz) why.push('rápidos y peligros actualizados');
     if (fp.desc !== o.desc) why.push('descripción actualizada');
     if (fp.grade !== o.grade || fp.km !== o.km) why.push('datos del tramo actualizados');
-    if (fp.put !== o.put) why.push('embarque o desembarque actualizados');
+    // Una corrección automática de coordenadas (123) no es una novedad que avisar.
+    if (fp.put !== o.put && !s.auto) why.push('embarque o desembarque actualizados');
     if (fp.flow !== o.flow) why.push('caudales actualizados');
     if (fp.ph > o.ph) why.push('fotos nuevas');
     if (why.length) {
@@ -1101,12 +1109,34 @@ async function writeExtras(sections) {
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
 }
 
-/** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
-async function writeSheetIssues(rows) {
+/** 123 · Coordenadas que se corrigen solas: filas sin embarque válido que lo tienen en el GPX, en otra fila o en «Inicio». */
+const AUTO = { links: {}, fixes: new Map(), alias: new Map(), fixed: [] };
+async function autoFixRows(rows) {
   try {
     const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
-    const links = await resolveMapLinks(pendingMapLinks(rows), path.join(CACHE, 'maplinks.json'));
-    const res = findIssues(rows, { rules, parseDate, links });
+    AUTO.fixed = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'coordenadas-fijas.json'), 'utf8')).hojaManda || [];
+    const [a, b] = ['__inicioLink', '__finLink'].map((n) => rows[0].indexOf(n));
+    AUTO.links = await resolveMapLinks(rows.slice(1).flatMap((r) => [r[a], r[b]]).filter(Boolean), path.join(CACHE, 'maplinks.json'));
+    if (!Object.keys(WLGPX).length) await loadWikilocGpx();
+    const gpx = {};
+    for (const k of neededGpx(rows, rules)) {
+      const id = k.replace(/^\w+:/, '');
+      if (k.startsWith('wl:') && !WLGPX[id]) continue;
+      try { gpx[k] = k.startsWith('wl:') ? await storedGpx(process.env.PUSH_BASE || SITE, id) : await driveGpx(id); } catch (e) { console.log(`  GPX ${k}: ${e.message}`); }
+    }
+    const r = autoRows(rows, { links: AUTO.links, gpx, rules, fixed: AUTO.fixed });
+    AUTO.fixes = r.fixes; AUTO.alias = r.alias;
+    const by = (s) => [...r.fixes.values()].filter((f) => f.src === s).length;
+    console.log(`Filas sin embarque resueltas solas: ${r.fixes.size} (${by('gpx')} con el GPX, ${by('fila')} con otra fila, ${by('sitio')} con el sitio de «Inicio»); ${[...r.fixes.values()].filter((f) => f.show).length} pasan al mapa.`);
+    return r.rows;
+  } catch (e) { console.error(`::warning title=Coordenadas automáticas::${String(e.message).replace(/[\r\n]/g, ' ')}`); return rows; }
+}
+
+/** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
+async function writeSheetIssues(rows, sections) {
+  try {
+    const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    const res = findIssues(rows, { rules, parseDate, links: AUTO.links, fixes: AUTO.fixes, sections, noGpx: (w) => !WLGPX[w] });
     console.log(`Errores de la hoja: ${res.rows.length} filas de ${res.checked} (${Object.entries(res.counts).map(([k, n]) => `${k} ${n}`).join(', ')}).`);
     if (csvPath || !hasActionsOIDC()) { console.log('Errores de la hoja: ejecución local; no se envían.'); return; }
     const url = (process.env.PUSH_BASE || SITE).replace(/\/$/, '') + '/api/hoja/data';
@@ -1403,6 +1433,7 @@ function ignoreRules() {
 }
 function mergeRepeats(sections) {
   const alias = loadRepeatAliases();
+  for (const [a, b] of AUTO.alias) if (!alias.has(a)) alias.set(a, b); // misma ruta de Wikiloc y mismos km (123)
   const own = (s) => descentKey(s.river, s.section);
   const groupOf = (k) => { for (let i = 0; i < 6 && alias.has(k); i++) k = alias.get(k); return k; };
   const groups = new Map();
@@ -1444,12 +1475,19 @@ function mergeRepeats(sections) {
     else console.warn(`Variante sin tramo principal: fila ${s.source.row} «${s.river} · ${s.section}» → «${s.variantOf}»`);
   }
   const fix = (id) => (id && REPEATS.has(id) ? REPEATS.get(id).to : id);
+  const cardOf = new Map(out.map((s) => [s.id, s]));
   const okOf = new Map(out.map((s) => [s.id, s.verified ? 1 : 0]));
   for (const e of calendar.entries) {
     // Filas sin coordenadas (sin ficha propia) con nombre alias: también cuentan en la ficha del grupo.
     const id = fix(e.id) || groupId.get(groupOf(descentKey(e.r, e.s || ''))) || null;
     if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
+    const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id), NAMES);
+    if (x) e.x = x; // lo que este descenso tiene distinto de la ficha
   }
+  // Una descripción repetida en varios descensos es del tramo, no de ese día.
+  const said = new Map(), sayKey = (e) => `${e.id}|${e.x.x}`;
+  for (const e of calendar.entries) if (e.x?.x) said.set(sayKey(e), (said.get(sayKey(e)) || 0) + 1);
+  for (const e of calendar.entries) if (e.x?.x && said.get(sayKey(e)) > 1) { delete e.x.x; if (!Object.keys(e.x).length) delete e.x; }
   for (const c of ROWCOMP.values()) c.id = fix(c.id);
   for (const p of photoPicks) p.id = fix(p.id);
   if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
@@ -1550,6 +1588,8 @@ async function writeRepeatRedirects(sections) {
 // Una entrada por fila con fecha (columna «Dia»), tenga o no coordenadas. Solo datos públicos:
 // nunca notas ni personas, salvo los compañeros que han aceptado salir (Publicar = s en «Compañeros», campo «p»).
 const calendar = { entries: [], invalid: [] };
+const NAMES = new Set(); // nombres de compañeros, para no publicarlos dentro de un texto
+const DESCENT = new WeakMap(); // entrada del calendario → datos de su fila
 /** Página del río de Eaux-Vives a partir de un enlace que puede ser de un recorrido o de la descripción. */
 const evRiver = (u) => (u ? u.replace(/\/(parcours:\d+|description)\/?$/, '') : null);
 /** Desembarque tal cual en la hoja por id (para explicar en la auditoría por qué se descarta). */
@@ -1567,7 +1607,7 @@ function calendarRow(get, s, row) {
   const blog = url(get('blogURL'));
   const blogOk = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
   const pub = clean(get('Publish')).toLowerCase() === 's';
-  calendar.entries.push({
+  const entry = {
     d: date,
     r: river,
     s: clean(get('Tramo')) || clean(get('Section')) || null,
@@ -1598,7 +1638,18 @@ function calendarRow(get, s, row) {
     ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
     // Compañeros sin nombre público (solo el número) y álbumes de fotos (solo si la fila tiene artículo, como en la ficha).
     ...(() => { const c = ROWCOMP.get(row); const n = c ? c.ids.length - c.pub.length + c.unknown.length : 0; return n > 0 ? { po: n } : {}; })(),
-    ...(() => { const f = s?.blogState ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+    ...(() => { const f = s?.blogState || blogOk ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+  };
+  calendar.entries.push(entry);
+  for (const x of namesIn(get('Compañeros'), get('Compañeros lista'), get('Persona'))) NAMES.add(x);
+  // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
+  const km = num(get('km')) || num(get('Km1')), cat = clean(get('Categoría'));
+  DESCENT.set(entry, {
+    section: clean(get('Tramo')) || clean(get('Section')), km: km > 0 ? km : null,
+    grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
+    putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
+    rating: stars(get('VAL')), wikiloc: url(get('wikilocUrl')), blog: blogOk ? blog : null, blogState: pub ? 'published' : 'draft', videos: videoList(get),
+    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')),
   });
 }
 

@@ -196,7 +196,7 @@ const ownGpx = (s) => !!(s.publicGpx || s.gpxId || s.wlGpx);
 const keyOf = (s) => createHash('sha256').update(JSON.stringify(s.publicGpx ? ['public-gpx', s.publicGpx, s.gpxId] : s.gpxId ? ['gpx', s.gpxId] : s.wlGpx ? ['wl', s.wikilocGpxKey || s.wikilocId, s.wlGpx] : [s.start, s.end, s.river])).digest('hex').slice(0, 12);
 
 /** Descarga un GPX público de Google Drive y devuelve sus puntos [lat, lon, ele]. */
-async function driveGpx(id) {
+export async function driveGpx(id) {
   const r = await fetch(`https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download`, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`GPX: Drive respondió ${r.status}`);
   return parseGpx(await r.text());
@@ -216,7 +216,7 @@ function parseGpx(t) {
 }
 
 /** Puntos de un GPX de Wikiloc guardado en la propia web (/api/gpx). */
-async function storedGpx(base, wid) {
+export async function storedGpx(base, wid) {
   const r = await fetch(`${base}/api/gpx/${wid}.json`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`GPX Wikiloc: ${r.status}`);
   const { pts } = await r.json();

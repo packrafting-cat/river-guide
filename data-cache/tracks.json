@@ -100,7 +100,7 @@
   "status": "ok",
   "km": 6.08,
   "matched": true,
-  "at": "2026-12-22T19:46:45.278Z"
+  "at": "2026-12-22T19:48:52.354Z"
  },
  "alberche-california": {
   "key": "6a92b01404a5",
@@ -108,6 +108,13 @@
   "km": 7.41,
   "matched": true,
   "at": "2026-12-22T19:34:55.430Z"
+ },
+ "alberche-navaluenga-embalse-de-el-burgillo": {
+  "key": "79267530cde3",
+  "status": "ok",
+  "km": 4.59,
+  "matched": true,
+  "at": "2026-12-22T19:49:41.200Z"
  },
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "key": "7161ea548759",

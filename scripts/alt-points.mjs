@@ -41,7 +41,7 @@ export function altFix(s, coords, raw = null, { shared = 1, loop = false } = {})
   const near = (p, q, km = SAME) => p && q && distKm(p, q) <= km;
   const doubts = [];
   const alts = [];
-  const saved = (s.points || []).filter((p) => p.src === 'hoja' && p.lat != null);
+  const saved = (s.points || []).filter((p) => (p.src === 'hoja' || p.src === 'auto') && p.lat != null);
   const add = (type, p, name, from) => {
     const w = at(p);
     if (!w.river) return w;
@@ -100,7 +100,7 @@ export function fixEndNames(sections) {
   for (const s of sections) {
     for (const [type, key, ref, txt] of [['putin', 'putIn', s.start, 'Inicio del track GPS'], ['takeout', 'takeOut', s.end, 'Final del track GPS']]) {
       if (!s[key] || !ref) continue;
-      if ((s.points || []).some((p) => p.src === 'hoja' && p.type === type && p.lat != null && norm(p.name) === norm(s[key]) && distKm([p.lat, p.lon], ref) > AT_END)) { s[key] = txt; n++; }
+      if ((s.points || []).some((p) => (p.src === 'hoja' || p.src === 'auto') && p.type === type && p.lat != null && norm(p.name) === norm(s[key]) && distKm([p.lat, p.lon], ref) > AT_END)) { s[key] = txt; n++; }
     }
   }
   return n;

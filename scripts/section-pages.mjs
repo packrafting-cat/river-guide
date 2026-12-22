@@ -5,6 +5,7 @@
  * La vista principal sigue siendo el mapa con la ficha lateral (/?t=<id>); desde una se pasa
  * a la otra con un botón. Los tramos sin verificar (Map ≠ 1) tienen página, pero «noindex».
  */
+import { descentInfoHtml } from './descent-info.mjs';
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -128,7 +129,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=19">
+  <link rel="stylesheet" href="/css/tramo.css?v=20">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -158,7 +159,7 @@ const crewChip = (c) => `<a class="cp-chip" href="/companeros/${encodeURICompone
 const othersHtml = (n, crew) => (n ? ` <span class="muted">${crew.length ? 'y ' : ''}${n} ${n === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : '');
 const crewHtml = (crew, others = 0) => (crew.length || others ? `<p class="tr-crew"><span class="muted">Con</span> ${crew.map(crewChip).join('')}${othersHtml(others, crew)}</p>` : '');
 /** Un descenso de la lista: fecha, compañeros y álbumes. La misma estructura la pinta public/js/descensos.js. */
-const descentHtml = (x) => `<li data-d="${x.d}"><a class="tr-d-date" href="/calendario/?dia=${x.d}">${esc(fmtDate(x.d))}</a>${crewHtml(x.crew, x.others)}${x.albums.length
+const descentHtml = (x) => `<li data-d="${x.d}"><a class="tr-d-date" href="/calendario/?dia=${x.d}">${esc(fmtDate(x.d))}</a>${(x.info || []).map(descentInfoHtml).join('')}${crewHtml(x.crew, x.others)}${x.albums.length
   ? `<p class="tr-albums">${x.albums.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum de fotos${x.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}</p>` : ''}</li>`;
 /** Compañeros del tramo que no están en ningún descenso con fecha. */
 function restCrew(s, rows, all) {
@@ -874,14 +875,15 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const descentsOf = (x) => {
     const byDay = new Map();
     for (const e of new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])) {
-      const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set() };
+      const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set(), info: [] };
       for (const id of e.p || []) o.ids.add(id);
       for (const u of e.f || []) o.albums.add(u);
       o.others = Math.max(o.others, e.po || 0);
+      if (e.x) o.info.push(e.x); // lo propio de ese descenso (123)
       byDay.set(e.d, o);
     }
     const rows = [...byDay.values()].sort((a, b) => b.d.localeCompare(a.d))
-      .map((o) => ({ d: o.d, crew: [...o.ids].map((id) => people.get(id)).filter(Boolean), others: o.others, albums: [...o.albums] }));
+      .map((o) => ({ d: o.d, crew: [...o.ids].map((id) => people.get(id)).filter(Boolean), others: o.others, albums: [...o.albums], info: o.info }));
     // Sin nada en el calendario, la fecha de la propia ficha.
     if (!rows.length && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) rows.push({ d: x.date, crew: (x.companions || []).map((id) => people.get(id)).filter(Boolean), others: 0, albums: [] });
     // Con un solo descenso, los álbumes y los compañeros sin nombre de la ficha son los de ese día.
