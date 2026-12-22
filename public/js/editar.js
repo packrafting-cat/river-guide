@@ -1,6 +1,7 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
 import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=7';
+import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -8,7 +9,6 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const root = $('#editar');
 const MINE = 'rg-propuestas';
 const remember = (p) => { try { const l = JSON.parse(localStorage.getItem(MINE)) || []; localStorage.setItem(MINE, JSON.stringify([p, ...l.filter((x) => x.id !== p.id)].slice(0, 50))); } catch { /* nada */ } };
-const settingsAlias = () => { try { return JSON.parse(localStorage.getItem('rg-settings'))?.alias || ''; } catch { return ''; } };
 
 let sec = null, orig = {}, ficha = null, gpxText = null, stats = null;
 const q = new URLSearchParams(location.search);
@@ -37,10 +37,7 @@ async function start() {
     </section>
     <section class="pp-step">
       <h2>Tus datos</h2>
-      <div class="pp-form">
-        <label>Tu nombre o alias<input id="cname" maxlength="80" autocomplete="name" value="${esc(settingsAlias())}"></label>
-        <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email"></label>
-      </div>
+      ${contactHtml('Tu nombre o alias')}
       <label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise mis cambios y los use en The River Guide. Mi email no se publica.</span></label>
     </section>
     <div class="pp-bar"><span class="grow" id="meter">Sin cambios todavía.</span><button type="button" class="pp-btn" id="send">Enviar la mejora</button></div>`;
@@ -54,6 +51,7 @@ async function start() {
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) loadGpx(e.dataTransfer.files[0]); });
   input.addEventListener('change', () => input.files[0] && loadGpx(input.files[0]));
+  mountContact(root);
   $('#send').addEventListener('click', send);
 }
 
@@ -75,11 +73,16 @@ async function loadGpx(file) {
   } catch (e) { $('#gpxinfo').textContent = e.message || 'No se ha podido leer el GPX.'; }
 }
 
+const errors = formErrors(() => contactErrors(root));
+root.addEventListener('change', () => errors.update());
+root.addEventListener('input', () => errors.update());
+
 async function send() {
   const f = ficha.get();
   const c = changes();
   if (!Object.keys(c).length && !gpxText) { say('No has cambiado nada todavía: pulsa sobre un apartado para editarlo.', true); return; }
-  if (!$('#consent').checked) { say('Marca la casilla de aceptación para poder enviarla.', true); return; }
+  say('');
+  if (!errors.run()) return;
   for (const k of Object.keys(c)) if (!c[k]) c[k] = '(vacío)'; // borrado a propósito
   if (f.story) c.story = f.story;
   const before = Object.fromEntries(Object.keys(c).filter((k) => k !== 'story').map((k) => [k, orig[k] ?? '']));
@@ -89,6 +92,7 @@ async function send() {
       body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
+    rememberContact({ name: $('#cname').value.trim(), email: $('#cmail').value.trim() }, $('#cremember').checked);
     remember({ id: d.id, key: d.key, name: `Mejora: ${sec.river} · ${sec.section}`, date: new Date().toISOString(), kind: 'edit', sid });
     root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido tu mejora de <b>${esc(sec.river)} · ${esc(sec.section)}</b> (${Object.keys(c).filter((k) => k !== 'story').length + (gpxText ? 1 : 0)} cambios). La revisaremos y, si todo cuadra, la verás en la ficha.</p>
       <p><a class="pp-btn" href="${esc(sec.page || `/?t=${sid}`)}">Volver a la ficha</a> <a class="pp-btn alt" href="/mi/">Ver mis aportaciones</a></p></section>`;

@@ -5,6 +5,7 @@ import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from
 import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=7';
 import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=4';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
+import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
@@ -36,7 +37,6 @@ function saveDraft(fields, now = false) {
 }
 /** Cuenta de uso por opción, sin cookies ni identificador, para saber si las opciones funcionan. */
 const track = (e) => { try { navigator.sendBeacon?.('/api/propuestas/uso', JSON.stringify({ e })); } catch { /* nada */ } };
-const settingsAlias = () => { try { return JSON.parse(localStorage.getItem('rg-settings'))?.alias || ''; } catch { return ''; } };
 
 const STATUS = { pending: 'Pendiente de revisión', approved: 'Validada', rejected: 'Descartada', imported: 'Incorporada a la hoja' };
 const badge = status => `<span class="pp-status pp-${STATUS[status] ? status : 'unknown'}">${STATUS[status] || 'Consultando estado…'}</span>`;
@@ -239,10 +239,7 @@ function editor(fields) {
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
       <h2>Tus datos</h2>
-      <div class="pp-form">
-        <label>Tu nombre o alias (saldrá como autor de la ruta)<input id="cname" maxlength="80" autocomplete="name" value="${esc(state.contact.name ?? settingsAlias())}"></label>
-        <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email" value="${esc(state.contact.email || '')}"></label>
-      </div>
+      ${contactHtml('Tu nombre o alias (saldrá como autor de la ruta)', state.contact, editing)}
       ${editing ? '' : `<label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise, edite y publique esta ruta en The River Guide. Mi email no se publica.</span></label>`}
     </section>
     <div id="aicheck"></div>
@@ -259,6 +256,7 @@ function editor(fields) {
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
   $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
   for (const [k, sel] of [['name', '#cname'], ['email', '#cmail']]) $(sel).addEventListener('input', (e) => { state.contact[k] = e.target.value; saveDraft(state.ficha.get()); });
+  mountContact(root);
   if (editing) mountProposal($('#pp-existing .pp-proposal'), { id: state.id, key: state.key });
   $('#ai').addEventListener('click', ai);
   $('#send').addEventListener('click', send);
@@ -267,7 +265,7 @@ function editor(fields) {
 let pointsKey = '', dupTimer = 0;
 function changed(f) {
   if (!state.ficha) return; // la ficha aún se está montando
-  meter(); aiCheck(); saveDraft(f);
+  meter(); aiCheck(); saveDraft(f); errors.update();
   clearTimeout(dupTimer); dupTimer = setTimeout(() => { lockCountry(); duplicates(); sources(); lookAtRiver(); }, 600);
   if (picked && f.startLat && f.endLat) keepSource(f, picked);
   const p = JSON.stringify(pointsOf(f));
@@ -380,16 +378,26 @@ async function ai() {
   b.disabled = false; b.textContent = '✨ Ayúdame con la IA';
 }
 
+/** Todo lo que impide enviar, con el campo donde se arregla. */
+const errors = formErrors(() => {
+  const f = state.ficha.get(), out = [], at = (k) => $(`#ficha [data-f="${k}"]`);
+  if (!f.river) out.push({ id: 'river', el: at('river'), box: at('river').closest('h2'), text: 'Falta el nombre del río.' });
+  if (f.date && f.date > today()) out.push({ id: 'date', el: at('date'), box: at('date').closest('label'), text: 'La fecha no puede ser futura.' });
+  const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
+  if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) out.push({ id: 'points', el: $('#pf-pick button, #pf-pick input') || $('#pf-pick'), box: $('#pf-pick'), text: 'Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.' });
+  if (flowError(f)) out.push({ id: 'flow', el: at('flowMin'), box: at('flowMin').closest('.pf-grid') || at('flowMin').closest('label'), text: flowError(f) });
+  out.push(...contactErrors(root));
+  if ($('#aiok') && !$('#aiok').checked) out.push({ id: 'aiok', el: $('#aiok'), box: $('#aiok').closest('label'), text: 'Comprueba los datos señalados y marca la casilla.' });
+  return out;
+});
+root.addEventListener('change', () => errors.update());
+root.addEventListener('input', () => errors.update());
+
 async function send() {
   const f = state.ficha.get();
   const contact = { name: $('#cname').value.trim(), email: $('#cmail').value.trim() };
-  if (!state.id && !$('#consent').checked) { say('Marca la casilla de aceptación para poder enviarla.', true); $('#consent').focus(); return; }
-  if (!f.river) { say('Falta el nombre del río.', true); $('#ficha [data-f="river"]').focus(); return; }
-  const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
-  if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) { say('Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.', true); return; }
-  if (flowError(f)) { say(flowError(f), true); return; }
-  if (f.date && f.date > today()) { say('La fecha no puede ser futura.', true); return; }
-  if ($('#aiok') && !$('#aiok').checked) { say('Comprueba los datos señalados y marca la casilla.', true); $('#aiok').focus(); return; }
+  say('');
+  if (!errors.run()) return;
   const b = $('#send'); b.disabled = true;
   try {
     let r;
@@ -397,6 +405,7 @@ async function send() {
     else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, stats: state.stats || undefined, contact, ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
+    rememberContact(contact, $('#cremember').checked);
     if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; return; }
     dropDraft();
     const name = [f.river, f.section].filter(Boolean).join(' · ');
