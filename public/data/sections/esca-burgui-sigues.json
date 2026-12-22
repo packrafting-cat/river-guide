@@ -3,7 +3,7 @@
   "river": "Esca",
   "section": "Burgui - Sigues",
   "country": "España",
-  "region": "Huesca",
+  "region": "Navarra",
   "area": "Pirineo",
   "basin": "Ebro",
   "basinChain": null,
@@ -83,7 +83,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esca"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 12.66,
+    "matched": true
+  },
   "page": "/rios/esca/burgui-sigues/",
   "engagement": null,
   "split": null,

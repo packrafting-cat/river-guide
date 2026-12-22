@@ -1,6 +1,6 @@
 {
- "pages": 1616,
- "missing": 659,
+ "pages": 1620,
+ "missing": 660,
  "list": [
   {
    "t": "Lat / Lon",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 397,
+   "pages": 396,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 396,
+   "pages": 395,
    "langs": [
     "en",
     "ca",
@@ -267,6 +267,17 @@
    "example": "/companeros/ivan-casanovas/"
   },
   {
+   "t": "Borja Ramos",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/borja-ramos/"
+  },
+  {
    "t": "Carlos Izquierdo",
    "pages": 33,
    "langs": [
@@ -276,17 +287,6 @@
     "it"
    ],
    "example": "/companeros/carlos-izquierdo/"
-  },
-  {
-   "t": "Borja Ramos",
-   "pages": 32,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/borja-ramos/"
   },
   {
    "t": "Laia Vidal",
@@ -1521,17 +1521,6 @@
    "example": "/borradores/"
   },
   {
-   "t": "Pará, Brasil · 6,4 km",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/borradores/"
-  },
-  {
    "t": "Renzo",
    "pages": 5,
    "langs": [
@@ -1882,6 +1871,17 @@
     "it"
    ],
    "example": "/rios/ubaye/"
+  },
+  {
+   "t": "Pará, Brasil · 6,4 km",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/borradores/"
   },
   {
    "t": "Daniel Morales",

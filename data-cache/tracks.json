@@ -1243,6 +1243,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:24.687Z"
  },
+ "esca-burgui-sigues": {
+  "key": "52662de326d9",
+  "status": "ok",
+  "km": 12.66,
+  "matched": true,
+  "at": "2026-12-22T21:38:38.643Z"
+ },
  "esera-campo-base-rafting-esera": {
   "key": "26aa915c0e77",
   "status": "ok",
@@ -2621,13 +2628,6 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:04.000Z"
  },
- "noguera-pallaresa-sort-gerri-de-la-sal": {
-  "key": "1f8cf3ec0811",
-  "status": "ok",
-  "km": 28.23,
-  "matched": true,
-  "at": "2026-12-22T21:33:06.074Z"
- },
  "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco": {
   "key": "b317697454eb",
   "status": "ok",
@@ -3248,13 +3248,6 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:45.085Z"
- },
- "sor-t0-rego-de-santar": {
-  "key": "0c9ea7a2136e",
-  "status": "ok",
-  "km": 8.83,
-  "matched": false,
-  "at": "2026-12-22T21:32:59.119Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",

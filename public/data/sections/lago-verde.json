@@ -22,9 +22,9 @@
   "transport": null,
   "extra": null,
   "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+    "name": "Borja Ramos",
+    "id": "borja-ramos",
+    "avatar": null
   },
   "grade": "AT",
   "gmin": 1,
@@ -37,14 +37,14 @@
   "ratingScenery": 0,
   "highlights": null,
   "description": null,
-  "year": null,
-  "date": null,
+  "year": 2024,
+  "date": "2024-08-15",
   "wikilocId": null,
   "gpxId": null,
   "storeGpx": "p1",
   "flatwater": true,
   "verified": true,
-  "done": false,
+  "done": true,
   "blogState": null,
   "source": {
     "sheet": "Rutas",
@@ -60,9 +60,13 @@
   "imageAlt": null,
   "videos": null,
   "links": {
+    "myMaps": "https://loc.wiki/t/181173494?wa=sc",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.kml"
   },
+  "companions": [
+    "borja-ramos"
+  ],
   "countries": null,
   "track": {
     "km": 6.42,

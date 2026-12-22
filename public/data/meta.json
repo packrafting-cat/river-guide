@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22T21:33:12.670Z",
-  "sourceModified": "2026-12-22T21:26:30.338Z",
+  "generatedAt": "2026-12-22T21:38:45.841Z",
+  "sourceModified": "2026-12-22T21:37:42.836Z",
   "picksHash": "3f43726bdf89",
-  "version": "0c68fdfbba0c0908",
+  "version": "9ad6b762057cb624",
   "counts": {
     "sections": 555,
     "rivers": 214,
@@ -35,7 +35,7 @@
     "senia-tramo-final-puente-nacional-a-sol-de-riu": "97f3d5826d82244c",
     "mar-la-rapita-far-de-la-banya": "7303887c04d7a65a",
     "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild": "eb41ab9f462f6f62",
-    "ter-parc-aigues-braves-la-pilastra-slalom-saltter": "b463d00f7d031eb7",
+    "ter-parc-aigues-braves-la-pilastra-slalom-saltter": "336b928da35fab08",
     "segre-slalom-ponts": "51d611dea3110a0f",
     "segre-congostmu-rapids-fins-panta-camarassa": "05f3ffa906878418",
     "gallego-murillo-puente-santa-eulalia-gallego": "f4938d7e2ebd18e0",
@@ -74,10 +74,10 @@
     "mijares-invernalia": "26186c66b3d1d632",
     "ebro-tortosa-illa-dels-bous-campredo": "1b6db085140827fb",
     "noguera-ribagorzana-congost-montrebei": "d9f209d7a88a0de8",
-    "noguera-pallaresa-clasico-de-llavorsi-a-sort": "1496b5165d4f7090",
-    "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": "6986e1d939473226",
+    "noguera-pallaresa-clasico-de-llavorsi-a-sort": "55dc6f8db54a172b",
+    "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": "e165cca50291d0c5",
     "segre-aiguabarreig-cinca-segre-a-mequinensa": "c78a87e254ae6e4d",
-    "cinca-fraga-aiguabarreig": "561f62597758a4f3",
+    "cinca-fraga-aiguabarreig": "41e031a04d2adbdb",
     "mar-bahia-fangar": "72ae6c5bd18dfd9e",
     "pantano-santa-ana": "ead4e89bc3e66c0e",
     "segre-cua-panta-camarassa": "083cb44101f3858f",
@@ -286,9 +286,9 @@
     "piscina-practicas-de-seguridad-en-la-piscina-de-onda": "11a2f92dd0d6b976",
     "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera": "048d87a31d2cbc7c",
     "ter-packraft-al-riu-ter-del-pasteral-a-bonmati": "8f836f1676974381",
-    "esca-burgui-sigues": "ed115f5a63e3ca04",
+    "esca-burgui-sigues": "d5fc239bff294583",
     "gallego-campo-eslalom-murillo": "7f6f11b8a9374b4b",
-    "salazar-foz-de-arbayun": "d57cf14f38b521b0",
+    "salazar-foz-de-arbayun": "dc3ff3e825b38dc6",
     "cinca-congosto-de-las-devotas": "27dc0a6c019b9a98",
     "cinqueta-t1-gargantas-de-chisten-las-3-gorgas-rojas": "9c9279554141ed2e",
     "cinqueta-t2-el-clasico": "6ece3cb05e8b63e5",
@@ -351,7 +351,7 @@
     "cares-t1-alto-cares": "ec74102e60c72e7d",
     "cares-t2-bajo-cares": "0c43979a9673ee9d",
     "cares-t3-cares-hasta-el-mar": "48a7ebdc8a963be1",
-    "sor-t0-rego-de-santar": "b50e9df120c9cdc5",
+    "sor-t0-rego-de-santar": "bcd0ccb23640efd3",
     "sor-t1-ambosores": "38d0b611751e2f1c",
     "sor-t2-clasic": "c4fc424357b2232d",
     "sor-t3-clasic-lower": "655038d437dcc33d",
@@ -564,6 +564,6 @@
     "drina-divlja-rijeka-aguas-abajo-foca": "48115f4f8f194512",
     "cehotina-vikoc-foca": "8d13ad138abb32ec",
     "sanica-sanica-donja-salesevici": "2c2f9ab480bc5e62",
-    "lago-verde": "5683785cb92fb593"
+    "lago-verde": "f67c2c6f8614db68"
   }
 }
