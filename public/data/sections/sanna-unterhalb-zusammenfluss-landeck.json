@@ -10,8 +10,8 @@
   "putIn": "Embarque",
   "takeOut": "Confluéncia con el río Inn",
   "start": [
-    47.122939,
-    10.496164
+    47.12022,
+    10.49519
   ],
   "end": [
     47.143788,
@@ -160,7 +160,20 @@
     "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/4f03ed9e-86ef-11ea-bd2f-9f8f44b77c0c"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 47.12294,
+      "lon": 10.49616,
+      "pk": 0.33,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "bridge",
       "name": "Puente",

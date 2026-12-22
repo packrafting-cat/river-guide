@@ -14,8 +14,8 @@
     13.645188
   ],
   "end": [
-    46.333117,
-    13.592458
+    46.33258,
+    13.57295
   ],
   "km": 14,
   "duration": null,
@@ -210,6 +210,9 @@
   ],
   "companionsOthers": 1,
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -272,24 +275,14 @@
       "src": "gpx"
     },
     {
-      "type": "portage",
-      "name": "Entrada tunel permite portear Gorga Upper Soca",
+      "type": "takeout",
+      "name": null,
       "grade": null,
-      "lat": 46.33335,
-      "lon": 13.59331,
-      "pk": 5.67,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente scouting Gorga",
-      "grade": null,
-      "lat": 46.33309,
-      "lon": 13.59242,
+      "lat": 46.33312,
+      "lon": 13.59246,
       "pk": 5.74,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

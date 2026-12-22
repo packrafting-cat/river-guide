@@ -14,8 +14,8 @@
     19.308827
   ],
   "end": [
-    42.759609,
-    19.390195
+    42.77557,
+    19.39527
   ],
   "km": 15.4,
   "duration": null,
@@ -131,6 +131,9 @@
     "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77f1",
     "gpx": "https://drive.google.com/uc?export=download&id=1QrD4HPUA_IvKxMKhVEQs5jioA8eXRWAJ",
     "kml": "https://drive.google.com/uc?export=download&id=12rABZAIhbKIbodSEy-fkT7icLeIAVHKw"
+  },
+  "auto": {
+    "end": "gpx"
   },
   "points": [
     {

@@ -14,8 +14,8 @@
     -0.73436
   ],
   "end": [
-    42.558684,
-    -0.78716
+    42.5552,
+    -0.78512
   ],
   "km": 34,
   "duration": null,
@@ -177,6 +177,9 @@
     "miguel-angel-hernandez",
     "angel-benedito"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

@@ -14,8 +14,8 @@
     13.813882
   ],
   "end": [
-    46.487131,
-    13.822315
+    46.44284,
+    14.03572
   ],
   "km": 22,
   "duration": null,
@@ -115,6 +115,9 @@
     "curro",
     "miguel-angel-hernandez"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",

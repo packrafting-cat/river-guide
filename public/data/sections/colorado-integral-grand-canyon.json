@@ -13,7 +13,10 @@
     36.865845,
     -111.586794
   ],
-  "end": null,
+  "end": [
+    35.7659,
+    -113.37327
+  ],
   "km": 370.44,
   "duration": null,
   "transport": "Packraft MultiDay",
@@ -126,6 +129,9 @@
     "sergi-tur"
   ],
   "companionsOthers": 7,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

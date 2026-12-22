@@ -7,11 +7,11 @@
   "area": "Rapidos Ahansal",
   "basin": "Oum Er-Rbia",
   "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
-  "putIn": "Puente de Tilouguite",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Puente Bereber acceso pista salida",
   "start": [
-    32.026212,
-    -6.205018
+    31.9965,
+    -6.14908
   ],
   "end": [
     31.997929,
@@ -136,6 +136,9 @@
     "jules-galende",
     "miquel"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "camp",
@@ -228,24 +231,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente",
+      "type": "putin",
+      "name": "Puente de Tilouguite",
       "grade": null,
-      "lat": 32.0262,
-      "lon": -6.20499,
-      "pk": 9.67,
+      "lat": 32.02621,
+      "lon": -6.20502,
+      "pk": 9.68,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Parking",
-      "grade": null,
-      "lat": 32.02587,
-      "lon": -6.20535,
-      "pk": 9.71,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "rapid",

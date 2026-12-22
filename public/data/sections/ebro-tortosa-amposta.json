@@ -10,10 +10,13 @@
   "putIn": "Moixonet Feixista",
   "takeOut": "Embarcadero d'Amposta",
   "start": [
-    40.813965,
-    0.520352
+    40.80803,
+    0.51737
   ],
-  "end": null,
+  "end": [
+    40.71245,
+    0.58465
+  ],
   "km": 15,
   "duration": null,
   "transport": "BusRafting",
@@ -81,6 +84,10 @@
   },
   "companions": [],
   "repeats": 3,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "countries": [
     "España",
     "Catalunya"

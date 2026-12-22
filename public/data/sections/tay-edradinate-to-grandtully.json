@@ -1,0 +1,142 @@
+{
+  "id": "tay-edradinate-to-grandtully",
+  "river": "Tay",
+  "section": "Edradinate to Grandtully",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Grandtully",
+  "basin": "Tay",
+  "basinChain": null,
+  "putIn": "Scottish Canoe Association River Tay get-on",
+  "takeOut": "Desembarque",
+  "start": [
+    56.64461,
+    -3.814262
+  ],
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "books": [
+    {
+      "id": "scottish-white-water",
+      "title": "Scottish White Water: The SCA Guidebook",
+      "river": true,
+      "note": "trata este río",
+      "author": "Scottish Canoe Association",
+      "publisher": "Pesda Press",
+      "year": "2001",
+      "lang": "Inglés",
+      "isbn": "9780953195640",
+      "cover": "/img/libros/scottish-white-water.jpg",
+      "url": "https://www.amazon.es/dp/0953195643"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": "II (III)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 675
+  },
+  "flow": {
+    "gauge": "Tay at Pitnacree",
+    "gaugeUrl": "https://waterlevels.sepa.org.uk/Station/14935",
+    "min": "?",
+    "good": "0-150",
+    "max": "200",
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": null,
+        "gmin": 0,
+        "gmax": 150,
+        "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0,
+        "max": 1.5,
+        "gmin": 0.5,
+        "gmax": 1.25
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.05,
+        "max": 1.5,
+        "gmin": 0.525,
+        "gmax": 1.25
+      }
+    ],
+    "station": {
+      "src": "sepa",
+      "id": "14935",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "sepa",
+        "id": "14935",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14935",
+        "label": "Tay at Pitnacree"
+      }
+    ]
+  },
+  "profileRef": {
+    "drop": 11.5,
+    "grad": 4,
+    "top": 5,
+    "src": "RiverApp"
+  },
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/river-tay-scotland",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1x9hde-Fn1T1B9A7PHZq7ZRzOHE5CsBc",
+    "rivermap": "https://rivermap.org/map/?inf=4870#sKA---9BMdgUWhHkwDmlH-tZhIQ_W"
+  },
+  "companions": [],
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "track": null,
+  "page": "/rios/tay/edradinate-to-grandtully/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

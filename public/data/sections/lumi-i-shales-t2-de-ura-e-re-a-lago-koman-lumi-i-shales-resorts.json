@@ -7,15 +7,15 @@
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
-  "putIn": "Ura e Re",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Lumi i Shales",
   "start": [
-    42.288453,
-    19.796827
+    42.355,
+    19.77707
   ],
   "end": [
-    42.27784,
-    19.794886
+    42.2418,
+    19.80798
   ],
   "km": 15.97,
   "duration": null,
@@ -167,6 +167,22 @@
   },
   "companions": [
     "borja-ramos"
+  ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Ura e Re",
+      "grade": null,
+      "lat": 42.28842,
+      "lon": 19.79675,
+      "pk": 9.43,
+      "desc": null,
+      "src": "auto"
+    }
   ],
   "countries": null,
   "track": {

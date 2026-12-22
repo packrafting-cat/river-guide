@@ -7,13 +7,16 @@
   "area": "Terres de l'Ebre",
   "basin": "Ebro",
   "basinChain": "Ebro",
-  "putIn": "Embarcador Tortosa",
-  "takeOut": "Club de Rem Tortosa",
+  "putIn": "Inicio del track GPS",
+  "takeOut": "Final del track GPS",
   "start": [
-    40.808087,
-    0.517429
+    40.81889,
+    0.5192
   ],
-  "end": null,
+  "end": [
+    40.75509,
+    0.5528
+  ],
   "km": 15,
   "duration": null,
   "transport": "Dos coches",
@@ -79,6 +82,32 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.kml"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Embarcador Tortosa",
+      "grade": null,
+      "lat": 40.80809,
+      "lon": 0.51743,
+      "pk": 1.26,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "Club de Rem Tortosa",
+      "grade": null,
+      "lat": 40.77481,
+      "lon": 0.53412,
+      "pk": 7.12,
+      "desc": null,
+      "src": "auto"
+    }
+  ],
   "countries": [
     "España",
     "Catalunya"

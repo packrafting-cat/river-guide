@@ -14,8 +14,8 @@
     8.065169
   ],
   "end": [
-    45.888274,
-    8.067159
+    45.88003,
+    8.06672
   ],
   "km": 1.5,
   "duration": null,
@@ -202,6 +202,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

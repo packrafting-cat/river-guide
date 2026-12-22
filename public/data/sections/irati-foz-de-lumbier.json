@@ -10,12 +10,12 @@
   "putIn": "Area de descanso Puente Lumbier",
   "takeOut": "Liedena",
   "start": [
-    42.655592,
-    -1.304153
+    42.65004,
+    -1.31446
   ],
   "end": [
-    42.655592,
-    -1.307648
+    42.61394,
+    -1.27476
   ],
   "km": 7,
   "duration": null,
@@ -146,6 +146,10 @@
     "lluis-carbo"
   ],
   "repeats": 2,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",

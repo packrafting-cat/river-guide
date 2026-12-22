@@ -10,8 +10,8 @@
   "putIn": "Elvedelta",
   "takeOut": "Auto kamp Titograd",
   "start": [
-    42.601227,
-    19.379574
+    42.56077,
+    19.34263
   ],
   "end": [
     42.488691,
@@ -143,6 +143,9 @@
     "luis-mora",
     "dirk-howing"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "info",

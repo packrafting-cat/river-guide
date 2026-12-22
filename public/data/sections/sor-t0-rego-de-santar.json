@@ -13,7 +13,10 @@
     43.53,
     -7.702
   ],
-  "end": null,
+  "end": [
+    43.556199,
+    -7.748176
+  ],
   "km": 0,
   "duration": null,
   "transport": "Dos coches",
@@ -86,6 +89,9 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-sor",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY",
     "riverApp": "https://www.riverapp.net/en/river/6b23b327f98f1e0191b9b82d"
+  },
+  "auto": {
+    "end": "sitio"
   },
   "countries": null,
   "track": null,

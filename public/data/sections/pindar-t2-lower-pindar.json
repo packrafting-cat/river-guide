@@ -14,7 +14,7 @@
     79.382437
   ],
   "end": [
-    30,
+    30.2643,
     79.21462
   ],
   "km": 28,
@@ -112,6 +112,9 @@
     "trailCode": "https://thetrailcode.com/rios/pindar/raghav-a-karnaprayag"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",

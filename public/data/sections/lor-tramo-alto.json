@@ -14,8 +14,8 @@
     -7.171584
   ],
   "end": [
-    42.555712,
-    -7.232034
+    42.54326,
+    -7.25448
   ],
   "km": 15.6,
   "duration": null,
@@ -179,6 +179,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -319,6 +322,16 @@
       "pk": 8.45,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.55571,
+      "lon": -7.23203,
+      "pk": 12.08,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "info",

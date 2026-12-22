@@ -8,14 +8,14 @@
   "basin": "Galicia-Costa",
   "basinChain": "Ulla › Arnego",
   "putIn": "Area Recreativa do río Arnego",
-  "takeOut": "Area Recreativa do río Arnego",
+  "takeOut": "Final del track GPS",
   "start": [
     42.772148,
     -8.103845
   ],
   "end": [
-    42.784587,
-    -8.095643
+    42.8009,
+    -8.1078
   ],
   "km": 6.1,
   "duration": null,
@@ -208,6 +208,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -240,24 +243,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente EP-6306",
+      "type": "takeout",
+      "name": "Area Recreativa do río Arnego",
       "grade": null,
-      "lat": 42.79039,
-      "lon": -8.11445,
-      "pk": 3.9,
+      "lat": 42.79053,
+      "lon": -8.11432,
+      "pk": 3.92,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rápido clase IV",
-      "grade": "IV",
-      "lat": 42.79073,
-      "lon": -8.11402,
-      "pk": 3.95,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

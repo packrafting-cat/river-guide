@@ -14,8 +14,8 @@
     1.041272
   ],
   "end": [
-    41.900245,
-    0.885814
+    41.89246,
+    0.88171
   ],
   "km": 18.7,
   "duration": null,
@@ -145,6 +145,9 @@
     "laia-vidal",
     "vanessa-boldu"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -375,6 +378,16 @@
       "pk": 17.41,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 41.90024,
+      "lon": 0.88581,
+      "pk": 17.48,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "rapid",

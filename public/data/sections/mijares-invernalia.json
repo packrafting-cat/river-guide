@@ -10,8 +10,8 @@
   "putIn": "Central Hidroelectrica Albentosa",
   "takeOut": "Puente y parking de salida",
   "start": [
-    40.128623,
-    -0.683283
+    40.12803,
+    -0.67537
   ],
   "end": [
     40.126633,
@@ -110,6 +110,9 @@
   ],
   "companionsOthers": 1,
   "repeats": 2,
+  "auto": {
+    "start": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 0.97,

@@ -14,8 +14,8 @@
     29.562426
   ],
   "end": [
-    66.223638,
-    29.68678
+    66.24621,
+    29.70787
   ],
   "km": 16,
   "duration": null,
@@ -80,6 +80,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.kml"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "putin",

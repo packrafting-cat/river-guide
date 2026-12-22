@@ -112,6 +112,20 @@
         "note": null
       },
       {
+        "id": "aude-t1-escouloubre-usson",
+        "r": "Aude",
+        "s": "T1 Escouloubre-Usson",
+        "page": "/rios/aude/t1-escouloubre-usson/",
+        "note": null
+      },
+      {
+        "id": "aude-t2-pont-d-escouloubre-gesse",
+        "r": "Aude",
+        "s": "T2 Pont d'Escouloubre - Gesse",
+        "page": "/rios/aude/t2-pont-d-escouloubre-gesse/",
+        "note": null
+      },
+      {
         "id": "aude-t4-gorges-de-saint-georges",
         "r": "Aude",
         "s": "T4 Gorges de Saint Georges",
@@ -130,6 +144,13 @@
         "r": "Aude",
         "s": "T6 Défile de Pierre Lys",
         "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null
+      },
+      {
+        "id": "aude-tramos-t4-t5-y-t6",
+        "r": "Aude",
+        "s": "Tramos T4, T5 y T6",
+        "page": "/rios/aude/tramos-t4-t5-y-t6/",
         "note": null
       },
       {
@@ -490,6 +511,13 @@
         "note": null
       },
       {
+        "id": "orb-roquebrun-reals-campo-de-eslalom-incluido",
+        "r": "Orb",
+        "s": "Roquebrun – Réals (campo de eslalom incluido)",
+        "page": "/rios/orb/roquebrun-reals-campo-de-eslalom-incluido/",
+        "note": null
+      },
+      {
         "id": "orb-t1-colombieres-tarassac",
         "r": "Orb",
         "s": "T1 - Colombières-Tarassac",
@@ -616,6 +644,13 @@
         "note": null
       },
       {
+        "id": "verdon-grand-canyon-del-verdon",
+        "r": "Verdon",
+        "s": "Grand Canyon del Verdon",
+        "page": "/rios/verdon/grand-canyon-del-verdon/",
+        "note": null
+      },
+      {
         "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
         "r": "Verdon",
         "s": "Precañón + Cañón del Verdón hasta Estelliere",
@@ -707,6 +742,13 @@
         "s": "Tramo dos aguas 8km",
         "page": "/rios/jucar/tramo-dos-aguas-8km/",
         "note": "recorrido 238, p. 368"
+      },
+      {
+        "id": "najerilla-salto-de-la-manta-central-electrica-de-anguiano",
+        "r": "Najerilla",
+        "s": "Salto de la manta - Central electrica de Anguiano",
+        "page": "/rios/najerilla/salto-de-la-manta-central-electrica-de-anguiano/",
+        "note": "recorrido 94, p. 203"
       },
       {
         "id": "saja-t1-de-pozo-del-amo-a-saja",
@@ -1030,6 +1072,14 @@
         "r": "Tay",
         "s": "Campo Slalom Grandtully",
         "page": "/rios/tay/campo-slalom-grandtully/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tay-edradinate-to-grandtully",
+        "r": "Tay",
+        "s": "Edradinate to Grandtully",
+        "page": "/rios/tay/edradinate-to-grandtully/",
         "note": null,
         "byRiver": true
       },
@@ -2325,6 +2375,14 @@
         "byRiver": true
       },
       {
+        "id": "verdon-grand-canyon-del-verdon",
+        "r": "Verdon",
+        "s": "Grand Canyon del Verdon",
+        "page": "/rios/verdon/grand-canyon-del-verdon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
         "r": "Verdon",
         "s": "Precañón + Cañón del Verdón hasta Estelliere",
@@ -2532,6 +2590,22 @@
         "byRiver": true
       },
       {
+        "id": "aude-t1-escouloubre-usson",
+        "r": "Aude",
+        "s": "T1 Escouloubre-Usson",
+        "page": "/rios/aude/t1-escouloubre-usson/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t2-pont-d-escouloubre-gesse",
+        "r": "Aude",
+        "s": "T2 Pont d'Escouloubre - Gesse",
+        "page": "/rios/aude/t2-pont-d-escouloubre-gesse/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "aude-t4-gorges-de-saint-georges",
         "r": "Aude",
         "s": "T4 Gorges de Saint Georges",
@@ -2552,6 +2626,14 @@
         "r": "Aude",
         "s": "T6 Défile de Pierre Lys",
         "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-tramos-t4-t5-y-t6",
+        "r": "Aude",
+        "s": "Tramos T4, T5 y T6",
+        "page": "/rios/aude/tramos-t4-t5-y-t6/",
         "note": null,
         "byRiver": true
       },
@@ -2692,6 +2774,30 @@
         "byRiver": true
       },
       {
+        "id": "esera-congosto-de-seira",
+        "r": "Ésera",
+        "s": "Congosto de Seira",
+        "page": "/rios/esera/congosto-de-seira/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-congosto-de-ventamillo",
+        "r": "Ésera",
+        "s": "Congosto de ventamillo",
+        "page": "/rios/esera/congosto-de-ventamillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-despues-de-piramides-a-besians",
+        "r": "Ésera",
+        "s": "Despues de Piramides a Besians",
+        "page": "/rios/esera/despues-de-piramides-a-besians/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "esera-despues-piramides-perrarua",
         "r": "Ésera",
         "s": "Despues Piramides - Perrarua",
@@ -2700,10 +2806,26 @@
         "byRiver": true
       },
       {
+        "id": "esera-eriste-villanueva-castejon-de-sos",
+        "r": "Ésera",
+        "s": "Eriste - Villanueva/Castejon de Sos",
+        "page": "/rios/esera/eriste-villanueva-castejon-de-sos/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "esera-integral-campo-a-perrarua",
         "r": "Ésera",
         "s": "Integral- Campo a Perrarua",
         "page": "/rios/esera/integral-campo-a-perrarua/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "esera-tramo-campo-a-final-piramides",
+        "r": "Ésera",
+        "s": "Tramo Campo a Final Piramides",
+        "page": "/rios/esera/tramo-campo-a-final-piramides/",
         "note": null,
         "byRiver": true
       },
@@ -2872,6 +2994,14 @@
         "r": "Noguera Pallaresa",
         "s": "Clasico de Llavorsí a Sort",
         "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-de-llavorsi-a-montardit",
+        "r": "Noguera Pallaresa",
+        "s": "De llavorsí a Montardit",
+        "page": "/rios/noguera-pallaresa/de-llavorsi-a-montardit/",
         "note": null,
         "byRiver": true
       },

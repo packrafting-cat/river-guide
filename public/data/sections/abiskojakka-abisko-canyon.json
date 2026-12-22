@@ -7,15 +7,15 @@
   "area": "Abisko Canyon",
   "basin": "Torne",
   "basinChain": "Torne › Torneträsk › Abiskojåkka",
-  "putIn": "Cañon de Abisko",
-  "takeOut": "Cañon de Abisko",
+  "putIn": "Inicio del track GPS",
+  "takeOut": "Final del track GPS",
   "start": [
-    68.349541,
-    18.831241
+    68.33629,
+    18.75744
   ],
   "end": [
-    68.358155,
-    18.772702
+    68.36817,
+    18.79339
   ],
   "km": 5,
   "duration": null,
@@ -95,7 +95,31 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": "Cañon de Abisko",
+      "grade": null,
+      "lat": 68.3574,
+      "lon": 18.7727,
+      "pk": 2.75,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "Cañon de Abisko",
+      "grade": null,
+      "lat": 68.35815,
+      "lon": 18.7727,
+      "pk": 2.82,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "info",
       "name": "Tunel xungo de cojones",

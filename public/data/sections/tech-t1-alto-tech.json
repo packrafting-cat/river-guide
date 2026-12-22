@@ -8,7 +8,7 @@
   "basin": "Tech",
   "basinChain": null,
   "putIn": "Pont de la Vierge",
-  "takeOut": "Pont del Pas del Llop",
+  "takeOut": "Final del track GPS",
   "start": [
     42.412696,
     2.557533
@@ -192,6 +192,7 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a6ff4dda-27e2-11e9-90ed-e303cea1a820",
     "trailCode": "https://thetrailcode.com/rios/tech/le-tech-al-puente-de-la-d3-hacia-saint-laurent-de-cerdans"
   },
+  "auto": {},
   "points": [
     {
       "type": "bridge",
@@ -204,14 +205,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Pont du Loup",
+      "type": "takeout",
+      "name": "Pont del Pas del Llop",
       "grade": null,
-      "lat": 42.43473,
-      "lon": 2.59584,
-      "pk": 6.25,
+      "lat": 42.43477,
+      "lon": 2.59591,
+      "pk": 6.26,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     }
   ],
   "countries": null,

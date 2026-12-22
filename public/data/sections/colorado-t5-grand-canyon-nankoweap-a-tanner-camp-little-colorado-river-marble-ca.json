@@ -7,15 +7,15 @@
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
-  "putIn": "Kwagunt Camp",
-  "takeOut": "Tanner Wash Camp",
+  "putIn": "Inicio del track GPS",
+  "takeOut": "Final del track GPS",
   "start": [
-    36.261898,
-    -111.826337
+    36.29672,
+    -111.86025
   ],
   "end": [
-    36.10318,
-    -111.82978
+    36.1033,
+    -111.83369
   ],
   "km": 25.26,
   "duration": null,
@@ -277,6 +277,10 @@
     "sergi-tur"
   ],
   "companionsOthers": 7,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",
@@ -309,14 +313,14 @@
       "src": "gpx"
     },
     {
-      "type": "camp",
+      "type": "putin",
       "name": "Kwagunt Camp",
       "grade": null,
-      "lat": 36.26157,
-      "lon": -111.82677,
-      "pk": 5.1,
+      "lat": 36.2619,
+      "lon": -111.82634,
+      "pk": 5.07,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "camp",
@@ -517,6 +521,16 @@
       "pk": 23.7,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Tanner Wash Camp",
+      "grade": null,
+      "lat": 36.10318,
+      "lon": -111.82978,
+      "pk": 24.86,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "camp",

@@ -7,15 +7,15 @@
   "area": "Fontaine de Vaucluse",
   "basin": "Ródano",
   "basinChain": "Ródano › Sorgue",
-  "putIn": "Fontaine de Vaucluse",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Isle sur la Sorgue",
   "start": [
-    43.921574,
-    5.130344
+    43.9198,
+    5.12672
   ],
   "end": [
-    43.919653,
-    5.055875
+    43.91617,
+    5.07207
   ],
   "km": 6.2,
   "duration": null,
@@ -141,7 +141,21 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259573377.kml",
     "trailCode": "https://thetrailcode.com/rios/sorgue/fontaine-de-vaucluse-a-l-isle-sur-la-sorgue"
   },
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": "Fontaine de Vaucluse",
+      "grade": null,
+      "lat": 43.92157,
+      "lon": 5.13034,
+      "pk": 0,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "weir",
       "name": "Presa",

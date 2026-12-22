@@ -8,14 +8,14 @@
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača",
   "putIn": "Playa antes puente E65",
-  "takeOut": "Elvedelta",
+  "takeOut": "Final del track GPS",
   "start": [
-    42.719152,
-    19.367631
+    42.70703,
+    19.37196
   ],
   "end": [
-    42.601227,
-    19.379574
+    42.55738,
+    19.3402
   ],
   "km": 19.9,
   "duration": null,
@@ -163,6 +163,10 @@
     "luis-mora",
     "dirk-howing"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -205,6 +209,16 @@
       "src": "gpx"
     },
     {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.60123,
+      "lon": 19.37957,
+      "pk": 13.27,
+      "desc": null,
+      "src": "auto"
+    },
+    {
       "type": "rapid",
       "name": "Rápidos",
       "grade": null,
@@ -225,14 +239,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
+      "type": "takeout",
       "name": "Elvedelta",
       "grade": null,
-      "lat": 42.56087,
-      "lon": 19.34222,
-      "pk": 19.37,
+      "lat": 42.56077,
+      "lon": 19.34259,
+      "pk": 19.35,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

@@ -10,8 +10,8 @@
   "putIn": "Campamento T3",
   "takeOut": "Campamento T4",
   "start": [
-    40.403948,
-    19.796928
+    40.40662,
+    19.79138
   ],
   "end": [
     40.559335,
@@ -138,6 +138,9 @@
     "oscar-perez",
     "jose-mijares"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

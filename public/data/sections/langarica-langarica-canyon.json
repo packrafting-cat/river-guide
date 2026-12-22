@@ -14,8 +14,8 @@
     20.468142
   ],
   "end": [
-    40.24599,
-    20.438317
+    40.24089,
+    20.4308
   ],
   "km": 5,
   "duration": null,
@@ -85,6 +85,9 @@
   "companions": [
     "borja-ramos"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "weir",
@@ -115,6 +118,16 @@
       "pk": 2.16,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 40.24599,
+      "lon": 20.43832,
+      "pk": 3.94,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "water",

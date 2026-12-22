@@ -7,11 +7,11 @@
   "area": "Valle del Ésera",
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca › Esera",
-  "putIn": "Puente de los escaladores",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Medidor SAIH Ebro Congosto Olvena",
   "start": [
-    42.117123,
-    0.295621
+    42.12384,
+    0.31044
   ],
   "end": [
     42.10165,
@@ -134,6 +134,9 @@
     "angel-benedito"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "weir",
@@ -146,44 +149,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente",
+      "type": "putin",
+      "name": "Puente de los escaladores",
       "grade": null,
-      "lat": 42.11707,
-      "lon": 0.29566,
+      "lat": 42.11712,
+      "lon": 0.29562,
       "pk": 1.51,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Paredes escalada",
-      "grade": null,
-      "lat": 42.11707,
-      "lon": 0.29529,
-      "pk": 1.53,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 42.11662,
-      "lon": 0.2951,
-      "pk": 1.58,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Parking",
-      "grade": null,
-      "lat": 42.1167,
-      "lon": 0.29488,
-      "pk": 1.59,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "putin",

@@ -10,8 +10,8 @@
   "putIn": "Saint Jean Sain Nicolas",
   "takeOut": "Camping Les rives du drac",
   "start": [
-    44.671676,
-    6.226976
+    44.66766,
+    6.22597
   ],
   "end": [
     44.668871,
@@ -129,6 +129,9 @@
   "companions": [
     "kim-saemen"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 14.41,

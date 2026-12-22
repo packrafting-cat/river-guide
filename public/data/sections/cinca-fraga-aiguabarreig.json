@@ -7,15 +7,15 @@
   "area": "Fraga",
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca",
-  "putIn": "Parque del Rio Cinca - Fraga",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Aiguabarreig Segre-Cinca",
   "start": [
-    41.519926,
-    0.347435
+    41.41318,
+    0.34701
   ],
   "end": [
-    41.523488,
-    0.340434
+    41.42749,
+    0.35034
   ],
   "km": 27,
   "duration": null,
@@ -113,6 +113,10 @@
   "companions": [
     "cesar-pasadas"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",
@@ -125,14 +129,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Parking",
+      "type": "putin",
+      "name": "Parque del Rio Cinca - Fraga",
       "grade": null,
-      "lat": 41.5194,
-      "lon": 0.34805,
-      "pk": 13.38,
+      "lat": 41.51993,
+      "lon": 0.34743,
+      "pk": 13.45,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     }
   ],
   "countries": null,

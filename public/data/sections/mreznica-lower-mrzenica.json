@@ -14,8 +14,8 @@
     15.431171
   ],
   "end": [
-    45.260237,
-    15.414839
+    45.34745,
+    15.40827
   ],
   "km": 22,
   "duration": null,
@@ -249,6 +249,9 @@
     "borja-ramos",
     "grigori"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",

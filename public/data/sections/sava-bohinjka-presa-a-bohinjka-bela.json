@@ -8,14 +8,14 @@
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Sava Bohinjka",
   "putIn": "Embarque después de Presa",
-  "takeOut": "Bohinjska Bela",
+  "takeOut": "Final del track GPS",
   "start": [
     46.314292,
     14.062703
   ],
   "end": [
-    46.34063,
-    14.059505
+    46.34627,
+    14.07016
   ],
   "km": 4.4,
   "duration": null,
@@ -135,6 +135,21 @@
   },
   "companions": [
     "borja-ramos"
+  ],
+  "auto": {
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "takeout",
+      "name": "Bohinjska Bela",
+      "grade": null,
+      "lat": 46.34063,
+      "lon": 14.0595,
+      "pk": 3.44,
+      "desc": null,
+      "src": "auto"
+    }
   ],
   "countries": null,
   "track": {

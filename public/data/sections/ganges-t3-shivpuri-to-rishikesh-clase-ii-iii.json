@@ -8,14 +8,14 @@
   "basin": "Ganges",
   "basinChain": null,
   "putIn": "Neem Beach Rishikesh",
-  "takeOut": "Sachcha Dham beach",
+  "takeOut": "Final del track GPS",
   "start": [
     30.135128,
     78.390344
   ],
   "end": [
-    30.125409,
-    78.328753
+    30.12073,
+    78.30889
   ],
   "km": 10.7,
   "duration": "2h30m",
@@ -89,6 +89,9 @@
   ],
   "companionsOthers": 2,
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -229,6 +232,16 @@
       "pk": 9.08,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Sachcha Dham beach",
+      "grade": null,
+      "lat": 30.12517,
+      "lon": 78.32869,
+      "pk": 9.25,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "rapid",

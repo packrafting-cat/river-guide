@@ -14,8 +14,8 @@
     19.584424
   ],
   "end": [
-    42.463844,
-    19.561272
+    42.45403,
+    19.55798
   ],
   "km": 4.1,
   "duration": null,
@@ -85,6 +85,9 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d8233856-2925-11e9-b3c9-ab18fa6fd325"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",
@@ -117,14 +120,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Blue eye Tamare",
+      "type": "takeout",
+      "name": null,
       "grade": null,
-      "lat": 42.46348,
-      "lon": 19.56101,
-      "pk": 2.94,
+      "lat": 42.46384,
+      "lon": 19.56127,
+      "pk": 2.89,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

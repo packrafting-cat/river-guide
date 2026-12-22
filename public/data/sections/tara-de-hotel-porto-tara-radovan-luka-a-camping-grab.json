@@ -10,8 +10,8 @@
   "putIn": "Hotel Porto Tara",
   "takeOut": "Camping Grab",
   "start": [
-    43.214994,
-    19.108087
+    43.21528,
+    19.07448
   ],
   "end": [
     43.351005,
@@ -171,6 +171,9 @@
     "borja-ramos",
     "grigori"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 24.48,

@@ -14,8 +14,8 @@
     0.347435
   ],
   "end": [
-    41.42861,
-    0.349874
+    41.41456,
+    0.34385
   ],
   "km": 14,
   "duration": null,
@@ -186,6 +186,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.kml"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",
@@ -238,14 +241,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Aiguabarreig",
+      "type": "takeout",
+      "name": null,
       "grade": null,
-      "lat": 41.42844,
-      "lon": 0.34995,
-      "pk": 12.42,
+      "lat": 41.42861,
+      "lon": 0.34987,
+      "pk": 12.4,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "putin",

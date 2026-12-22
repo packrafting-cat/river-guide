@@ -14,8 +14,8 @@
     29.046802
   ],
   "end": [
-    66.442397,
-    29.16163
+    66.43496,
+    29.16302
   ],
   "km": 18,
   "duration": null,
@@ -189,6 +189,9 @@
     "borja-ramos"
   ],
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "hazard",

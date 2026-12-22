@@ -11,7 +11,7 @@
     "price": "",
     "logo": null,
     "description": "Guía europea de ríos de aguas bravas con tramos, dificultad y caudal en tiempo real de los medidores.",
-    "tramos": 189,
+    "tramos": 192,
     "order": 1
   },
   {
@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 243,
+    "tramos": 245,
     "order": 2
   },
   {
@@ -56,7 +56,7 @@
     "price": "",
     "logo": null,
     "description": "Base de datos francesa de topos de ríos de aguas bravas.",
-    "tramos": 344,
+    "tramos": 350,
     "order": 4
   },
   {
@@ -71,7 +71,7 @@
     "price": "",
     "logo": null,
     "description": "Guía de ríos de aguas bravas de España.",
-    "tramos": 25,
+    "tramos": 27,
     "order": 5
   },
   {
@@ -86,7 +86,7 @@
     "price": "",
     "logo": null,
     "description": "Guía en papel de ríos.",
-    "tramos": 92,
+    "tramos": 93,
     "order": 6
   },
   {
@@ -131,7 +131,7 @@
     "price": "Gratis + premium",
     "logo": null,
     "description": "Tracks GPS de nuestros descensos.",
-    "tramos": 360,
+    "tramos": 365,
     "order": 9
   },
   {
@@ -146,7 +146,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Mapas propios con embarque, desembarque y puntos de interés.",
-    "tramos": 451,
+    "tramos": 457,
     "order": 10
   },
   {
@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 249,
+    "tramos": 252,
     "order": 11
   },
   {

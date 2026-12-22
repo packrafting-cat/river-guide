@@ -14,8 +14,8 @@
     78.501503
   ],
   "end": [
-    30.135128,
-    78.390343
+    30.13848,
+    78.39951
   ],
   "km": 18.9,
   "duration": "3h30",
@@ -87,6 +87,9 @@
     "amit"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",

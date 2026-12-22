@@ -14,8 +14,8 @@
     -8.279782
   ],
   "end": [
-    42.107448,
-    -8.630675
+    42.10762,
+    -8.29802
   ],
   "km": 2.2,
   "duration": null,
@@ -110,6 +110,9 @@
     "fredy"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",

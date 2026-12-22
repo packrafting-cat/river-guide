@@ -1,0 +1,105 @@
+{
+  "id": "najerilla-salto-de-la-manta-central-electrica-de-anguiano",
+  "river": "Najerilla",
+  "section": "Salto de la manta - Central electrica de Anguiano",
+  "country": "España",
+  "region": "La Rioja",
+  "area": "Las Cuevas",
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Puente Llaria",
+  "takeOut": "Central hidroeléctrica de Anguiano",
+  "start": [
+    42.232948,
+    -2.808999
+  ],
+  "end": [
+    42.255481,
+    -2.779493
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": {
+    "contact": {
+      "name": "Club kayak rioja"
+    }
+  },
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 94, p. 203",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "spotify": {
+    "id": "1hR0fIFK2qRG3f3RF70pb7",
+    "title": "Rage Against the Machine - Calm like a Bomb"
+  },
+  "topo": {
+    "name": "Najerilla",
+    "url": null
+  },
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 3,
+  "ratingScenery": 5,
+  "highlights": "\"Primer paso\" y \"Presa artificial\".",
+  "description": null,
+  "year": 2023,
+  "date": "2023-11-20",
+  "wikilocId": "154031420",
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": true,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 151
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-la-rioja-rio-najerilla",
+    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-najerilla-bajo-154031420",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zEMv8cilka523KClCC2iSgzoSCXds0U"
+  },
+  "countries": null,
+  "track": {
+    "km": 5.63,
+    "matched": true
+  },
+  "page": "/rios/najerilla/salto-de-la-manta-central-electrica-de-anguiano/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

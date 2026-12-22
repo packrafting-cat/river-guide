@@ -8,14 +8,14 @@
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca › Barranco Del Rey",
   "putIn": "Puente de las Pilas",
-  "takeOut": "Antiguo Embarcadero",
+  "takeOut": "Final del track GPS",
   "start": [
     42.066478,
     0.217252
   ],
   "end": [
-    41.955422,
-    0.182461
+    41.91799,
+    0.1753
   ],
   "km": 20.7,
   "duration": null,
@@ -81,6 +81,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/256163351.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/256163351.kml",
     "trailCode": "https://thetrailcode.com/rios/cinca/del-puente-de-las-pilas-al-antiguo-embarcadero-de-monzon"
+  },
+  "auto": {
+    "end": "gpx"
   },
   "points": [
     {
@@ -152,6 +155,16 @@
       "pk": 10.89,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Antiguo Embarcadero",
+      "grade": null,
+      "lat": 41.95533,
+      "lon": 0.18247,
+      "pk": 15.57,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "bridge",

@@ -8,13 +8,16 @@
     "area": "Pirineos",
     "basin": "Ebro",
     "basinChain": "Ebro › Segre › Noguera Pallaresa › Llau De Comalga",
-    "putIn": "Área Autocaravanas",
+    "putIn": "Inicio del track GPS",
     "takeOut": "Camp de regates l'Aigüerola",
     "start": [
-      42.411566,
-      1.131736
+      42.45066,
+      1.1507
     ],
-    "end": null,
+    "end": [
+      42.41145,
+      1.13192
+    ],
     "km": 6.2,
     "duration": null,
     "transport": "Dos coches",
@@ -152,6 +155,10 @@
     },
     "companions": [],
     "variantOfId": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+    "auto": {
+      "start": "gpx",
+      "end": "gpx"
+    },
     "points": [
       {
         "type": "bridge",
@@ -194,14 +201,14 @@
         "src": "gpx"
       },
       {
-        "type": "info",
-        "name": "Parking area autocaravanas",
+        "type": "putin",
+        "name": "Área Autocaravanas",
         "grade": null,
-        "lat": 42.43903,
-        "lon": 1.13371,
-        "pk": 2.44,
+        "lat": 42.43894,
+        "lon": 1.13409,
+        "pk": 2.42,
         "desc": null,
-        "src": "gpx"
+        "src": "auto"
       },
       {
         "type": "bridge",
@@ -298,7 +305,10 @@
       42.495564,
       1.214548
     ],
-    "end": null,
+    "end": [
+      42.323656,
+      1.065907
+    ],
     "km": 0,
     "duration": null,
     "transport": "Dos coches",
@@ -393,6 +403,9 @@
     },
     "companions": [],
     "variantOfId": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+    "auto": {
+      "end": "sitio"
+    },
     "countries": [
       "España",
       "Catalunya"
@@ -572,8 +585,8 @@
       1.065888
     ],
     "end": [
-      42.418547,
-      1.133218
+      42.27178,
+      1.02771
     ],
     "km": 8.91,
     "duration": null,
@@ -730,6 +743,9 @@
     ],
     "repeats": 2,
     "variantOfId": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+    "auto": {
+      "end": "gpx"
+    },
     "points": [
       {
         "type": "bridge",
@@ -873,12 +889,12 @@
     "putIn": "Camí camping Orri de Pallars",
     "takeOut": "Font de la Figuereta",
     "start": [
-      42.49562,
-      1.213601
+      42.3749,
+      1.11283
     ],
     "end": [
-      42.418547,
-      1.131682
+      42.27186,
+      1.02774
     ],
     "km": 17.5,
     "duration": null,
@@ -1035,6 +1051,10 @@
     "companions": [],
     "repeats": 2,
     "variantOfId": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+    "auto": {
+      "start": "gpx",
+      "end": "gpx"
+    },
     "countries": [
       "España",
       "Catalunya"

@@ -7,7 +7,7 @@
   "area": "Valle alto Esla",
   "basin": "Duero",
   "basinChain": "Duero › Esla",
-  "putIn": "Crémenes",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Playa fluvial de Sabero",
   "start": [
     42.9055,
@@ -179,6 +179,7 @@
     "vanessa-boldu"
   ],
   "repeats": 2,
+  "auto": {},
   "points": [
     {
       "type": "bridge",
@@ -189,6 +190,16 @@
       "pk": 0.03,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Crémenes",
+      "grade": null,
+      "lat": 42.90357,
+      "lon": -5.14386,
+      "pk": 0.34,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "bridge",

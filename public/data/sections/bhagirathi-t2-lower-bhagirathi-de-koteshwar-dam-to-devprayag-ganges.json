@@ -8,14 +8,14 @@
   "basin": "Ganges",
   "basinChain": "Ganges › Bhagirathi",
   "putIn": "Bhagirathi river raft starting Point",
-  "takeOut": "Suspension Bridge Devprayag",
+  "takeOut": "Final del track GPS",
   "start": [
     30.266242,
     78.504935
   ],
   "end": [
-    30.146961,
-    78.597669
+    30.13925,
+    78.59698
   ],
   "km": 21.7,
   "duration": "5h",
@@ -108,6 +108,9 @@
   ],
   "companionsOthers": 2,
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",
@@ -370,14 +373,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente",
+      "type": "takeout",
+      "name": "Suspension Bridge Devprayag",
       "grade": null,
-      "lat": 30.14711,
-      "lon": 78.59785,
-      "pk": 20.66,
+      "lat": 30.14717,
+      "lon": 78.59781,
+      "pk": 20.65,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "putin",

@@ -8,7 +8,7 @@
   "basin": "Cetina",
   "basinChain": null,
   "putIn": "Embarque isla después presa. Orilla izquierda",
-  "takeOut": "Kanjon Cetine",
+  "takeOut": "Final del track GPS",
   "start": [
     43.432157,
     16.878884
@@ -207,7 +207,18 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/237176903.kml"
   },
   "companions": [],
+  "auto": {},
   "points": [
+    {
+      "type": "takeout",
+      "name": "Kanjon Cetine",
+      "grade": null,
+      "lat": 43.43881,
+      "lon": 16.75119,
+      "pk": 12.78,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "putin",
       "name": "Desembarque alternativo",

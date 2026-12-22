@@ -10,10 +10,13 @@
   "putIn": "Lago Bohinj puente inicio Río Sava",
   "takeOut": "Desembarque antes de la presa",
   "start": [
-    46.28401,
-    13.859414
+    46.27804,
+    13.88669
   ],
-  "end": null,
+  "end": [
+    46.30965,
+    14.06206
+  ],
   "km": 18.7,
   "duration": null,
   "transport": null,
@@ -134,6 +137,10 @@
   "companions": [
     "borja-ramos"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
