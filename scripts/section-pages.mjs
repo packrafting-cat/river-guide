@@ -341,7 +341,7 @@ function sectionPage(s, siblings, t, site, descents = [], crewOf = () => []) {
             <div class="links">
               ${s.links?.gpx ? `<a class="btn primary" href="${esc(s.links.gpx)}" target="_blank" rel="noopener">Descargar GPX del descenso</a>` : ''}
               ${s.links?.kml ? `<a class="btn" href="${esc(s.links.kml)}" target="_blank" rel="noopener" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del descenso</a>` : ''}
-              ${s.track && s.track.source !== 'gpx' ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
+              ${s.track && s.track.source !== 'gpx' && !s.links?.gpx ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
               ${s.track && s.track.source !== 'gpx' && !s.links?.kml ? '<button type="button" class="btn" data-gpx="track-kml" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del cauce</button>' : ''}
               ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
               ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}
