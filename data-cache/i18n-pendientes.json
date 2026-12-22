@@ -1,6 +1,6 @@
 {
  "pages": 1605,
- "missing": 650,
+ "missing": 657,
  "list": [
   {
    "t": "Lat / Lon",
@@ -1464,6 +1464,17 @@
     "it"
    ],
    "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
+  },
+  {
+   "t": "Oulanka Packraft tour 2025",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/kitkajoki/t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach/"
   },
   {
    "t": "Packrafting sur l'Orb avec un débit de juste 1m³/s.",
@@ -3282,17 +3293,6 @@
   },
   {
    "t": "Packraft gorges Ardeche Rainbow Arco Iris Arc de Sant Martí",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "Pacraft surfing a las gorgas del Ardeche",
    "pages": 3,
    "langs": [
     "en",

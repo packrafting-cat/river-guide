@@ -56,7 +56,7 @@
     "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
     "min": "15",
     "good": null,
-    "max": null,
+    "max": "100",
     "units": null,
     "ranges": [
       {
@@ -65,7 +65,7 @@
         "min": 15,
         "gmin": null,
         "gmax": null,
-        "max": null
+        "max": 100
       }
     ],
     "station": {
