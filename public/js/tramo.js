@@ -541,10 +541,10 @@ async function weather() {
   }
 }
 
-// ------------------------------------------------------------------ descargas GPX
-function download(name, text) {
+// ------------------------------------------------------------------ descargas GPX y KML
+function download(name, text, type = 'application/gpx+xml') {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'application/gpx+xml' }));
+  a.href = URL.createObjectURL(new Blob([text], { type }));
   a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -555,6 +555,13 @@ function gpx(points, trk) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="The River Guide by Packrafting.cat" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${xml(data.title)}</name><link href="${xml(data.url)}"/></metadata>\n`
     + points + (trk ? `  <trk><name>${xml(data.title)}</name><trkseg>\n${trk.map((p) => `    <trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('\n')}\n  </trkseg></trk>\n` : '') + '</gpx>\n';
 }
+/** El trazado por el cauce como KML (Google Earth): línea, embarque y desembarque. */
+function kml(trk) {
+  const pm = (p, name) => (p ? `<Placemark><name>${name}</name><Point><coordinates>${p[1]},${p[0]},0</coordinates></Point></Placemark>\n` : '');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xml(data.title)}</name>\n<description>The River Guide by Packrafting.cat · ${xml(data.url)}</description>\n<Style id="track"><LineStyle><color>ffd9a71e</color><width>4</width></LineStyle></Style>\n`
+    + (trk ? `<Placemark><name>${xml(data.title)}</name><styleUrl>#track</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${trk.map((p) => `${p[1]},${p[0]},0`).join(' ')}</coordinates></LineString></Placemark>\n` : '')
+    + pm(data.start, 'Embarque') + pm(data.end, 'Desembarque') + '</Document></kml>\n';
+}
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-gpx]');
   if (!b) return;
@@ -562,6 +569,9 @@ document.addEventListener('click', async (e) => {
   if (b.dataset.gpx === 'track') {
     const t = await trackPromise;
     download(`${data.id}-cauce.gpx`, gpx(pts, t?.coords));
+  } else if (b.dataset.gpx === 'track-kml') {
+    const t = await trackPromise;
+    download(`${data.id}-cauce.kml`, kml(t?.coords), 'application/vnd.google-earth.kml+xml');
   } else {
     download(`${data.id}-puntos.gpx`, gpx(pts));
   }
