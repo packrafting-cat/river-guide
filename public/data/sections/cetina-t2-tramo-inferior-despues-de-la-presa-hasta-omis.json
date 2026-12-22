@@ -63,8 +63,8 @@
     "ranges": [
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 108,
+        "on": "h",
+        "min": 1.08,
         "max": null,
         "gmin": null,
         "gmax": null
