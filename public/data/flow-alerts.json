@@ -408,6 +408,14 @@
         "gmin": null,
         "gmax": null,
         "max": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": null,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
       }
     ]
   },

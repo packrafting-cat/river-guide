@@ -58,7 +58,7 @@
     "gaugeUrl": "https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en#7232",
     "min": null,
     "good": null,
-    "max": null,
+    "max": "100 m³/s",
     "units": null,
     "ranges": [
       {
@@ -68,6 +68,14 @@
         "max": null,
         "gmin": null,
         "gmax": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": null,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
       }
     ],
     "station": {
