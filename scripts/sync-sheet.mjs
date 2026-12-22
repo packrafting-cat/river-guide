@@ -48,6 +48,7 @@ import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
+import { findIssues, pendingMapLinks } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -689,7 +690,7 @@ async function main() {
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
   console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); }
+  if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
@@ -1093,6 +1094,24 @@ async function writeExtras(sections) {
     if (b.ours) r.ours = true; else delete r.ours;
   }
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
+}
+
+/** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
+async function writeSheetIssues(rows) {
+  try {
+    const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
+    const links = await resolveMapLinks(pendingMapLinks(rows), path.join(CACHE, 'maplinks.json'));
+    const res = findIssues(rows, { rules, parseDate, links });
+    console.log(`Errores de la hoja: ${res.rows.length} filas de ${res.checked} (${Object.entries(res.counts).map(([k, n]) => `${k} ${n}`).join(', ')}).`);
+    if (csvPath || !hasActionsOIDC()) { console.log('Errores de la hoja: ejecución local; no se envían.'); return; }
+    const url = (process.env.PUSH_BASE || SITE).replace(/\/$/, '') + '/api/hoja/data';
+    await waitForIngest(url, 'river-guide-hoja');
+    const r = await ingestPost(url, 'river-guide-hoja', res);
+    console.log(`Errores de la hoja: ${r.rows} filas guardadas en la D1.`);
+  } catch (e) {
+    // No bloquea la publicación de la guía.
+    console.error(`::warning title=Errores de la hoja::${String(e.message).replace(/[\r\n]/g, ' ')}`);
+  }
 }
 
 async function writeCompanions(sections) {

@@ -1,5 +1,5 @@
 /**
- * Verifica exclusivamente tokens OIDC de los dos workflows de ingestión de producción.
+ * Verifica exclusivamente tokens OIDC de los workflows de ingestión de producción.
  * No acepta tokens de PR, forks, otras ramas, notificaciones ni otras audiencias.
  * Los tokens de administración siguen siendo independientes.
  */
@@ -9,6 +9,7 @@ const REPO_ID = '1498882121';
 const REF = 'refs/heads/main';
 const SCOPES = {
   companions: { aud: 'river-guide-companions', workflow: 'sync-data.yml', events: ['schedule', 'workflow_dispatch', 'repository_dispatch'] },
+  hoja: { aud: 'river-guide-hoja', workflow: 'sync-data.yml', events: ['schedule', 'workflow_dispatch', 'repository_dispatch'] },
   saih: { aud: 'river-guide-saih-ebro', workflow: 'flow-collect.yml', events: ['schedule', 'workflow_dispatch'] },
 };
 const decoder = new TextDecoder(), encoder = new TextEncoder();
