@@ -10,8 +10,8 @@ const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, head
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
-const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',other:'Otros ajustes'};
-const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo']);
+const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',lists:'Publicar sus listas de ríos',other:'Otros ajustes'};
+const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo','lists']);
 const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 // «Completa tu ficha»: campos propuestos y fila lista para pegar en «Compañeros» (Qué aporta · … · Instagram · Web / blog · YouTube · Wikiloc).
 const PF=[['who','Quién lo envía'],['about','Presentación (→ Qué aporta)'],['zone','Dónde rema'],['boat','Packraft o kayak (→ Packrafts)'],['instagram','Instagram'],['web','Web / blog'],['youtube','YouTube'],['wikiloc','Wikiloc'],['strava','Strava (sin columna: va en notas)']];
@@ -20,17 +20,22 @@ function profileBlock(pf){
  const row=['instagram','web','youtube','wikiloc'].map(k=>pf[k]||'').join('\t');
  return `<dl class="cp-profile-prop">${PF.filter(([k])=>pf[k]).map(([k,l])=>`<dt>${l}</dt><dd>${val(k,pf[k])}</dd>`).join('')}</dl><p class="meta">Fila para «Compañeros» (columnas Instagram → Wikiloc): <button type="button" onclick="navigator.clipboard.writeText(this.dataset.row).then(()=>this.textContent='¡Copiado!')" data-row="${esc(row)}">Copiar</button> · la presentación va en «Qué aporta».</p>`;
 }
+function listsBlock(l){
+ const block=(t,ids=[])=>`<p class="meta"><b>${t} (${ids.length})</b>${ids.length?': '+ids.map(id=>{const s=names.get(id);return `<a href="/?t=${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(s?`${s.r} · ${s.s}`:id)}</a>`}).join(', '):''}</p>`;
+ return block('★ Ríos favoritos',l.fav)+block('📌 Ríos donde quiere ir',l.go);
+}
 function cpItem(c,closed=false){
  const p=c.payload?.photo, image=https(p?.url||c.payload?.url), source=https(p?.source);
  const automatic=autoKinds.has(c.kind);
  const isPrivacy=c.kind==='unpublish'||c.kind==='noindex';
- const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
+ const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':c.kind==='lists'?'Comprueba que lo envía la propia persona. Al aprobar, estas listas sustituyen a las que haya en su ficha.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
  return `<div class="item cp-proposal-item"><div class="meta"><span class="tag">Compañero</span><b>${esc(c.label)}</b> · ${esc(cpKinds[c.kind]||c.kind)} · ${date(c.date)}${closed?`<span class="tag ${c.status==='done'?'okk':'rej'}">${c.status==='done'?'✓ aprobada / hecha':'descartada'}</span>`:''}<a class="goto" href="/companeros/${encodeURIComponent(c.companion)}/" target="_blank" rel="noopener">Abrir perfil ↗</a></div>
  ${c.name||c.email?`<p class="meta">Propuesta por ${esc(c.name||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`:''}
  ${c.text?`<p>${esc(c.text)}</p>`:''}
  ${image?`<p><a href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a> ${source?`· <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}</p>`:''}
  ${p?.title||p?.credit?`<p class="meta">${esc(p.title||'')} ${esc(p.credit||'')}</p>`:''}
  ${c.kind==='profile'&&c.payload?.profile?profileBlock(c.payload.profile):''}
+ ${c.kind==='lists'&&c.payload?.lists?listsBlock(c.payload.lists):''}
  ${!closed?`<p class="meta">${isPrivacy?'Verifica que la petición corresponde a la persona interesada. ':''}${note}</p><div class="acts"><button class="ok" onclick="rgSet('companion',${c.id},'done')">${automatic?'Aprobar y aplicar':c.kind==='noindex'?'Confirmar preferencia':'Marcar como hecho'}</button><button class="no" onclick="rgSet('companion',${c.id},'rejected')">Descartar</button><a href="/admin/companeros/fotos/?c=${encodeURIComponent(c.companion)}" target="_blank" rel="noopener">Selector de fotos ↗</a></div>`:''}</div>`;
 }
 const goto = (sid) => `<a class="goto" href="/?t=${encodeURIComponent(sid)}" target="_blank" rel="noopener">Abrir el tramo ↗</a>`;
