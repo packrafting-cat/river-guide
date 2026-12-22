@@ -75,6 +75,33 @@
   },
   {
     "src": "arso",
+    "id": "H3014",
+    "name": "Kranjska Gora I",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H3014_g_1.html",
+    "tramos": [
+      "sava-kranjska-gora-dovje"
+    ]
+  },
+  {
+    "src": "arso",
+    "id": "H3200",
+    "name": "Sveti Janez",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html",
+    "tramos": [
+      "sava-bohinjka-lago-bohinj-a-presa"
+    ]
+  },
+  {
+    "src": "arso",
+    "id": "H3250",
+    "name": "Bodešče",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
+    "tramos": [
+      "sava-bohinjka-presa-a-bohinjka-bela"
+    ]
+  },
+  {
+    "src": "arso",
     "id": "H8031",
     "name": "Kršovec",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
@@ -92,7 +119,27 @@
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
     "tramos": [
       "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
-      "soca-t2-sprenica-1-tronovo-1"
+      "soca-t2-sprenica-1-tronovo-1",
+      "soca-t3-slalom-section-tronovo1-tronov2"
+    ]
+  },
+  {
+    "src": "arso",
+    "id": "H8080",
+    "name": "Kobarid I",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
+    "tramos": [
+      "soca-t5-otona-section-otona-puente-napoleon",
+      "soca-t6-kobarid-tolmin"
+    ]
+  },
+  {
+    "src": "arso",
+    "id": "H8240",
+    "name": "Kal-Koritnica",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
+    "tramos": [
+      "koritnica-t1-fort-kluze-to-soca"
     ]
   },
   {

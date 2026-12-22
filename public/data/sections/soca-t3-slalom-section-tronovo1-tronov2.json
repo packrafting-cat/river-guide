@@ -75,7 +75,29 @@
     "sheet": "Rutas",
     "row": 108
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Log Čezsoški",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H8060",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H8060",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+        "label": "Log Čezsoški"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNEySX3YeLB3rGFb8nC8lGX_DWmPQd_uciA69OIhsX6ZcLdQwWxTSLu-Mc8XUo-fw79GJLFGCeSF_-udsPwkEVxUhUcbawH-EIUr2KL9P7sp3Ke6lwM",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNEySX3YeLB3rGFb8nC8lGX_DWmPQd_uciA69OIhsX6ZcLdQwWxTSLu-Mc8XUo-fw79GJLFGCeSF_-udsPwkEVxUhUcbawH-EIUr2KL9P7sp3Ke6lwM",

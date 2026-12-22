@@ -64,10 +64,20 @@
   "flow": {
     "gauge": "Linne nam Beathach at Victoria Bridge",
     "gaugeUrl": "https://waterlevels.sepa.org.uk/Station/133131",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "30",
+    "good": "41-63",
+    "max": "75",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.63,
+        "max": 0.75
+      }
+    ],
     "station": {
       "src": "sepa",
       "id": "133131",

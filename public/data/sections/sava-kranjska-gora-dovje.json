@@ -58,7 +58,29 @@
     "sheet": "Rutas",
     "row": 100
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Kranjska Gora I",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H3014_g_1.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H3014",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H3014",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3014_g_1.html",
+        "label": "Kranjska Gora I"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",

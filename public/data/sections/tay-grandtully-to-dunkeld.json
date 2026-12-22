@@ -68,9 +68,19 @@
     "gauge": "Tay at Pitnacree",
     "gaugeUrl": "https://waterlevels.sepa.org.uk/Station/14935",
     "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "good": "100-150",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": null,
+        "gmin": 1,
+        "gmax": 1.5,
+        "max": 2
+      }
+    ],
     "station": {
       "src": "sepa",
       "id": "14935",

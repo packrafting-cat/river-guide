@@ -76,10 +76,20 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X281121002/fiche",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "15",
+    "good": "25-42",
+    "max": "48",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 42,
+        "max": 48
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "X281121002",

@@ -63,7 +63,7 @@
     "min": "45",
     "good": "65-30",
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "RiverApp",

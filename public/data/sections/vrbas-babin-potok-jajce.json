@@ -47,10 +47,20 @@
   "flow": {
     "gauge": "HS Daljan",
     "gaugeUrl": "https://vodostaji.voda.ba/#3020",
-    "min": null,
+    "min": "30",
     "good": null,
-    "max": null,
-    "units": null,
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": null,
+        "gmax": null,
+        "max": 0.9
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": "3020",

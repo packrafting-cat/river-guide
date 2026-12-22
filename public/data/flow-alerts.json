@@ -884,6 +884,26 @@
     ]
   },
   {
+    "id": "drome-t3-drome-saillans-aouste-sur-sye-clase-ii",
+    "river": "Drôme",
+    "section": "T3 Drôme Saillans - Aouste sur Sye. Clase II",
+    "grade": null,
+    "url": "/rios/drome/t3-drome-saillans-aouste-sur-sye-clase-ii/",
+    "stations": [
+      "hubeau:V426401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 22,
+        "gmax": 57,
+        "max": 75
+      }
+    ]
+  },
+  {
     "id": "durance-clasico-confluencia-gil-a-embrun",
     "river": "Durance",
     "section": "Clásico Confluencia Gil a Embrun",
@@ -1060,6 +1080,26 @@
     ]
   },
   {
+    "id": "etive-t1-upper",
+    "river": "Etive",
+    "section": "T1 Upper",
+    "grade": "II",
+    "url": "/rios/etive/t1-upper/",
+    "stations": [
+      "sepa:133131"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.41,
+        "gmax": 0.63,
+        "max": 0.75
+      }
+    ]
+  },
+  {
     "id": "etive-t2-middle-o-seccion-clasica",
     "river": "Etive",
     "section": "T2 Middle o sección clásica",
@@ -1148,6 +1188,46 @@
         "gmin": 0.41,
         "gmax": 0.585,
         "max": 0.65
+      }
+    ]
+  },
+  {
+    "id": "fier-p3-dingy-a-naus-naves",
+    "river": "Fier",
+    "section": "P3 Dingy a Naus (Naves)",
+    "grade": "II-III",
+    "url": "/rios/fier/p3-dingy-a-naus-naves/",
+    "stations": [
+      "hubeau:V121401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 18,
+        "gmax": 40,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "fier-p4-naus-a-brogny",
+    "river": "Fier",
+    "section": "P4 Naus a Brogny",
+    "grade": "II-III",
+    "url": "/rios/fier/p4-naus-a-brogny/",
+    "stations": [
+      "hubeau:V121401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 18,
+        "gmax": 40,
+        "max": 50
       }
     ]
   },
@@ -1528,6 +1608,27 @@
         "gmin": 20,
         "gmax": 45,
         "max": 60
+      }
+    ]
+  },
+  {
+    "id": "krivaja",
+    "river": "Krivaja",
+    "section": "Olovo – desembarque del GPX BH White Water",
+    "grade": "III",
+    "url": "/rios/krivaja/krivaja/",
+    "stations": [
+      "voda-ba:4420",
+      "voda-ba:4410"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": null,
+        "gmax": null,
+        "max": 2.5
       }
     ]
   },
@@ -1932,6 +2033,27 @@
     ]
   },
   {
+    "id": "sana",
+    "river": "Sana",
+    "section": "Ključ – Donji Kamičak",
+    "grade": "II-III",
+    "url": "/rios/sana/sana/",
+    "stations": [
+      "voda-ba:2310",
+      "voda-ba:2320"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.05,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.2
+      }
+    ]
+  },
+  {
     "id": "sil-canon-de-sobradelo-en-el-rio-sil",
     "river": "Sil",
     "section": "Cañón de Sobradelo en el río Sil",
@@ -2180,6 +2302,42 @@
     ]
   },
   {
+    "id": "soca-t5-otona-section-otona-puente-napoleon",
+    "river": "Soča",
+    "section": "T5 Otona Section - Otona - Puente napoleon",
+    "grade": "III-IV",
+    "url": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
+    "stations": [
+      "arso:H8080"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 23.5,
+        "gmax": 60,
+        "max": 80
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 11,
+        "gmin": 25.5,
+        "gmax": 60,
+        "max": 80
+      }
+    ]
+  },
+  {
     "id": "tarn-les-vignes-le-rozier",
     "river": "Tarn",
     "section": "Les Vignes - Le rozier",
@@ -2292,6 +2450,26 @@
         "gmin": 0.525,
         "gmax": 1.25,
         "max": 1.5
+      }
+    ]
+  },
+  {
+    "id": "tay-grandtully-to-dunkeld",
+    "river": "Tay",
+    "section": "Grandtully to Dunkeld",
+    "grade": "I-II",
+    "url": "/rios/tay/grandtully-to-dunkeld/",
+    "stations": [
+      "sepa:14935"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": null,
+        "gmin": 1,
+        "gmax": 1.5,
+        "max": 2
       }
     ]
   },
@@ -2636,6 +2814,26 @@
     ]
   },
   {
+    "id": "verdon-eslalom-vinon-sur-verdon",
+    "river": "Verdon",
+    "section": "Eslalom Vinon-sur-Verdon",
+    "grade": "III",
+    "url": "/rios/verdon/eslalom-vinon-sur-verdon/",
+    "stations": [
+      "hubeau:X281121002"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 42,
+        "max": 48
+      }
+    ]
+  },
+  {
     "id": "verdon-t5-pre-canyon-pont-de-carejuan-point-sublime-clase-ii-iii-iv",
     "river": "Verdon",
     "section": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
@@ -2692,6 +2890,26 @@
         "gmin": 20,
         "gmax": 20,
         "max": 40
+      }
+    ]
+  },
+  {
+    "id": "vrbas-babin-potok-jajce",
+    "river": "Vrbas",
+    "section": "Babin Potok - Jajce",
+    "grade": "II-IV",
+    "url": "/rios/vrbas/babin-potok-jajce/",
+    "stations": [
+      "voda-ba:3020"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": null,
+        "gmax": null,
+        "max": 0.9
       }
     ]
   }

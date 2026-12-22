@@ -63,19 +63,19 @@
     "min": "110",
     "good": null,
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 110,
+        "on": "h",
+        "min": 1.1,
         "gmin": null,
         "gmax": null,
         "max": null
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 1.1,
         "max": null,
         "gmin": null,

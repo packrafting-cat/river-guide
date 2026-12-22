@@ -47,10 +47,20 @@
   "flow": {
     "gauge": "HS Ključ",
     "gaugeUrl": "https://vodostaji.voda.ba/#2310",
-    "min": null,
+    "min": "5",
     "good": null,
-    "max": null,
-    "units": null,
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.05,
+        "gmin": null,
+        "gmax": null,
+        "max": 1.2
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": "2310",

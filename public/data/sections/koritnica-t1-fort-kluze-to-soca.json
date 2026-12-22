@@ -61,7 +61,29 @@
     "sheet": "Rutas",
     "row": 91
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Kal-Koritnica",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H8240",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H8240",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
+        "label": "Kal-Koritnica"
+      }
+    ]
+  },
   "profileRef": {
     "drop": 65,
     "grad": 14,

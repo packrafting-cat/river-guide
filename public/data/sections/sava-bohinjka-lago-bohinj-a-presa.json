@@ -50,7 +50,29 @@
     "sheet": "Rutas",
     "row": 307
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Sveti Janez",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H3200",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H3200",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html",
+        "label": "Sveti Janez"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72",

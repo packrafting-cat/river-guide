@@ -63,19 +63,19 @@
     "min": "125",
     "good": "140-180",
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 125,
-        "gmin": 140,
-        "gmax": 180,
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.4,
+        "gmax": 1.8,
         "max": null
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 1.25,
         "max": 1.8,
         "gmin": 1.375,

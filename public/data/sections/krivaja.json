@@ -45,26 +45,28 @@
     "row": 577
   },
   "flow": {
-    "gauge": "HS Olovo",
-    "gaugeUrl": "https://vodostaji.voda.ba/#4410",
-    "min": null,
+    "gauge": "HS Maoča",
+    "gaugeUrl": "https://vodostaji.voda.ba/#4420",
+    "min": "70",
     "good": null,
-    "max": null,
-    "units": null,
+    "max": "250",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": null,
+        "gmax": null,
+        "max": 2.5
+      }
+    ],
     "station": {
       "src": "voda-ba",
-      "id": "4410",
+      "id": "4420",
       "api": true
     },
     "stations": [
-      {
-        "src": "voda-ba",
-        "id": "4410",
-        "api": true,
-        "name": "AVP Sava (Bosnia)",
-        "url": "https://vodostaji.voda.ba/#4410",
-        "label": "HS Olovo"
-      },
       {
         "src": "voda-ba",
         "id": "4420",
@@ -72,6 +74,14 @@
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#4420",
         "label": "HS Maoča"
+      },
+      {
+        "src": "voda-ba",
+        "id": "4410",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#4410",
+        "label": "HS Olovo"
       }
     ]
   },

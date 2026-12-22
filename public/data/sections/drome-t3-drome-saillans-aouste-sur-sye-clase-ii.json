@@ -57,10 +57,20 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/V426401001/fiche",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "4",
+    "good": "22-57",
+    "max": "75",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 22,
+        "gmax": 57,
+        "max": 75
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "V426401001",

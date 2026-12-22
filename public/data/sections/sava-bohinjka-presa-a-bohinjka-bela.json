@@ -49,7 +49,29 @@
     "sheet": "Rutas",
     "row": 308
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Bodešče",
+    "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "arso",
+      "id": "H3250",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "arso",
+        "id": "H3250",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
+        "label": "Bodešče"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNf8bYgR8EkTOee6lyT2Z9waR95fwgyLb53vJZDy8GC4hwPWPSp5F8hxgiVUBwSXVdhmxGSKRp36b83mWkX8CI9ee6Sae3OJpdS5u_42eGPxJ3zA2Qz",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNf8bYgR8EkTOee6lyT2Z9waR95fwgyLb53vJZDy8GC4hwPWPSp5F8hxgiVUBwSXVdhmxGSKRp36b83mWkX8CI9ee6Sae3OJpdS5u_42eGPxJ3zA2Qz",
