@@ -199,12 +199,25 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
  * Tramos verificados (Map = 1) que aún no se han anunciado. La primera vez se toma como línea
  * base todo lo que ya existe, para no enviar cientos de avisos.
  */
-/** Mensaje del aviso de uno o varios tramos nuevos (también lo usa el aviso de ejemplo). */
-export function announcementMessage(fresh) {
+/**
+ * Mensaje del aviso de tramos nuevos (también lo usa el aviso de ejemplo). Destino:
+ *  - un solo tramo → su ficha · varios tramos → /tramos/ (lista de últimos tramos)
+ *  - varios tramos, todos de ríos que no estaban en la guía → /rios/ (lista de últimos ríos)
+ * `known`: tramos ya anunciados, para saber si el río es nuevo.
+ */
+export function announcementMessage(fresh, known = null) {
   const name = (s) => `${s.river} · ${s.section}`;
-  return fresh.length === 1
-    ? { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: fresh[0].page || `/t/${fresh[0].id}/` }
-    : { title: `${fresh.length} tramos nuevos en The River Guide`, body: fresh.slice(0, 3).map(name).join(', ') + (fresh.length > 3 ? ` y ${fresh.length - 3} más` : ''), url: '/' };
+  const list = (names) => names.slice(0, 3).join(', ') + (names.length > 3 ? ` y ${names.length - 3} más` : '');
+  if (fresh.length === 1) return { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: fresh[0].page || `/t/${fresh[0].id}/` };
+  const key = (s) => String(s.river || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const old = new Set((known || []).map(key));
+  if (known && fresh.every((s) => !old.has(key(s)))) {
+    const rivers = [...new Map(fresh.map((s) => [key(s), s.river])).values()];
+    return rivers.length === 1
+      ? { title: `Nuevo río: ${rivers[0]}`, body: `${fresh.length} tramos: ${list(fresh.map((s) => s.section))}`, url: '/rios/' }
+      : { title: `${rivers.length} ríos nuevos en The River Guide`, body: list(rivers), url: '/rios/' };
+  }
+  return { title: `${fresh.length} tramos nuevos en The River Guide`, body: list(fresh.map(name)), url: '/tramos/' };
 }
 
 export async function pendingAnnouncements(sections, cacheDir) {
@@ -217,5 +230,5 @@ export async function pendingAnnouncements(sections, cacheDir) {
   const done = new Set(JSON.parse(await readFile(file, 'utf8')));
   const fresh = verified.filter((s) => !done.has(s.id));
   if (!fresh.length) return null;
-  return { ids: fresh.map((s) => s.id), message: announcementMessage(fresh) };
+  return { ids: fresh.map((s) => s.id), message: announcementMessage(fresh, verified.filter((s) => done.has(s.id))) };
 }
