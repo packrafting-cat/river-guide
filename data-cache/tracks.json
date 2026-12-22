@@ -252,6 +252,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:34.768Z"
  },
+ "ara-paso-de-la-chicane": {
+  "key": "e5b45801cade",
+  "status": "ok",
+  "km": 0.07,
+  "matched": true,
+  "at": "2026-12-22T19:59:10.740Z"
+ },
  "ara-t0-rampas-de-bujaruelo": {
   "key": "165d2b7fa0d4",
   "status": "ok",
@@ -380,7 +387,7 @@
   "status": "ok",
   "km": 6.79,
   "matched": true,
-  "at": "2026-12-22T19:53:59.153Z"
+  "at": "2026-12-22T19:59:22.014Z"
  },
  "aude-t4-gorges-de-saint-georges": {
   "key": "aff486993960",
@@ -411,7 +418,7 @@
   "status": "ok",
   "km": 12.25,
   "matched": true,
-  "at": "2026-12-22T19:54:51.716Z"
+  "at": "2026-12-22T19:59:27.728Z"
  },
  "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey": {
   "key": "7c407ff25edb",
@@ -434,6 +441,13 @@
   "km": 0.93,
   "matched": true,
   "at": "2026-12-17T11:58:53.245Z"
+ },
+ "bachelard-t1-bajo-bachelard": {
+  "key": "b27980af4d3e",
+  "status": "ok",
+  "km": 8.19,
+  "matched": true,
+  "at": "2026-12-22T19:59:16.433Z"
  },
  "bergantes-forcall-frontera-castello-teruel": {
   "key": "66bd9b14ee09",
@@ -1255,14 +1269,21 @@
   "status": "ok",
   "km": 10.49,
   "matched": true,
-  "at": "2026-12-22T19:55:52.806Z"
+  "at": "2026-12-22T19:59:39.028Z"
  },
  "esera-congosto-de-ventamillo": {
   "key": "0ecbe13811f4",
   "status": "ok",
   "km": 4.68,
   "matched": true,
-  "at": "2026-12-22T19:55:46.656Z"
+  "at": "2026-12-22T19:59:33.318Z"
+ },
+ "esera-despues-de-piramides-a-besians": {
+  "key": "c708d4b353b3",
+  "status": "ok",
+  "km": 8.92,
+  "matched": true,
+  "at": "2026-12-22T19:58:21.550Z"
  },
  "esera-despues-piramides-perrarua": {
   "key": "0314e4929737",
@@ -2365,7 +2386,7 @@
   "status": "ok",
   "km": 5.63,
   "matched": true,
-  "at": "2026-12-22T19:50:57.521Z"
+  "at": "2026-12-22T19:57:17.852Z"
  },
  "najerilla-venta-del-goyo-salto-de-la-manta": {
   "key": "16b50b21a32f",
@@ -3748,7 +3769,7 @@
   "status": "ok",
   "km": 23.08,
   "matched": true,
-  "at": "2026-12-22T19:55:59.047Z"
+  "at": "2026-12-22T19:59:44.816Z"
  },
  "verdon-precanon-canon-del-verdon-hasta-estelliere": {
   "key": "b882b4cfbc88",

@@ -96,7 +96,6 @@
   "companions": [],
   "companionsOthers": 1,
   "auto": {
-    "start": "gpx",
     "end": "gpx"
   },
   "points": [

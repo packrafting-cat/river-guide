@@ -114,8 +114,7 @@
     "cesar-pasadas"
   ],
   "auto": {
-    "start": "gpx",
-    "end": "gpx"
+    "start": "gpx"
   },
   "points": [
     {

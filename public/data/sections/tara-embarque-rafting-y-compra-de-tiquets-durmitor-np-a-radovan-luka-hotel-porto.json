@@ -172,9 +172,7 @@
     "borja-ramos",
     "grigori"
   ],
-  "auto": {
-    "end": "gpx"
-  },
+  "auto": {},
   "points": [
     {
       "type": "bridge",

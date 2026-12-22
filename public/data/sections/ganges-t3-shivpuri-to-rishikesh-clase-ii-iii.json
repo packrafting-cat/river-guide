@@ -89,9 +89,7 @@
   ],
   "companionsOthers": 2,
   "repeats": 2,
-  "auto": {
-    "end": "gpx"
-  },
+  "auto": {},
   "points": [
     {
       "type": "rapid",

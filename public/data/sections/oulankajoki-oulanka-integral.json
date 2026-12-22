@@ -10,8 +10,8 @@
   "putIn": "Karkunhierros start trail",
   "takeOut": "Karkunhierros start trail",
   "start": [
-    66.371729,
-    29.308046
+    66.52205,
+    29.04642
   ],
   "end": [
     66.374572,
@@ -131,11 +131,11 @@
   "page": "/rios/oulankajoki/oulanka-integral/",
   "engagement": null,
   "split": {
-    "river": 87.4,
+    "river": 59.6,
     "before": 0,
-    "after": 151.4,
+    "after": 179.2,
     "mode": "walk",
-    "src": "auto"
+    "src": "hoja"
   },
   "profile": {
     "km": 87.4,
@@ -145,9 +145,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 57,
-    "max": 80.5,
-    "text": "57–80,5 h (varias jornadas)",
-    "basis": "pendiente media de 1,1 m/km y dificultad y 151,4 km a pie"
+    "min": 55,
+    "max": 77.5,
+    "text": "55–77,5 h (varias jornadas)",
+    "basis": "pendiente media de 1,1 m/km y dificultad y 179,2 km a pie"
   }
 }

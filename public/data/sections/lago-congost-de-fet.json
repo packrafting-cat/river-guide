@@ -13,7 +13,10 @@
     42.029462,
     0.665235
   ],
-  "end": null,
+  "end": [
+    42.02979,
+    0.66135
+  ],
   "km": 20,
   "duration": null,
   "transport": "Packraft Solo",

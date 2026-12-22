@@ -10,10 +10,13 @@
   "putIn": "Embarcador de Blancafort",
   "takeOut": "Castillo de Finestras",
   "start": [
-    41.437264,
-    1.159638
+    41.97588,
+    0.63166
   ],
-  "end": null,
+  "end": [
+    42.00211,
+    0.62133
+  ],
   "km": 8,
   "duration": null,
   "transport": "Packraft Solo",

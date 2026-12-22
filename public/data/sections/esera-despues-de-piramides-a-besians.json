@@ -85,15 +85,18 @@
   ],
   "companionsOthers": 1,
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.92,
+    "matched": true
+  },
   "page": "/rios/esera/despues-de-piramides-a-besians/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
     "basis": "distancia y dificultad"
   }
 }

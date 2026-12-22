@@ -154,10 +154,7 @@
     "miguel-angel-hernandez",
     "angel-benedito"
   ],
-  "auto": {
-    "start": "gpx",
-    "end": "gpx"
-  },
+  "auto": {},
   "points": [
     {
       "type": "bridge",

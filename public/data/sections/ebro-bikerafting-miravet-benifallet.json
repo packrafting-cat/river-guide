@@ -10,8 +10,8 @@
   "putIn": "Antiguo paso de barca Benifallet",
   "takeOut": "Embarcadero de Miravet",
   "start": [
-    41.036773,
-    0.599297
+    40.97609,
+    0.5182
   ],
   "end": [
     41.00806,
@@ -182,9 +182,9 @@
   "page": "/rios/ebro/bikerafting-miravet-benifallet/",
   "engagement": null,
   "split": {
-    "river": 5.6,
-    "before": 13.1,
-    "after": 5.7,
+    "river": 7.2,
+    "before": 0,
+    "after": 17.2,
     "mode": "bike",
     "src": "hoja"
   },
@@ -197,8 +197,8 @@
   },
   "durationEst": {
     "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
-    "basis": "pendiente media de 0,8 m/km y dificultad y 18,8 km en bici"
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "pendiente media de 0,8 m/km y dificultad y 17,2 km en bici"
   }
 }

@@ -136,9 +136,7 @@
     "jules-galende",
     "miquel"
   ],
-  "auto": {
-    "start": "gpx"
-  },
+  "auto": {},
   "points": [
     {
       "type": "camp",

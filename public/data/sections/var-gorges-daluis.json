@@ -10,8 +10,8 @@
   "putIn": "Embarque Gorges de Daluis",
   "takeOut": "Desembarque antes de Daluis",
   "start": [
-    44.040243,
-    6.83763
+    44.06301,
+    6.84963
   ],
   "end": [
     44.02774,
@@ -247,11 +247,11 @@
   "page": "/rios/var/gorges-daluis/",
   "engagement": null,
   "split": {
-    "river": 6.5,
+    "river": 6.4,
     "before": 0,
-    "after": 8.1,
+    "after": 8.2,
     "mode": "bike",
-    "src": "auto"
+    "src": "hoja"
   },
   "profile": {
     "km": 6.5,
@@ -264,6 +264,6 @@
     "min": 2,
     "max": 3,
     "text": "2–3 h",
-    "basis": "pendiente media de 16,8 m/km y dificultad y 8,1 km en bici"
+    "basis": "pendiente media de 16,8 m/km y dificultad y 8,2 km en bici"
   }
 }

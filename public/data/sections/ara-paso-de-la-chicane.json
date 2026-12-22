@@ -10,10 +10,13 @@
   "putIn": "Paso de la Chicane",
   "takeOut": "Paso de la Chicane",
   "start": [
-    42.63935,
-    -0.105972
+    42.640013,
+    -0.105567
   ],
-  "end": null,
+  "end": [
+    42.639462,
+    -0.105797
+  ],
   "km": 0,
   "duration": null,
   "transport": "Dos coches",
@@ -113,10 +116,18 @@
     "trailCode": "https://thetrailcode.com/rios/ara/la-poza-del-molino-en-torla-a-broto"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 0.07,
+    "matched": true
+  },
   "page": "/rios/ara/paso-de-la-chicane/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

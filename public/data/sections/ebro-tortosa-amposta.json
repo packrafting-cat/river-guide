@@ -85,8 +85,7 @@
   "companions": [],
   "repeats": 3,
   "auto": {
-    "start": "gpx",
-    "end": "gpx"
+    "start": "gpx"
   },
   "countries": [
     "España",

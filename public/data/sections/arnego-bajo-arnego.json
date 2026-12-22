@@ -208,9 +208,7 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
-  "auto": {
-    "end": "gpx"
-  },
+  "auto": {},
   "points": [
     {
       "type": "rapid",

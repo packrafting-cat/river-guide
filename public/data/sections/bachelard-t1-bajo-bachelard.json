@@ -13,7 +13,10 @@
     44.323199,
     6.616031
   ],
-  "end": null,
+  "end": [
+    44.384312,
+    6.613126
+  ],
   "km": 0,
   "duration": null,
   "transport": "Dos coches",
@@ -94,10 +97,18 @@
     "riverApp": "https://www.riverapp.net/en/river/587a880e0229c8c529b6d9d0"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.19,
+    "matched": true
+  },
   "page": "/rios/bachelard/t1-bajo-bachelard/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

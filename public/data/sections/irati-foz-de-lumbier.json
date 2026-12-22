@@ -147,8 +147,7 @@
   ],
   "repeats": 2,
   "auto": {
-    "start": "gpx",
-    "end": "gpx"
+    "start": "gpx"
   },
   "points": [
     {
