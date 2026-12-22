@@ -84,7 +84,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "bhWhiteWater": "https://white-water.ba/rivers/sanica"
+    "bhWhiteWater": "https://white-water.ba/rivers/sanica",
+    "bhWhiteWaterGpx": "https://white-water.ba/static/media/sanica.3d478ee41c78c99c161a.gpx"
   },
   "countries": null,
   "track": {

@@ -76,7 +76,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "bhWhiteWater": "https://white-water.ba/rivers/praca"
+    "bhWhiteWater": "https://white-water.ba/rivers/praca",
+    "bhWhiteWaterGpx": "https://white-water.ba/static/media/praca.c5ca63cd79e964e91b2f.gpx"
   },
   "countries": null,
   "track": {

@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 632,
+ "missing": 634,
  "list": [
   {
    "t": "Lat / Lon",
@@ -1664,6 +1664,17 @@
    "example": "/rios/alaknanda/"
   },
   {
+   "t": "GPX externo de BH White Water, descargado desde su web. No es un track propio de Packrafting.cat. El GPX y el KML del cauce salen de OpenStreetMap y son orientativos.",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/cehotina/vikoc-foca/"
+  },
+  {
    "t": "DHMZ (Croacia)",
    "pages": 5,
    "langs": [
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/cabe/"
-  },
-  {
-   "t": "Carlos Izquierdo Cabriel en Vimeo",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabriel/contreras-presa-de-miralsol-a-puente-de-vadocanas/"
   }
  ]
 }
