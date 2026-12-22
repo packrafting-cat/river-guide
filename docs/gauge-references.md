@@ -1,0 +1,3 @@
+# Medidores orientativos
+
+Las estaciones propias se conservan en Medidor y medidorUrl de la hoja de rutas. Para una referencia revisada, añadir a scripts/gauge-references.json la ID exacta del tramo con una lista de objetos url, label, note (motivo y límites), y opcionalmente sourceSection (ID del tramo de referencia). La sincronización periódica o manual vuelve a aplicar el registro aunque reutilice fichas de disco. Eliminar una entrada elimina la referencia. Los medidores orientativos no intervienen en umbrales, colores de navegabilidad ni avisos. El panel /admin/medidores/ distingue cobertura propia y orientativa. No trasladar umbrales entre estaciones sin validación.

@@ -11,6 +11,7 @@ export const FLOW_LEVELS = [
   { id: 'high', color: '#e0a800', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
   { id: 'vhigh', color: '#d0352a', label: 'Pasado', title: 'Por encima del máximo recomendado' },
   { id: 'norange', color: '#8e24aa', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
+  { id: 'reference', color: '#60758a', label: 'Orientativo', title: 'Medidor de referencia: no indica el estado de navegación del tramo' },
   { id: 'stale', color: '#000000', label: 'Lectura antigua', title: 'Tiene estación, pero sin lecturas en las últimas 6 horas' },
   { id: 'none', color: '#000000', label: 'Sin datos', title: 'Sin información de caudal en tiempo real' },
 ];
@@ -65,5 +66,5 @@ export function flowTipHtml(s) {
   const i = flowInfo(x.l);
   const val = x.v == null ? '' : ` <b>${esc(x.on === 'q' ? fmtFlow(x.v) : fmtLevel(x.v))}</b>`;
   const when = x.t ? ` <small>${esc(new Date(x.t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</small>` : '';
-  return `<br><i class="flow-dot" style="background:${i.color}"></i> <span>${esc(i.title)}</span>${val || when ? `<br>${val}${when}` : ''}`;
+  return `<br><i class="flow-dot" style="background:${i.color}"></i> <span>${esc(i.title)}${x.reference ? ` · ${esc(x.reference)}` : ""}${x.stale ? " · Dato antiguo" : ""}</span>${val || when ? `<br>${val}${when}` : ''}`;
 }

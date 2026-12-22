@@ -33,7 +33,7 @@ import { updateTracks } from './river-tracks.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList, flowAlertList } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -654,6 +654,8 @@ async function main() {
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
   await extractVariants(sections, tracks);
+  // Configuración editorial independiente de la hoja; nunca convierte una referencia en medidor propio.
+  applyGaugeReferences(sections, JSON.parse(await readFile(path.join(ROOT, 'scripts', 'gauge-references.json'), 'utf8')));
   if (rows) await writeRepeatRedirects(sections);
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);

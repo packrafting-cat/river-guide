@@ -85,7 +85,7 @@ function creditsHtml(s) {
   if (ext.length) li.push(`<b>Información enlazada:</b> ${ext.map((id) => src(id)).join(', ')}. Solo enlazamos: el contenido es de cada fuente.`);
   if (s.books?.length) li.push(`<b>Bibliografía:</b> ${s.books.map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">${esc(b.title)}</a>`).join(', ')}.`);
   if (s.topo) li.push(`<b>Topo:</b> ${src('topos-dirk', 'Topos Dirk©')}, de Dirk Höwing.`);
-  for (const st of s.flow?.stations || []) li.push(`<b>Caudal:</b> ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.name || st.src)}</a>` : esc(st.name || st.src)}${st.label ? ` · ${esc(st.label)}` : ''}${lic(st.src) || lic(String(st.src).split('-')[0])}. Valores en tiempo real sin validar.`);
+  for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) li.push(`<b>${st.note ? "Caudal · referencia orientativa" : "Caudal"}:</b> ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.name || st.src)}</a>` : esc(st.name || st.src)}${st.label ? ` · ${esc(st.label)}` : ''}${lic(st.src) || lic(String(st.src).split('-')[0])}. Valores en tiempo real sin validar.`);
   if (s.flow?.min || s.flow?.good || s.flow?.max) li.push('<b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.');
   if (s.start) li.push(`<b>Meteo:</b> ${src('open-meteo', 'Open-Meteo')} y ${src('windy', 'Windy')}. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).`);
   li.push('<b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.');
@@ -199,7 +199,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     days.length ? ['Último descenso', esc(fmtDate(days[0]))] : null,
   ].filter(Boolean);
   const f = s.flow || {};
-  const live = (f.stations || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
+  const live = (f.stations || []).length > 0 || (f.references || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
   const hasFlow = f.min || f.good || f.max || f.gauge || live;
   const draft = s.blogState === 'draft';
   const links = LINKS.filter(([k]) => s.links?.[k] && !(k === 'video' && s.videos?.length)).map(([k, label, cls]) =>
@@ -208,7 +208,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
       : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
-    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live || f.ranges?.length ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, station: f.station || null, ranges: f.ranges || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,
+    id: s.id, start: s.start, end: s.end, track: !!s.track, loop: !!s.track?.loop, kind: s.kind || null, flatwater: !!s.flatwater, gmin: s.gmin ?? null, gmax: s.gmax ?? null, grade: s.grade || null, profileRef: s.profileRef || null, color: colorFor(s), flow: live || f.ranges?.length ? { min: f.min || null, good: f.good || null, max: f.max || null, units: f.units || null, gauge: f.gauge || null, gaugeUrl: f.gaugeUrl || null, stations: f.stations || null, ...(f.references?.length ? { references: f.references } : {}), station: f.station || null, ranges: f.ranges || null } : null, links: live && s.links?.rivermap ? { rivermap: s.links.rivermap } : null,
     image: s.image, imageFull: s.imageFull, imageAlt: s.imageAlt || title, imageCaption: s.imageCaption, gallery: s.gallery || null, albums: s.albums || null, highlights: s.highlights || null, blog: s.links?.blog || null, draft: s.blogState === 'draft', blogState: s.blogState || null, river: s.river, section: s.section,
     title, url, km: s.track?.km || s.km || null, split: s.split || null,
     points: (s.points || []).filter((p) => p.lat != null).map((p) => ({ t: p.type, n: p.name, g: p.grade, pk: p.pk, la: p.lat, lo: p.lon })),
@@ -330,7 +330,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">Rango orientativo de Packrafting.cat.</p>` : ''}
+        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor propio${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : "Rango orientativo de Packrafting.cat."}</p>` : ''}
         ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}
@@ -388,7 +388,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=27"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=28"></script>');
 }
 
 const mainBasin = (list) => {
@@ -459,14 +459,14 @@ function riverPage(name, list, t, site, days = []) {
   const items = list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}${nDays.get(x.id) ? ` · <span>${nDays.get(x.id)} descenso${nDays.get(x.id) > 1 ? 's' : ''}</span>` : ''}${x.rating ? ` · ${stars(x.rating)}` : ''}</small>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</span></a></li>`).join('');
 
   // --- Caudal ahora: tramos de río con estación, enlace de medidor, Rivermap o rango
-  const flowList = list.filter((s) => s.kind === 'river' && (s.flow?.stations?.length || s.flow?.gaugeUrl || s.links?.rivermap || s.flow?.ranges?.length));
+  const flowList = list.filter((s) => s.kind === 'river' && (s.flow?.stations?.length || s.flow?.references?.length || s.flow?.gaugeUrl || s.links?.rivermap || s.flow?.ranges?.length));
   const withApi = flowList.filter((s) => s.flow?.stations?.some((x) => x.api));
   const flowOrder = [...withApi, ...flowList.filter((s) => !withApi.includes(s))];
   const stations = new Map();
-  for (const s of list) for (const x of s.flow?.stations || []) {
+  for (const s of list) for (const x of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) {
     const k = x.api ? `${x.src}:${x.id}` : x.url;
-    if (!stations.has(k)) stations.set(k, { ...x, n: 0 });
-    stations.get(k).n++;
+    if (!stations.has(k)) stations.set(k, { ...x, n: 0, refN: 0 });
+    if (x.note) stations.get(k).refN++; else stations.get(k).n++;
   }
   const stList = [...stations.values()].sort((a, b) => Number(b.api) - Number(a.api) || b.n - a.n);
 
@@ -543,7 +543,7 @@ function riverPage(name, list, t, site, days = []) {
       </section>
 
       ${flowList.length ? `<section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
-        <p class="note">Estado de navegación de cada tramo según el último dato de su estación y el rango recomendado.</p>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
         <ul class="rio-flow">${flowOrder.map((s, i) => `<li><a class="rio-flow-name" href="${esc(s.page)}"><i class="gb" style="background:${colorFor(s)}">${esc(s.grade || '–')}</i>${esc(s.section)}</a><div data-rio-flow="${i}"></div></li>`).join('')}</ul>
       </section>` : ''}
 
@@ -566,7 +566,7 @@ function riverPage(name, list, t, site, days = []) {
         ${riverLinks.length ? `<div class="links">${riverLinks.join('')}</div>` : ''}
         ${usedCols.length ? `<div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th>${usedCols.map(([k, l]) => `<th>${srcIcon(k)}${l}</th>`).join('')}</tr></thead>
           <tbody>${list.map((s) => `<tr><td><a href="${esc(s.page)}">${esc(s.section)}</a></td>${usedCols.map(([k, l]) => `<td>${s.links?.[k] ? `<a href="${esc(s.links[k])}" target="_blank" rel="noopener" title="${esc(l)} · ${esc(s.section)}">↗</a>` : '<span class="na">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-        ${stList.length ? `<h3>Estaciones de aforo</h3><ul class="rio-stations">${stList.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.id || x.name)} ↗</a><small>${esc(x.name || x.src || '')}${x.api ? ' · con gráfica en la ficha' : ' · solo enlace'} · ${x.n} tramo${x.n > 1 ? 's' : ''}</small></li>`).join('')}</ul>` : ''}
+        ${stList.length ? `<h3>Estaciones de aforo</h3><ul class="rio-stations">${stList.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.id || x.name)} ↗</a><small>${esc(x.name || x.src || '')}${x.api ? ' · con gráfica en la ficha' : ' · solo enlace'} · ${x.n} tramo${x.n > 1 ? 's' : ''} con medidor propio${x.refN ? ` · ${x.refN} orientativo${x.refN > 1 ? "s" : ""}` : ""}</small></li>`).join('')}</ul>` : ''}
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>` : ''}
 
@@ -577,7 +577,7 @@ function riverPage(name, list, t, site, days = []) {
   </main>
   <script type="application/json" id="rio-data">${JSON.stringify({ river: name, map: mapData, flow: flowData }).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=2"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
 }
 
 // Lista de tramos (misma tarjeta que la página del río).
@@ -645,7 +645,7 @@ function basinPage(name, list, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=2"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
 }
 
 /** Índice de cuencas: /cuencas/. Primero las demarcaciones españolas; después, el resto por país. */
@@ -801,7 +801,7 @@ function placePage(g, parent, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=2"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
 }
 
 /** Índice /paises/: cada país con sus regiones. */

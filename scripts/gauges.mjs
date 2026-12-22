@@ -105,16 +105,41 @@ const DHMZ = {
 const ACA_VIEWER ='https://aplicacions.aca.gencat.cat/aetr/vishid/';
 const hostName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
 
+/**
+ * Referencias revisadas editorialmente, independientes de los medidores propios y sus rangos.
+ * Se recalculan también al reutilizar fichas de disco: eliminar la entrada elimina la referencia.
+ */
+export function applyGaugeReferences(sections, config) {
+  for (const s of sections) {
+    if (s.flow) delete s.flow.references;
+    const refs = config[s.id];
+    if (!refs?.length || s.kind !== 'river') continue;
+    const own = stationsForFlow(s.flow);
+    const out = [];
+    for (const ref of refs) {
+      const st = gaugeStations(ref.url, ref.label)[0];
+      if (!st?.api || !st.id || !ref.label?.trim() || !ref.note?.trim()) throw new Error(`Referencia de caudal inválida: ${s.id}`);
+      if ([...own, ...out].some(x => x.src === st.src && x.id === st.id)) continue;
+      out.push({ ...st, note: ref.note, ...(ref.sourceSection ? { sourceSection: ref.sourceSection } : {}) });
+    }
+    if (out.length) (s.flow ||= {}).references = out;
+  }
+}
+
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
 export function flowStationList(sections) {
   const map = new Map();
   for (const s of sections) {
-    for (const st of s.flow?.stations || []) {
+    for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) {
+      const reference = (s.flow?.references || []).includes(st);
       // El SAIH Ebro entra aunque aún no se muestre en las fichas: así el recolector ya puede guardar lecturas.
       if (!st.api && !(st.src === 'saih-ebro' && st.id)) continue;
       const k = `${st.src}:${st.id}`;
       const e = map.get(k) || { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [] };
-      e.tramos.push(s.id);
+      if (reference) {
+        const ids = (e.referenceTramos ||= []);
+        if (!ids.includes(s.id)) ids.push(s.id);
+      } else if (!e.tramos.includes(s.id)) e.tramos.push(s.id);
       map.set(k, e);
     }
   }
@@ -162,8 +187,23 @@ export function gaugeSummary(sections) {
   let withGauge = 0;
   let withApi = 0;
   const missing = [];
+  const references = [];
+  let withReference = 0, referenceOnlyApi = 0;
   for (const s of sections) {
     const stations = stationsForFlow(s.flow);
+    const refs = s.flow?.references || [];
+    if (refs.length) {
+      withReference++;
+      if (!hasApiGauge(s.flow)) referenceOnlyApi++;
+      for (const st of refs) {
+        references.push({ id: s.id, r: s.river, s: s.section, c: s.country, url: st.url, src: st.src, code: st.id, label: st.label, note: st.note, sourceSection: st.sourceSection || null, api: !!st.api });
+        const b = (bySource[st.src] ||= { name: st.name, api: false, tramos: new Set(), stations: new Set() });
+        b.references ||= new Set();
+        b.references.add(s.id);
+        b.stations.add(st.id);
+        b.api ||= !!st.api;
+      }
+    }
     if (!stations.length) {
       if (s.verified && s.kind === 'river') missing.push({ id: s.id, r: s.river, s: s.section, c: s.country });
       continue;
@@ -191,9 +231,9 @@ export function gaugeSummary(sections) {
     }
   }
   return {
-    withGauge, withApi, missing: missing.length,
+    withGauge, withApi, withReference, referenceOnlyApi, references, missing: missing.length,
     bySource: Object.fromEntries(Object.entries(bySource).sort((a, b) => b[1].tramos.size - a[1].tramos.size)
-      .map(([k, v]) => [k, { name: v.name, api: v.api, tramos: v.tramos.size, estaciones: v.stations.size }])),
+      .map(([k, v]) => [k, { name: v.name, api: v.api, tramos: v.tramos.size, estaciones: v.stations.size, orientativos: v.references?.size || 0 }])),
     generic, unknown, missingList: missing,
   };
 }

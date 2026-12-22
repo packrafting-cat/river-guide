@@ -69,3 +69,47 @@ test('las tres auditorías proponen solo a tramos que aún no tienen una estaci�
     assert.deepEqual((await suggestArsoGauges([section('arso-aprobado',[riverapp,arso].join('\n'),si),section('arso-falta',riverapp,si)],arsoCache)).map(x=>x.id), ['arso-falta']);
   } finally { await rm(dir,{recursive:true,force:true}); }
 });
+
+test('referencia del Lima: conserva Casabasciana, recoge Lucchio y nunca genera alertas para T5', async () => {
+  const { applyGaugeReferences, flowAlertList } = await import('./gauges.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const config = JSON.parse(await readFile(new URL('./gauge-references.json', import.meta.url), 'utf8'));
+  const t5 = section('lima-t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene', 'https://io.adafruit.com/sebi1967/dashboards/idrometro-lima');
+  t5.flow.gauge = 'Casabasciana';
+  t5.flow.ranges = [{ src: 'Rivermap', on: 'h', min: .45, gmin: .65, gmax: 1.3 }];
+  const t4 = section('lima-t4-media-ponte-nero-ponte-militare-di-cevoli', config[t5.id][0].url);
+  t4.flow.ranges = [{ src: 'Rivermap', on: 'h', min: 1.25, gmin: 1.4, gmax: 1.8 }];
+  applyGaugeReferences([t4, t5], config);
+  assert.equal(t5.flow.stations[0].src, 'adafruit');
+  assert.equal(t5.flow.references[0].id, 'TOS02004231');
+  assert.equal(hasApiGauge(t5.flow), false);
+  assert.deepEqual(flowAlertList([t4,t5]).map(x => x.id), [t4.id]);
+  assert.deepEqual(flowStationList([t4,t5]).map(s=>[s.id,s.tramos,s.referenceTramos]), [['TOS02004231',[t4.id],[t5.id]]]);
+  const a = gaugeSummary([t4,t5]);
+  assert.equal(a.withApi, 1);
+  assert.equal(a.withReference, 1);
+  assert.equal(a.referenceOnlyApi, 1);
+  assert.equal(a.bySource['cfr-toscana'].estaciones, 1);
+  assert.equal(a.bySource['cfr-toscana'].orientativos, 1);
+  assert.equal(a.references[0].id, t5.id);
+  applyGaugeReferences([t4,t5], config);
+  assert.equal(t5.flow.references.length, 1);
+  applyGaugeReferences([t4,t5], {});
+  assert.equal(t5.flow.references, undefined);
+});
+
+test('referencia sin medidor propio y con medidor propio posterior', async () => {
+  const { applyGaugeReferences, flowAlertList } = await import('./gauges.mjs');
+  const s = section('new','');
+  s.flow.ranges = [{src:'Rivermap',on:'h',min:1,max:2}];
+  const config = { new: [{ url: hub, label: 'Ref', note: 'No representa el tramo.' }] };
+  applyGaugeReferences([s],config);
+  assert.deepEqual(flowAlertList([s]),[]);
+  assert.deepEqual(flowStationList([s])[0].tramos,[]);
+  assert.equal(gaugeSummary([s]).missing,1);
+  s.flow.stations = gaugeStations(hub);
+  applyGaugeReferences([s],config);
+  assert.equal(s.flow.references,undefined);
+  assert.equal(flowAlertList([s]).length,1);
+  assert.throws(()=>applyGaugeReferences([s],{new:[{url:riverapp,label:'No API',note:'No API'}]}));
+});

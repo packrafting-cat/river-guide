@@ -5,14 +5,14 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=16';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=9';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=10';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
 import { placePath } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=4';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -180,7 +180,7 @@ function renderFlow(list) {
   if (!tracksData || !flowReady() || !map.hasLayer(flowLayer)) return;
   const items = list.filter((s) => s.t === 'river' && tracksData[s.id]).map((s) => ({ s, l: flowOf(s).l }));
   // Los que no tienen dato van debajo, más finos y con trazo discontinuo.
-  const noData = (l) => l === 'none' || l === 'stale';
+  const noData = (l) => l === 'none' || l === 'stale' || l === 'reference';
   items.sort((a, b) => noData(b.l) - noData(a.l));
   for (const { s, l } of items) {
     const grey = noData(l);
@@ -585,7 +585,7 @@ function detailHtml(d) {
   const live = hasLiveFlow(d);
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <section class="block"><h3>Caudal</h3>
-      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">Rango orientativo de Packrafting.cat.</p>` : ''}
+      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor propio${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : "Rango orientativo de Packrafting.cat."}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';

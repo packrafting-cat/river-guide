@@ -451,9 +451,14 @@ async function levels(db, env, request) {
   const now = Date.now();
   // Estaciones de cada tramo: primero en el orden de la ficha (flow-alerts.json) y después el resto.
   const of = new Map([...alerts.values()].map((a) => [a.id, [...a.stations]]));
+  const references = new Map();
   let late = 0;
   for (const [key, s] of allowedList) {
     if (SOURCES[s.src] && !SOURCES[s.src].pushed && now - (rows.get(key)?.fetched || 0) > TTL) late++;
+    for (const id of s.referenceTramos || []) {
+      if (!references.has(id)) references.set(id, []);
+      references.get(id).push({ key, station: s.name || s.id });
+    }
     for (const id of s.tramos || []) {
       if (!of.has(id)) of.set(id, []);
       if (!of.get(id).includes(key)) of.get(id).push(key);
@@ -472,6 +477,16 @@ async function levels(db, env, request) {
     const j = js.find((x) => x.fresh) || js[0];
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
     tramos[id] = { l, on: j.on, v: j.v, t: j.t };
+  }
+  // Una referencia nunca entra en judge con rangos ni sustituye una lectura directa disponible.
+  for (const [id, refs] of references) {
+    if (tramos[id]) continue;
+    const values = refs.map(ref => {
+      const r = rows.get(ref.key);
+      const j = judge(r?.last_t ? { t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th } : null, []);
+      return j ? { l: 'reference', on: j.on, v: j.v, t: j.t, reference: ref.station, stale: now - j.t > freshMs(ref.key.split(':')[0]) } : null;
+    }).filter(Boolean);
+    tramos[id] = values.find(x => !x.stale) || values[0] || { l: 'reference', reference: refs[0].station };
   }
   return json({ now, late, tramos }, 200, 'public, max-age=30');
 }
@@ -497,3 +512,4 @@ export async function onRequest({ request, env, params }) {
     return json({ error: String(e?.message || e) }, 500);
   }
 }
+

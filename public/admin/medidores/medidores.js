@@ -12,13 +12,17 @@ const withId = Object.values(g.bySource || {}).reduce((n, b) => n + b.estaciones
 const apiTramos = g.withApi ?? Object.values(g.bySource || {}).filter((b) => b.api).reduce((n, b) => n + b.tramos, 0);
 $('#kpis').innerHTML = [
   [g.withGauge, 'tramos con enlace de medidor'],
-  [apiTramos, 'tramos con fuente con API (caudal en directo posible)'],
+  [apiTramos, 'tramos con medidor propio con API'],
+  [g.withReference ?? 0, 'tramos con medidor orientativo'],
+  [g.referenceOnlyApi ?? 0, 'tramos con API solo orientativa'],
   [withId, 'estaciones distintas identificadas'],
   [(g.generic?.length || 0) + (g.unknown?.length || 0), 'enlaces sin estación concreta'],
   [g.missing, 'tramos verificados de río sin medidor'],
   [g.suggest?.length ?? '–', 'estaciones propuestas (Francia, Cataluña, Eslovenia)'],
 ].map(([n, t]) => `<div class="kpi"><b>${esc(n ?? 0)}</b><small>${esc(t)}</small></div>`).join('');
 
+const refs = g.references || [];
+$('#references').innerHTML = refs.length ? `<table><tr><th>Tramo</th><th>Medidor orientativo</th><th>Motivo y límites</th></tr>${refs.map(x => `<tr><td>${tramo(x)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.code)}</a> <span class="muted">${esc(x.code)}</span>${x.sourceSection ? `<br><a href="/?t=${encodeURIComponent(x.sourceSection)}">Tramo de referencia ↗</a>` : ''}</td><td>${esc(x.note)}<br><span class="muted">Sin rangos ni alertas de navegación.</span></td></tr>`).join('')}</table>` : '<p class="muted">No hay referencias orientativas configuradas.</p>';
 const sug = g.suggest || [];
 $('#suggest').innerHTML = sug.length ? `<table><tr><th>Tramo</th><th>Estación propuesta</th><th class="n">Distancia</th><th>Confianza</th><th>Ahora</th><th></th></tr>${sug.map((x) => `<tr>
   <td>${tramo(x)}</td>
@@ -28,7 +32,7 @@ $('#suggest').innerHTML = sug.length ? `<table><tr><th>Tramo</th><th>Estación p
   <td>${approveBtn({ rows: x.row, col: 'medidorUrl', url: x.url, label: `${x.r} · ${x.s} → ${x.name}` })} <button type="button" data-copy="${esc(x.url)}">Copiar enlace</button></td></tr>`).join('')}</table>`
   : '<p class="muted">No hay propuestas pendientes.</p>';
 
-$('#sources').innerHTML = `<table><tr><th>Fuente</th><th class="n">Tramos</th><th class="n">Estaciones</th><th>API abierta</th></tr>${Object.entries(g.bySource || {}).map(([k, b]) => `<tr><td>${esc(b.name || k)}</td><td class="n">${b.tramos}</td><td class="n">${b.estaciones}</td><td>${b.api ? '✅' : '—'}</td></tr>`).join('')}</table>`;
+$('#sources').innerHTML = `<table><tr><th>Fuente</th><th class="n">Tramos propios</th><th class="n">Orientativos</th><th class="n">Estaciones</th><th>API abierta</th></tr>${Object.entries(g.bySource || {}).map(([k, b]) => `<tr><td>${esc(b.name || k)}</td><td class="n">${b.tramos}</td><td class="n">${b.orientativos || 0}</td><td class="n">${b.estaciones}</td><td>${b.api ? '✅' : '—'}</td></tr>`).join('')}</table>`;
 
 const gen = [...(g.generic || []), ...(g.unknown || [])];
 $('#generic').innerHTML = gen.length ? `<table><tr><th>Tramo</th><th>Fuente</th><th>Enlace actual</th></tr>${gen.map((x) => `<tr><td>${tramo(x)}</td><td>${esc(x.src || '¿?')}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(short(x.url))}</a></td></tr>`).join('')}</table>` : '<p class="muted">Ninguno.</p>';
