@@ -30,6 +30,9 @@ export function findSections(index, { river = '', country = '', start = null, en
   return { river: mine, same, near };
 }
 
+/** Países en los que la guía ya tiene un río con ese nombre. */
+export const countriesOf = (index, river) => [...new Set(findSections(index, { river }).river.map((s) => s.c).filter(Boolean))];
+
 /** Nombres de río de la guía, sin repetir, para sugerir mientras se escribe. */
 export function riverNames(index) {
   const m = new Map();

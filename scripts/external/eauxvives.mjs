@@ -26,6 +26,7 @@ async function riverList(log) {
     }
   }
   log(`Eaux-Vives: ${out.length} ríos en la lista`);
+  if (out.length > 100) await writeJson(path.join(CACHE, 'eauxvives-rivers.json'), out); // para el índice por río
   return out;
 }
 

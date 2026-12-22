@@ -10,6 +10,11 @@ test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
   assert.deepEqual(parsePoint('42,1234 1,5678'), [42.1234, 1.5678]);
   assert.deepEqual(parsePoint('https://www.google.com/maps/place/X/@42.1,1.2,15z/data=!3d42.333!4d1.444'), [42.333, 1.444]);
   assert.deepEqual(parsePoint('https://maps.google.com/?q=42.5,-1.25'), [42.5, -1.25]);
+  const near = (t, a, b) => { const p = parsePoint(t); assert.ok(p && Math.abs(p[0] - a) < 1e-4 && Math.abs(p[1] - b) < 1e-4, `${t} → ${p}`); };
+  for (const t of ['40°23\'13.7"N 4°53\'50.9"W', '40° 23’ 13,7” N, 4° 53’ 50,9” O', '40º23′13.7″N 4º53′50.9″W', '40°23.2283\'N 4°53.8483\'W', 'N40 23 13.7 W4 53 50.9', '40.387139°N 4.897472°W', "40°23'13.7''N 4°53'50.9''W",
+    'https://www.google.com/maps/place/40%C2%B023\'13.7%22N+4%C2%B053\'50.9%22W/@40.38,-4.89,17z']) near(t, 40.387139, -4.897472);
+  near('33°51\'25"S 151°12\'55"E', -33.856944, 151.215278);
+  assert.equal(parsePoint('40°73\'N 4°53\'W'), null);
   for (const bad of ['https://maps.app.goo.gl/abc', 'Sort', '95.1, 3.2', '']) assert.equal(parsePoint(bad), null);
 });
 

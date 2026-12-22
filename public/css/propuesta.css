@@ -171,3 +171,22 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .pp-flow-row label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
 .pp-flow-row input { font: inherit; font-size: 16px; font-weight: 400; width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid #c9d5db; border-radius: 8px; padding: 8px 10px; background: #fff; color: #0f1f2a; }
 @media (max-width: 640px) { .pp-flow-row { grid-template-columns: 1fr 1fr; } }
+
+/* País bloqueado cuando el río ya está en la guía */
+.pp-form input[readonly] { background-color: #eef2f4; background-image: none; color: #3c5260; }
+.pp-country p { margin: 6px 0 0; font-size: 14px; color: #3c5260; }
+.pp-link { font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; border: 0; padding: 4px 0; background: none; color: #0b5f5c; text-decoration: underline; cursor: pointer; text-align: left; }
+.pp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.pp-chips button { font: inherit; min-height: 44px; border: 1px solid #b5c8cf; border-radius: 999px; padding: 6px 16px; background: #fff; color: #0f1f2a; cursor: pointer; }
+.pp-chips button[aria-pressed="true"] { background: #0b2230; border-color: #0b2230; color: #fff; }
+
+/* Búsqueda en otras guías */
+#pp-ext { margin-top: 12px; }
+.pp-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b5c8cf; border-top-color: #19a7a0; border-radius: 50%; vertical-align: -2px; animation: pp-spin .8s linear infinite; }
+@keyframes pp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pp-spin { animation-duration: 3s; } }
+.pp-src .pp-btn { flex: none; } .pp-src .pp-btn[aria-pressed="true"] { background: #0b2230; border-color: #0b2230; color: #fff; }
+.pf-src { margin: 0; padding-left: 20px; } .pf-src a { color: #0b5f5c; overflow-wrap: anywhere; }
+
+/* Botones del asistente siempre a la vista: la página crece mientras llegan resultados */
+.pp-wiz .pp-wiz-nav { position: sticky; bottom: 0; z-index: 500; background: #fff; margin: 16px -20px -18px; padding: 12px 20px 14px; border-top: 1px solid #e3ebef; border-radius: 0 0 14px 14px; }

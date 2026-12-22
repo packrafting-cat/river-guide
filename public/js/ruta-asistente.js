@@ -2,9 +2,9 @@
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { TRANSPORTS } from '/js/ficha-editable.js?v=6';
-import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
-import { loadIndex, findSections, riverNames } from '/js/tramo-existente.js?v=1';
-import { mountSources, keepSource } from '/js/puntos-fuentes.js?v=1';
+import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=2';
+import { loadIndex, findSections, riverNames, countriesOf, riverKey } from '/js/tramo-existente.js?v=2';
+import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const pointsOf = (f) => ({
@@ -47,7 +47,7 @@ const area = (label, k, f, ph) => `<label class="wide">${label}<textarea data-k=
 
 export const STEPS = {
   river: { title: '¿Qué río has bajado?', has: (f) => !!f.river,
-    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'list="pp-rivers" autocomplete="off" required')}${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><datalist id="pp-rivers"></datalist><div id="pp-dup"></div>`,
+    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'list="pp-rivers" autocomplete="off" required')}<div class="pp-country">${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}<div id="pp-lock"></div></div>${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><datalist id="pp-rivers"></datalist><div id="pp-dup"></div><div id="pp-ext" aria-live="polite"></div>`,
     async mount(root, f, read) {
       const box = root.querySelector('#pp-dup'), input = root.querySelector('[data-k="river"]'), country = root.querySelector('[data-k="country"]');
       countryPicker(country);
@@ -56,8 +56,73 @@ export const STEPS = {
       if (dl) dl.innerHTML = names.map((n) => `<option value="${esc(n.r)}">${esc(n.c)}</option>`).join('');
       let n = 0;
       const check = async () => { read(); const i = ++n; const h = await existingHtml({ river: f.river, country: f.country }); if (i === n && box.isConnected) box.innerHTML = h; };
-      input.addEventListener('change', check); country.addEventListener('change', check);
-      if (f.river) check();
+      // Tramos de otras guías que no tenemos: se buscan en cuanto hay río, sin esperar a nadie.
+      const ext = root.querySelector('#pp-ext');
+      let asked = '';
+      const discover = () => {
+        const k = [riverKey(f.river), f.country, f._other].join('|');
+        if (k === asked) return;
+        asked = k;
+        if (f._ext && f._ext.river !== riverKey(f.river)) pick(null);
+        mountDiscovery(ext, f, () => f._ext, pick);
+      };
+      function pick(x) {
+        const old = f._ext, sec = root.querySelector('[data-k="section"]');
+        if (old) { // quita lo que puso el anterior, si no se ha cambiado
+          for (const [k, v] of Object.entries(old.put)) if (f[k] === v) delete f[k];
+          setSource(f, null, old); delete f._ext;
+        }
+        if (x) {
+          const put = { section: x.name };
+          if (x.start) Object.assign(put, { startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: `${x.src} · ${x.name} (${x.license}) ${x.url}` });
+          if (x.km) put.km = String(x.km).replace('.', ',');
+          if (x.grade) put.difficulty = x.grade;
+          for (const k of Object.keys(put)) if (k !== 'section' && f[k]) delete put[k]; // lo escrito a mano manda
+          if (put.startLat === undefined || put.endLat === undefined) for (const k of ['startLat', 'startLon', 'endLat', 'endLon', 'pointsFrom']) delete put[k];
+          Object.assign(f, put);
+          setSource(f, { name: `${x.src} · ${f.river} · ${x.name}`, url: x.url });
+          f._ext = { url: x.url, river: riverKey(f.river), put };
+        }
+        sec.value = f.section || '';
+        read();
+      }
+      // Si el río ya está en la guía, el país es el suyo y no se cambia, salvo que se diga que es otro río.
+      const lockBox = root.querySelector('#pp-lock'), index = await loadIndex();
+      let own = f.country || '', auto = false; // lo que puso la persona / lo que hemos puesto nosotros
+      const setCountry = (es) => { country.value = countryLabel(es); read(); };
+      const lock = () => {
+        const list = countriesOf(index, input.value), key = riverKey(input.value);
+        const other = f._other === key;
+        if (!list.length || other) {
+          if (country.readOnly || (auto && !list.length)) { country.readOnly = false; setCountry(own); }
+          auto = false;
+          lockBox.innerHTML = other && list.length ? '<button type="button" class="pp-link" data-same>Es el río que ya está en la guía</button>' : '';
+          return;
+        }
+        if (list.length > 1) {
+          country.readOnly = true;
+          if (!list.includes(canonicalCountry(country.value))) setCountry('');
+          lockBox.innerHTML = `<p>Hay ríos con este nombre en varios países. ¿Cuál es?</p><div class="pp-chips">${list.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${canonicalCountry(country.value) === c}">${esc(countryLabel(c))}</button>`).join('')}</div><button type="button" class="pp-link" data-other>Es otro río, en otro país</button>`;
+        } else {
+          if (!country.readOnly || canonicalCountry(country.value) !== list[0]) setCountry(list[0]);
+          country.readOnly = true;
+          lockBox.innerHTML = '<p>🔒 Es el país de este río en la guía.</p><button type="button" class="pp-link" data-other>Es otro río, en otro país</button>';
+        }
+        auto = true;
+      };
+      lockBox.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.c) setCountry(b.dataset.c);
+        else if ('other' in b.dataset) { f._other = riverKey(input.value); if (countriesOf(index, input.value).includes(own)) own = ''; } else delete f._other;
+        lock(); check(); discover();
+        if ('other' in b.dataset) country.focus();
+      });
+      let t = 0, t2 = 0;
+      input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { if (root.isConnected) lock(); }, 250); clearTimeout(t2); t2 = setTimeout(() => { if (root.isConnected) { read(); check(); discover(); } }, 900); });
+      input.addEventListener('change', () => { clearTimeout(t); clearTimeout(t2); lock(); check(); discover(); });
+      country.addEventListener('change', () => { if (!country.readOnly) own = canonicalCountry(country.value); check(); discover(); });
+      if (f.river) { lock(); check(); discover(); }
     } },
   points: { title: '¿Dónde se entra y dónde se sale?', help: 'Con estos dos puntos dibujamos el recorrido por el río.', has: (f) => !!(f.startLat && f.endLat),
     html: () => '<div id="pp-src"></div><div id="pp-pick"></div><div id="pp-dup"></div>',
@@ -76,7 +141,7 @@ export const STEPS = {
       };
       const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: moved });
       mountSources(root.querySelector('#pp-src'), f, pk, (x) => {
-        picked = x; f.pointsFrom = x.from;
+        setSource(f, x.source, picked?.source); picked = x; f.pointsFrom = x.from;
         pk.set(x); moved(x);
         root.querySelector('#pp-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
       });
@@ -125,12 +190,15 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
     body.addEventListener('input', () => { read(); root.querySelector('[data-err]').hidden = true; });
     s.mount?.(body, f, read);
     const go = (n) => { i = n; if (i >= steps.length) onDone(f); else draw(); };
+    // Sin esto, al pulsar se dispara antes el «change» del campo, la página se mueve y el toque se pierde.
+    root.querySelector('.pp-wiz-nav').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
     root.querySelector('[data-back]').onclick = () => { read(); if (i) go(i - 1); else onExit(); };
     root.querySelector('[data-skip]')?.addEventListener('click', () => { onSave(f); onStep(k, f); go(i + 1); });
     root.querySelector('[data-next]').onclick = () => {
-      read(); onSave(f);
+      root.querySelector('[data-k="river"]')?.dispatchEvent(new Event('change')); read(); onSave(f);
       const err = root.querySelector('[data-err]');
       if (k === 'river' && !f.river) { err.textContent = 'Escribe el nombre del río para seguir.'; err.hidden = false; body.querySelector('input').focus(); return; }
+      if (k === 'river' && root.querySelector('#pp-lock .pp-chips') && !f.country) { err.textContent = 'Elige en qué país está el río.'; err.hidden = false; return; }
       if (k === 'hazards' && flowError(f)) { err.textContent = flowError(f); err.hidden = false; return; }
       const date = body.querySelector('input[type="date"]');
       if (date && date.value > today()) { err.textContent = 'La fecha no puede ser futura.'; err.hidden = false; date.focus(); return; }

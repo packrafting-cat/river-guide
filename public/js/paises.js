@@ -89,11 +89,13 @@ export function countryPicker(el) {
     if (text && items.length) mark(0);
   };
   // Con un país ya puesto se abre la lista entera, para poder cambiarlo.
-  const openAll = () => { if (!box) open(countries().some((c) => c.keys.includes(key(get()))) ? '' : get()); };
+  const locked = () => el.readOnly || el.getAttribute('contenteditable') === 'false';
+  const openAll = () => { if (!box && !locked()) open(countries().some((c) => c.keys.includes(key(get()))) ? '' : get()); };
   el.addEventListener('focus', openAll);
   el.addEventListener('click', openAll);
-  el.addEventListener('input', (e) => { if (e.isTrusted) open(get()); });
+  el.addEventListener('input', (e) => { if (e.isTrusted && !locked()) open(get()); });
   el.addEventListener('keydown', (e) => {
+    if (locked()) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!box) openAll(); mark(at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1)); }
     else if (e.key === 'Enter') { e.preventDefault(); if (box && at >= 0) choose(items[at]); else close(); }
     else if (e.key === 'Escape' && box) { e.stopPropagation(); close(); }

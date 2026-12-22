@@ -2,6 +2,7 @@
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
 import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=6';
 import { thin } from '/js/gpx-stats.js?v=1';
+import { sourceList } from '/js/puntos-fuentes.js?v=1';
 import { existingHtml } from '/js/ruta-asistente.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -228,6 +229,9 @@ const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${+iso.slice(8)}/${+iso.slice(5, 7)}/${iso.slice(0, 4)}` : '');
 const starsTxt = (n) => '⭐'.repeat(Math.max(0, Math.min(5, Number(n) || 0)));
 
+/** Enlace de una fuente de la propuesta (en la ficha publicada sale como botón de esa guía). */
+const srcUrl = (f, host) => sourceList(f).find((x) => new URL(x.url).hostname.endsWith(host))?.url || '';
+
 /** Valores por nombre de cabecera de la pestaña «Rutas». */
 function rowValues() {
   const f = ficha.get();
@@ -245,7 +249,7 @@ function rowValues() {
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
     'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': f.startLat && f.startLon ? '1' : '',
-    'wwGuideUrl': (f.pointsFrom || '').match(/https:\/\/whitewater\.guide\/\S+/)?.[0] || '', 'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
+    'wwGuideUrl': srcUrl(f, 'whitewater.guide'), 'eauxVivesUrl': srcUrl(f, 'eauxvives.org'), 'trailCodeUrl': srcUrl(f, 'thetrailcode.com'), 'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
     'Section': f.section, 'River': f.river, 'id': id,
   };
 }
@@ -286,7 +290,7 @@ function instructions() {
     '- Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
     v.Map ? '- Map = 1 porque está validada; Publish = n (no hay artículo en el blog).' : '- Deja Map vacío: la ruta no tiene embarque y no puede salir en el mapa todavía. Publish = n (no hay artículo en el blog).',
     ...(cur.gpx ? [] : ['- No hay GPX: deja vacías las columnas «GPX» y «KML».']),
-    '- Si faltan las columnas «Caudal Ideal Min», «Caudal Ideal Max» o «wwGuideUrl» y traen valor, créalas al final de la fila 1.',
+    '- Si faltan las columnas «Caudal Ideal Min», «Caudal Ideal Max», «wwGuideUrl» o «trailCodeUrl» y traen valor, créalas al final de la fila 1.',
     'Valores:',
     ...lines,
     `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,

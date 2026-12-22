@@ -66,7 +66,7 @@ async function ensure(db) {
 // Campos que acepta una propuesta (todos texto). El email y las notas privadas nunca se publican.
 const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
   'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
-  'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'pointsFrom', 'wikilocUrl', 'photosUrl', 'videoUrl',
+  'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'pointsFrom', 'sources', 'wikilocUrl', 'photosUrl', 'videoUrl',
   'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park'];
 function cleanFields(f) {
   const out = {};

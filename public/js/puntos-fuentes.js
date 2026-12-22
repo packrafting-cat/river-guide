@@ -1,12 +1,69 @@
 // Sugerencias de embarque y desembarque para /proponer/ a partir del río, el país y el tramo ya escritos:
 // los accesos de los tramos de la guía y los tramos de whitewater.guide con licencia abierta (/api/puntos).
 // Del resto de fuentes (Eaux-Vives, RiverApp, Trail Code…) solo se enlaza la ficha: no dejan copiar sus datos.
-import { loadIndex, findSections, riverKey } from '/js/tramo-existente.js?v=1';
+import { loadIndex, findSections, riverKey } from '/js/tramo-existente.js?v=2';
 import { lineKm } from '/js/point-picker.js?v=2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'a', 'al', 'y', 'en', 'the', 'to', 'of', 'tramo', 'section', 'rio', 'river']);
 const words = (s) => riverKey(s).split(' ').filter((w) => w.length > 1 && !STOP.has(w));
+
+/** Fuentes de la propuesta: una línea «Nombre · Tramo URL» por enlace (en la ficha salen como fuentes). */
+export const sourceList = (f) => String(f.sources || '').split('\n').map((l) => l.match(/^(.*?)\s+(https:\/\/\S+)$/)).filter(Boolean).map((m) => ({ name: m[1], url: m[2] }));
+export function setSource(f, add, drop) {
+  const list = sourceList(f).filter((x) => x.url !== drop?.url && x.url !== add?.url);
+  if (add) list.push(add);
+  if (list.length) f.sources = list.slice(-6).map((x) => `${x.name.replace(/\s+/g, ' ').slice(0, 140)} ${x.url}`).join('\n'); else delete f.sources;
+}
+
+const getPoints = (name) => fetch(`/api/puntos?rio=${encodeURIComponent(name)}`).then((r) => (r.ok ? r.json() : { sections: [] })).catch(() => ({ sections: [] }));
+let riversIndex = null;
+const loadRivers = () => (riversIndex ||= fetch('/data/fuentes-rios.json').then((r) => (r.ok ? r.json() : { rivers: {} })).catch(() => ({ rivers: {} })));
+const NAMES = { ev: 'Eaux-Vives', tc: 'The Trail Code' };
+
+/**
+ * Tramos de ese río en otras guías que la nuestra no tiene. Busca sin bloquear: pinta el aviso al momento
+ * y cada resultado cuando llega. onPick(tramo | null) al elegir o quitar uno.
+ */
+export async function mountDiscovery(box, f, picked, onPick) {
+  if (!box) return;
+  const token = {}; box.rgToken = token;
+  const alive = () => box.isConnected && box.rgToken === token;
+  if (riverKey(f.river).length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="pp-src-load"><i class="pp-spin" aria-hidden="true"></i> <span>Buscando tramos en nuestras fuentes habituales: whitewater.guide, Eaux-Vives y The Trail Code… Puedes seguir mientras tanto.</span></p>';
+  const index = await loadIndex(), key = riverKey(f.river);
+  const own = findSections(index, { river: f.river, country: f.country }).river;
+  // «Es otro río, en otro país»: lo de los tramos de la guía ya no sirve para situarlo.
+  const near = f._other === key ? [] : own.map((s) => s.p).filter(Boolean);
+  const far = f._other === key ? findSections(index, { river: f.river }).river.map((s) => s.p).filter(Boolean) : [];
+  const jobs = [
+    getPoints(own[0]?.r || f.river).then((d) => rank(d.sections || [], { section: f.section, near })
+      .filter((x) => !far.some((p) => lineKm(p, x.start) < 250) && !findSections(index, { start: x.start, end: x.end }).same.length)
+      .map((x) => ({ src: 'whitewater.guide', name: x.name || x.river, info: [x.region, x.km && `${String(x.km).replace('.', ',')} km`, x.grade].filter(Boolean).join(' · '), url: x.url, license: x.license, licenseUrl: x.licenseUrl, start: x.start, end: x.end, km: x.km, grade: x.grade }))),
+    loadRivers().then((d) => (d.rivers?.[key] || []).map(([s, name, path, country]) => ({ src: NAMES[s], name, info: country || '', url: (d.bases?.[s] || '') + path }))),
+  ];
+  const found = [];
+  let left = jobs.length;
+  const draw = () => {
+    if (!alive()) return;
+    const add = found.filter((x) => x.name), pages = found.filter((x) => !x.name);
+    const item = (x) => { const on = picked()?.url === x.url; return `<li><div><b>${esc(x.name)}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}<small><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.license ? ` · <a href="${esc(x.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.license)}</a>` : ''}</small></div>
+      <button type="button" class="pp-btn alt" data-add="${found.indexOf(x)}" aria-pressed="${on}">${on ? '✓ Elegido' : 'Elegir'}</button></li>`; };
+    box.innerHTML = `${left ? '<p class="pp-src-load"><i class="pp-spin" aria-hidden="true"></i> <span>Seguimos buscando…</span></p>' : ''}
+      ${add.length ? `<div class="pp-src"><b>Tramos de este río en otras guías</b><p>Si el tuyo no está en la nuestra, elígelo y rellenamos lo que sepamos. La guía de la que sale quedará como fuente.</p><ul>${add.slice(0, 4).map(item).join('')}</ul>${add.length > 4 ? `<details${add.slice(4).some((x) => picked()?.url === x.url) ? ' open' : ''}><summary>Ver más tramos</summary><ul>${add.slice(4).map(item).join('')}</ul></details>` : ''}</div>` : ''}
+      ${pages.length ? `<p class="pp-src-links"><span>Consúltalo también en:</span> ${pages.slice(0, 4).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}${x.info ? ` (${esc(x.info)})` : ''}</a>`).join(' ')}</p>` : ''}
+      ${!left && !found.length ? '<p class="pp-src-load">No hemos encontrado más tramos de este río en otras guías. Sigue y lo añadimos contigo.</p>' : ''}`;
+  };
+  box.onclick = (e) => {
+    const b = e.target.closest('[data-add]');
+    if (!b) return;
+    const x = found[+b.dataset.add];
+    onPick(picked()?.url === x.url ? null : x);
+    draw();
+    box.querySelector(`[data-add="${b.dataset.add}"]`)?.focus({ preventScroll: true });
+  };
+  for (const j of jobs) j.then((l) => found.push(...l)).catch(() => {}).finally(() => { left--; draw(); });
+}
 
 /** Ordena los tramos externos: primero los que comparten palabras con el nombre del tramo escrito. */
 export function rank(list, { section = '', near = [] } = {}) {
@@ -49,11 +106,12 @@ export async function mountSources(box, f, picker, onPick) {
   const own = findSections(await loadIndex(), { river: f.river, country: f.country }).river;
   if (!alive()) return;
   picker.access(accesses(own));
+  if (f.startLat && f.endLat) { box.innerHTML = ''; return; } // ya hay puntos (p. ej. del tramo elegido en el primer paso)
   box.innerHTML = '<p class="pp-src-load">Buscando puntos de este río en otras guías…</p>';
   // El nombre de la guía lleva los acentos bien puestos («Ésera»), y su buscador los distingue.
   const name = own[0]?.r || f.river;
   const [ext, links] = await Promise.all([
-    fetch(`/api/puntos?rio=${encodeURIComponent(name)}`).then((r) => (r.ok ? r.json() : { sections: [] })).catch(() => ({ sections: [] })),
+    getPoints(name),
     otherLinks(own[0]),
   ]);
   if (!alive()) return;
@@ -72,7 +130,7 @@ export async function mountSources(box, f, picker, onPick) {
     if (!b) return;
     const x = list[+b.dataset.src];
     box.querySelectorAll('[data-src]').forEach((o) => { o.textContent = o === b ? '✓ Puesto' : 'Usar'; });
-    onPick({ start: x.start, end: x.end, from: `whitewater.guide · ${x.river} · ${x.name} (${x.license}) ${x.url}` });
+    onPick({ start: x.start, end: x.end, from: `whitewater.guide · ${x.river} · ${x.name} (${x.license}) ${x.url}`, source: { name: `whitewater.guide · ${x.river} · ${x.name}`, url: x.url } });
   };
 }
 

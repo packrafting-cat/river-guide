@@ -8,10 +8,28 @@ const valid = (a, b) => {
   return Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? [+la.toFixed(6), +lo.toFixed(6)] : null;
 };
 
-/** Coordenadas escritas («42.1, 1.2» o «42,1 1,2») o enlace largo de Google Maps → [lat, lon] o null. */
+/** Grados con minutos y segundos: 40°23'13.7"N 4°53'50.9"W, 40° 23.228' N…, N 40 23 13.7 W 4 53 50.9 (O = oeste). */
+function parseDms(t) {
+  const NUM = '(\\d{1,3}(?:[.,]\\d+)?)', SEP = '\\s*[°ºd:\\s]\\s*', MIN = "\\s*['’′‘´:m\\s]?\\s*", SEC = `\\s*(?:"|”|″|“|''|’’|′′|s)?\\s*`;
+  const one = `${NUM}(?:${SEP}${NUM}(?:${MIN}${NUM})?)?${MIN}${SEC}[°º]?\\s*`;
+  const val = (d, m, s) => { const [a, b, c] = [d, m, s].map((x) => Number(String(x || 0).replace(',', '.'))); return b >= 60 || c >= 60 ? NaN : a + b / 60 + c / 3600; };
+  let m = t.match(new RegExp(`^${one}([NS])[\\s,;]*${one}([EWO])$`, 'i')), la, lo;
+  if (m) { la = [val(m[1], m[2], m[3]), m[4]]; lo = [val(m[5], m[6], m[7]), m[8]]; } else {
+    m = t.match(new RegExp(`^([NS])\\s*${one}[\\s,;]*([EWO])\\s*${one}$`, 'i'));
+    if (!m) return null;
+    la = [val(m[2], m[3], m[4]), m[1]]; lo = [val(m[6], m[7], m[8]), m[5]];
+  }
+  return valid(/s/i.test(la[1]) ? -la[0] : la[0], /[wo]/i.test(lo[1]) ? -lo[0] : lo[0]);
+}
+
+/** Coordenadas escritas («42.1, 1.2», «42,1 1,2» o 40°23'13.7"N 4°53'50.9"W) o enlace largo de Google Maps → [lat, lon] o null. */
 export function parsePoint(text) {
   let t = String(text || '').trim();
   try { t = decodeURIComponent(t); } catch { /* tal cual */ }
+  const dms = parseDms(t.replace(/\+/g, ' ').replace(/\s+/g, ' '));
+  if (dms) return dms;
+  const place = t.match(/\/place\/([^/@]+)/); // enlace de Google Maps a unas coordenadas en grados
+  if (place && !/!3d/.test(t)) { const p = parseDms(place[1].replace(/\+/g, ' ')); if (p) return p; }
   const N = '(-?\\d{1,3}\\.\\d+)';
   const m = t.match(new RegExp(`!3d${N}!4d${N}`))
     || t.match(new RegExp(`[?&/](?:q|query|ll|destination|search)[=/]${N},[\\s+]*${N}`))

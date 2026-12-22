@@ -48,6 +48,7 @@ function coordsOf(html) {
 
 export async function auditTrailCode(sections, log = console.log) {
   const all = await allSections(log);
+  if (all.length > 100) await writeJson(path.join(CACHE, 'trailcode-all.json'), all.map((t) => `${t.river}/${t.slug}`).sort()); // para el índice por río
   const rk = (t) => riverKey(t.river.replace(/-/g, ' '));
   const byRiver = new Map();
   for (const t of all) (byRiver.get(rk(t)) || byRiver.set(rk(t), []).get(rk(t))).push(t);
