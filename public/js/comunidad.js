@@ -1,3 +1,4 @@
+import { mountCommunityNotices } from './community-notices.js?v=1';
 // Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';
@@ -137,6 +138,7 @@ function correctionDialog(d) {
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      mountCommunityNotices(f, cid());
       f.querySelector('[data-close]').onclick = () => dlg.close();
     } else { msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.'; btn.disabled = false; }
   });
@@ -269,3 +271,4 @@ export function bindCommunity(root, d) {
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
   if (block) { bindForm(block, d); loadBlock(block, d); }
 }
+

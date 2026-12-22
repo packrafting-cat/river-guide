@@ -56,8 +56,8 @@ function loadLeaflet() {
 
 async function main() {
   const [roster, cal, index, photos, lists] = await Promise.all([
-    fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
-    fetch('/data/calendar.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch('/data/companeros.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch('/data/calendar.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     loadIndex().catch(() => []),
     fetch('/api/companions/public-photos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     route.id ? fetch('/api/companions/public-lists', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : {},
@@ -337,3 +337,4 @@ async function drawMap(secs) {
 }
 
 main().catch((e) => { box.innerHTML = `<p class="muted">No se pudo cargar (${esc(e.message)}).</p>`; });
+

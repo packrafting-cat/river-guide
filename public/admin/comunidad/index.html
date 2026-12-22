@@ -42,6 +42,7 @@
   <main>
     <div class="stats"><div><b id="tR">–</b>valoraciones</div><div><b id="tC">–</b>comentarios publicados</div><div><b id="tV">–</b>votos a artículos</div></div>
     <p class="help">Cuando alguien valora un tramo, sus <b>estrellas</b> cuentan en la media al momento. Si además escribe un <b>comentario</b>, el texto no aparece en la ficha del tramo hasta que lo apruebas aquí con «Publicar». «Descartar» lo deja oculto para siempre (las estrellas siguen contando).</p>
+    <p id="moderation-result" role="status" aria-live="polite"></p>
     <h2>Comentarios pendientes de revisar</h2><div id="comments"></div>
     <label class="toggle"><input type="checkbox" id="showAll"> Ver también los comentarios ya publicados y descartados</label>
     <div id="reviewed" hidden></div>
@@ -53,9 +54,10 @@
     <p class="help">Al aprobar, la portada se actualiza automáticamente en las fichas vinculadas del calendario y expediciones. Comprueba el contenido, la autoría y el permiso antes de publicar. Puedes retirar una portada aprobada para recuperar la portada original o ilustrativa.</p>
     <h2>Correcciones y propuestas de cambios</h2><div id="corrections"></div>
     <h2>Correcciones y propuestas cerradas (últimas 30)</h2><div id="closed"></div>
-    <p class="help">Las correcciones de datos requieren actualizar la hoja y marcarlas como «Hecha». Las propuestas de fotos de compañeros se aplican al aprobarlas. El email (si lo dejaron) solo lo ves tú.</p>
+    <p class="help">Las correcciones de datos requieren actualizar la hoja y marcarlas como «Hecha». Las propuestas de fotos de compañeros se aplican al aprobarlas. Al confirmar una propuesta, se avisa de forma privada al autor si ha activado los avisos. El email (si lo dejaron) solo lo ves tú.</p>
   </main>
-  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=5"></script>
+  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=6"></script>
 </body>
 </html>
+
 

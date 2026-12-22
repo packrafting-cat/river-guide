@@ -23,6 +23,7 @@
  * resumida para limitar abusos y se borra a los 7 días. El email de una corrección es opcional y
  * solo lo ve el administrador.
  */
+import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { notifyAdmins, isAdmin } from '../../_lib/push.js';
 import { normalizeDescent, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
@@ -237,13 +238,17 @@ async function moderateCompanion(request,env,db,id) {
   if(!proposal)return json({error:'La propuesta ya se ha revisado o no existe.'},409);
   const isLists=proposal.kind==='lists';
   if(status==='rejected'||!(isLists||photoKinds.has(proposal.kind))){
-    await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
-    return json({ok:true});
+    const result = await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
+    if (!result.meta.changes) return json({error:'La propuesta ya se ha revisado.'},409);
+    return json({ok:true, notification: status==='done' ? await notifyCommunityAccepted(db,proposal.cid,'companion') : null});
   }
   const c=await publishedCompanion(env,request,proposal.companion);
   if(!c)return json({error:'El perfil ya no es público. Descarta la propuesta o revisa la hoja.'},409);
   const data=await db.prepare("SELECT body FROM companions_admin WHERE key='data'").first();
   if(!data||!JSON.parse(data.body).companions?.some(x=>x.id===proposal.companion&&x.publish===true))return json({error:'La lista privada aún no confirma que el compañero está publicado.'},409);
+  const decisions=await db.prepare("SELECT body FROM companions_admin WHERE key='decisions'").first();
+  const decision=decisions?JSON.parse(decisions.body).comp?.[proposal.companion]:null;
+  if(decision?.publish===false||decision?.deleted||decision?.mergeInto)return json({error:'La ficha tiene una retirada o fusión pendiente en el panel.'},409);
   const key=(isLists?'lists:':'photo:')+proposal.companion;
   const prev=await db.prepare('SELECT body FROM companions_admin WHERE key=?').bind(key).first();
   const current=prev?JSON.parse(prev.body):{};
@@ -257,7 +262,7 @@ async function moderateCompanion(request,env,db,id) {
     db.prepare("UPDATE companion_proposals SET status='done',updated=? WHERE id=? AND status='open' AND EXISTS (SELECT 1 FROM companions_admin WHERE key=? AND body=?)").bind(updated,id,key,desired)
   ]);
   if(!result[1]?.meta?.changes)return json({error:'La selección cambió mientras revisabas. Recarga e inténtalo de nuevo.'},409);
-  return json({ok:true});
+  return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'companion')});
 }
 
 // Portadas de eventos y expediciones: pendientes privadas, una única portada aprobada por viaje.
@@ -309,7 +314,7 @@ async function coverImage(db,id,admin=false){
 async function moderateCover(request,env,db,id){
   const {status}=await body(request);
   if(!['ok','rejected'].includes(status))return json({error:'Estado no válido.'},400);
-  const proposal=await db.prepare("SELECT target,status FROM cover_proposals WHERE id=?").bind(id).first();
+  const proposal=await db.prepare("SELECT target,status,cid FROM cover_proposals WHERE id=?").bind(id).first();
   if(!proposal||!['open','ok'].includes(proposal.status)||status==='ok'&&proposal.status!=='open')return json({error:'La propuesta ya se ha revisado o no existe.'},409);
   if(status==='rejected'){
     await db.prepare("UPDATE cover_proposals SET status='rejected',updated=? WHERE id=? AND status IN ('open','ok')").bind(now(),id).run();
@@ -322,7 +327,7 @@ async function moderateCover(request,env,db,id){
     db.prepare("UPDATE cover_proposals SET status='ok',updated=? WHERE id=? AND status='open'").bind(now(),id)
   ]);
   if(!changed[1]?.meta?.changes)return json({error:'La propuesta cambió mientras la revisabas.'},409);
-  return json({ok:true});
+  return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'cover')});
 }
 
 /** Aportaciones de este navegador (identificado por su cid). */
@@ -334,7 +339,9 @@ async function mine(request, db) {
   const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
   const c = await db.prepare('SELECT sid, text, status, created AS date FROM corrections WHERE cid = ? ORDER BY id DESC').bind(hc).all();
   const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
-  return json({ ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results });
+  const d = await db.prepare('SELECT sid,date AS day,status,created AS date,updated FROM descents WHERE cid=? ORDER BY id DESC').bind(hc).all();
+  const covers = await db.prepare('SELECT target,label,status,created AS date,updated FROM cover_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
+  return json({ ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents:d.results, coverProposals:covers.results });
 }
 
 // ------------------------------------------------------------ administración
@@ -366,8 +373,13 @@ async function admin(request, env, db, route) {
   if (request.method === 'POST' && ds) {
     const { status } = await body(request);
     if (!['open', 'ok', 'rejected'].includes(status)) return json({ error: 'estado no válido' }, 400);
-    await db.prepare('UPDATE descents SET status = ?, updated = ? WHERE id = ?').bind(status, now(), Number(ds[1])).run();
-    return json({ ok: true });
+    const id = Number(ds[1]);
+    const row = await db.prepare('SELECT cid,status FROM descents WHERE id=?').bind(id).first();
+    if (!row) return json({error:'No encontrado'},404);
+    if (row.status===status) return json({ok:true});
+    const result = await db.prepare('UPDATE descents SET status=?,updated=? WHERE id=? AND status=?').bind(status,now(),id,row.status).run();
+    if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
+    return json({ok:true, notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent') : null});
   }
   const m = route.match(/^admin\/(comment|correction)\/(\d+)$/);
   if (request.method === 'POST' && m) {
@@ -375,8 +387,13 @@ async function admin(request, env, db, route) {
     const allowed = m[1] === 'comment' ? ['ok', 'rejected', 'pending'] : ['open', 'done', 'rejected'];
     if (!allowed.includes(status)) return json({ error: 'estado no válido' }, 400);
     const table = m[1] === 'comment' ? 'ratings' : 'corrections';
-    await db.prepare(`UPDATE ${table} SET status = ? WHERE id = ?`).bind(status, Number(m[2])).run();
-    return json({ ok: true });
+    const id = Number(m[2]);
+    const row = await db.prepare(`SELECT cid,status FROM ${table} WHERE id=?`).bind(id).first();
+    if (!row) return json({error:'No encontrado'},404);
+    if (row.status===status) return json({ok:true});
+    const result = await db.prepare(`UPDATE ${table} SET status=? WHERE id=? AND status=?`).bind(status,id,row.status).run();
+    if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
+    return json({ok:true, notification: m[1]==='correction' && status==='done' ? await notifyCommunityAccepted(db,row.cid,'correction') : null});
   }
   return json({ error: 'no encontrado' }, 404);
 }
@@ -401,6 +418,13 @@ export async function onRequest({ request, env, params }) {
     if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));
     if (m === 'POST' && route === 'descent') return addDescent(request, env, db);
     if (m === 'GET' && route === 'mine') return mine(request, db);
+    if (m === 'POST' && route === 'notice-preference') {
+      const b = await body(request);
+      if (!/^[\w-]{16,64}$/.test(String(b.cid||'')) || typeof b.endpoint!=='string' || b.endpoint.length>1000 || !b.endpoint.startsWith('https://') || (b.on!==undefined && typeof b.on!=='boolean')) return json({error:'Datos no válidos.'},400);
+      const result=await noticePreference(db,await sha('rg-cid:'+b.cid),b.endpoint,b.on);
+      if (!result) return json({error:'Activa primero los avisos en este dispositivo.'},400);
+      return json(result,result.limit?409:200);
+    }
     if (m === 'POST' && route === 'rate') return rate(request, env, db);
     if (m === 'POST' && route === 'vote') return vote(request, env, db);
     if (m === 'POST' && route === 'companion-proposal') return companionProposal(request, env, db);
@@ -414,4 +438,5 @@ export async function onRequest({ request, env, params }) {
     return json({ error: String((e && e.message) || e) }, 500);
   }
 }
+
 

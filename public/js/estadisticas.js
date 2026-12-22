@@ -162,7 +162,7 @@ function render() {
 }
 
 async function init() {
-  try { all = await (await fetch('/data/calendar.json', { cache: 'no-cache' })).json(); } catch {
+  try { all = await (await fetch('/data/calendar.json', { cache: 'no-store' })).json(); } catch {
     $('#st-out').innerHTML = '<p class="idx-empty">No se pudieron cargar los datos.</p>'; return;
   }
   const years = [...new Set(all.filter((e) => !e.v).map((e) => e.d.slice(0, 4)))].sort().reverse();
@@ -175,3 +175,4 @@ async function init() {
 }
 
 init();
+

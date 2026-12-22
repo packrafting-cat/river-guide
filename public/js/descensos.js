@@ -1,3 +1,4 @@
+import { mountCommunityNotices } from './community-notices.js?v=1';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (solo la fecha es obligatoria).
 import { cid } from './comunidad.js?v=6';
@@ -52,6 +53,7 @@ function openForm(d) {
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r?.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      mountCommunityNotices(f, cid());
       f.querySelector('[data-close]').onclick = () => dlg.close();
     } else { msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.'; btn.disabled = false; }
   });
@@ -64,3 +66,4 @@ export function mountDescents(d) {
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
   loadCommunity(list, d.id);
 }
+

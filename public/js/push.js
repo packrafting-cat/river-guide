@@ -41,7 +41,7 @@ async function disable() {
   if (!sub) return;
   const st = await pushState();
   // Si sigue tramos, solo deja de recibir los avisos generales.
-  if (st.follows.length || st.proposalCount) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
+  if (st.follows.length || st.proposalCount || st.communityNoticeCount) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
   await post('unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
   await sub.unsubscribe();
   stateCache = null;
@@ -144,3 +144,4 @@ export function initPush() {
 }
 
 initPush();
+

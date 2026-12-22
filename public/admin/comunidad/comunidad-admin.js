@@ -77,7 +77,15 @@ async function setStatus(kind, id, status) {
   if(kind==='cover'&&status==='ok'&&!confirm('¿Has comprobado que es una fotografía real del evento, expedición o destino y que dispone de permiso de publicación? Se aplicará a las páginas vinculadas.'))return;
   if(kind==='cover'&&status==='rejected'&&!confirm('¿Descartar o retirar esta foto?'))return;
   const r = await api(`admin/${kind}/${id}`, { method: 'POST', body: JSON.stringify({ status }) });
-  if (!r.ok) {const j=await r.json().catch(()=>({}));alert(j.error||'No se ha podido guardar.');}
+  const j=await r.json().catch(()=>({}));
+  if (!r.ok) alert(j.error||'No se ha podido guardar.');
+  else {
+    const n=j.notification, output=$('#moderation-result');
+    if(output)output.textContent = !n ? 'Estado guardado.' : n.error || n.failed || n.gone ?
+      'Propuesta aceptada. Algún aviso no se pudo entregar; el estado queda disponible en Mi guía.' :
+      n.sent ? 'Propuesta aceptada. Aviso enviado a los dispositivos suscritos del autor.' :
+      'Propuesta aceptada. El autor no tiene avisos activos; puede consultar el estado en Mi guía.';
+  }
   load();
 }
 window.rgSet = setStatus;
@@ -123,4 +131,5 @@ function paintDev(on) { const b = $('#dev'); b.className = on ? 'on' : ''; b.tex
 
 fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); load(); }).catch(load);
 pushState().then((st) => paintDev(!!st.admin)).catch(() => {});
+
 

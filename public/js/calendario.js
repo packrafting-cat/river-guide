@@ -194,7 +194,7 @@ function bind() {
 
 async function init() {
   try {
-    const res = await fetch('/data/calendar.json', { cache: 'no-cache' });
+    const res = await fetch('/data/calendar.json', { cache: 'no-store' });
     all = await res.json();
   } catch {
     $('#cal-out').innerHTML = '<p class="idx-empty">No se pudo cargar el calendario.</p>';
@@ -214,3 +214,4 @@ async function init() {
 }
 
 init();
+

@@ -1,3 +1,4 @@
+import { mountCommunityNotices } from './community-notices.js?v=1';
 // Asistente «Completa tu ficha»: guía en 4 pasos para que un compañero (o alguien del equipo) proponga
 // su presentación y sus redes. Se envía como propuesta «profile» a /api/community/companion-proposal y se
 // revisa a mano en /admin/comunidad/ antes de pasar a la hoja (pestaña «Compañeros»). Nunca publica nada solo.
@@ -103,9 +104,11 @@ export function profileWizard(person) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw Error(j.error || 'No se pudo enviar.');
       d.querySelector('.cpw-form').innerHTML = `<p class="cp-proposal-notice">¡Gracias${st.who === 'self' ? `, ${esc(fn)}` : ''}! La revisamos y la publicamos en tu ficha en unos días. Puedes ver el estado en <a href="/mi/#companeros">Mi guía</a>.</p><button type="button" class="btn" data-close>Cerrar</button>`;
+      mountCommunityNotices(d.querySelector('.cpw-form'), payload.cid);
       d.querySelector('[data-close]').onclick = () => d.close();
     } catch (err) { msg.textContent = err.message; button.disabled = false; }
   });
   paint();
   d.showModal();
 }
+

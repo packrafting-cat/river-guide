@@ -14,6 +14,8 @@ export async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, title TEXT, body TEXT, url TEXT)'),
     // Avisos dirigidos a un dispositivo concreto (seguir un tramo, avisos para el administrador).
     db.prepare('CREATE TABLE IF NOT EXISTS inbox (endpoint TEXT, mid INTEGER, created TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS community_notice_subs (cid TEXT NOT NULL, endpoint TEXT NOT NULL, PRIMARY KEY (cid, endpoint))'),
+    db.prepare('CREATE INDEX IF NOT EXISTS community_notice_endpoint ON community_notice_subs(endpoint)'),
     db.prepare('CREATE TABLE IF NOT EXISTS proposal_subs (proposal_id INTEGER, endpoint TEXT, PRIMARY KEY (proposal_id, endpoint))'),
     db.prepare('CREATE TABLE IF NOT EXISTS follows (endpoint TEXT, sid TEXT, created TEXT, PRIMARY KEY (endpoint, sid))'),
   ]);
@@ -67,7 +69,7 @@ export async function pushTo(db, endpoints, mid, { targeted = false } = {}) {
       const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '86400', Urgency: 'normal', Authorization: await vapidHeader(v, endpoint) } });
       if (r.status === 404 || r.status === 410) {
         gone++;
-        await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM proposal_subs WHERE endpoint = ?').bind(endpoint)]);
+        await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM proposal_subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM community_notice_subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM inbox WHERE endpoint = ?').bind(endpoint)]);
       } else if (r.ok) sent++;
       else failed++;
     } catch { failed++; }
@@ -92,3 +94,4 @@ export function isAdmin(request, env) {
     ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(tok), new TextEncoder().encode(env.ADMIN_TOKEN))
     : tok === env.ADMIN_TOKEN;
 }
+
