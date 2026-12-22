@@ -13,6 +13,7 @@ export const TRANSPORT = {
   'Bikeraft': ['🚵', 'Bikerafting', 'Bici y packraft juntos: la bici viaja en el bote y el recorrido combina pedalear y remar.'],
   'BusRafting': ['🚌', 'Autobús', 'Lanzadera en autobús de línea.'],
   'Trainrafting': ['🚆', 'Tren', 'Lanzadera en tren.'],
+  'Avioneta': ['🛩️', 'Avioneta', 'Se llega al río o se vuelve en avioneta, a una pista, un lago o una barra de grava. Hay que reservarla y contar con el peso del equipo y el mal tiempo.'],
   'Patinete-Packraft': ['🛴', 'Patinete', 'Lanzadera en patinete.'],
 };
 
@@ -41,7 +42,7 @@ const fmtH = (h) => String(h).replace('.', ',');
  * @param {number|null} gradient  pendiente media en m/km (o null)
  */
 const LAND_SPEED = { walk: 4, bike: 12, scooter: 10, canal: 3.5 };
-export const LAND_MODE = { walk: ['🥾', 'a pie'], bike: ['🚲', 'en bici'], scooter: ['🛴', 'en patinete'], canal: ['🛶', 'por el canal'], car: ['🚗', 'en coche'], train: ['🚆', 'en tren'], bus: ['🚌', 'en autobús'] };
+export const LAND_MODE = { walk: ['🥾', 'a pie'], bike: ['🚲', 'en bici'], scooter: ['🛴', 'en patinete'], canal: ['🛶', 'por el canal'], car: ['🚗', 'en coche'], train: ['🚆', 'en tren'], bus: ['🚌', 'en autobús'], plane: ['🛩️', 'en avioneta'] };
 
 /**
  * Distancia repartida entre el río y la parte en tierra (rutas circulares y aproximaciones, 93).
@@ -103,7 +104,7 @@ export function estimateDuration(s, gradient = null, split = null) {
     const factor = g == null || g <= 2 ? 1 : g === 3 ? 0.8 : g === 4 ? 0.6 : 0.45;
     speed = (3 + current) * factor;
   }
-  // Solo suma tiempo la parte a pie, en bici o en patinete (la lanzadera en coche, tren o bus no es tiempo de ruta).
+  // Solo suma tiempo la parte a pie, en bici o en patinete (la lanzadera en coche, tren, bus o avioneta no es tiempo de ruta).
   const land = split && LAND_SPEED[split.mode] ? split.before + split.after : 0;
   const h = km / speed + (land ? land / LAND_SPEED[split.mode] : 0);
   if (land) basis += ` y ${String(Math.round(land * 10) / 10).replace('.', ',')} km ${(LAND_MODE[split.mode] || LAND_MODE.walk)[1]}`;

@@ -9,7 +9,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const TRANSPORTS = {
   'Dos coches': 'Dos coches (lanzadera)', 'Packraft Solo': 'Vuelta a pie u otros medios', 'Packraft trek': 'Con aproximación a pie',
   'Packraft MultiDay': 'Travesía de varios días', Bikeraft: 'Bikerafting (la bici en el bote)', 'Raft+Bike': 'Vuelta en bici',
-  BusRafting: 'Autobús', Trainrafting: 'Tren', Autostop: 'Autostop', 'Patinete-Packraft': 'Patinete',
+  BusRafting: 'Autobús', Trainrafting: 'Tren', Avioneta: 'Avioneta', Autostop: 'Autostop', 'Patinete-Packraft': 'Patinete',
 };
 export const GRADES = ['I', 'I-II', 'II', 'II-III', 'III', 'III-IV', 'IV', 'IV-V', 'V', 'AT (aguas tranquilas)'];
 const WATER = { river: 'Río', lake: 'Lago o embalse', sea: 'Mar' };

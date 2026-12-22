@@ -2,8 +2,8 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=9';
-import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=6';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=10';
+import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=7';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';

@@ -1,7 +1,7 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=9';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=10';
 import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
 import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=3';
 import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
@@ -175,7 +175,7 @@ export const STEPS = {
   hazards: { title: '¿Qué hay que saber antes de bajarlo?', help: 'Rápidos, presas, porteos, árboles, sifones… Es lo que más ayuda a los demás.', has: (f) => !!f.highlights,
     html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}</div>${flowFields(f)}` },
   logistics: { title: '¿Cómo te organizaste?', has: (f) => !!(f.transport || f.duration || f.logistics),
-    html: (f) => `<div class="pp-form"><label>Cómo volver al coche<select data-k="transport"><option value="">Elige…</option>${Object.entries(TRANSPORTS).map(([v, l]) => `<option value="${esc(v)}"${f.transport === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+    html: (f) => `<div class="pp-form"><label>Cómo llegar y volver<select data-k="transport"><option value="">Elige…</option>${Object.entries(TRANSPORTS).map(([v, l]) => `<option value="${esc(v)}"${f.transport === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
       ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}<label>Fecha del descenso<input type="date" data-k="date" max="${today()}" value="${esc(f.date || '')}"></label>
       ${area('Aparcamiento, lanzadera, permisos…', 'logistics', f, 'Dónde dejar el coche, si hace falta permiso, transporte público…')}</div>` },
   story: { title: 'Cuéntanos cómo es', help: 'Dos o tres frases bastan. Si tienes ruta de Wikiloc, fotos o vídeo, pega el enlace.', has: (f) => !!f.description,

@@ -100,7 +100,7 @@ export default [
   ['Rápidos, peligros y porteos', 'Rapids, hazards and portages', 'Ràpids, perills i porteigs', 'Rapides, dangers et portages', 'Rapide, pericoli e trasbordi'],
   ['Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente', 'For example: dam halfway down, portage on the right; narrow passage just before the bridge', 'Per exemple: presa a mig tram, porteig per la dreta; pas estret just abans del pont', 'Par exemple : barrage à mi-parcours, portage à droite ; passage étroit juste avant le pont', 'Per esempio: diga a metà tratto, trasbordo a destra; passaggio stretto subito prima del ponte'],
   ['¿Cómo te organizaste?', 'How did you organise it?', 'Com et vas organitzar?', 'Comment vous êtes-vous organisé ?', 'Come ti sei organizzato?'],
-  ['Cómo volver al coche', 'Getting back to the car', 'Com tornar al cotxe', 'Retour à la voiture', 'Come tornare all’auto'],
+  ['Cómo llegar y volver', 'Getting there and back', 'Com arribar i tornar', 'Aller et retour', 'Come arrivare e tornare'],
   ['Distancia (km)', 'Distance (km)', 'Distància (km)', 'Distance (km)', 'Distanza (km)'],
   ['Aparcamiento, lanzadera, permisos…', 'Parking, shuttle, permits…', 'Aparcament, llançadora, permisos…', 'Stationnement, navette, permis…', 'Parcheggio, navetta, permessi…'],
   ['Dónde dejar el coche, si hace falta permiso, transporte público…', 'Where to leave the car, whether a permit is needed, public transport…', 'On deixar el cotxe, si cal permís, transport públic…', 'Où laisser la voiture, permis éventuel, transports publics…', 'Dove lasciare l’auto, se serve un permesso, trasporti pubblici…'],
