@@ -74,6 +74,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 330,
+        "max": 850,
+        "gmin": 390,
+        "gmax": 650
+      }
+    ],
     "station": {
       "src": "nve",
       "id": "2.145.0",
