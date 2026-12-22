@@ -39,7 +39,7 @@
   "description": null,
   "year": 2024,
   "date": "2024-08-15",
-  "wikilocId": null,
+  "wikilocId": "181173494",
   "gpxId": null,
   "storeGpx": "p1",
   "flatwater": true,
@@ -60,7 +60,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "myMaps": "https://loc.wiki/t/181173494?wa=sc",
+    "wikiloc": "https://loc.wiki/t/181173494?wa=sc",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.kml"
   },

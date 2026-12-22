@@ -82,7 +82,7 @@
       <div id="cm-bar-slot"></div>
       
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -135,7 +135,10 @@
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/-2.500/-54.951?-2.500,-54.951,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
-          
+          <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
+            <div class="tr-embeds"><div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=181173494&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>
+            </div>
+          </section>
           
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
             <div class="links">
@@ -145,9 +148,9 @@
               
               
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
-              
+              <a class="btn" href="https://loc.wiki/t/181173494?wa=sc" target="_blank" rel="noopener">Track en Wikiloc ↗</a>
             </div>
-            <p class="note">El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. </p>
+            <p class="note">El GPX del descenso es el track registrado y aportado a Packrafting.cat. El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. También está en Wikiloc.</p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>1</small></h2>
             
@@ -156,11 +159,11 @@
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Lago%20Verde%20%C2%B7%20" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
-          <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn " href="https://loc.wiki/t/181173494?wa=sc" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div></section>
+          <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn " href="https://loc.wiki/t/181173494?wa=sc" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/wikiloc.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Track en Wikiloc</a></div></section>
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat · ruta aportada por <a href="/companeros/borja-ramos/">Borja Ramos</a>.</li><li><b>Trazado:</b> track GPS grabado en el descenso.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat · ruta aportada por <a href="/companeros/borja-ramos/">Borja Ramos</a>.</li><li><b>Trazado:</b> track GPS grabado en el descenso (publicado en <a href="/fuentes/#wikiloc">Wikiloc</a>).</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
