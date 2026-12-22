@@ -58,10 +58,17 @@ export function makeTranslator(dict) {
     }
     const plain = tryPatterns(false);
     if (plain !== null) return plain;
-    if (t.includes(', ')) {
+    // Listas de nombres («Cataluña, España»). Las frases largas no se trocean: quedarían a medio traducir.
+    if (t.includes(', ') && t.split(', ').every((x) => x.length <= 40)) {
       const parts = t.split(', ');
       const tr = parts.map((x) => exact.get(x) || x);
       if (tr.some((x, i) => x !== parts[i])) return tr.join(', ');
+    }
+    // Textos recortados («Primeras palabras del texto…», en descripciones y avisos): se busca el texto
+    // completo que empieza igual y se recorta su traducción a la misma longitud.
+    if (t.length > 40 && t.endsWith('…')) {
+      const head = t.slice(0, -1).trimEnd();
+      for (const [k, v] of exact) if (k.startsWith(head)) return v.length <= t.length ? v : `${v.slice(0, t.length - 1).replace(/\s+\S*$/, '')}…`;
     }
     return t;
   }

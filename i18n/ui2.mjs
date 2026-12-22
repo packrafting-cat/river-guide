@@ -1,6 +1,8 @@
 // Segunda tanda de textos de la interfaz (fichas, ajustes, mapa…). Va antes que ui.mjs: sus patrones
 // tienen prioridad. [castellano, inglés, catalán, francés, italiano]
 export default [
+  // Antes que «~Río {x}», que si no se queda con la frase entera
+  ["~Río {x}: todos sus tramos", "River {x}: all its sections", "Riu {x}: tots els seus trams", "Rivière {x} : tous ses tronçons", "Fiume {x}: tutti i suoi tratti"],
   // Patrones de fechas y recuentos (los más específicos primero)
   ['~{n} de {x} de {m}', '{x} {n}, {m}', '{n} de {x} de {m}', '{n} {x} {m}', '{n} {x} {m}'],
   ['~del {x} al {y}', 'from {x} to {y}', 'del {x} al {y}', 'du {x} au {y}', 'dal {x} al {y}'],
