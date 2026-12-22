@@ -6,9 +6,9 @@
 const API = 'https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501:pegel_aktuell/items';
 const UA = 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)';
 
-/** Feature GeoJSON → [{ t, q (m³/s), h (m) }]. Vacío si no hay lectura o la unidad no es la esperada. */
-export function parseEhyd(feature, sid) {
-  const p = feature?.properties;
+/** Feature (o FeatureCollection) GeoJSON → [{ t, q (m³/s), h (m) }]. Vacío si no hay lectura o la unidad no es la esperada. */
+export function parseEhyd(data, sid) {
+  const p = (data?.features ? data.features[0] : data)?.properties;
   if (!p || String(p.hzbnr) !== String(sid)) throw new Error(`ehyd: la estación ${sid} no aparece en la respuesta`);
   const t = Date.parse(p.zeitpunkt);
   const v = p.wert == null || p.wert === '' ? NaN : Number(p.wert);
@@ -26,7 +26,7 @@ export const ehyd = {
   page: () => 'https://ehyd.gv.at',
   async fetch(sid) {
     if (!/^\d{6}$/.test(sid)) throw new Error('ehyd: código de estación no válido');
-    const r = await fetch(`${API}/pegel_aktuell.${sid}?f=application%2Fjson`, {
+    const r = await fetch(`${API}/pegel_aktuell.${sid}?f=application%2Fgeo%2Bjson`, {
       headers: { accept: 'application/geo+json, application/json', 'user-agent': UA }, signal: AbortSignal.timeout(20000),
     });
     if (!r.ok) throw new Error(`ehyd ${r.status}`);

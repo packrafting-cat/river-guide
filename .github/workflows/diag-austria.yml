@@ -2,14 +2,17 @@ name: Diagnóstico caudal Austria
 on:
   push:
     branches: [diag-caudal-austria]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   diag:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          B='https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501:pegel_aktuell/items'
-          for q in '/pegel_aktuell.202036?f=application%2Fjson' '/pegel_aktuell.202036?f=application%2Fgeo%2Bjson' '?f=application%2Fjson&limit=3&filter-lang=cql2-text&filter=hzbnr%3D202036' '?f=application%2Fjson&limit=3&filter-lang=cql-text&filter=hzbnr%3D202036' '?f=application%2Fjson&limit=3&hzbnr=202036'; do
-            echo "RES $q"; curl -sS --max-time 30 -w '\nRES %{http_code} %{content_type}\n' "$B$q" | head -c 700 | tr '\n' ' ' | sed 's/^/RES /'; echo; sleep 1
-          done
+          cat > t.mjs <<'X'
+          import { ehyd } from './functions/_lib/flow-ehyd.js';
+          for (const s of ['202036', '201459', '203497']) console.log('RES', s, JSON.stringify(await ehyd.fetch(s)));
+          X
+          node t.mjs
