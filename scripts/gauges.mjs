@@ -115,7 +115,8 @@ export function flowAlertList(sections) {
   const out = [];
   for (const s of sections) {
     if (s.kind && s.kind !== 'river') continue;
-    const stations = (s.flow?.stations || []).filter((st) => st.api && st.id).map((st) => `${st.src}:${st.id}`);
+    // Solo la estación principal: el rango no vale para las demás.
+    const stations = (s.flow?.stations || []).filter((st) => st.api && st.id).slice(0, 1).map((st) => `${st.src}:${st.id}`);
     const ranges = (s.flow?.ranges || []).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
     if (!stations.length || !ranges.length) continue;
     out.push({ id: s.id, river: s.river, section: s.section || null, grade: s.grade || null, url: s.page || `/?t=${encodeURIComponent(s.id)}`, stations, ranges });

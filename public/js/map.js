@@ -5,7 +5,7 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=16';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=7';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=8';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';

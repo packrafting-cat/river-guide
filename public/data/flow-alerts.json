@@ -1618,8 +1618,7 @@
     "grade": "III",
     "url": "/rios/krivaja/krivaja/",
     "stations": [
-      "voda-ba:4420",
-      "voda-ba:4410"
+      "voda-ba:4420"
     ],
     "ranges": [
       {
@@ -2039,8 +2038,7 @@
     "grade": "II-III",
     "url": "/rios/sana/sana/",
     "stations": [
-      "voda-ba:2310",
-      "voda-ba:2320"
+      "voda-ba:2310"
     ],
     "ranges": [
       {

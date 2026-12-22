@@ -455,8 +455,10 @@ async function levels(db, env, request) {
   }
   const tramos = {};
   for (const [id, keys] of of) {
+    // El rango es de la estación principal (la de flow-alerts.json): con otra, el tramo sale «sin rango».
+    const a = alerts.get(id);
     const js = keys.map((k) => rows.get(k)).filter((r) => r?.last_t)
-      .map((r) => judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, alerts.get(id)?.ranges || [])).filter(Boolean);
+      .map((r) => judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, a?.stations.includes(r.key) ? a.ranges : [])).filter(Boolean);
     if (!js.length) continue;
     const j = js.find((x) => now - x.t <= FRESH) || js[0];
     const l = now - j.t > FRESH ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;

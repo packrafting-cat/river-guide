@@ -86,7 +86,9 @@ export function mountFlow(el, d) {
     opt: opts.find((o) => o.key === saved[d.id]) || opts.find((o) => o.api) || opts[0],
     days: 7, on: null,
   };
-  const range = rangeOf(d.flow || {});
+  // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
+  const baseRange = rangeOf(d.flow || {});
+  const mainKey = opts.find((o) => o.api)?.key;
 
   el.classList.add('fl');
   el.innerHTML = `
@@ -124,6 +126,7 @@ export function mountFlow(el, d) {
   }
 
   function render(o, x) {
+    const range = o.key === mainKey ? baseRange : null;
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
@@ -346,7 +349,10 @@ export async function mountFlowStatus(el, d) {
     return;
   }
   // Magnitud: caudal si hay (preferido), salvo que los rangos solo estén en nivel y haya nivel.
-  const qR = ranges.filter((r) => r.on === 'q'), hR = ranges.filter((r) => r.on === 'h');
+  // El rango solo vale para la estación principal; con otra se enseña el valor, sin estado.
+  const other = o.key !== api[0].key && ranges.length > 0;
+  const own = other ? [] : ranges;
+  const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
   const on = L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h';
   const v = on === 'q' ? L.q : L.h;
   const t = (on === 'q' ? L.tq : L.th) || L.t;
@@ -371,7 +377,7 @@ export async function mountFlowStatus(el, d) {
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
           <div class="fs-top"><b class="fs-state">${L2 ? esc(L2.t) : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
-          <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
+          <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
           ${pick}
