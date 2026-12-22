@@ -1,6 +1,7 @@
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // /mi/: favoritos, ríos donde quiero ir, tramos seguidos y aportaciones de este navegador a la comunidad.
 import { realImage, PLACEHOLDER_LOGO } from './config.js?v=2';
+import { countryList } from './places.js';
 import { labels as companionLabels, publishLists } from './companion-proposals.js';
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
@@ -74,7 +75,7 @@ function meSection() {
   const thisYear = String(new Date().getFullYear());
   const yDays = days.filter((e) => e.d.startsWith(thisYear));
   const pById = new Map(people.map((c) => [c.id, c]));
-  const kpis = [['Descensos', Math.max(days.length, cur.descents || 0)], ['Km', Math.round(km).toLocaleString('es-ES')], ['Días de río', new Set(days.map((e) => e.d)).size], ['Ríos', new Set(days.map((e) => plain(e.r))).size], ['Países', new Set(days.map((e) => e.c).filter(Boolean)).size]];
+  const kpis = [['Descensos', Math.max(days.length, cur.descents || 0)], ['Km', Math.round(km).toLocaleString('es-ES')], ['Días de río', new Set(days.map((e) => e.d)).size], ['Ríos', new Set(days.map((e) => plain(e.r))).size], ['Países', new Set(days.flatMap((e) => countryList(e.c, e.cs))).size]];
   const ride = (e) => {
     const s = e.id && index.get(e.id);
     const mates = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);

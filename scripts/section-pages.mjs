@@ -14,7 +14,7 @@ import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
-import { placePath, placeMapHref } from '../public/js/places.js';
+import { placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -243,8 +243,8 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
         <div>
           <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc(KIND[s.kind] || 'Otro')}</small>` : ''}</h1>
           ${place ? `<p class="tr-place">${[
-            s.country && `<a href="${placePath(s.country)}" title="Rutas de packraft y kayak en ${esc(s.country)}">${esc(s.country)}</a>`,
-            s.region && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
+            countryList(s.country, s.countries).map((c) => `<a href="${placePath(c)}" title="Rutas de packraft y kayak en ${esc(c)}">${esc(c)}</a>`).join(' · '),
+            s.region && !regionIsCountry(s.region, countryList(s.country, s.countries)) && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
             s.area && (RIVER_SLUGS.has(slug(s.area))
               ? `<a href="/rios/${slug(s.area)}/" title="Río ${esc(s.area)}: todos sus tramos">${esc(s.area)}</a>`
               : `<a href="/?${new URLSearchParams({ q: s.area })}" title="Ver en el mapa los tramos de «${esc(s.area)}»">${esc(s.area)}</a>`),
@@ -412,7 +412,7 @@ function riverPage(name, list, t, site, days = []) {
   const r = riverSlug(list[0]);
   const label = list[0].kind === 'river' ? `Río ${name}` : name;
   const url = `${site}/rios/${r}/`;
-  const countries = [...new Set(list.map((s) => s.country).filter(Boolean))];
+  const countries = [...new Set(list.flatMap((s) => countryList(s.country, s.countries)))];
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
   const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
   const verified = list.some((s) => s.verified);
@@ -595,7 +595,7 @@ function basinPage(name, list, t, site) {
   const es = spanishBasin(name);
   const url = `${site}${basinPath(name)}`;
   const label = es ? `Demarcación hidrográfica ${/^Cuencas/.test(name) ? 'de las' : 'del'} ${name}` : `Cuenca del ${name}`;
-  const countries = [...new Set(list.map((s) => s.country).filter(Boolean))];
+  const countries = [...new Set(list.flatMap((s) => countryList(s.country, s.countries)))];
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
   const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
   const verified = list.some((s) => s.verified);
@@ -718,16 +718,19 @@ export function placeGroups(sections) {
     countries.get(c).list.push(s);
   }
   for (const s of sections) {
-    if (!s.country || !s.region || !countries.has(s.country)) continue;
-    const g = countries.get(s.country);
-    const p = placePath(s.country, s.region);
-    if (!g.regions.has(p)) g.regions.set(p, { name: s.region, country: s.country, path: p, list: [] });
-    g.regions.get(p).list.push(s);
+    for (const c of regionCountries(s.country, s.countries, s.region)) {
+      const g = countries.get(c);
+      if (!g) continue;
+      const p = placePath(c, s.region);
+      if (!g.regions.has(p)) g.regions.set(p, { name: s.region, country: c, path: p, list: [] });
+      g.regions.get(p).list.push(s);
+    }
   }
   return [...countries.values()].sort((a, b) => coll.compare(a.name, b.name));
 }
 /** Qué páginas de lugar van a Google: país con algún tramo verificado; región con dos o más. */
-export const placeIndexable = (g) => g.list.filter((s) => s.verified).length >= (g.country ? 2 : 1);
+// Las regiones de Catalunya y Escocia repiten las de España y Reino Unido: se pueden visitar, pero no van a Google.
+export const placeIndexable = (g) => !(g.country && isInnerCountry(g.country)) && g.list.filter((s) => s.verified).length >= (g.country ? 2 : 1);
 
 function placeStats(list) {
   const km = list.reduce((a, s) => a + (s.km || 0), 0);

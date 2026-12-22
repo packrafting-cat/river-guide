@@ -1,6 +1,6 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
-import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=10';
+import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=11';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 

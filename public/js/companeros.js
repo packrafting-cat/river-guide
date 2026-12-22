@@ -6,6 +6,7 @@ import { profileWizard } from './companion-wizard.js';
 import { shareProfile } from './companion-share.js';
 import { gradeColor } from './config.js';
 import { loadIndex, esc } from './data.js';
+import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
 import { getMe, setMe, descentsOf } from './me.js';
 
@@ -163,7 +164,7 @@ function renderProfile(cur, people, cal, index) {
   const topRivers = [...riverCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
   const years = [...new Set(days.map((e) => e.d.slice(0, 4)))];
   const km = days.reduce((t, e) => t + kmOf(e), 0);
-  const countries = [...new Set(days.map((e) => e.c).filter(Boolean))];
+  const countries = [...new Set(days.flatMap((e) => countryList(e.c, e.cs)))];
   const nDays = new Set(days.map((e) => e.d)).size;
   const mates = new Map();
   for (const e of days) for (const o of e.p || []) if (o !== cur.id && pById.has(o)) mates.set(o, (mates.get(o) || 0) + 1);

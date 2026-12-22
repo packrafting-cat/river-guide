@@ -1,6 +1,7 @@
 // Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo, ordenar y agrupar.
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
 // este script solo reorganiza los mismos elementos en el navegador.
+import { regionCountries } from './places.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -60,12 +61,18 @@ const starsOf = (el, k) => Math.round(num(el, RATING_KEYS[k]) || 0);
 const ratingGroup = (k) => (el) => { const n = starsOf(el, k); return n ? [5 - n, '★'.repeat(n) + '☆'.repeat(5 - n)] : [9, 'Sin valorar']; };
 const ratingSels = $$('select[data-rating]');
 const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'] };
+const countriesOf = (el) => (el.dataset.cs || el.dataset.c || 'Sin país').split('|');
 const letter = (el) => { const l = el.dataset.r.charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
 const GROUPS = {
   letra: (el) => { const l = letter(el); return [l, l]; },
   dif: gradeGroup,
-  pais: (el) => [el.dataset.c || '~', el.dataset.c || 'Sin país'],
-  region: (el) => { const k = [el.dataset.c, el.dataset.rg].filter(Boolean).join(' · ') || 'Sin país'; return [k, k]; },
+  // Un tramo puede salir en más de un país (Catalunya y España, ríos frontera…): lista de grupos.
+  pais: (el) => countriesOf(el).map((c) => [c, c]),
+  region: (el) => {
+    const c = el.dataset.c, rg = el.dataset.rg, withRg = regionCountries(c, countriesOf(el), rg);
+    const border = withRg.length === 1 && !countriesOf(el).includes(withRg[0]); // río frontera: región sin país claro
+    return (border ? withRg : countriesOf(el)).map((x) => { const k = withRg.includes(x) ? `${x} · ${rg}` : x; return [k, k]; });
+  },
   val: ratingGroup('val'),
   paisaje: ratingGroup('paisaje'),
   ww: ratingGroup('ww'),
@@ -82,9 +89,12 @@ function regroup() {
   const sorted = [...rows].sort(SORTS[s] || byRiver);
   const groups = new Map();
   for (const el of sorted) {
-    const [key, label] = GROUPS[g](el);
-    if (!groups.has(key)) groups.set(key, { key, label, items: [] });
-    groups.get(key).items.push(el);
+    const got = GROUPS[g](el);
+    // En el segundo grupo y siguientes va una copia: el mismo elemento no puede estar en dos sitios.
+    (Array.isArray(got[0]) ? got : [got]).forEach(([key, label], i) => {
+      if (!groups.has(key)) groups.set(key, { key, label, items: [] });
+      groups.get(key).items.push(i ? el.cloneNode(true) : el);
+    });
   }
   const dir = groupOrder(g, s);
   // «Sin grado» / «Sin valorar» / «Sin país» siempre al final.
@@ -137,11 +147,13 @@ function apply() {
   const favs = fav ? favSet() : null;
   const rated = ratingSels.filter((x) => x.value !== '').map((x) => [x.dataset.rating, Number(x.value)]);
   let n = 0;
+  const seen = new Set(); // un tramo que sale en dos países cuenta una vez
   for (const el of $$('[data-q]')) {
     const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp))
       && rated.every(([k, min]) => (min ? starsOf(el, k) >= min : !starsOf(el, k)));
     el.hidden = !ok;
-    if (ok) n++;
+    const key = el.dataset.id || el;
+    if (ok && !seen.has(key)) { seen.add(key); n++; }
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
   for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');

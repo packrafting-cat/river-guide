@@ -1,10 +1,10 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=10';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=11';
 import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
-import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=3';
-import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
+import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=4';
+import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=3';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const pointsOf = (f) => ({

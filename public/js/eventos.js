@@ -39,7 +39,7 @@ $('#cal-copy').addEventListener('click',async ev=>{
 $('#descents-panel').hidden=view!=='descensos';
 $('#events-panel').hidden=view==='descensos';
 if(view==='descensos') {
-  import('./calendario.js?v=6').catch(()=>{$('#cal-out').textContent='No se pudo cargar el calendario de descensos.';});
+  import('./calendario.js?v=7').catch(()=>{$('#cal-out').textContent='No se pudo cargar el calendario de descensos.';});
 } else {
   start().catch(()=>{$('#events-list').innerHTML='<p class="idx-empty">No se pudo cargar la agenda. <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Consultar el calendario editorial</a>.</p>';});
 }

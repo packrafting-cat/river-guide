@@ -1,4 +1,4 @@
-import { placePath } from './places.js';
+import { placePath, countryList, regionCountries } from './places.js';
 import { colorFor } from './config.js';
 import { loadIndex, stars, esc } from './data.js';
 
@@ -18,26 +18,28 @@ const placeLink = (p) => placePath(p.pais, p.region);
   const counts = meta?.counts || {
     sections: visible.length,
     rivers: new Set(visible.map((s) => `${s.c}|${s.r}`)).size,
-    countries: new Set(visible.map((s) => s.c)).size,
+    countries: new Set(visible.flatMap((s) => countryList(s.c, s.cs))).size,
     km: Math.round(visible.reduce((a, s) => a + (s.k || 0), 0)),
   };
   counts.sections = visible.length;
   counts.rivers = new Set(visible.map((s) => `${s.c}|${s.r}`)).size;
-  counts.countries = new Set(visible.map((s) => s.c).filter(Boolean)).size;
+  counts.countries = new Set(visible.flatMap((s) => countryList(s.c, s.cs))).size;
   document.querySelectorAll('#stats [data-k]').forEach((el) => { el.textContent = fmt.format(counts[el.dataset.k] ?? 0); });
   if (meta?.generatedAt) {
     document.getElementById('updated').textContent =
       `Datos actualizados el ${new Date(meta.generatedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
   }
 
-  // Países → regiones
+  // Países → regiones. Un tramo de Catalunya sale en España y en Catalunya (88).
   const byCountry = new Map();
   for (const s of visible) {
-    if (!s.c) continue;
-    if (!byCountry.has(s.c)) byCountry.set(s.c, { n: 0, rivers: new Set(), regions: new Map() });
-    const c = byCountry.get(s.c);
-    c.n++; c.rivers.add(s.r);
-    if (s.rg) c.regions.set(s.rg, (c.regions.get(s.rg) || 0) + 1);
+    const inRegion = regionCountries(s.c, s.cs, s.rg);
+    for (const name of countryList(s.c, s.cs)) {
+      if (!byCountry.has(name)) byCountry.set(name, { n: 0, rivers: new Set(), regions: new Map() });
+      const c = byCountry.get(name);
+      c.n++; c.rivers.add(s.r);
+      if (inRegion.includes(name)) c.regions.set(s.rg, (c.regions.get(s.rg) || 0) + 1);
+    }
   }
   const countries = [...byCountry].sort((a, b) => b[1].n - a[1].n);
   document.getElementById('countries').innerHTML = countries.map(([name, c]) => `
