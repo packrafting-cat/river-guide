@@ -8,9 +8,11 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, CACHE, readJson, writeJson, ourSections, riverKey } from './common.mjs';
 
 export const BASES = { ev: 'https://www.eauxvives.org/fr/rivieres/voir/', tc: 'https://thetrailcode.com/rios/' };
+/** Nombres cortados: «… del desfiladero de», «Golette de Mollia o,» → sin las palabras sueltas del final. */
+const CUT = /(?:[\s,;]+(?:o|ou|et|y|a|à|au|al|de|du|des|del|en|la|le|les|el|los|las))*[\s,;]*$/i;
 /** «Zait Ahansal -> le gîte 10-» → sin el resto de los km ni las etiquetas pegadas al final. */
-export const cleanName = (s) => String(s || '').replace(/\s*\?\s*km\b.*$/i, '').replace(/\s+Cl\s+(?:classe\s+)?[IVX1-6].*$/i, '').replace(/\s+\d+(?:[.,]\d+)?\s*-\s*$/, '').replace(/\s+env\.?$/i, '').replace(/\s+\d*\s*\([^)]*\.\.\.$/, '').replace(/\s*->\s*/g, ' – ').replace(/§/g, '').replace(/\s+/g, ' ').trim();
-const fromSlug = (s) => { const t = s.replace(/-/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+export const cleanName = (s) => String(s || '').replace(/\s*\?\s*km\b.*$/i, '').replace(/\s+Cl\s+(?:classe\s+)?[IVX1-6].*$/i, '').replace(/\s+\d+(?:[.,]\d+)?\s*-\s*$/, '').replace(/\s+env\.?$/i, '').replace(/\s+\d*\s*\([^)]*\.\.\.$/, '').replace(/\s*->\s*/g, ' – ').replace(/§/g, '').replace(/\s+/g, ' ').trim().replace(CUT, '');
+const fromSlug = (s) => { const t = s.replace(/-/g, ' ').trim().replace(CUT, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 export async function buildRiversIndex(log = console.log) {
   const [ev, evList, tc, tcAll, sections] = await Promise.all([readJson(path.join(CACHE, 'eauxvives-pages.json'), {}), readJson(path.join(CACHE, 'eauxvives-rivers.json'), []),

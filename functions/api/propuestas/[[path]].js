@@ -16,7 +16,7 @@
  *   GET/POST /api/propuestas/sync       → estado de configuración / solicita regeneración (admin)
  *   DELETE /api/propuestas/<id>          → borra la propuesta y su GPX                            (admin)
  *
- * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml, y la
+ * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';

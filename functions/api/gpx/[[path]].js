@@ -8,6 +8,10 @@
  *   GET  /api/gpx/<id>.kml       → el track como KML para Google Earth                (público)
  *   PUT  /api/gpx/<id>           → cuerpo: texto GPX                    (requiere ADMIN_TOKEN)
  *   DELETE /api/gpx/<id>         → borra                                (requiere ADMIN_TOKEN)
+ *
+ * Los «p<n>» (rutas aportadas en /proponer/) solo son públicos cuando la propuesta está aprobada o en la hoja,
+ * y entonces sin horas ni datos del aparato. Antes, solo para un administrador o para su autor (cabecera
+ * «x-proposal-key» con la clave de la propuesta); a los demás se les responde 404, como si no existiera.
  */
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -86,6 +90,26 @@ function toKml(wid, name, pts) {
 `;
 }
 
+/** Quita del archivo original lo que no hace falta publicar: horas, extensiones (pulso, aparato…) y metadatos. */
+export function publicGpx(text) {
+  return text.replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<((?:[\w-]+:)?(?:extensions|metadata|time|author|email))(?:\s[^>]*)?(?:\/>|>[\s\S]*?<\/\1\s*>)/gi, '');
+}
+const PUBLIC = "('approved', 'imported')";
+const isProposal = (wid) => /^p\d+$/.test(wid);
+const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+/** Quién pide un «p<n>»: 'full' (administrador o autor), 'public' (ya aprobada) o null (no se enseña). */
+async function access(db, request, env, wid) {
+  if (!isProposal(wid)) return 'public';
+  if (authorized(request, env)) return 'full';
+  const p = await db.prepare('SELECT status, keyhash FROM proposals WHERE id = ?').bind(Number(wid.slice(1))).first().catch(() => null);
+  if (!p) return null;
+  const key = request.headers.get('x-proposal-key');
+  if (key && p.keyhash === await sha(`rg-prop:${key}`)) return 'full';
+  return ['approved', 'imported'].includes(p.status) ? 'public' : null;
+}
+
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
@@ -96,13 +120,17 @@ export async function onRequest({ request, env, params }) {
   if (m === 'GET' && !raw) {
     const { results } = await db.prepare('SELECT wid, n, km, updated FROM gpx').all();
     const gpx = {};
-    for (const r of results) gpx[r.wid] = { n: r.n, km: r.km, updated: r.updated };
+    const open = authorized(request, env) ? null : new Set(((await db.prepare(`SELECT id FROM proposals WHERE status IN ${PUBLIC}`).all().catch(() => null))?.results || []).map((p) => `p${p.id}`));
+    for (const r of results) if (!open || !isProposal(r.wid) || open.has(r.wid)) gpx[r.wid] = { n: r.n, km: r.km, updated: r.updated };
     return json({ gpx });
   }
   const [, wid, ext] = raw.match(/^(\d{3,12}|p\d{1,9})(?:\.(json|gpx|kml))?$/) || [];
   if (!wid) return json({ error: 'id de Wikiloc (o de propuesta «p<n>») no válido' }, 400);
 
   if (m === 'GET') {
+    const who = await access(db, request, env, wid);
+    if (!who) return json({ error: 'no encontrado' }, 404);
+    const cache = who === 'full' ? 'private, no-store' : 'public, max-age=3600';
     const r = await db.prepare(`SELECT name, pts${ext === 'gpx' ? ', raw' : ''} FROM gpx WHERE wid = ?`).bind(wid).first();
     if (!r) return json({ error: 'no encontrado' }, 404);
     const pts = JSON.parse(r.pts);
@@ -111,16 +139,16 @@ export async function onRequest({ request, env, params }) {
         headers: {
           'content-type': 'application/vnd.google-earth.kml+xml; charset=utf-8',
           'content-disposition': `attachment; filename="${/^p\d+$/.test(wid) ? 'river-guide' : 'wikiloc'}-${wid}.kml"`,
-          'cache-control': 'public, max-age=3600',
+          'cache-control': cache,
         },
       });
     }
     if (ext === 'gpx') {
-      return new Response(r.raw || toGpx(wid, r.name, pts), {
+      return new Response(r.raw ? (isProposal(wid) && who !== 'full' ? publicGpx(r.raw) : r.raw) : toGpx(wid, r.name, pts), {
         headers: {
           'content-type': 'application/gpx+xml; charset=utf-8',
           'content-disposition': `attachment; filename="${/^p\d+$/.test(wid) ? 'river-guide' : 'wikiloc'}-${wid}.gpx"`,
-          'cache-control': 'public, max-age=3600',
+          'cache-control': cache,
         },
       });
     }
