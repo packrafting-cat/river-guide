@@ -10,12 +10,12 @@
   "putIn": "Puente Llaria",
   "takeOut": "Central hidroeléctrica de Anguiano",
   "start": [
-    42.232948,
-    -2.808999
+    42.233204,
+    -2.809102
   ],
   "end": [
-    42.255481,
-    -2.779493
+    42.256213,
+    -2.778228
   ],
   "km": 6,
   "duration": null,
@@ -85,21 +85,42 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-la-rioja-rio-najerilla",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-najerilla-bajo-154031420",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zEMv8cilka523KClCC2iSgzoSCXds0U"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1zEMv8cilka523KClCC2iSgzoSCXds0U",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154031420.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/154031420.kml"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Llaria",
+      "grade": null,
+      "lat": 42.23262,
+      "lon": -2.8083,
+      "pk": 0.1,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 5.63,
-    "matched": true
+    "km": 5.67,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/najerilla/salto-de-la-manta-central-electrica-de-anguiano/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 5.7,
+    "drop": 62,
+    "grad": 10.9,
+    "top": 16.8,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
-    "basis": "distancia y dificultad"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 10,9 m/km y dificultad"
   }
 }

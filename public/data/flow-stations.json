@@ -1125,6 +1125,15 @@
   },
   {
     "src": "saih-ebro",
+    "id": "A064",
+    "name": "A064 Salazar en Aspurz",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A064-salazar-aspurz",
+    "tramos": [
+      "salazar-foz-de-arbayun"
+    ]
+  },
+  {
+    "src": "saih-ebro",
     "id": "A070",
     "name": "A070 Urederra Eraul",
     "url": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",

@@ -93,16 +93,57 @@
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719701",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-kayak-hinchable-rio-alberche-tramo-t5-de-navaluenga-a-embalse-de-burguillo-212489307",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212489307.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212489307.kml"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente románico Navaluenga",
+      "grade": null,
+      "lat": 40.40751,
+      "lon": -4.70796,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.40801,
+      "lon": -4.70646,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente sobre el río Alberche",
+      "grade": null,
+      "lat": 40.41394,
+      "lon": -4.6639,
+      "pk": 4.52,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 4.59,
-    "matched": true
+    "km": 4.76,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/alberche/navaluenga-embalse-de-el-burgillo/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 4.8,
+    "drop": 23,
+    "grad": 4.8,
+    "top": 7.1,
+    "src": "gpx"
+  },
   "durationEst": null
 }

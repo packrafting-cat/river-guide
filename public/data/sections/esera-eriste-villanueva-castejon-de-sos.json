@@ -10,10 +10,13 @@
   "putIn": "Sálida embalse Linsoles",
   "takeOut": null,
   "start": [
-    42.583401,
-    0.4819
+    42.583571,
+    0.48176
   ],
-  "end": null,
+  "end": [
+    42.548392,
+    0.466214
+  ],
   "km": 5.5,
   "duration": "3",
   "transport": "Raft+Bike",
@@ -87,13 +90,97 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-esera-eriste-villanova-185277711",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
     "rivermap": "https://rivermap.org/map/?inf=5119#lat=42.80231&lng=1.02160&styled=1&topic=water&zoom=8.50819",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185277711.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185277711.kml"
   },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente sobre el río Ésera",
+      "grade": null,
+      "lat": 42.58358,
+      "lon": 0.48031,
+      "pk": 0.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Segundo Puente",
+      "grade": null,
+      "lat": 42.57891,
+      "lon": 0.47167,
+      "pk": 1.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Tercer puente",
+      "grade": null,
+      "lat": 42.57007,
+      "lon": 0.46438,
+      "pk": 2.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A-139",
+      "grade": null,
+      "lat": 42.57004,
+      "lon": 0.46405,
+      "pk": 2.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 42.56433,
+      "lon": 0.46228,
+      "pk": 3.44,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente A-139",
+      "grade": null,
+      "lat": 42.56414,
+      "lon": 0.4633,
+      "pk": 3.52,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Sexto puente",
+      "grade": null,
+      "lat": 42.56157,
+      "lon": 0.46411,
+      "pk": 3.85,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.56,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/esera/eriste-villanueva-castejon-de-sos/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 5.5,
+    "drop": 116,
+    "grad": 20.9,
+    "top": 36.5,
+    "src": "gpx"
+  },
   "durationEst": null
 }

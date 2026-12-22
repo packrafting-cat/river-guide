@@ -1,10 +1,10 @@
 {
- "pages": 1605,
- "missing": 656,
+ "pages": 1616,
+ "missing": 660,
  "list": [
   {
    "t": "Lat / Lon",
-   "pages": 552,
+   "pages": 555,
    "langs": [
     "en",
     "ca",
@@ -15,7 +15,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 552,
+   "pages": 555,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 395,
+   "pages": 397,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 394,
+   "pages": 396,
    "langs": [
     "en",
     "ca",
@@ -80,19 +80,8 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
-   "t": "(ODbL)",
-   "pages": 152,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
-  },
-  {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
-   "pages": 144,
+   "pages": 146,
    "langs": [
     "en",
     "ca",
@@ -100,6 +89,17 @@
     "it"
    ],
    "example": "/rios/aar/"
+  },
+  {
+   "t": "(ODbL)",
+   "pages": 146,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/paso-de-la-chicane/"
   },
   {
    "t": "(Licence Ouverte (Etalab))",
@@ -949,6 +949,17 @@
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
   },
   {
+   "t": "Rapid",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
    "t": "Rok Rozman",
    "pages": 9,
    "langs": [
@@ -1101,17 +1112,6 @@
     "it"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
-  },
-  {
-   "t": "Rapid",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/colorado/integral-grand-canyon/"
   },
   {
    "t": "Rowild playlist Mekong",
@@ -1511,6 +1511,17 @@
   },
   {
    "t": "Racha-Lechkhumi y Kvemo Svaneti / Imereti, Georgia · 19 km",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/borradores/"
+  },
+  {
+   "t": "Pará, Brasil · 6,4 km",
    "pages": 5,
    "langs": [
     "en",
@@ -2223,6 +2234,17 @@
     "it"
    ],
    "example": "/rios/koritnica/"
+  },
+  {
+   "t": "Park4Night",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/"
   },
   {
    "t": "No Doubt - Sunday Morning",
@@ -3279,28 +3301,6 @@
     "it"
    ],
    "example": "/rios/arachthos/"
-  },
-  {
-   "t": "The Trail Code · Lower",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arachthos/"
-  },
-  {
-   "t": "Packraft gorges Ardeche Rainbow Arco Iris Arc de Sant Martí",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
   }
  ]
 }

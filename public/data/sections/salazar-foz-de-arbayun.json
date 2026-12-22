@@ -1,0 +1,126 @@
+{
+  "id": "salazar-foz-de-arbayun",
+  "river": "Salazar",
+  "section": "Foz de Arbayun",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Bigüézal",
+  "takeOut": "Usún",
+  "start": [
+    42.6967,
+    -1.1734
+  ],
+  "end": [
+    42.6612,
+    -1.2218
+  ],
+  "km": 7.8,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 5,
+  "ratingScenery": 4,
+  "highlights": "Ojo con el sifón del desembarque",
+  "description": "Una vez dentro del cañón, la única salida es río abajo. Al final del cañón hay un azud antiguo. Infranqueable con menos de 20 m³/s. Con más caudal, sin problema. El porteo por la izquierda es muy complicado.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 389
+  },
+  "flow": {
+    "gauge": "A064 Salazar en Aspurz",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A064-salazar-aspurz",
+    "min": "10",
+    "good": "15-45",
+    "max": "50",
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 45,
+        "max": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 45,
+        "max": 50
+      }
+    ],
+    "station": {
+      "src": "saih-ebro",
+      "id": "A064",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A064",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A064-salazar-aspurz",
+        "label": "A064 Salazar en Aspurz"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": [
+    {
+      "url": "http://youtube.com/watch?time_continue=1&v=VCAGDc_hSI4&embeds_referring_euri=https%3A%2F%2Frivermap.org%2F&source_ve_path=Mjg2NjY",
+      "title": "youtube.com/watch?time_continue=1&v=VCAGDc_hSI4&embeds_referring_euri=https%3A%2F%2Frivermap.org%2F&source_ve_path=Mjg2NjY"
+    }
+  ],
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1492#qKt---XE7HRrqVXLe05H-NMmwmsa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/salazar",
+    "video": "http://youtube.com/watch?time_continue=1&v=VCAGDc_hSI4&embeds_referring_euri=https%3A%2F%2Frivermap.org%2F&source_ve_path=Mjg2NjY"
+  },
+  "countries": null,
+  "track": {
+    "km": 7.8,
+    "matched": true
+  },
+  "page": "/rios/salazar/foz-de-arbayun/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

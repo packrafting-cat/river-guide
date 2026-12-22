@@ -96,25 +96,28 @@
   "at": "2026-12-16T18:53:58.717Z"
  },
  "alberche-burgohondo-navaluenga": {
-  "key": "2adb5c44651d",
+  "key": "11c2ab07721d",
   "status": "ok",
-  "km": 6.08,
+  "km": 6.09,
   "matched": true,
-  "at": "2026-12-22T19:48:52.354Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:10.773Z"
  },
  "alberche-california": {
-  "key": "6a92b01404a5",
+  "key": "55d8b477f3c8",
   "status": "ok",
-  "km": 7.41,
+  "km": 7.31,
   "matched": true,
-  "at": "2026-12-22T19:34:55.430Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:09.878Z"
  },
  "alberche-navaluenga-embalse-de-el-burgillo": {
-  "key": "79267530cde3",
+  "key": "ea338b2ace8c",
   "status": "ok",
-  "km": 4.59,
+  "km": 4.76,
   "matched": true,
-  "at": "2026-12-22T19:55:40.737Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:11.623Z"
  },
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "key": "7161ea548759",
@@ -1265,25 +1268,28 @@
   "at": "2026-12-17T09:17:55.869Z"
  },
  "esera-congosto-de-seira": {
-  "key": "ed8a85585ba9",
+  "key": "989e3db39288",
   "status": "ok",
-  "km": 10.49,
+  "km": 9.6,
   "matched": true,
-  "at": "2026-12-22T19:59:39.028Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:14.151Z"
  },
  "esera-congosto-de-ventamillo": {
-  "key": "0ecbe13811f4",
+  "key": "5f6d5cd9b586",
   "status": "ok",
-  "km": 4.68,
+  "km": 4.67,
   "matched": true,
-  "at": "2026-12-22T19:59:33.318Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:13.349Z"
  },
  "esera-despues-de-piramides-a-besians": {
-  "key": "c708d4b353b3",
+  "key": "0a6bd83efba8",
   "status": "ok",
-  "km": 8.92,
+  "km": 11.97,
   "matched": true,
-  "at": "2026-12-22T20:01:38.023Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:09.076Z"
  },
  "esera-despues-piramides-perrarua": {
   "key": "0314e4929737",
@@ -1292,6 +1298,14 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:53.536Z"
+ },
+ "esera-eriste-villanueva-castejon-de-sos": {
+  "key": "f0ad3a1d9ccd",
+  "status": "ok",
+  "km": 5.56,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:12.551Z"
  },
  "esera-integral-campo-a-perrarua": {
   "key": "0314e4929737",
@@ -1951,6 +1965,14 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:45.877Z"
  },
+ "lago-verde": {
+  "key": "cbecc9a64287",
+  "status": "ok",
+  "km": 6.42,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:15.102Z"
+ },
  "langarica-langarica-canyon": {
   "key": "0abde85697b0",
   "status": "ok",
@@ -2301,6 +2323,14 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:15.749Z"
  },
+ "mijares-tramo-de-monzona-a-campos-arenoso-embalse": {
+  "key": "96086bc3966a",
+  "status": "ok",
+  "km": 6.96,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:08.261Z"
+ },
  "mijares-tramo-despues-embalse-sitjar": {
   "key": "7192237fcc88",
   "status": "ok",
@@ -2389,11 +2419,12 @@
   "at": "2026-12-18T13:22:49.453Z"
  },
  "najerilla-salto-de-la-manta-central-electrica-de-anguiano": {
-  "key": "aa49893a1cbe",
+  "key": "2dbbd4d3e191",
   "status": "ok",
-  "km": 5.63,
+  "km": 5.67,
   "matched": true,
-  "at": "2026-12-22T19:57:17.852Z"
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:07.490Z"
  },
  "najerilla-venta-del-goyo-salto-de-la-manta": {
   "key": "16b50b21a32f",
@@ -2903,6 +2934,13 @@
   "km": 5.98,
   "matched": true,
   "at": "2026-12-17T16:28:11.422Z"
+ },
+ "salazar-foz-de-arbayun": {
+  "key": "38f1ba4057b3",
+  "status": "ok",
+  "km": 7.8,
+  "matched": true,
+  "at": "2026-12-22T21:28:15.391Z"
  },
  "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills": {
   "key": "bbaac580c989",

@@ -8,14 +8,14 @@
   "basin": "Ebro",
   "basinChain": null,
   "putIn": "Parking después de piramides",
-  "takeOut": "Puente Románico de Besians.",
+  "takeOut": "Final del track GPS",
   "start": [
-    42.335764,
-    0.374397
+    42.33565,
+    0.374291
   ],
   "end": [
-    42.286217,
-    0.355809
+    42.265862,
+    0.354489
   ],
   "km": 12,
   "duration": null,
@@ -77,26 +77,178 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-esera-santaliestra-a-perarrua",
     "wikiloc": "https://loc.wiki/t/185552534?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185552534.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185552534.kml"
   },
   "companions": [
     "cesar-pasadas",
     "marta-breto"
   ],
   "companionsOthers": 1,
+  "auto": {},
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido de Santaliestra",
+      "grade": null,
+      "lat": 42.30916,
+      "lon": 0.3654,
+      "pk": 5.3,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking SantaLiestra",
+      "grade": null,
+      "lat": 42.30896,
+      "lon": 0.36476,
+      "pk": 5.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente Santaliestra",
+      "grade": null,
+      "lat": 42.30929,
+      "lon": 0.3642,
+      "pk": 5.4,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Ràpido de la S - Atenció puede estar feo con bloqueos y arboles",
+      "grade": null,
+      "lat": 42.30886,
+      "lon": 0.36314,
+      "pk": 5.5,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "El Salto",
+      "grade": null,
+      "lat": 42.30744,
+      "lon": 0.36031,
+      "pk": 5.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente colgante Santaliestra",
+      "grade": null,
+      "lat": 42.30499,
+      "lon": 0.36151,
+      "pk": 6.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente de agua dulce",
+      "grade": null,
+      "lat": 42.30499,
+      "lon": 0.36182,
+      "pk": 6.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Doble ola",
+      "grade": null,
+      "lat": 42.30322,
+      "lon": 0.3618,
+      "pk": 6.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido con deflector. cola de cocodrilo",
+      "grade": null,
+      "lat": 42.29079,
+      "lon": 0.3558,
+      "pk": 8.14,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Puente Románico de Besians.",
+      "grade": null,
+      "lat": 42.28622,
+      "lon": 0.35581,
+      "pk": 8.87,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "hazard",
+      "name": "La hucha o el salto. Atención al rebufo con volumen alto",
+      "grade": null,
+      "lat": 42.27983,
+      "lon": 0.35728,
+      "pk": 9.63,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping Chill Out",
+      "grade": null,
+      "lat": 42.26697,
+      "lon": 0.35053,
+      "pk": 11.71,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.26558,
+      "lon": 0.35364,
+      "pk": 11.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente romanico",
+      "grade": null,
+      "lat": 42.26544,
+      "lon": 0.3543,
+      "pk": 11.93,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 8.92,
-    "matched": true
+    "km": 11.97,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/despues-de-piramides-a-besians/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 12,
+    "drop": 80,
+    "grad": 6.7,
+    "top": 9.9,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
-    "basis": "distancia y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 6,7 m/km y dificultad"
   }
 }

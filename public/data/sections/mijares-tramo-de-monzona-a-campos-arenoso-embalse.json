@@ -10,10 +10,13 @@
   "putIn": "Pozo de las Palomas",
   "takeOut": "Parking Kayaks",
   "start": [
-    40.121617,
-    -0.612494
+    40.120538,
+    -0.611772
   ],
-  "end": null,
+  "end": [
+    40.088966,
+    -0.560048
+  ],
   "km": 7,
   "duration": "4-5h",
   "transport": "Dos coches",
@@ -240,7 +243,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
     "video": "https://www.youtube.com/watch?v=Tss7R4ePmjI&list=PLZWieCaqSYW3CxWlnwlBKPhlVC7Wir_wk&index=3",
-    "photos": "https://photos.app.goo.gl/Mft2KydjXLqRnBA26"
+    "photos": "https://photos.app.goo.gl/Mft2KydjXLqRnBA26",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186798176.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186798176.kml"
   },
   "companions": [
     "carlos-izquierdo",
@@ -248,11 +253,233 @@
     "angel-benedito"
   ],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.12011,
+      "lon": -0.61078,
+      "pk": 0.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso al Aforo",
+      "grade": null,
+      "lat": 40.11552,
+      "lon": -0.60695,
+      "pk": 0.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Posible porteo",
+      "grade": null,
+      "lat": 40.1158,
+      "lon": -0.60601,
+      "pk": 0.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "portage",
+      "name": "Reembarque si porteo",
+      "grade": null,
+      "lat": 40.11564,
+      "lon": -0.60542,
+      "pk": 0.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "pista",
+      "grade": null,
+      "lat": 40.11494,
+      "lon": -0.60417,
+      "pk": 0.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 40.11405,
+      "lon": -0.60065,
+      "pk": 1.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 40.11391,
+      "lon": -0.60115,
+      "pk": 1.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del caos de la cola del pantano",
+      "grade": null,
+      "lat": 40.10998,
+      "lon": -0.60007,
+      "pk": 1.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Caos Cola del pantano",
+      "grade": null,
+      "lat": 40.10932,
+      "lon": -0.59915,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Pista bajada al río",
+      "grade": null,
+      "lat": 40.10791,
+      "lon": -0.59789,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking. Ojo inundable",
+      "grade": null,
+      "lat": 40.10913,
+      "lon": -0.5971,
+      "pk": 2.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Helipuerto",
+      "grade": null,
+      "lat": 40.10767,
+      "lon": -0.59542,
+      "pk": 2.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "PoOsible desembarque",
+      "grade": null,
+      "lat": 40.10754,
+      "lon": -0.59279,
+      "pk": 2.68,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Acceso camino paseo Mijares",
+      "grade": null,
+      "lat": 40.10611,
+      "lon": -0.59381,
+      "pk": 2.8,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.10597,
+      "lon": -0.59007,
+      "pk": 2.95,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Final del tramo hormigonado con ligero tobogan muy resbaladizo",
+      "grade": null,
+      "lat": 40.10505,
+      "lon": -0.588,
+      "pk": 3.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Fin pista coche, camino subida al pueblo",
+      "grade": null,
+      "lat": 40.1028,
+      "lon": -0.58988,
+      "pk": 3.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente bajo con tres tubos grandes, peligro sifón",
+      "grade": null,
+      "lat": 40.10406,
+      "lon": -0.58654,
+      "pk": 3.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Park4Night",
+      "grade": null,
+      "lat": 40.10148,
+      "lon": -0.58578,
+      "pk": 3.45,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waypont pendiente para añadir cosas",
+      "grade": null,
+      "lat": 40.104,
+      "lon": -0.57861,
+      "pk": 4.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Waypoint pendiente",
+      "grade": null,
+      "lat": 40.0963,
+      "lon": -0.56363,
+      "pk": 5.99,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.96,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 6.9,
+    "drop": 47,
+    "grad": 6.8,
+    "top": 20.5,
+    "src": "gpx"
+  },
   "durationEst": null
 }

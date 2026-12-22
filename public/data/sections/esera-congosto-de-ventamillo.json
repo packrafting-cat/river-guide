@@ -10,12 +10,12 @@
   "putIn": "Aguas de Veri",
   "takeOut": "Central hidroeléctrica de Seira",
   "start": [
-    42.499722,
-    0.472111
+    42.499421,
+    0.472155
   ],
   "end": [
-    42.477583,
-    0.438083
+    42.477951,
+    0.437293
   ],
   "km": 5,
   "duration": "2",
@@ -120,17 +120,48 @@
     "rivermap": "https://rivermap.org/map/?inf=5020#lat=42.21748&lng=0.65936&styled=1&zoom=9.98994&topic=water",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
-    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-ventamillo"
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-ventamillo",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185280955.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185280955.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente N-260",
+      "grade": null,
+      "lat": 42.49148,
+      "lon": 0.46813,
+      "pk": 1.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso infranqueable",
+      "grade": null,
+      "lat": 42.48979,
+      "lon": 0.46231,
+      "pk": 1.6,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 4.68,
-    "matched": true
+    "km": 4.67,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/congosto-de-ventamillo/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 4.7,
+    "drop": 78,
+    "grad": 16.8,
+    "top": 34.1,
+    "src": "gpx"
+  },
   "durationEst": null
 }

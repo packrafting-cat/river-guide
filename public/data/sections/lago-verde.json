@@ -1,0 +1,77 @@
+{
+  "id": "lago-verde",
+  "river": "Lago Verde",
+  "section": "",
+  "country": "Brasil",
+  "region": "Pará",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Alter do Chão",
+  "takeOut": "Alter do Chão",
+  "start": [
+    -2.499537,
+    -54.95135
+  ],
+  "end": [
+    -2.502507,
+    -54.955502
+  ],
+  "km": 6.4,
+  "duration": "1 h",
+  "transport": null,
+  "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": "AT",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "lake",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "storeGpx": "p1",
+  "flatwater": true,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1086
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.kml"
+  },
+  "countries": null,
+  "track": {
+    "km": 6.42,
+    "matched": true,
+    "source": "gpx"
+  },
+  "page": "/rios/lago-verde/lago-verde/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

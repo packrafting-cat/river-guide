@@ -10,12 +10,12 @@
   "putIn": "Central hidroeléctrica de Seira",
   "takeOut": "Central hidroeléctrica de Campo",
   "start": [
-    42.477583,
-    0.438083
+    42.477824,
+    0.431721
   ],
   "end": [
-    42.425899,
-    0.386455
+    42.426514,
+    0.386045
   ],
   "km": 9.6,
   "duration": "4",
@@ -128,17 +128,78 @@
     "rivermap": "https://rivermap.org/map/?inf=5016#mKw---XUCWA1iybbtqFqF19XMg91",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
-    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-seira"
+    "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-seira",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185282003.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/185282003.kml"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.47809,
+      "lon": 0.43245,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid",
+      "grade": null,
+      "lat": 42.47075,
+      "lon": 0.41842,
+      "pk": 1.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.45699,
+      "lon": 0.39242,
+      "pk": 5.02,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Congosto",
+      "grade": null,
+      "lat": 42.44846,
+      "lon": 0.38321,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.44074,
+      "lon": 0.3874,
+      "pk": 7.66,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 10.49,
-    "matched": true
+    "km": 9.6,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/congosto-de-seira/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 9.6,
+    "drop": 92,
+    "grad": 9.6,
+    "top": 13.8,
+    "src": "gpx"
+  },
   "durationEst": null
 }

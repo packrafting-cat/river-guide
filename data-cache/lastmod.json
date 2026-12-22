@@ -48,16 +48,16 @@
   "t": "2026-12-21T18:37:02.831Z"
  },
  "alberche-burgohondo-navaluenga": {
-  "h": "87eb841e3e87d09d",
-  "t": "2026-12-22T20:42:38.029Z"
+  "h": "dffed9b6c128a453",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "alberche-california": {
-  "h": "e312a6e50d7473d8",
-  "t": "2026-12-22T20:58:26.899Z"
+  "h": "b3028c568aebc3fd",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "alberche-navaluenga-embalse-de-el-burgillo": {
-  "h": "d786933aa69bda92",
-  "t": "2026-12-22T19:56:14.012Z"
+  "h": "b5ac308fbf33030f",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "h": "58c77f39bbe0aa3e",
@@ -679,6 +679,10 @@
   "h": "55bca3654ef8dc26",
   "t": "2026-12-22T20:00:01.768Z"
  },
+ "esca-burgui-sigues": {
+  "h": "aea0e86ee3552170",
+  "t": "2026-12-22T21:28:27.454Z"
+ },
  "esera-campo-base-rafting-esera": {
   "h": "9e0c324da6a5c1d9",
   "t": "2026-12-22T03:12:41.377Z"
@@ -692,24 +696,24 @@
   "t": "2026-12-22T20:00:01.768Z"
  },
  "esera-congosto-de-seira": {
-  "h": "d2c3f7e523f5b136",
-  "t": "2026-12-22T20:00:00.058Z"
+  "h": "872ca32d69c1cb07",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "esera-congosto-de-ventamillo": {
-  "h": "38e77f9fe0b84080",
-  "t": "2026-12-22T20:00:00.058Z"
+  "h": "d3e47508dfbe2a71",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "esera-despues-de-piramides-a-besians": {
-  "h": "39f0360246c1c994",
-  "t": "2026-12-22T20:01:59.742Z"
+  "h": "7d991d7285fecb9d",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "esera-despues-piramides-perrarua": {
   "h": "9f175821897cdc2b",
   "t": "2026-12-22T03:12:41.377Z"
  },
  "esera-eriste-villanueva-castejon-de-sos": {
-  "h": "9c65e77f08fcb6e4",
-  "t": "2026-12-22T20:00:00.058Z"
+  "h": "20e74d350a4cdc0e",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "esera-integral-campo-a-perrarua": {
   "h": "1c24958e54e7bb40",
@@ -1079,6 +1083,10 @@
   "h": "5a1fcfebe8e6d4fc",
   "t": "2026-12-22T03:12:41.377Z"
  },
+ "lago-verde": {
+  "h": "a1b7277368e5ebc6",
+  "t": "2026-12-22T21:28:27.454Z"
+ },
  "langarica-langarica-canyon": {
   "h": "e13d95aee7b1bdd8",
   "t": "2026-12-22T20:00:01.768Z"
@@ -1272,8 +1280,8 @@
   "t": "2026-12-22T20:00:01.768Z"
  },
  "mijares-tramo-de-monzona-a-campos-arenoso-embalse": {
-  "h": "09abc1415088c310",
-  "t": "2026-12-22T20:00:00.058Z"
+  "h": "2df8764a7b9e4f81",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "mijares-tramo-despues-embalse-sitjar": {
   "h": "9bece3c316f8c1c9",
@@ -1320,8 +1328,8 @@
   "t": "2026-12-22T05:12:18.527Z"
  },
  "najerilla-salto-de-la-manta-central-electrica-de-anguiano": {
-  "h": "6985df3d921f5bdb",
-  "t": "2026-12-22T20:00:00.058Z"
+  "h": "e26aaca1fb2f08ee",
+  "t": "2026-12-22T21:28:28.147Z"
  },
  "najerilla-venta-del-goyo-salto-de-la-manta": {
   "h": "92820e1654dc8172",
@@ -1578,6 +1586,10 @@
  "saja-t3-de-correpoco-a-renedo": {
   "h": "2ca69be513644cb0",
   "t": "2026-12-21T18:37:02.831Z"
+ },
+ "salazar-foz-de-arbayun": {
+  "h": "0a50b53692d5c426",
+  "t": "2026-12-22T21:28:27.454Z"
  },
  "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills": {
   "h": "4379d9da524d42f5",

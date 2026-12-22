@@ -97,19 +97,28 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-kayak-hinchable-rio-alberche-t4-tramo-de-burgohondo-a-navaluenga-212399067",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
-    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing"
+    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.kml"
   },
   "companions": [
     "miguel-angel-hernandez"
   ],
   "countries": null,
   "track": {
-    "km": 6.08,
-    "matched": true
+    "km": 6.09,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/alberche/burgohondo-navaluenga/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 6.1,
+    "drop": 25,
+    "grad": 4.2,
+    "top": 7.3,
+    "src": "gpx"
+  },
   "durationEst": null
 }

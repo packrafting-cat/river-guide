@@ -1,0 +1,97 @@
+{
+  "id": "esca-burgui-sigues",
+  "river": "Esca",
+  "section": "Burgui - Sigues",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Pirineo",
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Burgui",
+  "takeOut": "Sigüés",
+  "start": [
+    42.7196,
+    -1.002
+  ],
+  "end": [
+    42.6303,
+    -1.0154
+  ],
+  "km": 12.6,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": "Packraft WW III-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Después del primer puente hay un cable eléctrico a una altura peligrosa cerca del agua.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 387
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "12-30",
+    "max": "30",
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 12,
+        "gmax": 30,
+        "max": null
+      },
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 8,
+        "gmin": null,
+        "gmax": null,
+        "max": 30
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1491#qKt---XE7zRrqVXLe05H-NMmwmsa",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esca"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/esca/burgui-sigues/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}
