@@ -2,7 +2,7 @@
 // depender de terceros al mostrar la guía. Se usan en /fuentes/ y en los botones de enlace de las fichas.
 import { writeFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT, readJson, sleep, get } from './common.mjs';
+import { ROOT, readJson, sleep } from './common.mjs';
 
 // Fuentes sin web en la pestaña «Fuentes» o enlaces de la ficha que no son una fuente de la pestaña.
 const EXTRA = { 'kayaking-spain': 'kayakingspain.com', 'topos-dirk': null, youtube: 'youtube.com',
@@ -20,14 +20,26 @@ async function image(url) {
 }
 /** Icono que declara la propia web (el favicon de Google no conoce todas, p. ej. rivermap.org). */
 async function ownIcon(web) {
-  const html = await get(web);
-  if (/rivermap/.test(web)) { console.log('DIAG', html.length); for (const m of html.matchAll(/<link\b[^>]*>|<img\b[^>]*>|<svg[\s\S]{0,3000}?<\/svg>|[^\n]{0,200}(?:logo|manifest)[^\n]{0,300}|<script[^>]*src[^>]*>/gi)) console.log('DIAG', m[0].slice(0, 3000).replace(/\n/g, ' ')); for (const u of ['/favicon.ico','/favicon.png','/icon/favicon.ico','/images/favicon.ico','/images/logo.png','/apple-touch-icon.png','/icon/logo.png','/map/favicon.ico','/manifest.json']) { const r = await fetch(new URL(u, web)); console.log('DIAG', u, r.status, r.headers.get('content-type'), r.headers.get('content-length')); } }
+  const page = await fetch(web, { signal: AbortSignal.timeout(20000) });
+  const html = await page.text(), base = page.url || web; // la portada puede redirigir (rivermap.org → /map/)
   const urls = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0])
     .filter((l) => /rel=["']?[^"'>]*icon/i.test(l) && !/mask-icon/i.test(l))
     .sort((a, b) => /apple-touch/i.test(b) - /apple-touch/i.test(a))
     .map((l) => l.match(/href=["']?([^"'\s>]+)/i)?.[1])
     .filter((h) => h && !/\.svg(\?|$)/i.test(h));
-  for (const h of [...urls, '/favicon.ico']) { try { return await image(new URL(h, web).href); } catch { /* siguiente */ } }
+  // Icono de la aplicación en el manifiesto: el más pequeño a partir de 64 px.
+  const mf = html.match(/<link\b[^>]*rel=["']manifest["'][^>]*>/i)?.[0].match(/href=["']([^"']+)/i)?.[1];
+  if (mf) {
+    try {
+      const mu = new URL(mf, base).href;
+      const px = (i) => parseInt(i.sizes, 10) || 0;
+      const icons = ((await (await fetch(mu, { signal: AbortSignal.timeout(20000) })).json()).icons || [])
+        .filter((i) => i.src && !/svg/i.test(`${i.type} ${i.src}`) && !/^(maskable|monochrome)$/.test(i.purpose || ''))
+        .sort((a, b) => (px(a) < 64) - (px(b) < 64) || px(a) - px(b));
+      urls.push(...icons.map((i) => new URL(i.src, mu).href));
+    } catch { /* sin manifiesto legible */ }
+  }
+  for (const h of [...urls, '/favicon.ico']) { try { return await image(new URL(h, base).href); } catch { /* siguiente */ } }
   throw new Error('sin icono propio');
 }
 
