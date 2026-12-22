@@ -59,7 +59,24 @@
     "sheet": "Rutas",
     "row": 123
   },
-  "flow": null,
+  "flow": {
+    "gauge": "SYKE Oulankajoki",
+    "gaugeUrl": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201426&$orderby=Aika%20desc&$top=30",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "rajapinnat.ymparisto.fi",
+        "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201426&$orderby=Aika%20desc&$top=30",
+        "label": "SYKE Oulankajoki"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMqlFOT-ty9NtUb7M1SCrn9lMynrnqQ6W5KX-u3U7zzQEfAN-OxNWMozN4HOEbf60KDa-1pc-_mRuSilXDzYC-0zTtoHc20hIewzFpQxu0AaeI1x3nQ1H0tTeYGFF8t6c9U0FxYKli4yXLYU2rU_gK1pw=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMqlFOT-ty9NtUb7M1SCrn9lMynrnqQ6W5KX-u3U7zzQEfAN-OxNWMozN4HOEbf60KDa-1pc-_mRuSilXDzYC-0zTtoHc20hIewzFpQxu0AaeI1x3nQ1H0tTeYGFF8t6c9U0FxYKli4yXLYU2rU_gK1pw=w2400-h2400-no-gm",

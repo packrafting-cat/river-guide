@@ -67,7 +67,24 @@
     "sheet": "Rutas",
     "row": 112
   },
-  "flow": null,
+  "flow": {
+    "gauge": "NVE 2.145 Losna (indirecto, aguas arriba)",
+    "gaugeUrl": "https://sildre.nve.no/station/2.145.0",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "sildre.nve.no",
+        "url": "https://sildre.nve.no/station/2.145.0",
+        "label": "NVE 2.145 Losna (indirecto, aguas arriba)"
+      }
+    ]
+  },
   "profileRef": {
     "drop": 26,
     "grad": 4,

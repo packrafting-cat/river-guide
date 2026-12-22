@@ -55,7 +55,24 @@
     "sheet": "Rutas",
     "row": 122
   },
-  "flow": null,
+  "flow": {
+    "gauge": "SYKE Kitkajoki, Käylä (indirecto, aguas arriba)",
+    "gaugeUrl": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201427&$orderby=Aika%20desc&$top=30",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "stations": [
+      {
+        "src": "web",
+        "id": null,
+        "api": false,
+        "name": "rajapinnat.ymparisto.fi",
+        "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201427&$orderby=Aika%20desc&$top=30",
+        "label": "SYKE Kitkajoki, Käylä (indirecto, aguas arriba)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",

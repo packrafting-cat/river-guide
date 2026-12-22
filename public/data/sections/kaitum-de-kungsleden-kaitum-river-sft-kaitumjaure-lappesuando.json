@@ -56,7 +56,29 @@
     "sheet": "Rutas",
     "row": 115
   },
-  "flow": null,
+  "flow": {
+    "gauge": "SMHI Killingi (indirecto, Kaitum aguas abajo)",
+    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=2159,type=water",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "smhi",
+      "id": "2159",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "smhi",
+        "id": "2159",
+        "api": true,
+        "name": "SMHI (Suecia)",
+        "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=2159,type=water",
+        "label": "SMHI Killingi (indirecto, Kaitum aguas abajo)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
