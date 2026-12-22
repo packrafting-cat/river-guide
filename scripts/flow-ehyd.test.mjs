@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEhyd } from '../functions/_lib/flow-ehyd.js';
+import { parseEhyd, parseTirolLevels, mergeLevels } from '../functions/_lib/flow-ehyd.js';
 import { gaugeStations } from './gauges.mjs';
 
 // Mismos campos que la API el 22/12/2026.
@@ -26,4 +26,12 @@ test('ehyd: los enlaces de Tirol y Salzburgo dan estación con API', () => {
     const [s] = gaugeStations(u, 'X');
     assert.deepEqual([s.src, s.id, s.api, s.label], ['ehyd', id, true, 'X']);
   }
+});
+test('Tirol: nivel del CSV en metros, unido al caudal de su hora', () => {
+  const csv = 'Landeck Bruggen;202036;Sanna;W;2026-12-22T05:30:00+0100;187.4;cm;775.3\nLandeck Bruggen;202036;Sanna;W;2026-12-22T05:45:00+0100;187.5;cm;775.3\nOtra;201194;Inn;W;2026-12-22T05:45:00+0100;90;cm;1';
+  const h = parseTirolLevels(csv, '202036');
+  assert.equal(h.length, 2);
+  const m = mergeLevels(parseEhyd(f(), '202036'), h);
+  assert.deepEqual(m.map((p) => [p.q, p.h]), [[6.63, 1.874], [null, 1.875]]);
+  assert.deepEqual(mergeLevels(parseEhyd(f(), '202036'), []).length, 1);
 });
