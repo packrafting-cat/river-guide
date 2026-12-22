@@ -137,10 +137,6 @@
   "companions": [
     "borja-ramos"
   ],
-  "auto": {
-    "start": "gpx",
-    "end": "gpx"
-  },
   "points": [
     {
       "type": "bridge",

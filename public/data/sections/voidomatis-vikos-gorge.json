@@ -131,9 +131,6 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173755373.kml"
   },
   "companions": [],
-  "auto": {
-    "start": "gpx"
-  },
   "points": [
     {
       "type": "camp",

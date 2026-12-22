@@ -312,14 +312,14 @@
       "src": "gpx"
     },
     {
-      "type": "putin",
+      "type": "camp",
       "name": "Kwagunt Camp",
       "grade": null,
-      "lat": 36.2619,
-      "lon": -111.82634,
-      "pk": 5.07,
+      "lat": 36.26157,
+      "lon": -111.82677,
+      "pk": 5.1,
       "desc": null,
-      "src": "auto"
+      "src": "gpx"
     },
     {
       "type": "camp",

@@ -132,9 +132,6 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1QrD4HPUA_IvKxMKhVEQs5jioA8eXRWAJ",
     "kml": "https://drive.google.com/uc?export=download&id=12rABZAIhbKIbodSEy-fkT7icLeIAVHKw"
   },
-  "auto": {
-    "end": "gpx"
-  },
   "points": [
     {
       "type": "rapid",

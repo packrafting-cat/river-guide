@@ -171,9 +171,6 @@
     "borja-ramos",
     "grigori"
   ],
-  "auto": {
-    "start": "gpx"
-  },
   "countries": null,
   "track": {
     "km": 24.48,

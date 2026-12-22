@@ -257,7 +257,7 @@
   "status": "ok",
   "km": 0.07,
   "matched": true,
-  "at": "2026-12-22T19:59:10.740Z"
+  "at": "2026-12-22T20:01:43.603Z"
  },
  "ara-t0-rampas-de-bujaruelo": {
   "key": "165d2b7fa0d4",
@@ -447,7 +447,7 @@
   "status": "ok",
   "km": 8.19,
   "matched": true,
-  "at": "2026-12-22T19:59:16.433Z"
+  "at": "2026-12-22T20:01:49.290Z"
  },
  "bergantes-forcall-frontera-castello-teruel": {
   "key": "66bd9b14ee09",
@@ -1285,6 +1285,13 @@
   "matched": true,
   "at": "2026-12-22T19:58:21.550Z"
  },
+ "esera-despues-de-piramides-a-besians": {
+  "key": "c708d4b353b3",
+  "status": "ok",
+  "km": 8.92,
+  "matched": true,
+  "at": "2026-12-22T20:01:38.023Z"
+ },
  "esera-despues-piramides-perrarua": {
   "key": "0314e4929737",
   "status": "ok",
@@ -1300,6 +1307,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:16:27.623Z"
+ },
+ "esera-tramo-campo-a-final-piramides": {
+  "key": "ad5c32ed1cbd",
+  "status": "ok",
+  "km": 10.66,
+  "matched": true,
+  "at": "2026-12-22T20:01:32.545Z"
  },
  "esla-classic-comercial-eslalom": {
   "key": "239c7e4fee64",
