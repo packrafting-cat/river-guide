@@ -14,8 +14,8 @@
     15.450573
   ],
   "end": [
-    45.260237,
-    15.414839
+    45.19522,
+    15.4309
   ],
   "km": 3.1,
   "duration": null,
@@ -245,6 +245,9 @@
     "borja-ramos",
     "grigori"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "weir",

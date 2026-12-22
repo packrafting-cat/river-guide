@@ -10,12 +10,12 @@
   "putIn": "Puente de Taboada",
   "takeOut": "Viaducto del Deza. PO-205",
   "start": [
-    42.679493,
-    -8.20992
+    42.68081,
+    -8.20669
   ],
   "end": [
-    42.700928,
-    -8.206796
+    42.73415,
+    -8.23029
   ],
   "km": 9.8,
   "duration": null,
@@ -236,7 +236,21 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 42.67949,
+      "lon": -8.20992,
+      "pk": 0,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "bridge",
       "name": "Puente Río Deza",
@@ -336,6 +350,16 @@
       "pk": 3.67,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.70093,
+      "lon": -8.2068,
+      "pk": 4.19,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "bridge",

@@ -8,7 +8,7 @@
   "basin": "Ródano",
   "basinChain": "Ródano › Isère › Drac",
   "putIn": "Camping Les Rives du Drac",
-  "takeOut": "Puente de Salida",
+  "takeOut": "Final del track GPS",
   "start": [
     44.668871,
     6.085916
@@ -171,6 +171,7 @@
     "renzo"
   ],
   "repeats": 3,
+  "auto": {},
   "points": [
     {
       "type": "rapid",
@@ -193,14 +194,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Lloc vam sortir al primer festival",
+      "type": "takeout",
+      "name": "Puente de Salida",
       "grade": null,
-      "lat": 44.73556,
-      "lon": 6.00408,
+      "lat": 44.73555,
+      "lon": 6.00394,
       "pk": 11.25,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     }
   ],
   "countries": null,

@@ -2804,6 +2804,42 @@
     ]
   },
   {
+    "id": "tay-edradinate-to-grandtully",
+    "river": "Tay",
+    "section": "Edradinate to Grandtully",
+    "grade": "II (III)",
+    "url": "/rios/tay/edradinate-to-grandtully/",
+    "stations": [
+      "sepa:14935"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": null,
+        "gmin": 0,
+        "gmax": 150,
+        "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 0,
+        "gmin": 0.5,
+        "gmax": 1.25,
+        "max": 1.5
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 0.05,
+        "gmin": 0.525,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  {
     "id": "tay-grandtully-to-dunkeld",
     "river": "Tay",
     "section": "Grandtully to Dunkeld",

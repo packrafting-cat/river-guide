@@ -10,12 +10,12 @@
   "putIn": "Parking Sprenica 1",
   "takeOut": "Tronovo 1",
   "start": [
-    46.291327,
-    13.4994
+    46.29762,
+    13.49799
   ],
   "end": [
-    46.295772,
-    13.492948
+    46.2842,
+    13.54849
   ],
   "km": 6,
   "duration": null,
@@ -163,6 +163,10 @@
     "miguel-angel-hernandez"
   ],
   "repeats": 2,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "water",

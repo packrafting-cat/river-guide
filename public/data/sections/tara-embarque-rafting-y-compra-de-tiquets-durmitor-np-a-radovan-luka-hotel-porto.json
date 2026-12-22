@@ -8,14 +8,14 @@
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
   "putIn": "Start point for Rafting",
-  "takeOut": "Hotel Porto Tara",
+  "takeOut": "Final del track GPS",
   "start": [
     43.128493,
     19.310311
   ],
   "end": [
-    43.150228,
-    19.294974
+    43.21497,
+    19.07356
   ],
   "km": 26,
   "duration": null,
@@ -172,6 +172,9 @@
     "borja-ramos",
     "grigori"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -182,6 +185,16 @@
       "pk": 2.95,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Hotel Porto Tara",
+      "grade": null,
+      "lat": 43.21499,
+      "lon": 19.10809,
+      "pk": 22.78,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "info",

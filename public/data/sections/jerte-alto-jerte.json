@@ -14,8 +14,8 @@
     -5.802043
   ],
   "end": [
-    40.019667,
-    -6.163459
+    40.176,
+    -5.83294
   ],
   "km": 4.7,
   "duration": null,
@@ -172,6 +172,9 @@
   ],
   "companionsOthers": 1,
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "weir",

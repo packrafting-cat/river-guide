@@ -10,8 +10,8 @@
   "putIn": "Parking inicio Upper Soca",
   "takeOut": "Salida en puente Slap Boka",
   "start": [
-    46.359648,
-    13.591586
+    46.33345,
+    13.57367
   ],
   "end": [
     46.315958,
@@ -161,6 +161,9 @@
     "luis-pachamana"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "camp",

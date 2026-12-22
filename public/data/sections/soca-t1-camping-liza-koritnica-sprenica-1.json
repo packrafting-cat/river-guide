@@ -10,12 +10,12 @@
   "putIn": "Camping Liza",
   "takeOut": "Parking Sprenica 1",
   "start": [
-    46.330263,
-    13.575327
+    46.33341,
+    13.57395
   ],
   "end": [
-    46.323741,
-    13.552943
+    46.29705,
+    13.49793
   ],
   "km": 12,
   "duration": null,
@@ -163,6 +163,10 @@
     "miguel-angel-hernandez"
   ],
   "repeats": 3,
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",
@@ -185,24 +189,14 @@
       "src": "gpx"
     },
     {
-      "type": "rapid",
-      "name": "Rapidos",
+      "type": "putin",
+      "name": null,
       "grade": null,
-      "lat": 46.33085,
-      "lon": 13.57557,
-      "pk": 0.4,
+      "lat": 46.33026,
+      "lon": 13.57533,
+      "pk": 0.47,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Ola y zona de practicas",
-      "grade": null,
-      "lat": 46.32985,
-      "lon": 13.57522,
-      "pk": 0.51,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

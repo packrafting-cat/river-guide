@@ -14,8 +14,8 @@
     29.315017
   ],
   "end": [
-    66.367782,
-    29.327823
+    66.29237,
+    29.62422
   ],
   "km": 26,
   "duration": null,
@@ -141,6 +141,9 @@
     "nicolas"
   ],
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "hazard",

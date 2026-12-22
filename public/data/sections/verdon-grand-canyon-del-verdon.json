@@ -1,0 +1,99 @@
+{
+  "id": "verdon-grand-canyon-del-verdon",
+  "river": "Verdon",
+  "section": "Grand Canyon del Verdon",
+  "country": "Francia",
+  "region": "Alpes Marítimos",
+  "area": "Verdon",
+  "basin": "Ródano",
+  "basinChain": null,
+  "putIn": "Grand Canyon Verdon Couloir Samson",
+  "takeOut": "Plage du Galetas",
+  "start": [
+    43.789425,
+    6.395612
+  ],
+  "end": [
+    43.799473,
+    6.242954
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río",
+      "author": "Peter Knowles e Ian Beecroft",
+      "publisher": "Rivers Publishing",
+      "year": "2011",
+      "lang": "Inglés",
+      "isbn": "9780955061448",
+      "cover": "/img/libros/white-water-south-alps.jpg",
+      "url": "https://www.cotswoldoutdoor.ie/p/rivers-publishing-white-water-south-alps-S3314058.html"
+    }
+  ],
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 849
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-verdon-grand-canyon",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon"
+  },
+  "countries": null,
+  "track": {
+    "km": 23.08,
+    "matched": true
+  },
+  "page": "/rios/verdon/grand-canyon-del-verdon/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 4.5,
+    "max": 6,
+    "text": "4,5–6 h",
+    "basis": "distancia y dificultad"
+  }
+}

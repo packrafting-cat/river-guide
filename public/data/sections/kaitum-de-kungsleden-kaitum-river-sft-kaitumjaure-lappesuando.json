@@ -10,10 +10,13 @@
   "putIn": "STF Kaitumjaure",
   "takeOut": "Lappesuando Lodge",
   "start": [
-    67.746517,
-    18.295671
+    67.74737,
+    18.30586
   ],
-  "end": null,
+  "end": [
+    67.48985,
+    21.11838
+  ],
   "km": 151,
   "duration": null,
   "transport": "Packraft MultiDay",
@@ -102,6 +105,10 @@
   "companions": [
     "cesar-pasadas"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 151.27,

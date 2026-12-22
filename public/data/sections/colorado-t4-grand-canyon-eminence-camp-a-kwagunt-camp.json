@@ -14,8 +14,8 @@
     -111.84677
   ],
   "end": [
-    36.261898,
-    -111.826337
+    36.29653,
+    -111.86033
   ],
   "km": 15.2,
   "duration": null,
@@ -262,6 +262,9 @@
     "sergi-tur"
   ],
   "companionsOthers": 7,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",

@@ -288,7 +288,7 @@ function readMine() {
   mineDate = date;
   if (date) f.date = date; else if (state.id) f.date = ''; else delete f.date;
   // «Tú» sale marcado solo: sin nada más escrito, no hay descenso que guardar.
-  const any = date || unknown || rest.feel || rest.flow || rest.notes || rest.albums || rest.companions.length > 1;
+  const any = date || unknown || rest.feel || rest.flow || rest.notes || rest.albums || rest.portage || rest.hazards || rest.minutes || rest.craft.length || rest.companions.length > 1;
   if (any) f.descent = JSON.stringify(rest); else if (state.id) f.descent = ''; else delete f.descent;
 }
 

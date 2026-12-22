@@ -8,14 +8,14 @@
   "basin": "Colorado",
   "basinChain": null,
   "putIn": "Tuckup Camp",
-  "takeOut": "Whitmore Wash Camp",
+  "takeOut": "Final del track GPS",
   "start": [
     36.279545,
     -112.875056
   ],
   "end": [
-    36.145221,
-    -113.20103
+    36.14269,
+    -113.20224
   ],
   "km": 37.8,
   "duration": null,
@@ -334,6 +334,9 @@
     "sergi-tur"
   ],
   "companionsOthers": 7,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",
@@ -656,14 +659,14 @@
       "src": "gpx"
     },
     {
-      "type": "camp",
+      "type": "takeout",
       "name": "Whitmore Wash Camp",
       "grade": null,
-      "lat": 36.14519,
-      "lon": -113.20123,
-      "pk": 37.46,
+      "lat": 36.14522,
+      "lon": -113.20103,
+      "pk": 37.45,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "camp",

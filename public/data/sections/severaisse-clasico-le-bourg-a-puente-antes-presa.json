@@ -13,7 +13,10 @@
     44.824473,
     6.233335
   ],
-  "end": null,
+  "end": [
+    44.824625,
+    6.147556
+  ],
   "km": 14,
   "duration": null,
   "transport": "Packraft trek",
@@ -160,6 +163,9 @@
     "javi"
   ],
   "repeats": 2,
+  "auto": {
+    "end": "sitio"
+  },
   "points": [
     {
       "type": "bridge",
@@ -352,11 +358,11 @@
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",
   "engagement": null,
   "split": {
-    "river": 7.5,
+    "river": 7.4,
     "before": 7.5,
-    "after": 0,
+    "after": 0.1,
     "mode": "walk",
-    "src": "auto"
+    "src": "hoja"
   },
   "profile": {
     "km": 8.4,
@@ -369,6 +375,6 @@
     "min": 3,
     "max": 4.5,
     "text": "3–4,5 h",
-    "basis": "pendiente media de 16,4 m/km y dificultad y 7,5 km a pie"
+    "basis": "pendiente media de 16,4 m/km y dificultad y 7,6 km a pie"
   }
 }

@@ -7,7 +7,7 @@
   "area": "Pont d'Alies",
   "basin": "Aude",
   "basinChain": null,
-  "putIn": "Axat",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Area Picnic Entrada Gorges Pierre Lys",
   "start": [
     42.796048,
@@ -244,6 +244,7 @@
   ],
   "companionsOthers": 2,
   "repeats": 3,
+  "auto": {},
   "points": [
     {
       "type": "bridge",
@@ -274,6 +275,16 @@
       "pk": 1.35,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Axat",
+      "grade": null,
+      "lat": 42.80524,
+      "lon": 2.23424,
+      "pk": 1.36,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "bridge",

@@ -7,15 +7,15 @@
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
-  "putIn": "Nderlysaj",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Ura e Re",
   "start": [
-    42.355245,
-    19.772561
+    42.35575,
+    19.77877
   ],
   "end": [
-    42.27784,
-    19.794886
+    42.28817,
+    19.79651
   ],
   "km": 9.1,
   "duration": null,
@@ -168,6 +168,10 @@
   "companions": [
     "borja-ramos"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "camp",
@@ -188,6 +192,16 @@
       "pk": 0.23,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Nderlysaj",
+      "grade": null,
+      "lat": 42.35524,
+      "lon": 19.77256,
+      "pk": 0.29,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "bridge",

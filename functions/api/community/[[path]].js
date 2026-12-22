@@ -8,8 +8,8 @@
  *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
- *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes? }] } (solo aprobados)
- *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, cid?, web? }
+ *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
+ *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
  * Administración (Authorization: Bearer ADMIN_TOKEN):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
@@ -197,8 +197,8 @@ async function publicDescents(request, env, db, sid) {
   }
   return json({ descents: list.map((x) => {
     const crew = x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })).filter((c) => c.id);
-    const { flow, time, feel, notes } = x.extra;
-    return { d: x.day, crew, others: x.companions.length - crew.length, albums: x.albums, time, feel, notes, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
+    const { flow, time, feel, notes, portage, portages, hazards, minutes, craft } = x.extra;
+    return { d: x.day, crew, others: x.companions.length - crew.length, albums: x.albums, time, feel, notes, portage, portages, hazards, minutes, craft, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
   }) }, 200, { 'cache-control': 'public, max-age=60' });
 }
 

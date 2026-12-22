@@ -8,14 +8,14 @@
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Guil",
   "putIn": "Quey'raft (Queyraft)",
-  "takeOut": "Les Chutes du Voile du Guil",
+  "takeOut": "Final del track GPS",
   "start": [
     44.756,
     6.7935
   ],
   "end": [
-    44.7271,
-    6.7639
+    44.72991,
+    6.76409
   ],
   "km": 4.4,
   "duration": null,
@@ -198,6 +198,9 @@
   "companions": [
     "luis-mora"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -310,14 +313,14 @@
       "src": "gpx"
     },
     {
-      "type": "rapid",
-      "name": "Triple chute",
+      "type": "takeout",
+      "name": "Les Chutes du Voile du Guil",
       "grade": null,
-      "lat": 44.72769,
-      "lon": 6.76387,
+      "lat": 44.72716,
+      "lon": 6.76404,
       "pk": 4.36,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     }
   ],
   "countries": null,

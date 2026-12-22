@@ -7,15 +7,15 @@
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
-  "putIn": "Nderlysaj",
-  "takeOut": "Lumi i Shales",
+  "putIn": "Inicio del track GPS",
+  "takeOut": "Final del track GPS",
   "start": [
     42.355318,
     19.778027
   ],
   "end": [
-    42.27784,
-    19.794886
+    42.19803,
+    19.80928
   ],
   "km": 22.2,
   "duration": null,
@@ -166,7 +166,20 @@
   "companions": [
     "borja-ramos"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": "Nderlysaj",
+      "grade": null,
+      "lat": 42.35524,
+      "lon": 19.77256,
+      "pk": 0,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "bridge",
       "name": "Puente",
@@ -218,24 +231,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente",
+      "type": "takeout",
+      "name": "Lumi i Shales",
       "grade": null,
-      "lat": 42.20008,
-      "lon": 19.80567,
+      "lat": 42.19991,
+      "lon": 19.80561,
       "pk": 21.7,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Inicio sendero",
-      "grade": null,
-      "lat": 42.2002,
-      "lon": 19.80577,
-      "pk": 21.7,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "bridge",

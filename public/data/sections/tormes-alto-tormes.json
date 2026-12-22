@@ -14,8 +14,8 @@
     -5.324487
   ],
   "end": [
-    40.803865,
-    -5.812881
+    40.32759,
+    -5.46586
   ],
   "km": 14.2,
   "duration": null,
@@ -167,6 +167,9 @@
   ],
   "companionsOthers": 2,
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

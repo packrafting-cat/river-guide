@@ -7,15 +7,15 @@
   "area": "Ansó",
   "basin": "Ebro",
   "basinChain": "Ebro › Aragon › Veral › Barranco De La Fuente",
-  "putIn": "3r puente des de Ansó",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Sálida antes del aforo",
   "start": [
-    42.754855,
-    -0.828787
+    42.73378,
+    -0.81422
   ],
   "end": [
-    42.62123,
-    -0.858022
+    42.65883,
+    -0.7849
   ],
   "km": 11,
   "duration": null,
@@ -154,6 +154,10 @@
     "miguel-angel-hernandez",
     "angel-benedito"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -206,34 +210,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Parking rafting",
-      "grade": null,
-      "lat": 42.70089,
-      "lon": -0.79001,
-      "pk": 4.72,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 42.70074,
-      "lon": -0.78951,
-      "pk": 4.75,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
       "type": "putin",
-      "name": "Embarque",
+      "name": "3r puente des de Ansó",
       "grade": null,
-      "lat": 42.70049,
-      "lon": -0.7895,
-      "pk": 4.78,
+      "lat": 42.7009,
+      "lon": -0.7896,
+      "pk": 4.73,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "putin",

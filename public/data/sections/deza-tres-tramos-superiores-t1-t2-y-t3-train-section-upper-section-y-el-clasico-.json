@@ -7,7 +7,7 @@
   "area": "Santiago de Compostela",
   "basin": "Galicia-Costa",
   "basinChain": "Ulla › Deza",
-  "putIn": "Puente de Taboada",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Praia fluvial de A Carixa",
   "start": [
     42.679493,
@@ -236,6 +236,7 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 1,
+  "auto": {},
   "points": [
     {
       "type": "info",
@@ -248,14 +249,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente Río Deza",
+      "type": "putin",
+      "name": "Puente de Taboada",
       "grade": null,
-      "lat": 42.68147,
-      "lon": -8.2067,
+      "lat": 42.6814,
+      "lon": -8.2059,
       "pk": 0.49,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "bridge",

@@ -164,7 +164,7 @@ Reglas:
 - km: solo el número de kilómetros que diga el texto. flowMin y flowMax: solo el número, en m³/s, y solo si el texto lo presenta como mínimo o máximo. flowGoodMin y flowGoodMax: principio y fin del rango ideal; si el texto da un solo caudal ideal, el mismo número en los dos. El caudal que había ese día no es ninguno de los cuatro. date: AAAA-MM-DD, solo si el texto da el día exacto.
 - river: nombre del río sin la palabra «río». section: «Embarque – Desembarque» y, si es de varios días, «(N días)».
 - difficulty: clase internacional (I, II, II-III, III, III-IV, IV, V) según lo que diga el texto.
-- transport: una de «Dos coches», «Packraft Solo», «Packraft trek», «Packraft MultiDay», «Bikeraft», «Raft+Bike», «BusRafting», «Trainrafting», «Autostop».
+- transport: una de «Dos coches», «Packraft Solo», «Packraft trek», «Packraft MultiDay», «Bikeraft», «Raft+Bike», «BusRafting», «Trainrafting», «Avioneta» (vuelo en avioneta o hidroavión para llegar al río o volver), «Autostop».
 - description: 2 a 4 frases neutras en tercera persona para la guía (sin «yo», sin anécdotas personales). Nunca nombres de otras personas ni datos personales.
 - highlights: rápidos, peligros y puntos de interés, separados por «; ».
 - logistics: cómo se organiza (alquiler, lanzadera, permisos, refugios…). Precios solo si son útiles, como orientación.

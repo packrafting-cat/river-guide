@@ -10,8 +10,8 @@
   "putIn": "Rampur",
   "takeOut": "Campamento noche 1 delante confluencia río Nayar",
   "start": [
-    30.236262,
-    78.700117
+    30.22408,
+    78.68129
   ],
   "end": [
     30.065793,
@@ -110,6 +110,9 @@
     "amit"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "rapid",

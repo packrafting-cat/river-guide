@@ -5,6 +5,8 @@ const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ')
 const cleanText = (s, max) => String(s ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 export const nameKey = (s) => clean(s, 200).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+export const CRAFT = ['packraft', 'kayak', 'raft', 'canoe', 'other'];
+
 export async function ensureDescents(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS descents (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, date TEXT NOT NULL, companions TEXT NOT NULL, albums TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)').run();
   try { await db.prepare('ALTER TABLE descents ADD COLUMN data TEXT').run(); } catch { /* ya existe */ }
@@ -23,7 +25,7 @@ function readDate(v, unknown, today) {
 }
 
 /**
- * → { date, companions, albums, extra: { time?, feel?, flow?, notes? } } o { error }.
+ * → { date, companions, albums, extra: { time?, feel?, flow?, notes?, portage?, portages?, hazards?, minutes?, craft? } } o { error }.
  * Compañeros: lista o texto separado por comas. Álbumes: enlaces a fotos y vídeos.
  * flow: { station } (del histórico) o { on: 'q' | 'h', v } en m³/s o metros (lo escribe la persona).
  */
@@ -46,6 +48,18 @@ export function normalizeDescent(b, today = Date.now()) {
   if (['low', 'ok', 'high'].includes(b.feel)) extra.feel = b.feel;
   const notes = cleanText(b.notes, 1500);
   if (notes) extra.notes = notes;
+  // Porteos: 'no' o 'yes' (y cuántos); sin respuesta no se guarda nada: vacío no es «no hubo».
+  if (['no', 'yes'].includes(b.portage)) {
+    extra.portage = b.portage;
+    const n = Number(b.portages);
+    if (b.portage === 'yes' && Number.isInteger(n) && n > 0 && n <= 50) extra.portages = n;
+  }
+  const hazards = cleanText(b.hazards, 600);
+  if (hazards) extra.hazards = hazards;
+  const min = Math.round(Number(b.minutes));
+  if (min > 0 && min <= 60 * 24 * 60) extra.minutes = min;
+  const craft = CRAFT.filter((x) => Array.isArray(b.craft) && b.craft.includes(x));
+  if (craft.length) extra.craft = craft;
   const f = b.flow;
   if (f && typeof f === 'object') {
     if (typeof f.station === 'string' && f.station) {

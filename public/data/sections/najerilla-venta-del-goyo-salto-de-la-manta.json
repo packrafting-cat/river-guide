@@ -8,7 +8,7 @@
   "basin": "Ebro",
   "basinChain": "Ebro › Najerilla",
   "putIn": "Restaurante Venta del Goyo",
-  "takeOut": "Puente de Hiedra",
+  "takeOut": "Final del track GPS",
   "start": [
     42.173668,
     -2.88578
@@ -127,6 +127,7 @@
     "curro",
     "miguel-angel-hernandez"
   ],
+  "auto": {},
   "points": [
     {
       "type": "putin",
@@ -149,14 +150,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente de la Hiedra",
+      "type": "takeout",
+      "name": "Puente de Hiedra",
       "grade": null,
-      "lat": 42.18325,
-      "lon": -2.86061,
+      "lat": 42.18324,
+      "lon": -2.86062,
       "pk": 4.18,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "putin",

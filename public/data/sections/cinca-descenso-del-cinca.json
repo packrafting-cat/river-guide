@@ -10,8 +10,8 @@
   "putIn": "Parque del Rio Cinca - Fraga",
   "takeOut": "Capri Club Mequinenza",
   "start": [
-    41.519926,
-    0.347435
+    41.51578,
+    0.34576
   ],
   "end": [
     41.38229,
@@ -199,6 +199,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/1113156.kml"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 18.53,

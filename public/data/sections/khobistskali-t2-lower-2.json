@@ -10,12 +10,12 @@
   "putIn": "Embarque Gvalashara Canyon",
   "takeOut": "Puente Mukhuri",
   "start": [
-    42.654589,
-    42.233425
+    42.38663,
+    42.21713
   ],
   "end": [
-    42.636698,
-    42.1758
+    42.35563,
+    42.19425
   ],
   "km": 7.2,
   "duration": "2h",
@@ -101,6 +101,10 @@
   "companions": [
     "lluis-carbo"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 7.14,

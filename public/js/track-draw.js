@@ -13,7 +13,7 @@ const fmt = (n) => n.toFixed(1).replace('.', ',');
 
 export const LAND_COLOR = '#e8730c';
 export const MODES = {
-  walk: 'a pie', bike: 'en bici', scooter: 'en patinete', car: 'en coche', train: 'en tren', bus: 'en autobús', canal: 'por el canal',
+  walk: 'a pie', bike: 'en bici', scooter: 'en patinete', car: 'en coche', train: 'en tren', bus: 'en autobús', plane: 'en avioneta', canal: 'por el canal',
 };
 
 /**

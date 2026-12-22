@@ -1,10 +1,10 @@
 {
- "pages": 1570,
+ "pages": 1605,
  "missing": 649,
  "list": [
   {
    "t": "Lat / Lon",
-   "pages": 536,
+   "pages": 552,
    "langs": [
     "en",
     "ca",
@@ -15,7 +15,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 536,
+   "pages": 552,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 388,
+   "pages": 395,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 387,
+   "pages": 394,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,18 @@
   },
   {
    "t": "ISBN",
-   "pages": 180,
+   "pages": 191,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Rivers Publishing",
+   "pages": 156,
    "langs": [
     "en",
     "ca",
@@ -69,15 +80,15 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
-   "t": "Rivers Publishing",
-   "pages": 146,
+   "t": "(ODbL)",
+   "pages": 148,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/aar/thun-berna/"
+   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
@@ -89,17 +100,6 @@
     "it"
    ],
    "example": "/rios/aar/"
-  },
-  {
-   "t": "(ODbL)",
-   "pages": 142,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "(Licence Ouverte (Etalab))",
@@ -114,7 +114,7 @@
   },
   {
    "t": "Rivières nature en France",
-   "pages": 93,
+   "pages": 98,
    "langs": [
     "en",
     "ca",
@@ -125,7 +125,7 @@
   },
   {
    "t": "Laurent Nicolet",
-   "pages": 92,
+   "pages": 97,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "White Water Pyrenees",
-   "pages": 79,
+   "pages": 88,
    "langs": [
     "en",
     "ca",
@@ -147,7 +147,7 @@
   },
   {
    "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 78,
+   "pages": 87,
    "langs": [
     "en",
     "ca",
@@ -169,7 +169,7 @@
   },
   {
    "t": "White Water South Alps",
-   "pages": 64,
+   "pages": 65,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
-   "pages": 63,
+   "pages": 64,
    "langs": [
     "en",
     "ca",
@@ -212,19 +212,8 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
-   "t": "Vanessa Boldú",
-   "pages": 38,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/vanessa-boldu/"
-  },
-  {
    "t": "Ángel Benedito",
-   "pages": 36,
+   "pages": 39,
    "langs": [
     "en",
     "ca",
@@ -232,6 +221,17 @@
     "it"
    ],
    "example": "/companeros/angel-benedito/"
+  },
+  {
+   "t": "Vanessa Boldú",
+   "pages": 39,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/vanessa-boldu/"
   },
   {
    "t": "Chris Cuozzo",
@@ -257,7 +257,7 @@
   },
   {
    "t": "Iván Casanovas",
-   "pages": 33,
+   "pages": 34,
    "langs": [
     "en",
     "ca",
@@ -265,6 +265,17 @@
     "it"
    ],
    "example": "/companeros/ivan-casanovas/"
+  },
+  {
+   "t": "Carlos Izquierdo",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/carlos-izquierdo/"
   },
   {
    "t": "Borja Ramos",
@@ -278,15 +289,15 @@
    "example": "/companeros/borja-ramos/"
   },
   {
-   "t": "Carlos Izquierdo",
-   "pages": 32,
+   "t": "Laia Vidal",
+   "pages": 30,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/companeros/carlos-izquierdo/"
+   "example": "/companeros/laia-vidal/"
   },
   {
    "t": "Óscar Pérez",
@@ -300,19 +311,8 @@
    "example": "/companeros/oscar-perez/"
   },
   {
-   "t": "Laia Vidal",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/laia-vidal/"
-  },
-  {
    "t": "Fredy",
-   "pages": 28,
+   "pages": 29,
    "langs": [
     "en",
     "ca",
@@ -333,6 +333,17 @@
    "example": "/companeros/javi/"
   },
   {
+   "t": "Cesar Pasadas",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/cesar-pasadas/"
+  },
+  {
    "t": "Kayak en Galicia",
    "pages": 27,
    "langs": [
@@ -342,17 +353,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Cesar Pasadas",
-   "pages": 26,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/cesar-pasadas/"
   },
   {
    "t": "Andrés Sio González",
@@ -389,7 +389,7 @@
   },
   {
    "t": "Topo Dirk©",
-   "pages": 22,
+   "pages": 23,
    "langs": [
     "en",
     "ca",
@@ -400,7 +400,7 @@
   },
   {
    "t": "Topo:",
-   "pages": 22,
+   "pages": 23,
    "langs": [
     "en",
     "ca",
@@ -652,6 +652,28 @@
    "example": "/libros/"
   },
   {
+   "t": "Scottish White Water: The SCA Guidebook",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Pesda Press",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
+  },
+  {
    "t": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
    "pages": 13,
    "langs": [
@@ -696,18 +718,7 @@
    "example": "/cuencas/ebro/"
   },
   {
-   "t": "Scottish White Water: The SCA Guidebook",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Pesda Press",
+   "t": "Scottish Canoe Association",
    "pages": 12,
    "langs": [
     "en",
@@ -762,17 +773,6 @@
    "example": "/rios/burbia/"
   },
   {
-   "t": "Scottish Canoe Association",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
-  },
-  {
    "t": "Andoni",
    "pages": 10,
    "langs": [
@@ -815,6 +815,17 @@
     "it"
    ],
    "example": "/cuencas/garona/"
+  },
+  {
+   "t": "Al sur del Pirineo",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "Soča from Source to Sea – Paddling Guidebook",
@@ -927,7 +938,7 @@
    "example": "/cuencas/rodano/"
   },
   {
-   "t": "Al sur del Pirineo",
+   "t": "Fernando Alonso y Mario Calvo",
    "pages": 9,
    "langs": [
     "en",
@@ -935,7 +946,7 @@
     "fr",
     "it"
    ],
-   "example": "/libros/"
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
   },
   {
    "t": "Rok Rozman",
@@ -1092,17 +1103,6 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
-  },
-  {
    "t": "Rapid",
    "pages": 8,
    "langs": [
@@ -1123,6 +1123,17 @@
     "it"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
+  },
+  {
+   "t": "Marta Bretó",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/marta-breto/"
   },
   {
    "t": "Ulla › Deza",
@@ -1301,7 +1312,7 @@
    "example": "/companeros/luis-pachamana/"
   },
   {
-   "t": "Marta Bretó",
+   "t": "Virginie Simarro",
    "pages": 6,
    "langs": [
     "en",
@@ -1309,7 +1320,7 @@
     "fr",
     "it"
    ],
-   "example": "/companeros/marta-breto/"
+   "example": "/companeros/virginie-simarro/"
   },
   {
    "t": "Bojana › Lago Skadar › Morača",
@@ -1497,6 +1508,17 @@
     "it"
    ],
    "example": "/borradores/"
+  },
+  {
+   "t": "Renzo",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/renzo/"
   },
   {
    "t": "Adour › Nive",
@@ -1840,6 +1862,17 @@
    "example": "/rios/ubaye/"
   },
   {
+   "t": "Daniel Morales",
+   "pages": 4,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/daniel-morales/"
+  },
+  {
    "t": "Elena",
    "pages": 4,
    "langs": [
@@ -1860,28 +1893,6 @@
     "it"
    ],
    "example": "/companeros/raul-colom/"
-  },
-  {
-   "t": "Renzo",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/renzo/"
-  },
-  {
-   "t": "Virginie Simarro",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/virginie-simarro/"
   },
   {
    "t": "Danubio › Sava › Bosna › Fojnička rijeka",
@@ -2311,17 +2322,6 @@
     "it"
    ],
    "example": "/companeros/cesar-uso/"
-  },
-  {
-   "t": "Daniel Morales",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/daniel-morales/"
   },
   {
    "t": "Daniele",

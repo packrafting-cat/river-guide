@@ -1162,6 +1162,16 @@
   },
   {
     "src": "saih-ebro",
+    "id": "A145",
+    "name": "SAIH Eriste",
+    "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A145",
+    "tramos": [
+      "esera-congosto-de-ventamillo",
+      "esera-congosto-de-seira"
+    ]
+  },
+  {
+    "src": "saih-ebro",
     "id": "A163",
     "name": "A163 Ebro Asco",
     "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A163-ebro-asco",
@@ -1293,6 +1303,7 @@
     "name": "Tay at Pitnacree",
     "url": "https://waterlevels.sepa.org.uk/Station/14935",
     "tramos": [
+      "tay-edradinate-to-grandtully",
       "tay-campo-slalom-grandtully",
       "tay-grandtully-to-dunkeld"
     ]

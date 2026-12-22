@@ -8,14 +8,14 @@
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
   "putIn": "Campamento T5",
-  "takeOut": "Bar Restorant Xamo",
+  "takeOut": "Final del track GPS",
   "start": [
     40.656764,
     19.378419
   ],
   "end": [
-    40.566103,
-    19.377012
+    40.56455,
+    19.37285
   ],
   "km": 17.7,
   "duration": null,
@@ -81,6 +81,21 @@
     "edu-munoz",
     "oscar-perez",
     "jose-mijares"
+  ],
+  "auto": {
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "takeout",
+      "name": "Bar Restorant Xamo",
+      "grade": null,
+      "lat": 40.5659,
+      "lon": 19.37712,
+      "pk": 17.76,
+      "desc": null,
+      "src": "auto"
+    }
   ],
   "countries": null,
   "track": {

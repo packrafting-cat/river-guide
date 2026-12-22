@@ -8,14 +8,14 @@
   "basin": "Neretva",
   "basinChain": null,
   "putIn": "Embarque raftings",
-  "takeOut": "Plaža Luke",
+  "takeOut": "Final del track GPS",
   "start": [
     43.534429,
     18.068191
   ],
   "end": [
-    43.632065,
-    17.999239
+    43.6398,
+    17.97494
   ],
   "km": 17,
   "duration": null,
@@ -203,6 +203,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236299272.kml"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -273,6 +276,16 @@
       "pk": 13.87,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Plaža Luke",
+      "grade": null,
+      "lat": 43.63201,
+      "lon": 17.99925,
+      "pk": 14.69,
+      "desc": null,
+      "src": "auto"
     }
   ],
   "countries": null,

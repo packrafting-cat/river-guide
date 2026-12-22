@@ -8,14 +8,14 @@
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Vrbas",
   "putIn": "Krivace",
-  "takeOut": "Jajce",
+  "takeOut": "Final del track GPS",
   "start": [
     44.194839,
     17.339759
   ],
   "end": [
-    44.337274,
-    17.270478
+    44.34117,
+    17.27505
   ],
   "km": 27.58,
   "duration": null,
@@ -95,6 +95,9 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1rGpahfI0Mb5pZ3EI5fLVPPq6AOXcL-08",
     "kml": "https://drive.google.com/uc?export=download&id=17JqGK0ZkbP2NULgFZNEiObotGFAdTKzD"
   },
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -155,6 +158,26 @@
       "pk": 17.26,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 44.33727,
+      "lon": 17.27048,
+      "pk": 26.95,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "Jajce",
+      "grade": null,
+      "lat": 44.33959,
+      "lon": 17.27117,
+      "pk": 27.26,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "escape",

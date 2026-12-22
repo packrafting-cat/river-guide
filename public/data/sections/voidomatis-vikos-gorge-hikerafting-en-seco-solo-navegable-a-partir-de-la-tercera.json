@@ -14,8 +14,8 @@
     20.707559
   ],
   "end": [
-    39.945696,
-    20.715401
+    39.94461,
+    20.68761
   ],
   "km": 6.3,
   "duration": null,
@@ -145,6 +145,9 @@
   "companions": [
     "borja-ramos"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "water",

@@ -10,8 +10,8 @@
   "putIn": "Puente de inicio",
   "takeOut": "Pont de Corbières",
   "start": [
-    44.729491,
-    6.251456
+    44.72503,
+    6.25487
   ],
   "end": [
     44.68933,
@@ -149,6 +149,9 @@
     "sam",
     "javi"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 4.46,

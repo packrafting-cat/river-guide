@@ -8,10 +8,10 @@
   "basin": "Soča (Isonzo)",
   "basinChain": null,
   "putIn": "Otona",
-  "takeOut": "Puente de Napoleon",
+  "takeOut": "Final del track GPS",
   "start": [
-    46.248622,
-    13.586198
+    46.27337,
+    13.57357
   ],
   "end": [
     46.24332,
@@ -177,6 +177,9 @@
     "curro",
     "miguel-angel-hernandez"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -229,24 +232,14 @@
       "src": "gpx"
     },
     {
-      "type": "bridge",
-      "name": "Puente de Napoleón",
+      "type": "takeout",
+      "name": "Puente de Napoleon",
       "grade": null,
       "lat": 46.24835,
-      "lon": 13.58616,
+      "lon": 13.58615,
       "pk": 3.39,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Poza",
-      "grade": null,
-      "lat": 46.24812,
-      "lon": 13.58609,
-      "pk": 3.42,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     }
   ],
   "countries": null,

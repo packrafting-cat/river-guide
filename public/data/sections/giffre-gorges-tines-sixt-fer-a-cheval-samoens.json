@@ -10,8 +10,8 @@
   "putIn": "Area Caravanas Sixt Fer a Cheval",
   "takeOut": "Parking de Salida",
   "start": [
-    46.054719,
-    6.776114
+    46.05694,
+    6.78114
   ],
   "end": [
     46.076493,
@@ -156,6 +156,21 @@
     "trailCode": "https://thetrailcode.com/rios/giffre/sixt-fer-a-cheval-a-samoens"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 46.05472,
+      "lon": 6.77611,
+      "pk": 0.46,
+      "desc": null,
+      "src": "auto"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 6.49,

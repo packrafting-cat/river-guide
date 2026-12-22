@@ -14,8 +14,8 @@
     -5.297764
   ],
   "end": [
-    42.877678,
-    -5.320606
+    42.88276,
+    -5.30925
   ],
   "km": 6,
   "duration": null,
@@ -120,6 +120,9 @@
     "vanessa-boldu"
   ],
   "repeats": 3,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

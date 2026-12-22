@@ -1,0 +1,110 @@
+{
+  "id": "orb-roquebrun-reals-campo-de-eslalom-incluido",
+  "river": "Orb",
+  "section": "Roquebrun – Réals (campo de eslalom incluido)",
+  "country": "Francia",
+  "region": "Occitanie",
+  "area": "Hérault",
+  "basin": "Orb",
+  "basinChain": null,
+  "putIn": "Roquebrun — embarque realizado",
+  "takeOut": "Aire de Réals — final del campo de eslalom",
+  "start": [
+    43.499056,
+    3.025878
+  ],
+  "end": null,
+  "km": 15,
+  "duration": "4 h",
+  "transport": "Dos coches",
+  "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": "II-III (III-IV en eslalom según nivel)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III (III-IV en eslalom según nivel)",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 3,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": "Presa de Maynard, Portefeuille, Équerre, Foulon y campo de eslalom de Réals; reconocer obstáculos.",
+  "description": "https://www.base-reals.com/location-canoe-kayak/",
+  "year": 2026,
+  "date": "2026-12-09",
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 798
+  },
+  "flow": {
+    "gauge": "Vieussan",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+    "https://lh3.googleusercontent.com/pw/AP1GczOX6l8LznXspzJizJ3wNFj6j3v1hfIY7LXoBFexpnXWxxSLXQSPaYbb9wh_c-gWWNHIbcdUW5RKwFDLaQEQdDyAY2V_aeURUo-blq9wL2d3ViH-a164",
+    "https://lh3.googleusercontent.com/pw/AP1GczNaq0fNTgC0DTTyI2MrseTHklhfQOJp4l-8GPFsHm880WcI48At5bmF8MIPieUmeOB4rn_KjGeAcFrYySJif03WqrVFjqdmNKj2jI0GOCwEVfrGNxDb",
+    "https://lh3.googleusercontent.com/pw/AP1GczNfsUcc4v6PifgF1JwBvHa4zpta3dr2VDaToPzOwAccF2th9iUJGtc10rlecqFYrh8yVUQr1m-FQWZfAgB7JcBnkY737HXNRZOCOSbk7OWuxlC4pgWR",
+    "https://lh3.googleusercontent.com/pw/AP1GczMKOebJNT4Gz4aOeFmmch5S0_9ahC5SoOfs9u2D_BoW0K20yGUfFSorOQLHTFVHj-A_TrGjLeddNO8qfrlzRK1sdDG2vdKomiGMwG9pRGmZe7dnj77n",
+    "https://lh3.googleusercontent.com/pw/AP1GczM8xJMQDOHnvI40ZpC4zQbY5nDJKrk_ytmpwL365tO6bdBMidUW-Q1EVhXYNbVJ0Xyf3qRiPUnhe1_8U4FY6PH_C9gthg65tZpzcB7T12O_Z5b0rsqj",
+    "https://lh3.googleusercontent.com/pw/AP1GczPW3b5rfUuyeiCgoaZxKZ_-wSQ6FiJiVR0JrpRWy_GhMpUB8wCfzMdIU6QdMDJ-Z3mUQOtpGKSrzRui7SAcr16x1dEiN-T8ltNvkMAbBnz4-cxbHINk",
+    "https://lh3.googleusercontent.com/pw/AP1GczOyjRJpXg88gmcPk942bIYW3GTJM7_8xn3rHaVN6S3KixwCgj_I6si8t4xGmZKeeE7-eS3Ug1CN1yzPT5Ib6SeHFDP_sJG9HGIbwSpYE9DayqQLSST-",
+    "https://lh3.googleusercontent.com/pw/AP1GczOBzHqyQkYKLBK8rtl0Ss2TntiTE-kZczsW9dRU-d_LzotIJ9C4RCuWaeBhS8mVAR7NzBQUgKaez3fQ70hjE8oZLqdtFQg0OBsfOiuAI2D0zr9ww3Dc",
+    "https://lh3.googleusercontent.com/pw/AP1GczNIk92HZ5VXWfS6vQ1o6XTijRgmbpdq6DbBY4YX0ZDrJkmOZyisCHDW1kUc8S-PCYcPHDBWwygKADFPdigqwRL82tWbEtD2c3YgBG4HBoXj09_MtTjV",
+    "https://lh3.googleusercontent.com/pw/AP1GczNdCSoSAaDVUu1RVFZ_LgwjDB2Mk1csDi2jPMA-gQFD1FBcKBMOBT_UrbyLqrVhCBF51omMXwzG7Q25fNYrrU-Ly0OUvfXgMw9lFJP6czisoBn2j6hO",
+    "https://lh3.googleusercontent.com/pw/AP1GczNwS5Xp6AlkPLQ5mZpnGP5z7XO--OdDAp4igF8ItIirp6UCbyFTAgGn9PUc5Yg5kfkL39yP-5S8inyrk7-nsoISvMwbwos4ctv5RPe9W6AewAbF3WMm",
+    "https://lh3.googleusercontent.com/pw/AP1GczNTspLkAO5TLDPHuQaAJOeiuB451CtO-6ht_1Tdrey6_mgjQ_uvcfE3uaCNimaFtAibaDUZezpouOV16jO9suME3M1_jipWrNZCHfbcdpZQ670rz8Wr",
+    "https://lh3.googleusercontent.com/pw/AP1GczOedVCOrFAlAuj3UFkiw-kiQR0vIXlat9o9oNHU6nRWtTDqSFJYKUV1ZkzfDp4YmiVJytSQa84-2YcSmX8zzcfemnQfLNTO7sw4rzO9CwzncwoaK9cC",
+    "https://lh3.googleusercontent.com/pw/AP1GczOrNkASN1EqgBsiu6kLK9A4PumgnTOFRZCHYPg9dzux0HZR5Rl3FfcOz4PYSyfpz6KHsgReYqYUdZkh9FRJN1El6FZDzzhChufOyQTL2s6tWYWyh00b",
+    "https://lh3.googleusercontent.com/pw/AP1GczNQtZyWJ7TTXNuOqrChpe7I33oo36Hp13LAASJx--LF-STriExgnJ7gsweDpFOs81oD-ZMbt2a3uAhmTeSme9CtlfVsITewtrRV9ETds2b2jR-Ar-1Y",
+    "https://lh3.googleusercontent.com/pw/AP1GczOEzMf1sHU5nnk9Rw95wOkz_Ifrxvs51J6QZBh5QTXQ6AmAwVEoI1LlF-sqFx4l47L69JEWzGQKQXU9c9iM2XBOFxb1KO8JWd9bUMoERG-SluYB9i0_",
+    "https://lh3.googleusercontent.com/pw/AP1GczN451J2XVgtGtfOzubnpk6VziHYiaEKRGYLnl8dMyFJ4RelFFBHILvTFd3ZO4wzlkKQMrlCRafsj6QR06d8GQfw5bkzI5K0sfxdVZNAQtBzcBA7ml1d",
+    "https://lh3.googleusercontent.com/pw/AP1GczPDX-RXMXsgwsWX72SlfFhnNcUPOdo2_LW5-hk6Llfjk5gcXoCO8f4Qxz8Eodrqm30Q_xi9Mvlx6c7BZkS3SSmln8P5c-r1CBDUR9entm4sBNBXmt8t",
+    "https://lh3.googleusercontent.com/pw/AP1GczPX6zu-uRF7kx8t4DmIy54gvtWQxbpDatoQfKkA6LUP4wb09wF2jPPDV4uZI10sj8YnkOaj6bk_oE6hZAa2Rh9xsAEyMrqIfr3D5oDhlgEDl7vpD_ic"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/gD8KSMbLwRXgURTP9"
+  ],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb",
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1237"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/orb/roquebrun-reals-campo-de-eslalom-incluido/",
+  "engagement": null,
+  "slalom": true,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

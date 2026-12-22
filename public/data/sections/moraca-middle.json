@@ -8,14 +8,14 @@
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača",
   "putIn": "Radunov Most",
-  "takeOut": "Playa antes puente E65",
+  "takeOut": "Final del track GPS",
   "start": [
-    42.759609,
-    19.390195
+    42.77561,
+    19.39531
   ],
   "end": [
-    42.719152,
-    19.367631
+    42.7073,
+    19.3716
   ],
   "km": 9.4,
   "duration": null,
@@ -177,6 +177,10 @@
     "luis-mora",
     "dirk-howing"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -229,6 +233,16 @@
       "src": "gpx"
     },
     {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 42.75961,
+      "lon": 19.39019,
+      "pk": 2.05,
+      "desc": null,
+      "src": "auto"
+    },
+    {
       "type": "bridge",
       "name": "Puente",
       "grade": null,
@@ -249,14 +263,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Afluente Mrtvica",
+      "type": "takeout",
+      "name": "Playa antes puente E65",
       "grade": null,
-      "lat": 42.71903,
-      "lon": 19.3676,
-      "pk": 7.98,
+      "lat": 42.71915,
+      "lon": 19.36763,
+      "pk": 7.97,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

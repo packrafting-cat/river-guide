@@ -8,14 +8,14 @@
   "basin": "Cuencas Internas de Cataluña",
   "basinChain": "Ter",
   "putIn": "Embarque base presa Susqueda",
-  "takeOut": "Inicio de la presa del Pasteral",
+  "takeOut": "Final del track GPS",
   "start": [
     41.9839,
     2.529
   ],
   "end": [
-    41.9845,
-    2.5807
+    41.98289,
+    2.58456
   ],
   "km": 6.2,
   "duration": null,
@@ -136,6 +136,9 @@
     "angel-benedito",
     "juan-mut"
   ],
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "rapid",
@@ -238,14 +241,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Parking",
+      "type": "takeout",
+      "name": "Inicio de la presa del Pasteral",
       "grade": null,
-      "lat": 41.98481,
-      "lon": 2.58088,
+      "lat": 41.9845,
+      "lon": 2.5807,
       "pk": 6.02,
       "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "bridge",

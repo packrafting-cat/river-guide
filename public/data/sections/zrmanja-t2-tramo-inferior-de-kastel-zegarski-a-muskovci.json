@@ -10,8 +10,8 @@
   "putIn": "Antiguo molino de Kastel Zegarski",
   "takeOut": "Puente de Muskovci",
   "start": [
-    44.160447,
-    15.853544
+    44.16193,
+    15.84892
   ],
   "end": [
     44.197146,
@@ -168,6 +168,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/184254906.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/184254906.kml",
     "trailCode": "https://thetrailcode.com/rios/zrmanja/del-puente-de-kastel-zegarski-al-puente-metalico-de-muskovci"
+  },
+  "auto": {
+    "start": "gpx"
   },
   "points": [
     {

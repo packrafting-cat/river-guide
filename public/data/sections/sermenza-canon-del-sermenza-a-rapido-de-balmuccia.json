@@ -14,8 +14,8 @@
     8.133926
   ],
   "end": [
-    45.824221,
-    8.062337
+    45.82028,
+    8.15461
   ],
   "km": 2.2,
   "duration": null,
@@ -190,6 +190,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "countries": null,
   "track": {
     "km": 2.28,

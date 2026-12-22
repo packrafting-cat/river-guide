@@ -1,0 +1,100 @@
+{
+  "id": "aude-tramos-t4-t5-y-t6",
+  "river": "Aude",
+  "section": "Tramos T4, T5 y T6",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Saint-Martin-Lys",
+  "basin": "Aude",
+  "basinChain": null,
+  "putIn": "EDF Usine de Nentilla",
+  "takeOut": "Aire de la Pierre Lys",
+  "start": [
+    42.77183,
+    2.212441
+  ],
+  "end": [
+    42.844347,
+    2.203183
+  ],
+  "km": 12.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
+    },
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": null,
+  "description": null,
+  "year": 2026,
+  "date": "2026-08-09",
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": true,
+  "blogState": "published",
+  "source": {
+    "sheet": "Rutas",
+    "row": 661
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/gorgas-del-rio-aude-en-packraft-kayak-hinchable-en-las-gorgas-de-st-georges-y-las-gorgas-de-pierre-lys",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1QC2kW_3AR9lY6lD-kylQfZkUuj20Hyc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude"
+  },
+  "repeats": 2,
+  "countries": null,
+  "track": {
+    "km": 12.25,
+    "matched": true
+  },
+  "page": "/rios/aude/tramos-t4-t5-y-t6/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

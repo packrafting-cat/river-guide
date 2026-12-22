@@ -8,7 +8,7 @@
   "basin": "Oum Er-Rbia",
   "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
   "putIn": "Zaouiat Ahansal",
-  "takeOut": "Pont traditionnel sur oued ahensal",
+  "takeOut": "Final del track GPS",
   "start": [
     31.833126,
     -6.104334
@@ -84,6 +84,7 @@
     "miquel",
     "ivan-casanovas"
   ],
+  "auto": {},
   "points": [
     {
       "type": "info",
@@ -94,6 +95,16 @@
       "pk": 27.91,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Pont traditionnel sur oued ahensal",
+      "grade": null,
+      "lat": 32.02594,
+      "lon": -6.39073,
+      "pk": 67.97,
+      "desc": null,
+      "src": "auto"
     }
   ],
   "countries": null,

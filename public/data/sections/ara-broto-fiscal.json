@@ -10,12 +10,12 @@
   "putIn": "Parking Cascada Sorrosal",
   "takeOut": "Puente de Fiscal",
   "start": [
-    42.589403,
-    0.566407
+    42.60382,
+    -0.12351
   ],
   "end": [
-    42.604767,
-    -0.123335
+    42.49913,
+    -0.11713
   ],
   "km": 14,
   "duration": null,
@@ -127,6 +127,10 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180819522.kml"
+  },
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
   },
   "points": [
     {

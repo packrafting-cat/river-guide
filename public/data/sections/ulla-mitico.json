@@ -14,8 +14,8 @@
     -8.032156
   ],
   "end": [
-    42.787233,
-    -7.943071
+    42.85366,
+    -8.07977
   ],
   "km": 8,
   "duration": null,
@@ -181,6 +181,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "weir",

@@ -24,6 +24,12 @@ test('compañeros, caudal, notas y enlaces', () => {
   assert.ok(n({ date: '2026-05-03', albums: 'javascript:alert(1)' }).error);
   assert.equal(n({ date: '2026', flow: { station: 'hubeau:X' }, time: '10:00' }).extra.flow, undefined);
 });
+test('porteos, obstáculos, duración y embarcación, todo opcional', () => {
+  assert.deepEqual(n({ date: '2026' }).extra, {});
+  assert.deepEqual(n({ date: '2026', portage: '', portages: null, hazards: '', minutes: null, craft: [] }).extra, {});
+  assert.deepEqual(n({ date: '2026', portage: 'yes', portages: 2, hazards: 'Árbol', minutes: 210, craft: ['kayak', 'packraft', 'x'] }).extra, { portage: 'yes', portages: 2, hazards: 'Árbol', minutes: 210, craft: ['packraft', 'kayak'] });
+  assert.deepEqual(n({ date: '2026', portage: 'no', portages: 3, minutes: -5 }).extra, { portage: 'no' });
+});
 test('día local del río y lectura más cercana', () => {
   assert.equal(localMs('2026-07-01', '00:00', 'Europe/Madrid'), Date.UTC(2026, 5, 30, 22));
   assert.equal(localMs('2026-12-01', '10:30', 'Asia/Kolkata'), Date.UTC(2026, 11, 1, 5));

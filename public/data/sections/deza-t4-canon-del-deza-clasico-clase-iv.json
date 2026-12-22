@@ -14,8 +14,8 @@
     -8.257367
   ],
   "end": [
-    42.759527,
-    -8.270604
+    42.76586,
+    -8.28151
   ],
   "km": 3.5,
   "duration": null,
@@ -194,7 +194,20 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 42.75953,
+      "lon": -8.2706,
+      "pk": 1.6,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "rapid",
       "name": "Rapido",

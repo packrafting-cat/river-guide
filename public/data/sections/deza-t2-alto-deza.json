@@ -10,8 +10,8 @@
   "putIn": "Viaducto del Deza. PO-205",
   "takeOut": "Ponte de Demo Monasterio de San Lourenzo de Carboeiro (s. X)",
   "start": [
-    42.756368,
-    -8.205691
+    42.73434,
+    -8.23021
   ],
   "end": [
     42.755499,
@@ -242,6 +242,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 1,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "rapid",

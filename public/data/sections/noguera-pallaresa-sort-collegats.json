@@ -10,8 +10,8 @@
   "putIn": "Parc de la Roca del Call",
   "takeOut": "Parc de la Roca del Call",
   "start": [
-    41.921877,
-    1.18331
+    42.41134,
+    1.13177
   ],
   "end": [
     42.27127,
@@ -147,6 +147,9 @@
     "ivan-casanovas",
     "sam"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "camp",

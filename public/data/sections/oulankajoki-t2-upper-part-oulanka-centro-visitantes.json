@@ -14,8 +14,8 @@
     28.991785
   ],
   "end": [
-    66.417396,
-    29.18351
+    66.36925,
+    29.31393
   ],
   "km": 23,
   "duration": null,
@@ -163,6 +163,9 @@
   },
   "companions": [],
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "info",
@@ -393,6 +396,16 @@
       "pk": 9.47,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": null,
+      "grade": null,
+      "lat": 66.4174,
+      "lon": 29.18351,
+      "pk": 11.94,
+      "desc": null,
+      "src": "auto"
     },
     {
       "type": "camp",

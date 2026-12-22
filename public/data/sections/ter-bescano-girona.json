@@ -120,6 +120,19 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a718030c-27e2-11e9-90ed-0fdad504ede9",
     "trailCode": "https://thetrailcode.com/rios/ter/la-barca-de-bescano-a-la-pasarela-de-fontajau"
   },
+  "auto": {},
+  "points": [
+    {
+      "type": "takeout",
+      "name": "Pasera de Fontajau",
+      "grade": null,
+      "lat": 41.98982,
+      "lon": 2.8144,
+      "pk": 7.29,
+      "desc": null,
+      "src": "auto"
+    }
+  ],
   "countries": [
     "Catalunya",
     "España"

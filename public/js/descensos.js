@@ -2,7 +2,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
 import { cid } from './comunidad.js?v=6';
-import { mountDescentForm, sendDescent, dateHtml, flowText, isVideo, FEEL, esc } from './descenso-form.js?v=1';
+import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=1';
 
 const API = '/api/community';
 
@@ -14,6 +14,9 @@ function item(x) {
   return `<li data-d="${esc(x.d)}"><span class="tr-d-date">${dateHtml(x.d)}</span> <span class="tr-d-tag">Comunidad</span>${
     x.crew.length || x.others ? `<p class="tr-crew"><span class="muted">Con</span> ${x.crew.map(chip).join('')}${more}</p>` : ''}${
     x.flow || x.feel ? `<p class="tr-d-flow">${x.flow ? `💧 <b>${esc(flowText(x.flow.on, x.flow.v))}</b> <small>${x.flow.src === 'hist' ? 'según el histórico del medidor' : 'según quien lo bajó'}</small>` : ''}${FEEL[x.feel] ? ` <span class="tr-d-tag">${FEEL[x.feel]}</span>` : ''}</p>` : ''}${
+    x.minutes || x.craft?.length ? `<p class="tr-d-flow">${x.minutes ? `⏱️ <b>${esc(durationText(x.minutes))}</b> ` : ''}${(x.craft || []).map((k) => `<span class="tr-d-tag">${CRAFT[k] || ''}</span>`).join(' ')}</p>` : ''}${
+    x.portage ? `<p class="tr-d-flow">🥾 <span>${x.portage === 'no' ? 'Sin porteos' : x.portages ? `${x.portages} ${x.portages === 1 ? 'porteo' : 'porteos'}` : 'Con porteos'}</span></p>` : ''}${
+    x.hazards ? `<p class="tr-d-notes">⚠️ <b>Obstáculos ese día:</b> <span>${esc(x.hazards)}</span></p>` : ''}${
     x.notes ? `<p class="tr-d-notes">${esc(x.notes)}</p>` : ''}${
     x.albums.length ? `<p class="tr-albums">${x.albums.map(link).join(' ')}</p>` : ''}</li>`;
 }

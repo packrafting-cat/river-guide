@@ -10,8 +10,8 @@
   "putIn": "Inicio cerca Olba",
   "takeOut": "Embalse Arenoso",
   "start": [
-    40.13271,
-    -0.625746
+    40.13563,
+    -0.62015
   ],
   "end": [
     40.10746,
@@ -79,6 +79,9 @@
     "curro",
     "miguel-angel-hernandez"
   ],
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

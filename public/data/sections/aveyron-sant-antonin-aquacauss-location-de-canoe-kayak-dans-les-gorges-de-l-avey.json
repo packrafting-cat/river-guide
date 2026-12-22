@@ -13,7 +13,10 @@
     44.151538,
     1.749464
   ],
-  "end": null,
+  "end": [
+    44.080337,
+    1.722903
+  ],
   "km": 16,
   "duration": null,
   "transport": "Bikeraft",
@@ -186,6 +189,9 @@
     "trailCode": "https://thetrailcode.com/rios/aveyron/saint-antonin-noble-val-a-penne"
   },
   "companions": [],
+  "auto": {
+    "end": "sitio"
+  },
   "countries": null,
   "track": {
     "km": 15.43,

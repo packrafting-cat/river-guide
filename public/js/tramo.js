@@ -2,7 +2,7 @@
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
-import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=2';
+import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';

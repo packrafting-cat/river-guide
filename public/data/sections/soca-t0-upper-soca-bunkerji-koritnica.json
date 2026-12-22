@@ -14,8 +14,8 @@
     13.645188
   ],
   "end": [
-    46.333117,
-    13.592458
+    46.33025,
+    13.57528
   ],
   "km": 7,
   "duration": null,
@@ -188,6 +188,9 @@
     "miguel-angel-hernandez"
   ],
   "repeats": 2,
+  "auto": {
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -310,34 +313,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Entrada tunel",
+      "type": "takeout",
+      "name": null,
       "grade": null,
-      "lat": 46.33334,
-      "lon": 13.59339,
-      "pk": 5.2,
+      "lat": 46.33312,
+      "lon": 13.59246,
+      "pk": 5.27,
       "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente de las gorgas del Soca",
-      "grade": null,
-      "lat": 46.3331,
-      "lon": 13.59243,
-      "pk": 5.28,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Tunel lateral",
-      "grade": null,
-      "lat": 46.33302,
-      "lon": 13.59155,
-      "pk": 5.34,
-      "desc": null,
-      "src": "gpx"
+      "src": "auto"
     },
     {
       "type": "info",

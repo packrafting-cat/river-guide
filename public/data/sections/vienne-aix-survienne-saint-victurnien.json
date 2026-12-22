@@ -8,10 +8,10 @@
   "basin": "Loira",
   "basinChain": "Loira › Vienne",
   "putIn": "Parking Estación Tren Aix Sur Vienne",
-  "takeOut": "CKC Canoë Kayak Club",
+  "takeOut": "Final del track GPS",
   "start": [
-    45.796208,
-    1.133355
+    45.79713,
+    1.144
   ],
   "end": [
     45.87667,
@@ -112,6 +112,31 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634673.kml"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 45.79621,
+      "lon": 1.13335,
+      "pk": 0.96,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "CKC Canoë Kayak Club",
+      "grade": null,
+      "lat": 45.87575,
+      "lon": 1.01853,
+      "pk": 17.22,
+      "desc": null,
+      "src": "auto"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 18.01,

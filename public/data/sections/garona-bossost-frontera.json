@@ -8,14 +8,14 @@
   "basin": "Ebro",
   "basinChain": "Garona",
   "putIn": "Parking Rotonda de Bossost",
-  "takeOut": "Pont del Rei",
+  "takeOut": "Final del track GPS",
   "start": [
-    42.781109,
-    0.690676
+    42.78943,
+    0.69705
   ],
   "end": [
-    42.848707,
-    0.735912
+    42.85164,
+    0.73586
   ],
   "km": 9,
   "duration": null,
@@ -119,6 +119,10 @@
     "luis-mora",
     "javi"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
     {
       "type": "bridge",
@@ -219,6 +223,16 @@
       "pk": 8.1,
       "desc": null,
       "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Pont del Rei",
+      "grade": null,
+      "lat": 42.84871,
+      "lon": 0.73591,
+      "pk": 8.19,
+      "desc": null,
+      "src": "auto"
     }
   ],
   "countries": [

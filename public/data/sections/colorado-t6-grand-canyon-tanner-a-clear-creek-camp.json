@@ -7,11 +7,11 @@
   "area": "Grand Canyon",
   "basin": "Colorado",
   "basinChain": null,
-  "putIn": "Tanner Wash Camp",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Clear Creek Camp",
   "start": [
-    36.10318,
-    -111.82978
+    36.10355,
+    -111.83339
   ],
   "end": [
     36.081875,
@@ -214,7 +214,20 @@
     "sergi-tur"
   ],
   "companionsOthers": 7,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": "Tanner Wash Camp",
+      "grade": null,
+      "lat": 36.10318,
+      "lon": -111.82978,
+      "pk": 0,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "rapid",
       "name": "Tanner rapid",

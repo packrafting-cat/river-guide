@@ -15,6 +15,8 @@ export function dateHtml(d) {
   return x ? `<span>${x} de ${MONTHS[m - 1]} de ${y}</span>` : `<span>${MONTHS[m - 1]}</span> <span>${y}</span>`;
 }
 export const FEEL = { low: '🟦 Poca agua', ok: '🟩 En su punto', high: '🟥 Mucha agua' };
+export const CRAFT = { packraft: 'Packraft', kayak: 'Kayak', raft: 'Raft', canoe: 'Canoa', other: 'Otra' };
+export const durationText = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' '); };
 const cfs = () => getSettings().units?.flow === 'cfs';
 const nf = (n) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: Math.abs(n) < 10 ? 2 : Math.abs(n) < 100 ? 1 : 0, useGrouping: false });
 const CFS = 35.3147;
@@ -58,12 +60,22 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
         <label><span>Unidad</span><select data-d="unit">${[['q', 'm³/s'], ['cfs', 'cfs'], ['h', 'metros (nivel)']].map(([k, t]) => `<option value="${k}"${k === unit ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <p class="ds-warn" data-warn role="status" hidden></p>
       <div class="ds-chips" role="group" aria-label="Sensación de agua">${Object.entries(FEEL).map(([k, t]) => `<button type="button" data-feel="${k}" aria-pressed="${value.feel === k}">${t}</button>`).join('')}</div></fieldset>
-    <label class="ds-f"><span>Notas del descenso (opcional)</span><textarea rows="3" maxlength="1500" data-d="notes" placeholder="Cómo fue, qué cambió en el río, árboles caídos, porteos…">${esc(value.notes || '')}</textarea></label>
+    <fieldset><legend>¿Hubo que portear? (opcional)</legend>
+      <div class="ds-chips" role="group" aria-label="Porteos">${[['no', 'No'], ['yes', 'Sí']].map(([k, t]) => `<button type="button" data-portage="${k}" aria-pressed="${value.portage === k}">${t}</button>`).join('')}</div>
+      <div class="ds-row" data-times${value.portage === 'yes' ? '' : ' hidden'}><label><span>¿Cuántas veces?</span><input type="number" inputmode="numeric" min="1" max="50" data-d="portages" value="${esc(value.portages || '')}"></label></div>
+      <div class="ds-row"><label><span>Obstáculos que encontraste</span><textarea rows="2" maxlength="600" data-d="hazards" placeholder="Árbol cruzado, presa, sifón… Di dónde está y por qué orilla se portea">${esc(value.hazards || '')}</textarea></label></div></fieldset>
+    <fieldset><legend>Duración y embarcación (opcional)</legend>
+      <div class="ds-row ds-dur"><label><span>Horas</span><input type="number" inputmode="numeric" min="0" max="1440" data-d="hours" value="${value.minutes ? Math.floor(value.minutes / 60) : ''}"></label>
+        <label><span>Minutos</span><input type="number" inputmode="numeric" min="0" max="59" data-d="mins" value="${value.minutes ? value.minutes % 60 : ''}"></label></div>
+      <small>Tiempo en el río, con paradas y porteos y sin la lanzadera.</small>
+      <div class="ds-chips" role="group" aria-label="Embarcación">${Object.entries(CRAFT).map(([k, t]) => `<button type="button" data-craft="${k}" aria-pressed="${(value.craft || []).includes(k)}">${t}</button>`).join('')}</div></fieldset>
+    <label class="ds-f"><span>Notas del descenso (opcional)</span><textarea rows="3" maxlength="1500" data-d="notes" placeholder="Cómo fue, qué ambiente había, qué recomendarías…">${esc(value.notes || '')}</textarea></label>
     <label class="ds-f"><span>Fotos y vídeos (opcional)</span><textarea rows="2" maxlength="5000" data-d="albums" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Un enlace por línea: Google Fotos, YouTube, Instagram…">${esc(value.albums || '')}</textarea></label>
   </div>`;
   const $ = (s) => root.querySelector(s), d = (k) => $(`[data-d="${k}"]`);
   const crewIn = $(`#ds-crew-${n}`), sug = $('[data-sug]'), hist = $('[data-hist]'), warn = $('[data-warn]');
-  let feel = value.feel || '';
+  let feel = value.feel || '', portage = value.portage || '';
+  const craft = new Set(value.craft || []);
 
   // ---------- Fecha
   const readDate = () => {
@@ -176,6 +188,15 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
     else if (b.dataset.pick) add(b.dataset.pick);
     else if (b.dataset.del) { st.crew.splice(Number(b.dataset.del), 1); loadPeople().then(drawCrew); changed(); }
     else if (b.dataset.feel) { feel = feel === b.dataset.feel ? '' : b.dataset.feel; root.querySelectorAll('[data-feel]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.feel === feel))); changed(); }
+    else if (b.dataset.portage) {
+      portage = portage === b.dataset.portage ? '' : b.dataset.portage;
+      root.querySelectorAll('[data-portage]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.portage === portage)));
+      $('[data-times]').hidden = portage !== 'yes'; changed();
+    } else if (b.dataset.craft) {
+      const k = b.dataset.craft;
+      if (craft.has(k)) craft.delete(k); else craft.add(k);
+      b.setAttribute('aria-pressed', String(craft.has(k))); changed();
+    }
     else if (b.dataset.use) {
       st.use = st.use === b.dataset.use ? '' : b.dataset.use;
       if (st.use) { // el valor elegido se ve en el campo
@@ -194,7 +215,8 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
       flushName();
       const r = st.use && st.readings?.find((x) => x.key === st.use), date = readDate();
       return { date, unknown: st.mode === 'none', time: (st.mode === 'day' && d('time')?.value) || '', companions: [...st.crew], feel,
-        flow: r ? { station: r.key, on: r.q ? 'q' : 'h' } : readFlow(), notes: d('notes').value.trim(), albums: d('albums').value.trim() };
+        flow: r ? { station: r.key, on: r.q ? 'q' : 'h' } : readFlow(), portage, portages: portage === 'yes' ? Number(d('portages').value) || null : null, hazards: d('hazards').value.trim(),
+        minutes: (Number(d('hours').value) || 0) * 60 + (Number(d('mins').value) || 0) || null, craft: [...craft], notes: d('notes').value.trim(), albums: d('albums').value.trim() };
     },
     /** → null o { el, box, text } con lo primero que hay que arreglar. */
     check() {

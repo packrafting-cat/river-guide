@@ -13,7 +13,10 @@
     42.397526,
     1.898818
   ],
-  "end": null,
+  "end": [
+    42.359466,
+    1.698198
+  ],
   "km": null,
   "duration": null,
   "transport": "Dos coches",
@@ -75,6 +78,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre/parcours:2727",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
+  },
+  "auto": {
+    "end": "sitio"
   },
   "countries": [
     "España",

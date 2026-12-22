@@ -7,15 +7,15 @@
   "area": "Komarnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva › Komarnica",
-  "putIn": "Embarque",
+  "putIn": "Inicio del track GPS",
   "takeOut": "Gagović Brothers Bridge",
   "start": [
-    42.974928,
-    19.018445
+    42.97432,
+    19.00155
   ],
   "end": [
-    43.058802,
-    18.883343
+    43.01111,
+    18.93114
   ],
   "km": 12.8,
   "duration": null,
@@ -106,7 +106,21 @@
     "luis-mora",
     "dirk-howing"
   ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "points": [
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 42.97493,
+      "lon": 19.01844,
+      "pk": 1.87,
+      "desc": null,
+      "src": "auto"
+    },
     {
       "type": "bridge",
       "name": "Puente",

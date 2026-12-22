@@ -10,8 +10,8 @@
   "putIn": "Area Recreativa do río Arnego",
   "takeOut": "Merendeiro e area de descanso do río Arnego",
   "start": [
-    42.784587,
-    -8.095643
+    42.74733,
+    -8.05078
   ],
   "end": [
     42.79053,
@@ -209,6 +209,9 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "auto": {
+    "start": "gpx"
+  },
   "points": [
     {
       "type": "bridge",

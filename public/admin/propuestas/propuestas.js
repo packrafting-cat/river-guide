@@ -200,7 +200,7 @@ function descentInfo(p) {
   try { d = JSON.parse(p.fields.descent || 'null'); } catch { /* nada */ }
   if (!d) return '';
   const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[d.feel];
-  const rows = [['Fecha', dmy(p.fields.date) || 'sin indicar'], ['Compañeros', (d.companions || []).join(', ')], ['Caudal', d.flow ? `${d.flow.v} ${d.flow.on === 'h' ? 'm' : 'm³/s'}` : ''], ['Sensación', feel], ['Notas', d.notes], ['Fotos y vídeos', d.albums]].filter(([, v]) => v);
+  const rows = [['Fecha', dmy(p.fields.date) || 'sin indicar'], ['Compañeros', (d.companions || []).join(', ')], ['Caudal', d.flow ? `${d.flow.v} ${d.flow.on === 'h' ? 'm' : 'm³/s'}` : ''], ['Sensación', feel], ...[['Porteos', d.portage === 'no' ? 'no hubo' : d.portage ? String(d.portages || 'sí') : ''], ['Obstáculos', d.hazards], ['Duración', d.minutes ? `${Math.floor(d.minutes / 60)} h ${d.minutes % 60} min` : ''], ['Embarcación', (d.craft || []).join(', ')]], ['Notas', d.notes], ['Fotos y vídeos', d.albums]].filter(([, v]) => v);
   return `<section class="pf-block"><h3>🛶 Descenso de quien aporta el tramo</h3><p>${rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p><small>Al pulsar «En la hoja» pasa a /admin/comunidad/ para publicarlo, salvo que marques «Cuenta como descenso nuestro».</small></p></section>`;
 }
 function renderDiff() {

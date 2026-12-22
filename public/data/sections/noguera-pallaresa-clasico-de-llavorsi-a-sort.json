@@ -240,7 +240,7 @@
     {
       "id": "noguera-pallaresa-rialp-sort",
       "name": "Rialp - Sort",
-      "putIn": "Área Autocaravanas",
+      "putIn": "Inicio del track GPS",
       "takeOut": "Camp de regates l'Aigüerola",
       "start": [
         42.45066,
@@ -275,7 +275,10 @@
         42.495564,
         1.214548
       ],
-      "end": null,
+      "end": [
+        42.323656,
+        1.065907
+      ],
       "km": 0,
       "grade": "III-IV",
       "done": false,
@@ -323,7 +326,7 @@
   "points": [
     {
       "type": "putin",
-      "name": "Embarque alternativo: Área Autocaravanas",
+      "name": "Embarque alternativo: Inicio del track GPS",
       "grade": null,
       "lat": 42.45066,
       "lon": 1.1507,
@@ -349,6 +352,16 @@
       "lon": 1.11283,
       "pk": 19.26,
       "desc": "Variante «De camping Montardit a la Figuereta»",
+      "src": "variante"
+    },
+    {
+      "type": "takeout",
+      "name": "Desembarque alternativo: Puente de Gerri de la Sal",
+      "grade": null,
+      "lat": 42.323656,
+      "lon": 1.065907,
+      "pk": 28.08,
+      "desc": "Variante «Sort-Gerri de la Sal»",
       "src": "variante"
     },
     {

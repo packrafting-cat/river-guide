@@ -1,0 +1,99 @@
+{
+  "id": "esera-despues-de-piramides-a-besians",
+  "river": "Ésera",
+  "section": "Despues de Piramides a Besians",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Santaliestra",
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Parking después de piramides",
+  "takeOut": "Puente Románico de Besians.",
+  "start": [
+    42.335764,
+    0.374397
+  ],
+  "end": [
+    42.286217,
+    0.355809
+  ],
+  "km": 12,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Paso de la mano y rápido de Santaliestra",
+  "description": null,
+  "year": 2025,
+  "date": "2025-05-01",
+  "wikilocId": "185552534",
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": true,
+  "blogState": "published",
+  "source": {
+    "sheet": "Rutas",
+    "row": 254
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-rio-esera-santaliestra-a-perarrua",
+    "wikiloc": "https://loc.wiki/t/185552534?wa=sc",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera"
+  },
+  "companions": [
+    "cesar-pasadas",
+    "marta-breto"
+  ],
+  "companionsOthers": 1,
+  "countries": null,
+  "track": null,
+  "page": "/rios/esera/despues-de-piramides-a-besians/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}
