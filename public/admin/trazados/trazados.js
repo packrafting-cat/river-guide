@@ -21,6 +21,7 @@ const KIND = {
   sinFin: 'Sin desembarque y sin GPX',
   sinTrazado: 'Sin trazado (otros motivos)',
   lugar: 'Sitio de Google Maps (Inicio/Fin) lejos de la coordenada',
+  alternativo: 'Embarque o desembarque alternativo (en el recorrido)',
   pendiente: 'Pendiente rara para su clase o distinta de RiverApp',
 };
 const CAUSE = {
@@ -47,13 +48,15 @@ const src = (txt, tip) => `<sup class="col calc" title="${esc(tip)}">${esc(txt)}
 const gpxSrc = (x) => (x.gpxFrom === 'drive' ? col('GPX') : x.gpxFrom === 'wikiloc' ? src(`Wikiloc ${colOf('wikiloc_id') || ''}`.trim(), `GPX de Wikiloc subido en /admin/gpx/ (se busca por la columna «wikiloc_id»${colOf('wikiloc_id') ? ` ${colOf('wikiloc_id')}` : ''} o «wikilocUrl»${colOf('wikilocUrl') ? ` ${colOf('wikilocUrl')}` : ''})`) : src('GPX', 'Track GPS del tramo (columna GPX o Wikiloc)'));
 const CALC = src('calc.', 'Calculado aquí, no está en la hoja');
 
-const ACTION_TXT = { start: 'nuevo embarque', end: 'nuevo desembarque', both: 'nuevo embarque y desembarque', invert: 'intercambiar embarque y desembarque', keep: 'la hoja está bien', loop: 'marcar ruta circular', manual: 'coordenadas a mano' };
+const ACTION_TXT = { start: 'nuevo embarque', end: 'nuevo desembarque', both: 'nuevo embarque y desembarque', invert: 'intercambiar embarque y desembarque', keep: 'la hoja está bien', loop: 'marcar ruta circular', manual: 'coordenadas a mano', alts: 'puntos alternativos' };
+const ALT = { putin: 'Embarque alternativo', takeout: 'Desembarque alternativo' };
+const altsOn = (d) => (d?.alts || []).filter((a) => !a.off_);
 
 let audit = null;
 let fixes = {};       // decisiones guardadas (D1)
 let shown = [];       // lista filtrada
 let cur = null;       // tramo seleccionado
-let draft = null;     // decisión en preparación { action, start, end, loop, fixKey }
+let draft = null;     // decisión en preparación { action, start, end, loop, fixKey, alts }
 let placing = null;   // 'start' | 'end' al colocar a mano
 
 // ---------------------------------------------------------------- utilidades
@@ -80,7 +83,7 @@ L.control.layers(base).addTo(map);
 map.setView([42, 2], 5);
 const layer = L.layerGroup().addTo(map);
 const legend = L.control({ position: 'bottomleft' });
-legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.innerHTML = '<i style="background:#1e7b34"></i>Embarque hoja · <i style="background:#b3261e"></i>Desembarque hoja<br><i style="background:#fff;border:2px solid #0d6b92"></i>Inicio/fin GPX · <i style="background:#6b4bb3"></i>Punto más bajo<br><i style="background:#f2a900"></i>Propuesta (se puede arrastrar)<br><i style="background:#4285f4"></i>Sitio de Google Maps (Inicio/Fin)'; return d; };
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.innerHTML = '<i style="background:#1e7b34"></i>Embarque hoja · <i style="background:#b3261e"></i>Desembarque hoja<br><i style="background:#fff;border:2px solid #0d6b92"></i>Inicio/fin GPX · <i style="background:#6b4bb3"></i>Punto más bajo<br><i style="background:#f2a900"></i>Propuesta (se puede arrastrar) · <i style="background:#1e7b34;border:2px solid #f2a900"></i>Alternativo<br><i style="background:#4285f4"></i>Sitio de Google Maps (Inicio/Fin)'; return d; };
 legend.addTo(map);
 const pin = (cls, txt) => L.divIcon({ className: '', html: `<div class="pin ${cls}">${txt}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
 const trackCache = new Map();
@@ -128,6 +131,10 @@ async function drawMap(x, fit = true) {
       const m = L.marker(draft[k], { icon: pin('n', k === 'start' ? 'E' : 'D'), draggable: true, title: `Propuesta: ${k === 'start' ? 'embarque' : 'desembarque'} (arrástralo para ajustar)`, zIndexOffset: 1000 }).addTo(layer);
       m.on('dragend', () => { const p = m.getLatLng(); setDraftPoint(k, [p.lat, p.lng]); });
       pts.push(draft[k]);
+    }
+    for (const a of altsOn(draft)) {
+      L.marker(a.p, { icon: pin(`a${a.type === 'takeout' ? ' t' : ''}`, a.type === 'takeout' ? 'D' : 'E'), title: `${ALT[a.type]}: ${a.name || ''}`, zIndexOffset: 900 }).bindTooltip(`${ALT[a.type]}${a.pk != null ? ` · PK ${String(a.pk).replace('.', ',')}` : ''}${a.name ? `: ${esc(a.name)}` : ''}`).addTo(layer);
+      pts.push(a.p);
     }
   }
   if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 15 });
@@ -184,7 +191,7 @@ function select(x) {
   cur = x;
   placing = null;
   const f = fixes[x.id];
-  draft = f ? { action: f.action, start: f.start, end: f.end, loop: f.loop ?? !!x.loop, fixKey: 'saved', note: f.note } : null;
+  draft = f ? { action: f.action, start: f.start, end: f.end, loop: f.loop ?? !!x.loop, fixKey: 'saved', note: f.note, alts: f.alts || null } : null;
   renderList();
   const el = $('#list .it.sel');
   if (el) el.scrollIntoView({ block: 'nearest' });
@@ -220,13 +227,14 @@ function renderPanel() {
     draft.start && `Latitud_inicio / Longitud_inicio ${col('Latitud_inicio', 'Longitud_inicio')} = <span class="ll">${ll(draft.start)}</span> (a ${km(dist(x.start, draft.start))} del actual)`,
     draft.end && `LatitudFin / LongitudFin ${col('LatitudFin', 'LongitudFin')} = <span class="ll">${ll(draft.end)}</span>${x.end ? ` (a ${km(dist(x.end, draft.end))} del actual)` : ''}`,
     (draft.loop || x.loop) && `Circular ${col('Circular')} = ${draft.loop ? 's' : 'n'}`,
-  ].filter(Boolean).join(' · ') || 'nada'}</div>` : draft?.action === 'keep' ? `<div class="prev">La hoja está bien: no se cambian las coordenadas${draft.loop || x.loop ? ` (sí Circular = ${draft.loop ? 's' : 'n'})` : ''}.</div>` : '';
+  ].filter(Boolean).join(' · ') || 'nada'}${draft.alts?.length ? `<br><b>Y en la pestaña «Puntos»</b> (desmarca los que no quieras):<ul class="alts">${draft.alts.map((a, i) => `<li><label><input type="checkbox" data-alt="${i}" ${a.off_ ? '' : 'checked'}> ${a.type === 'takeout' ? '🔴' : '🟢'} ${ALT[a.type]}${a.name ? `: <b>${esc(a.name)}</b>` : ''}</label> <small class="msg">${[a.pk != null && `PK ${String(a.pk).replace('.', ',')}`, a.off != null && `a ${a.off} m del recorrido`, a.from && (a.from === 'maps' ? 'sitio de Google Maps' : 'coordenada de la hoja')].filter(Boolean).join(' · ')}</small> <span class="ll">${ll(a.p)}</span></li>`).join('')}</ul>` : ''}</div>` : draft?.action === 'keep' ? `<div class="prev">La hoja está bien: no se cambian las coordenadas${draft.loop || x.loop ? ` (sí Circular = ${draft.loop ? 's' : 'n'})` : ''}.</div>` : '';
 
   $('#panel').innerHTML = `
     <h2>${esc(x.r)} ${col('Río')} · ${esc(x.s)} ${col('Tramo')}${x.v ? '' : `<span class="nv">sin verificar ${col('Map')}</span>`}${f ? ` <span class="st ${f.status}">${esc(f.status === 'ok' ? 'hoja correcta' : f.status)}</span>` : ''}</h2>
     <div class="links"><a href="/?t=${encodeURIComponent(x.id)}" target="_blank">mapa</a>${x.page ? `<a href="${esc(x.page)}" target="_blank">ficha</a>` : ''}${x.row ? `<a href="${SHEET}${x.row}" target="_blank">fila ${x.row} de la hoja</a>` : ''}<span class="msg" style="margin-right:10px" title="Columna «id» de la hoja">id ${col('id')} <code>${esc(x.id)}</code></span>${x.w ? `<a href="https://es.wikiloc.com/wikiloc/view.do?id=${x.w}" target="_blank">Wikiloc</a>` : ''}</div>
     <p class="msg">${esc(KIND[x.kind] || x.kind)}${x.msg ? ` · ${esc(x.msg)}` : ''}${x.cause ? ` · ${esc(CAUSE[x.cause] || x.cause)}` : ''}${x.why && !x.gps ? ` · ${esc(x.why)}` : ''}</p>
     <table class="c">${rows.join('')}</table>
+    ${x.shared ? `<div class="warn">⚠️ ${x.shared} fichas usan este mismo GPX: es más largo que el tramo. Sus extremos no son el embarque ni el desembarque; no uses «manda» sin mirarlo.</div>` : ''}
     ${g ? `<div class="fix"><button data-gpx class="gpxbtn${draft?.fixKey === 'gpx' ? ' on' : ''}" title="Tecla W">★ ${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'El GPX'} manda: ${(() => { const d = gpxDraft(x); return d.action === 'keep' ? 'la hoja ya coincide con el GPX' : [d.start && 'embarque = principio del GPX', d.end && (x.loop ? 'desembarque = punto más bajo del GPX' : 'desembarque = final del GPX')].filter(Boolean).join(' y '); })()}</button><small>solo cambia lo que falta o no cuadra; lo validas tú</small></div>` : ''}
     ${x.fixes.length ? `<div class="fixes">${fixBtns}</div>` : '<p class="msg">Sin propuesta automática: coloca los puntos a mano en el mapa o marca que la hoja está bien.</p>'}
     <div class="row2">
@@ -242,7 +250,7 @@ function renderPanel() {
       ${f ? '<button id="del">Borrar decisión</button>' : ''}
     </div>
     <p class="help">Las etiquetas grises (DD, K…) son la columna de la hoja de la que sale cada dato; pasa el ratón por encima para ver el nombre de la cabecera. «calc.» = calculado aquí.</p>
-    <p class="help">Teclas: ↑/↓ cambiar de tramo · W el GPX manda · 1–9 elegir propuesta · Enter guardar. Los puntos amarillos se pueden arrastrar. Nada se escribe en la hoja hasta aplicar los «Cambios para la hoja».</p>`;
+    <p class="help">Teclas: ↑/↓ cambiar de tramo · W el GPX manda · 1–9 elegir propuesta · Enter guardar. Los puntos amarillos se pueden arrastrar; los de borde amarillo son los alternativos. Nada se escribe en la hoja hasta aplicar los «Cambios para la hoja».</p>`;
 }
 
 $('#panel').addEventListener('click', (e) => {
@@ -256,6 +264,13 @@ $('#panel').addEventListener('click', (e) => {
   if (b.id === 'del') return del();
 });
 $('#panel').addEventListener('change', (e) => {
+  if (e.target.dataset.alt != null && draft?.alts) {
+    const i = Number(e.target.dataset.alt);
+    draft.alts = draft.alts.map((a, j) => (j === i ? { ...a, off_: !e.target.checked } : a));
+    drawMap(cur, false);
+    $('#save').disabled = !draft.start && !draft.end && !altsOn(draft).length;
+    return;
+  }
   if (e.target.id !== 'loop' || !cur) return;
   draft = { ...(draft || { action: 'loop' }), loop: e.target.checked };
   if (!draft.start && !draft.end && draft.action !== 'keep' && draft.action !== 'invert') draft.action = 'loop';
@@ -288,8 +303,8 @@ function chooseGpx() {
 function chooseFix(i) {
   const fx = cur.fixes[i];
   if (!fx) return;
-  const action = fx.k === 'invert' ? 'invert' : fx.start && fx.end ? 'both' : fx.start ? 'start' : 'end';
-  draft = { action, start: fx.start || null, end: fx.end || null, loop: $('#loop') ? $('#loop').checked : !!cur.loop, fixKey: fx.k };
+  const action = fx.k === 'invert' ? 'invert' : fx.start && fx.end ? 'both' : fx.start ? 'start' : fx.end ? 'end' : 'alts';
+  draft = { action, start: fx.start || null, end: fx.end || null, loop: $('#loop') ? $('#loop').checked : !!cur.loop, fixKey: fx.k, alts: fx.alts || null };
   renderPanel();
   drawMap(cur, false);
 }
@@ -303,6 +318,7 @@ async function save() {
     row: x.row, action: draft.action,
     start: draft.start || null, end: draft.end || null,
     loop: loopVal,
+    alts: altsOn(draft).map(({ off_, ...a }) => a),
     before: { start: x.start, end: x.end },
     note: $('#note')?.value || '',
   };
@@ -356,7 +372,7 @@ $('#bulk').addEventListener('click', async () => {
   let n = 0;
   for (const x of todo) {
     const fx = x.fixes[0];
-    const body = { row: x.row, action: fx.k === 'invert' ? 'invert' : fx.start && fx.end ? 'both' : fx.start ? 'start' : 'end', start: fx.start || null, end: fx.end || null, loop: null, before: { start: x.start, end: x.end }, note: `aceptada en bloque: ${fx.l}` };
+    const body = { row: x.row, action: fx.k === 'invert' ? 'invert' : fx.start && fx.end ? 'both' : fx.start ? 'start' : fx.end ? 'end' : 'alts', alts: fx.alts || null, start: fx.start || null, end: fx.end || null, loop: null, before: { start: x.start, end: x.end }, note: `aceptada en bloque: ${fx.l}` };
     try {
       const r = await api(`/${encodeURIComponent(x.id)}`, { method: 'PUT', body: JSON.stringify(body) });
       fixes[x.id] = { ...body, status: r.status };
@@ -369,15 +385,18 @@ $('#bulk').addEventListener('click', async () => {
 // ---------------------------------------------------------------- exportar
 let exp = null;
 const csvCell = (v) => (v == null ? '' : /[",\n;]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+const PT_HEAD = ['Tramo (id)', 'Tipo', 'Nombre', 'Lat', 'Lon', 'Publicar'];
+const ptLine = (p) => [p.id, p.tipo, p.nombre, p.lat, p.lon, p.publicar].map(csvCell).join(',');
 const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 
 $('#export').addEventListener('click', async () => {
   try { exp = await api('/export'); } catch (err) { alert(err.message); return; }
   const n = exp.fixes.length;
   $('#dlgInfo').textContent = n
-    ? `${n} tramos · ${exp.cells.length} celdas de la pestaña «Rutas». Descarga el fichero o copia las instrucciones y pásaselas a Claude (con el conector de Google Sheets) para que las escriba. Cuando estén en la hoja, pulsa «Marcar todos como aplicados».`
+    ? `${n} tramos · ${exp.cells.length} celdas de la pestaña «Rutas»${exp.points?.length ? ` · ${exp.points.length} filas nuevas en «Puntos»` : ''}. Descarga el fichero o copia las instrucciones y pásaselas a Claude (con el conector de Google Sheets) para que las escriba. Cuando estén en la hoja, pulsa «Marcar todos como aplicados».`
     : 'No hay cambios pendientes.';
-  $('#dlgTxt').textContent = exp.cells.slice(0, 400).map((c) => `fila ${c.row} · ${c.column}${colOf(c.column) ? ` (${colOf(c.column)})` : ''} = ${c.value}${c.before != null ? `   (antes ${c.before})` : ''}   [${c.id}]`).join('\n') + (exp.cells.length > 400 ? `\n… y ${exp.cells.length - 400} más` : '');
+  $('#dlgTxt').textContent = exp.cells.slice(0, 400).map((c) => `fila ${c.row} · ${c.column}${colOf(c.column) ? ` (${colOf(c.column)})` : ''} = ${c.value}${c.before != null ? `   (antes ${c.before})` : ''}   [${c.id}]`).join('\n') + (exp.cells.length > 400 ? `\n… y ${exp.cells.length - 400} más` : '')
+    + (exp.points?.length ? `\n\nPestaña «Puntos» (filas nuevas):\n${exp.points.map((p) => `${p.tipo} · ${p.nombre || '(sin nombre)'} · ${p.lat}, ${p.lon}   [${p.id}]`).join('\n')}` : '');
   $('#markApplied').disabled = !n;
   $('#dlg').showModal();
 });
@@ -386,6 +405,7 @@ $('#dlCsv').addEventListener('click', () => {
   if (!exp) return;
   const lines = [['id', 'fila', 'columna', 'valor', 'antes'].join(',')].concat(exp.cells.map((c) => [c.id, c.row, c.column, c.value, c.before].map(csvCell).join(',')));
   download(`river-guide-coordenadas-${exp.generated.slice(0, 10)}.csv`, lines.join('\n') + '\n', 'text/csv');
+  if (exp.points?.length) setTimeout(() => download(`river-guide-puntos-${exp.generated.slice(0, 10)}.csv`, [PT_HEAD.join(',')].concat(exp.points.map(ptLine)).join('\n') + '\n', 'text/csv'), 400);
 });
 $('#dlJson').addEventListener('click', () => { if (exp) download(`river-guide-coordenadas-${exp.generated.slice(0, 10)}.json`, JSON.stringify(exp, null, 1), 'application/json'); });
 $('#cpAi').addEventListener('click', () => {
@@ -396,7 +416,12 @@ La columna «Circular» puede no existir todavía: si no existe, no la crees y d
 Al terminar, dime cuántas celdas has escrito y si alguna fila no cuadraba. Cuando esté todo, márcalo como aplicado en /admin/trazados/.
 
 id,fila,columna,valor,antes
-${exp.cells.map((c) => [c.id, c.row, c.column, c.value, c.before].map(csvCell).join(',')).join('\n')}`;
+${exp.cells.map((c) => [c.id, c.row, c.column, c.value, c.before].map(csvCell).join(',')).join('\n')}${exp.points?.length ? `
+
+Además, añade estas filas al final de los datos de la pestaña «Puntos» (primera fila con «Tramo (id)» vacío). Escribe solo las columnas indicadas, con Lat y Lon como números; no toques «Río · Tramo» (es una fórmula) y deja PK vacío, porque lo calcula la sincronización. Si ya hay un punto del mismo tramo y tipo a menos de 150 m, no lo repitas y dímelo.
+
+${PT_HEAD.join(',')}
+${exp.points.map(ptLine).join('\n')}` : ''}`;
   navigator.clipboard.writeText(txt).then(() => { $('#cpAi').textContent = '✓ Copiado'; setTimeout(() => { $('#cpAi').textContent = 'Copiar instrucciones para la IA'; }, 1500); });
 });
 $('#markApplied').addEventListener('click', async () => {

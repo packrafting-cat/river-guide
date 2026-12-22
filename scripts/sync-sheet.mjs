@@ -48,6 +48,7 @@ import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo
 import { basinName } from '../public/js/basins.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
+import { fixEndNames } from './alt-points.mjs';
 import { findIssues, pendingMapLinks } from './sheet-issues.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -620,6 +621,7 @@ async function main() {
       trackKm: (s) => tracks.get(s.id)?.km || s.km || null, sheetRows: PUNTOS,
     });
   } catch (e) { console.log(`Puntos: ${e.message}`); }
+  fixEndNames(sections); // 124: el sitio de Inicio/Fin guardado como alternativo no da nombre al principal
   // Rutas circulares (columna «Circular» o GPX que acaba donde empieza), también cuando se acaban de calcular los trazados.
   for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
   const knownCountries = new Set(sections.map((s) => s.country).filter(Boolean));
@@ -688,8 +690,11 @@ async function main() {
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
-  const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
-  console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
+  // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
+  if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
+    const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
+    console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
+  } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });

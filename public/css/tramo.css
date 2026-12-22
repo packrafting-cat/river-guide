@@ -221,6 +221,8 @@ a.tr-d-date:hover { text-decoration: underline; }
 .tr-psvg .pmk-d { fill: #2378c8; stroke: #fff; stroke-width: 1; }
 .tr-psvg .pmk-hazard .pmk-c { stroke: #c0392b; } .tr-psvg .pmk-hazard .pmk-d { fill: #c0392b; }
 .tr-psvg .pmk-weir .pmk-c, .tr-psvg .pmk-portage .pmk-c { stroke: #e0671f; } .tr-psvg .pmk-weir .pmk-d, .tr-psvg .pmk-portage .pmk-d { fill: #e0671f; }
+.tr-psvg .pmk-putin .pmk-c { stroke: #1e7b34; } .tr-psvg .pmk-putin .pmk-d { fill: #1e7b34; }
+.tr-psvg .pmk-takeout .pmk-c { stroke: #b3261e; } .tr-psvg .pmk-takeout .pmk-d { fill: #b3261e; }
 .tr-psvg text.pmk-i { font-size: 11px; fill: #000; }
 .tr-psvg .pmk:hover .pmk-c, .tr-psvg .pmk:focus-visible .pmk-c, .tr-psvg .pmk.on .pmk-c, .tr-psvg .pmk.hl .pmk-c { fill: #fff6c2; stroke-width: 3; }
 .tr-psvg .pmk:hover .pmk-l, .tr-psvg .pmk.on .pmk-l, .tr-psvg .pmk.hl .pmk-l { stroke: #33434d; stroke-dasharray: none; }

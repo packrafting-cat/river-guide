@@ -11,6 +11,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { gaugeSummary } from './gauges.mjs';
 import { gradientOutliers } from './gradients.mjs';
+import { altFix, gpxKey } from './alt-points.mjs';
+import { distKm } from './points.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,7 +84,10 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   const issues = [];
   /** Lista única para /admin/trazados/: cada tramo con problema, su causa y soluciones propuestas. */
   const review = [];
-  const counts = { total: sections.length, verified: 0, track: 0, gps: 0, osm: 0, missing: 0, coherent: 0, issues: 0, loops: 0, endFromGpx: 0, slalom: 0 };
+  // Fichas que comparten el mismo GPX: el track es más largo que cada tramo.
+  const useOf = new Map();
+  for (const s of sections) { const k = gpxKey(s); if (k) useOf.set(k, (useOf.get(k) || 0) + 1); }
+  const counts = { total: sections.length, verified: 0, track: 0, gps: 0, osm: 0, missing: 0, coherent: 0, issues: 0, loops: 0, endFromGpx: 0, slalom: 0, alts: 0 };
   for (const s of sections) {
     if (s.verified) counts.verified++;
     if (s.slalom) counts.slalom++;
@@ -166,11 +171,22 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     }
     if (ds > TOL && dist(swap(s.start), a) <= TOL) fixes.unshift({ k: 'swapStart', l: 'Intercambiar latitud y longitud del embarque', conf: 'alta', start: swap(s.start) });
     for (const f of placeFixes(s, r0, { a, b, loop }, cause)) (f.conf === 'alta' ? fixes.unshift(f) : fixes.push(f));
+    // 124 · Puntos de la hoja que están en el recorrido pero no en sus extremos: alternativos.
+    const shared = useOf.get(gpxKey(s)) || 1;
+    const alt = altFix(s, t.coords, r0, { shared, loop });
+    if (alt) {
+      counts.alts++;
+      const RANK = { alta: 0, media: 1, baja: 2 };
+      const i = fixes.findIndex((f) => RANK[f.conf] >= RANK[alt.conf]);
+      fixes.splice(i < 0 ? fixes.length : i, 0, alt);
+    }
     const pl = places(s, r0);
-    const placeFar = pl && !pl.same && ((pl.in?.d ?? 0) > PLACE_FAR || (pl.out?.d ?? 0) > PLACE_FAR);
+    // Un sitio lejos de su coordenada ya no es un aviso si está guardado como punto alternativo.
+    const isAlt = (p) => p && (s.points || []).some((q) => q.src === 'hoja' && q.lat != null && distKm([q.lat, q.lon], p) < 0.15);
+    const placeFar = pl && !pl.same && (((pl.in?.d ?? 0) > PLACE_FAR && !isAlt(pl.in?.p)) || ((pl.out?.d ?? 0) > PLACE_FAR && !isAlt(pl.out?.p)));
     if (s.slalom && !kind) continue; // slalom: sin revisión de desembarque
     if (kind || fixes.length || (loop && !s.end) || placeFar) {
-      review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : 'lugar', msg, cause, ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
+      review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : alt && !placeFar ? 'alternativo' : 'lugar', msg, cause, km: s.km || null, ...(shared > 1 ? { shared } : {}), ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
         endRaw: r0 ? [r0.endLat, r0.endLon] : null, gps: { a: pt(a), b: pt(b), km: t.km ?? null, low: low ? { p: low.p, ele: Math.round(low.ele), at: Math.round((low.i / low.n) * 100) } : null }, places: pl, fixes });
     }
   }

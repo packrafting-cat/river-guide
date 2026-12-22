@@ -335,7 +335,7 @@ async function gradientContext(box, grad, top) {
 }
 
 // 52 · Rápidos, peligros, presas y porteos marcados en el perfil.
-const PMARK = { rapid: ['🌊', 'Rápido', 'rápidos'], hazard: ['⚠️', 'Peligro', 'peligros'], weir: ['🧱', 'Presa / azud', 'presas'], portage: ['🚶', 'Porteo', 'porteos'] };
+const PMARK = { rapid: ['🌊', 'Rápido', 'rápidos'], hazard: ['⚠️', 'Peligro', 'peligros'], weir: ['🧱', 'Presa / azud', 'presas'], portage: ['🚶', 'Porteo', 'porteos'], putin: ['🟢', 'Embarque alternativo', 'embarques alternativos'], takeout: ['🔴', 'Desembarque alternativo', 'desembarques alternativos'] };
 /** Km a lo largo de la línea (misma medida que el eje del perfil) y distancia del punto a ella. */
 function along(coords, p) {
   const kx = Math.cos((p[0] * Math.PI) / 180) * 111.32, ky = 110.574;
@@ -363,7 +363,7 @@ function profileMarks(line, kmAll, xOf) {
   marks.sort((a, b) => a.d - b.d);
   // Hasta 3 filas; si no cabe en ninguna, se suma al icono más cercano (que muestra un contador).
   const last = [], heads = [];
-  const RANK = { hazard: 0, weir: 1, portage: 2, rapid: 3 };
+  const RANK = { hazard: 0, weir: 1, portage: 2, rapid: 3, takeout: 4, putin: 5 };
   for (const m of marks) {
     m.x = xOf(m.d);
     const lv = last.findIndex((h) => m.x - h.x >= 19);
