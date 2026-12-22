@@ -26,6 +26,10 @@ const SOURCES = [
   ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
   ['smhi', 'SMHI (Suecia)', true, /smhi\.se/, /stationid=(\d+)/i],
+  // SYKE: API abierta con la media diaria (flow-nordic.js). El enlace de la hoja es la propia consulta.
+  ['syke', 'SYKE (Finlandia)', true, /rajapinnat\.ymparisto\.fi/, /Paikka_Id(?:%20|\+)eq(?:%20|\+)(\d+)/i],
+  // NVE: HydAPI con clave (NVE_API_KEY, flow-nordic.js). Pasar a true cuando esté la clave.
+  ['nve', 'NVE (Noruega)', false, /sildre\.nve\.no/, /station\/(\d+\.\d+\.\d+)/i],
   ['arpa-piemonte', 'ARPA Piemonte', false, /arpa\.piemonte\.it/, /CODTOT=(\d+)/i],
   ['cfr-toscana', 'CFR Toscana', false, /cfr\.toscana\.it/, /id=(TOS\d+)/i],
   ['meteo-me', 'Meteo Montenegro', false, /meteo\.co\.me/, /[?&]s=([A-Z0-9]+)/i],
