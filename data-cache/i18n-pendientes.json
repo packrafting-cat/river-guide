@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 633,
+ "missing": 648,
  "list": [
   {
    "t": "Lat / Lon",
@@ -78,6 +78,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
+   "pages": 144,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/"
   },
   {
    "t": "(ODbL)",
@@ -839,6 +850,17 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
+   "t": "AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/biostica/"
+  },
+  {
    "t": "ACA (Catalunya)",
    "pages": 10,
    "langs": [
@@ -1180,6 +1202,17 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
+   "t": "RiverApp · solo enlace · 1 tramo con medidor propio",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/"
+  },
+  {
    "t": "· Station Embrun [La Clapière] (Durance)",
    "pages": 7,
    "langs": [
@@ -1409,6 +1442,17 @@
     "it"
    ],
    "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
+  },
+  {
+   "t": "CFR Toscana",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   },
   {
    "t": "Packrafting sur l'Orb avec un débit de juste 1m³/s.",
@@ -1731,17 +1775,6 @@
   },
   {
    "t": "Yellow Ledbetter - Pearl Jam",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
-  },
-  {
-   "t": "CFR Toscana",
    "pages": 5,
    "langs": [
     "en",
@@ -3193,6 +3226,28 @@
    "example": "/rios/ahansal/tiloguite-gorgas/"
   },
   {
+   "t": "RiverApp · solo enlace · 4 tramos con medidor propio",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/"
+  },
+  {
+   "t": "RiverApp · solo enlace · 2 tramos con medidor propio",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/"
+  },
+  {
    "t": "· Naussac [La Valette]",
    "pages": 3,
    "langs": [
@@ -3202,6 +3257,17 @@
     "it"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "HCMR (Grecia) · solo enlace · 1 tramo con medidor propio",
+   "pages": 3,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arachthos/"
   },
   {
    "t": "The Trail Code · Lower",
@@ -3235,72 +3301,6 @@
     "it"
    ],
    "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "Packraft río Ardèche",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ardeche/clasico-gorgas-ardeche/"
-  },
-  {
-   "t": "El impresionante del río Arnego",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Seven Day Fool - Etta James",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "· Seuil de St Georges - Axat",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aude/t4-gorges-de-saint-georges/"
-  },
-  {
-   "t": "Rivermap · Upper",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bukovica/"
-  },
-  {
-   "t": "Kayak Cabe Upper and Lower Andoni Put",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cabe/"
   }
  ]
 }
