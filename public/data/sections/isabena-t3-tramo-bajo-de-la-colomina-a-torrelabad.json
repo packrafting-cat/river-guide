@@ -119,6 +119,8 @@
     "rivermap": "https://rivermap.org/map/?inf=5116#sKw---9BN_gTcZrms0nP-1CXL3OO",
     "photos": "https://photos.app.goo.gl/2HLxnfQwRRHFc8Ru8",
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250833874.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250833874.kml",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-viejo-de-la-colomina-al-puente-de-la-a-1605"
   },
   "companions": [
@@ -126,19 +128,58 @@
     "josep-vilella",
     "angel-benedito"
   ],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Doble puente inicial",
+      "grade": null,
+      "lat": 42.25585,
+      "lon": 0.51678,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Acceso al desembarque",
+      "grade": null,
+      "lat": 42.20405,
+      "lon": 0.42835,
+      "pk": 12.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Doble puente final",
+      "grade": null,
+      "lat": 42.20426,
+      "lon": 0.42746,
+      "pk": 12.55,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 12.38,
-    "matched": true
+    "km": 13.01,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/isabena/t3-tramo-bajo-de-la-colomina-a-torrelabad/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 13,
+    "drop": 121,
+    "grad": 9.4,
+    "top": 11.4,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 3,
     "text": "2–3 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 9,4 m/km y dificultad"
   }
 }

@@ -169,7 +169,9 @@
     "video": "https://www.youtube.com/watch?v=6zJ3SkJcGKM",
     "photos": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
     "photos2": "https://photos.app.goo.gl/dQgjrX168Yjgg1q3A",
-    "riverApp": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4"
+    "riverApp": "https://www.riverapp.net/en/river/6b23b2f1f98f1e0191b9b7e4",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/203418586.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/203418586.kml"
   },
   "companions": [
     "luis-mora",
@@ -179,16 +181,128 @@
     "chris-cuozzo"
   ],
   "companionsOthers": 2,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 42.84014,
+      "lon": -8.03245,
+      "pk": 0.01,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Primer Boof",
+      "grade": null,
+      "lat": 42.83812,
+      "lon": -8.03702,
+      "pk": 0.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Segundo boof",
+      "grade": null,
+      "lat": 42.83741,
+      "lon": -8.04222,
+      "pk": 1.1,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.83597,
+      "lon": -8.04221,
+      "pk": 1.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.8323,
+      "lon": -8.04373,
+      "pk": 1.75,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.83145,
+      "lon": -8.04567,
+      "pk": 1.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.84819,
+      "lon": -8.06925,
+      "pk": 6.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.8489,
+      "lon": -8.07058,
+      "pk": 6.48,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.84945,
+      "lon": -8.07129,
+      "pk": 6.57,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ültimo rápido",
+      "grade": null,
+      "lat": 42.85074,
+      "lon": -8.07207,
+      "pk": 6.75,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.63,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ulla/mitico/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 7.6,
+    "drop": 62,
+    "grad": 8.1,
+    "top": 13.6,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 1.5,
+    "min": 1,
     "max": 2,
-    "text": "1,5–2 h",
-    "basis": "distancia y dificultad"
+    "text": "1–2 h",
+    "basis": "pendiente media de 8,1 m/km y dificultad"
   }
 }
