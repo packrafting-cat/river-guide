@@ -30,7 +30,8 @@ const SOURCES = [
   ['syke', 'SYKE (Finlandia)', true, /rajapinnat\.ymparisto\.fi/, /Paikka_Id(?:%20|\+)eq(?:%20|\+)(\d+)/i],
   // NVE: HydAPI con clave (NVE_API_KEY, flow-nordic.js). Pasar a true cuando esté la clave.
   ['nve', 'NVE (Noruega)', false, /sildre\.nve\.no/, /station\/(\d+\.\d+\.\d+)/i],
-  ['arpa-piemonte', 'ARPA Piemonte', false, /arpa\.piemonte\.it/, /CODTOT=(\d+)/i],
+  // Piamonte: GeoJSON público con el nivel horario (flow-arpa.js).
+  ['arpa-piemonte', 'ARPA Piemonte', true, /arpa\.piemonte\.it/, /CODTOT=(\d+)/i],
   ['cfr-toscana', 'CFR Toscana', false, /cfr\.toscana\.it/, /id=(TOS\d+)/i],
   ['meteo-me', 'Meteo Montenegro', false, /meteo\.co\.me/, /[?&]s=([A-Z0-9]+)/i],
   ['hcmr', 'HCMR (Grecia)', false, /hcmr\.gr/, /station\/([a-z0-9-]+)/i],
