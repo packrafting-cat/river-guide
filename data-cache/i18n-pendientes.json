@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 630,
+ "missing": 631,
  "list": [
   {
    "t": "Lat / Lon",
@@ -1189,6 +1189,17 @@
     "it"
    ],
    "example": "/rios/durance/clasico-confluencia-gil-a-embrun/"
+  },
+  {
+   "t": "rajapinnat.ymparisto.fi",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/"
   },
   {
    "t": "· Tara - Đurđevića Tara",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/rios/cabriel/contreras-presa-de-miralsol-a-puente-de-vadocanas/"
-  },
-  {
-   "t": "Puente ferrocarril",
-   "pages": 3,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/cemit/canyon-cijevna/"
   }
  ]
 }

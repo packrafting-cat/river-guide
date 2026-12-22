@@ -1161,6 +1161,15 @@
   },
   {
     "src": "smhi",
+    "id": "2159",
+    "name": "SMHI Killingi (indirecto, Kaitum aguas abajo)",
+    "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=2159,type=water",
+    "tramos": [
+      "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando"
+    ]
+  },
+  {
+    "src": "smhi",
     "id": "740",
     "name": "Nybro SMHI's station",
     "url": "https://www.smhi.se/en/weather/observations/observations#ws=wpt-a,proxy=wpt-a,tab=vatten,param=waterflow,stationid=740,type=water",
@@ -1172,6 +1181,15 @@
       "voxnan-t4-hylstrommen-a-vinstrommen-10-3",
       "voxnan-t5-vinstrommen-a-voxnabruck-17-4",
       "voxnan-t6-voxnabruck-a-edsbyn-30-9"
+    ]
+  },
+  {
+    "src": "smhi",
+    "id": "957",
+    "name": "SMHI Övre Abiskojokk",
+    "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
+    "tramos": [
+      "abiskojakka-abisko-canyon"
     ]
   },
   {

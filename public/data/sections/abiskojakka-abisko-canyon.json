@@ -55,7 +55,29 @@
     "sheet": "Rutas",
     "row": 114
   },
-  "flow": null,
+  "flow": {
+    "gauge": "SMHI Övre Abiskojokk",
+    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "smhi",
+      "id": "957",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "smhi",
+        "id": "957",
+        "api": true,
+        "name": "SMHI (Suecia)",
+        "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
+        "label": "SMHI Övre Abiskojokk"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
