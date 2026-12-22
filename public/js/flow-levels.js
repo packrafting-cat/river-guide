@@ -1,0 +1,69 @@
+// Nivel de caudal actual de todos los tramos, para el filtro «Caudal ahora» y la capa «Caudal actual» del mapa.
+// Los datos salen de /api/flow/levels: mismas estaciones, rangos y criterio que el estado de cada ficha.
+import { esc } from './data.js';
+import { fmtFlow, getSettings } from './settings.js?v=3';
+
+/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css). */
+export const FLOW_LEVELS = [
+  { id: 'vlow', color: '#7b8790', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
+  { id: 'low', color: '#1f5fd6', label: 'En mínimos', title: 'Entre el mínimo y el nivel ideal' },
+  { id: 'good', color: '#1f9d4c', label: 'Ideal', title: 'En su rango ideal o dentro del rango recomendado' },
+  { id: 'high', color: '#e0a800', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
+  { id: 'vhigh', color: '#d0352a', label: 'Pasado', title: 'Por encima del máximo recomendado' },
+  { id: 'norange', color: '#7b8790', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
+  { id: 'stale', color: '#a3adb4', label: 'Lectura antigua', title: 'Tiene estación, pero sin lecturas en las últimas 6 horas' },
+  { id: 'none', color: '#a3adb4', label: 'Sin datos', title: 'Sin información de caudal en tiempo real' },
+];
+const BY_ID = new Map(FLOW_LEVELS.map((l) => [l.id, l]));
+
+let data = null;      // { tramos: { id: { l, on, v, t } }, late }
+let loading = null;
+const fetchLevels = () => fetch('/api/flow/levels').then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
+
+export const flowReady = () => !!data;
+/** Nivel de un tramo del índice: { l, on, v, t }, o null si no es un río. */
+export function flowOf(s) {
+  if (s.t !== 'river') return null;
+  return data?.tramos[s.id] || { l: 'none' };
+}
+export const flowInfo = (l) => BY_ID.get(l) || BY_ID.get('none');
+
+/**
+ * Carga los niveles una vez. Si hay estaciones atrasadas, pide a la guía que las ponga al día por tandas y
+ * avisa con `onChange` cada vez que hay niveles nuevos. Se para si se oculta la página.
+ */
+export function ensureLevels(onChange) {
+  loading ||= (async () => {
+    data = await fetchLevels();
+    if (!data) { loading = null; return false; }
+    catchUp(onChange);
+    return true;
+  })();
+  return loading;
+}
+async function catchUp(onChange) {
+  let late = data.late || 0;
+  for (let i = 1; late > 0 && i <= 16 && !document.hidden; i++) {
+    const r = await fetch('/api/flow/refresh?max=8').then((x) => x.json()).catch(() => null);
+    if (!r) return;
+    // «skipped»: otra visita acaba de lanzar una tanda; se espera y se sigue.
+    if (!r.skipped) late = r.pending || 0;
+    if (i % 4 === 0 || late <= 0) {
+      const d = await fetchLevels();
+      if (d) { data = d; onChange(); }
+    }
+    await new Promise((ok) => { setTimeout(ok, 3200); });
+  }
+}
+
+const nf = (n) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const fmtLevel = (h) => (getSettings().units.flow === 'cfs' ? `${nf(h * 3.28084)} ft` : `${nf(h)} m`);
+/** Línea para el globo de la capa: punto de color, nivel, valor y hora. */
+export function flowTipHtml(s) {
+  const x = flowOf(s);
+  if (!x) return '';
+  const i = flowInfo(x.l);
+  const val = x.v == null ? '' : ` <b>${esc(x.on === 'q' ? fmtFlow(x.v) : fmtLevel(x.v))}</b>`;
+  const when = x.t ? ` <small>${esc(new Date(x.t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</small>` : '';
+  return `<br><i class="flow-dot" style="background:${i.color}"></i> <span>${esc(i.title)}</span>${val || when ? `<br>${val}${when}` : ''}`;
+}

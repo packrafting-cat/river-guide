@@ -3,6 +3,7 @@
  *
  *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
  *   GET /api/flow/refresh?max=8                     → pone al día las estaciones más atrasadas  (público, con freno)
+ *   GET /api/flow/levels                            → nivel actual de cada tramo, para el filtro y la capa del mapa
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
  *
@@ -18,6 +19,7 @@
  */
 import { SOURCES } from '../../_lib/flow-sources.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
+import { judge } from '../../_lib/flow-alerts.js';
 
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
@@ -426,6 +428,43 @@ async function status(db, env, request) {
   });
 }
 
+/**
+ * Nivel actual de todos los tramos con estación: { now, late, tramos: { <id>: { l, on, v, t } } }.
+ * l = vlow | low | good | high | vhigh (mismo criterio que la ficha), «norange» (hay lectura, pero no rango) o
+ * «stale» (lectura de hace más de 6 h). Los tramos sin ninguna lectura no salen. `late`: estaciones atrasadas.
+ */
+const FRESH = 6 * HOUR;
+async function levels(db, env, request) {
+  const allowedList = await stationList(env, request);
+  const ar = await env.ASSETS.fetch(new URL('/data/flow-alerts.json', request.url));
+  const alerts = new Map((ar.ok ? await ar.json() : []).map((a) => [a.id, a]));
+  // Última lectura de caudal y de nivel de cada estación: pueden ser de horas distintas (SEPA).
+  const last = (c, v) => `(SELECT r.${v} FROM flow_readings r WHERE r.key = s.key AND r.${c} IS NOT NULL AND r.t >= s.last_t - ${FRESH} ORDER BY r.t DESC LIMIT 1)`;
+  const { results } = await db.prepare(`SELECT s.key, s.fetched, s.last_t, ${last('q', 't')} AS tq, ${last('q', 'q')} AS q, ${last('h', 't')} AS th, ${last('h', 'h')} AS h FROM flow_stations s`).all();
+  const rows = new Map((results || []).map((r) => [r.key, r]));
+  const now = Date.now();
+  // Estaciones de cada tramo: primero en el orden de la ficha (flow-alerts.json) y después el resto.
+  const of = new Map([...alerts.values()].map((a) => [a.id, [...a.stations]]));
+  let late = 0;
+  for (const [key, s] of allowedList) {
+    if (SOURCES[s.src] && !SOURCES[s.src].pushed && now - (rows.get(key)?.fetched || 0) > TTL) late++;
+    for (const id of s.tramos || []) {
+      if (!of.has(id)) of.set(id, []);
+      if (!of.get(id).includes(key)) of.get(id).push(key);
+    }
+  }
+  const tramos = {};
+  for (const [id, keys] of of) {
+    const js = keys.map((k) => rows.get(k)).filter((r) => r?.last_t)
+      .map((r) => judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, alerts.get(id)?.ranges || [])).filter(Boolean);
+    if (!js.length) continue;
+    const j = js.find((x) => now - x.t <= FRESH) || js[0];
+    const l = now - j.t > FRESH ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
+    tramos[id] = { l, on: j.on, v: j.v, t: j.t };
+  }
+  return json({ now, late, tramos }, 200, 'public, max-age=30');
+}
+
 export async function onRequest({ request, env, params }) {
   if (request.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET' } });
   const parts = (params.path || []).map((p) => decodeURIComponent(p));
@@ -437,6 +476,7 @@ export async function onRequest({ request, env, params }) {
     await ensure(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
+    if (parts[0] === 'levels') return await levels(env.DB, env, request);
     if (parts[0] === 'status') return await status(env.DB, env, request);
     // El código puede llevar «/» (ACA: «<provider>/<sensor>»), venga codificado o no.
     const sid = parts.slice(1).join('/');

@@ -12,12 +12,13 @@ import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
 import { placePath } from './places.js';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const SET = getSettings();
 // Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
-const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'realizados', 'exp'].some((k) => params.has(k));
+const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'realizados', 'exp', 'caudal'].some((k) => params.has(k));
 const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
@@ -28,6 +29,7 @@ const state = {
   basin: params.get('cuenca') || '',
   grades: new Set((params.get('g') || (urlHasFilters ? '' : gradeDefaults)).split(',').filter(Boolean).map(Number)),
   kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
+  flow: new Set((params.get('caudal') || '').split(',').filter((x) => FLOW_LEVELS.some((l) => l.id === x))),
   rating: Number(params.get('val') || 0),
   blog: params.get('blog') === '1',
   all: params.get('todos') === '1' || (!urlHasFilters && SET.showUnverified),
@@ -46,6 +48,7 @@ function syncUrl() {
   if (state.basin) p.set('cuenca', state.basin);
   if (state.grades.size) p.set('g', [...state.grades].join(','));
   if (state.kinds.size) p.set('tipo', [...state.kinds].join(','));
+  if (state.flow.size) p.set('caudal', [...state.flow].join(','));
   if (state.rating) p.set('val', state.rating);
   if (state.blog) p.set('blog', '1');
   if (state.all) p.set('todos', '1');
@@ -170,6 +173,28 @@ function renderTracks(list) {
     }
   }
 }
+// Capa «Caudal actual»: los mismos cauces, con el color del nivel de agua que llevan ahora (como en la ficha).
+const flowLayer = L.layerGroup();
+function renderFlow(list) {
+  flowLayer.clearLayers();
+  if (!tracksData || !flowReady() || !map.hasLayer(flowLayer)) return;
+  const items = list.filter((s) => s.t === 'river' && tracksData[s.id]).map((s) => ({ s, l: flowOf(s).l }));
+  // Los que no tienen dato van debajo, más finos y con trazo discontinuo.
+  const noData = (l) => l === 'none' || l === 'stale';
+  items.sort((a, b) => noData(b.l) - noData(a.l));
+  for (const { s, l } of items) {
+    const grey = noData(l);
+    L.polyline(tracksData[s.id].c, { color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
+      .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${flowTipHtml(s)}`, { sticky: true })
+      .on('click', () => openTramo(s.id)).addTo(flowLayer);
+  }
+}
+/** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
+const onLevels = () => (state.flow.size ? render() : renderFlow(filtered()));
+async function showFlowLayer() {
+  await Promise.all([ensureTracksData(), ensureLevels(onLevels)]);
+  renderFlow(filtered());
+}
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : ['puntos']);
 function saveLayers() {
@@ -218,17 +243,22 @@ map.on('overlayadd overlayremove', async (e) => {
     saveLayers();
     return;
   }
-  const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : null;
+  const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : e.layer === flowLayer ? 'caudales' : null;
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
   saveLayers();
+  if (e.layer === flowLayer) {
+    buildLegend();
+    if (e.type === 'overlayadd') await showFlowLayer();
+    return;
+  }
   if (e.layer === tracksLayer || e.layer === returnsLayer) {
     if (e.type === 'overlayadd') await ensureTracksData();
     renderTracks(filtered());
   }
 });
 const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
 // Casilla «Agrupar…» al pie del selector de capas (fuera de las listas que Leaflet regenera).
 {
   const sec = layersControl.getContainer().querySelector('.leaflet-control-layers-list');
@@ -279,13 +309,14 @@ function filtered() {
     (!state.basin || s.cu === state.basin) &&
     (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
     (!state.kinds.size || state.kinds.has(s.t)) &&
+    (!state.flow.size || !flowReady() || state.flow.has(flowOf(s)?.l)) &&
     (!state.rating || (s.v || 0) >= state.rating) &&
     (!state.blog || s.b) &&
     matches(s, state.q));
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.rating, state.blog, state.all || state.pending, state.done].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done].filter(Boolean).length;
 }
 
 let firstRender = true;
@@ -293,6 +324,7 @@ function render({ fit = false } = {}) {
   const list = filtered();
   fillPoints(list);
   renderTracks(list);
+  renderFlow(list);
   $('#count').textContent = `${list.length} tramos`;
   const n = activeFilterCount();
   const badge = $('#filter-badge');
@@ -337,8 +369,25 @@ function buildChips() {
     `<button type="button" class="chip" data-grade="${g.id}" title="${g.title || ''}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
   $('#f-kinds').innerHTML = Object.entries(KINDS).map(([k, l]) =>
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
-  $('#legend').innerHTML = GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
+  $('#f-flow').innerHTML = FLOW_LEVELS.map((l) =>
+    `<button type="button" class="chip" data-flow="${l.id}" title="${l.title}" aria-pressed="${state.flow.has(l.id)}"><i style="background:${l.color}"></i>${l.label}</button>`).join('');
+  buildLegend();
+}
+/** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
+function buildLegend() {
+  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${[...FLOW_LEVELS.slice(0, 5), FLOW_LEVELS.at(-1)].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
+  $('#legend').innerHTML = flow + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>';
+}
+
+/** Filtro por caudal: carga los niveles la primera vez; si no llegan, lo dice en el panel. */
+async function applyFlowFilter() {
+  if (!state.flow.size || flowReady()) return;
+  const msg = $('#f-flow-msg');
+  msg.hidden = false; msg.textContent = 'Consultando los caudales…';
+  const ok = await ensureLevels(onLevels);
+  msg.hidden = ok; if (!ok) msg.textContent = 'No se han podido cargar los caudales. Inténtalo más tarde.';
+  render();
 }
 
 function bindFilters() {
@@ -380,9 +429,16 @@ function bindFilters() {
     state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k);
     b.setAttribute('aria-pressed', state.kinds.has(k)); render();
   });
+  $('#f-flow').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-flow]'); if (!b) return;
+    const k = b.dataset.flow;
+    state.flow.has(k) ? state.flow.delete(k) : state.flow.add(k);
+    b.setAttribute('aria-pressed', state.flow.has(k)); render();
+    await applyFlowFilter();
+  });
   $('#btn-reset').addEventListener('click', () => {
     Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false, done: false });
-    state.grades.clear(); state.kinds.clear();
+    state.grades.clear(); state.kinds.clear(); state.flow.clear();
     $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false; $('#f-done').checked = false;
     buildChips(); refreshSelects(); render();
     map.setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
@@ -731,12 +787,14 @@ function initialView() {
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
+  if (layersOn.has('caudales')) { map.addLayer(flowLayer); showFlowLayer(); }
   if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => renderTracks(filtered()));
   buildChips();
   refreshSelects();
   bindFilters();
   bindSearch();
   render();
+  applyFlowFilter();
   initialView();
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
   if (state.selected && !all.some((x) => x.id === state.selected)) {
