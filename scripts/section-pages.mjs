@@ -38,7 +38,7 @@ const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER
 const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
 const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
-const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
+const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
   ['wikiloc', 'Track en Wikiloc'],
