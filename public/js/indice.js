@@ -319,3 +319,73 @@ async function showRecentSections() {
   render();
 }
 showRecentSections();
+
+// Últimos ríos incorporados: una tarjeta por río, no por tramo.
+// Las fechas provienen de la primera aparición conocida de sus tramos en la guía.
+async function showRecentRivers() {
+  if (!listBox || !isRivers || !/^\/(?:[a-z]{2}\/)?rios\/?$/.test(location.pathname)) return;
+  const full = params.get('ultimos') === '1';
+  const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+  const locale = { es: 'es-ES', en: 'en-GB', ca: 'ca-ES', fr: 'fr-FR', it: 'it-IT' };
+  const lang = document.documentElement.lang.split('-')[0];
+  const translations = {
+    es: ['Últimos ríos añadidos', 'Ver todos los ríos', 'Ver todos los ríos añadidos', 'Cargando novedades…', 'No se han podido consultar los últimos ríos.', 'No hay altas de ríos registradas todavía.', 'Nuevo río'],
+    en: ['Latest rivers added', 'See all rivers', 'See all recently added rivers', 'Loading…', 'Could not load recently added rivers.', 'No new rivers recorded yet.', 'New river'],
+    ca: ['Últims rius afegits', 'Veure tots els rius', 'Veure tots els rius afegits', 'Carregant novetats…', 'No s’han pogut consultar els últims rius.', 'Encara no hi ha altes de rius registrades.', 'Nou riu'],
+    fr: ['Dernières rivières ajoutées', 'Voir toutes les rivières', 'Voir toutes les rivières ajoutées', 'Chargement…', 'Impossible de charger les dernières rivières.', 'Aucune nouvelle rivière enregistrée.', 'Nouvelle rivière'],
+    it: ['Ultimi fiumi aggiunti', 'Vedi tutti i fiumi', 'Vedi tutti i fiumi aggiunti', 'Caricamento…', 'Impossibile caricare gli ultimi fiumi.', 'Nessun nuovo fiume registrato.', 'Nuovo fiume'],
+  };
+  const labels = translations[lang] || translations.es;
+  const section = document.createElement('section');
+  section.className = 'idx-recent';
+  section.setAttribute('aria-labelledby', 'idx-recent-heading');
+  section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">${labels[0]}</h2><a href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? labels[1] : labels[2]} →</a></div>
+    <div class="idx-recent-results" aria-live="polite"><p class="muted">${labels[3]}</p></div>`;
+  ($('#idx-tools') || listBox).before(section);
+  const result = section.querySelector('.idx-recent-results');
+  try {
+    const response = await fetch('/data/river-added.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('river-added');
+    const dates = await response.json();
+    const hits = rows.map(row => ({ row, date: dates[row.dataset.r.trim()] }))
+      .filter(({ date }) => Number.isFinite(Date.parse(date)))
+      .sort((a, b) => b.date.localeCompare(a.date) || byRiver(a.row, b.row));
+    result.replaceChildren();
+    if (!hits.length) { result.textContent = labels[5]; return; }
+    const list = document.createElement('ol');
+    list.className = 'sections ' + (full ? 'idx-recent-all' : 'idx-recent-grid');
+    const format = new Intl.DateTimeFormat(locale[lang] || 'es-ES', { dateStyle: 'medium', timeZone: 'UTC' });
+    for (const { row, date } of (full ? hits : hits.slice(0, 3))) {
+      const riverLink = row.querySelector('.river-links a.river-map');
+      if (!riverLink) continue;
+      const name = row.querySelector('summary b')?.textContent || '';
+      const image = row.querySelector('ul img.th:not(.th-logo)') || row.querySelector('ul img.th');
+      const li = document.createElement('li');
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = riverLink.href;
+      card.title = name;
+      if (image) card.append(image.cloneNode(true));
+      const body = document.createElement('span');
+      body.className = 'cb';
+      const title = document.createElement('span'); title.className = 'nm';
+      const b = document.createElement('b'); b.textContent = name; title.append(b);
+      const facts = document.createElement('small');
+      facts.textContent = [row.querySelector('summary small')?.textContent, row.querySelector('summary > span')?.textContent].filter(Boolean).join(' · ');
+      const added = document.createElement('small'); added.className = 'idx-recent-date';
+      const tag = document.createElement('span'); tag.className = 'idx-recent-kind is-new'; tag.textContent = labels[6];
+      added.append(tag, document.createTextNode(' · ' + format.format(new Date(date))));
+      body.append(title, facts, added); card.append(body); li.append(card); list.append(li);
+    }
+    result.append(list);
+    if (full && list.children.length) {
+      document.body.classList.add('idx-recent-only');
+      // Oculta también la explicación del listado alfabético mientras se ven solo las altas.
+      const ratingNote = $('#idx-tools')?.nextElementSibling;
+      if (ratingNote?.matches('p.muted')) ratingNote.hidden = true;
+    }
+  } catch {
+    result.textContent = labels[4];
+  }
+}
+showRecentRivers();
