@@ -29,9 +29,10 @@ export async function mountContact(root) {
   const me = list.find((c) => c.id === id);
   if (me && !touched && !input.value) input.value = me.name;
 }
-/** Tras enviar: recuerda los datos si se ha pedido. */
-export function rememberContact(contact, on) {
-  try { if (on && (contact.name || contact.email)) localStorage.setItem(KEY, JSON.stringify({ name: contact.name, email: contact.email })); else localStorage.removeItem(KEY); } catch { /* nada */ }
+/** Tras enviar: recuerda los datos si se ha pedido. Al editar una propuesta el email sale vacío: se conserva el recordado. */
+export function rememberContact(contact, on, editing = false) {
+  const email = contact.email || (editing ? read(KEY).email || '' : '');
+  try { if (on && (contact.name || email)) localStorage.setItem(KEY, JSON.stringify({ name: contact.name, email })); else localStorage.removeItem(KEY); } catch { /* nada */ }
 }
 
 /**
@@ -58,6 +59,7 @@ export function formErrors(check) {
       return false;
     },
     update() {
+      shown = shown.filter((e) => e.note.isConnected); // se ha cambiado de pantalla
       if (!shown.length) return;
       const left = new Set(check().map((e) => e.id));
       shown = shown.filter((e) => left.has(e.id) || (clear(e), false));

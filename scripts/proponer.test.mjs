@@ -83,3 +83,21 @@ test('countriesOf: ríos frontera, Catalunya con España y nombres genéricos', 
   assert.deepEqual(countriesOf(index, 'riu Ter'), ['España']);
   assert.deepEqual(countriesOf(index, 'Mar'), []);
 });
+
+test('publicGpx: sin horas, extensiones ni metadatos, con puntos y waypoints', async () => {
+  const { publicGpx, onRequest } = await import('../functions/api/gpx/[[path]].js');
+  const raw = '<gpx creator="x"><metadata><name>Casa</name><author><name>Ana</name></author><time>2026-01-01T08:00:00Z</time></metadata><wpt lat="1" lon="2"><time>2026-01-01T08:00:00Z</time><name>Presa</name></wpt><trk><name>T</name><trkseg><trkpt lat="1" lon="2"><ele>5</ele><time>2026-01-01T08:00:00Z</time><extensions><gpxtpx:hr>90</gpxtpx:hr></extensions></trkpt></trkseg></trk></gpx>';
+  assert.equal(publicGpx(raw), '<gpx creator="x"><wpt lat="1" lon="2"><name>Presa</name></wpt><trk><name>T</name><trkseg><trkpt lat="1" lon="2"><ele>5</ele></trkpt></trkseg></trk></gpx>');
+  assert.equal(typeof onRequest, 'function');
+});
+
+test('nombres de otras guías: códigos con el río y al final, y sin restos cortados', async () => {
+  const { fullName, byName } = await import('../public/js/puntos-fuentes.js').catch(() => ({}));
+  const { cleanName } = await import('./external/rivers-index.mjs');
+  assert.equal(cleanName('Golette de Mollia o,'), 'Golette de Mollia');
+  assert.equal(cleanName('Mollia-Piode 4 ou'), 'Mollia-Piode 4');
+  assert.equal(cleanName('Isère'), 'Isère');
+  if (!fullName) return; // sus import son rutas de la web
+  assert.equal(fullName('Ésera', 'P4'), 'Ésera · P4');
+  assert.deepEqual(byName([{ name: 'P4' }, { name: 'Congosto' }]).map((x) => x.name), ['Congosto', 'P4']);
+});

@@ -19,6 +19,10 @@ export function setSource(f, add, drop) {
 const getPoints = (name) => fetch(`/api/puntos?rio=${encodeURIComponent(name)}`).then((r) => (r.ok ? r.json() : { sections: [] })).catch(() => ({ sections: [] }));
 let riversIndex = null;
 const loadRivers = () => (riversIndex ||= fetch('/data/fuentes-rios.json').then((r) => (r.ok ? r.json() : { rivers: {} })).catch(() => ({ rivers: {} })));
+/** «P4» no dice nada solo: se enseña «Ésera · P4» y va detrás de los que tienen nombre. */
+const isCode = (name) => /^[a-z]{0,2}\d{1,2}\b/i.test(name);
+export const fullName = (river, name) => (isCode(name) ? `${river} · ${name}` : name);
+export const byName = (list) => [...list].sort((a, b) => isCode(a.name) - isCode(b.name));
 const NAMES = { ev: 'Eaux-Vives', tc: 'The Trail Code' };
 
 /**
@@ -36,18 +40,18 @@ export async function mountDiscovery(box, f, picked, onPick) {
   // «Es otro río, en otro país»: lo de los tramos de la guía ya no sirve para situarlo.
   const near = f._other === key ? [] : own.map((s) => s.p).filter(Boolean);
   const far = f._other === key ? findSections(index, { river: f.river }).river.map((s) => s.p).filter(Boolean) : [];
-  const jobs = [
-    getPoints(own[0]?.r || f.river).then((d) => rank(d.sections || [], { section: f.section, near })
+  const first = getPoints(own[0]?.r || f.river).then((d) => rank(d.sections || [], { section: f.section, near })
       .filter((x) => !far.some((p) => lineKm(p, x.start) < 250) && !findSections(index, { start: x.start, end: x.end }).same.length)
-      .map((x) => ({ src: 'whitewater.guide', name: x.name || x.river, info: [x.region, x.km && `${String(x.km).replace('.', ',')} km`, x.grade].filter(Boolean).join(' · '), url: x.url, license: x.license, licenseUrl: x.licenseUrl, start: x.start, end: x.end, km: x.km, grade: x.grade }))),
-    loadRivers().then((d) => (d.rivers?.[key] || []).map(([s, name, path, country]) => ({ src: NAMES[s], name, info: country || '', url: (d.bases?.[s] || '') + path }))),
-  ];
+      .map((x) => ({ src: 'whitewater.guide', name: x.name || x.river, info: [x.region, x.km && `${String(x.km).replace('.', ',')} km`, x.grade].filter(Boolean).join(' · '), url: x.url, license: x.license, licenseUrl: x.licenseUrl, start: x.start, end: x.end, km: x.km, grade: x.grade })));
+  // Primero whitewater.guide, que rellena más datos: las demás esperan un momento para que la lista no salte.
+  const jobs = [first, Promise.race([first.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(loadRivers)
+    .then((d) => byName((d.rivers?.[key] || []).map(([s, name, path, country]) => ({ src: NAMES[s], name, info: country || '', url: (d.bases?.[s] || '') + path }))))];
   const found = [];
   let left = jobs.length;
   const draw = () => {
     if (!alive()) return;
     const add = found.filter((x) => x.name), pages = found.filter((x) => !x.name);
-    const item = (x) => { const on = picked()?.url === x.url; return `<li><div><b>${esc(x.name)}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}<small><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.license ? ` · <a href="${esc(x.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.license)}</a>` : ''}</small></div>
+    const item = (x) => { const on = picked()?.url === x.url; return `<li><div><b>${esc(fullName(f.river, x.name))}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}<small><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.license ? ` · <a href="${esc(x.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.license)}</a>` : ''}</small></div>
       <button type="button" class="pp-btn alt" data-add="${found.indexOf(x)}" aria-pressed="${on}">${on ? '✓ Elegido' : 'Elegir'}</button></li>`; };
     box.innerHTML = `${left ? '<p class="pp-src-load"><i class="pp-spin" aria-hidden="true"></i> <span>Seguimos buscando…</span></p>' : ''}
       ${add.length ? `<div class="pp-src"><b>Tramos de este río en otras guías</b><p>Si el tuyo no está en la nuestra, elígelo y rellenamos lo que sepamos. La guía de la que sale quedará como fuente.</p><ul>${add.slice(0, 4).map(item).join('')}</ul>${add.length > 4 ? `<details${add.slice(4).some((x) => picked()?.url === x.url) ? ' open' : ''}><summary>Ver más tramos</summary><ul>${add.slice(4).map(item).join('')}</ul></details>` : ''}</div>` : ''}

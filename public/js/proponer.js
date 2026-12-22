@@ -2,11 +2,11 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=7';
-import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=4';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=8';
+import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=5';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
+import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
-import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
 
@@ -405,7 +405,7 @@ async function send() {
     else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, stats: state.stats || undefined, contact, ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
-    rememberContact(contact, $('#cremember').checked);
+    rememberContact(contact, $('#cremember').checked, !!state.id);
     if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; return; }
     dropDraft();
     const name = [f.river, f.section].filter(Boolean).join(' · ');
@@ -426,7 +426,7 @@ async function openExisting(id, key) {
   if (!r.ok) { root.innerHTML = '<p class="pp-msg err">No encontramos esta propuesta o el enlace no es correcto.</p>'; return; }
   const p = await r.json();
   remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
-  const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
+  const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`, { headers: { 'x-proposal-key': key } }).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
   state = { ...fresh(), id, key, status: p.status, contact: { name: p.name || '' }, stats: p.stats, track: thin(t.pts || []) };
   editor(p.fields);
 }

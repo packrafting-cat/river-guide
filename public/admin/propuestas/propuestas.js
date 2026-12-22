@@ -1,9 +1,9 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=7';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=8';
 import { thin } from '/js/gpx-stats.js?v=1';
-import { sourceList } from '/js/puntos-fuentes.js?v=1';
-import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=4';
+import { sourceList } from '/js/puntos-fuentes.js?v=2';
+import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -14,6 +14,18 @@ const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/wo
 let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
 const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const api = (p, opts = {}) => fetch(`/api/propuestas${p}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
+// El GPX de una propuesta sin aprobar solo se sirve con la clave de administración: no vale un enlace normal.
+const getGpx = (file) => fetch(`/api/gpx/${file}`, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
+$('#detail').addEventListener('click', async (e) => {
+  const a = e.target.closest('[data-dl]');
+  if (!a) return;
+  e.preventDefault();
+  const r = await getGpx(a.dataset.dl).catch(() => null);
+  if (!r?.ok) { msg('No se ha podido descargar el archivo.', true); return; }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(await r.blob()); link.download = `river-guide-${a.dataset.dl}`;
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60e3);
+});
 const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada', imported: 'En la hoja' };
 const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
 if (preview) document.body.classList.add('proposal-preview');
@@ -121,7 +133,7 @@ async function open(id) {
   const edit = cur.kind === 'edit';
   sec = edit ? await fetch(`/data/sections/${cur.sid}.json`, { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
   base = edit && sec ? sectionToFields(sec) : {};
-  let t = cur.gpx ? await fetch(`/api/gpx/${cur.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
+  let t = cur.gpx ? await getGpx(`${cur.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
   if (edit && !t.pts?.length) {
     const tr = await fetch(`/data/tracks/${cur.sid}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
     t = { pts: tr?.coords ? tr.coords.map((c, i) => [c[0], c[1], tr.ele?.[i] ?? null]) : [] };
@@ -132,7 +144,7 @@ async function open(id) {
     <div class="meta"><span><b>#${cur.id}</b> <span class="tag t-${cur.status}">${ST[cur.status]}</span></span>
       <span>Autor: <b>${esc(cur.name || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
       <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
-      ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
+      ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="#" data-dl="${cur.gpx}.gpx">descargar</a> · <a href="#" data-dl="${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
       ${cur.fields.pointsFrom ? `<span>Puntos tomados de: ${esc(cur.fields.pointsFrom)}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
@@ -150,6 +162,7 @@ async function open(id) {
       <button type="button" id="copy">📋 Instrucciones para Claude</button>
       <button type="button" id="tsv">📋 Lista de valores</button>
       <button type="button" id="imported">✔ En la hoja</button>
+      ${cur.status !== 'pending' ? '<button type="button" id="reopen" title="El autor podrá volver a editarla">↩ Volver a pendiente</button>' : ''}
       <button type="button" id="del" title="Borra la propuesta y su GPX">🗑</button>
     </div>
     <div id="out"></div>`;
@@ -174,6 +187,7 @@ async function open(id) {
   $('#approve').onclick = async () => { if (await save()) { await status('approved'); showInstructions(); } };
   $('#reject').onclick = async () => { const note = prompt('Motivo (opcional, solo para ti):', ''); if (note !== null) status('rejected', note); };
   $('#imported').onclick = () => status('imported');
+  if ($('#reopen')) $('#reopen').onclick = () => status('pending');
   $('#copy').onclick = showInstructions;
   $('#tsv').onclick = () => copy(tsv(), 'Lista «columna → valor» copiada.');
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };

@@ -2,7 +2,7 @@
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { sourceList } from '/js/puntos-fuentes.js?v=1';
+import { sourceList } from '/js/puntos-fuentes.js?v=2';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
