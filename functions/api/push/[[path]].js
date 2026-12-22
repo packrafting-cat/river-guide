@@ -79,9 +79,10 @@ async function unsubscribe(request, db) {
   if (generalOnly) {
     // Deja de recibir avisos de tramos nuevos, pero mantiene los tramos que sigue.
     const f = await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE endpoint = ?').bind(endpoint).first();
-    if (f.n) { await db.prepare('UPDATE subs SET general = 0 WHERE endpoint = ?').bind(endpoint).run(); return json({ ok: true }); }
+    const p = await db.prepare('SELECT COUNT(*) AS n FROM proposal_subs WHERE endpoint = ?').bind(endpoint).first();
+    if (f.n || p.n) { await db.prepare('UPDATE subs SET general = 0 WHERE endpoint = ?').bind(endpoint).run(); return json({ ok: true }); }
   }
-  await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint)]);
+  await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM proposal_subs WHERE endpoint = ?').bind(endpoint)]);
   return json({ ok: true });
 }
 
@@ -89,7 +90,8 @@ async function state(request, db) {
   const { endpoint } = await request.json();
   const sub = endpoint ? await db.prepare('SELECT general, admin FROM subs WHERE endpoint = ?').bind(endpoint).first() : null;
   const { results } = endpoint ? await db.prepare('SELECT sid, flow FROM follows WHERE endpoint = ?').bind(endpoint).all() : { results: [] };
-  return json({ subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
+  const p = endpoint ? await db.prepare('SELECT COUNT(*) AS n FROM proposal_subs WHERE endpoint = ?').bind(endpoint).first() : null;
+  return json({ proposalCount: p?.n || 0, subscribed: !!sub, general: !!(sub && sub.general), admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
 }
 
 async function follow(request, env, db) {
@@ -133,8 +135,7 @@ async function latest(request, db) {
       if (m) return json(m);
     }
   }
-  const m = await db.prepare('SELECT id, title, body, url FROM messages WHERE id = (SELECT v FROM config WHERE k = \'general\')').first().catch(() => null)
-    || await db.prepare('SELECT id, title, body, url FROM messages ORDER BY id DESC LIMIT 1').first();
+  const m = await db.prepare('SELECT id, title, body, url FROM messages WHERE id = (SELECT v FROM config WHERE k = \'general\')').first().catch(() => null); // Nunca entregar como aviso general un mensaje dirigido a otro dispositivo.
   return json(m || { title: 'The River Guide', body: 'Hay novedades en la guía de ríos de Packrafting.cat', url: '/' });
 }
 

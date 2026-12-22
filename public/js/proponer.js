@@ -3,6 +3,8 @@
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
 import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=3';
 
+import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const root = $('#proponer');
@@ -12,6 +14,54 @@ const remember = (p) => { try { localStorage.setItem(MINE, JSON.stringify([p, ..
 
 let state = { gpxText: null, stats: null, track: [], ficha: null, usedAi: false, id: null, key: null, status: 'pending' };
 
+const STATUS = { pending: 'Pendiente de revisión', approved: 'Validada', rejected: 'Descartada', imported: 'Incorporada a la hoja' };
+const badge = status => `<span class="pp-status pp-${STATUS[status] ? status : 'unknown'}">${STATUS[status] || 'Consultando estado…'}</span>`;
+const statusUrl = p => `/api/propuestas/${encodeURIComponent(p.id)}/avisos?key=${encodeURIComponent(p.key)}`;
+async function proposalStatus(p, endpoint, on) {
+  const r = await fetch(statusUrl(p), { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ endpoint, ...(typeof on === 'boolean' ? { on } : {}) }), cache: 'no-store' });
+  if (!r.ok) throw new Error('status');
+  return r.json();
+}
+function proposalRow(p, extra = '') {
+  return `<div class="pp-proposal"><div class="pp-proposal-info">${extra}<span data-status>${badge()}</span><small data-updated></small></div>
+    <div class="pp-notify"><button type="button" class="pp-btn alt" data-notify hidden>Activar avisos</button><small data-feedback role="status"></small></div></div>`;
+}
+async function mountProposal(row, p) {
+  if (!row) return;
+  const btn = row.querySelector('[data-notify]'), feedback = row.querySelector('[data-feedback]');
+  let subscribed = false;
+  function show(d) {
+    row.querySelector('[data-status]').innerHTML = badge(d.status);
+    row.querySelector('[data-updated]').textContent = d.updated ? 'Actualizada: ' + new Date(d.updated).toLocaleDateString('es-ES') : '';
+    subscribed = d.subscribed;
+    btn.textContent = subscribed ? 'Desactivar avisos' : '🔔 Avisarme de cambios';
+    btn.hidden = pushSupport() !== 'ok';
+    if (pushSupport() === 'ios') feedback.textContent = 'Para recibir avisos en iPhone/iPad, añade la web a la pantalla de inicio.';
+    else if (pushSupport() === 'no') feedback.textContent = 'Este navegador no admite notificaciones.';
+  }
+  try {
+    show(await proposalStatus(p));
+    const st = await Promise.race([pushState().catch(() => ({})), new Promise(resolve => setTimeout(() => resolve({}), 2000))]);
+    if (st.endpoint) show(await proposalStatus(p, st.endpoint));
+  } catch {
+    row.querySelector('[data-status]').innerHTML = '<span class="pp-status pp-unknown">Estado no disponible</span>';
+    return;
+  }
+  btn.onclick = async () => {
+    btn.disabled = true;
+    feedback.textContent = '';
+    try {
+      const endpoint = subscribed ? (await pushState()).endpoint : (await enable(false)).endpoint;
+      if (!endpoint) throw new Error('server');
+      show(await proposalStatus(p, endpoint, !subscribed));
+      invalidatePushState();
+      feedback.textContent = subscribed ? 'Avisos activados en este dispositivo.' : 'Avisos desactivados.';
+    } catch (e) {
+      feedback.textContent = e.message === 'denied' || e.message === 'dismissed' ? 'No se ha concedido permiso para los avisos.' : 'No se han podido cambiar los avisos. Inténtalo de nuevo.';
+    } finally { btn.disabled = false; }
+  };
+}
 function intro() {
   const list = mine();
   root.innerHTML = `
@@ -29,7 +79,8 @@ function intro() {
       <li><b>La enviamos a revisión:</b> nadie la ve hasta que Packrafting.cat la valida. Te damos un enlace para seguir editándola mientras tanto.</li>
     </ol>
   </section>
-  ${list.length ? `<section class="pp-step"><h2>Tus propuestas</h2><ul>${list.map((p) => `<li><a href="/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}">${esc(p.name || `Propuesta ${p.id}`)}</a> <small>(${esc((p.date || '').slice(0, 10))})</small></li>`).join('')}</ul></section>` : ''}`;
+  ${list.length ? `<section class="pp-step"><h2>Tus propuestas</h2><div id="pp-mine">${list.map(p => proposalRow(p, `<a href="/proponer/?id=${encodeURIComponent(p.id)}&key=${encodeURIComponent(p.key)}">${esc(p.name || `Propuesta ${p.id}`)}</a><small>Enviada: ${esc((p.date || '').slice(0, 10))}</small>`)).join('')}</div></section>` : ''}`;
+  if (list.length) document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
   const drop = $('#drop'), input = $('#file');
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
@@ -68,7 +119,8 @@ function editor(fields) {
   const editing = !!state.id;
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
-    ${editing && state.status !== 'pending' ? `<p class="pp-msg">Esta propuesta ya se ha revisado (${esc({ approved: 'aprobada', rejected: 'descartada', imported: 'publicada' }[state.status] || state.status)}). Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>` : ''}
+    ${editing ? `<section class="pp-step" id="pp-existing"><h2>Estado de tu propuesta</h2>${proposalRow({ id: state.id, key: state.key })}<p><a href="/proponer/">← Tus propuestas</a></p></section>` : ''}
+    ${editing && state.status !== 'pending' ? '<p class="pp-msg">Esta propuesta ya se ha revisado. Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>' : ''}
     <p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío. ¿Prefieres contarlo con tus palabras? Escríbelo en «Texto original» (al final) y pulsa <b>✨ Ayúdame con la IA</b> (el texto lo procesa la IA de Cloudflare y solo rellena lo que esté vacío).</p>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
@@ -86,6 +138,7 @@ function editor(fields) {
     </div>`;
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, onChange: meter });
   meter();
+  if (editing) mountProposal($('#pp-existing .pp-proposal'), { id: state.id, key: state.key });
   $('#ai').addEventListener('click', ai);
   $('#send').addEventListener('click', send);
 }
@@ -131,7 +184,9 @@ async function send() {
     const link = `${location.origin}/proponer/?id=${d.id}&key=${d.key}`;
     root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido <b>${esc(name || 'tu ruta')}</b>. La revisaremos y, cuando esté validada, aparecerá en The River Guide.</p>
       <p>Guarda este enlace para ver o seguir editando tu propuesta mientras está en revisión:</p><code>${esc(link)}</code>
+      <div id="pp-confirm">${proposalRow({ id: d.id, key: d.key })}</div>
       <p><button type="button" class="pp-btn" id="copy">Copiar el enlace</button> <a class="pp-btn alt" href="/proponer/">Aportar otra ruta</a></p></section>`;
+    mountProposal($('#pp-confirm .pp-proposal'), { id: d.id, key: d.key });
     $('#copy').addEventListener('click', () => navigator.clipboard?.writeText(link).then(() => { $('#copy').textContent = '✓ Copiado'; }));
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }
 }
@@ -141,7 +196,8 @@ async function openExisting(id, key) {
   const r = await fetch(`/api/propuestas/${id}?key=${encodeURIComponent(key)}`);
   if (!r.ok) { root.innerHTML = '<p class="pp-msg err">No encontramos esta propuesta o el enlace no es correcto.</p>'; return; }
   const p = await r.json();
-  const t = await fetch(`/api/gpx/${p.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] }));
+  remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
+  const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
   state = { ...state, id, key, status: p.status, stats: p.stats, track: thin(t.pts || []) };
   editor(p.fields);
   if (p.name) $('#cname').value = p.name;

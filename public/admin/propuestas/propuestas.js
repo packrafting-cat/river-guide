@@ -126,9 +126,11 @@ async function save() {
 async function status(s, note) {
   const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note }) });
   if (!r.ok) { msg('No se ha podido cambiar el estado.', true); return; }
+  const data = await r.json().catch(() => ({}));
   const id = cur.id;
   await load(id);
-  msg(`Estado: ${ST[s]}.`);
+  const n = data.notification;
+  msg(`Estado: ${ST[s]}.${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}`);
 }
 async function ai() {
   const b = $('#ai'); b.disabled = true; b.textContent = '✨ Pensando…';

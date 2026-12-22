@@ -67,3 +67,16 @@
 .pf-diff .old { color: #8a3b2f; text-decoration: line-through; } .pf-diff .new { color: #1f6b3d; }
 .pf .pf-star, .pf .pf-star.on { background: none; }
 .pf .pf-star.on { color: #e7a400; }
+
+/* Estado y avisos privados de las aportaciones */
+.pp-proposal { color:#0f1f2a; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid #dce5e9; }
+.pp-proposal-info, .pp-notify { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; }
+.pp-proposal-info a { color:#136b69; font-weight:700; overflow-wrap:anywhere; }
+.pp-proposal-info small, .pp-notify small { color:#526571; }
+.pp-status { display:inline-block; padding:4px 10px; border-radius:999px; font-size:13px; font-weight:700; background:#e9eef1; color:#344955; }
+.pp-pending { background:#fff1d2; color:#694a08; }
+.pp-approved { background:#d9f3e5; color:#155f39; }
+.pp-imported { background:#dceef8; color:#185677; }
+.pp-rejected { background:#fbe2e2; color:#8b3030; }
+.pp-notify .pp-btn { border:1px solid #b5c8cf; }
+@media (max-width:640px) { .pp-proposal, .pp-proposal-info { align-items:flex-start; flex-direction:column; } }

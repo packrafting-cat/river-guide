@@ -14,7 +14,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml, y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
-import { notifyAdmins } from '../../_lib/push.js';
+import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -90,10 +90,10 @@ function distKm(a, b) {
 }
 
 function view(r, admin) {
-  const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name, note: r.note,
+  const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name,
     fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
     kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
-  if (admin) v.email = r.email;
+  if (admin) { v.email = r.email; v.note = r.note; }
   else delete v.fields.privateNotes;
   return v;
 }
@@ -218,17 +218,64 @@ export async function onRequest({ request, env, params }) {
   const id = Number(parts[0]);
   if (!Number.isInteger(id) || id < 1) return json({ error: 'Propuesta no válida' }, 400);
 
+  // Solo quien posee la clave privada de la propuesta puede asociar sus avisos.
+  if (parts[1] === 'avisos' && m === 'POST') {
+    if (!await canEdit(db, request, env, id, url)) return json({ error: 'No autorizado' }, 401);
+    const p = await db.prepare('SELECT status, updated FROM proposals WHERE id = ?').bind(id).first();
+    if (!p) return json({ error: 'No existe' }, 404);
+    const b = await request.json().catch(() => ({}));
+    const endpoint = typeof b.endpoint === 'string' && b.endpoint.length <= 1000 ? b.endpoint : '';
+    await schema(db);
+    if (b.on === true) {
+      if (!endpoint || !await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first()) return json({ error: 'Activa primero los avisos del navegador.' }, 400);
+      // Límite por propuesta para que la entrega quepa dentro de los límites de Workers.
+      const existing = await db.prepare('SELECT 1 FROM proposal_subs WHERE proposal_id = ? AND endpoint = ?').bind(id, endpoint).first();
+      if (!existing) {
+        const c = await db.prepare('SELECT COUNT(*) AS n FROM proposal_subs WHERE proposal_id = ?').bind(id).first();
+        if (c.n >= 10) return json({ error: 'Demasiados dispositivos para esta propuesta.' }, 400);
+        await db.prepare('INSERT OR IGNORE INTO proposal_subs (proposal_id, endpoint) VALUES (?, ?)').bind(id, endpoint).run();
+      }
+    } else if (b.on === false && endpoint) {
+      await db.prepare('DELETE FROM proposal_subs WHERE proposal_id = ? AND endpoint = ?').bind(id, endpoint).run();
+    }
+    const subscribed = endpoint && await db.prepare('SELECT 1 FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? AND p.endpoint = ?').bind(id, endpoint).first();
+    return json({ status: p.status, updated: p.updated, subscribed: !!subscribed });
+  }
+
   if (parts[1] === 'status' && m === 'POST') {
     if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
-    await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ?').bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id).run();
-    return json({ ok: true });
+    const previous = await db.prepare('SELECT status FROM proposals WHERE id = ?').bind(id).first();
+    if (!previous) return json({ error: 'No existe' }, 404);
+    const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?')
+      .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status).run();
+    if (!changed.meta.changes) return json({ error: 'El estado ha cambiado. Recarga la propuesta.' }, 409);
+    let notification = null;
+    // No se repiten avisos al guardar el mismo estado. No incluimos datos privados ni la clave de edición.
+    const messages = {
+      approved: ['¡Tu propuesta ha sido validada! 🛶', 'Gracias por contribuir a River Guide. Consulta el estado en Tus propuestas.'],
+      imported: ['Tu propuesta se ha incorporado a la hoja', 'Consulta el estado de tu aportación en Tus propuestas.'],
+      rejected: ['Tu propuesta ha sido revisada', 'Consulta el resultado en Tus propuestas.'],
+    };
+    if (previous.status !== b.status && messages[b.status]) {
+      try {
+        await schema(db);
+        const { results } = await db.prepare('SELECT p.endpoint FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? LIMIT 10').bind(id).all();
+        if (results.length) {
+          const [title, body] = messages[b.status];
+          const mid = await saveMessage(db, { title, body, url: '/proponer/' });
+          notification = await pushTo(db, results.map(r => r.endpoint), mid, { targeted: true });
+        } else notification = { sent: 0, gone: 0, failed: 0 };
+      } catch { notification = { error: true }; }
+    }
+    return json({ ok: true, notification });
   }
 
   if (m === 'DELETE') {
     if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
-    await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`)]);
+    await schema(db);
+    await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`), db.prepare('DELETE FROM proposal_subs WHERE proposal_id = ?').bind(id)]);
     return json({ ok: true });
   }
 

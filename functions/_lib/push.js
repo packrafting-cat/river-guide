@@ -14,6 +14,7 @@ export async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, title TEXT, body TEXT, url TEXT)'),
     // Avisos dirigidos a un dispositivo concreto (seguir un tramo, avisos para el administrador).
     db.prepare('CREATE TABLE IF NOT EXISTS inbox (endpoint TEXT, mid INTEGER, created TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS proposal_subs (proposal_id INTEGER, endpoint TEXT, PRIMARY KEY (proposal_id, endpoint))'),
     db.prepare('CREATE TABLE IF NOT EXISTS follows (endpoint TEXT, sid TEXT, created TEXT, PRIMARY KEY (endpoint, sid))'),
   ]);
   // general = 0: el dispositivo solo sigue tramos concretos (no recibe los avisos de tramos nuevos).
@@ -66,7 +67,7 @@ export async function pushTo(db, endpoints, mid, { targeted = false } = {}) {
       const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '86400', Urgency: 'normal', Authorization: await vapidHeader(v, endpoint) } });
       if (r.status === 404 || r.status === 410) {
         gone++;
-        await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint)]);
+        await db.batch([db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM follows WHERE endpoint = ?').bind(endpoint), db.prepare('DELETE FROM proposal_subs WHERE endpoint = ?').bind(endpoint)]);
       } else if (r.ok) sent++;
       else failed++;
     } catch { failed++; }

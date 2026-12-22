@@ -41,7 +41,7 @@ async function disable() {
   if (!sub) return;
   const st = await pushState();
   // Si sigue tramos, solo deja de recibir los avisos generales.
-  if (st.follows.length) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
+  if (st.follows.length || st.proposalCount) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
   await post('unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
   await sub.unsubscribe();
   stateCache = null;
@@ -76,6 +76,8 @@ export async function setFollow(sid, on, flow) {
   // Con flow devuelve la respuesta (incluye «now»: cómo está el caudal ahora); sin flow, on como siempre.
   return typeof flow === 'boolean' ? j : on;
 }
+
+export function invalidatePushState() { stateCache = null; }
 
 export const pushSupport = () => (isIOS && !standalone ? 'ios' : supported ? 'ok' : 'no');
 
