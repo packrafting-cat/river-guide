@@ -2,8 +2,8 @@ name: Recoger caudales en tiempo real
 
 # Backlog 72: cada hora pide a la guía que lea las estaciones con API (functions/api/flow) y guarde las
 # lecturas en la D1. Así el histórico crece aunque nadie abra las fichas (y en las fuentes que solo dan el
-# último dato, como ARSO). La propia API se frena: como mucho una vez cada 5 min y una consulta por
-# estación cada 20 min.
+# último dato, como ARSO). Se pide en tandas de 8 (Cloudflare limita las consultas de cada
+# petición) y la propia API se frena: como mucho una consulta por estación cada 20 min.
 on:
   schedule:
     - cron: '41 * * * *'
@@ -16,7 +16,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +44,18 @@ jobs:
         env:
           SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
         run: |
-          curl -fsS --max-time 60 "$SITE/api/flow/refresh?max=40" | tee refresh.json
-          echo
+          # Hasta que no quede ninguna atrasada (tope de 30 tandas y 8 minutos).
+          fin=$((SECONDS + 480))
+          for i in $(seq 1 30); do
+            [ "$SECONDS" -lt "$fin" ] || { echo "Tope de tiempo"; break; }
+            if curl -fsS --max-time 90 "$SITE/api/flow/refresh?max=8" -o refresh.json; then
+              cat refresh.json; echo
+              [ "$(python3 -c 'import json; print(json.load(open("refresh.json")).get("pending", 1))')" = 0 ] && break
+            else
+              echo "Tanda $i: la guía no ha respondido"
+            fi
+            sleep 4
+          done
           curl -fsS --max-time 30 "$SITE/api/flow/status" | python3 -c '
           import json, sys
           d = json.load(sys.stdin)

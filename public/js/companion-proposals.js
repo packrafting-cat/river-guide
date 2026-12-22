@@ -1,9 +1,9 @@
-import { cid } from './comunidad.js?v=6';
+import { cid, favorites, wishlist } from './comunidad.js?v=6';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
-export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','profile':'Completar la ficha (presentación y redes)','other':'Otros ajustes'};
+export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','profile':'Completar la ficha (presentación y redes)','lists':'Publicar mis listas de ríos','other':'Otros ajustes'};
 export function proposeCompanion(person, initial='avatar') {
   const d=document.createElement('dialog');d.className='cp-proposal';
-  const options=Object.entries(labels).filter(([k])=>k!=='profile').filter(([k])=>k!=='remove-photo'||person.gallery?.length).filter(([k])=>k!=='remove-avatar'||person.avatar);
+  const options=Object.entries(labels).filter(([k])=>k!=='profile'&&k!=='lists').filter(([k])=>k!=='remove-photo'||person.gallery?.length).filter(([k])=>k!=='remove-avatar'||person.avatar);
   if(!options.some(([k])=>k===initial))initial='avatar';
   d.innerHTML=`<div class="cp-proposal-header"><h2>Proponer un cambio</h2><form method="dialog"><button aria-label="Cerrar">×</button></form></div><p class="cp-proposal-person">${esc(person.name)}</p><p class="muted">Revisaremos la propuesta antes de modificar la ficha.</p>
   <form id="cp-proposal-form"><label>¿Qué quieres cambiar?<select name="kind">${options.map(([k,l])=>`<option value="${k}"${k===initial?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
@@ -32,5 +32,34 @@ export function proposeCompanion(person, initial='avatar') {
     try{const r=await fetch('/api/community/companion-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo enviar.');
       f.innerHTML='<p class="cp-proposal-notice">¡Gracias! Tu propuesta está pendiente de revisión. Puedes consultar su estado en <a href="/mi/#companeros">Mi guía</a>.</p><button type="button" class="btn" data-close>Cerrar</button>';f.querySelector('[data-close]').onclick=()=>d.close();
     }catch(err){msg.textContent=err.message;button.disabled=false}
+  });
+}
+
+/** Publicar en la ficha los ríos favoritos y los ríos donde quiero ir de este navegador (se revisa antes). */
+export function publishLists(person) {
+  const fav = [...favorites()], go = [...wishlist()];
+  const d = document.createElement('dialog'); d.className = 'cp-proposal';
+  d.innerHTML = `<div class="cp-proposal-header"><h2>Publicar mis listas</h2><form method="dialog"><button aria-label="Cerrar">×</button></form></div><p class="cp-proposal-person">${esc(person.name)}</p>
+  <p class="muted">Elige qué listas salen en tu ficha pública. Sustituyen a las que haya ahora; la que no marques se retira. Lo revisamos antes de publicarlo.</p>
+  <form data-lists>
+    <label class="cp-confirm"><input type="checkbox" name="fav"${fav.length ? ' checked' : ' disabled'}> <span><span>★ Ríos favoritos</span> <small>(${fav.length})</small></span></label>
+    <label class="cp-confirm"><input type="checkbox" name="go"${go.length ? ' checked' : ' disabled'}> <span><span>📌 Ríos donde quiero ir</span> <small>(${go.length})</small></span></label>
+    <label class="cp-confirm"><input type="checkbox" name="permission" required> <span>Soy esta persona y acepto que estas listas salgan en mi ficha pública.</span></label>
+    <input class="cp-honeypot" name="web" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <button type="submit" class="btn cp-proposal-submit">Enviar para revisar</button><p class="cp-proposal-msg" role="status"></p></form>`;
+  document.body.appendChild(d); d.addEventListener('close', () => d.remove()); d.showModal();
+  const f = d.querySelector('[data-lists]'), x = f.elements;
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = f.querySelector('[type=submit]'), msg = f.querySelector('[role=status]');
+    button.disabled = true; msg.textContent = 'Enviando…';
+    const payload = { id: person.id, kind: 'lists', permission: x.permission.checked, lists: { fav: x.fav.checked ? fav : [], go: x.go.checked ? go : [] }, web: x.web.value, cid: cid() };
+    try {
+      const r = await fetch('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw Error(j.error || 'No se pudo enviar.');
+      f.innerHTML = '<p class="cp-proposal-notice">¡Gracias! Tus listas saldrán en tu ficha cuando las revisemos.</p><button type="button" class="btn" data-close>Cerrar</button>';
+      f.querySelector('[data-close]').onclick = () => d.close();
+    } catch (err) { msg.textContent = err.message; button.disabled = false; }
   });
 }

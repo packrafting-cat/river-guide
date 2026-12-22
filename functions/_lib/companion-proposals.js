@@ -1,8 +1,9 @@
 import { photoId, photoURL, normalizePhoto } from './companion-photos.js';
+import { normalizeLists } from './companion-lists.js';
 export const proposalKinds = {
   avatar: 'Cambiar avatar', 'remove-avatar':'Quitar avatar', 'add-photo':'Añadir foto a la galería',
   'remove-photo':'Quitar foto de la galería', noindex:'Excluir de buscadores',
-  unpublish:'Retirar el perfil público', name:'Corregir nombre o alias', descent:'Corregir descensos o fechas', profile:'Completar la ficha (presentación y redes)', other:'Otros ajustes',
+  unpublish:'Retirar el perfil público', name:'Corregir nombre o alias', descent:'Corregir descensos o fechas', profile:'Completar la ficha (presentación y redes)', lists:'Publicar sus listas de ríos', other:'Otros ajustes',
 };
 export const photoKinds = new Set(['avatar','remove-avatar','add-photo','remove-photo']);
 const clean = (s,max) => String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max);
@@ -25,6 +26,9 @@ export function normalizeProposal(b) {
     if(p.error) return p;
     if(b.permission!==true) return {error:'Confirma que aceptas que estos datos salgan en la ficha pública.'};
     data.profile=p.profile;
+  } else if (kind==='lists') {
+    if(b.permission!==true) return {error:'Confirma que aceptas que estas listas salgan en la ficha pública.'};
+    data.lists=normalizeLists(b.lists);
   } else if (!photoKinds.has(kind)&&text.length<5) return {error:'Explica brevemente qué quieres cambiar.'};
   return {id:b.id,kind,text,email,name,data};
 }

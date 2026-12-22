@@ -1,4 +1,4 @@
-// Comunidad: favoritos (en el navegador), valoraciones con comentario moderado, seguir un tramo
+// Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';
 import { getSettings } from './settings.js?v=3';
@@ -28,15 +28,19 @@ export function cid() {
   return id;
 }
 
-// ------------------------------------------------------------- favoritos
+// ------------------------------------------------------------- favoritos y «Quiero ir»
 export const favorites = () => new Set(ls.get('rg-favs', []));
-export function toggleFav(id) {
-  const f = favorites();
+export const wishlist = () => new Set(ls.get('rg-go', []));
+function toggleIn(key, event, id) {
+  const f = new Set(ls.get(key, []));
   if (f.has(id)) f.delete(id); else f.add(id);
-  ls.set('rg-favs', [...f]);
-  document.dispatchEvent(new CustomEvent('rg:favs'));
+  ls.set(key, [...f]);
+  document.dispatchEvent(new CustomEvent(event));
   return f.has(id);
 }
+export const toggleFav = (id) => toggleIn('rg-favs', 'rg:favs', id);
+export const toggleGo = (id) => toggleIn('rg-go', 'rg:go', id);
+const goLabel = (on) => `📌 <span>${on ? 'Quiero ir ✓' : 'Quiero ir'}</span>`;
 
 // --------------------------------------------------------------- estadísticas
 let statsPromise = null;
@@ -54,9 +58,10 @@ const published = (d) => d.blogState === 'published';
 // ------------------------------------------------------------------- HTML
 /** Botonera de comunidad para una ficha. */
 export function communityBar(d) {
-  const fav = favorites().has(d.id);
+  const fav = favorites().has(d.id), go = wishlist().has(d.id);
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
     <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
+    <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
     ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
@@ -249,6 +254,12 @@ export function bindCommunity(root, d) {
       const on = toggleFav(d.id);
       fav.classList.toggle('is-on', on); fav.setAttribute('aria-pressed', String(on));
       fav.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'En favoritos' : 'Favorito'}</span>`;
+    });
+    const go = bar.querySelector('[data-go]');
+    go?.addEventListener('click', () => {
+      const on = toggleGo(d.id);
+      go.classList.toggle('is-on', on); go.setAttribute('aria-pressed', String(on));
+      go.innerHTML = goLabel(on);
     });
     const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
