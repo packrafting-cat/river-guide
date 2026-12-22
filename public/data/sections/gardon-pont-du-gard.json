@@ -155,7 +155,8 @@
   "countries": null,
   "track": {
     "km": 5.65,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/gardon/pont-du-gard/",
   "engagement": null,

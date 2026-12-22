@@ -152,7 +152,8 @@
   "countries": null,
   "track": {
     "km": 4.46,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/drac-blanc/tramo-clasico/",
   "engagement": {

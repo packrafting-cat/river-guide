@@ -204,7 +204,8 @@
   "countries": null,
   "track": {
     "km": 22.57,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/despues-piramides-perrarua/",
   "engagement": null,

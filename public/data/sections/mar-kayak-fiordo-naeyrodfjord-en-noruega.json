@@ -214,6 +214,7 @@
   "track": {
     "km": 5.75,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/kayak-fiordo-naeyrodfjord-en-noruega/",

@@ -206,7 +206,8 @@
   "countries": null,
   "track": {
     "km": 9.83,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p6-monistrol-prades/",
   "engagement": {

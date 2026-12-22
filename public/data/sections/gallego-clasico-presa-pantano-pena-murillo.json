@@ -263,7 +263,8 @@
   "countries": null,
   "track": {
     "km": 8.27,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/gallego/clasico-presa-pantano-pena-murillo/",
   "engagement": {

@@ -146,7 +146,8 @@
   "countries": null,
   "track": {
     "km": 5.64,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
   "engagement": null,

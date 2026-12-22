@@ -271,7 +271,8 @@
   "countries": null,
   "track": {
     "km": 14.08,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/rioni/t5-scenic-run-dia-2-chrebalo-ach-ara-alpana/",
   "engagement": null,

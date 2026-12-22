@@ -309,7 +309,8 @@
   "countries": null,
   "track": {
     "km": 8.94,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/nilo/islas-de-aswan/",
   "engagement": null,

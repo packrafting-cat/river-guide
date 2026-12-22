@@ -112,7 +112,8 @@
   ],
   "track": {
     "km": 0.74,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/segre/slalom-ponts/",
   "engagement": null,

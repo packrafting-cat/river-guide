@@ -519,7 +519,8 @@
   "countries": null,
   "track": {
     "km": 28.26,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/nive-irrobi/st-jean-pied-de-port-a-puente-de-noblia/",
   "engagement": null,

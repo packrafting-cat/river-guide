@@ -120,6 +120,7 @@
   "track": {
     "km": 285.87,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/san-juan/integral-de-sand-island-near-bluff-utah-to-clay-hills/",

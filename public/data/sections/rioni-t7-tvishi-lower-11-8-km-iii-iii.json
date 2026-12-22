@@ -442,7 +442,8 @@
   "countries": null,
   "track": {
     "km": 11.72,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/rioni/t7-tvishi-lower-11-8-km-iii-iii/",
   "engagement": null,

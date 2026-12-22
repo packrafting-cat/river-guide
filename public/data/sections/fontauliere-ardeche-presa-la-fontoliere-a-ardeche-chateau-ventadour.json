@@ -245,7 +245,8 @@
   "countries": null,
   "track": {
     "km": 4.36,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
   "engagement": null,

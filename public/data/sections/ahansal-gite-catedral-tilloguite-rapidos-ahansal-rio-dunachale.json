@@ -411,7 +411,8 @@
   "countries": null,
   "track": {
     "km": 25.45,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale/",
   "engagement": null,

@@ -389,7 +389,8 @@
   "countries": null,
   "track": {
     "km": 22.77,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/verdon/t6-verdon-grand-canyon-point-sublime-lac-de-sainte-croix-clase-iv-v-x/",
   "engagement": {

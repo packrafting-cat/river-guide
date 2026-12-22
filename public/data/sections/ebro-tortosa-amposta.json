@@ -87,7 +87,8 @@
   ],
   "track": {
     "km": 14.95,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ebro/tortosa-amposta/",
   "engagement": null,

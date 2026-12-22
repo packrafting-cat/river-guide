@@ -335,7 +335,8 @@
   "countries": null,
   "track": {
     "km": 4.82,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/herault/t4-canon-del-diable/",
   "engagement": {

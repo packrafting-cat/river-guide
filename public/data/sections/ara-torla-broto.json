@@ -260,7 +260,8 @@
   "countries": null,
   "track": {
     "km": 4.64,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ara/torla-broto/",
   "engagement": null,

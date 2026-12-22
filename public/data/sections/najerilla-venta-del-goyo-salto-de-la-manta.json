@@ -232,7 +232,8 @@
   "countries": null,
   "track": {
     "km": 7.05,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/najerilla/venta-del-goyo-salto-de-la-manta/",
   "engagement": null,

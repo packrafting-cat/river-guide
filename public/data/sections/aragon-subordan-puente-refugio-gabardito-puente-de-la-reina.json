@@ -352,7 +352,8 @@
   "countries": null,
   "track": {
     "km": 34.16,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/",
   "engagement": {

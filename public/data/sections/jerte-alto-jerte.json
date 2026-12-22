@@ -352,7 +352,8 @@
   "countries": null,
   "track": {
     "km": 4.71,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/jerte/alto-jerte/",
   "engagement": null,

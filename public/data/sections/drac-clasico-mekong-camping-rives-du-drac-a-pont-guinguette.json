@@ -206,7 +206,8 @@
   "countries": null,
   "track": {
     "km": 19.38,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/",
   "engagement": {

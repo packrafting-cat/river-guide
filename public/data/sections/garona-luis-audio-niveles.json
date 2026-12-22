@@ -176,7 +176,8 @@
   ],
   "track": {
     "km": 6.88,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/garona/luis-audio-niveles/",
   "engagement": null,

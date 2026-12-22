@@ -424,7 +424,8 @@
   "countries": null,
   "track": {
     "km": 28.36,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ubaye/de-la-salida-de-la-gorga-de-st-paul-a-thuiles/",
   "engagement": null,

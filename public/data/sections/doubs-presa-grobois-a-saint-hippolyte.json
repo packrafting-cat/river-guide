@@ -149,6 +149,7 @@
   "track": {
     "km": 12.67,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/doubs/presa-grobois-a-saint-hippolyte/",

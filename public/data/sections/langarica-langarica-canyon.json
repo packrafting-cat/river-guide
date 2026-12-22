@@ -140,7 +140,8 @@
   "countries": null,
   "track": {
     "km": 5.09,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/langarica/langarica-canyon/",
   "engagement": null,

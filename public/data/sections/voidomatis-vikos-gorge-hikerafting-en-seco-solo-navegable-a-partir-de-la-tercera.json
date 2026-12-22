@@ -180,7 +180,8 @@
   "countries": null,
   "track": {
     "km": 6.35,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voidomatis/vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera/",
   "engagement": null,

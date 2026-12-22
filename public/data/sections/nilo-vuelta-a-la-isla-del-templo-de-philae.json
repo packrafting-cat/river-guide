@@ -234,6 +234,7 @@
   "track": {
     "km": 3.29,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/nilo/vuelta-a-la-isla-del-templo-de-philae/",

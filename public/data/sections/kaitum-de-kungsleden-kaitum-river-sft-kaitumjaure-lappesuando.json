@@ -83,7 +83,8 @@
   "countries": null,
   "track": {
     "km": 151.27,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
   "engagement": null,

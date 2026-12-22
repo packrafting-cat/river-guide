@@ -94,7 +94,8 @@
   "countries": null,
   "track": {
     "km": 0.64,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/trent/slalom-park/",
   "engagement": null,

@@ -127,7 +127,8 @@
   "countries": null,
   "track": {
     "km": 6.17,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/melloul/puente-de-hierro-catedral/",
   "engagement": null,

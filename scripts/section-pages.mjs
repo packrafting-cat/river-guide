@@ -37,7 +37,7 @@ const thumbSrc = (s) => (s.image && !PLACEHOLDER_IMG.test(s.image)
 const thumbImg = (s, cls = 'th') => `<img class="${cls}${s.image && !PLACEHOLDER_IMG.test(s.image) ? '' : ' th-logo'}" src="${esc(thumbSrc(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">`;
 const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
-const SRC_ICON = {"rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
+const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
 const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
@@ -204,7 +204,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   const draft = s.blogState === 'draft';
   const links = LINKS.filter(([k]) => s.links?.[k] && !(k === 'video' && s.videos?.length)).map(([k, label, cls]) =>
     k === 'blog' && draft
-      ? `<a class="btn draft" href="${esc(s.links[k])}" target="_blank" rel="noopener">${label} <small>· en construcción</small></a>`
+      ? `<a class="btn draft" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label} <small>· en construcción</small></a>`
       : `<a class="btn ${cls || ''}" href="${esc(s.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const others = siblings.filter((x) => x.id !== s.id);
   const data = {
@@ -357,7 +357,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             <div class="links">
               ${s.links?.gpx ? `<a class="btn primary" href="${esc(s.links.gpx)}" target="_blank" rel="noopener">Descargar GPX del descenso</a>` : ''}
               ${s.links?.kml ? `<a class="btn" href="${esc(s.links.kml)}" target="_blank" rel="noopener" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del descenso</a>` : ''}
-              ${s.track && s.track.source !== 'gpx' ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
+              ${s.track && s.track.source !== 'gpx' && !s.links?.gpx ? '<button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>' : ''}
               ${s.track && s.track.source !== 'gpx' && !s.links?.kml ? '<button type="button" class="btn" data-gpx="track-kml" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del cauce</button>' : ''}
               ${s.start ? '<button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>' : ''}
               ${s.links?.wikiloc ? `<a class="btn" href="${esc(s.links.wikiloc)}" target="_blank" rel="noopener">Track en Wikiloc ↗</a>` : ''}

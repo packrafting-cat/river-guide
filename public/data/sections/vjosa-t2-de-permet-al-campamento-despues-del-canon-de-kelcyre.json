@@ -217,7 +217,8 @@
   "countries": null,
   "track": {
     "km": 26.26,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vjosa/t2-de-permet-al-campamento-despues-del-canon-de-kelcyre/",
   "engagement": null,

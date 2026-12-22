@@ -125,7 +125,8 @@
   "countries": null,
   "track": {
     "km": 10.52,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cetina/t1-tramo-superior-antes-de-la-presa/",
   "engagement": null,

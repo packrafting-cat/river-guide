@@ -412,7 +412,8 @@
   "countries": null,
   "track": {
     "km": 14.04,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/rioni/t6-tvishi-upper-13-9-km-ii-iii/",
   "engagement": null,

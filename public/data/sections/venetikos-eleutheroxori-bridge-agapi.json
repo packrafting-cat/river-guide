@@ -106,7 +106,8 @@
   "countries": null,
   "track": {
     "km": 9.24,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/venetikos/eleutheroxori-bridge-agapi/",
   "engagement": null,

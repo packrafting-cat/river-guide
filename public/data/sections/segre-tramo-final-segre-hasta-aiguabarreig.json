@@ -183,6 +183,7 @@
   "track": {
     "km": 41.82,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/segre/tramo-final-segre-hasta-aiguabarreig/",

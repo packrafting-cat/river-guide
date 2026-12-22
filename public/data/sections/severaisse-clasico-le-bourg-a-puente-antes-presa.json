@@ -324,6 +324,7 @@
   "track": {
     "km": 15.18,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/severaisse/clasico-le-bourg-a-puente-antes-presa/",

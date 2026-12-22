@@ -168,7 +168,8 @@
   ],
   "track": {
     "km": 7.59,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/noguera-pallaresa/baro-collegats/",
   "engagement": {

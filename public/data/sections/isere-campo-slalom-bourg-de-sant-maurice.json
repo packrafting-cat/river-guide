@@ -163,7 +163,8 @@
   "countries": null,
   "track": {
     "km": 0.93,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
   "engagement": null,

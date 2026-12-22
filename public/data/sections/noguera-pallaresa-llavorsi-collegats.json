@@ -240,7 +240,8 @@
   ],
   "track": {
     "km": 36.95,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/noguera-pallaresa/llavorsi-collegats/",
   "engagement": {

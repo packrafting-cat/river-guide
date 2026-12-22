@@ -109,7 +109,8 @@
   ],
   "track": {
     "km": 7.92,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
   "engagement": null,

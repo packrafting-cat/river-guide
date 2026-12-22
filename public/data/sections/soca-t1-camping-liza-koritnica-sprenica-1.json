@@ -288,7 +288,8 @@
   "countries": null,
   "track": {
     "km": 11.46,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/",
   "engagement": {

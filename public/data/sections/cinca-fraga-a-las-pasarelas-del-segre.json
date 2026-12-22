@@ -274,7 +274,8 @@
   ],
   "track": {
     "km": 14.07,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cinca/fraga-a-las-pasarelas-del-segre/",
   "engagement": null,

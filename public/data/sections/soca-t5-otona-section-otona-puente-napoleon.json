@@ -237,7 +237,8 @@
   "countries": null,
   "track": {
     "km": 4.13,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
   "engagement": null,

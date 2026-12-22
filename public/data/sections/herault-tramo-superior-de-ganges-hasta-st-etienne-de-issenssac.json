@@ -366,6 +366,7 @@
   "track": {
     "km": 30.69,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/herault/tramo-superior-de-ganges-hasta-st-etienne-de-issenssac/",

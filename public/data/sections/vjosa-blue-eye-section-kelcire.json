@@ -112,6 +112,7 @@
   "track": {
     "km": 33.02,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/vjosa/blue-eye-section-kelcire/",

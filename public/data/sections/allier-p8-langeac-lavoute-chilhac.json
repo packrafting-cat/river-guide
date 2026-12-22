@@ -145,7 +145,8 @@
   "countries": null,
   "track": {
     "km": 17.51,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p8-langeac-lavoute-chilhac/",
   "engagement": {

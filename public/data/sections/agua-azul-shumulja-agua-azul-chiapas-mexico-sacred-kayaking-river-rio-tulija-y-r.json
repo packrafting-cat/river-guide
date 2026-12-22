@@ -257,7 +257,8 @@
   "countries": null,
   "track": {
     "km": 6.64,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/",
   "engagement": null,

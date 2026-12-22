@@ -124,7 +124,8 @@
   "countries": null,
   "track": {
     "km": 8.18,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p11-prades-chanteuges/",
   "engagement": null,

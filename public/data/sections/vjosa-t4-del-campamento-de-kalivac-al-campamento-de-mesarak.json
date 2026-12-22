@@ -163,7 +163,8 @@
   "countries": null,
   "track": {
     "km": 39.66,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vjosa/t4-del-campamento-de-kalivac-al-campamento-de-mesarak/",
   "engagement": null,
