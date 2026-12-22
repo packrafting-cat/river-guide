@@ -1,0 +1,23 @@
+# Prueba de la API abierta «Aktuelle Pegelstände Österreich» (ehyd.gv.at, CC BY 4.0).
+# Solo lee y escribe en el registro: no guarda datos ni toca la guía. Se ejecuta únicamente en esta rama.
+name: Diagnóstico caudal Austria
+on:
+  push:
+    branches: [diag-caudal-austria]
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Estaciones cerca de Sanna, Inn y Saalach
+        run: |
+          B='https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501:pegel_aktuell/items'
+          for z in sanna-inn:10.40,47.05,10.95,47.32 saalach:12.60,47.40,12.95,47.75; do
+            echo "== ${z%%:*}"
+            curl -sS -G --max-time 45 -o out.json -w '%{http_code} %{content_type}\n' "$B" \
+              --data-urlencode 'f=application/json' --data-urlencode 'limit=100' --data-urlencode "bbox=${z#*:}"
+            jq -c '.features[0]' out.json || head -c 600 out.json
+            jq -c '.features[] | {id, c: .geometry.coordinates} + .properties' out.json | cut -c1-900 || true
+            sleep 2
+          done
