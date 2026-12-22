@@ -2,7 +2,7 @@
  * Caudal en tiempo real (backlog 72).
  *
  *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
- *   GET /api/flow/refresh?max=20                    → pone al día las estaciones más atrasadas  (público, con freno)
+ *   GET /api/flow/refresh?max=8                     → pone al día las estaciones más atrasadas  (público, con freno)
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
  *
@@ -347,19 +347,24 @@ async function station(db, env, request, src, sid) {
   }, 200, 'public, max-age=300');
 }
 
-/** Pone al día las estaciones más atrasadas (recolector horario). Como mucho una vez cada 5 min. */
+/**
+ * Pone al día una tanda de las estaciones más atrasadas. El recolector horario la llama varias veces seguidas,
+ * hasta que `pending` llega a 0. Tandas pequeñas porque Cloudflare limita las consultas externas de cada petición
+ * (con 40 estaciones fallaban muchas con «Too many subrequests»). Freno: 3 s entre tandas y, sobre todo, una
+ * consulta por estación cada 20 min (TTL).
+ */
 async function refreshAll(db, env, request) {
-  const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 20, 40);
+  const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 8, 8);
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
-  if (lastRun && Date.now() - Number(lastRun.v) < 5 * 60e3) return json({ skipped: 'Se ha puesto al día hace menos de 5 minutos' });
+  if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
   await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('refresh', ?1)").bind(String(Date.now())).run();
   const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed);
   const { results } = await db.prepare('SELECT * FROM flow_stations').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
-  const todo = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
+  const late = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
     .filter(({ row }) => !row || Date.now() - (row.fetched || 0) > TTL)
-    .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0))
-    .slice(0, max);
+    .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0));
+  const todo = late.slice(0, max);
   const start = Date.now();
   const done = [];
   // De 4 en 4 en paralelo, con un tope de tiempo total para no pasar del límite de una petición.
@@ -374,7 +379,7 @@ async function refreshAll(db, env, request) {
     await db.prepare('DELETE FROM flow_readings WHERE t < ?1').bind(Math.floor((Date.now() - KEEP) / DAY) * DAY).run();
     await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('prune', ?1)").bind(String(Date.now())).run();
   }
-  return json({ stations: list.length, refreshed: done.length, pending: Math.max(todo.length - done.length, 0), done });
+  return json({ stations: list.length, refreshed: done.length, pending: Math.max(late.length - done.length, 0), done });
 }
 
 /**
