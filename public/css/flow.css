@@ -109,3 +109,12 @@
 .flow-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .legend .legend-flow { display: flex; flex-wrap: wrap; gap: 7px 10px; flex-basis: 100%; }
 [data-theme=dark] [data-flow="none"] i, [data-theme=dark] [data-flow="stale"] i { box-shadow: 0 0 0 1px #9db0bb; }
+.flow-help { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; font-weight: 400; line-height: 1.35; }
+.flow-help li { display: flex; gap: 6px; margin-top: 3px; }
+.flow-help .flow-dot { flex: none; margin-top: 3px; }
+[data-theme=dark] .flow-help .flow-dot { box-shadow: 0 0 0 1px #9db0bb; }
+/* Ficha: hay lectura, pero sin rango recomendado (mismo morado que en el mapa) */
+.fs-row.none { border-color: #dcbfe5; border-left-color: #8e24aa; background: #f8f0fa; } .fs-row .fs-dot.none { background: #b8c2c9; } .fs-row.none .fs-dot.none { background: #8e24aa; }
+.fs-row.none .fs-state { color: #6f1c86; }
+:root[data-theme="dark"] .fs-row.none { border-left-color: #b45fcb; } :root[data-theme="dark"] .fs-row.none .fs-state { color: #dda6ec; }
+[data-flow][aria-pressed="true"] i { box-shadow: 0 0 0 1px #9db0bb; }
