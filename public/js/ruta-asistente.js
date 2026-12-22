@@ -1,7 +1,7 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=9';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=10';
 import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
 import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=3';
 import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
@@ -29,10 +29,10 @@ export async function existingHtml(f) {
   const near = [...r.same, ...r.near.filter((s) => !r.same.includes(s))];
   const list = near.length ? near : r.river;
   if (!list.length) return '';
-  const li = (s) => `<li><b>${esc(s.r)} · ${esc(s.s)}</b> <small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g].filter(Boolean).map(esc).join(' · ')}</small><span><a href="/t/${encodeURIComponent(s.id)}/" target="_blank" rel="noopener">Ver la ficha</a> <a href="/editar/?t=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Completarla</a></span></li>`;
+  const li = (s) => `<li><b>${esc(s.r)} · ${esc(s.s)}</b> <small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g].filter(Boolean).map(esc).join(' · ')}</small><span><a href="/t/${encodeURIComponent(s.id)}/" target="_blank" rel="noopener">Ver la ficha</a> <a href="/editar/?t=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Completarla</a> <a href="/proponer/?descenso=${encodeURIComponent(s.id)}">Añadir un descenso</a></span></li>`;
   const title = r.same.length ? 'Parece que este tramo ya está en la guía' : near.length ? 'Hay un tramo que empieza o acaba en el mismo sitio' : 'Este río ya está en la guía';
   return `<div class="pp-dup${near.length ? ' strong' : ''}"><b>${title}</b>
-    <p>${near.length ? 'Si es el mismo, entra en su ficha: allí puedes añadir tu descenso o completarla. Si no lo es, sigue adelante.' : '¿Tu tramo es uno de estos? Si no lo es, sigue adelante.'}</p>
+    <p>${near.length ? 'Si es el mismo, no hace falta darlo de alta: añade tu descenso o completa su ficha. Si no lo es, sigue adelante.' : '¿Tu tramo es uno de estos? Si no lo es, sigue adelante.'}</p>
     <ul>${list.slice(0, 3).map(li).join('')}</ul>
     ${list.length > 3 ? `<details><summary>Ver todos los tramos</summary><ul>${list.slice(3).map(li).join('')}</ul></details>` : ''}</div>`;
 }
@@ -176,7 +176,7 @@ export const STEPS = {
     html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}</div>${flowFields(f)}` },
   logistics: { title: '¿Cómo te organizaste?', has: (f) => !!(f.transport || f.duration || f.logistics),
     html: (f) => `<div class="pp-form"><label>Cómo volver al coche<select data-k="transport"><option value="">Elige…</option>${Object.entries(TRANSPORTS).map(([v, l]) => `<option value="${esc(v)}"${f.transport === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-      ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}<label>Fecha del descenso<input type="date" data-k="date" max="${today()}" value="${esc(f.date || '')}"></label>
+      ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}
       ${area('Aparcamiento, lanzadera, permisos…', 'logistics', f, 'Dónde dejar el coche, si hace falta permiso, transporte público…')}</div>` },
   story: { title: 'Cuéntanos cómo es', help: 'Dos o tres frases bastan. Si tienes ruta de Wikiloc, fotos o vídeo, pega el enlace.', has: (f) => !!f.description,
     html: (f) => `<div class="pp-form">${area('Descripción', 'description', f, 'El paisaje, el carácter del río, para quién es…')}${field('Wikiloc', 'wikilocUrl', f, 'type="url" placeholder="https://…"')}${field('Álbum de fotos', 'photosUrl', f, 'type="url" placeholder="https://…"')}${field('Vídeo', 'videoUrl', f, 'type="url" placeholder="https://…"')}</div>` },
@@ -223,8 +223,6 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
       if (k === 'river' && !f.river) { err.textContent = 'Escribe el nombre del río para seguir.'; err.hidden = false; body.querySelector('input').focus(); return; }
       if (k === 'river' && root.querySelector('#pp-lock .pp-chips') && !f.country) { err.textContent = 'Elige en qué país está el río.'; err.hidden = false; return; }
       if (k === 'hazards' && flowError(f)) { err.textContent = flowError(f); err.hidden = false; return; }
-      const date = body.querySelector('input[type="date"]');
-      if (date && date.value > today()) { err.textContent = 'La fecha no puede ser futura.'; err.hidden = false; date.focus(); return; }
       if (k === 'river') f.river = f.river.replace(/^(r[ií]o|riu)\s+(?=\S)/i, ''); // en la guía, sin «río»
       onStep(k, f); go(i + 1);
     };

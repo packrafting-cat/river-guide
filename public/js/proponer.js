@@ -2,10 +2,12 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=9';
-import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=6';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=10';
+import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=7';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
+import { mountDescentForm } from '/js/descenso-form.js?v=1';
+import { descentScreen } from '/js/descenso-asistente.js?v=1';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
@@ -100,8 +102,10 @@ function intro() {
   root.innerHTML = `
   ${draft && dname ? `<section class="pp-step pp-draft"><div><b>Tienes una ruta a medias</b><span>${esc(dname)}</span></div><div><button type="button" class="pp-btn" id="dgo">Continuar</button> <button type="button" class="pp-btn alt" id="ddel">Borrar</button></div></section>` : ''}
   <section class="pp-step">
-    <h2>¿Cómo quieres contarnos la ruta?</h2>
-    <p>No hace falta tener el GPX. Elige lo que te resulte más fácil: siempre podrás completar la ficha antes de enviarla.</p>
+    <h2>¿Qué quieres aportar?</h2>
+    <h3 class="pp-kind">Un descenso</h3><p>Un día en que bajaste un tramo que ya está en la guía.</p>
+    <div class="pp-opts"><button type="button" class="main" data-opt="descenso"><span aria-hidden="true">🛶</span><span><b>Añadir un descenso</b><small>Elige el río y el tramo, y cuéntanos cuándo, con quién y con cuánta agua.</small></span></button></div>
+    <h3 class="pp-kind">Un tramo nuevo</h3><p>Una parte de un río, de un embarque a un desembarque, que aún no está en la guía. No hace falta tener el GPX.</p>
     <div class="pp-opts">${OPTIONS.map(([k, i, t, d]) => `<button type="button" data-opt="${k}"><span aria-hidden="true">${i}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <label class="pp-drop" id="drop" hidden><b>⬆️ Arrastra aquí el GPX</b>o pulsa para elegirlo (de Wikiloc, Strava, Garmin, tu móvil…)<input type="file" id="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label>
     <p class="pp-msg" id="msg" role="status" hidden></p>
@@ -130,11 +134,13 @@ function bindDrop(drop, input, fn) {
 
 function choose(opt) {
   track(opt);
+  if (opt === 'descenso') { descent(); return; }
   if (opt === 'gpx') { $('#drop').hidden = false; $('#drop').scrollIntoView({ block: 'nearest' }); $('#file').click(); return; }
   if (opt === 'blanco') { editor({}); top(); return; }
   if (opt === 'guiado') { wizard({}); return; }
   tell('');
 }
+const descent = (sid = '') => descentScreen(root, { sid, onExit: () => { intro(); top(); }, onNew: (river) => wizard(river ? { river } : {}) });
 const top = () => root.scrollIntoView({ block: 'start' });
 
 function wizard(f, opts = {}) {
@@ -237,7 +243,12 @@ function editor(fields) {
     <div id="dup" aria-live="polite"></div>
     <div id="srcs"></div>
     <div id="ficha"></div>
-    <section class="pp-step" style="margin-top:16px">
+    <section class="pp-step" style="margin-top:16px" id="mydescent">
+      <h2>🛶 Tu descenso (opcional)</h2>
+      <p>La ficha de arriba describe el tramo y sirve para todos. Aquí va el día que lo bajaste tú.</p>
+      <div data-ds></div>
+    </section>
+    <section class="pp-step">
       <h2>Tus datos</h2>
       ${contactHtml('Tu nombre o alias (saldrá como autor de la ruta)', state.contact, editing)}
       ${editing ? '' : `<label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise, edite y publique esta ruta en The River Guide. Mi email no se publica.</span></label>`}
@@ -250,7 +261,7 @@ function editor(fields) {
     </div>`;
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
-  $('#ficha [data-f="date"]').max = today();
+  mountMine(fields, open);
   meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
   $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
@@ -262,9 +273,29 @@ function editor(fields) {
   $('#send').addEventListener('click', send);
 }
 
+/** El descenso de quien da de alta el tramo: la fecha va en «date» y el resto, junto, en «descent». */
+let mineForm = null, mineDate = '';
+function mountMine(f, open) {
+  let v = {};
+  try { v = JSON.parse(f.descent || '{}'); } catch { /* nada */ }
+  if (!open) { $('#mydescent').remove(); mineForm = null; return; }
+  mineDate = f.date || '';
+  mineForm = mountDescentForm($('#mydescent [data-ds]'), { value: { ...v, date: mineDate }, optional: true, onChange: () => { if (mineForm) { readMine(); saveDraft(state.ficha.get()); errors.update(); } } });
+}
+function readMine() {
+  if (!mineForm) return;
+  const f = state.ficha.get(), { date, unknown, time, ...rest } = mineForm.get();
+  mineDate = date;
+  if (date) f.date = date; else if (state.id) f.date = ''; else delete f.date;
+  // «Tú» sale marcado solo: sin nada más escrito, no hay descenso que guardar.
+  const any = date || unknown || rest.feel || rest.flow || rest.notes || rest.albums || rest.companions.length > 1;
+  if (any) f.descent = JSON.stringify(rest); else if (state.id) f.descent = ''; else delete f.descent;
+}
+
 let pointsKey = '', dupTimer = 0;
 function changed(f) {
   if (!state.ficha) return; // la ficha aún se está montando
+  if (mineForm && f.date && f.date !== mineDate) { mineDate = f.date; mineForm.setDate(f.date); } // la ha puesto la IA
   meter(); aiCheck(); saveDraft(f); errors.update();
   clearTimeout(dupTimer); dupTimer = setTimeout(() => { lockCountry(); duplicates(); sources(); lookAtRiver(); }, 600);
   if (picked && f.startLat && f.endLat) keepSource(f, picked);
@@ -349,7 +380,7 @@ function meter() {
   $('#meter').innerHTML = c.missing.length ? `Ficha al ${Math.round((c.ok / c.total) * 100)} %. Falta: ${c.missing.map((k) => LABELS[k]).join(', ')}` : '✓ Ficha completa';
 }
 
-async function askAi(f) {
+async function askAi({ descent: _, ...f }) { // los compañeros y las notas del descenso no se envían a la IA
   try {
     const r = await fetch('/api/propuestas/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: f.story || '', stats: state.stats, fields: f }) });
     const d = await r.json().catch(() => ({}));
@@ -382,7 +413,8 @@ async function ai() {
 const errors = formErrors(() => {
   const f = state.ficha.get(), out = [], at = (k) => $(`#ficha [data-f="${k}"]`);
   if (!f.river) out.push({ id: 'river', el: at('river'), box: at('river').closest('h2'), text: 'Falta el nombre del río.' });
-  if (f.date && f.date > today()) out.push({ id: 'date', el: at('date'), box: at('date').closest('label'), text: 'La fecha no puede ser futura.' });
+  const bad = mineForm?.check();
+  if (bad) out.push({ id: 'descent', ...bad });
   const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
   if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) out.push({ id: 'points', el: $('#pf-pick button, #pf-pick input') || $('#pf-pick'), box: $('#pf-pick'), text: 'Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.' });
   if (flowError(f)) out.push({ id: 'flow', el: at('flowMin'), box: at('flowMin').closest('.pf-grid') || at('flowMin').closest('label'), text: flowError(f) });
@@ -394,6 +426,7 @@ root.addEventListener('change', () => errors.update());
 root.addEventListener('input', () => errors.update());
 
 async function send() {
+  readMine();
   const f = state.ficha.get();
   const contact = { name: $('#cname').value.trim(), email: $('#cmail').value.trim() };
   say('');
@@ -433,4 +466,5 @@ async function openExisting(id, key) {
 
 const q = new URLSearchParams(location.search);
 if (q.get('id') && q.get('key')) openExisting(Number(q.get('id')), q.get('key'));
+else if (q.has('descenso')) { track('descenso'); descent(q.get('descenso')); }
 else { intro(); track('abrir'); }

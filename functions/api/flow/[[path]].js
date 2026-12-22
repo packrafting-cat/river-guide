@@ -3,6 +3,7 @@
  *
  *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
  *   GET /api/flow/refresh?max=8                     → pone al día las estaciones más atrasadas  (público, con freno)
+ *   GET /api/flow/day?t=<tramo>&d=AAAA-MM-DD[&h=HH:MM] → caudal de ese día en los medidores del tramo (descensos)
  *   GET /api/flow/levels                            → nivel actual de cada tramo, para el filtro y la capa del mapa
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
@@ -22,6 +23,7 @@ import { ehyd } from '../../_lib/flow-ehyd.js';
 import { arpaPiemonte } from '../../_lib/flow-arpa.js';
 import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
+import { dayFlow } from '../../_lib/flow-day.js';
 import { judge } from '../../_lib/flow-alerts.js';
 
 const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana };
@@ -503,6 +505,11 @@ export async function onRequest({ request, env, params }) {
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'levels') return await levels(env.DB, env, request);
+    if (parts[0] === 'day') {
+      const q = new URL(request.url).searchParams, sid = q.get('t') || '';
+      if (!/^[a-z0-9-]{1,140}$/.test(sid)) return json({ error: 'tramo no válido' }, 400);
+      return json(await dayFlow({ db: env.DB, env, request, sid, day: q.get('d'), time: q.get('h') || '' }), 200, 'public, max-age=300');
+    }
     if (parts[0] === 'status') return await status(env.DB, env, request);
     // El código puede llevar «/» (ACA: «<provider>/<sensor>»), venga codificado o no.
     const sid = parts.slice(1).join('/');

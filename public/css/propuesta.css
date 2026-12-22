@@ -205,3 +205,14 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .pp-bad { outline: 2px solid #c62828; outline-offset: 4px; border-radius: 8px; background-color: #fdeeee; }
 .pp-check.pp-bad { padding: 8px; outline-offset: 0; }
 .pp-check input { flex: none; width: 20px; height: 20px; margin: 0; }
+
+/* Qué aportar: un descenso o un tramo nuevo */
+.pp-kind { margin: 18px 0 2px; font-size: 17px; }
+.pp-kind + p { margin: 0; color: #46596a; }
+.pp-opts button.main { background: #e0f4f2; border-color: #19a7a0; }
+.ds-find { display: grid; gap: 4px; font-weight: 700; }
+.ds-list { display: grid; gap: 8px; margin: 8px 0 14px; }
+.ds-list button { font: inherit; text-align: left; min-height: 48px; padding: 10px 14px; border: 1px solid #d3dde2; border-radius: 10px; background: #f6f8f9; color: #0f1f2a; cursor: pointer; overflow-wrap: anywhere; }
+.ds-list button:hover { background: #e9f6f5; border-color: #19a7a0; }
+.ds-list b, .ds-list small, .ds-sel b, .ds-sel small { display: block; } .ds-list small, .ds-sel small { color: #46596a; font-size: 14px; }
+.ds-sel { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; background: #e9f6f5; border-radius: 10px; padding: 8px 14px; margin: 0 0 16px; }

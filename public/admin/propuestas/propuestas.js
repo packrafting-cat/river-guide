@@ -1,9 +1,9 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=9';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=10';
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=2';
-import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=6';
+import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -152,6 +152,7 @@ async function open(id) {
     ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
     ${edit || preview ? '' : '<div id="dup"></div>'}
     <div id="ficha"></div>
+    ${descentInfo(cur)}
     <div class="acts">
       <span class="grow" id="meter"></span>
       <label class="chk" title="Si está marcado, la fila lleva fecha y cuenta como descenso y km de Packrafting.cat (calendario y estadísticas)"><input type="checkbox" id="ours"> Cuenta como descenso nuestro</label>
@@ -193,6 +194,15 @@ async function open(id) {
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };
 }
 
+/** El descenso de quien aporta el tramo (aparte de la ficha). */
+function descentInfo(p) {
+  let d = null;
+  try { d = JSON.parse(p.fields.descent || 'null'); } catch { /* nada */ }
+  if (!d) return '';
+  const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[d.feel];
+  const rows = [['Fecha', dmy(p.fields.date) || 'sin indicar'], ['Compañeros', (d.companions || []).join(', ')], ['Caudal', d.flow ? `${d.flow.v} ${d.flow.on === 'h' ? 'm' : 'm³/s'}` : ''], ['Sensación', feel], ['Notas', d.notes], ['Fotos y vídeos', d.albums]].filter(([, v]) => v);
+  return `<section class="pf-block"><h3>🛶 Descenso de quien aporta el tramo</h3><p>${rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p><small>Al pulsar «En la hoja» pasa a /admin/comunidad/ para publicarlo, salvo que marques «Cuenta como descenso nuestro».</small></p></section>`;
+}
 function renderDiff() {
   const el = $('#diff');
   if (!el) return;
@@ -222,13 +232,13 @@ async function save() {
   return true;
 }
 async function status(s, note) {
-  const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note }) });
+  const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
   if (!r.ok) { msg('No se ha podido cambiar el estado.', true); return; }
   const data = await r.json().catch(() => ({}));
   const id = cur.id;
   await load(id);
   const n = data.notification;
-  msg(`Estado: ${ST[s]}.${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}`);
+  msg(`Estado: ${ST[s]}.${data.descent ? ' El descenso del autor queda por revisar en /admin/comunidad/.' : ''}${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}`);
 }
 async function ai() {
   const b = $('#ai'); b.disabled = true; b.textContent = '✨ Pensando…';
@@ -245,7 +255,7 @@ async function ai() {
 
 // ---------- Paso a la hoja ----------
 const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90);
-const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${+iso.slice(8)}/${+iso.slice(5, 7)}/${iso.slice(0, 4)}` : '');
+const dmy = (iso) => (/^\d{4}(-\d{2})?$/.test(iso || '') ? iso.split('-').reverse().join('/') : /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${+iso.slice(8)}/${+iso.slice(5, 7)}/${iso.slice(0, 4)}` : '');
 const starsTxt = (n) => '⭐'.repeat(Math.max(0, Math.min(5, Number(n) || 0)));
 
 /** Enlace de una fuente de la propuesta (en la ficha publicada sale como botón de esa guía). */
@@ -260,7 +270,7 @@ function rowValues() {
   const desc = [f.description, f.logistics ? `Logística: ${f.logistics}` : ''].filter(Boolean).join('\n\n');
   const notes = [`Ruta aportada por ${cur.name || 'un colaborador'} desde /proponer/ (propuesta #${cur.id}, ${cur.created.slice(0, 10)}).`, f.pointsFrom ? `Embarque y desembarque tomados de ${f.pointsFrom}.` : '', !ours && f.date ? `Fecha del descenso: ${dmy(f.date)}.` : '', f.privateNotes || ''].filter(Boolean).join(' ');
   return {
-    'Río': f.river, 'Tramo': f.section, 'Dia': ours ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
+    'Río': f.river, 'Tramo': f.section, 'Dia': ours && f.date?.length === 10 ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
     'Cuenca Hidrográfica': f.basin, 'Inicio': f.putIn, 'Fin': f.takeOut, 'Ubicación': f.place || f.putIn, 'km': f.km, 'Duración': f.duration,
     'WW': starsTxt(f.ratingWW), 'Paisaje': starsTxt(f.ratingScenery), 'Rapidos, peligros o otros sitios de interés principal': f.highlights,
     'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Ideal Min': f.flowGoodMin, 'Caudal Ideal Max': f.flowGoodMax, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,

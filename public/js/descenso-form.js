@@ -1,0 +1,224 @@
+// Datos de un descenso (un día concreto en que alguien bajó un tramo). El mismo formulario se usa desde la ficha
+// del tramo, en /proponer/ → «Añadir un descenso» y al dar de alta un tramo nuevo.
+import { getMe } from './me.js?v=1';
+import { getSettings } from './settings.js?v=3';
+
+export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const pad = (n) => String(n).padStart(2, '0');
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+/** Fecha legible: día, «mayo 2024», «2024» o «Fecha sin indicar» (en trozos sueltos, para que se traduzcan). */
+export function dateHtml(d) {
+  const [y, m, x] = String(d || '').split('-').map(Number);
+  if (!y) return '<span>Fecha sin indicar</span>';
+  if (!m) return `<span>${y}</span>`;
+  return x ? `<span>${x} de ${MONTHS[m - 1]} de ${y}</span>` : `<span>${MONTHS[m - 1]}</span> <span>${y}</span>`;
+}
+export const FEEL = { low: '🟦 Poca agua', ok: '🟩 En su punto', high: '🟥 Mucha agua' };
+const cfs = () => getSettings().units?.flow === 'cfs';
+const nf = (n) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: Math.abs(n) < 10 ? 2 : Math.abs(n) < 100 ? 1 : 0, useGrouping: false });
+const CFS = 35.3147;
+export const flowText = (on, v) => (on === 'h' ? `${Number(v).toLocaleString('es-ES', { maximumFractionDigits: 2 })} m` : cfs() ? `${nf(v * CFS)} cfs` : `${nf(v)} m³/s`);
+export const isVideo = (u) => { try { return /(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/.test(new URL(u).hostname); } catch { return false; } };
+
+const key = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+let people = null;
+const loadPeople = () => (people ||= fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
+
+const MODES = [['day', 'Día exacto'], ['month', 'Mes y año'], ['year', 'Solo el año'], ['none', 'No la recuerdo']];
+const modeOf = (d, unknown) => (unknown ? 'none' : d?.length === 4 ? 'year' : d?.length === 7 ? 'month' : 'day');
+let seq = 0;
+
+/**
+ * Pinta el formulario en root. sid: tramo de la guía (con él se busca el caudal en el histórico; sin él, no).
+ * optional: la fecha puede quedar vacía (alta de un tramo). → { get(), check(), setDate(d) }
+ */
+export function mountDescentForm(root, { sid = null, value = {}, optional = false, onChange = () => {} } = {}) {
+  const n = ++seq, now = today(), year = now.slice(0, 4);
+  const st = { mode: modeOf(value.date, value.unknown), crew: [...(value.companions || [])], use: '', readings: null };
+  const f0 = value.flow?.v != null ? value.flow : {};
+  const unit = f0.on === 'h' ? 'h' : cfs() ? 'cfs' : 'q';
+  root.innerHTML = `<div class="ds">
+    <fieldset class="ds-date"><legend>¿Cuándo lo bajaste?</legend>
+      <div class="ds-chips">${MODES.map(([k, t]) => `<label><input type="radio" name="ds-mode-${n}" value="${k}"${st.mode === k ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
+      <div class="ds-row">
+        <label data-m="day"><span>Fecha</span><input type="date" data-d="day" min="1950-01-01" max="${now}" value="${value.date?.length === 10 ? esc(value.date) : ''}"></label>
+        ${sid ? `<label data-m="day"><span>Hora de inicio (opcional)</span><input type="time" data-d="time" value="${esc(value.time || '')}"></label>` : ''}
+        <label data-m="month"><span>Mes</span><select data-d="month"><option value="">Elige…</option>${MONTHS.map((m, i) => `<option value="${pad(i + 1)}"${value.date?.length === 7 && value.date.slice(5) === pad(i + 1) ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label data-m="month year"><span>Año</span><input type="number" inputmode="numeric" data-d="year" min="1950" max="${year}" placeholder="${year}" value="${value.date && value.date.length < 10 ? esc(value.date.slice(0, 4)) : ''}"></label>
+      </div></fieldset>
+    <div class="ds-f"><label for="ds-crew-${n}">¿Con quién? (opcional)</label>
+      <div class="ds-crew" data-crew></div>
+      <div class="ds-add"><input id="ds-crew-${n}" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="60" placeholder="Busca o escribe un nombre"><button type="button" class="ds-btn" data-addname>Añadir</button></div>
+      <div class="ds-sug" data-sug></div>
+      <small>Añádete también a ti. En la guía solo salen con su nombre quienes ya tienen ficha pública de compañero; los demás se cuentan sin nombrarlos.</small></div>
+    <fieldset class="ds-flow"><legend>¿Con cuánta agua? (opcional)</legend>
+      <div class="ds-hist" data-hist aria-live="polite" hidden></div>
+      <div class="ds-row"><label><span>Caudal o nivel, si lo sabes</span><input type="text" inputmode="decimal" data-d="flow" value="${f0.v != null ? esc(nf(f0.on !== 'h' && cfs() ? f0.v * CFS : f0.v)) : ''}"></label>
+        <label><span>Unidad</span><select data-d="unit">${[['q', 'm³/s'], ['cfs', 'cfs'], ['h', 'metros (nivel)']].map(([k, t]) => `<option value="${k}"${k === unit ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <p class="ds-warn" data-warn role="status" hidden></p>
+      <div class="ds-chips" role="group" aria-label="Sensación de agua">${Object.entries(FEEL).map(([k, t]) => `<button type="button" data-feel="${k}" aria-pressed="${value.feel === k}">${t}</button>`).join('')}</div></fieldset>
+    <label class="ds-f"><span>Notas del descenso (opcional)</span><textarea rows="3" maxlength="1500" data-d="notes" placeholder="Cómo fue, qué cambió en el río, árboles caídos, porteos…">${esc(value.notes || '')}</textarea></label>
+    <label class="ds-f"><span>Fotos y vídeos (opcional)</span><textarea rows="2" maxlength="5000" data-d="albums" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Un enlace por línea: Google Fotos, YouTube, Instagram…">${esc(value.albums || '')}</textarea></label>
+  </div>`;
+  const $ = (s) => root.querySelector(s), d = (k) => $(`[data-d="${k}"]`);
+  const crewIn = $(`#ds-crew-${n}`), sug = $('[data-sug]'), hist = $('[data-hist]'), warn = $('[data-warn]');
+  let feel = value.feel || '';
+
+  // ---------- Fecha
+  const readDate = () => {
+    if (st.mode === 'none') return '';
+    if (st.mode === 'day') return d('day').value;
+    const y = /^\d{4}$/.test(d('year').value) ? d('year').value : '';
+    return st.mode === 'year' ? y : y && d('month').value ? `${y}-${d('month').value}` : '';
+  };
+  const showMode = () => root.querySelectorAll('[data-m]').forEach((el) => { el.hidden = !el.dataset.m.split(' ').includes(st.mode); });
+
+  // ---------- Compañeros
+  const has = (name) => st.crew.some((x) => key(x) === key(name));
+  function drawCrew(list = []) {
+    const me = list.find((p) => p.id === getMe());
+    $('[data-crew]').innerHTML = st.crew.map((x, i) => {
+      const known = list.find((p) => key(p.name) === key(x));
+      return `<span class="ds-p"><span>${esc(x)}</span>${me && known === me ? ' <small>tú</small>' : list.length && !known ? ' <small>nuevo</small>' : ''}<button type="button" data-del="${i}" aria-label="Quitar">×</button></span>`;
+    }).join('');
+  }
+  async function add(name) {
+    const x = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (x && !has(x) && st.crew.length < 30) st.crew.push(x);
+    crewIn.value = ''; sug.innerHTML = '';
+    drawCrew(await loadPeople()); changed();
+  }
+  async function suggest() {
+    const k = key(crewIn.value), list = await loadPeople();
+    if (k !== key(crewIn.value)) return;
+    sug.innerHTML = !k ? '' : list.filter((p) => !has(p.name) && ` ${key(p.name)}`.includes(` ${k}`)).slice(0, 6).map((p) => `<button type="button" data-pick="${esc(p.name)}">${esc(p.name)}</button>`).join('');
+  }
+  const flushName = () => { // lo escrito y no añadido también cuenta
+    for (const x of crewIn.value.split(/[,;\n]/)) { const t = x.replace(/\s+/g, ' ').trim().slice(0, 60); if (t && !has(t)) st.crew.push(t); }
+    if (crewIn.value.trim()) { crewIn.value = ''; sug.innerHTML = ''; loadPeople().then(drawCrew); }
+  };
+  loadPeople().then((list) => {
+    const me = !value.companions && list.find((p) => p.id === getMe());
+    if (me && !has(me.name)) st.crew.unshift(me.name);
+    drawCrew(list);
+  });
+  drawCrew();
+
+  // ---------- Caudal: histórico de los medidores del tramo
+  const readFlow = () => {
+    const raw = d('flow').value.trim().replace(/\s/g, '').replace(',', '.');
+    if (!raw) return null;
+    const v = Number(raw), u = d('unit').value;
+    return { on: u === 'h' ? 'h' : 'q', v: u === 'cfs' ? v / CFS : v };
+  };
+  let asked = '', call = 0;
+  async function lookup() {
+    if (!sid) return;
+    const day = readDate();
+    if (day.length !== 10 || day < '1950-01-01' || day > today()) {
+      asked = ''; st.readings = null; st.use = ''; call++;
+      hist.hidden = false; hist.innerHTML = '<p>Con el día exacto buscamos el caudal en el histórico de los medidores del tramo.</p>';
+      return drawWarn();
+    }
+    const t = d('time').value, k = `${day}|${t}`;
+    if (k === asked) return;
+    asked = k;
+    const i = ++call;
+    hist.hidden = false; hist.innerHTML = '<p>Buscando el caudal de ese día…</p>';
+    const r = await fetch(`/api/flow/day?t=${encodeURIComponent(sid)}&d=${day}${t ? `&h=${t}` : ''}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    if (i !== call) return;
+    st.readings = r?.readings || [];
+    if (!st.readings.some((x) => x.key === st.use)) st.use = '';
+    drawHist(r);
+    onChange();
+  }
+  function drawHist(r) {
+    const list = st.readings || [];
+    if (!list.length) {
+      hist.innerHTML = !r ? '<p>Ahora no hemos podido consultar el histórico. Si sabes el caudal, escríbelo.</p>' : r.stations ? '<p>No tenemos el histórico de ese día. Si sabes el caudal, escríbelo.</p>' : '<p>Este tramo no tiene un medidor con datos. Si sabes el caudal, escríbelo.</p>';
+      return drawWarn();
+    }
+    hist.innerHTML = `<p><b>Esto marcaba el medidor ese día</b></p>${list.map((x) => {
+      const on = x.q ? 'q' : 'h', o = x[on], used = st.use === x.key;
+      return `<div class="ds-h"><div><b>${esc(flowText(on, o.v))}</b> <span>${o.at ? `lectura de las ${esc(new Date(o.at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))}` : 'media del día'}</span>
+        ${o.min !== o.max ? `<small>${esc(`entre ${flowText(on, o.min)} y ${flowText(on, o.max)}`)}</small>` : ''}<small>${esc(x.name)}</small>${x.reference ? '<small>Medidor orientativo: no mide el tramo.</small>' : ''}</div>
+        <button type="button" class="ds-btn" data-use="${esc(x.key)}" aria-pressed="${used}">${used ? '✓ Usado' : 'Usar este'}</button></div>`;
+    }).join('')}`;
+    drawWarn();
+  }
+  function drawWarn() {
+    const f = readFlow();
+    let t = '';
+    if (f && !Number.isFinite(f.v)) t = 'Escribe solo el número.';
+    else if (f && !st.use) {
+      const r = (st.readings || []).find((x) => !x.reference && x[f.on]), o = r?.[f.on];
+      if (o && (f.on === 'q' ? f.v < o.min * 0.7 || f.v > o.max * 1.3 : f.v < o.min - 0.2 || f.v > o.max + 0.2)) {
+        t = o.min === o.max ? `No coincide con el histórico: ese día la media fue de ${flowText(f.on, o.v)}. Revisa el valor y la fecha.` : `No coincide con el histórico: ese día hubo entre ${flowText(f.on, o.min)} y ${flowText(f.on, o.max)}. Revisa el valor y la fecha.`;
+      }
+    }
+    warn.hidden = !t; warn.textContent = t;
+  }
+
+  const changed = () => { drawWarn(); onChange(); };
+  root.addEventListener('input', (e) => {
+    if (e.target === crewIn) { suggest(); return; }
+    if (e.target.dataset.d === 'flow' && st.use) { st.use = ''; drawHist({ stations: 1 }); }
+    if (e.target.name === `ds-mode-${n}`) { st.mode = e.target.value; showMode(); }
+    changed();
+  });
+  root.addEventListener('change', (e) => { if (['day', 'time'].includes(e.target.dataset.d) || e.target.name === `ds-mode-${n}`) lookup(); });
+  crewIn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(crewIn.value); } });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('addname' in b.dataset) { add(crewIn.value); crewIn.focus(); }
+    else if (b.dataset.pick) add(b.dataset.pick);
+    else if (b.dataset.del) { st.crew.splice(Number(b.dataset.del), 1); loadPeople().then(drawCrew); changed(); }
+    else if (b.dataset.feel) { feel = feel === b.dataset.feel ? '' : b.dataset.feel; root.querySelectorAll('[data-feel]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.feel === feel))); changed(); }
+    else if (b.dataset.use) {
+      st.use = st.use === b.dataset.use ? '' : b.dataset.use;
+      if (st.use) { // el valor elegido se ve en el campo
+        const r = st.readings.find((x) => x.key === st.use), on = r.q ? 'q' : 'h', v = r[on].v;
+        d('unit').value = on === 'h' ? 'h' : cfs() ? 'cfs' : 'q';
+        d('flow').value = nf(on === 'q' && cfs() ? v * CFS : v);
+      } else d('flow').value = '';
+      drawHist({ stations: 1 });
+      changed();
+    }
+  });
+  showMode(); lookup();
+
+  return {
+    get() {
+      flushName();
+      const r = st.use && st.readings?.find((x) => x.key === st.use), date = readDate();
+      return { date, unknown: st.mode === 'none', time: (st.mode === 'day' && d('time')?.value) || '', companions: [...st.crew], feel,
+        flow: r ? { station: r.key, on: r.q ? 'q' : 'h' } : readFlow(), notes: d('notes').value.trim(), albums: d('albums').value.trim() };
+    },
+    /** → null o { el, box, text } con lo primero que hay que arreglar. */
+    check() {
+      const v = readDate(), box = $('.ds-date'), el = st.mode === 'day' ? d('day') : st.mode === 'month' && !d('month').value ? d('month') : d('year');
+      const blank = st.mode === 'day' ? !d('day').value && !d('day').validity.badInput : !d('year').value && !d('month').value;
+      if (st.mode !== 'none' && !v && !(optional && blank)) return { el, box, text: st.mode === 'day' ? 'Pon la fecha o elige otra opción si no recuerdas el día.' : 'Completa la fecha.' };
+      if (v && v < '1950') return { el, box, text: 'La fecha no es válida.' };
+      if (v > today().slice(0, v.length)) return { el, box, text: 'La fecha no puede ser futura.' };
+      const f = st.use ? null : readFlow();
+      if (f && !Number.isFinite(f.v)) return { el: d('flow'), box: $('.ds-flow'), text: 'Escribe solo el número.' };
+      return null;
+    },
+    setDate(v) {
+      st.mode = modeOf(v, false);
+      root.querySelector(`input[value="${st.mode}"]`).checked = true;
+      if (v.length === 10) d('day').value = v; else { d('year').value = v.slice(0, 4); if (v.length === 7) d('month').value = v.slice(5); }
+      showMode(); lookup();
+    },
+  };
+}
+
+/** Envía el descenso. → { ok } o { error } */
+export async function sendDescent(sid, v, cid, web = '') {
+  const r = await fetch('/api/community/descent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, sid, cid, web }) }).catch(() => null);
+  const j = r ? await r.json().catch(() => ({})) : {};
+  return r?.ok ? { ok: true } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
+}

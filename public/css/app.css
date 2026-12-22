@@ -578,3 +578,39 @@ a.cm-btn { text-decoration: none; }
 .legend i.nr-ring { background: #fff; border: 2.5px solid #2f6fae; box-shadow: none; }
 .warn.nr-warn { background: #eef4fb; color: #1d4e7a; border-left: 4px solid #2f6fae; }
 .variants-note { font-size: 13px; background: #fbf8fd; border-left: 4px solid #7b3fa0; padding: 7px 10px; border-radius: 8px; color: #4a2163; }
+
+/* Formulario de un descenso (js/descenso-form.js): ficha del tramo y /proponer/ */
+.ds { display: grid; gap: 16px; color: inherit; }
+.ds fieldset { border: 1px solid var(--line, #d3dde2); border-radius: 12px; margin: 0; padding: 6px 14px 14px; min-width: 0; }
+.ds legend, .ds-f > label, .ds-f > span { font-weight: 700; font-size: 15px; }
+.ds legend { padding: 0 6px; }
+.ds-f { display: grid; gap: 6px; min-width: 0; }
+.ds small { font-size: 13px; opacity: .8; line-height: 1.4; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ds-row label { flex: 1 1 140px; min-width: 0; display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.ds [hidden] { display: none; }
+.ds input:not([type=radio]), .ds select, .ds textarea, .ds-find input { font: inherit; font-size: 16px; font-weight: 400; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 9px 11px; border: 1px solid #b5c8cf; border-radius: 8px; background: var(--panel, #fff); color: inherit; }
+.ds-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ds-flow .ds-chips { margin-top: 12px; }
+.ds-chips label { position: relative; cursor: pointer; }
+.ds-chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ds-chips span, .ds-chips button, .ds-btn, .ds-sug button { font: inherit; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 14px; border: 1px solid #b5c8cf; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.ds-chips input:checked + span, .ds-chips button[aria-pressed="true"], .ds-btn[aria-pressed="true"] { background: #0b2230; border-color: #0b2230; color: #fff; }
+.ds-chips input:focus-visible + span, .ds button:focus-visible, .ds-list button:focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
+.ds-crew, .ds-sug { display: flex; flex-wrap: wrap; gap: 6px; }
+.ds-crew:empty, .ds-sug:empty { display: none; }
+.ds-p { display: inline-flex; align-items: center; gap: 6px; padding: 0 0 0 14px; border-radius: 999px; background: #dff3f1; color: #0f1f2a; overflow-wrap: anywhere; }
+.ds-p button { font: inherit; font-size: 20px; width: 40px; min-height: 40px; border: 0; background: none; color: inherit; cursor: pointer; }
+.ds-add { display: flex; gap: 8px; } .ds-add input { flex: 1; } .ds-btn { flex: none; font-weight: 700; }
+.ds-hist { background: #e6f1fa; color: #0f1f2a; border-radius: 10px; padding: 8px 12px; margin-top: 8px; font-size: 15px; }
+.ds-hist p { margin: 2px 0; }
+.ds-h { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0 4px; }
+.ds-h + .ds-h { border-top: 1px solid rgba(15, 31, 42, .15); }
+.ds-h > div { min-width: 0; } .ds-h div b { font-size: 18px; } .ds-h small { display: block; }
+.ds-warn { background: #fff1d2; color: #0f1f2a; border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; font-size: 14px; }
+.cm-dialog.ds-dialog { width: min(600px, 96vw); max-height: 92dvh; box-sizing: border-box; }
+.ds-form { display: grid; gap: 12px; } .ds-form .cm-msg { font-weight: 700; }
+.ds-what { font-size: 14px; margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #e9f6f5; color: #0f1f2a; } .ds-what a { color: #0b5f5c; font-weight: 700; }
+.tr-d-notes { white-space: pre-line; overflow-wrap: anywhere; }
+[data-theme=dark] .ds-dialog input:not([type=radio]), [data-theme=dark] .ds-dialog select, [data-theme=dark] .ds-dialog textarea { background: var(--bg); }
+[data-theme=dark] .ds-dialog .ds-chips input:checked + span, [data-theme=dark] .ds-dialog button[aria-pressed="true"] { background: #19a7a0; border-color: #19a7a0; color: #0b2230; }

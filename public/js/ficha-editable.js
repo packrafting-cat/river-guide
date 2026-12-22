@@ -71,7 +71,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
       <label><span>Lanzadera / logística</span>${select('transport', f.transport, TRANSPORTS, 'Elige…')}</label>
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
-      <label><span>Fecha del descenso</span><input class="pf-in" type="date" data-f="date" value="${esc(f.date || '')}"></label>
+      ${admin && !changed ? `<label><span>Fecha del descenso</span><input class="pf-in" type="${/^\d{4}(-\d{2})?$/.test(f.date || '') ? 'text' : 'date'}" data-f="date" value="${esc(f.date || '')}"></label>` : ''}
       <div class="pf-fact" role="group" aria-label="Aguas bravas"><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></div>
       <div class="pf-fact" role="group" aria-label="Paisaje"><span>Paisaje</span><span class="pf-stars" data-stars="ratingScenery">${stars(Number(f.ratingScenery) || 0)}</span></div>
     </div>

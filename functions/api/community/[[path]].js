@@ -8,8 +8,8 @@
  *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
- *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id? }], albums }] } (solo aprobados)
- *   POST /api/community/descent            → { sid, date, companions?, albums?, cid?, web? }
+ *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes? }] } (solo aprobados)
+ *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, cid?, web? }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
  * Administración (Authorization: Bearer ADMIN_TOKEN):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
@@ -25,7 +25,7 @@
  */
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { notifyAdmins, isAdmin } from '../../_lib/push.js';
-import { normalizeDescent, nameKey } from '../../_lib/descents.js';
+import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
@@ -50,8 +50,8 @@ async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, text TEXT, email TEXT, status TEXT, created TEXT, ip TEXT)'),
     db.prepare("CREATE TABLE IF NOT EXISTS cover_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, label TEXT NOT NULL, url TEXT, jpeg TEXT, credit TEXT NOT NULL, title TEXT, source TEXT, email TEXT, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)"),
     db.prepare("CREATE INDEX IF NOT EXISTS cover_status ON cover_proposals(status,target)"),
-    db.prepare('CREATE TABLE IF NOT EXISTS descents (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, date TEXT NOT NULL, companions TEXT NOT NULL, albums TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
   ]);
+  await ensureDescents(db);
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   ready = true;
 }
@@ -165,7 +165,7 @@ async function correction(request, env, db) {
   return json({ ok: true });
 }
 
-// Descensos aportados desde la ficha: solo la fecha es obligatoria. No salen hasta que se aprueban.
+// Descensos aportados: solo la fecha es obligatoria (o decir que no se recuerda). No salen hasta que se aprueban.
 async function addDescent(request, env, db) {
   const b = await body(request);
   if (b.web) return json({ ok: true, pending: true });
@@ -176,25 +176,30 @@ async function addDescent(request, env, db) {
   const ip = await ipHash(request);
   if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const cid = /^[\w-]{16,64}$/.test(String(b.cid || '')) ? await sha(`rg-cid:${b.cid}`) : null;
-  await db.prepare("INSERT INTO descents (sid, date, companions, albums, status, created, ip, cid) VALUES (?, ?, ?, ?, 'open', ?, ?, ?)")
-    .bind(b.sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), now(), ip, cid).run();
-  await notifyAdmins(db, { title: `Descenso nuevo · ${s.r} · ${s.s}`, body: [d.date, d.companions.join(', ')].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  await resolveFlow(d, { db, env, request, sid: b.sid });
+  await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created, ip, cid) VALUES (?, ?, ?, ?, ?, 'open', ?, ?, ?)")
+    .bind(b.sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), JSON.stringify(d.extra), now(), ip, cid).run();
+  await notifyAdmins(db, { title: `Descenso nuevo · ${s.r} · ${s.s}`, body: [d.date || 'Sin fecha', d.companions.join(', ')].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
   return json({ ok: true, pending: true });
 }
-const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums: JSON.parse(x.albums), type: 'descent' });
+const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums: JSON.parse(x.albums), data: undefined, extra: JSON.parse(x.data || '{}'), type: 'descent' });
 async function descentList(db, where, ...args) {
-  return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, status, created AS date, updated FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
+  return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, data, status, created AS date, updated FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
 }
 async function publicDescents(request, env, db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
   const list = await descentList(db, "sid = ? AND status = 'ok' ORDER BY day DESC LIMIT 100", sid);
-  // Quien tiene ficha pública en «Compañeros» se enlaza por su nombre.
+  // Solo salen con su nombre quienes tienen ficha pública en «Compañeros»; el resto se cuenta sin nombrarlo.
   let people = new Map();
   if (list.some((x) => x.companions.length)) {
     const r = await env.ASSETS.fetch(new URL('/data/companeros.json', request.url)).catch(() => null);
     if (r?.ok) people = new Map((await r.json()).map((c) => [nameKey(c.name), c.id]));
   }
-  return json({ descents: list.map((x) => ({ d: x.day, crew: x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })), albums: x.albums })) }, 200, { 'cache-control': 'public, max-age=60' });
+  return json({ descents: list.map((x) => {
+    const crew = x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })).filter((c) => c.id);
+    const { flow, time, feel, notes } = x.extra;
+    return { d: x.day, crew, others: x.companions.length - crew.length, albums: x.albums, time, feel, notes, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
+  }) }, 200, { 'cache-control': 'public, max-age=60' });
 }
 
 /** Suggestions are pending until an administrator explicitly approves them. */

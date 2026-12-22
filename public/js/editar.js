@@ -1,6 +1,6 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
-import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=9';
+import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=10';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 
@@ -27,6 +27,7 @@ async function start() {
   document.title = `Mejorar ${sec.river} · ${sec.section} · The River Guide`;
   root.innerHTML = `
     <p class="pp-msg">Estás editando <b>${esc(sec.river)} · ${esc(sec.section)}</b>. Pulsa sobre cualquier apartado para corregirlo o completarlo: lo que cambies se marca en amarillo. No se publica nada hasta que lo revisemos. <a href="${esc(sec.page || `/?t=${sid}`)}">Volver a la ficha</a></p>
+    <p class="pp-msg"><span>Aquí se cambia la ficha del tramo. ¿Solo quieres apuntar un día que lo bajaste?</span> <a href="/proponer/?descenso=${esc(sid)}">Añadir un descenso</a></p>
     <p class="pp-msg" id="msg" hidden></p>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">

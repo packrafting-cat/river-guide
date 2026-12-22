@@ -19,6 +19,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
+import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
 
@@ -36,7 +37,7 @@ const AI_PER_HOUR = 12;
 const GPX_MAX = 8e6;
 const AUDIO_MAX = 8e6;
 const MIN_TEXT = 40;
-const USES = ['abrir', 'gpx', 'guiado', 'texto', 'blanco', 'audio', 'enviada-gpx', 'enviada-sin-gpx'];
+const USES = ['abrir', 'gpx', 'guiado', 'texto', 'blanco', 'descenso', 'audio', 'enviada-gpx', 'enviada-sin-gpx'];
 const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml';
 const SYNC_DISPATCH = 'https://api.github.com/repos/packrafting-cat/river-guide/actions/workflows/sync-data.yml/dispatches';
 
@@ -67,12 +68,34 @@ async function ensure(db) {
 const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
   'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
   'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'pointsFrom', 'sources', 'wikilocUrl', 'photosUrl', 'videoUrl',
-  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park'];
+  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park', 'descent'];
+/** Datos del descenso de quien aporta la ruta (JSON); la fecha va en «date». */
+function cleanDescent(v) {
+  try {
+    const d = normalizeDescent({ ...JSON.parse(String(v).slice(0, 12000)), date: '', unknown: true });
+    if (d.error || !(d.companions.length || d.albums.length || Object.keys(d.extra).length)) return null;
+    return JSON.stringify({ companions: d.companions, albums: d.albums.join('\n'), ...d.extra });
+  } catch { return null; }
+}
+/** Al pasar la ruta a la hoja, el descenso de su autor queda pendiente en /admin/comunidad/ (una sola vez). */
+async function queueDescent(db, p, sid) {
+  const f = JSON.parse(p.fields || '{}');
+  if (p.kind === 'edit' || !/^[a-z0-9-]{1,140}$/.test(sid || '') || !(f.date || f.descent)) return false;
+  const d = normalizeDescent({ ...JSON.parse(f.descent || '{}'), date: f.date, unknown: !f.date });
+  if (d.error) return false;
+  await ensureDescents(db);
+  if ((await db.prepare('SELECT id FROM descents WHERE data LIKE ?').bind(`{"proposal":${p.id},%`).first())) return false;
+  if (d.extra.flow) d.extra.flow.src = 'own';
+  await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created) VALUES (?, ?, ?, ?, ?, 'open', ?)")
+    .bind(sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), JSON.stringify({ proposal: p.id, by: p.name || '', ...d.extra }), now()).run();
+  return true;
+}
 function cleanFields(f) {
   const out = {};
   for (const k of FIELDS) {
     const v = f?.[k];
     if (v == null || v === '') continue;
+    if (k === 'descent') { const d = cleanDescent(v); if (d) out.descent = d; continue; }
     out[k] = String(v).slice(0, k === 'story' ? 12000 : k === 'description' || k === 'highlights' || k === 'privateNotes' ? 4000 : 600).trim();
   }
   // Coordenadas: solo números posibles («(vacío)» = borrada a propósito en una mejora).
@@ -259,7 +282,7 @@ export async function onRequest({ request, env, params }) {
   if (parts[0] === 'transcribir' && m === 'POST') return transcribe(request, env, db);
   if (parts[0] === 'uso' && m === 'POST') {
     const b = await request.json().catch(() => null);
-    if (USES.slice(0, 5).includes(b?.e)) await countUse(db, b.e);
+    if (USES.slice(0, 6).includes(b?.e)) await countUse(db, b.e);
     return new Response(null, { status: 204 });
   }
   if (parts[0] === 'uso' && m === 'GET') {
@@ -348,7 +371,7 @@ export async function onRequest({ request, env, params }) {
     if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
-    const previous = await db.prepare('SELECT status FROM proposals WHERE id = ?').bind(id).first();
+    const previous = await db.prepare('SELECT id, status, kind, name, fields FROM proposals WHERE id = ?').bind(id).first();
     if (!previous) return json({ error: 'No existe' }, 404);
     const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?')
       .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status).run();
@@ -371,7 +394,8 @@ export async function onRequest({ request, env, params }) {
         } else notification = { sent: 0, gone: 0, failed: 0 };
       } catch { notification = { error: true }; }
     }
-    return json({ ok: true, notification });
+    const descent = b.status === 'imported' && previous.status !== 'imported' && !b.ours ? await queueDescent(db, previous, b.sid).catch(() => false) : false;
+    return json({ ok: true, notification, descent });
   }
 
   if (m === 'DELETE') {
