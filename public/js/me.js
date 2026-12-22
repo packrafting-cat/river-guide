@@ -7,5 +7,5 @@ export function setMe(id) {
   try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch { /* sin almacenamiento */ }
   document.dispatchEvent(new CustomEvent('rg:me', { detail: id || '' }));
 }
-/** Descensos de un compañero en calendar.json (el titular del registro cuenta todas las filas con descensos o km). */
-export const descentsOf = (cal, c) => cal.filter((e) => !e.v && (c.owner || (e.p || []).includes(c.id)));
+/** Descensos de un compañero en calendar.json (el titular del registro cuenta todas las filas con descensos o km, pero no los de la comunidad en los que no iba). */
+export const descentsOf = (cal, c) => cal.filter((e) => !e.v && ((c.owner && !e.cm) || (e.p || []).includes(c.id)));

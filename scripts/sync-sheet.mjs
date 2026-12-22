@@ -24,6 +24,7 @@
  *   SHEET_ID                     ID de la hoja (por defecto, la hoja de rutas de Packrafting.cat)
  *   SHEET_RANGE                  Rango a leer (por defecto «Rutas»)
  */
+import { mergeCommunity } from './community-descents.mjs';
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -584,8 +585,9 @@ async function main() {
     sourceModified = await sheetModifiedTime(token);
     await loadPicks();
     await loadWikilocGpx();
+    await loadCommunity();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -669,6 +671,7 @@ async function main() {
     s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
   }
   await extractVariants(sections, tracks);
+  if (rows) await addCommunity(sections);
   // Configuración editorial independiente de la hoja; nunca convierte una referencia en medidor propio.
   applyGaugeReferences(sections, JSON.parse(await readFile(path.join(ROOT, 'scripts', 'gauge-references.json'), 'utf8')));
   if (rows) await writeRepeatRedirects(sections);
@@ -776,7 +779,7 @@ async function writeExpeditions(sections) {
     const start = isoDate(g('a')), end = isoDate(g('b'));
     const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
     const set = new Set(ids);
-    const desc = calendar.entries.filter((e) => e.id && !e.v && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const desc = calendar.entries.filter((e) => e.id && !e.v && !e.cm && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
     const days = new Set(desc.map((e) => e.d)).size;
     const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
@@ -1149,15 +1152,19 @@ async function writeSheetIssues(rows, sections) {
   }
 }
 
+/** Titular del registro: la hoja es su paddle log. */
+const sheetOwner = () => COMP.list.find((c) => /^sergi tur\b/.test(nameKey(c.name)) || c.variants.some((v) => /^sergi tur\b/.test(nameKey(v))));
+
 async function writeCompanions(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const rows = [...ROWCOMP.values()];
   // Titular del registro (Sergi): la hoja es su paddle log. Sus descensos son las filas con fecha y con «#» o «Km1»
   // (sus km personales), no las de «Compañeros lista». Las filas sin descensos ni km son visitas y no cuentan.
-  const owner = COMP.list.find((c) => /^sergi tur\b/.test(nameKey(c.name)) || c.variants.some((v) => /^sergi tur\b/.test(nameKey(v))));
+  const owner = sheetOwner();
   const ownerStats = () => {
-    const mine = calendar.entries.filter((e) => !e.v);
-    const dated = mine.map((e) => e.d).sort();
+    // Los de la comunidad («cm») solo cuentan si iba en ellos.
+    const mine = [...calendar.entries, ...CMSUM.approx].filter((e) => !e.v && (!e.cm || (e.p || []).includes(owner.id)));
+    const dated = mine.map((e) => e.d).filter((d) => d.length === 10).sort();
     return {
       descents: mine.length, days: new Set(dated).size, first: dated[0] || null, last: dated.at(-1) || null,
       rivers: new Set(mine.map((e) => normName(e.r))).size, km: Math.round(mine.reduce((t, e) => t + (e.kp || 0), 0)),
@@ -1166,7 +1173,7 @@ async function writeCompanions(sections) {
   };
   const stats = (id) => {
     if (owner && id === owner.id) return ownerStats();
-    const mine = rows.filter((x) => x.ids.includes(id) && !x.v); // las visitas no cuentan como descensos
+    const mine = [...rows, ...CMSUM.rows].filter((x) => x.ids.includes(id) && !x.v); // las visitas no cuentan como descensos
     const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
     const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
     return {
@@ -1658,6 +1665,29 @@ function calendarRow(get, s, row) {
 // falta o es el logo de relleno; la galería se añade a la ficha.
 let PICKS = {};
 let picksHash = null;
+// ------------------------------------- descensos aportados desde la web y aprobados (/admin/comunidad/)
+let COMMUNITY = [];
+let CMSUM = { approx: [], rows: [] };
+async function loadCommunity() {
+  const file = path.join(CACHE, 'community-descents.json'); // última lista buena (solo datos públicos)
+  try {
+    const r = await fetch(`${process.env.PUSH_BASE || SITE}/api/community/descents`, { headers: { 'user-agent': 'river-guide-sync' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const list = (await r.json()).descents;
+    if (!Array.isArray(list)) throw new Error('respuesta no válida');
+    COMMUNITY = list.filter((x) => /^[a-z0-9-]+$/.test(x.sid || '') && /^(\d{4}(-\d{2}(-\d{2})?)?)?$/.test(x.d ?? '-'));
+    await writeIfChanged(file, COMMUNITY);
+  } catch (e) {
+    console.log(`Descensos de la comunidad: no se pudieron leer (${e.message}); se usa la última lista.`);
+    try { COMMUNITY = JSON.parse(await readFile(file, 'utf8')); } catch { COMMUNITY = []; }
+  }
+}
+async function addCommunity(sections) {
+  const fix = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
+  CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id });
+  await writeIfChanged(path.join(OUT, 'descensos-aprox.json'), CMSUM.approx);
+  console.log(`Descensos de la comunidad: ${CMSUM.added} añadidos (${CMSUM.approx.length} sin día exacto), ${CMSUM.joined} unidos a uno que ya constaba, ${CMSUM.skipped} sin ficha.`);
+}
 async function loadPicks() {
   const base = process.env.PUSH_BASE || SITE;
   try {

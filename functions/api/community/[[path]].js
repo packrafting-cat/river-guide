@@ -8,6 +8,7 @@
  *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
+ *   GET  /api/community/descents           → todos los aprobados, para la sincronización: { descents: [{ sid, d, p: [ids públicos], po }] }
  *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
@@ -186,15 +187,22 @@ const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums:
 async function descentList(db, where, ...args) {
   return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, data, status, created AS date, updated FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
 }
+/** Personas con ficha pública: clave del nombre → id. */
+async function publicPeople(request, env) {
+  const r = await env.ASSETS.fetch(new URL('/data/companeros.json', request.url)).catch(() => null);
+  return r?.ok ? new Map((await r.json()).map((c) => [nameKey(c.name), c.id])) : null;
+}
+async function allDescents(request, env, db) {
+  const people = await publicPeople(request, env);
+  if (!people) return json({ error: 'No se ha podido leer la lista de compañeros' }, 503);
+  const list = await descentList(db, "status = 'ok' ORDER BY id");
+  return json({ descents: list.map((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; return { sid: x.sid, d: x.day, p, po: x.companions.length - p.length }; }) });
+}
 async function publicDescents(request, env, db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
   const list = await descentList(db, "sid = ? AND status = 'ok' ORDER BY day DESC LIMIT 100", sid);
   // Solo salen con su nombre quienes tienen ficha pública en «Compañeros»; el resto se cuenta sin nombrarlo.
-  let people = new Map();
-  if (list.some((x) => x.companions.length)) {
-    const r = await env.ASSETS.fetch(new URL('/data/companeros.json', request.url)).catch(() => null);
-    if (r?.ok) people = new Map((await r.json()).map((c) => [nameKey(c.name), c.id]));
-  }
+  const people = (list.some((x) => x.companions.length) && await publicPeople(request, env)) || new Map();
   return json({ descents: list.map((x) => {
     const crew = x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })).filter((c) => c.id);
     const { flow, time, feel, notes, portage, portages, hazards, minutes, craft } = x.extra;
@@ -420,6 +428,7 @@ export async function onRequest({ request, env, params }) {
     if(m==='GET'&&cover)return coverImage(db,Number(cover[1]));
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
+    if (m === 'GET' && route === 'descents') return allDescents(request, env, db);
     if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));
     if (m === 'POST' && route === 'descent') return addDescent(request, env, db);
     if (m === 'GET' && route === 'mine') return mine(request, db);

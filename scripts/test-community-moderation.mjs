@@ -120,6 +120,7 @@ test('moderación: envío, cola privada, aplicación, perfil público, Mi guía 
   const mine=(await cr('mine',undefined,false,'?cid='+cid)).j;
   assert.equal(mine.corrections[0].status,'done');assert.equal(mine.descents[0].status,'ok');assert.equal(mine.coverProposals[0].status,'ok');
   assert.equal((await cr('descents/test-river')).j.descents.length,1);
+  assert.deepEqual((await cr('descents')).j.descents,[{sid:'test-river',d:'2025-01-01',p:[],po:0}]);
   assert.equal((await cr('covers')).j.covers['event:test-event'].url,image);
   // Desactivar avisos no desactiva la moderación.
   assert.equal((await cr('notice-preference',{cid,endpoint:ep,on:false})).j.subscribed,false);

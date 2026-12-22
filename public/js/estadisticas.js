@@ -1,6 +1,7 @@
 // 42 + 43 · Estadísticas y km personales: km remados, descensos, días, ríos y países, por año, mes, río,
 // país y dificultad. Datos: /data/calendar.json. Solo cuentan los descensos reales: «n» = columna «#»
-// (descensos de la fila) y «kp» = columna «Km1» (km remados). Las visitas sin descenso («v») no suman.
+// (descensos de la fila) y «kp» = columna «Km1» (km remados). «cm» = aportado por la comunidad: cuenta 1 y los km
+// del tramo, pero no para el objetivo anual. /data/descensos-aprox.json trae los que no tienen día exacto. Las visitas sin descenso («v») no suman.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -17,13 +18,16 @@ const countriesOf = (e) => e.cs || String(e.c || '').split(/\s*,\s*/).filter(Boo
 const cal = (q) => `/calendario/?${new URLSearchParams(q)}`;
 
 const params = new URLSearchParams(location.search);
-const st = { year: params.get('año') || '', at: params.get('tipo') || '' };
+const st = { year: params.get('año') || '', at: params.get('tipo') || '', who: params.get('quien') || '' };
+const isDay = (d) => d.length === 10;
+const dayCount = (l) => new Set(l.map((e) => e.d).filter(isDay)).size;
 let all = [];
 
 function save() {
   const p = new URLSearchParams();
   if (st.year) p.set('año', st.year);
   if (st.at) p.set('tipo', st.at);
+  if (st.who) p.set('quien', st.who);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -32,7 +36,7 @@ function summary(list) {
   return {
     km: done.reduce((a, e) => a + kmOf(e), 0),
     n: done.reduce((a, e) => a + nOf(e), 0),
-    days: new Set(done.map((e) => e.d)).size,
+    days: dayCount(done),
     rivers: new Set(done.filter(nOf).map((e) => norm(e.r))).size,
     countries: new Set(done.filter(nOf).flatMap(countriesOf).filter(Boolean)).size,
   };
@@ -46,7 +50,7 @@ function groupBy(list, keyOf, labelOf = (e, k) => k) {
     for (const k of [].concat(keyOf(e)).filter((x) => x != null && x !== '')) {
       if (!m.has(k)) m.set(k, { key: k, label: labelOf(e, k), km: 0, n: 0, days: new Set() });
       const g = m.get(k);
-      g.km += kmOf(e); g.n += nOf(e); g.days.add(e.d);
+      g.km += kmOf(e); g.n += nOf(e); if (isDay(e.d)) g.days.add(e.d);
     }
   }
   return [...m.values()].map((g) => ({ ...g, days: g.days.size }));
@@ -57,14 +61,14 @@ const bar = (v, max, color = '') => `<span class="st-bar"><i style="width:${max 
 function table(rows, { head, cols, max, link, color }) {
   if (!rows.length) return '<p class="idx-empty">Sin datos.</p>';
   return `<table class="st-table"><thead><tr>${head.map((h, i) => `<th${i ? ' class="num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>
-    <th scope="row">${link ? `<a href="${esc(link(r))}">${esc(r.label)}</a>` : esc(r.label)}${bar(r[max], Math.max(...rows.map((x) => x[max])), color && color(r))}</th>
+    <th scope="row">${link && link(r) ? `<a href="${esc(link(r))}">${esc(r.label)}</a>` : esc(r.label)}${bar(r[max], Math.max(...rows.map((x) => x[max])), color && color(r))}</th>
     ${cols.map((c) => `<td class="num">${c(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 function goalCard(list, year) {
   const goal = GOALS[year];
   if (!goal) return '';
-  const km = summary(list.filter((e) => e.d.startsWith(`${year}-`))).km;
+  const km = summary(list.filter((e) => !e.cm && e.d.startsWith(`${year}-`))).km;
   const pct = Math.min(100, (km / goal) * 100);
   const now = new Date();
   const left = year === now.getFullYear() ? Math.max(0, Math.ceil((new Date(year, 11, 31) - now) / 864e5)) : 0;
@@ -80,7 +84,8 @@ function goalCard(list, year) {
 
 function render() {
   save();
-  let list = all.filter((e) => !st.year || e.d.startsWith(`${st.year}-`));
+  let list = all.filter((e) => !st.year || e.d.startsWith(st.year));
+  if (st.who) list = list.filter((e) => (st.who === 'cm') === !!e.cm);
   if (st.at === 'at') list = list.filter((e) => e.at);
   if (st.at === 'ww') list = list.filter((e) => !e.at);
   const s = summary(list);
@@ -91,20 +96,20 @@ function render() {
   const done = list.filter((e) => !e.v);
   const visits = list.length - done.length;
   if (!done.length) { $('#st-out').innerHTML = '<p class="idx-empty">No hay descensos en este periodo.</p>'; return; }
-  let html = goalCard(all, Number(st.year) || new Date().getFullYear());
+  let html = st.who === 'cm' ? '' : goalCard(all, Number(st.year) || new Date().getFullYear());
 
   // Por año (con todos los años) o por mes (con un año)
   if (!st.year) {
-    const years = groupBy(list, (e) => e.d.slice(0, 4)).sort((a, b) => b.key.localeCompare(a.key));
-    for (const y of years) { const ys = summary(list.filter((e) => e.d.startsWith(`${y.key}-`))); y.rivers = ys.rivers; y.countries = ys.countries; }
+    const years = groupBy(list, (e) => e.d.slice(0, 4) || 'sin', (e, k) => (k === 'sin' ? 'Sin fecha' : k)).sort((a, b) => b.key.localeCompare(a.key));
+    for (const y of years) { const ys = summary(list.filter((e) => (y.key === 'sin' ? !e.d : e.d.startsWith(y.key)))); y.rivers = ys.rivers; y.countries = ys.countries; }
     html += `<section class="sect"><h2>Año a año</h2>${table(years, {
       head: ['Año', 'Km', 'Descensos', 'Días', 'Ríos', 'Países', 'Km/día'], max: 'km',
-      link: (r) => `?${new URLSearchParams({ año: r.key, ...(st.at ? { tipo: st.at } : {}) })}`,
-      cols: [(r) => `<b>${fmt(r.km)}</b>`, (r) => fmt(r.n), (r) => fmt(r.days), (r) => fmt(r.rivers), (r) => fmt(r.countries), (r) => fmt(r.km / r.days, 1)],
+      link: (r) => (r.key === 'sin' ? '' : `?${new URLSearchParams({ año: r.key, ...(st.at ? { tipo: st.at } : {}), ...(st.who ? { quien: st.who } : {}) })}`),
+      cols: [(r) => `<b>${fmt(r.km)}</b>`, (r) => fmt(r.n), (r) => fmt(r.days), (r) => fmt(r.rivers), (r) => fmt(r.countries), (r) => (r.days ? fmt(r.km / r.days, 1) : '–')],
     })}</section>`;
   }
   const months = MONTHS.map((m, i) => ({ i, km: 0, n: 0, days: new Set() }));
-  for (const e of done) { const m = months[Number(e.d.slice(5, 7)) - 1]; m.km += kmOf(e); m.n += nOf(e); m.days.add(e.d); }
+  for (const e of done) { const m = months[Number(e.d.slice(5, 7)) - 1]; if (!m) continue; m.km += kmOf(e); m.n += nOf(e); if (isDay(e.d)) m.days.add(e.d); }
   const maxM = Math.max(...months.map((m) => m.km));
   html += `<section class="sect"><h2>${st.year ? `Mes a mes en ${st.year}` : 'Por mes (todos los años)'}</h2>
     <div class="st-months">${months.map((m) => {
@@ -143,9 +148,9 @@ function render() {
   })}</section>`;
 
   // Récords
-  const byDay = groupBy(list, (e) => e.d).sort((a, b) => b.km - a.km);
-  const longest = done.slice().sort((a, b) => kmOf(b) - kmOf(a))[0];
-  const bestMonth = groupBy(list, (e) => e.d.slice(0, 7)).sort((a, b) => b.km - a.km)[0];
+  const byDay = groupBy(list.filter((e) => isDay(e.d)), (e) => e.d).sort((a, b) => b.km - a.km);
+  const longest = done.filter((e) => isDay(e.d)).sort((a, b) => kmOf(b) - kmOf(a))[0];
+  const bestMonth = groupBy(list.filter((e) => e.d.length > 4), (e) => e.d.slice(0, 7)).sort((a, b) => b.km - a.km)[0];
   const most = rivers.slice().sort((a, b) => b.n - a.n || b.days - a.days)[0];
   const dLabel = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
   const recs = [
@@ -153,11 +158,13 @@ function render() {
     longest && kmOf(longest) && ['Descenso más largo', `${fmt(kmOf(longest), 1)} km`, `${longest.id ? `<a href="/?t=${encodeURIComponent(longest.id)}">` : ''}${esc(longest.r)}${longest.s ? ` · ${esc(longest.s)}` : ''}${longest.id ? '</a>' : ''} <small>(${esc(dLabel(longest.d))})</small>`],
     bestMonth && ['Mes con más km', `${fmt(bestMonth.km)} km`, `<a href="${cal({ año: bestMonth.key.slice(0, 4), mes: bestMonth.key })}">${MONTHS_L[Number(bestMonth.key.slice(5)) - 1]} de ${bestMonth.key.slice(0, 4)}</a>`],
     most && ['Río más repetido', `${fmt(most.n)} descensos`, `<a href="${cal({ q: most.label, ambito: 'all', tipo: 'desc' })}">${esc(most.label)}</a> <small>(${fmt(most.days)} días)</small>`],
-    ['Media por día remado', `${fmt(s.km / s.days, 1)} km`, `${fmt(s.n / s.days, 1)} descensos por día`],
+    s.days && ['Media por día remado', `${fmt(s.km / s.days, 1)} km`, `${fmt(s.n / s.days, 1)} descensos por día`],
   ].filter(Boolean);
   html += `<section class="sect"><h2>Récords</h2><div class="st-recs">${recs.map(([t, v, d]) => `<div class="st-rec"><small>${t}</small><b>${v}</b><span>${d}</span></div>`).join('')}</div></section>`;
 
   html += `<p class="note st-note">Los km son los remados de verdad (columna «Km1» de la hoja) y los descensos, los de la columna «#» (un tramo bajado dos veces cuenta dos).${visits ? ` ${visits} visita${visits > 1 ? 's' : ''} a ríos que no bajamos no cuenta${visits > 1 ? 'n' : ''}: <a href="${cal({ tipo: 'vis', ...(st.year ? { año: st.year } : { ambito: 'all' }) })}">verlas en el calendario</a>.` : ''} Solo salen los descensos con fecha.</p>`;
+  const cm = done.filter((e) => e.cm).length;
+  if (cm) html += '<p class="note st-note">Los descensos aportados por la comunidad suman uno cada uno, con los km del tramo, y no cuentan para el objetivo del año.</p>';
   $('#st-out').innerHTML = html;
 }
 
@@ -165,10 +172,13 @@ async function init() {
   try { all = await (await fetch('/data/calendar.json', { cache: 'no-store' })).json(); } catch {
     $('#st-out').innerHTML = '<p class="idx-empty">No se pudieron cargar los datos.</p>'; return;
   }
-  const years = [...new Set(all.filter((e) => !e.v).map((e) => e.d.slice(0, 4)))].sort().reverse();
+  const approx = await fetch('/data/descensos-aprox.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  all = all.concat(approx);
+  const years = [...new Set(all.filter((e) => !e.v && e.d).map((e) => e.d.slice(0, 4)))].sort().reverse();
   $('#st-year').innerHTML += years.map((y) => `<option>${y}</option>`).join('');
   if (st.year && !years.includes(st.year)) st.year = '';
   $('#st-year').value = st.year; $('#st-at').value = st.at;
+  if ($('#st-who')) { $('#st-who').value = st.who; $('#st-who').addEventListener('change', (e) => { st.who = e.target.value; render(); }); }
   $('#st-year').addEventListener('change', (e) => { st.year = e.target.value; render(); });
   $('#st-at').addEventListener('change', (e) => { st.at = e.target.value; render(); });
   render();

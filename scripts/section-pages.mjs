@@ -875,6 +875,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const descentsOf = (x) => {
     const byDay = new Map();
     for (const e of new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])) {
+      if (e.cm) continue; // los de la comunidad los pinta js/descensos.js con todos sus datos
       const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set(), info: [] };
       for (const id of e.p || []) o.ids.add(id);
       for (const u of e.f || []) o.albums.add(u);
