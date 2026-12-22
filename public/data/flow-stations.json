@@ -165,6 +165,16 @@
   },
   {
     "src": "cfr-toscana",
+    "id": "TOS02004165",
+    "name": "Ponte di Campia",
+    "url": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004165&type=idro",
+    "tramos": [],
+    "referenceTramos": [
+      "serchio-t1-castenuovo-campia"
+    ]
+  },
+  {
+    "src": "cfr-toscana",
     "id": "TOS02004195",
     "name": "Calavorno",
     "url": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004195&type=idro",

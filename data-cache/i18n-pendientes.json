@@ -1235,6 +1235,17 @@
    "example": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/"
   },
   {
+   "t": "CFR Toscana",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
+  },
+  {
    "t": "· Tara - Đurđevića Tara",
    "pages": 7,
    "langs": [
@@ -1442,17 +1453,6 @@
     "it"
    ],
    "example": "/rios/ganges/dia-2-wet-ganges-expedition-india/"
-  },
-  {
-   "t": "CFR Toscana",
-   "pages": 6,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   },
   {
    "t": "Packrafting sur l'Orb avec un débit de juste 1m³/s.",
