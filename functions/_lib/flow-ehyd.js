@@ -25,7 +25,7 @@ export function parseEhyd(data, sid) {
  * Land Tirol trae las últimas 24 h de sus estaciones (no las de TIWAG, como Magerbach). Codificación Windows-1252.
  * Columnas: nombre;número;río;parámetro;hora ISO;valor;unidad;…
  */
-const TIROL_W = 'https://wiski.tirol.gv.at/hydro/ogd/OGD_W.csv';
+const TIROL_W = 'https://hydro.tirol.gv.at/ogd/OGD_W.csv';
 const TIROL_LEVEL = new Set(['202036']); // Landeck-Bruggen (Sanna)
 export function parseTirolLevels(csv, sid) {
   const out = [];
