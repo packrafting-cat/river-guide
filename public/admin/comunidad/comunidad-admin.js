@@ -47,6 +47,24 @@ function descentItem(c, closed = false) {
     <div class="acts">${c.status !== 'ok' ? `<button class="ok" onclick="rgSet('descent', ${c.id}, 'ok')">Publicar</button>` : ''}${c.status !== 'rejected' ? `<button class="no" onclick="rgSet('descent', ${c.id}, 'rejected')">${closed ? 'Retirar' : 'Descartar'}</button>` : ''}</div></div>`;
 }
 
+// Las fotos pendientes no se cargan automáticamente desde servidores de terceros.
+let previews=[];
+function coverItem(c,closed=false){
+  const u=https(c.url),src=https(c.source);
+  const target=c.target.split(':')[1],exp=c.target.startsWith('expedition:');
+  const publicLink=exp?'/expediciones/#'+encodeURIComponent(target):'/calendario/?vista='+(target.startsWith('hist-')?'historico':'proximos')+'#event-'+encodeURIComponent(target);
+  const stat={ok:'✓ publicada',rejected:'descartada',superseded:'sustituida'};
+  return '<div class="item"><div class="meta"><span class="tag">'+(exp?'Expedición':'Evento')+'</span><b>'+esc(c.label)+'</b> · '+date(c.date)+(closed?' <span class="tag '+(c.status==='ok'?'okk':'rej')+'">'+esc(stat[c.status]||c.status)+'</span>':'')+'<a class="goto" href="'+esc(publicLink)+'" target="_blank" rel="noopener">Abrir ficha ↗</a></div>'+
+    '<p><b>Autor:</b> '+esc(c.credit)+(c.title?' · '+esc(c.title):'')+'</p>'+
+    (c.email?'<p class="meta">Contacto privado: '+esc(c.email)+'</p>':'')+
+    '<p>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a>':c.uploaded?'<button type="button" onclick="rgPreviewCover('+c.id+',this)">Ver foto subida</button>':'Foto no disponible')+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">Fuente ↗</a>':'')+'</p>'+
+    (!closed?'<p class="meta">El remitente ha declarado disponer de permiso de publicación. Verifica que la imagen corresponde al evento o lugar.</p><div class="acts"><button class="ok" onclick="rgSet(\'cover\','+c.id+',\'ok\')">Aprobar y aplicar</button><button class="no" onclick="rgSet(\'cover\','+c.id+',\'rejected\')">Descartar</button></div>':c.status==='ok'?'<button class="no" onclick="rgSet(\'cover\','+c.id+',\'rejected\')">Retirar portada</button>':'')+'</div>';
+}
+window.rgPreviewCover=async(id,b)=>{
+  b.disabled=true;try{const r=await api('admin/cover-photo/'+id);if(!r.ok)throw Error('No se pudo cargar la foto.');const url=URL.createObjectURL(await r.blob());previews.push(url);const img=document.createElement('img');img.className='cover-preview';img.src=url;img.alt='Foto propuesta';b.parentElement.after(img);b.textContent='Foto cargada';}
+  catch(e){alert(e.message);b.disabled=false;}
+};
+
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
 $('#conn').addEventListener('click', async () => {
   const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
@@ -56,6 +74,8 @@ $('#conn').addEventListener('click', async () => {
 
 async function setStatus(kind, id, status) {
   if(kind==='companion'&&status==='done'&&!confirm('¿Confirmas que has revisado la propuesta, incluida la identidad y los permisos?'))return;
+  if(kind==='cover'&&status==='ok'&&!confirm('¿Has comprobado que es una fotografía real del evento, expedición o destino y que dispone de permiso de publicación? Se aplicará a las páginas vinculadas.'))return;
+  if(kind==='cover'&&status==='rejected'&&!confirm('¿Descartar o retirar esta foto?'))return;
   const r = await api(`admin/${kind}/${id}`, { method: 'POST', body: JSON.stringify({ status }) });
   if (!r.ok) {const j=await r.json().catch(()=>({}));alert(j.error||'No se ha podido guardar.');}
   load();
@@ -76,6 +96,9 @@ async function load() {
     <div class="acts">${c.status === 'ok' ? `<button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Retirar</button>` : `<button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button>`}</div></div>`).join('') : '<p class="empty">Todavía no hay comentarios revisados.</p>';
   $('#descents').innerHTML = (d.descents || []).length ? d.descents.map((c) => descentItem(c)).join('') : '<p class="empty">No hay descensos pendientes.</p>';
   $('#descentsClosed').innerHTML = (d.descentsClosed || []).length ? d.descentsClosed.map((c) => descentItem(c, true)).join('') : '<p class="empty">Ninguno todavía.</p>';
+  for(const url of previews)URL.revokeObjectURL(url);previews=[];
+  $('#coverProposals').innerHTML=(d.coverProposals||[]).length?d.coverProposals.map(c=>coverItem(c)).join(''):'<p class="empty">No hay fotos pendientes.</p>';
+  $('#coverClosed').innerHTML=(d.coverClosed||[]).length?d.coverClosed.map(c=>coverItem(c,true)).join(''):'<p class="empty">Todavía no hay fotos revisadas.</p>';
   // The same corrections queue combines route corrections and companion proposals.
   const queue=[...d.corrections,...(d.companionProposals||[])].sort((a,b)=>a.date.localeCompare(b.date));
   $('#corrections').innerHTML=queue.length?queue.map(c=>c.type==='companion'?cpItem(c):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join(''):'<p class="empty">No hay correcciones abiertas.</p>';

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
+import { stockPhoto } from '../public/js/event-photos.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -233,7 +234,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=3">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=6">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -253,8 +254,8 @@ function calendarPage(t, site) {
       <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
     </nav>
     <div id="events-panel">
-      <section class="cal-sub" id="cal-sub" aria-labelledby="cal-sub-h">
-        <h2 id="cal-sub-h">Añade este calendario al tuyo</h2>
+      <details class="cal-sub" id="cal-sub" open>
+        <summary><span>Añade este calendario al tuyo</span><span class="cal-sub-toggle" id="cal-sub-toggle" aria-hidden="true"></span></summary>
         <p>Suscríbete una vez y los eventos nuevos y los cambios de fecha aparecerán solos en tu calendario.</p>
         <div class="event-actions">
           <a class="btn primary" href="${CAL_ADD}" target="_blank" rel="noopener">Suscribirse a Google Calendar</a>
@@ -263,7 +264,23 @@ function calendarPage(t, site) {
           <span id="cal-copied" role="status"></span>
         </div>
         <p class="muted">La app de Google Calendar del móvil no permite suscribirse: hazlo desde un ordenador y después lo verás también en el móvil. Si solo te interesa un evento, usa los enlaces que tiene debajo.</p>
-      </section>
+      </details>
+      <script>
+        (() => {
+          const box = document.getElementById("cal-sub");
+          const action = document.getElementById("cal-sub-toggle");
+          const key = "rg-calendar-sub-collapsed";
+          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"] };
+          const words = labels[document.documentElement.lang] || labels.es;
+          try { box.open = localStorage.getItem(key) !== "1"; } catch { /* storage unavailable */ }
+          const update = () => { action.textContent = words[box.open ? 1 : 0]; };
+          update();
+          box.addEventListener("toggle", () => {
+            update();
+            try { localStorage.setItem(key, box.open ? "0" : "1"); } catch { /* storage unavailable */ }
+          });
+        })();
+      </script>
       <section id="events-featured" class="sect" hidden></section>
       <section class="sect" id="events-agenda">
         <h2 id="events-heading">Agenda de próximos eventos</h2>
@@ -321,7 +338,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=3');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=5');
 }
 
 function draftsPage(list, t, site) {
@@ -359,6 +376,7 @@ function dateRange(a, b) {
 }
 const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w800-h450-c' : u);
 
+const stockExpedition = e => { const p=stockPhoto({...e,expeditionId:e.id,type:'expedicion',discipline:'packraft'});return `<figure class="event-media expedition-media"><img class="exp-img" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="event-photo-credit">Imagen ilustrativa · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>`; };
 function expeditionsPage(list, t, site, people = new Map()) {
   const avatar = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w64-h64-p' : c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
   const crew = (e) => { const cs = (e.companions || []).map((id) => people.get(id)).filter(Boolean); return cs.length ? `<p class="exp-crew"><span class="muted">Con</span> ${cs.map((c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${avatar(c)}${esc(c.name)}</a>`).join('')}</p>` : ''; };
@@ -366,7 +384,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
   const countries = new Set(done.flatMap((e) => e.countries.flatMap((c) => c.split('-'))));
   const km = done.reduce((t2, e) => t2 + (e.km || 0), 0);
   const card = (e) => `<article class="exp-card" id="${esc(e.id)}">
-      ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="exp-img exp-noimg"></div>`}
+      ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : stockExpedition(e)}
       <div class="exp-body">
         <p class="exp-when">${esc(dateRange(e.start, e.end))}${e.countries.length ? ` · ${esc(e.countries.join(', '))}` : ''}</p>
         <h3>${esc(e.name)}</h3>
@@ -380,7 +398,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
     </article>`;
   const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const section = (id, title, items, lead = '') => items.length ? `<section class="sect exp-group" id="${id}"><h2>${title} <small>${items.length}</small></h2>${lead ? `<p class="muted">${lead}</p>` : ''}<div class="exp-grid">${items.map(card).join('')}</div></section>` : '';
-  return meta(t.head, {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=6">\n</head>'), {
     title: 'Expediciones · The River Guide by Packrafting.cat',
     desc: `Las expediciones y viajes de packraft de Packrafting.cat: ${done.length} realizadas por ${countries.size} países, las próximas y nuestra lista de deseos.`,
     url: `${site}/expediciones/`,
@@ -400,7 +418,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
     ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
   </main>
 
-  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '');
+  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '<script type="module" src="/js/expedition-covers.js?v=1"></script>');
 }
 
 /** /fuentes/: inventario de apps, guías, libros y datos oficiales (pestaña «Fuentes» de la hoja). */

@@ -32,6 +32,7 @@
     .tag { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: #e3ebef; }
     .tag.okk { background: #d6f0e0; } .tag.rej { background: #f6dcd8; }
     .help { background: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+      .cover-preview{display:block;max-width:min(100%,520px);max-height:320px;object-fit:contain;margin:.75rem 0;border-radius:6px;}
   </style>
 </head>
 <body>
@@ -47,11 +48,14 @@
     <h2>Descensos pendientes de revisar</h2><div id="descents"></div>
     <details><summary>Descensos ya revisados (últimos 30)</summary><div id="descentsClosed"></div></details>
     <p class="help">Al publicar un descenso sale en la lista de su ficha. No suma en el calendario ni en las estadísticas, que se calculan con la hoja: si lo pasas a la hoja, retíralo aquí para que no salga dos veces.</p>
+    <h2>Fotos de eventos y expediciones pendientes</h2><div id="coverProposals"></div>
+    <details><summary>Fotos revisadas y publicadas</summary><div id="coverClosed"></div></details>
+    <p class="help">Al aprobar, la portada se actualiza automáticamente en las fichas vinculadas del calendario y expediciones. Comprueba el contenido, la autoría y el permiso antes de publicar. Puedes retirar una portada aprobada para recuperar la portada original o ilustrativa.</p>
     <h2>Correcciones y propuestas de cambios</h2><div id="corrections"></div>
     <h2>Correcciones y propuestas cerradas (últimas 30)</h2><div id="closed"></div>
     <p class="help">Las correcciones de datos requieren actualizar la hoja y marcarlas como «Hecha». Las propuestas de fotos de compañeros se aplican al aprobarlas. El email (si lo dejaron) solo lo ves tú.</p>
   </main>
-  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=4"></script>
+  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=5"></script>
 </body>
 </html>
 

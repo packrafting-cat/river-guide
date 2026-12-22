@@ -1,5 +1,6 @@
 // Calendario y eventos: vistas independientes, sin tocar el registro de descensos.
-import { stockPhoto } from './event-photos.js?v=1';
+import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=1';
+import { eventCoverKey,eventCoverEvent } from './cover-model.js?v=1';
 import { googleUrl, toIcs, isAddable, expeditionEvents } from './calendar-export.js?v=1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -43,7 +44,7 @@ if(view==='descensos') {
   start().catch(()=>{$('#events-list').innerHTML='<p class="idx-empty">No se pudo cargar la agenda. <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Consultar el calendario editorial</a>.</p>';});
 }
 async function start(){
-  const [events,exps,archive]=await Promise.all([load('/data/eventos.json'),load('/data/expediciones.json',true),view==='historico'?load('/data/eventos-historico.json',true):Promise.resolve([])]);
+  const [events,exps,archive,approved]=await Promise.all([load('/data/eventos.json'),load('/data/expediciones.json',true),view==='historico'?load('/data/eventos-historico.json',true):Promise.resolve([]),approvedCovers()]);
   const expById=new Map(exps.map(e=>[e.id,e]));
   const all=events.map(e=>{
     const x=expById.get(e.expeditionId);
@@ -73,20 +74,12 @@ async function start(){
   $('#ev-year').insertAdjacentHTML('beforeend',options(years,y=>y));
   $('#events-heading').textContent=view==='historico'?'Eventos anteriores':view==='calendario'?'Calendario mensual':'Agenda de próximos eventos';
   $('#events-archive').hidden=view!=='historico';
-  // Portadas de eventos: conservar fotos propias, con alternativa local temática incluso si falla la foto original.
-  function eventPhoto(e, compact=false){
-    const stock=stockPhoto(e), original=e.image&&href(e.image), useStock=!original;
-    const credit='<figcaption'+(useStock?'':' hidden')+' class="event-photo-credit">Imagen ilustrativa · <a href="'+esc(stock.source)+'" target="_blank" rel="noopener" title="'+esc(stock.alt)+'">'+esc(stock.author)+'</a> · <a href="'+esc(stock.licenseUrl)+'" target="_blank" rel="noopener">'+esc(stock.license)+'</a></figcaption>';
-    return '<figure class="event-media'+(compact?' event-media-row':'')+'"><img class="event-cover" src="'+(original||esc(stock.src))+'" alt="'+(useStock?esc(stock.alt):'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-stock-src="'+esc(stock.src)+'" data-stock-alt="'+esc(stock.alt)+'">'+credit+'</figure>';
+  const catalog=[...all,...archive];
+  bindCoverUI($('#events-panel'));
+  function eventPhoto(e,compact=false){
+    const key=eventCoverKey(e,catalog,exps),event=eventCoverEvent(e,catalog,exps);
+    return coverMarkup({key,label:event.name||e.name,event,approved:approved[key],original:event.image,compact});
   }
-  $('#events-panel').addEventListener('error',ev=>{
-    const img=ev.target;
-    if(!img.matches?.('img[data-stock-src]'))return;
-    const stock=img.dataset.stockSrc;
-    if(img.getAttribute('src')===stock){img.removeAttribute('data-stock-src');return;}
-    img.alt=img.dataset.stockAlt;img.src=stock;
-    img.nextElementSibling.hidden=false;
-  },true);
   // Prioridad editorial: futuras y confirmadas; una tarjeta por viaje, con enlaces a crónica y subeventos.
   function card(e){
     const children=all.filter(x=>x.parentId===e.id);

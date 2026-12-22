@@ -28,6 +28,8 @@ import { normalizeDescent, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
+import { coverTarget } from '../../../public/js/cover-model.js';
+import { normalizeCoverProposal, publicCoverRow } from '../../_lib/cover-proposals.js';
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
 });
@@ -45,6 +47,8 @@ async function schema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS companion_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, companion TEXT NOT NULL, label TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, text TEXT, name TEXT, email TEXT, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, text TEXT, email TEXT, status TEXT, created TEXT, ip TEXT)'),
+    db.prepare("CREATE TABLE IF NOT EXISTS cover_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, label TEXT NOT NULL, url TEXT, jpeg TEXT, credit TEXT NOT NULL, title TEXT, source TEXT, email TEXT, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS cover_status ON cover_proposals(status,target)"),
     db.prepare('CREATE TABLE IF NOT EXISTS descents (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, date TEXT NOT NULL, companions TEXT NOT NULL, albums TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT, ip TEXT, cid TEXT)'),
   ]);
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
@@ -73,7 +77,7 @@ async function limited(db, ip) {
   if (!ip) return false;
   const since = new Date(Date.now() - 3600e3).toISOString();
   const q = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ip = ? AND created > ?`).bind(ip, since).first();
-  const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents'].map(q));
+  const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals'].map(q));
   return all.reduce((t, x) => t + x.n, 0) >= 30;
 }
 
@@ -256,6 +260,71 @@ async function moderateCompanion(request,env,db,id) {
   return json({ok:true});
 }
 
+// Portadas de eventos y expediciones: pendientes privadas, una única portada aprobada por viaje.
+async function resolveCoverTarget(env,request,key){
+  const read=async p=>{const r=await env.ASSETS.fetch(new URL('/data/'+p+'.json',request.url));return r.ok?await r.json():[];};
+  const [events,archive,exps]=await Promise.all([read('eventos'),read('eventos-historico'),read('expediciones')]);
+  return coverTarget(key,[...events,...archive],exps);
+}
+async function coverBody(request){
+  const reader=request.body?.getReader();if(!reader)return null;
+  let size=0;const chunks=[];while(true){
+    const {value,done}=await reader.read();if(done)break;
+    size+=value.byteLength;if(size>720000){await reader.cancel();return null;}chunks.push(value);
+  }
+  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
+  try{return JSON.parse(new TextDecoder().decode(bytes));}catch{return null;}
+}
+async function addCover(request,env,db){
+  const b=await coverBody(request);
+  if(!b)return json({error:'La propuesta es demasiado grande o no es válida.'},400);
+  if(b.web)return json({ok:true,pending:true});
+  const p=normalizeCoverProposal(b);if(p.error)return json({error:p.error},400);
+  const target=await resolveCoverTarget(env,request,p.key);
+  if(!target)return json({error:'El evento o expedición no está disponible.'},404);
+  const ip=await ipHash(request);if(await limited(db,ip))return json({error:'Demasiados envíos seguidos.'},429);
+  // Límite adicional por navegador: no acumular cientos de fotografías pendientes.
+  const cid=await sha('rg-cid:'+p.cid);
+  const pending=await db.prepare("SELECT COUNT(*) AS n FROM cover_proposals WHERE cid=? AND status='open'").bind(cid).first();
+  if(pending.n>=5)return json({error:'Ya tienes cinco fotos pendientes de revisión.'},429);
+  await db.prepare("INSERT INTO cover_proposals (target,label,url,jpeg,credit,title,source,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,?,'open',?,?,?)")
+    .bind(target.key,target.label,p.url,p.jpeg,p.credit,p.title,p.source,p.email,now(),ip,cid).run();
+  await notifyAdmins(db,{title:'Foto propuesta · '+target.label,body:'Nueva portada pendiente de revisar',url:'/admin/comunidad/'}).catch(()=>{});
+  return json({ok:true,pending:true});
+}
+async function listCovers(db){
+  const {results}=await db.prepare("SELECT id,target,url,credit,title,source FROM cover_proposals WHERE status='ok' ORDER BY updated DESC,id DESC").all();
+  const covers={};for(const row of results)if(!Object.hasOwn(covers,row.target))covers[row.target]=publicCoverRow(row);
+  return json({covers});
+}
+async function coverList(db,open){
+  const {results}=await db.prepare("SELECT id,target,label,url,credit,title,source,email,status,created AS date,updated,CASE WHEN jpeg<>'' THEN 1 ELSE 0 END AS uploaded FROM cover_proposals WHERE status "+(open?"= 'open'":"<> 'open'")+" ORDER BY id "+(open?"ASC LIMIT 500":"DESC LIMIT 100")).all();
+  return results;
+}
+async function coverImage(db,id,admin=false){
+  const row=await db.prepare("SELECT jpeg,status FROM cover_proposals WHERE id=?").bind(id).first();
+  if(!row||!row.jpeg||(!admin&&row.status!=='ok'))return json({error:'Foto no disponible.'},404);
+  return new Response(Uint8Array.from(atob(row.jpeg),c=>c.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'no-store','x-content-type-options':'nosniff'}});
+}
+async function moderateCover(request,env,db,id){
+  const {status}=await body(request);
+  if(!['ok','rejected'].includes(status))return json({error:'Estado no válido.'},400);
+  const proposal=await db.prepare("SELECT target,status FROM cover_proposals WHERE id=?").bind(id).first();
+  if(!proposal||!['open','ok'].includes(proposal.status)||status==='ok'&&proposal.status!=='open')return json({error:'La propuesta ya se ha revisado o no existe.'},409);
+  if(status==='rejected'){
+    await db.prepare("UPDATE cover_proposals SET status='rejected',updated=? WHERE id=? AND status IN ('open','ok')").bind(now(),id).run();
+    return json({ok:true});
+  }
+  if(!await resolveCoverTarget(env,request,proposal.target))return json({error:'El evento o expedición ya no es público.'},409);
+  // Una aprobación sustituye la anterior de forma atómica; la foto antigua queda en el histórico privado.
+  const changed=await db.batch([
+    db.prepare("UPDATE cover_proposals SET status='superseded',updated=? WHERE target=? AND status='ok' AND EXISTS (SELECT 1 FROM cover_proposals WHERE id=? AND status='open')").bind(now(),proposal.target,id),
+    db.prepare("UPDATE cover_proposals SET status='ok',updated=? WHERE id=? AND status='open'").bind(now(),id)
+  ]);
+  if(!changed[1]?.meta?.changes)return json({error:'La propuesta cambió mientras la revisabas.'},409);
+  return json({ok:true});
+}
+
 /** Aportaciones de este navegador (identificado por su cid). */
 async function mine(request, db) {
   const cid = new URL(request.url).searchParams.get('cid') || '';
@@ -279,7 +348,7 @@ async function admin(request, env, db, route) {
       ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
       : [];
     const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false) });
+    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false), coverProposals:await coverList(db,true), coverClosed:await coverList(db,false) });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();
@@ -287,6 +356,10 @@ async function admin(request, env, db, route) {
     const k = await db.prepare('SELECT id, sid, text, email, created AS date FROM corrections WHERE created > ? ORDER BY id').bind(since).all();
     return json({ comments: c.results, corrections: k.results, descents: await descentList(db, 'created > ? ORDER BY id', since), companionProposals:await proposalList(db,true,since), now: now() });
   }
+  const cover = route.match(/^admin\/cover\/(\d+)$/);
+  if(request.method==='POST'&&cover)return moderateCover(request,env,db,Number(cover[1]));
+  const image = route.match(/^admin\/cover-photo\/(\d+)$/);
+  if(request.method==='GET'&&image)return coverImage(db,Number(image[1]),true);
   const cp = route.match(/^admin\/companion\/(\d+)$/);
   if(request.method==='POST'&&cp)return moderateCompanion(request,env,db,Number(cp[1]));
   const ds = route.match(/^admin\/descent\/(\d+)$/);
@@ -317,8 +390,12 @@ export async function onRequest({ request, env, params }) {
   try {
     if (Math.random() < 0.02) {
       const old = new Date(Date.now() - 7 * 864e5).toISOString();
-      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
+      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
     }
+    if(m==='GET'&&route==='covers')return listCovers(db);
+    if(m==='POST'&&route==='cover-proposal')return addCover(request,env,db);
+    const cover=route.match(/^cover-photo\/(\d+)$/);
+    if(m==='GET'&&cover)return coverImage(db,Number(cover[1]));
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
     if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));

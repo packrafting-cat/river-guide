@@ -1,6 +1,8 @@
 // Fotografías ilustrativas de licencia abierta (Wikimedia Commons).
 // Se almacenan localmente y nunca sustituyen la foto real si está disponible.
 const photos = {
+  "oulanka": {"src":"/img/event-stock/oulanka.jpg","alt":"Rápidos Kiutaköngäs del río Oulankajoki (Finlandia)","author":"Antti Palsola","license":"CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Kiutakongas_2007-11-17_01.jpg","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "usumacinta": {"src":"/img/event-stock/usumacinta.jpg","alt":"Río Usumacinta entre México y Guatemala","author":"Jacob Rus","license":"CC BY-SA 2.0","source":"https://commons.wikimedia.org/wiki/File:Usumacinta.jpg","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
   "mexico": {
     "src": "/img/event-stock/mexico.jpg",
     "alt": "Cascada El Aguacero, cañón del río La Venta (Chiapas)",
@@ -104,6 +106,9 @@ export function stockPhoto(e) {
   const discipline = norm(e.discipline);
   const type = norm(e.type);
   if (e.id==='EV174' || e.id==='EV013' || /\bla venta\b|\bmexico-2027\b/.test(name)) return photos.mexico;
+  if (/oulanka|finlandia-2025/.test(name)) return photos.oulanka;
+  if (/usumacinta/.test(name)) return photos.usumacinta;
+  if (/nueva zelanda|nueva-zelanda|new zealand/.test(name) && type==='expedicion') return photos.pranz;
   if (/zambezi|zambeze|sambesi/.test(name)) return photos.zambezi;
   if (/\bpranz\b|\bmurchison\b/.test(name)) return photos.pranz;
   if (type==='cine' || /\bfilm\b|\bcine\b/.test(name)) return photos.cine;
