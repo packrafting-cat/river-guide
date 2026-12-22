@@ -4,7 +4,7 @@ import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetVa
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
 import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=8';
-import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=1';
+import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
