@@ -67,14 +67,14 @@
 .fs-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: #46545e; }
 .fs-pick select { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid #cfd9df; background: #fff; }
 .fs-diff { font-size: 12px; background: #fff4d6; color: #8a5a00; border-radius: 999px; padding: 1px 7px; }
-.fs-row.vlow  { border-color: #c5ccd2; border-left-color: #7b8790; background: #f1f3f5; } .fs-dot.vlow  { background: #7b8790; }
+.fs-row.vlow  { border-color: #dcc7b3; border-left-color: #7a4a21; background: #f8f1ea; } .fs-dot.vlow  { background: #7a4a21; }
 .fs-row.low   { border-color: #b9cdf5; border-left-color: #1f5fd6; background: #edf3ff; } .fs-dot.low   { background: #1f5fd6; }
 .fs-row.good  { border-color: #b6e2c3; border-left-color: #1f9d4c; background: #ebf8ef; } .fs-dot.good  { background: #1f9d4c; }
 .fs-row.high  { border-color: #f1dc8c; border-left-color: #e0a800; background: #fff8dc; } .fs-dot.high  { background: #e0a800; }
 .fs-row.vhigh { border-color: #f2b9b3; border-left-color: #d0352a; background: #fdeceb; } .fs-dot.vhigh { background: #d0352a; }
 .fs-row.stale { background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,.025) 10px 20px); }
 .fs-row.stale .fs-val { opacity: .75; }
-.fs-row.vlow .fs-state { color: #4d5860; } .fs-row.low .fs-state { color: #1648a8; } .fs-row.good .fs-state { color: #147a39; }
+.fs-row.vlow .fs-state { color: #6b3f1a; } .fs-row.low .fs-state { color: #1648a8; } .fs-row.good .fs-state { color: #147a39; }
 .fs-row.high .fs-state { color: #7a5c00; } .fs-row.vhigh .fs-state { color: #a8261d; }
 .fs-trend { font-weight: 700; }
 @media (prefers-color-scheme: dark) {

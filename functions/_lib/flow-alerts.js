@@ -27,6 +27,8 @@ export function levelOf(v, r) {
   if (r.max != null && v > r.max) return 'vhigh';
   if (r.gmin != null && v < r.gmin) return 'low';
   if (r.gmax != null && v > r.gmax) return 'high';
+  // Sin ningún tope conocido no se puede decir que esté bien: podría ir en crecida.
+  if (r.max == null && r.gmax == null) return null;
   if (r.gmin != null || r.gmax != null) return 'good';
   return 'in';
 }
