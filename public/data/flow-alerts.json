@@ -1587,27 +1587,27 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 200,
-        "gmin": 250,
-        "gmax": 350,
-        "max": 400
+        "on": "h",
+        "min": 2,
+        "gmin": 2.5,
+        "gmax": 3.5,
+        "max": 4
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 200,
-        "gmin": 275,
-        "gmax": 415,
-        "max": 480
+        "on": "h",
+        "min": 2,
+        "gmin": 2.75,
+        "gmax": 4.15,
+        "max": 4.8
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 155,
-        "gmin": 227.5,
-        "gmax": 350,
-        "max": 400
+        "on": "h",
+        "min": 1.55,
+        "gmin": 2.275,
+        "gmax": 3.5,
+        "max": 4
       }
     ]
   },
@@ -2119,27 +2119,27 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 195,
-        "gmin": 220,
-        "gmax": 250,
-        "max": 260
+        "on": "h",
+        "min": 1.95,
+        "gmin": 2.2,
+        "gmax": 2.5,
+        "max": 2.6
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 210,
-        "gmin": 222.5,
-        "gmax": 242.5,
-        "max": 250
+        "on": "h",
+        "min": 2.1,
+        "gmin": 2.225,
+        "gmax": 2.425,
+        "max": 2.5
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 195,
-        "gmin": 220,
-        "gmax": 255,
-        "max": 265
+        "on": "h",
+        "min": 1.95,
+        "gmin": 2.2,
+        "gmax": 2.55,
+        "max": 2.65
       }
     ]
   },
