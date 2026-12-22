@@ -53,6 +53,7 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - Clave: secreto de repositorio `DEEPL_API_KEY` (plan DeepL API Free, 500.000 caracteres al mes; las claves Free acaban en `:fx`). Sin clave no se traduce nada y esos textos salen en castellano.
 - Para corregir una traducción automática: añadir la buena en `i18n/content/` (manda sobre la caché).
 - Prueba sin gastar: `node scripts/translate-auto.mjs --dry`.
+- Textos de la interfaz: `i18n/ui.mjs`, `i18n/ui2.mjs` e `i18n/ui3.mjs` (repaso general de diciembre de 2026). Los patrones (`~`) se prueban en este orden: ui2, ui, ui3.
 
 ## Descensos en la ficha
 

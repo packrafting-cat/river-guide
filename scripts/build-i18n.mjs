@@ -1,4 +1,4 @@
-// Junta i18n/ui.mjs, i18n/places.mjs, i18n/content/*.mjs y data-cache/translations.json (DeepL) en public/i18n/<idioma>.json.
+// Junta i18n/ui.mjs, i18n/ui2.mjs, i18n/ui3.mjs, i18n/places.mjs, i18n/content/*.mjs y data-cache/translations.json (DeepL) en public/i18n/<idioma>.json.
 // Contenido: i18n/content-src.json (id → texto en castellano de la hoja) + traducciones por id.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const LANGS = ['en', 'ca', 'fr', 'it'];
 const load = async (f) => (await import(pathToFileURL(path.join(root, f)).href)).default;
 
-const ui = [...await load('i18n/ui2.mjs'), ...await load('i18n/ui.mjs')];
+const ui = [...await load('i18n/ui2.mjs'), ...await load('i18n/ui.mjs'), ...await load('i18n/ui3.mjs')];
 const places = await load('i18n/places.mjs');
 const src = JSON.parse(await readFile(path.join(root, 'i18n/content-src.json'), 'utf8'));
 const content = {};
