@@ -141,7 +141,8 @@
   "countries": null,
   "track": {
     "km": 34.68,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vjosa/t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje/",
   "engagement": null,

@@ -213,7 +213,8 @@
   "countries": null,
   "track": {
     "km": 1.03,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2/",
   "engagement": {

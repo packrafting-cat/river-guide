@@ -97,7 +97,8 @@
   "countries": null,
   "track": {
     "km": 0.29,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sava/camp-eslalom-de-lbjiana-tacen-whitewater-course/",
   "engagement": null,

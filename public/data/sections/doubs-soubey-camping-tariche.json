@@ -133,6 +133,7 @@
   "track": {
     "km": 17.92,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/doubs/soubey-camping-tariche/",

@@ -214,7 +214,8 @@
   "countries": null,
   "track": {
     "km": 8.48,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom/",
   "engagement": null,

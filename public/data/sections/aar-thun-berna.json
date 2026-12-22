@@ -133,6 +133,7 @@
   "track": {
     "km": 56.3,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/aar/thun-berna/",

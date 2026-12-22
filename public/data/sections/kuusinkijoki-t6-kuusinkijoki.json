@@ -95,7 +95,8 @@
   "countries": null,
   "track": {
     "km": 15.71,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/kuusinkijoki/t6-kuusinkijoki/",
   "engagement": null,

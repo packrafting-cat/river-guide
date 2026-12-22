@@ -250,7 +250,8 @@
   ],
   "track": {
     "km": 28.19,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mar/hospitalet-de-l-infant-ampolla/",
   "engagement": null,

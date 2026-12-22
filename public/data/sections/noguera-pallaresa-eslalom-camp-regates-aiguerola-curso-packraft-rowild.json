@@ -350,7 +350,8 @@
   ],
   "track": {
     "km": 0.84,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/noguera-pallaresa/eslalom-camp-regates-aiguerola-curso-packraft-rowild/",
   "engagement": {

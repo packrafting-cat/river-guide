@@ -217,7 +217,8 @@
   ],
   "track": {
     "km": 36.95,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/",
   "engagement": null,

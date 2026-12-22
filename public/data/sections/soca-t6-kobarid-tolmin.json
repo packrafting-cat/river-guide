@@ -123,7 +123,8 @@
   "countries": null,
   "track": {
     "km": 13.63,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t6-kobarid-tolmin/",
   "engagement": null,

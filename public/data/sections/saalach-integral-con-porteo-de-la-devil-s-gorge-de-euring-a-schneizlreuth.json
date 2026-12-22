@@ -536,7 +536,8 @@
   "countries": null,
   "track": {
     "km": 37.69,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/saalach/integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth/",
   "engagement": null,

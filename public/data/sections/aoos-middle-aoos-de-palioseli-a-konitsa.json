@@ -177,7 +177,8 @@
   "countries": null,
   "track": {
     "km": 16.66,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/",
   "engagement": {

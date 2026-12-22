@@ -635,7 +635,8 @@
   ],
   "track": {
     "km": 22.6,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/noguera-pallaresa/sort-collegats/",
   "engagement": {

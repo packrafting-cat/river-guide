@@ -129,7 +129,8 @@
   "countries": null,
   "track": {
     "km": 5.52,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/",
   "engagement": null,

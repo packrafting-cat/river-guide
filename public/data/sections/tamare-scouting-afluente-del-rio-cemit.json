@@ -160,7 +160,8 @@
   "countries": null,
   "track": {
     "km": 4.16,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tamare/scouting-afluente-del-rio-cemit/",
   "engagement": null,

@@ -120,6 +120,7 @@
   "track": {
     "km": 10.02,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/tamariu/",

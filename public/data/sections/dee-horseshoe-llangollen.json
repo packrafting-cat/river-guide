@@ -124,6 +124,7 @@
   "track": {
     "km": 6.69,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/dee/horseshoe-llangollen/",

@@ -263,6 +263,7 @@
   "track": {
     "km": 18.47,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/panta-de-sau/",

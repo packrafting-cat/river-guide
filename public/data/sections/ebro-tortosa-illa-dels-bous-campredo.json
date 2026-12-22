@@ -85,7 +85,8 @@
   ],
   "track": {
     "km": 10.15,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ebro/tortosa-illa-dels-bous-campredo/",
   "engagement": null,

@@ -141,6 +141,7 @@
   "track": {
     "km": 18.18,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/gallego/murillo-puente-santa-eulalia-gallego/",

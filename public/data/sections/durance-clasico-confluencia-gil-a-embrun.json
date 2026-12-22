@@ -349,6 +349,7 @@
   "track": {
     "km": 38.07,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",

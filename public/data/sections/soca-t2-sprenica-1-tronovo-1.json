@@ -268,7 +268,8 @@
   "countries": null,
   "track": {
     "km": 5.46,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t2-sprenica-1-tronovo-1/",
   "engagement": null,

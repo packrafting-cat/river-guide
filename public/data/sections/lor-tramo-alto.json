@@ -344,7 +344,8 @@
   "countries": null,
   "track": {
     "km": 15.94,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/lor/tramo-alto/",
   "engagement": null,

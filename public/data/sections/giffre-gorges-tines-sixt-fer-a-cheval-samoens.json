@@ -159,7 +159,8 @@
   "countries": null,
   "track": {
     "km": 6.49,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/",
   "engagement": null,

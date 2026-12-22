@@ -98,6 +98,7 @@
   "track": {
     "km": 2.64,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/loch-lommond-packraft-familiar/",

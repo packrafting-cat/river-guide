@@ -225,7 +225,8 @@
   "countries": null,
   "track": {
     "km": 9.02,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/zrmanja/t2-tramo-inferior-de-kastel-zegarski-a-muskovci/",
   "engagement": null,

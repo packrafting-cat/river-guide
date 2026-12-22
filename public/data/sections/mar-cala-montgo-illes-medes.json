@@ -181,6 +181,7 @@
   "track": {
     "km": 27.41,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/cala-montgo-illes-medes/",

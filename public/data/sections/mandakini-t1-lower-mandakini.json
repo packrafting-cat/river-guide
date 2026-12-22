@@ -342,7 +342,8 @@
   "countries": null,
   "track": {
     "km": 9.67,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mandakini/t1-lower-mandakini/",
   "engagement": null,

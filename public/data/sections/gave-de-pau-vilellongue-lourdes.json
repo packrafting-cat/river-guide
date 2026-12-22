@@ -330,7 +330,8 @@
   "countries": null,
   "track": {
     "km": 18.32,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/gave-de-pau/vilellongue-lourdes/",
   "engagement": null,

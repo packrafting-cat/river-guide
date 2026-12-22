@@ -198,7 +198,8 @@
   "countries": null,
   "track": {
     "km": 4.55,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/",
   "engagement": null,

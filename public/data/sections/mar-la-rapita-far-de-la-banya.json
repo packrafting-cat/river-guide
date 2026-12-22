@@ -107,6 +107,7 @@
   "track": {
     "km": 21.28,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/la-rapita-far-de-la-banya/",

@@ -169,7 +169,8 @@
   ],
   "track": {
     "km": 8.63,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ter/kab-sprint-giant-slalom/",
   "engagement": null,

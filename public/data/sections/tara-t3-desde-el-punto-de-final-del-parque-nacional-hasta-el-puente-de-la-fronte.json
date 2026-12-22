@@ -577,7 +577,8 @@
   "countries": null,
   "track": {
     "km": 72.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/",
   "engagement": null,

@@ -317,6 +317,7 @@
   "track": {
     "km": 25.13,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/noguera-ribagorzana/congost-de-montrebei-alberg-montfalco/",

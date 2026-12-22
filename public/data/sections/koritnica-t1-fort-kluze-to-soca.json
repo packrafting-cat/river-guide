@@ -198,7 +198,8 @@
   "countries": null,
   "track": {
     "km": 5.29,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/koritnica/t1-fort-kluze-to-soca/",
   "engagement": null,

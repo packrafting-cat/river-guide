@@ -96,7 +96,8 @@
   ],
   "track": {
     "km": 1.15,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/senia/tramo-final-puente-nacional-a-sol-de-riu/",
   "engagement": null,

@@ -200,7 +200,8 @@
   "countries": null,
   "track": {
     "km": 2.2,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sermenza/tramo-boccioleto-entrada-del-canyon/",
   "engagement": null,

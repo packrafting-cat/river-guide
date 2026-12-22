@@ -99,7 +99,8 @@
   "countries": null,
   "track": {
     "km": 80.35,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ahansal/ahansal-integral/",
   "engagement": null,

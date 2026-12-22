@@ -571,7 +571,8 @@
   "countries": null,
   "track": {
     "km": 16.37,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/campo-base-rafting-esera/",
   "engagement": {

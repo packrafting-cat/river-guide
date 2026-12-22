@@ -156,6 +156,7 @@
   "track": {
     "km": 9.71,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/la-rapita-badia-dels-alfacs/",

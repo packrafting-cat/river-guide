@@ -421,7 +421,8 @@
   "countries": null,
   "track": {
     "km": 9.86,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/deza/t1-train-section/",
   "engagement": null,

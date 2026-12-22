@@ -185,7 +185,8 @@
   "countries": null,
   "track": {
     "km": 8.39,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
   "engagement": {

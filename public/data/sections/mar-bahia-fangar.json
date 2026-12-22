@@ -111,6 +111,7 @@
   "track": {
     "km": 7.71,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/bahia-fangar/",

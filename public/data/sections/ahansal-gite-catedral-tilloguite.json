@@ -229,7 +229,8 @@
   "countries": null,
   "track": {
     "km": 9.79,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ahansal/gite-catedral-tilloguite/",
   "engagement": null,

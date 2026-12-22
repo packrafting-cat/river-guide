@@ -207,7 +207,8 @@
   "countries": null,
   "track": {
     "km": 2.79,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sesia/alpine-sprint/",
   "engagement": {

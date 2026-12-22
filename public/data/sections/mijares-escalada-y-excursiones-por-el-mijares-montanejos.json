@@ -184,7 +184,8 @@
   "countries": null,
   "track": {
     "km": 5.07,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mijares/escalada-y-excursiones-por-el-mijares-montanejos/",
   "engagement": null,

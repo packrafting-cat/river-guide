@@ -90,6 +90,7 @@
   "track": {
     "km": 4.05,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/jouarres/",

@@ -272,7 +272,8 @@
   "countries": null,
   "track": {
     "km": 17.5,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki/",
   "engagement": null,

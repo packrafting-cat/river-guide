@@ -227,7 +227,8 @@
   ],
   "track": {
     "km": 8.54,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/garona/bossost-frontera/",
   "engagement": null,

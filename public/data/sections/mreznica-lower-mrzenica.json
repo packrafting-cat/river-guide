@@ -528,7 +528,8 @@
   "countries": null,
   "track": {
     "km": 22.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mreznica/lower-mrzenica/",
   "engagement": null,

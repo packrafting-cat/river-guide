@@ -264,7 +264,8 @@
   "countries": null,
   "track": {
     "km": 15.29,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/verdon/t4-castellane-pont-de-carejuan-clase-ii-iii-iv/",
   "engagement": null,

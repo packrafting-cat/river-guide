@@ -152,7 +152,8 @@
   "countries": null,
   "track": {
     "km": 24.48,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tara/de-hotel-porto-tara-radovan-luka-a-camping-grab/",
   "engagement": null,

@@ -135,6 +135,7 @@
   "track": {
     "km": 24.23,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/ebro/xerta-tortosa/",

@@ -279,7 +279,8 @@
   "countries": null,
   "track": {
     "km": 16.14,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/crna-reka-rio-negro/el-canon-del-crna-reka/",
   "engagement": null,

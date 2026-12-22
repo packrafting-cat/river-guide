@@ -365,6 +365,7 @@
   "track": {
     "km": 117.18,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/",

@@ -115,7 +115,8 @@
   "countries": null,
   "track": {
     "km": 18.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vienne/aix-survienne-saint-victurnien/",
   "engagement": null,

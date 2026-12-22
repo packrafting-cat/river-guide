@@ -124,7 +124,8 @@
   "countries": null,
   "track": {
     "km": 5.73,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p12-chanteuges-langeac/",
   "engagement": null,

@@ -174,7 +174,8 @@
   "countries": null,
   "track": {
     "km": 3.69,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/oum-er-ribia/tramo-1-desde-despues-sources-a-puente/",
   "engagement": null,

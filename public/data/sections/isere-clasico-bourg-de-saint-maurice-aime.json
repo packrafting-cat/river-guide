@@ -163,6 +163,7 @@
   "track": {
     "km": 21.97,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/isere/clasico-bourg-de-saint-maurice-aime/",

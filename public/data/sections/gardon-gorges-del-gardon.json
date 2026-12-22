@@ -226,7 +226,8 @@
   "countries": null,
   "track": {
     "km": 22.11,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/gardon/gorges-del-gardon/",
   "engagement": null,

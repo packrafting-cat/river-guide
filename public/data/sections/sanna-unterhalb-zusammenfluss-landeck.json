@@ -290,7 +290,8 @@
   "countries": null,
   "track": {
     "km": 6.61,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
   "engagement": null,

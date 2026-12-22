@@ -241,7 +241,8 @@
   "countries": null,
   "track": {
     "km": 19.77,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t2-rullbo-a-rastplats-voxbron-carretera-310/",
   "engagement": null,

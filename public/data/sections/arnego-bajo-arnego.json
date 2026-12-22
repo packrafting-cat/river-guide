@@ -323,7 +323,8 @@
   "countries": null,
   "track": {
     "km": 6.14,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/arnego/bajo-arnego/",
   "engagement": null,

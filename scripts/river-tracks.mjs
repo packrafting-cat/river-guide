@@ -343,6 +343,6 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   log(`Trazados: ${done} calculados (${ok} ok, ${fail} sin trazado); pendientes ${left}; total con trazado ${Object.values(cache).filter((c) => c.status === 'ok').length}/${eligible.length}.`);
 
   const out = new Map();
-  for (const [id, c] of Object.entries(cache)) if (c.status === 'ok' && ids.has(id) && existsSync(path.join(outDir, `${id}.json`))) out.set(id, { km: c.km, matched: c.matched, ...(c.source === 'gpx' ? { source: 'gpx' } : {}) });
+  for (const [id, c] of Object.entries(cache)) if (c.status === 'ok' && ids.has(id) && existsSync(path.join(outDir, `${id}.json`))) out.set(id, { km: c.km, matched: c.matched, ...(c.source ? { source: 'gpx' } : {}) });
   return out;
 }

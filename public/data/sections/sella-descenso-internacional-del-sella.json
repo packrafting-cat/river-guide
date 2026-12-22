@@ -131,7 +131,8 @@
   "countries": null,
   "track": {
     "km": 15.97,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sella/descenso-internacional-del-sella/",
   "engagement": null,

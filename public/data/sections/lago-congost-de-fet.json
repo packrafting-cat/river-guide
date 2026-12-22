@@ -141,6 +141,7 @@
   "track": {
     "km": 19.26,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/congost-de-fet/",

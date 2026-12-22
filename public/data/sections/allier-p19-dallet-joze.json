@@ -149,7 +149,8 @@
   "countries": null,
   "track": {
     "km": 15.46,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p19-dallet-joze/",
   "engagement": null,

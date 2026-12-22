@@ -187,7 +187,8 @@
   "countries": null,
   "track": {
     "km": 42.96,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vjosa/t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac/",
   "engagement": null,
