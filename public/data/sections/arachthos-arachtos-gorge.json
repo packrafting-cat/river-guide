@@ -197,7 +197,8 @@
   "countries": null,
   "track": {
     "km": 8.72,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/arachthos/arachtos-gorge/",
   "engagement": null,

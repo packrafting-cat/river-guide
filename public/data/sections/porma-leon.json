@@ -215,7 +215,8 @@
   "countries": null,
   "track": {
     "km": 6.08,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/porma/leon/",
   "engagement": null,

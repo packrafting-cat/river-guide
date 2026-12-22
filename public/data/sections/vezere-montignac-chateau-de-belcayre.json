@@ -142,6 +142,7 @@
   "track": {
     "km": 17.14,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/vezere/montignac-chateau-de-belcayre/",

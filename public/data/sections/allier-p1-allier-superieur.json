@@ -120,7 +120,8 @@
   "countries": null,
   "track": {
     "km": 4.5,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p1-allier-superieur/",
   "engagement": {

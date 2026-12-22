@@ -431,7 +431,8 @@
   "countries": null,
   "track": {
     "km": 17.32,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/",
   "engagement": null,

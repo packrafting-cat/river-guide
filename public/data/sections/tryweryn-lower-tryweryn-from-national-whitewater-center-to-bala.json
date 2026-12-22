@@ -110,7 +110,8 @@
   "countries": null,
   "track": {
     "km": 6.66,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/",
   "engagement": null,

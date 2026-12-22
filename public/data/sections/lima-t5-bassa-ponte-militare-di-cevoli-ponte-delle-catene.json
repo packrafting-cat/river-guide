@@ -382,7 +382,8 @@
   "countries": null,
   "track": {
     "km": 8.75,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/lima/t5-bassa-ponte-militare-di-cevoli-ponte-delle-catene/",
   "engagement": null,

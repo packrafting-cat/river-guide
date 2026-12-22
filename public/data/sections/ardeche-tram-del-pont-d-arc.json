@@ -230,7 +230,8 @@
   "countries": null,
   "track": {
     "km": 27.45,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ardeche/tram-del-pont-d-arc/",
   "engagement": null,

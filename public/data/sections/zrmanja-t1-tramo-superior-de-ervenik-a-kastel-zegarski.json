@@ -135,7 +135,8 @@
   "countries": null,
   "track": {
     "km": 10.94,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/zrmanja/t1-tramo-superior-de-ervenik-a-kastel-zegarski/",
   "engagement": null,

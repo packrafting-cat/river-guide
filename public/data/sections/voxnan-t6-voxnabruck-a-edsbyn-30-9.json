@@ -135,7 +135,8 @@
   "countries": null,
   "track": {
     "km": 30.72,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t6-voxnabruck-a-edsbyn-30-9/",
   "engagement": null,

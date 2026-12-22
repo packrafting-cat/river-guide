@@ -153,7 +153,8 @@
   "countries": null,
   "track": {
     "km": 10.38,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
   "engagement": null,

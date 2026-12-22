@@ -217,7 +217,8 @@
   "countries": null,
   "track": {
     "km": 7.59,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tara/del-camping-grab-a-scepan-polje/",
   "engagement": null,

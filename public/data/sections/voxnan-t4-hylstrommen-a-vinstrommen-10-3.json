@@ -380,7 +380,8 @@
   "countries": null,
   "track": {
     "km": 27.24,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t4-hylstrommen-a-vinstrommen-10-3/",
   "engagement": null,

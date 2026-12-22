@@ -98,6 +98,7 @@
   "track": {
     "km": 11.39,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/tajo/tramo-fte-berro-al-puente-penalen/",

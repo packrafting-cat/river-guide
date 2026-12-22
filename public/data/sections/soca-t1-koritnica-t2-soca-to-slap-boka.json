@@ -256,7 +256,8 @@
   "countries": null,
   "track": {
     "km": 8.38,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/",
   "engagement": {

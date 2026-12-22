@@ -221,7 +221,8 @@
   "countries": null,
   "track": {
     "km": 7.14,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/irati/foz-de-lumbier/",
   "engagement": null,

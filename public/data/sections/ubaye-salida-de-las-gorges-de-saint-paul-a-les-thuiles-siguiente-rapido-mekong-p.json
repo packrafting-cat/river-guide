@@ -433,7 +433,8 @@
   "countries": null,
   "track": {
     "km": 28.36,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ubaye/salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p/",
   "engagement": null,

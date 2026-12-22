@@ -117,7 +117,8 @@
   "countries": null,
   "track": {
     "km": 4.43,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sava-bohinjka/presa-a-bohinjka-bela/",
   "engagement": null,

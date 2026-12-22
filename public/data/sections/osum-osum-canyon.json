@@ -183,6 +183,7 @@
   "track": {
     "km": 17.41,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/osum/osum-canyon/",

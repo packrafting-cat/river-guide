@@ -113,7 +113,8 @@
   "countries": null,
   "track": {
     "km": 0.97,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mijares/invernalia/",
   "engagement": null,

@@ -294,7 +294,8 @@
   "countries": null,
   "track": {
     "km": 25.47,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/",
   "engagement": null,

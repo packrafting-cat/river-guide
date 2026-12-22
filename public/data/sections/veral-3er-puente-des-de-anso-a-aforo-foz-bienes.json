@@ -359,7 +359,8 @@
   "countries": null,
   "track": {
     "km": 10.83,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/veral/3er-puente-des-de-anso-a-aforo-foz-bienes/",
   "engagement": {

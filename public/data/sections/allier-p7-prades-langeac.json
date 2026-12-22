@@ -137,7 +137,8 @@
   "countries": null,
   "track": {
     "km": 13.91,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p7-prades-langeac/",
   "engagement": null,

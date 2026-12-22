@@ -407,7 +407,8 @@
   "countries": null,
   "track": {
     "km": 5.02,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/deza/t2-alto-deza/",
   "engagement": null,

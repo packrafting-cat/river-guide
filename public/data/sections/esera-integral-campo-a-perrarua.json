@@ -249,7 +249,8 @@
   "countries": null,
   "track": {
     "km": 22.57,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/esera/integral-campo-a-perrarua/",
   "engagement": {

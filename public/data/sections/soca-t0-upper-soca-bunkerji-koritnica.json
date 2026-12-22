@@ -363,7 +363,8 @@
   "countries": null,
   "track": {
     "km": 6.86,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t0-upper-soca-bunkerji-koritnica/",
   "engagement": {

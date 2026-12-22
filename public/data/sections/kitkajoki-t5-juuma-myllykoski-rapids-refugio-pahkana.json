@@ -391,6 +391,7 @@
   "track": {
     "km": 24.18,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",

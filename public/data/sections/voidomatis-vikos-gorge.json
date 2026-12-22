@@ -176,7 +176,8 @@
   "countries": null,
   "track": {
     "km": 12.12,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voidomatis/vikos-gorge/",
   "engagement": null,

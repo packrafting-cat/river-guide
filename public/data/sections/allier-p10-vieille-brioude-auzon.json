@@ -113,7 +113,8 @@
   "countries": null,
   "track": {
     "km": 18.87,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p10-vieille-brioude-auzon/",
   "engagement": null,

@@ -99,6 +99,7 @@
   "track": {
     "km": 47.63,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/",

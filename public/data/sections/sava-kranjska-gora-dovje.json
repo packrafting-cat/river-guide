@@ -138,7 +138,8 @@
   "countries": null,
   "track": {
     "km": 21.36,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sava/kranjska-gora-dovje/",
   "engagement": null,

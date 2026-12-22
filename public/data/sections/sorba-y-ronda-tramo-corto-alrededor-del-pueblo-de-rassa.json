@@ -261,7 +261,8 @@
   "countries": null,
   "track": {
     "km": 0.57,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sorba-y-ronda/tramo-corto-alrededor-del-pueblo-de-rassa/",
   "engagement": {

@@ -231,6 +231,7 @@
   "track": {
     "km": 23.86,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/segre/congostmu-rapids-fins-panta-camarassa/",

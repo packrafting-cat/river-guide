@@ -193,7 +193,8 @@
   "countries": null,
   "track": {
     "km": 4.86,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/loisach/griesenschlucht/",
   "engagement": {

@@ -274,7 +274,8 @@
   "countries": null,
   "track": {
     "km": 6.95,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sesia/de-piode-a-boss-kayak/",
   "engagement": {

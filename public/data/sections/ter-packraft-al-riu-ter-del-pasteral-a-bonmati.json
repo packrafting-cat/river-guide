@@ -265,7 +265,8 @@
   ],
   "track": {
     "km": 8.63,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ter/packraft-al-riu-ter-del-pasteral-a-bonmati/",
   "engagement": null,

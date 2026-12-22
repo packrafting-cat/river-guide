@@ -259,6 +259,7 @@
   "track": {
     "km": 38.52,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/vjosa/t1-frontera-albana-hasta-campamento-antes-de-permet/",

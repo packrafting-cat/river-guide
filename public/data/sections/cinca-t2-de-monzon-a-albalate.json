@@ -173,7 +173,8 @@
   "countries": null,
   "track": {
     "km": 27.19,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/cinca/t2-de-monzon-a-albalate/",
   "engagement": null,

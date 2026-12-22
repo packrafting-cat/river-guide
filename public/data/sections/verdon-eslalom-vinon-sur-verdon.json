@@ -156,7 +156,8 @@
   "countries": null,
   "track": {
     "km": 1.17,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/verdon/eslalom-vinon-sur-verdon/",
   "engagement": null,

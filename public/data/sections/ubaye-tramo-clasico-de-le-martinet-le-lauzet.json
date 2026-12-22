@@ -353,7 +353,8 @@
   "countries": null,
   "track": {
     "km": 7.98,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ubaye/tramo-clasico-de-le-martinet-le-lauzet/",
   "engagement": {

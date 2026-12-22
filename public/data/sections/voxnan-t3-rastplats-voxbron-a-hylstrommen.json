@@ -191,7 +191,8 @@
   "countries": null,
   "track": {
     "km": 28.35,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t3-rastplats-voxbron-a-hylstrommen/",
   "engagement": null,

@@ -119,6 +119,7 @@
   "track": {
     "km": 28.98,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/suecia-arixipielago-bohuslan-costa-oeste/",

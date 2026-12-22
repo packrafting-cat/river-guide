@@ -214,6 +214,7 @@
   "track": {
     "km": 16.53,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/mar/cap-de-creus/",

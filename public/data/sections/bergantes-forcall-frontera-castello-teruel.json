@@ -166,6 +166,7 @@
   "track": {
     "km": 39.73,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/bergantes/forcall-frontera-castello-teruel/",

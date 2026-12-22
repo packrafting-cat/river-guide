@@ -198,7 +198,8 @@
   "countries": null,
   "track": {
     "km": 5.02,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/lima/t2-alta-inferiore-centrale-di-lucchio-ponte-maggio/",
   "engagement": null,

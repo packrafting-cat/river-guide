@@ -193,7 +193,8 @@
   "countries": null,
   "track": {
     "km": 2.28,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sermenza/canon-del-sermenza-a-rapido-de-balmuccia/",
   "engagement": null,

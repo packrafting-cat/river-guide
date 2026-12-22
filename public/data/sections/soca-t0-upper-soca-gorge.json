@@ -395,7 +395,8 @@
   "countries": null,
   "track": {
     "km": 14,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t0-upper-soca-gorge/",
   "engagement": {

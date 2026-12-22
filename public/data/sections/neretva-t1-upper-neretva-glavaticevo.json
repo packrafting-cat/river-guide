@@ -169,7 +169,8 @@
   "countries": null,
   "track": {
     "km": 27.01,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/neretva/t1-upper-neretva-glavaticevo/",
   "engagement": null,

@@ -152,7 +152,8 @@
   "countries": null,
   "track": {
     "km": 3.36,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tajo/tramo-del-camping-al-salto-de-la-rata/",
   "engagement": null,

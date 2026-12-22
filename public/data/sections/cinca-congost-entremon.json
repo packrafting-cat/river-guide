@@ -109,6 +109,7 @@
   "track": {
     "km": 4.4,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/cinca/congost-entremon/",

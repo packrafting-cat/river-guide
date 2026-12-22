@@ -99,6 +99,7 @@
   "track": {
     "km": 14.61,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/lago/tresticklans-national-park/",

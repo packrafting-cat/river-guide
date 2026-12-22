@@ -126,7 +126,8 @@
   "countries": null,
   "track": {
     "km": 17.81,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/allier/p4-chapeauroux-pont-d-alleyras/",
   "engagement": {

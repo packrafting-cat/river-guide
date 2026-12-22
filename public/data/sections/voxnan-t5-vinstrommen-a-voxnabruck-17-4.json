@@ -380,7 +380,8 @@
   "countries": null,
   "track": {
     "km": 27.24,
-    "matched": true
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/",
   "engagement": null,

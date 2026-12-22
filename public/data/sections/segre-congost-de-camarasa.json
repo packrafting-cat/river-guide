@@ -178,6 +178,7 @@
   "track": {
     "km": 4.22,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/segre/congost-de-camarasa/",
