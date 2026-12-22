@@ -159,8 +159,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/186381779.kml",
     "trailCode": "https://thetrailcode.com/rios/bergantes/forcall-a-la-poza-de-las-dos-rocas"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "carlos-izquierdo"
+  ],
+  "companionsOthers": 2,
   "repeats": 4,
   "countries": null,
   "track": {

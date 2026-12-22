@@ -164,8 +164,13 @@
   },
   "companions": [
     "fredy",
-    "sergi-tur"
+    "sergi-tur",
+    "laia-vidal",
+    "angel-benedito",
+    "ivan-casanovas",
+    "chris-cuozzo"
   ],
+  "companionsOthers": 1,
   "repeats": 2,
   "points": [
     {

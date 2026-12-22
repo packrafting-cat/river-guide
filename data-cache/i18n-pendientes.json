@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 626,
+ "missing": 627,
  "list": [
   {
    "t": "Lat / Lon",
@@ -212,6 +212,28 @@
    "example": "/companeros/vanessa-boldu/"
   },
   {
+   "t": "Ángel Benedito",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/angel-benedito/"
+  },
+  {
+   "t": "Chris Cuozzo",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/chris-cuozzo/"
+  },
+  {
    "t": "BH White Water",
    "pages": 35,
    "langs": [
@@ -223,7 +245,7 @@
    "example": "/rios/biostica/biostica/"
   },
   {
-   "t": "Ángel Benedito",
+   "t": "Iván Casanovas",
    "pages": 33,
    "langs": [
     "en",
@@ -231,18 +253,7 @@
     "fr",
     "it"
    ],
-   "example": "/companeros/angel-benedito/"
-  },
-  {
-   "t": "Chris Cuozzo",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/chris-cuozzo/"
+   "example": "/companeros/ivan-casanovas/"
   },
   {
    "t": "Borja Ramos",
@@ -257,7 +268,7 @@
   },
   {
    "t": "Carlos Izquierdo",
-   "pages": 31,
+   "pages": 32,
    "langs": [
     "en",
     "ca",
@@ -265,17 +276,6 @@
     "it"
    ],
    "example": "/companeros/carlos-izquierdo/"
-  },
-  {
-   "t": "Iván Casanovas",
-   "pages": 30,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/ivan-casanovas/"
   },
   {
    "t": "Óscar Pérez",
@@ -287,6 +287,17 @@
     "it"
    ],
    "example": "/companeros/oscar-perez/"
+  },
+  {
+   "t": "Laia Vidal",
+   "pages": 29,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/laia-vidal/"
   },
   {
    "t": "Fredy",
@@ -331,17 +342,6 @@
     "it"
    ],
    "example": "/companeros/cesar-pasadas/"
-  },
-  {
-   "t": "Laia Vidal",
-   "pages": 26,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/laia-vidal/"
   },
   {
    "t": "Andrés Sio González",

@@ -103,6 +103,24 @@
     ]
   },
   {
+    "id": "angel-benedito",
+    "name": "Ángel Benedito",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 45,
+    "days": 38,
+    "first": "2024-12-06",
+    "last": "2026-09-27",
+    "rivers": 23,
+    "km": 510,
+    "countries": [
+      "Francia",
+      "España",
+      "Eslovenia"
+    ]
+  },
+  {
     "id": "miguel-angel-hernandez",
     "name": "Miguel Ángel Hernandez",
     "avatar": null,
@@ -122,42 +140,44 @@
     ]
   },
   {
-    "id": "angel-benedito",
-    "name": "Ángel Benedito",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 42,
-    "days": 36,
-    "first": "2024-12-06",
-    "last": "2026-09-27",
-    "rivers": 21,
-    "km": 486,
-    "countries": [
-      "Francia",
-      "España",
-      "Eslovenia"
-    ]
-  },
-  {
     "id": "carlos-izquierdo",
     "name": "Carlos Izquierdo",
     "avatar": null,
     "socio": true,
     "role": "destacado",
     "about": "Conoce como nadie los ríos de Castellón y Teruel y el Isère, y nos ha guiado en muchos de ellos.",
-    "descents": 36,
-    "days": 27,
+    "descents": 37,
+    "days": 28,
     "first": "2023-06-24",
     "last": "2026-09-27",
-    "rivers": 12,
-    "km": 545,
+    "rivers": 13,
+    "km": 559,
     "countries": [
       "Eslovenia",
       "España",
       "Marruecos",
       "Montenegro",
       "Finlandia"
+    ]
+  },
+  {
+    "id": "chris-cuozzo",
+    "name": "Chris Cuozzo",
+    "avatar": null,
+    "socio": true,
+    "role": "honor",
+    "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
+    "descents": 34,
+    "days": 22,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 17,
+    "km": 310,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "India"
     ]
   },
   {
@@ -181,23 +201,21 @@
     ]
   },
   {
-    "id": "chris-cuozzo",
-    "name": "Chris Cuozzo",
+    "id": "ivan-casanovas",
+    "name": "Iván Casanovas",
     "avatar": null,
     "socio": true,
-    "role": "honor",
-    "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
-    "descents": 31,
-    "days": 20,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 15,
-    "km": 296,
+    "role": "socio",
+    "descents": 33,
+    "days": 21,
+    "first": "2023-09-02",
+    "last": "2026-09-27",
+    "rivers": 14,
+    "km": 412,
     "countries": [
       "España",
-      "Italia",
-      "Francia",
-      "India"
+      "Marruecos",
+      "Francia"
     ]
   },
   {
@@ -228,24 +246,6 @@
     ]
   },
   {
-    "id": "ivan-casanovas",
-    "name": "Iván Casanovas",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 30,
-    "days": 19,
-    "first": "2023-09-02",
-    "last": "2026-09-27",
-    "rivers": 12,
-    "km": 388,
-    "countries": [
-      "España",
-      "Marruecos",
-      "Francia"
-    ]
-  },
-  {
     "id": "javi",
     "name": "Javi",
     "avatar": null,
@@ -260,6 +260,24 @@
       "Eslovenia",
       "Francia",
       "India"
+    ]
+  },
+  {
+    "id": "laia-vidal",
+    "name": "Laia Vidal",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 29,
+    "days": 24,
+    "first": "2025-04-24",
+    "last": "2026-09-27",
+    "rivers": 8,
+    "km": 470,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Estados Unidos"
     ]
   },
   {
@@ -331,24 +349,6 @@
     "countries": [
       "Francia",
       "España"
-    ]
-  },
-  {
-    "id": "laia-vidal",
-    "name": "Laia Vidal",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 26,
-    "days": 22,
-    "first": "2025-04-25",
-    "last": "2026-09-27",
-    "rivers": 6,
-    "km": 446,
-    "countries": [
-      "España",
-      "Eslovenia",
-      "Estados Unidos"
     ]
   },
   {
