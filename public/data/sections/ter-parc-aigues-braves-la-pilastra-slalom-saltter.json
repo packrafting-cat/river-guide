@@ -122,24 +122,23 @@
   "track": {
     "km": 1,
     "matched": true,
-    "source": "gpx",
-    "loop": true
+    "source": "gpx"
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
   "engagement": null,
   "slalom": true,
   "split": null,
   "profile": {
-    "km": 0.6,
-    "drop": 20,
-    "grad": 35.6,
-    "top": 50.7,
+    "km": 1,
+    "drop": 18,
+    "grad": 17.6,
+    "top": 41.6,
     "src": "gpx"
   },
   "durationEst": {
     "min": 0.5,
     "max": 1,
     "text": "0,5–1 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 17,6 m/km y dificultad"
   }
 }

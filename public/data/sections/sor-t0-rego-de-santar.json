@@ -94,10 +94,18 @@
     "end": "sitio"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.83,
+    "matched": false
+  },
   "page": "/rios/sor/t0-rego-de-santar/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }
