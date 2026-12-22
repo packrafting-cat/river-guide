@@ -1576,6 +1576,42 @@
     ]
   },
   {
+    "id": "inn-immsterslucht",
+    "river": "Inn",
+    "section": "Immsterslucht",
+    "grade": "II-III",
+    "url": "/rios/inn/immsterslucht/",
+    "stations": [
+      "ehyd:201459"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 200,
+        "gmin": 250,
+        "gmax": 350,
+        "max": 400
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 200,
+        "gmin": 275,
+        "gmax": 415,
+        "max": 480
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 155,
+        "gmin": 227.5,
+        "gmax": 350,
+        "max": 400
+      }
+    ]
+  },
+  {
     "id": "isere-campo-slalom-bourg-de-sant-maurice",
     "river": "Isère",
     "section": "Campo Slalom Bourg de Sant Maurice",
@@ -2068,6 +2104,42 @@
         "gmin": null,
         "gmax": null,
         "max": 1.2
+      }
+    ]
+  },
+  {
+    "id": "sanna-unterhalb-zusammenfluss-landeck",
+    "river": "Sanna",
+    "section": "Unterhalb Zusammenfluss - Landeck",
+    "grade": "III-IV",
+    "url": "/rios/sanna/unterhalb-zusammenfluss-landeck/",
+    "stations": [
+      "ehyd:202036"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 195,
+        "gmin": 220,
+        "gmax": 250,
+        "max": 260
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 210,
+        "gmin": 222.5,
+        "gmax": 242.5,
+        "max": 250
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 195,
+        "gmin": 220,
+        "gmax": 255,
+        "max": 265
       }
     ]
   },

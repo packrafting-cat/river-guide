@@ -65,8 +65,8 @@
     "row": 295
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "Magerbach",
+    "gaugeUrl": "https://hydro.tirol.gv.at/#/Wasserstand?station=201459",
     "min": "200",
     "good": "250-350",
     "max": "400",
@@ -95,6 +95,21 @@
         "max": 400,
         "gmin": 227.5,
         "gmax": 350
+      }
+    ],
+    "station": {
+      "src": "ehyd",
+      "id": "201459",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "ehyd",
+        "id": "201459",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=201459",
+        "label": "Magerbach"
       }
     ]
   },

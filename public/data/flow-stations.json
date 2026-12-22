@@ -200,6 +200,33 @@
     ]
   },
   {
+    "src": "ehyd",
+    "id": "201459",
+    "name": "Magerbach",
+    "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=201459",
+    "tramos": [
+      "inn-immsterslucht"
+    ]
+  },
+  {
+    "src": "ehyd",
+    "id": "202036",
+    "name": "Landeck-Bruggen",
+    "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=202036",
+    "tramos": [
+      "sanna-unterhalb-zusammenfluss-landeck"
+    ]
+  },
+  {
+    "src": "ehyd",
+    "id": "203497",
+    "name": "Weißbach",
+    "url": "https://www.salzburg.gv.at/wasser/hydro/#/Fliessgew%C3%A4sser?station=203497",
+    "tramos": [
+      "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth"
+    ]
+  },
+  {
     "src": "hubeau",
     "id": "K208082001",
     "name": "Naussac [La Valette]",

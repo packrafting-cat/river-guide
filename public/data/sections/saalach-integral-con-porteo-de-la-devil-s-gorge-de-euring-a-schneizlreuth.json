@@ -64,7 +64,29 @@
     "sheet": "Rutas",
     "row": 304
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Weißbach",
+    "gaugeUrl": "https://www.salzburg.gv.at/wasser/hydro/#/Fliessgew%C3%A4sser?station=203497",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "ehyd",
+      "id": "203497",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "ehyd",
+        "id": "203497",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://www.salzburg.gv.at/wasser/hydro/#/Fliessgew%C3%A4sser?station=203497",
+        "label": "Weißbach"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOk0SP8aK1dBpbVGZe3hVlIlFwOsyvujxWqlQFGyf-KxYn5F7uc8vSvShO8bM0wiJai-9L-gw8fx7CuFAtYRnLSbh_poocmXDH8zTfo17KscDn1Jsqc",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOk0SP8aK1dBpbVGZe3hVlIlFwOsyvujxWqlQFGyf-KxYn5F7uc8vSvShO8bM0wiJai-9L-gw8fx7CuFAtYRnLSbh_poocmXDH8zTfo17KscDn1Jsqc",

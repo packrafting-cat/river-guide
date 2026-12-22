@@ -65,8 +65,8 @@
     "row": 296
   },
   "flow": {
-    "gauge": null,
-    "gaugeUrl": null,
+    "gauge": "Landeck-Bruggen",
+    "gaugeUrl": "https://hydro.tirol.gv.at/#/Wasserstand?station=202036",
     "min": "195",
     "good": "220-250",
     "max": "260",
@@ -95,6 +95,21 @@
         "max": 265,
         "gmin": 220,
         "gmax": 255
+      }
+    ],
+    "station": {
+      "src": "ehyd",
+      "id": "202036",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "ehyd",
+        "id": "202036",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=202036",
+        "label": "Landeck-Bruggen"
       }
     ]
   },
