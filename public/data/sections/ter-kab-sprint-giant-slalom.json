@@ -52,10 +52,20 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://aplicacions.aca.gencat.cat/sdim2/apirest/data/AFORAMENT-EST/CALC000166",
-    "min": null,
+    "min": "4",
     "good": null,
-    "max": null,
+    "max": "20",
     "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ],
     "station": {
       "src": "aca",
       "id": "AFORAMENT-EST/CALC000166",

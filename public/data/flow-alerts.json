@@ -2940,6 +2940,26 @@
     ]
   },
   {
+    "id": "ter-kab-sprint-giant-slalom",
+    "river": "Ter",
+    "section": "KAB Sprint + Giant Slalom",
+    "grade": "II-III",
+    "url": "/rios/ter/kab-sprint-giant-slalom/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC000166"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
     "id": "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
     "river": "Ter",
     "section": "Packraft al riu Ter del Pasteral a Bonmatí",
