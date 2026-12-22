@@ -33,6 +33,8 @@ const SOURCES = [
   ['voda-hr', 'Hrvatske vode (Croacia)', false, /voda\.hr/, /postajaID=(\d+)/i],
   // DHMZ: tabla pública con el último nivel (flow-dhmz.js). Enlace a la tabla con el código tras «#» (…&jezik=en#7401).
   ['dhmz', 'DHMZ (Croacia)', true, /hidro\.dhz\.hr/, /#(\d{4})$/],
+  // Austria: última lectura de la API abierta de ehyd.gv.at (flow-ehyd.js). Enlace a la estación en la web del Tirol o de Salzburgo.
+  ['ehyd', 'ehyd.gv.at (Austria)', true, /hydro\.tirol\.gv\.at|salzburg\.gv\.at\/wasser\/hydro/, /[?&]station=(\d{6})/],
   ['riverapp', 'RiverApp', false, /riverapp\.net/, /station\/([0-9a-f]{24})/i],
   ['rivermap', 'Rivermap', false, /rivermap\.(org|ch)/, /uuid=([0-9a-f-]{36})/i],
   ['riverlevels-uk', 'riverlevels.uk', false, /riverlevels\.uk/, /riverlevels\.uk\/([a-z0-9-]+)/i],
