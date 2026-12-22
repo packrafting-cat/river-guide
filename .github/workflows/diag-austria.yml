@@ -12,7 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           cat > t.mjs <<'X'
-          import { ehyd } from './functions/_lib/flow-ehyd.js';
-          for (const s of ['202036', '201459']) { const { points: p } = await ehyd.fetch(s); console.log('RES', s, p.length, JSON.stringify(p.slice(-6))); }
+          import { ehyd, parseTirolLevels } from './functions/_lib/flow-ehyd.js';
+          const get = async (u) => { const r = await fetch(u); console.log('RES', r.status, r.url); return parseTirolLevels(new TextDecoder('windows-1252').decode(await r.arrayBuffer()), '202036'); };
+          const a = await get('https://hydro.tirol.gv.at/ogd/OGD_W.csv'), b = await get('https://wiski.tirol.gv.at/hydro/ogd/OGD_W.csv');
+          const m = new Map(b.map((p) => [p.t, p.h])); const c = a.filter((p) => m.has(p.t));
+          console.log('RES oficial', a.length, 'anterior', b.length, 'comunes', c.length, 'distintas', c.filter((p) => m.get(p.t) !== p.h).length);
+          console.log('RES lector', JSON.stringify((await ehyd.fetch('202036')).points.slice(-3)));
           X
           node t.mjs
