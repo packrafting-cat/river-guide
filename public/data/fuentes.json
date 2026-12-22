@@ -285,6 +285,21 @@
     "order": 76
   },
   {
+    "id": "nz-linz",
+    "name": "LINZ Data Service",
+    "type": "Oficial / cartografía",
+    "coverage": "Nueva Zelanda",
+    "web": "https://www.linz.govt.nz/products-services/data/linz-data-service",
+    "flow": false,
+    "api": "LDS y ArcGIS REST; consultas LINZ por nombre verificadas",
+    "license": "CC BY 4.0 para Topo50 consultados; confirmar licencia específica de otras capas",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Cartografía y datos topográficos abiertos; capa NZ River Centrelines 1:50k.",
+    "tramos": 0,
+    "order": 80
+  },
+  {
     "id": "nz-doc",
     "name": "Department of Conservation (NZ) · DOC",
     "type": "Oficial / accesos, alertas, refugios",
@@ -343,5 +358,50 @@
     "description": "Proyecto Python de consulta de la guía neozelandesa. Referencia para localizar información histórica de tramos.",
     "tramos": 0,
     "order": 87
+  },
+  {
+    "id": "nz-linz-river-names",
+    "name": "LINZ · NZ River Name Lines y Polygons (Pilot)",
+    "type": "Cartografía hidrográfica abierta",
+    "coverage": "Nueva Zelanda",
+    "web": "https://data.linz.govt.nz/layer/103632-nz-river-name-lines-pilot/",
+    "flow": false,
+    "api": "ArcGIS REST: JSON/GeoJSON, SR 4326, max 2000 registros",
+    "license": "Crown copyright LINZ; revisar licencia de cada capa antes de redistribuir geometría",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Ríos identificados por nombre, geometrías lineales y poligonales; referencia GIS, no track navegable.",
+    "tramos": 0,
+    "order": 88
+  },
+  {
+    "id": "nz-doc-gis",
+    "name": "DOC · Walking and Tramping / Huts GIS",
+    "type": "Cartografía oficial / senderos y puntos",
+    "coverage": "Nueva Zelanda",
+    "web": "https://mapserver.doc.govt.nz/arcgis/rest/services/DTO",
+    "flow": false,
+    "api": "ArcGIS REST MapServer, JSON/GeoJSON, CRS 2193",
+    "license": "DOC: CC BY 4.0 salvo excepciones; verificar metadatos de cada capa",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Localización de senderos y refugios DOC. El estado operativo se debe contrastar con ficha y alertas.",
+    "tramos": 0,
+    "order": 89
+  },
+  {
+    "id": "nz-doc-fiordland-biosecurity",
+    "name": "DOC · Bioseguridad de Fiordland",
+    "type": "Oficial / restricciones y bioseguridad",
+    "coverage": "Fiordland, Nueva Zelanda",
+    "web": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/know-before-you-go/prevent-the-spread-of-freshwater-pests/",
+    "flow": false,
+    "api": "Enlace a instrucciones vigentes",
+    "license": "DOC: CC BY 4.0 salvo excepciones",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Orientación para evitar la propagación de plagas de agua dulce, incluido didymo.",
+    "tramos": 0,
+    "order": 90
   }
 ]
