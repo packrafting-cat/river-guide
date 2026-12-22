@@ -279,10 +279,10 @@
         42.323656,
         1.065907
       ],
-      "km": 28.23,
+      "km": 0,
       "grade": "III-IV",
       "done": false,
-      "track": true,
+      "track": false,
       "gps": false,
       "loop": false,
       "days": [],
@@ -309,7 +309,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-08-01",
+        "2026-10-09"
+      ],
       "drop": 121,
       "grad": 6.9,
       "links": {

@@ -86,18 +86,10 @@
     "España",
     "Catalunya"
   ],
-  "track": {
-    "km": 21.28,
-    "matched": true
-  },
+  "track": null,
   "page": "/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": {
-    "min": 4,
-    "max": 5.5,
-    "text": "4–5,5 h",
-    "basis": "distancia y dificultad"
-  }
+  "durationEst": null
 }
