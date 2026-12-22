@@ -1,5 +1,7 @@
 // Ficha de tramo editable «en sitio»: se ve como quedará y cada apartado se edita directamente
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
+// Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
+import { mountPicker } from '/js/point-picker.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CATEGORIES = ['Packraft WW I-II', 'Packraft WW II', 'Packraft WW II-III', 'Packraft WW III', 'Packraft WW III-IV', 'Packraft WW IV', 'Packraft V', 'Packraft AT', 'Packraft Mar', 'Kayak'];
@@ -54,7 +56,7 @@ function profileSvg(track) {
 const fmtH = (h) => (h == null ? '–' : `${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')} min`);
 
 /** Pinta la ficha en root. Devuelve { get() → campos, set(campos), completeness() }. */
-export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null } = {}) {
+export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null, pick = false, center = null } = {}) {
   const f = { ...fields };
   const days = stats?.days?.length > 1 ? stats.days : null;
   root.innerHTML = `<article class="pf">
@@ -71,11 +73,11 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></label>
       <label><span>Paisaje</span><span class="pf-stars" data-stars="ratingScenery">${stars(Number(f.ratingScenery) || 0)}</span></label>
     </div>
-    <div class="pf-mapwrap"><div class="pf-map" id="pf-map"></div>${profileSvg(track)}</div>
+    <div class="pf-mapwrap">${pick ? '<div id="pf-pick"></div>' : '<div class="pf-map" id="pf-map"></div>'}${profileSvg(track)}</div>
     ${stats ? `<p class="pf-calc">Calculado del GPX: <b>${stats.km} km</b>${stats.ele ? ` · de ${stats.ele.start ?? '–'} m a ${stats.ele.end ?? '–'} m` : ''}${stats.drop != null && !stats.loop ? ` · desnivel ${stats.drop} m` : ''}${stats.gradient != null ? ` · pendiente media ${stats.gradient} m/km` : ''}${stats.movingHours ? ` · ${fmtH(stats.movingHours)} en movimiento` : ''}${stats.speed ? ` · ${stats.speed} km/h` : ''}${stats.loop ? ' · <b>ruta circular</b>' : ''}</p>` : ''}
     <div class="pf-points">
-      <div><b>🟢 Embarque</b>${editable('putIn', f.putIn, 'Nombre del embarque')}<small>${esc(f.startLat || '')}${f.startLat ? ', ' : ''}${esc(f.startLon || '')}</small></div>
-      <div><b>🔴 Desembarque</b>${editable('takeOut', f.takeOut, 'Nombre del desembarque')}<small>${esc(f.endLat || '')}${f.endLat ? ', ' : ''}${esc(f.endLon || '')}</small></div>
+      <div><b>🟢 Embarque</b>${editable('putIn', f.putIn, 'Nombre del embarque')}<small data-coords="start">${esc(f.startLat || '')}${f.startLat ? ', ' : ''}${esc(f.startLon || '')}</small></div>
+      <div><b>🔴 Desembarque</b>${editable('takeOut', f.takeOut, 'Nombre del desembarque')}<small data-coords="end">${esc(f.endLat || '')}${f.endLat ? ', ' : ''}${esc(f.endLon || '')}</small></div>
     </div>
     ${days ? `<section class="pf-block"><h3>🗓️ Etapas (del GPX)</h3><table class="pf-days"><thead><tr><th>Día</th><th>Fecha</th><th>Km</th><th>En movimiento</th><th>Total</th></tr></thead><tbody>${days.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.date)}</td><td>${d.km}</td><td>${fmtH(d.movingHours)}</td><td>${fmtH(d.hours)}</td></tr>`).join('')}</tbody></table></section>` : ''}
     ${BLOCKS.map(([k, t, ph]) => `<section class="pf-block"><h3>${t}</h3>${editable(k, f[k], ph, { tag: 'div', multi: true })}</section>`).join('')}
@@ -116,8 +118,16 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     onChange(f);
   });
 
-  // Mapa con el track y los puntos de embarque y desembarque (se pueden arrastrar).
-  if (window.L && track.length) {
+  const pointOf = (k) => (f[`${k}Lat`] && f[`${k}Lon`] && Number.isFinite(+f[`${k}Lat`]) && Number.isFinite(+f[`${k}Lon`]) ? [+f[`${k}Lat`], +f[`${k}Lon`]] : null);
+  const showCoords = () => { for (const k of ['start', 'end']) { const el = root.querySelector(`[data-coords="${k}"]`); if (el) el.textContent = (pointOf(k) || []).join(', '); } };
+  let picker = null;
+  if (pick) {
+    picker = mountPicker(root.querySelector('#pf-pick'), { start: pointOf('start'), end: pointOf('end'), track, wpts: stats?.wpts || [], center,
+      onChange: (p) => {
+        for (const k of ['start', 'end']) if (p[k]) { f[`${k}Lat`] = String(p[k][0]); f[`${k}Lon`] = String(p[k][1]); }
+        showCoords(); mark(); onChange(f);
+      } });
+  } else if (window.L && track.length) { // Mapa con el track y los puntos de embarque y desembarque.
     const map = L.map(root.querySelector('#pf-map'), { scrollWheelZoom: false });
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' }).addTo(map);
     const line = L.polyline(track.map((p) => [p[0], p[1]]), { color: '#1565c0', weight: 4 }).addTo(map);
@@ -136,7 +146,10 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; } mark(); onChange(f); },
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; }
+      if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
+      mark(); onChange(f); },
+    lookAt: (p) => picker?.lookAt(p),
     completeness() {
       const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'category', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
       const ok = need.filter((k) => f[k]);

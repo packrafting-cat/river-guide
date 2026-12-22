@@ -7,7 +7,7 @@
   <title>Rutas propuestas · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/propuesta.css?v=3">
+  <link rel="stylesheet" href="/css/propuesta.css?v=4">
   <style>
     body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
     header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -41,6 +41,7 @@
     .public-route small { display:block; margin-top:6px; color:#3e5a5d; }
     .proposal-preview main { display:block; max-width:1100px; }
     .proposal-preview aside, .proposal-preview .acts, .proposal-preview #out { display:none; }
+    .no-gpx { background:#fff1c2; padding:1px 7px; border-radius:999px; }
     .empty { color: #5b6b76; font-style: italic; }
     .msg { padding: 8px 12px; border-radius: 8px; background: #e9f6f5; margin-bottom: 10px; }
     .msg.err { background: #fdeeee; }
@@ -54,13 +55,14 @@
     <button type="button" id="conn" class="off">○ Sin conectar</button></header>
   <main>
     <aside>
-      <p class="help">Rutas nuevas que suben los colaboradores en <a href="/proponer/">/proponer/</a> (GPX + ficha) y ✏️ <b>mejoras</b> de fichas publicadas (botón «Editar la ficha»; ves lo que cambia frente a la ficha actual). <b>Nada se publica sin tu validación.</b> Revisa y corrige la ficha pulsando sobre cada apartado, <b>Guarda</b>, y al <b>Aprobar</b> copia las instrucciones para que Claude añada la fila a la hoja. Cuando esté en la hoja, márcala como «En la hoja».</p>
+      <p class="help">Rutas nuevas que suben los colaboradores en <a href="/proponer/">/proponer/</a> (con o sin GPX) y ✏️ <b>mejoras</b> de fichas publicadas (botón «Editar la ficha»; ves lo que cambia frente a la ficha actual). <b>Nada se publica sin tu validación.</b> Revisa y corrige la ficha pulsando sobre cada apartado, <b>Guarda</b>, y al <b>Aprobar</b> copia las instrucciones para que Claude añada la fila a la hoja. Cuando esté en la hoja, márcala como «En la hoja».</p>
+      <p class="help" id="use" style="font-size:13px">Uso de /proponer/: conéctate para verlo.</p>
       <div class="tabs" id="tabs"></div>
       <div class="list" id="list"><p class="empty">Conéctate con la clave de administración.</p></div>
     </aside>
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=6"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=7"></script>
 </body>
 </html>

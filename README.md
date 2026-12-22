@@ -101,6 +101,8 @@ gcloud iam service-accounts add-iam-policy-binding river-guide-sync@river-guide-
 
 Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml).
 
+**Aportar una ruta sin GPX (`/proponer/`)**: cuatro entradas a la misma ficha editable: con el GPX, paso a paso (`public/js/ruta-asistente.js`), con texto o audio, o ficha en blanco. El embarque y el desembarque se marcan en el mapa (`public/js/point-picker.js`) y se avisa si el río o el tramo ya están en la guía (`public/js/tramo-existente.js`). Sin GPX hacen falta el río y, además, los dos puntos o un texto. El texto y el audio usan Workers AI (binding `AI` en Cloudflare Pages); el audio no se guarda. `proposal_use` (D1) cuenta qué opción se usa, sin identificar a nadie.
+
 **Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (solo con `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
 
 ### 2. Cloudflare Pages

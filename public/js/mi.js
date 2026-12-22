@@ -88,7 +88,7 @@ function meSection() {
       ${yDays.length ? `<p class="mi-me-year">${thisYear}: <b>${yDays.length}</b> descensos · <b>${fmtKm(yDays.reduce((t, e) => t + kmOf(e), 0))}</b> km · <b>${new Set(yDays.map((e) => plain(e.r))).size}</b> ríos</p>` : ''}
       <h3>🛶 Mi paddle log <small>${days.length}</small></h3>
       ${days.length ? years.map((y, i) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="mi-log"${i === 0 ? ' open' : ''}><summary><b>${y}</b> <small>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km</small></summary><ol>${ds.map(ride).join('')}</ol></details>`; }).join('') : '<p class="muted">Todavía no hay descensos con fecha a tu nombre.</p>'}
-      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/">Apórtalo con tu GPX</a>. Lo de «quién eres» solo se guarda en este navegador.</small></p>
+      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/">Apórtalo aquí</a>. Lo de «quién eres» solo se guarda en este navegador.</small></p>
     </section>`;
 }
 
