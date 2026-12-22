@@ -171,6 +171,37 @@ export const SOURCES = {
       return { points: [...pts.values()].sort((a, b) => a.t - b.t) };
     },
   },
+  // ------------------------------------------------------------------ Bosnia y Herzegovina · cuenca del Sava
+  'voda-ba': {
+    name: 'AVP Sava', country: 'Bosnia y Herzegovina',
+    license: 'Datos informativos, no oficiales, de la Agencija za vodno područje rijeke Save (su web no indica una licencia de reutilización)', credit: 'Agencija za vodno područje rijeke Save, Sarajevo (vodostaji.voda.ba)', home: 'https://vodostaji.voda.ba/',
+    page: (id) => `https://vodostaji.voda.ba/#${id}`,
+    // Su portal (KISTERS) publica ficheros JSON con los valores horarios de la última semana:
+    //   /data/internet/stations/<cuenca>/<estación>/{Q|H}/week.json → [{ ts_unitsymbol, data: [[fecha ISO, valor]] }]
+    // Q en m³/s y H en cm. La cuenca (site_no) sale del catálogo stations.json y se guarda en meta.
+    async fetch(id, since, env, meta) {
+      const B = 'https://vodostaji.voda.ba/data/internet/stations';
+      const init = { headers: { 'user-agent': 'TheRiverGuide/1.0' } };
+      let site = meta?.site;
+      if (!site) {
+        const cat = await getJson(`${B}/stations.json`, init);
+        site = (Array.isArray(cat) ? cat : []).find((x) => String(x.station_no) === String(id))?.site_no;
+        if (!site) throw new Error(`AVP Sava: la estación ${id} no sale en su catálogo`);
+      }
+      const get = (p) => getJson(`${B}/${encodeURIComponent(site)}/${encodeURIComponent(id)}/${p}/week.json`, init);
+      const [rq, rh] = await Promise.allSettled([get('Q'), get('H')]);
+      if (rq.status === 'rejected' && rh.status === 'rejected') throw rq.reason;
+      const rows = (r, factor) => (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : []).flatMap((x) => {
+        const k = factor(String(x.ts_unitsymbol || '').toLowerCase());
+        // Los huecos vienen como null: no pueden pasar por num(), que los convertiría en 0.
+        return (x.data || []).map(([t, v]) => [Date.parse(t), v == null || v === '' || num(v) == null ? null : num(v) * k]);
+      }).filter(([t]) => Number.isFinite(t) && t >= since);
+      return {
+        points: merge(rows(rq, (u) => (u === 'l/s' ? 0.001 : 1)), rows(rh, (u) => (u === 'm' ? 1 : u === 'mm' ? 0.001 : 0.01))),
+        meta: { site: String(site) },
+      };
+    },
+  },
   // ------------------------------------------------------------------ España · Cuencas Internas de Cataluña (ACA)
   aca: {
     name: 'ACA · Aigua en temps real', country: 'España',

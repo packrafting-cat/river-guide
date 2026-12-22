@@ -45,7 +45,8 @@ const SOURCES = [
   ['queyraft', 'Queyraft (nivel del Guil)', false, /queyraft\.com/, /water-levels-on-the-(guil)/i],
   ['4-paddlers', '4-paddlers', false, /4-paddlers\.com/, /pegel\/online\/([a-z0-9-]+)/i],
   ['jadran-ba', 'AVP Jadransko more (Bosnia)', false, /jadran\.ba/, /vodomjerne_stanice\/\d+\/([A-Za-z-]+)/],
-  ['voda-ba', 'Vodostaji (Bosnia)', false, /vodostaji\.voda\.ba/, /stanica[=/](\d+)/i],
+  // Cuenca del Sava: JSON horario de la última semana (flow-sources.js, «voda-ba»). Enlace: https://vodostaji.voda.ba/#2020
+  ['voda-ba', 'AVP Sava (Bosnia)', true, /vodostaji\.voda\.ba/, /(?:#|stanica[=/])(\d{4}(?:-[A-Z])?)$/i],
   ['adafruit', 'Adafruit IO (medidor particular)', false, /io\.adafruit\.com/, /dashboards\/([a-z0-9-]+)/i],
 ];
 
@@ -74,13 +75,19 @@ export function gaugeStations(cell, label) {
     out.push({
       // La API de la ACA devuelve JSON: para «ver en la fuente original», su visor público.
       src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: st?.src === 'aca' && st?.id ? ACA_VIEWER : u,
-      label: i === 0 && label && !/^https?:/i.test(label) ? label : null,
+      label: i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || null,
     });
   }
   // Si hay sensor de la ACA con API, sobra el enlace genérico a su visor.
   return out.some((x) => x.src === 'aca' && x.api) ? out.filter((x) => !(x.src === 'aca' && !x.id)) : out;
 }
-const ACA_VIEWER = 'https://aplicacions.aca.gencat.cat/aetr/vishid/';
+// Nombre de las estaciones del Sava, para distinguirlas en el desplegable cuando un tramo tiene más de una.
+const VODA_BA = {
+  2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
+  2310: 'HS Ključ', 2320: 'HS Sanski Most', 3020: 'HS Daljan', 4220: 'HS Visoko (Fojnica)', 4410: 'HS Olovo', 4411: 'HS Bioštica',
+  4420: 'HS Maoča', 5010: 'HS Goražde', 5101: 'HS Prača', 9017: 'HS Hrustovo', 9018: 'HS Sanica',
+};
+const ACA_VIEWER ='https://aplicacions.aca.gencat.cat/aetr/vishid/';
 const hostName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
 
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
