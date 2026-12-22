@@ -366,21 +366,6 @@
     "own": false
   },
   {
-    "id": "EV018",
-    "name": "Gállego Fest",
-    "country": "ES",
-    "start": "2027-03-13",
-    "end": "2027-03-13",
-    "when": "2027-03-13 / 2027-03-13 (estimado)",
-    "status": "estimated",
-    "org": null,
-    "featured": false,
-    "url": "https://fapiraguismo.es/rio-gallego-fest-2026/",
-    "type": "festival",
-    "discipline": "varias",
-    "own": false
-  },
-  {
     "id": "EV016",
     "name": "EWWS Easter Performance Freestyle Camp",
     "country": "ES",
@@ -499,6 +484,22 @@
     "type": "curso",
     "discipline": "packraft",
     "own": false
+  },
+  {
+    "id": "EV018",
+    "name": "Río Gállego Fest",
+    "country": "ES",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "when": "17–18 abril",
+    "status": "confirmed",
+    "org": "Club Aguas Bravas Río Gállego",
+    "featured": true,
+    "url": "https://www.instagram.com/reel/DhOdN9exP6o/",
+    "type": "festival",
+    "discipline": "varias",
+    "own": false,
+    "priority": 1
   },
   {
     "id": "EV021",

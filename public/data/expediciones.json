@@ -1512,6 +1512,81 @@
     ]
   },
   {
+    "id": "gredos-2025",
+    "name": "Gredos 2025: Jerte, Alberche y Tormes",
+    "status": "hecha",
+    "start": "2025-04-24",
+    "end": "2025-04-26",
+    "countries": [
+      "España"
+    ],
+    "regions": "Extremadura, Castilla y León, Valle del Jerte, Sierra de Gredos",
+    "rivers": [
+      "Jerte",
+      "Alberche",
+      "Tormes"
+    ],
+    "days": 3,
+    "descents": 4,
+    "km": 28,
+    "companions": [
+      "miguel-angel-hernandez",
+      "sergi-tur",
+      "fredy",
+      "chris-cuozzo",
+      "ivan-casanovas",
+      "angel-benedito",
+      "laia-vidal",
+      "josemi-fortea"
+    ],
+    "blog": "https://blog.packrafting.cat/packraft-de-aguas-bravas-en-la-sierra-de-gredos",
+    "description": "Packrafting Gredos Tour 2025: tres días de aguas bravas en el Jerte, el Alberche y el Tormes con Govin Kayak Gredos (guía: Fredy).",
+    "image": "https://lh3.googleusercontent.com/pw/AP1GczOSezaWosZHcvIPUUtW4ue6N58lMx1Nn0sKwu-qBX-M3OqSiUdmRVrRSVqEvHdh1INyJXEvbNgc6OfE-OjXRvYhdlG2klf0CyPIdIaiGZFHiZsv_JOCIK6fViZAt2x9tdomwYuG8i6402IVe6AaMuq6Mg=w1600-h1600-no-gm",
+    "posts": 4,
+    "sections": [
+      {
+        "id": "jerte-alto-jerte",
+        "r": "Jerte",
+        "s": "Alto Jerte",
+        "page": "/rios/jerte/alto-jerte/",
+        "g": "III-IV",
+        "k": 4.7,
+        "im": "https://lh3.googleusercontent.com/pw/AP1GczOSezaWosZHcvIPUUtW4ue6N58lMx1Nn0sKwu-qBX-M3OqSiUdmRVrRSVqEvHdh1INyJXEvbNgc6OfE-OjXRvYhdlG2klf0CyPIdIaiGZFHiZsv_JOCIK6fViZAt2x9tdomwYuG8i6402IVe6AaMuq6Mg=w1600-h1600-no-gm",
+        "b": 1
+      },
+      {
+        "id": "jerte-bajo-jerte",
+        "r": "Jerte",
+        "s": "Bajo Jerte",
+        "page": "/rios/jerte/bajo-jerte/",
+        "g": "II-III",
+        "k": 4.7,
+        "im": "https://lh3.googleusercontent.com/pw/AP1GczO_cwpww4OAsBQK5zVEzhn-hW6gmpV5YlCFgwh2b4996WTxPFDpyWxayKyP4WZP68IvAkcXU05a4pEeFqPh_lvt0KqRpgI2qwDsGkKT9j5NtQVANSnOwv4fbmQfCcQ3_ZczNScBLTHwbF6TkSgS5jLXUg=w1600-h1600-no-gm",
+        "b": 1
+      },
+      {
+        "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+        "r": "Alberche",
+        "s": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
+        "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
+        "g": "III-IV",
+        "k": 4.15,
+        "im": "https://lh3.googleusercontent.com/pw/AP1GczMFj9giA6Wrb82hv6PWklLQtCz2YBiaO2Rx25Fb-VAQFTZI1dTjdnsrQn07Ox3iT7jaUg2XeS22Wgqjq8ysBdzF7NhEW_PG_uXJPAZct7E80OSRIv2Se56Ck0n5SODMWphMa5NxySWZFW9hn1SDsMIKoA=w1600-h1600-no-gm",
+        "b": 1
+      },
+      {
+        "id": "tormes-alto-tormes",
+        "r": "Tormes",
+        "s": "Alto Tormes",
+        "page": "/rios/tormes/alto-tormes/",
+        "g": "III (IV)",
+        "k": 14.2,
+        "im": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w1600-h1600-no-gm",
+        "b": 1
+      }
+    ]
+  },
+  {
     "id": "galicia-2025",
     "name": "Galicia 2025",
     "status": "hecha",

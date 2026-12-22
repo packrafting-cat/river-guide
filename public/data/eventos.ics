@@ -308,21 +308,6 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:EV018@packrafting.cat
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:Gállego Fest (fecha estimada)
-DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
- fapiraguismo.es/rio-gallego-fest-2026/\nCalendario de The River Guide by P
- ackrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calen
- dario/
-LOCATION:España
-URL:https://fapiraguismo.es/rio-gallego-fest-2026/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:EV016@packrafting.cat
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270320
@@ -442,6 +427,20 @@ DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
 LOCATION:España
 URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
  ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV018@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+SUMMARY:Río Gállego Fest
+DESCRIPTION:Organiza: Club Aguas Bravas Río Gállego\nhttps://www.instagra
+ m.com/reel/DhOdN9exP6o/\nCalendario de The River Guide by Packrafting.cat:
+  https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://www.instagram.com/reel/DhOdN9exP6o/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
