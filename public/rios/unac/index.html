@@ -71,7 +71,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a><a href="#videos">Vídeos</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a><a href="#videos">Vídeos</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Kilómetros</dt><dd><span data-km="20.9">20,9 km</span><small>suma de los tramos</small></dd></div></dl>
       
 
@@ -85,7 +85,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación de cada tramo según el último dato de su estación y el rango recomendado.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/unac/t1-unac/"><i class="gb" style="background:#8a97a0">–</i>T1 Unac</a><div data-rio-flow="0"></div></li></ul>
+      </section>
 
       
 
@@ -103,7 +106,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</th></tr></thead>
           <tbody><tr><td><a href="/rios/unac/t1-unac/">T1 Unac</a></td><td><a href="https://thetrailcode.com/ca/rius/unac/del-entorno-del-puente-al-camping-de-lucica" target="_blank" rel="noopener" title="The Trail Code · T1 Unac">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://vodostaji.voda.ba/#2120" target="_blank" rel="noopener">HS Rmanj Manastir ↗</a><small>AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo</small></li><li><a href="https://vodostaji.voda.ba/#2110" target="_blank" rel="noopener">HS Drvar ↗</a><small>AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -112,7 +115,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Unac","map":[{"id":"unac-t1-unac","n":"T1 Unac","p":"/rios/unac/t1-unac/","g":null,"c":"#8a97a0","s":[44.414548,16.308038],"e":[44.494109,16.137506],"t":true,"k":20.9}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Unac","map":[{"id":"unac-t1-unac","n":"T1 Unac","p":"/rios/unac/t1-unac/","g":null,"c":"#8a97a0","s":[44.414548,16.308038],"e":[44.494109,16.137506],"t":true,"k":20.9}],"flow":[{"id":"unac-t1-unac","kind":"river","grade":null,"flow":{"gauge":"HS Rmanj Manastir","gaugeUrl":"https://vodostaji.voda.ba/#2120","min":null,"good":null,"max":null,"units":null,"station":{"src":"voda-ba","id":"2120","api":true},"stations":[{"src":"voda-ba","id":"2120","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#2120","label":"HS Rmanj Manastir"},{"src":"voda-ba","id":"2110","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#2110","label":"HS Drvar"}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

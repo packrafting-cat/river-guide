@@ -53,17 +53,25 @@
     "units": null,
     "station": {
       "src": "voda-ba",
-      "id": null,
-      "api": false
+      "id": "2020",
+      "api": true
     },
     "stations": [
       {
         "src": "voda-ba",
-        "id": null,
-        "api": false,
-        "name": "Vodostaji (Bosnia)",
+        "id": "2020",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#2020",
         "label": "HS Kulen Vakuf"
+      },
+      {
+        "src": "voda-ba",
+        "id": "2010",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2010",
+        "label": "HS Martin Brod"
       }
     ]
   },

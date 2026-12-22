@@ -1103,5 +1103,152 @@
       "colorado-t16-232-mile-camp-a-diamond-creek",
       "colorado-integral-grand-canyon"
     ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2010",
+    "name": "HS Martin Brod",
+    "url": "https://vodostaji.voda.ba/#2010",
+    "tramos": [
+      "una-t1-martin-brod-a-kulen-vakuf"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2020",
+    "name": "HS Kulen Vakuf",
+    "url": "https://vodostaji.voda.ba/#2020",
+    "tramos": [
+      "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
+      "una-t1-martin-brod-a-kulen-vakuf"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2060",
+    "name": "HS Bosanska Otoka (referencia BH White Water)",
+    "url": "https://vodostaji.voda.ba/#2060",
+    "tramos": [
+      "una-kostel-to-bosanska-krupa"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2110",
+    "name": "HS Drvar",
+    "url": "https://vodostaji.voda.ba/#2110",
+    "tramos": [
+      "unac-t1-unac"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2120",
+    "name": "HS Rmanj Manastir",
+    "url": "https://vodostaji.voda.ba/#2120",
+    "tramos": [
+      "unac-t1-unac"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2310",
+    "name": "HS Ključ",
+    "url": "https://vodostaji.voda.ba/#2310",
+    "tramos": [
+      "sana"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2320",
+    "name": "HS Sanski Most",
+    "url": "https://vodostaji.voda.ba/#2320",
+    "tramos": [
+      "sana",
+      "dabar"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "3020",
+    "name": "HS Daljan",
+    "url": "https://vodostaji.voda.ba/#3020",
+    "tramos": [
+      "vrbas-babin-potok-jajce"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "4220",
+    "name": "HS Visoko (Fojnica)",
+    "url": "https://vodostaji.voda.ba/#4220",
+    "tramos": [
+      "fojnicka-rijeka-buci-visoko",
+      "fojnicka-rijeka-kiseljak-buci"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "4410",
+    "name": "HS Olovo",
+    "url": "https://vodostaji.voda.ba/#4410",
+    "tramos": [
+      "krivaja"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "4411",
+    "name": "HS Bioštica",
+    "url": "https://vodostaji.voda.ba/#4411",
+    "tramos": [
+      "biostica"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "4420",
+    "name": "HS Maoča",
+    "url": "https://vodostaji.voda.ba/#4420",
+    "tramos": [
+      "krivaja"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "5010",
+    "name": "HS Goražde",
+    "url": "https://vodostaji.voda.ba/#5010",
+    "tramos": [
+      "drina-divlja-rijeka-aguas-abajo-foca"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "5101",
+    "name": "HS Prača",
+    "url": "https://vodostaji.voda.ba/#5101",
+    "tramos": [
+      "praca-hrenovica-mesici"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "9017",
+    "name": "HS Hrustovo",
+    "url": "https://vodostaji.voda.ba/#9017",
+    "tramos": [
+      "sanica-sanica-donja-salesevici"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "9018",
+    "name": "HS Sanica",
+    "url": "https://vodostaji.voda.ba/#9018",
+    "tramos": [
+      "sanica-sanica-donja-salesevici"
+    ]
   }
 ]

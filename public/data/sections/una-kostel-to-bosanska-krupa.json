@@ -56,7 +56,7 @@
   },
   "flow": {
     "gauge": "HS Bosanska Otoka (referencia BH White Water)",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gaugeUrl": "https://vodostaji.voda.ba/#2060",
     "min": "20",
     "good": "30-70",
     "max": "90",
@@ -79,13 +79,18 @@
         "gmax": null
       }
     ],
+    "station": {
+      "src": "voda-ba",
+      "id": "2060",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
+        "src": "voda-ba",
+        "id": "2060",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2060",
         "label": "HS Bosanska Otoka (referencia BH White Water)"
       }
     ]

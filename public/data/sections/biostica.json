@@ -45,20 +45,25 @@
     "row": 576
   },
   "flow": {
-    "gauge": "HS Olovo (indirecto, Krivaja)",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gauge": "HS Bioštica",
+    "gaugeUrl": "https://vodostaji.voda.ba/#4411",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "4411",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
-        "label": "HS Olovo (indirecto, Krivaja)"
+        "src": "voda-ba",
+        "id": "4411",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#4411",
+        "label": "HS Bioštica"
       }
     ]
   },

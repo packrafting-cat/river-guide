@@ -82,7 +82,7 @@
       <div id="cm-bar-slot"></div>
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
-      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#videos">Vídeos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#videos">Vídeos</a><a href="#enlaces">Enlaces</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
 
       <div class="tr-grid">
         <div class="tr-main">
@@ -128,7 +128,11 @@
       </div>
 
       <div class="tr-full">
-      
+      <section id="caudal" class="tr-block"><h2>Caudal</h2>
+        
+        <p>Medidor: <a href="https://vodostaji.voda.ba/#2120" target="_blank" rel="noopener">HS Rmanj Manastir ↗</a></p>
+        <div data-flow-live></div>
+      </section>
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
             <div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>
             <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
@@ -162,7 +166,7 @@
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>, <a href="/fuentes/#trailcode">The Trail Code</a> <small>(© Todos los derechos reservados: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#google-my-maps">Google My Maps</a>, <a href="/fuentes/#trailcode">The Trail Code</a> <small>(© Todos los derechos reservados: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://vodostaji.voda.ba/#2120" target="_blank" rel="noopener">AVP Sava (Bosnia)</a> · HS Rmanj Manastir. Valores en tiempo real sin validar.</li><li><b>Caudal:</b> <a href="https://vodostaji.voda.ba/#2110" target="_blank" rel="noopener">AVP Sava (Bosnia)</a> · HS Drvar. Valores en tiempo real sin validar.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -172,7 +176,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"unac-t1-unac","start":[44.414548,16.308038],"end":[44.494109,16.137506],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Unac · T1 Unac","imageCaption":null,"gallery":null,"albums":null,"highlights":"Tramo aislado; comprobar permisos, agua, obstáculos y posibilidades de salida. No interpretar la falta de clasificación externa como aguas fáciles.","blog":"https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac","draft":true,"blogState":"draft","river":"Unac","section":"T1 Unac","title":"Unac · T1 Unac","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/unac/t1-unac/","km":20.92,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"unac-t1-unac","start":[44.414548,16.308038],"end":[44.494109,16.137506],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":null,"gmax":null,"grade":null,"profileRef":null,"color":"#8a97a0","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":"HS Rmanj Manastir","gaugeUrl":"https://vodostaji.voda.ba/#2120","stations":[{"src":"voda-ba","id":"2120","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#2120","label":"HS Rmanj Manastir"},{"src":"voda-ba","id":"2110","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#2110","label":"HS Drvar"}],"station":{"src":"voda-ba","id":"2120","api":true},"ranges":null},"links":null,"image":null,"imageFull":null,"imageAlt":"Unac · T1 Unac","imageCaption":null,"gallery":null,"albums":null,"highlights":"Tramo aislado; comprobar permisos, agua, obstáculos y posibilidades de salida. No interpretar la falta de clasificación externa como aguas fáciles.","blog":"https://blog.packrafting.cat/packraft-en-el-canon-del-rio-unac","draft":true,"blogState":"draft","river":"Unac","section":"T1 Unac","title":"Unac · T1 Unac","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/unac/t1-unac/","km":20.92,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

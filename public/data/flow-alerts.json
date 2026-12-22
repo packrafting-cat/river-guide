@@ -2560,6 +2560,62 @@
     ]
   },
   {
+    "id": "una-kostel-to-bosanska-krupa",
+    "river": "Una",
+    "section": "Kostel to Bosanska Krupa",
+    "grade": "II",
+    "url": "/rios/una/kostel-to-bosanska-krupa/",
+    "stations": [
+      "voda-ba:2060"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 30,
+        "gmax": 70,
+        "max": 90
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 80,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
+    "river": "Una",
+    "section": "T2 Tramo clásico en el PN des de la cascada Štrbaćki buk a Lohovo",
+    "grade": "III",
+    "url": "/rios/una/t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo/",
+    "stations": [
+      "voda-ba:2020"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": 70
+      },
+      {
+        "src": "RiverApp",
+        "on": "q",
+        "min": 10,
+        "gmin": 22.5,
+        "gmax": 35,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "var-gorges-daluis",
     "river": "Var",
     "section": "Gorges Daluis",

@@ -46,18 +46,23 @@
   },
   "flow": {
     "gauge": "HS Prača",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gaugeUrl": "https://vodostaji.voda.ba/#5101",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "5101",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
+        "src": "voda-ba",
+        "id": "5101",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#5101",
         "label": "HS Prača"
       }
     ]

@@ -45,20 +45,33 @@
     "row": 1082
   },
   "flow": {
-    "gauge": "HS Sanica / HS Hrustovo",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gauge": "HS Sanica",
+    "gaugeUrl": "https://vodostaji.voda.ba/#9018",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "9018",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
-        "label": "HS Sanica / HS Hrustovo"
+        "src": "voda-ba",
+        "id": "9018",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#9018",
+        "label": "HS Sanica"
+      },
+      {
+        "src": "voda-ba",
+        "id": "9017",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#9017",
+        "label": "HS Hrustovo"
       }
     ]
   },

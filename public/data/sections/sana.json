@@ -45,20 +45,33 @@
     "row": 579
   },
   "flow": {
-    "gauge": "HS Ključ / HS Sanski Most",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gauge": "HS Ključ",
+    "gaugeUrl": "https://vodostaji.voda.ba/#2310",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "2310",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
-        "label": "HS Ključ / HS Sanski Most"
+        "src": "voda-ba",
+        "id": "2310",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2310",
+        "label": "HS Ključ"
+      },
+      {
+        "src": "voda-ba",
+        "id": "2320",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2320",
+        "label": "HS Sanski Most"
       }
     ]
   },

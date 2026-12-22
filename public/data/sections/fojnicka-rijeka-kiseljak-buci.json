@@ -46,18 +46,23 @@
   },
   "flow": {
     "gauge": "HS Visoko (Fojnica)",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gaugeUrl": "https://vodostaji.voda.ba/#4220",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "4220",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
+        "src": "voda-ba",
+        "id": "4220",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#4220",
         "label": "HS Visoko (Fojnica)"
       }
     ]

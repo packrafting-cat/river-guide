@@ -46,18 +46,23 @@
   },
   "flow": {
     "gauge": "HS Sanski Most (indirecto, Sana)",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gaugeUrl": "https://vodostaji.voda.ba/#2320",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "2320",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
+        "src": "voda-ba",
+        "id": "2320",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2320",
         "label": "HS Sanski Most (indirecto, Sana)"
       }
     ]

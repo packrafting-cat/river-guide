@@ -45,20 +45,25 @@
     "row": 572
   },
   "flow": {
-    "gauge": "HS Daljani",
-    "gaugeUrl": "https://www.voda.ba/vodostaji",
+    "gauge": "HS Daljan",
+    "gaugeUrl": "https://vodostaji.voda.ba/#3020",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "3020",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "voda.ba",
-        "url": "https://www.voda.ba/vodostaji",
-        "label": "HS Daljani"
+        "src": "voda-ba",
+        "id": "3020",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#3020",
+        "label": "HS Daljan"
       }
     ]
   },

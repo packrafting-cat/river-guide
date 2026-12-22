@@ -44,7 +44,37 @@
     "sheet": "Rutas",
     "row": 623
   },
-  "flow": null,
+  "flow": {
+    "gauge": "HS Rmanj Manastir",
+    "gaugeUrl": "https://vodostaji.voda.ba/#2120",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "voda-ba",
+      "id": "2120",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "voda-ba",
+        "id": "2120",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2120",
+        "label": "HS Rmanj Manastir"
+      },
+      {
+        "src": "voda-ba",
+        "id": "2110",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2110",
+        "label": "HS Drvar"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
