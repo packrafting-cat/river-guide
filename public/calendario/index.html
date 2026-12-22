@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
-<link rel="stylesheet" href="/css/eventos.css?v=3">
+<link rel="stylesheet" href="/css/eventos.css?v=4">
   <link rel="stylesheet" href="/css/estadisticas.css?v=1">
 </head>
 <body class="page-guide page-index">
@@ -73,8 +73,8 @@
       <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
     </nav>
     <div id="events-panel">
-      <section class="cal-sub" id="cal-sub" aria-labelledby="cal-sub-h">
-        <h2 id="cal-sub-h">Añade este calendario al tuyo</h2>
+      <details class="cal-sub" id="cal-sub" open>
+        <summary><span>Añade este calendario al tuyo</span><span class="cal-sub-toggle" id="cal-sub-toggle" aria-hidden="true"></span></summary>
         <p>Suscríbete una vez y los eventos nuevos y los cambios de fecha aparecerán solos en tu calendario.</p>
         <div class="event-actions">
           <a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a>
@@ -83,7 +83,23 @@
           <span id="cal-copied" role="status"></span>
         </div>
         <p class="muted">La app de Google Calendar del móvil no permite suscribirse: hazlo desde un ordenador y después lo verás también en el móvil. Si solo te interesa un evento, usa los enlaces que tiene debajo.</p>
-      </section>
+      </details>
+      <script>
+        (() => {
+          const box = document.getElementById("cal-sub");
+          const action = document.getElementById("cal-sub-toggle");
+          const key = "rg-calendar-sub-collapsed";
+          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"] };
+          const words = labels[document.documentElement.lang] || labels.es;
+          try { box.open = localStorage.getItem(key) !== "1"; } catch { /* storage unavailable */ }
+          const update = () => { action.textContent = words[box.open ? 1 : 0]; };
+          update();
+          box.addEventListener("toggle", () => {
+            update();
+            try { localStorage.setItem(key, box.open ? "0" : "1"); } catch { /* storage unavailable */ }
+          });
+        })();
+      </script>
       <section id="events-featured" class="sect" hidden></section>
       <section class="sect" id="events-agenda">
         <h2 id="events-heading">Agenda de próximos eventos</h2>

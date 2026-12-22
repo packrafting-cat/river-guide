@@ -29,5 +29,5 @@
 #descents-panel .me-tabs a { color: var(--deep, #0d3b4a); }
 #descents-panel .me-tabs a:hover { background: rgba(0,0,0,.06); }
 .cal-sub{border:1px solid var(--line,#ccd5d9);border-left:4px solid #16898a;border-radius:12px;padding:1rem 1.1rem;margin:0 0 1.5rem}
-.cal-sub h2{margin:0 0 .3rem;font-size:1.15rem}.cal-sub p{margin:0 0 .75rem}.cal-sub p.muted{margin:.75rem 0 0;font-size:.85rem}.cal-sub .event-actions{align-items:center}#cal-copied{font-size:.87rem;overflow-wrap:anywhere}
+.cal-sub summary{cursor:pointer;font-weight:700;font-size:1.15rem}.cal-sub[open] summary{margin-bottom:.3rem}.cal-sub:not([open]){padding:.55rem .85rem;margin-bottom:1rem}.cal-sub-toggle{margin-left:.65rem;color:var(--muted);font-size:.85rem;font-weight:500;white-space:nowrap}.cal-sub summary:focus-visible{outline:2px solid #16898a;outline-offset:3px;border-radius:4px}.cal-sub p{margin:0 0 .75rem}.cal-sub p.muted{margin:.75rem 0 0;font-size:.85rem}.cal-sub .event-actions{align-items:center}#cal-copied{font-size:.87rem;overflow-wrap:anywhere}
 .ev-add{display:inline-flex;gap:.65rem;flex-wrap:wrap;font-size:.87rem}.ev-add .btn-link{font-size:inherit}
