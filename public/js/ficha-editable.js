@@ -72,8 +72,8 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Lanzadera / logística</span>${select('transport', f.transport, TRANSPORTS, 'Elige…')}</label>
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
       <label><span>Fecha del descenso</span><input class="pf-in" type="date" data-f="date" value="${esc(f.date || '')}"></label>
-      <label><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></label>
-      <label><span>Paisaje</span><span class="pf-stars" data-stars="ratingScenery">${stars(Number(f.ratingScenery) || 0)}</span></label>
+      <div class="pf-fact" role="group" aria-label="Aguas bravas"><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></div>
+      <div class="pf-fact" role="group" aria-label="Paisaje"><span>Paisaje</span><span class="pf-stars" data-stars="ratingScenery">${stars(Number(f.ratingScenery) || 0)}</span></div>
     </div>
     <div class="pf-mapwrap">${pick ? '<div id="pf-pick"></div>' : '<div class="pf-map" id="pf-map"></div>'}${profileSvg(track)}</div>
     ${stats ? `<p class="pf-calc">Calculado del GPX: <b>${stats.km} km</b>${stats.ele ? ` · de ${stats.ele.start ?? '–'} m a ${stats.ele.end ?? '–'} m` : ''}${stats.drop != null && !stats.loop ? ` · desnivel ${stats.drop} m` : ''}${stats.gradient != null ? ` · pendiente media ${stats.gradient} m/km` : ''}${stats.movingHours ? ` · ${fmtH(stats.movingHours)} en movimiento` : ''}${stats.speed ? ` · ${stats.speed} km/h` : ''}${stats.loop ? ' · <b>ruta circular</b>' : ''}</p>` : ''}
@@ -106,8 +106,10 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   const mark = () => {
     if (!changed) return;
     root.querySelectorAll('[data-f]').forEach((el) => { const box = el.closest('label, .pf-block, .pf-points > div') || el; box.classList.toggle('pf-changed', changed(el.dataset.f, f)); });
-    root.querySelectorAll('[data-stars]').forEach((el) => el.closest('label')?.classList.toggle('pf-changed', changed(el.dataset.stars, f)));
+    root.querySelectorAll('[data-stars]').forEach((el) => el.closest('.pf-fact')?.classList.toggle('pf-changed', changed(el.dataset.stars, f)));
   };
+  // Las estrellas no van dentro de un <label> ni se vuelven a crear al pulsar: en Safari (iPhone) el toque pasaba a la primera.
+  const paintStars = (box) => box.querySelectorAll('.pf-star').forEach((b) => b.classList.toggle('on', Number(b.dataset.star) <= (Number(f[box.dataset.stars]) || 0)));
   root.addEventListener('input', () => { read(); mark(); onChange(f); });
   root.addEventListener('change', () => { read(); mark(); onChange(f); });
   root.addEventListener('click', (e) => {
@@ -118,7 +120,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     const cur = Number(f[box.dataset.stars]) || 0;
     const v = cur === n ? 0 : n;
     if (v) f[box.dataset.stars] = String(v); else delete f[box.dataset.stars];
-    box.innerHTML = stars(v);
+    paintStars(box);
     mark();
     onChange(f);
   });
@@ -153,6 +155,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   return {
     get: read,
     set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
+      root.querySelectorAll('[data-stars]').forEach((box) => { if (box.dataset.stars in nf) paintStars(box); });
       if ('sources' in nf) { const b = root.querySelector('#pf-sources'); b.hidden = !nf.sources; b.querySelector('ul').innerHTML = sourcesHtml(f); }
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
       mark(); onChange(f); },

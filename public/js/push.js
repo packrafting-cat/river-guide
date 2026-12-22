@@ -128,7 +128,7 @@ async function render(d) {
       render(d); updateButtons();
     };
   }
-  actions.appendChild(btn);
+  actions.replaceChildren(btn); // si se pinta dos veces a la vez, queda un solo botón
 }
 
 async function updateButtons() {
@@ -137,7 +137,8 @@ async function updateButtons() {
 }
 
 export function initPush() {
-  if (initPush.done) return; initPush.done = true;
+  // En window: si una página carga el módulo con dos ?v= distintos, los botones se conectan una sola vez.
+  if (window.rgPushInit) return; window.rgPushInit = true;
   const buttons = document.querySelectorAll('[data-push]');
   buttons.forEach((b) => b.addEventListener('click', async () => { const d = dialog(); await render(d); d.showModal(); }));
   if (supported) updateButtons();

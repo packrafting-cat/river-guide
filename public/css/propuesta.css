@@ -11,8 +11,8 @@
 .pf-title { margin: 0 0 14px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; }
 .pf-dot { color: #19a7a0; }
 .pf-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.pf-facts > label, .pf-grid > label { display: flex; flex-direction: column; gap: 3px; background: #f6f8f9; border-radius: 10px; padding: 8px 10px; font-size: 15px; }
-.pf-facts > label > span:first-child, .pf-grid > label > span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b76; font-weight: 700; }
+.pf-facts > label, .pf-facts > .pf-fact, .pf-grid > label { display: flex; flex-direction: column; gap: 3px; background: #f6f8f9; border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+.pf-facts > label > span:first-child, .pf-facts > .pf-fact > span:first-child, .pf-grid > label > span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b76; font-weight: 700; }
 .pf-sel, .pf-in { font: inherit; border: 1px solid #d3dde2; border-radius: 6px; padding: 3px 6px; background: #fff; max-width: 100%; }
 .pf-num { white-space: nowrap; }
 .pf-stars { display: inline-flex; }

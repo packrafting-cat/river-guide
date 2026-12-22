@@ -8,7 +8,7 @@ import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existe
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=2';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 
-import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
+import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
