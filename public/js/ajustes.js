@@ -65,6 +65,17 @@ function render() {
   renderBoats(s.boats || []);
 }
 
+// Una casilla por modelo, con el icono de la marca si lo tiene. Los destacados (columna «Orden» de la hoja)
+// ocupan toda la línea y llevan enlace al producto y, si lo hay, al artículo del blog.
+function boatOption(b, on) {
+  const icon = b.icon ? `<img src="${esc(b.icon)}" alt="" width="20" height="20" style="object-fit:contain;border-radius:4px" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const label = `<label class="aj-opt"><input type="checkbox" name="boat" value="${esc(b.id)}"${on ? ' checked' : ''}> ${icon}${esc(b.name)}</label>`;
+  if (b.order == null) return label;
+  const link = (href, text) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>` : '');
+  const links = [link(b.web, 'Web'), link(b.blog, 'Blog')].filter(Boolean).join(' · ');
+  return `<div style="flex:1 0 100%;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center">${label}${links ? `<small>${links}</small>` : ''}</div>`;
+}
+
 // «Mis packrafts»: casillas con los modelos de /data/material.json (pestaña «Packrafts» de la hoja).
 async function renderBoats(mine) {
   const box = $('#aj-boats');
@@ -72,7 +83,7 @@ async function renderBoats(mine) {
   try {
     const { boats = [] } = await (await fetch('/data/material.json')).json();
     box.innerHTML = boats.length
-      ? boats.map((b) => `<label class="aj-opt"><input type="checkbox" name="boat" value="${esc(b.id)}"${mine.includes(b.id) ? ' checked' : ''}> ${esc(b.name)}</label>`).join('')
+      ? boats.map((b) => boatOption(b, mine.includes(b.id))).join('')
       : 'Todavía no hay modelos en la lista.';
   } catch { box.textContent = 'No se pudo cargar la lista de packrafts.'; }
 }

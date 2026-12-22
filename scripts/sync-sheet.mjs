@@ -856,7 +856,7 @@ function applyExperts(sections) {
 
 // ------------------------------------------------ packrafts y material (tareas 70, 35 y 62)
 /**
- * Pestaña «Packrafts»: un modelo por fila (id · Nombre · Marca · Modelo · … · Nuestro (s/n) · Publicar (s/n) · Notas privadas).
+ * Pestaña «Packrafts»: un modelo por fila (id · Nombre · Marca · Modelo · … · Nuestro (s/n) · Publicar (s/n) · Notas privadas · Orden · Artículo del blog · Icono (URL)).
  * El «Nombre» es lo que se elige en los desplegables de «Rutas» (columna Packrafts) y «Compañeros» (columna Packrafts).
  * Pestaña «Material»: resto del equipo (columnas de la tarea 62). Las notas privadas nunca se publican.
  */
@@ -879,6 +879,7 @@ async function loadGear(token) {
       type: r.Tipo || null, use: r.Uso || null, seats: numG(r.Plazas), weight: numG(r['Peso (g)']), load: numG(r['Carga máx. (kg)']),
       length: numG(r['Longitud (cm)']), material: r.Material || null, deck: r['Cubierta / autovaciable'] || null, price: numG(r['Precio (€)']),
       web: url(r.Web), image: url(r['Imagen (URL)']), description: r['Descripción'] || null, ours: YES.test(r['Nuestro (s/n)'] || ''),
+      blog: url(r['Artículo del blog']), icon: url(r['Icono (URL)']), order: numG(r.Orden),
       publish: !isNo(r['Publicar (s/n)']),
     }));
     BOATS_BY.clear();
@@ -923,7 +924,8 @@ async function writeGear(sections) {
     for (const b of boatRefs(r.Packrafts)) if (b.id) owners.set(b.id, [...(owners.get(b.id) || []), { id: c.id, name: c.name }]);
   }
   const boats = BOATS.filter((b) => b.publish).map(({ publish, ...b }) => ({ ...b, tramos: count.get(b.id) || 0, owners: owners.get(b.id) || [] }));
-  boats.sort((a, b) => Number(b.ours) - Number(a.ours) || b.tramos - a.tramos || a.name.localeCompare(b.name, 'es'));
+  // Columna «Orden» (1, 2, 3…): los que la tienen van primero; el resto, como siempre.
+  boats.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || Number(b.ours) - Number(a.ours) || b.tramos - a.tramos || a.name.localeCompare(b.name, 'es'));
   const gear = [...GEAR].sort((a, b) => a.order - b.order || a.cat.localeCompare(b.cat, 'es') || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'material.json'), { boats, gear });
   console.log(`Material: ${boats.length} packrafts y ${gear.length} piezas en /data/material.json.`);
