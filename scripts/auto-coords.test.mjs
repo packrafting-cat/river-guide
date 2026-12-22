@@ -50,6 +50,7 @@ test('casos en los que el GPX no manda', () => {
   assert.match(gpxDoubt(S({ km: 5 }), T), /km/);
   assert.match(gpxDoubt(S({}), { ...T, ele: line(20, 1).map((p) => p[2]) }), /arriba/);
   assert.match(gpxDoubt(S({}), { ...T, coords: [...T.coords, ...[...T.coords].reverse()], ele: null }), /circular/);
+  assert.match(gpxDoubt(S({}), T, { circular: true }), /circular/);
   assert.match(gpxDoubt(S({ kind: 'lake' }), T), /lago/);
   assert.match(gpxDoubt(S({ section: 'Campo slalom', end: null }), T), /slalom/);
 });

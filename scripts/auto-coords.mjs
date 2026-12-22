@@ -108,14 +108,14 @@ export function autoRows(rows, { links = {}, gpx = {}, rules = {}, fixed = [] } 
 }
 
 /** Por qué el GPX no manda en un tramo (o null si manda). */
-export function gpxDoubt(s, t, { shared = 1 } = {}) {
+export function gpxDoubt(s, t, { shared = 1, circular = false } = {}) {
   const c = t?.coords;
   if (!(c?.length > 1) || t.source !== 'GPX') return 'sin GPX';
   if (s.kind !== 'river') return 'lago o mar';
   const loop = distKm(c[0], c[c.length - 1]) < LOOP;
   if (s.slalom || isSlalom({ ...s, track: { loop } })) return 'campo de slalom';
   if (shared > 1) return 'GPX compartido por varios tramos';
-  if (loop) return 'ruta circular';
+  if (loop || circular) return 'ruta circular'; // `circular`: columna «Circular» = s, aunque el GPX no cierre del todo
   if (gpsSplit({ ...s, track: { ...(s.track || {}), loop: false } }, t)) return 'con aproximación a pie';
   const e = t.ele;
   if (e && e[0] != null && e[e.length - 1] != null && e[e.length - 1] - e[0] > 5) return 'grabado aguas arriba';
@@ -156,9 +156,10 @@ export async function autoEnds(sections, { tracksDir, raw = {}, fixed = [], log 
     if (keep.has(s.id)) continue;
     const f = path.join(tracksDir, `${s.id}.json`);
     const t = existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null;
-    const r = gpxRules(s, t, raw[s.id], { shared: use.get(key(s)) || 1 });
+    const opt = { shared: use.get(key(s)) || 1, circular: raw[s.id]?.loopSheet === 's' };
+    const r = gpxRules(s, t, raw[s.id], opt);
     if (r) { n.start += r.start ? 1 : 0; n.end += r.end ? 1 : 0; n.alts += r.alts; }
-    if (!(s.km > 0) && t?.km > 0 && !gpxDoubt(s, t, { shared: use.get(key(s)) || 1 })) { s.km = Math.round(t.km * 10) / 10; s.auto = { ...(s.auto || {}), km: 'gpx' }; n.km++; }
+    if (!(s.km > 0) && t?.km > 0 && !gpxDoubt(s, t, opt)) { s.km = Math.round(t.km * 10) / 10; s.auto = { ...(s.auto || {}), km: 'gpx' }; n.km++; }
     const K = raw[s.id]?.outPt;
     if (!s.end && s.kind === 'river' && !isSlalom(s) && K && raw[s.id].inLink !== raw[s.id].outLink && okEnd(s.start, K)) {
       s.end = r6(K); s.auto = { ...(s.auto || {}), end: 'sitio' }; n.place++;
