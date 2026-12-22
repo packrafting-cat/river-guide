@@ -10,8 +10,8 @@
   "putIn": "Runaz",
   "takeOut": "Ponte de Monteverain",
   "start": [
-    45.70428,
-    7.154205
+    45.70653,
+    7.126319
   ],
   "end": [
     45.703808,
@@ -181,7 +181,7 @@
   "companionsOthers": 2,
   "countries": null,
   "track": {
-    "km": 0.23,
+    "km": 2.59,
     "matched": true
   },
   "page": "/rios/dora-baltea/t6-inferno-canyon-runaz-leverogne-clase-iv-v/",
@@ -192,9 +192,9 @@
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
     "basis": "distancia y dificultad"
   }
 }
