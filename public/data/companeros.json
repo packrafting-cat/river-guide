@@ -85,6 +85,25 @@
     ]
   },
   {
+    "id": "angel-benedito",
+    "name": "Ángel Benedito",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 47,
+    "days": 43,
+    "first": "2024-12-06",
+    "last": "2026-12-13",
+    "rivers": 23,
+    "km": 523,
+    "countries": [
+      "Francia",
+      "España",
+      "Eslovenia",
+      "Catalunya"
+    ]
+  },
+  {
     "id": "vanessa-boldu",
     "name": "Vanessa Boldú",
     "avatar": null,
@@ -103,25 +122,6 @@
       "Estados Unidos",
       "Francia",
       "India"
-    ]
-  },
-  {
-    "id": "angel-benedito",
-    "name": "Ángel Benedito",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 45,
-    "days": 41,
-    "first": "2024-12-06",
-    "last": "2026-09-27",
-    "rivers": 23,
-    "km": 510,
-    "countries": [
-      "Francia",
-      "España",
-      "Eslovenia",
-      "Catalunya"
     ]
   },
   {
@@ -429,6 +429,24 @@
     ]
   },
   {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 17,
+    "days": 13,
+    "first": "2026-08-28",
+    "last": "2026-12-13",
+    "rivers": 7,
+    "km": 218,
+    "countries": [
+      "España",
+      "Catalunya",
+      "India"
+    ]
+  },
+  {
     "id": "josep-vilella",
     "name": "Josep Vilella",
     "avatar": null,
@@ -498,24 +516,6 @@
       "España",
       "Francia",
       "Catalunya"
-    ]
-  },
-  {
-    "id": "raquel-linares",
-    "name": "Raquel Linares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 15,
-    "days": 11,
-    "first": "2026-08-28",
-    "last": "2026-12-10",
-    "rivers": 6,
-    "km": 206,
-    "countries": [
-      "España",
-      "Catalunya",
-      "India"
     ]
   },
   {
