@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
 import { buildCompanionPages } from './companion-pages.mjs';
+import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -190,7 +191,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=2">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=3">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -210,6 +211,17 @@ function calendarPage(t, site) {
       <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
     </nav>
     <div id="events-panel">
+      <section class="cal-sub" id="cal-sub" aria-labelledby="cal-sub-h">
+        <h2 id="cal-sub-h">Añade este calendario al tuyo</h2>
+        <p>Suscríbete una vez y los eventos nuevos y los cambios de fecha aparecerán solos en tu calendario.</p>
+        <div class="event-actions">
+          <a class="btn primary" href="${CAL_ADD}" target="_blank" rel="noopener">Suscribirse a Google Calendar</a>
+          <a class="btn" href="${site.replace(/^https?:/, 'webcal:')}${FEED}">iPhone, Mac u Outlook</a>
+          <button type="button" class="btn" id="cal-copy" data-url="${site}${FEED}">Copiar enlace del calendario</button>
+          <span id="cal-copied" role="status"></span>
+        </div>
+        <p class="muted">La app de Google Calendar del móvil no permite suscribirse: hazlo desde un ordenador y después lo verás también en el móvil. Si solo te interesa un evento, usa los enlaces que tiene debajo.</p>
+      </section>
       <section id="events-featured" class="sect" hidden></section>
       <section class="sect" id="events-agenda">
         <h2 id="events-heading">Agenda de próximos eventos</h2>
@@ -226,7 +238,7 @@ function calendarPage(t, site) {
         <p class="muted">Comprueba las fechas y las condiciones con el organizador antes de reservar. Las fechas estimadas no son definitivas.</p>
       </section>
       <section id="events-archive" class="sect" hidden><h2>Calendarios editoriales</h2><p><a href="https://blog.packrafting.cat/2025-calendario-packrafting">2025</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2026">2026</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">2027</a></p><p class="muted">Archivo de eventos anunciados; una fecha pasada no implica que el evento se haya celebrado.</p></section>
-      <section class="sect event-actions"><a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a> <a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
+      <section class="sect event-actions"><a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
     </div>
     <div id="descents-panel" hidden>
       ${STATS_TABS('calendario')}
@@ -267,7 +279,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=2');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=3');
 }
 
 function draftsPage(list, t, site) {
@@ -676,6 +688,13 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
+  // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
+  const evData = await readFile(path.join(publicDir, 'data', 'eventos.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (evData?.length && exps) {
+    const cn = new Intl.DisplayNames(['es'], { type: 'region' });
+    const all = [...evData, ...expeditionEvents(exps, evData)].sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+    if (await writeIfChanged(path.join(publicDir, FEED), toIcs(all, (e) => (e.country ? cn.of(e.country) : e.expedition?.countries?.join(', ') || '')))) n++;
+  }
   const people = new Map((await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8').then(JSON.parse).catch(() => [])).map((c) => [c.id, c]));
   if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), withPic(expeditionsPage(exps, await template(publicDir, 'expediciones'), site, people), exps.find((e) => e.status === 'futura' && e.image)?.image || pic(6)))) n++;
   const tCp = await template(publicDir, 'companeros');

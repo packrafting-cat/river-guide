@@ -1,4 +1,5 @@
 // Calendario y eventos: vistas independientes, sin tocar el registro de descensos.
+import { googleUrl, toIcs, isAddable, expeditionEvents } from './calendar-export.js?v=1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -27,6 +28,12 @@ document.querySelectorAll('.event-nav a').forEach(a=>{
   a.href=prefix+'/calendario/?vista='+a.dataset.view;
   if(a.dataset.view===view)a.setAttribute('aria-current','page');
 });
+$('#cal-sub').hidden=view==='historico';
+$('#cal-copy').addEventListener('click',async ev=>{
+  const url=ev.currentTarget.dataset.url;
+  try{await navigator.clipboard.writeText(url);$('#cal-copied').textContent='✓ Enlace copiado';}
+  catch{$('#cal-copied').textContent=url;}
+});
 $('#descents-panel').hidden=view!=='descensos';
 $('#events-panel').hidden=view==='descensos';
 if(view==='descensos') {
@@ -37,16 +44,23 @@ if(view==='descensos') {
 async function start(){
   const [events,exps,archive]=await Promise.all([load('/data/eventos.json'),load('/data/expediciones.json',true),view==='historico'?load('/data/eventos-historico.json',true):Promise.resolve([])]);
   const expById=new Map(exps.map(e=>[e.id,e]));
-  const used=new Set(events.map(e=>e.expeditionId).filter(Boolean));
   const all=events.map(e=>{
     const x=expById.get(e.expeditionId);
     return x?{...e,image:e.image||x.image,description:e.description||x.description,info:e.info||x.blog,expedition:x}:e;
   });
   // Las expediciones sin evento vinculado se incluyen una sola vez. No convertir deseos en eventos.
-  for(const x of exps.filter(e=>e.status==='futura'&&e.start&&!used.has(e.id))){
-    all.push({id:'exp-'+x.id,name:x.name,start:x.start,end:x.end||x.start, endApprox:!x.end, status:'confirmed',own:true,featured:true, type:'expedicion',discipline:'packraft',org:'Packrafting.cat',image:x.image,description:x.description,info:x.blog,expeditionId:x.id,expedition:x});
-  }
+  all.push(...expeditionEvents(exps,events));
   const parents=new Map(all.map(e=>[e.id,e]));
+  const where=e=>place(e)||e.expedition?.countries?.join(', ')||'';
+  // Un solo evento a tu calendario: Google Calendar o fichero .ics (iPhone, Outlook…).
+  const addTo=e=>active(e)&&isAddable(e)?'<span class="ev-add"><a href="'+esc(googleUrl(e,where(e)))+'" target="_blank" rel="noopener" title="Añadir a Google Calendar" aria-label="Añadir a Google Calendar: '+esc(e.name)+'">＋ Google Calendar</a> <button type="button" class="btn-link" data-ics="'+esc(e.id)+'" title="Descargar para iPhone, Mac u Outlook" aria-label="Descargar para iPhone, Mac u Outlook: '+esc(e.name)+'">＋ .ics</button></span>':'';
+  $('#events-panel').addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-ics]'), e=b&&parents.get(b.dataset.ics);
+    if(!e)return;
+    const url=URL.createObjectURL(new Blob([toIcs([e],where)],{type:'text/calendar;charset=utf-8'}));
+    const a=Object.assign(document.createElement('a'),{href:url,download:e.id+'.ics'});
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  });
   const dateSort=(a,b)=>a.start.localeCompare(b.start)||a.name.localeCompare(b.name);
   const scope=view==='historico'?[...archive,...all.filter(e=>!active(e))]:all.filter(active);
   const unique=[...new Map(scope.map(e=>[e.id,e])).values()].sort(dateSort);
@@ -64,7 +78,7 @@ async function start(){
     return '<article class="event-card" id="featured-'+esc(e.id)+'">'+(e.image&&href(e.image)?'<img class="event-cover" src="'+href(e.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+
       '<div class="event-card-body"><p class="event-date">'+esc(period(e))+' · '+esc(place(e)||e.expedition?.countries?.join(', ')||'')+'</p><h3>'+esc(e.name)+'</h3>'+badge(e)+
       (e.description?'<p>'+esc(e.description)+'</p>':'')+children.map(c=>'<p class="event-child"><b>'+esc(c.name)+'</b><br>'+esc(period(c))+'</p>').join('')+
-      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+'</div></div></article>';
+      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+'</div>'+addTo(e)+'</div></article>';
   }
   if(view==='proximos'){
     const own=all.filter(e=>active(e)&&e.status==='confirmed'&&e.own&&!e.parentId).sort(dateSort).slice(0,3);
@@ -87,7 +101,7 @@ async function start(){
       (e.parentId&&parents.has(e.parentId)?'<small>Parte de '+esc(parents.get(e.parentId).name)+'</small>':'')+
       (children.length?'<small>'+children.map(c=>esc(c.name)).join(' · ')+'</small>':'')+
       '<div class="event-links">'+link(e.info||e.url,'Información')+' '+link(e.registration,'Inscripción')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Expedición'):'')+
-      (e.sections||[]).map(id=>link('/?t='+encodeURIComponent(id),'Tramo: '+id)).join(' ')+'</div></div>'+badge(e)+'</li>';
+      (e.sections||[]).map(id=>link('/?t='+encodeURIComponent(id),'Tramo: '+id)).join(' ')+' '+addTo(e)+'</div></div>'+badge(e)+'</li>';
   }
   function render(){
     let list=unique.filter(matches);

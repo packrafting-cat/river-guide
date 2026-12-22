@@ -2,6 +2,9 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
   Access-Control-Allow-Origin: *
 
+/data/eventos.ics
+  Content-Type: text/calendar; charset=utf-8
+
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
 

@@ -1,0 +1,1671 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Packrafting.cat//The River Guide//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Packraft y kayak · Packrafting.cat
+X-WR-CALDESC:Encuentros\, festivales\, cursos y expediciones de packraft y 
+ kayak
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:exp-galicia-packraft-tour-2026-diciembre@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261231
+SUMMARY:IV Galicia Packrafting.cat Tour (diciembre 2026)
+DESCRIPTION:Cuatro días de ríos gallegos para nivel iniciación e interme
+ dio\, en las vacaciones de Navidad\, con Packrafting.cat y Govin Kayak Gal
+ icia (guía: Fredy). Los ríos se eligen según el caudal y el grupo. 300 
+ € los cuatro días (precio para socios)\, con descensos guiados\, formac
+ ión en el río\, logística y recogida en aeropuerto o estación. Inscrip
+ ción en el grupo de WhatsApp de la edición (enlace en el artículo).\nOr
+ ganiza: Packrafting.cat\nhttps://blog.packrafting.cat/packrafting-cat-gali
+ cia-tours-2026-2027\nCalendario de The River Guide by Packrafting.cat: htt
+ ps://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://blog.packrafting.cat/packrafting-cat-galicia-tours-2026-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV007@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20270107
+SUMMARY:EWWS Zambezi Trip
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Zambia
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV001@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270111
+SUMMARY:PRANZ National Meetup
+DESCRIPTION:Organiza: PRANZ\nhttps://events.humanitix.com/pranz-2027-murchi
+ son\nCalendario de The River Guide by Packrafting.cat: https://kayak-white
+ water-river-guide.packrafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/pranz-2027-murchison
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV002@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:Río Chamiza Vivo (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Chile
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV157@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270125
+SUMMARY:Jondachi Fest (por confirmar)
+DESCRIPTION:Organiza: Ecuadorian Rivers Institute\nFecha sin confirmar: com
+ pruébala con el organizador.\nhttps://ecuadorianrivers.org/2027-festival-
+ agenda-english/\nCalendario de The River Guide by Packrafting.cat: https:/
+ /kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Ecuador
+URL:https://ecuadorianrivers.org/2027-festival-agenda-english/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV003@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270124
+SUMMARY:Four Corners Guides Packraft Essentials
+DESCRIPTION:Organiza: Four Corners Guides\nhttps://fourcornersguides.com/sc
+ heduled-tours/\nCalendario de The River Guide by Packrafting.cat: https://
+ kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:México
+URL:https://fourcornersguides.com/scheduled-tours/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV004@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:Patagonia Packrafting Roundup
+DESCRIPTION:Organiza: Patagonia Packrafting Roundup\nhttps://www.packraftro
+ undup.com/\nCalendario de The River Guide by Packrafting.cat: https://kaya
+ k-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Chile
+URL:https://www.packraftroundup.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV158@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:Magdalena Fest (por confirmar)
+DESCRIPTION:Organiza: Estación Científica Los Cedros\nFecha sin confirmar
+ : compruébala con el organizador.\nhttps://www.kayaksession.com/magdalena
+ -fest-2027-ecuador/\nCalendario de The River Guide by Packrafting.cat: htt
+ ps://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Ecuador
+URL:https://www.kayaksession.com/magdalena-fest-2027-ecuador/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV005@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270203
+SUMMARY:Palena Río Abajo T1 (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Chile
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV107@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270214
+SUMMARY:EWWS x LILI Winter Creeking México
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:México
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV009@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270208
+SUMMARY:Palena Río Abajo T2 (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Chile
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV010@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270207
+SUMMARY:Futa River Fest
+DESCRIPTION:https://visitafutaleufu.cl/2026/08/03/futa-river-fest-2027/\nCa
+ lendario de The River Guide by Packrafting.cat: https://kayak-whitewater-r
+ iver-guide.packrafting.cat/calendario/
+LOCATION:Chile
+URL:https://visitafutaleufu.cl/2026/08/03/futa-river-fest-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV011@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270212
+SUMMARY:V Galicia Packrafting.cat Tour
+DESCRIPTION:Organiza: Packrafting.cat y Govin Kayak\nCalendario de The Rive
+ r Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafti
+ ng.cat/calendario/
+LOCATION:España
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV148@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270215
+SUMMARY:Packraftowe Walentynki (fecha estimada)
+DESCRIPTION:Organiza: BUSHraft\nFecha sin confirmar: compruébala con el or
+ ganizador.\nhttps://packraft.pl/\nCalendario de The River Guide by Packraf
+ ting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Polonia
+URL:https://packraft.pl/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV012@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270223
+SUMMARY:Benelux Packraft Meetup
+DESCRIPTION:Organiza: Packraften.be\nhttps://packraften.be/benelux-packraft
+ -meetup/\nCalendario de The River Guide by Packrafting.cat: https://kayak-
+ whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Bélgica
+URL:https://packraften.be/benelux-packraft-meetup/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV140@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270222
+SUMMARY:Hokitika Hui
+DESCRIPTION:Organiza: PRANZ\nhttps://events.humanitix.com/hokitika-hui-2027
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/hokitika-hui-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV108@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270228
+SUMMARY:EWWS x LILI Galicia y norte de Portugal
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trip/e
+ wws-winter-creeking-big-wave-camp-galicia-northern-portugal-2027/\nCalenda
+ rio de The River Guide by Packrafting.cat: https://kayak-whitewater-river-
+ guide.packrafting.cat/calendario/
+URL:https://www.europeanwhitewaterschool.com/trip/ewws-winter-creeking-big-
+ wave-camp-galicia-northern-portugal-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV174@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270319
+SUMMARY:Packrafting.cat Tour México 2027
+DESCRIPTION:Organiza: Packrafting.cat\nCalendario de The River Guide by Pac
+ krafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calenda
+ rio/
+LOCATION:México
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV013@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270309
+SUMMARY:Expedición Packraft río La Venta
+DESCRIPTION:Organiza: Packrafting.cat\nLa fecha de fin es orientativa.\nCal
+ endario de The River Guide by Packrafting.cat: https://kayak-whitewater-ri
+ ver-guide.packrafting.cat/calendario/
+LOCATION:México
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV015@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Festival del Baker (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Chile
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV155@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270308
+SUMMARY:Concentración Aguas Bravas Homenaje Agustín García Pato (fecha e
+ stimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.chcantabrico.es/documents/d/guest/anexo-2-principado-de-asturias\nCale
+ ndario de The River Guide by Packrafting.cat: https://kayak-whitewater-riv
+ er-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://www.chcantabrico.es/documents/d/guest/anexo-2-principado-de-ast
+ urias
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV018@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Gállego Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ fapiraguismo.es/rio-gallego-fest-2026/\nCalendario de The River Guide by P
+ ackrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calen
+ dario/
+LOCATION:España
+URL:https://fapiraguismo.es/rio-gallego-fest-2026/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV016@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270328
+SUMMARY:EWWS Easter Performance Freestyle Camp
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trip/e
+ wws-spring-performance-camp-sort-2027/\nCalendario de The River Guide by P
+ ackrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calen
+ dario/
+LOCATION:España
+URL:https://www.europeanwhitewaterschool.com/trip/ewws-spring-performance-c
+ amp-sort-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV116@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV077@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270329
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV109@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270405
+SUMMARY:EWWS Easter Creeking Camp — Pirineos / Córcega
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trip/e
+ wws-easter-creeking-camp-corsica-2027/\nCalendario de The River Guide by P
+ ackrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calen
+ dario/
+URL:https://www.europeanwhitewaterschool.com/trip/ewws-easter-creeking-camp
+ -corsica-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV025@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270412
+SUMMARY:Open Canoe Festival
+DESCRIPTION:https://www.opencanoefestival.com/author/paulvillecourt/\nCalen
+ dario de The River Guide by Packrafting.cat: https://kayak-whitewater-rive
+ r-guide.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://www.opencanoefestival.com/author/paulvillecourt/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV117@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:River Guru – Curso Kayak perfeccionamiento
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV020@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Ossau Kayak Extrême
+DESCRIPTION:https://awpkayak.org/awp-home/\nCalendario de The River Guide b
+ y Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/ca
+ lendario/
+LOCATION:Francia
+URL:https://awpkayak.org/awp-home/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV118@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV021@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270426
+SUMMARY:Paiva Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ ccabp.pt/paivafest-programa/\nCalendario de The River Guide by Packrafting
+ .cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Portugal
+URL:https://ccabp.pt/paivafest-programa/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV141@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270427
+SUMMARY:Tongariro Turbo (fecha estimada)
+DESCRIPTION:Organiza: PRANZ\nFecha sin confirmar: compruébala con el organ
+ izador.\nhttps://events.humanitix.com/tongariro-turbo-2026\nCalendario de 
+ The River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.p
+ ackrafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/tongariro-turbo-2026
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV024@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+SUMMARY:Dee Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ deefest.com/\nCalendario de The River Guide by Packrafting.cat: https://ka
+ yak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Reino Unido
+URL:https://deefest.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV022@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270503
+SUMMARY:French Alps Packrafting Meetup
+DESCRIPTION:Organiza: Max y Camille\nhttps://packraftingmeetupfrenchalps.wo
+ rdpress.com/\nCalendario de The River Guide by Packrafting.cat: https://ka
+ yak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://packraftingmeetupfrenchalps.wordpress.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV023@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270503
+SUMMARY:Whitewater Croatia Spring Meetup (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Croacia
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV160@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270502
+SUMMARY:Cheat River Festival
+DESCRIPTION:Organiza: Friends of the Cheat\nhttps://cheatfest.org/page/2/\n
+ Calendario de The River Guide by Packrafting.cat: https://kayak-whitewater
+ -river-guide.packrafting.cat/calendario/
+LOCATION:Estados Unidos
+URL:https://cheatfest.org/page/2/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV038@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270503
+SUMMARY:Descenso del Najerilla (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ kayakrioja.com/inicio.php?id_noticia=163\nCalendario de The River Guide by
+  Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/cal
+ endario/
+LOCATION:España
+URL:https://kayakrioja.com/inicio.php?id_noticia=163
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV036@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:Mekong Packraft Festival
+DESCRIPTION:Organiza: Mekong\nhttps://blog.packrafting.cat/calendario-packr
+ aft-y-kayak-2027\nCalendario de The River Guide by Packrafting.cat: https:
+ //kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://blog.packrafting.cat/calendario-packraft-y-kayak-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV137@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:Packraft Meetup Salza (fecha estimada)
+DESCRIPTION:Organiza: Ultima Packrafts\nFecha sin confirmar: compruébala c
+ on el organizador.\nhttps://ultimapackrafts.cz/en/akce/\nCalendario de The
+  River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pack
+ rafting.cat/calendario/
+LOCATION:Austria
+URL:https://ultimapackrafts.cz/en/akce/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV030@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+SUMMARY:Boss of Valsesia
+DESCRIPTION:https://boss-valsesia.com/\nCalendario de The River Guide by Pa
+ ckrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calend
+ ario/
+LOCATION:Italia
+URL:https://boss-valsesia.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV132@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+SUMMARY:River Guru – Curso Kayak perfeccionamiento
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV032@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Cinca Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV110@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270516
+SUMMARY:EWWS Spring Creeking Pirineos
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trip/e
+ wws-spring-creeking-trip-pyrenees-spain-2027/\nCalendario de The River Gui
+ de by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.ca
+ t/calendario/
+LOCATION:España
+URL:https://www.europeanwhitewaterschool.com/trip/ewws-spring-creeking-trip
+ -pyrenees-spain-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV037@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Ara River Race (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.rioararace.com/\nCalendario de The River Guide by Packrafting.cat: htt
+ ps://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://www.rioararace.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV151@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270518
+SUMMARY:BFK – Encuentro de kayak de Écrins
+DESCRIPTION:https://www.paysdesecrins.com/fiche/bfk/\nCalendario de The Riv
+ er Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packraft
+ ing.cat/calendario/
+LOCATION:Francia
+URL:https://www.paysdesecrins.com/fiche/bfk/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV152@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270524
+SUMMARY:Campeonato europeo de eslalon Cracovia
+DESCRIPTION:https://www.paddle-europe.eu/news/paddle-europe-unveils-its-maj
+ or-events-calendar-for-2027-3457\nCalendario de The River Guide by Packraf
+ ting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Polonia
+URL:https://www.paddle-europe.eu/news/paddle-europe-unveils-its-major-event
+ s-calendar-for-2027-3457
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV119@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV033@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Prelles Radeau Rallye (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Francia
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV034@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270531
+SUMMARY:Packraft Rescue3 Soča
+DESCRIPTION:Organiza: Packraft Europe\nhttps://packrafteurope.com/pages/eur
+ opean-packrafting-meet-up\nCalendario de The River Guide by Packrafting.ca
+ t: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Eslovenia
+URL:https://packrafteurope.com/pages/european-packrafting-meet-up
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV120@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270531
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV035@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270607
+SUMMARY:European Packrafting Meetup
+DESCRIPTION:Organiza: Voluntarios European Packrafting Meetup\nhttps://pack
+ rafteurope.com/pages/european-packrafting-meet-up\nCalendario de The River
+  Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packraftin
+ g.cat/calendario/
+LOCATION:Eslovenia
+URL:https://packrafteurope.com/pages/european-packrafting-meet-up
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV121@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270607
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV133@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270614
+SUMMARY:River Guru – Curso Kayak perfeccionamiento
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV122@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV138@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Test Packraft Trója (fecha estimada)
+DESCRIPTION:Organiza: Ultima Packrafts\nFecha sin confirmar: compruébala c
+ on el organizador.\nhttps://ultimapackrafts.cz/en/akce/\nCalendario de The
+  River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pack
+ rafting.cat/calendario/
+LOCATION:Chequia
+URL:https://ultimapackrafts.cz/en/akce/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV153@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270620
+SUMMARY:Mundiales ICF Freestyle y Descenso — Sort
+DESCRIPTION:https://www.canoeicf.com/event-calendar\nCalendario de The Rive
+ r Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafti
+ ng.cat/calendario/
+LOCATION:España
+URL:https://www.canoeicf.com/event-calendar
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV057@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270628
+SUMMARY:Rally Internacional Noguera Pallaresa (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ riu.sort.cat/es/competicions/62e-ralli-internacional-de-la-noguera-pallare
+ sa/\nCalendario de The River Guide by Packrafting.cat: https://kayak-white
+ water-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://riu.sort.cat/es/competicions/62e-ralli-internacional-de-la-nogu
+ era-pallaresa/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV044@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Piraguada en defensa de l'Ebre (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV111@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270701
+SUMMARY:EWWS x LILI Expedición Islandia
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trip/e
+ wws-summer-creeking-trip-iceland-2027/\nCalendario de The River Guide by P
+ ackrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calen
+ dario/
+LOCATION:Islandia
+URL:https://www.europeanwhitewaterschool.com/trip/ewws-summer-creeking-trip
+ -iceland-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV045@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270628
+SUMMARY:European Wildwater Championships Mezzana
+DESCRIPTION:https://www.paddle-europe.eu/news/paddle-europe-unveils-its-maj
+ or-events-calendar-for-2027-3457\nCalendario de The River Guide by Packraf
+ ting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Italia
+URL:https://www.paddle-europe.eu/news/paddle-europe-unveils-its-major-event
+ s-calendar-for-2027-3457
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV127@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270628
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV050@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:Tarn Water Race (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.cevennes-gorges-du-tarn.com/en/agenda/les-dates-a-retenir/\nCalendario
+  de The River Guide by Packrafting.cat: https://kayak-whitewater-river-gui
+ de.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://www.cevennes-gorges-du-tarn.com/en/agenda/les-dates-a-retenir/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV047@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270705
+SUMMARY:Ekstremsportveko Voss
+DESCRIPTION:Organiza: Ekstremsportveko\nhttps://ekstremsportveko.com/en/blo
+ g/new-ticket-structure\nCalendario de The River Guide by Packrafting.cat: 
+ https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Noruega
+URL:https://ekstremsportveko.com/en/blog/new-ticket-structure
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV061@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:Descenso Internacional del Cinca (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ descensodelcinca.com/\nCalendario de The River Guide by Packrafting.cat: h
+ ttps://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://descensodelcinca.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV135@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270712
+SUMMARY:Wisła 1200 Bikerafting
+DESCRIPTION:Organiza: PoKoP\nhttps://kolarstwoprzygodowe.pl/\nCalendario de
+  The River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.
+ packrafting.cat/calendario/
+LOCATION:Polonia
+URL:https://kolarstwoprzygodowe.pl/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV134@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270710
+SUMMARY:River Guru – Curso Kayak perfeccionamiento
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV128@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270712
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV053@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270712
+SUMMARY:Packraft Summer Meetup Ultima (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ ultimapackrafts.cz/en/akce/\nCalendario de The River Guide by Packrafting.
+ cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Chequia
+URL:https://ultimapackrafts.cz/en/akce/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV123@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270712
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV054@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:Descens Popular del Ter (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV058@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270719
+SUMMARY:American Packraft Roundup (fecha estimada)
+DESCRIPTION:Organiza: APA\nFecha sin confirmar: compruébala con el organiz
+ ador.\nhttps://packraft.org/roundup\nCalendario de The River Guide by Pack
+ rafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendar
+ io/
+LOCATION:Estados Unidos
+URL:https://packraft.org/roundup
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV055@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270719
+SUMMARY:Kayak Extremo Piqueras (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV129@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270726
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV112@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270802
+SUMMARY:EWWS Summer Creeking Sjoa jóvenes
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Noruega
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV056@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270726
+SUMMARY:Porma Kayak Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV060@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Descenso Internacional del Sella (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.piraguismo.com/actividad/descenso-del-sella/\nCalendario de The River 
+ Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting
+ .cat/calendario/
+LOCATION:España
+URL:https://www.piraguismo.com/actividad/descenso-del-sella/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV113@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270815
+SUMMARY:EWWS x LILI Sjoa adultos semana 1
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Noruega
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV114@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270822
+SUMMARY:EWWS x LILI Sjoa adultos semana 2
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Noruega
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV156@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270816
+SUMMARY:Campeonato de España Descenso Aguas Bravas (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ calendario.adesp.es/competicion/xxiv-cto-de-espana-de-descenso-de-aguas-br
+ avas-c27-0570/\nCalendario de The River Guide by Packrafting.cat: https://
+ kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://calendario.adesp.es/competicion/xxiv-cto-de-espana-de-descenso-
+ de-aguas-bravas-c27-0570/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV062@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Descenso Internacional del Pisuerga (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ resultados.fedpcyl.net/\nCalendario de The River Guide by Packrafting.cat:
+  https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://resultados.fedpcyl.net/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV063@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Descenso Popular del Miño (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.fegapi.es/calendario-de-competicions-2026/\nCalendario de The River Gu
+ ide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.c
+ at/calendario/
+LOCATION:España
+URL:https://www.fegapi.es/calendario-de-competicions-2026/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV130@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV064@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270830
+SUMMARY:Nahuelbuta Libre (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ chileestuyo.cl/eventos/festival-del-rio-nahuelbuta-libre/\nCalendario de T
+ he River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pa
+ ckrafting.cat/calendario/
+LOCATION:Chile
+URL:https://chileestuyo.cl/eventos/festival-del-rio-nahuelbuta-libre/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV124@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270830
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV131@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270906
+SUMMARY:River Guru – Curso Kayak iniciación
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV066@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Packraft Scotland Meetup (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:Reino Unido
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV154@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270913
+SUMMARY:Mundial de eslalon y kayak cross La Seu d’Urgell (por confirmar)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.turiski.es/mundiales-piraguismo-2027-seu-urgell-sort/\nCalendario de T
+ he River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pa
+ ckrafting.cat/calendario/
+LOCATION:España
+URL:https://www.turiski.es/mundiales-piraguismo-2027-seu-urgell-sort/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV074@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:Descenso Internacional del Narcea (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.chcantabrico.es/documents/d/guest/anexo-2-principado-de-asturias-1-\nC
+ alendario de The River Guide by Packrafting.cat: https://kayak-whitewater-
+ river-guide.packrafting.cat/calendario/
+LOCATION:España
+URL:https://www.chcantabrico.es/documents/d/guest/anexo-2-principado-de-ast
+ urias-1-
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV067@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Salt Kayak Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV069@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Nordic Packraft Roundup (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ nordicpackraftroundup.com/nordic-packraft-roundup/\nCalendario de The Rive
+ r Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafti
+ ng.cat/calendario/
+LOCATION:Unión Europea
+URL:https://nordicpackraftroundup.com/nordic-packraft-roundup/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV073@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Descenso Internacional del Sil (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.descensointernacionaldosil.com/\nCalendario de The River Guide by Pack
+ rafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendar
+ io/
+LOCATION:España
+URL:https://www.descensointernacionaldosil.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV125@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV075@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270920
+SUMMARY:Oetz Trophy
+DESCRIPTION:https://oetz-trophy.com/en\nCalendario de The River Guide by Pa
+ ckrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/calend
+ ario/
+LOCATION:Austria
+URL:https://oetz-trophy.com/en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV076@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270920
+SUMMARY:Gauley Fest
+DESCRIPTION:Organiza: American Whitewater\nhttps://www.americanwhitewater.o
+ rg/regions/midatlantic/\nCalendario de The River Guide by Packrafting.cat:
+  https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Estados Unidos
+URL:https://www.americanwhitewater.org/regions/midatlantic/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV126@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270920
+SUMMARY:River Guru – Curso Packraft
+DESCRIPTION:Organiza: River Guru\nhttps://www.kayakingspain.com/info/calend
+ ario-de-cursos-de-kayak-packraft-y-expediciones\nCalendario de The River G
+ uide by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.
+ cat/calendario/
+LOCATION:España
+URL:https://www.kayakingspain.com/info/calendario-de-cursos-de-kayak-packra
+ ft-y-expediciones
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV068@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+SUMMARY:RiuFest Packrafting.cat Sort (fecha estimada)
+DESCRIPTION:Organiza: Packrafting.cat\nFecha sin confirmar: compruébala co
+ n el organizador.\nCalendario de The River Guide by Packrafting.cat: https
+ ://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV072@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270927
+SUMMARY:Rassemblement de la Fontaulière (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ canoekayak-aubenas.fr/test/\nCalendario de The River Guide by Packrafting.
+ cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://canoekayak-aubenas.fr/test/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV139@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+SUMMARY:Autumn Meetup + International Packraft Film Festival (fecha estimad
+ a)
+DESCRIPTION:Organiza: Ultima Packrafts\nFecha sin confirmar: compruébala c
+ on el organizador.\nhttps://ultimapackrafts.cz/en/akce/\nCalendario de The
+  River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pack
+ rafting.cat/calendario/
+LOCATION:Chequia
+URL:https://ultimapackrafts.cz/en/akce/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV161@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+SUMMARY:APA California Packraft Meetup
+DESCRIPTION:Organiza: APA / California Whitewater Collective\nhttps://cwwco
+ llective.com/california-packraft-meetup/\nCalendario de The River Guide by
+  Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/cal
+ endario/
+LOCATION:Estados Unidos
+URL:https://cwwcollective.com/california-packraft-meetup/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV115@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271024
+SUMMARY:EWWS Winter Creeking Chile Pucón y Río Claro
+DESCRIPTION:Organiza: EWWS\nhttps://www.europeanwhitewaterschool.com/trips/
+ \nCalendario de The River Guide by Packrafting.cat: https://kayak-whitewat
+ er-river-guide.packrafting.cat/calendario/
+LOCATION:Chile
+URL:https://www.europeanwhitewaterschool.com/trips/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV084@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271017
+SUMMARY:Maipo Libre (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ elmaipo.cl/festival-maipo-libre-celebra-su-quinta-version-con-deporte-cult
+ ura-y-defensa-del-rio-maipo/\nCalendario de The River Guide by Packrafting
+ .cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Chile
+URL:https://elmaipo.cl/festival-maipo-libre-celebra-su-quinta-version-con-d
+ eporte-cultura-y-defensa-del-rio-maipo/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV078@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271026
+SUMMARY:Packraftariada (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ packraftowo.pl/packraftariada/\nCalendario de The River Guide by Packrafti
+ ng.cat: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+URL:https://packraftowo.pl/packraftariada/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV144@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271026
+SUMMARY:Mighty Mohaka (fecha estimada)
+DESCRIPTION:Organiza: PRANZ\nFecha sin confirmar: compruébala con el organ
+ izador.\nhttps://events.humanitix.com/mighty-mohaka-2026\nCalendario de Th
+ e River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pac
+ krafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/mighty-mohaka-2026
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV087@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+SUMMARY:Ñuble Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.chillanonline.cl/V7/nuble-fest-2026-xxi-version/\nCalendario de The Ri
+ ver Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packraf
+ ting.cat/calendario/
+LOCATION:Chile
+URL:https://www.chillanonline.cl/V7/nuble-fest-2026-xxi-version/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV145@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+SUMMARY:Wahine Weekend (fecha estimada)
+DESCRIPTION:Organiza: PRANZ\nFecha sin confirmar: compruébala con el organ
+ izador.\nhttps://events.humanitix.com/wanaka-womens-meet\nCalendario de Th
+ e River Guide by Packrafting.cat: https://kayak-whitewater-river-guide.pac
+ krafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/wanaka-womens-meet
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV081@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271108
+SUMMARY:Tyne Tour (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ tynetour.co.uk/\nCalendario de The River Guide by Packrafting.cat: https:/
+ /kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Reino Unido
+URL:https://tynetour.co.uk/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV089@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271107
+SUMMARY:Marathon Gorges de l’Ardèche (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.marathon-ardeche.com/\nCalendario de The River Guide by Packrafting.ca
+ t: https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Francia
+URL:https://www.marathon-ardeche.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV090@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271108
+SUMMARY:Festival del Río Achibueno (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.linaresenlinea.cl/2026/11/10/festival-rio-achibueno-duplico-su-convoca
+ toria-y-pidio-mantener-la-cuenca-libre-de-represas/\nCalendario de The Riv
+ er Guide by Packrafting.cat: https://kayak-whitewater-river-guide.packraft
+ ing.cat/calendario/
+LOCATION:Chile
+URL:https://www.linaresenlinea.cl/2026/11/10/festival-rio-achibueno-duplico
+ -su-convocatoria-y-pidio-mantener-la-cuenca-libre-de-represas/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV094@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271122
+SUMMARY:Puesco Fest (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ www.diariosostenible.cl/noticia/eventos/2026/10/puescofest-celebra-los-rio
+ s-libres-y-salvajes-con-campeonato-de-kayak\nCalendario de The River Guide
+  by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/
+ calendario/
+LOCATION:Chile
+URL:https://www.diariosostenible.cl/noticia/eventos/2026/10/puescofest-cele
+ bra-los-rios-libres-y-salvajes-con-campeonato-de-kayak
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV146@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271122
+SUMMARY:Rangitikei overnighter (fecha estimada)
+DESCRIPTION:Organiza: PRANZ\nFecha sin confirmar: compruébala con el organ
+ izador.\nhttps://events.humanitix.com/rangitikei-overnighter-2026\nCalenda
+ rio de The River Guide by Packrafting.cat: https://kayak-whitewater-river-
+ guide.packrafting.cat/calendario/
+LOCATION:Nueva Zelanda
+URL:https://events.humanitix.com/rangitikei-overnighter-2026
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV088@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271129
+SUMMARY:Kayak Extremo Asón y Gándara (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nCalendar
+ io de The River Guide by Packrafting.cat: https://kayak-whitewater-river-g
+ uide.packrafting.cat/calendario/
+LOCATION:España
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV101@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271206
+SUMMARY:Chirripó Steep Creek Race (fecha estimada)
+DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
+ chirriposteepcreek.com/\nCalendario de The River Guide by Packrafting.cat:
+  https://kayak-whitewater-river-guide.packrafting.cat/calendario/
+LOCATION:Costa Rica
+URL:https://chirriposteepcreek.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:EV099@packrafting.cat
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:Packraft Film Fest Packrafting.cat (fecha estimada)
+DESCRIPTION:Organiza: Packrafting.cat\nFecha sin confirmar: compruébala co
+ n el organizador.\nhttps://packrafting.cat/\nCalendario de The River Guide
+  by Packrafting.cat: https://kayak-whitewater-river-guide.packrafting.cat/
+ calendario/
+LOCATION:España
+URL:https://packrafting.cat/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

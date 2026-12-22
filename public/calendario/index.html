@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
   <link rel="stylesheet" href="/css/app.css?v=30">
   <link rel="stylesheet" href="/css/guia.css?v=5">
-<link rel="stylesheet" href="/css/eventos.css?v=2">
+<link rel="stylesheet" href="/css/eventos.css?v=3">
   <link rel="stylesheet" href="/css/estadisticas.css?v=1">
 </head>
 <body class="page-guide page-index">
@@ -73,6 +73,17 @@
       <a href="/calendario/?vista=historico" data-view="historico">Histórico</a>
     </nav>
     <div id="events-panel">
+      <section class="cal-sub" id="cal-sub" aria-labelledby="cal-sub-h">
+        <h2 id="cal-sub-h">Añade este calendario al tuyo</h2>
+        <p>Suscríbete una vez y los eventos nuevos y los cambios de fecha aparecerán solos en tu calendario.</p>
+        <div class="event-actions">
+          <a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a>
+          <a class="btn" href="webcal://kayak-whitewater-river-guide.packrafting.cat/data/eventos.ics">iPhone, Mac u Outlook</a>
+          <button type="button" class="btn" id="cal-copy" data-url="https://kayak-whitewater-river-guide.packrafting.cat/data/eventos.ics">Copiar enlace del calendario</button>
+          <span id="cal-copied" role="status"></span>
+        </div>
+        <p class="muted">La app de Google Calendar del móvil no permite suscribirse: hazlo desde un ordenador y después lo verás también en el móvil. Si solo te interesa un evento, usa los enlaces que tiene debajo.</p>
+      </section>
       <section id="events-featured" class="sect" hidden></section>
       <section class="sect" id="events-agenda">
         <h2 id="events-heading">Agenda de próximos eventos</h2>
@@ -89,7 +100,7 @@
         <p class="muted">Comprueba las fechas y las condiciones con el organizador antes de reservar. Las fechas estimadas no son definitivas.</p>
       </section>
       <section id="events-archive" class="sect" hidden><h2>Calendarios editoriales</h2><p><a href="https://blog.packrafting.cat/2025-calendario-packrafting">2025</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2026">2026</a> · <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">2027</a></p><p class="muted">Archivo de eventos anunciados; una fecha pasada no implica que el evento se haya celebrado.</p></section>
-      <section class="sect event-actions"><a class="btn primary" href="https://calendar.google.com/calendar/u/0/r?cid=c_6aaa4228f11bdfab943a44aca6758438a93069cad2819033375101e10d8511d1@group.calendar.google.com" target="_blank" rel="noopener">Suscribirse a Google Calendar</a> <a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
+      <section class="sect event-actions"><a class="btn" href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Calendario en el blog</a> <a class="btn" href="/expediciones/">Expediciones y crónicas</a> <a class="btn" href="mailto:info@packrafting.cat?subject=Propuesta%20de%20evento">Proponer un evento</a></section>
     </div>
     <div id="descents-panel" hidden>
       <nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos" aria-current="page">📅 Calendario</a><a href="/estadisticas/">📊 Estadísticas</a></nav>
@@ -161,7 +172,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/eventos.js?v=2"></script>
+  <script type="module" src="/js/eventos.js?v=3"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>
