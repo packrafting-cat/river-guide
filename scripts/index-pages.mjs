@@ -47,7 +47,7 @@ async function template(publicDir, which) {
     .replace(' aria-current="page"', '')
     .replace(`href="/${which}/"`, `href="/${which}/" aria-current="page"`);
   const foot = html.slice(html.indexOf('<footer'));
-  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=4"></script>') };
+  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=5"></script>') };
 }
 
 function meta(head, { title, desc, url }) {
@@ -78,6 +78,46 @@ function hero(h1, lead, n, placeholder) {
   </section>`;
 }
 
+// Las tres valoraciones de la hoja (1–5): global, paisaje y aguas bravas.
+const RATINGS = [['val', 'Valoración'], ['paisaje', 'Paisaje'], ['ww', 'Aguas bravas']];
+const RATING_FILTERS = RATINGS.map(([k, label]) => `<label>${label}
+        <select id="idx-${k}" data-rating="${k}">
+          <option value="">Todas</option>
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★ o más</option>
+          <option value="3">★★★ o más</option>
+          <option value="0">Sin valorar</option>
+        </select>
+      </label>`).join('\n      ');
+const RATING_GROUPS = `<option value="val">Valoración</option>
+          <option value="paisaje">Paisaje</option>
+          <option value="ww">Aguas bravas</option>`;
+const RATING_SORTS = `<option value="val">Mejor valorados</option>
+          <option value="paisaje">Mejor paisaje</option>
+          <option value="ww">Mejores aguas bravas</option>`;
+/** Media de una valoración entre los tramos de un río que la tienen (vacía si no hay ninguna). */
+const avgRating = (list, k) => {
+  const v = list.map((s) => s[k]).filter(Boolean);
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100 : '';
+};
+
+const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
+      <label>Ordenar por
+        <select id="idx-sort">
+          <option value="rio">Río (A–Z)</option>
+          ${RATING_SORTS}
+        </select>
+      </label>
+      <label>Agrupar por
+        <select id="idx-group">
+          <option value="letra">Inicial del río</option>
+          ${RATING_GROUPS}
+          <option value="no">Sin agrupar</option>
+        </select>
+      </label>
+      ${RATING_FILTERS}
+    </div>`;
+
 const SORT_BAR = `<div class="idx-tools" id="idx-tools">
       <label>Ordenar por
         <select id="idx-sort">
@@ -86,7 +126,7 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
           <option value="dif-desc">Dificultad: de difícil a fácil</option>
           <option value="km-desc">Distancia: más largos primero</option>
           <option value="km-asc">Distancia: más cortos primero</option>
-          <option value="val">Mejor valorados</option>
+          ${RATING_SORTS}
           <option value="com">Mejor valorados por la comunidad</option>
           <option value="votes">Más votados para artículo</option>
         </select>
@@ -110,10 +150,12 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
           <option value="dif">Dificultad</option>
           <option value="pais">País</option>
           <option value="region">País y región</option>
+          ${RATING_GROUPS}
           <option value="blog">Artículo en el blog</option>
           <option value="no">Sin agrupar</option>
         </select>
       </label>
+      ${RATING_FILTERS}
     </div>`;
 
 const letterNav = (letters) => `<nav class="az" aria-label="Índice alfabético">${letters.map((l) => `<a href="#l-${l}">${l}</a>`).join('')}</nav>`;
@@ -123,7 +165,7 @@ function riversPage(rivers, total, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <div class="rivers">${rivers.filter((r) => r.letter === L).map((r) => `
-        <details class="river" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
+        <details class="river" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
           <summary><b>${esc(r.name)}</b><small>${esc(r.places.join(' · '))}</small><span>${r.list.length} ${r.list.length === 1 ? 'tramo' : 'tramos'}${r.km ? ` · ${fmtKm(r.km)} km` : ''}</span></summary>
           <ul>${r.list.map((s) => `<li><a href="${tLink(s)}">${thumb(s)}${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
           <p class="river-links"><a class="river-map" href="/rios/${r.slug}/">Página del río ${esc(r.name)} →</a><a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Verlo en el mapa →</a></p>
@@ -135,7 +177,7 @@ function riversPage(rivers, total, t, site) {
     desc: `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
   }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${rivers.length} ríos`, 'Filtra por río, país o tramo…')
-    + `\n  <main class="wrap idx">\n    ${letterNav(letters)}\n    ${body}\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 function sectionsPage(list, rivers, t, site) {
@@ -143,7 +185,7 @@ function sectionsPage(list, rivers, t, site) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
+        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, s.country, s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}" data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {

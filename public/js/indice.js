@@ -1,4 +1,4 @@
-// Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo y, en tramos, ordenar y agrupar.
+// Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo, ordenar y agrupar.
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
 // este script solo reorganiza los mismos elementos en el navegador.
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
@@ -11,15 +11,16 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const input = $('#idx-q');
 const out = $('#idx-n');
 const empty = $('.idx-empty');
+const emptyText = empty?.textContent;
 const isRivers = !!$('details.river');
 const total = out ? out.textContent : '';
 const params = new URLSearchParams(location.search);
 
-// ------------------------------------------------------------- ordenar y agrupar (tramos)
+// ------------------------------------------------------------- ordenar y agrupar
 const sortSel = $('#idx-sort');
 const groupSel = $('#idx-group');
 const listBox = $('#idx-list');
-const rows = listBox ? $$('li[data-q]', listBox) : [];
+const rows = listBox ? $$('[data-q]', listBox) : [];
 
 const num = (el, k) => (el.dataset[k] === '' || el.dataset[k] == null ? null : Number(el.dataset[k]));
 const byRiver = (a, b) => coll.compare(a.dataset.r, b.dataset.r);
@@ -38,6 +39,8 @@ const SORTS = {
   'km-desc': byNum('km', -1),
   'km-asc': byNum('km', 1),
   val: byNum('v', -1),
+  paisaje: byNum('ps', -1),
+  ww: byNum('ww', -1),
   com: byNum('cv', -1),
   votes: byNum('vt', -1),
 };
@@ -51,6 +54,11 @@ const gradeGroup = (el) => {
   if (g === 4) return [4, 'Grado IV'];
   return [5, 'Grado V o más'];
 };
+// Valoraciones de 1 a 5 (en ríos, media de sus tramos, redondeada como en la página del río).
+const RATING_KEYS = { val: 'v', paisaje: 'ps', ww: 'ww' };
+const starsOf = (el, k) => Math.round(num(el, RATING_KEYS[k]) || 0);
+const ratingGroup = (k) => (el) => { const n = starsOf(el, k); return n ? [5 - n, '★'.repeat(n) + '☆'.repeat(5 - n)] : [9, 'Sin valorar']; };
+const ratingSels = $$('select[data-rating]');
 const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'] };
 const letter = (el) => { const l = el.dataset.r.charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
 const GROUPS = {
@@ -58,13 +66,16 @@ const GROUPS = {
   dif: gradeGroup,
   pais: (el) => [el.dataset.c || '~', el.dataset.c || 'Sin país'],
   region: (el) => { const k = [el.dataset.c, el.dataset.rg].filter(Boolean).join(' · ') || 'Sin país'; return [k, k]; },
+  val: ratingGroup('val'),
+  paisaje: ratingGroup('paisaje'),
+  ww: ratingGroup('ww'),
   blog: (el) => BLOG[el.dataset.b] || BLOG[0],
   no: () => ['', ''],
 };
 // Al ordenar por dificultad, los grupos de dificultad siguen el mismo sentido.
 const groupOrder = (g, s) => (g === 'dif' && s === 'dif-desc' ? -1 : 1);
 
-const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
+const slug = (s) => norm(s.replace(/★+☆*/, (x) => `estrellas-${x.replace(/☆/g, '').length}`)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
 
 function regroup() {
   const s = sortSel.value, g = groupSel.value;
@@ -76,7 +87,7 @@ function regroup() {
     groups.get(key).items.push(el);
   }
   const dir = groupOrder(g, s);
-  // «Sin grado» / «Sin país» siempre al final.
+  // «Sin grado» / «Sin valorar» / «Sin país» siempre al final.
   const last = (x) => x.key === 9 || x.key === '~' || x.label === 'Sin país';
   const list = [...groups.values()].sort((a, b) => (last(a) - last(b)) ||
     (typeof a.key === 'number' ? (a.key - b.key) * dir : coll.compare(String(a.key), String(b.key))));
@@ -99,8 +110,8 @@ function regroup() {
       h.innerHTML = `${esc(x.label)} <small>${x.items.length}</small>`;
       sec.appendChild(h);
     }
-    const ol = document.createElement('ol');
-    ol.className = 'sections';
+    const ol = document.createElement(isRivers ? 'div' : 'ol');
+    ol.className = isRivers ? 'rivers' : 'sections';
     ol.append(...x.items);
     sec.appendChild(ol);
     frag.appendChild(sec);
@@ -124,25 +135,28 @@ function apply() {
   const fav = $('#idx-fav')?.value === '1';
   const cp = $('#idx-cp')?.value || '';
   const favs = fav ? favSet() : null;
+  const rated = ratingSels.filter((x) => x.value !== '').map((x) => [x.dataset.rating, Number(x.value)]);
   let n = 0;
   for (const el of $$('[data-q]')) {
-    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp));
+    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp))
+      && rated.every(([k, min]) => (min ? starsOf(el, k) >= min : !starsOf(el, k)));
     el.hidden = !ok;
     if (ok) n++;
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
   for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
   if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length || img !== '' || fav || cp ? `${n} de ${total}` : total;
-  if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : 'No hay tramos que coincidan con la búsqueda.';
+  if (out) out.textContent = words.length || img !== '' || fav || cp || rated.length ? `${n} de ${total}` : total;
+  if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
   setParam('q', words.length ? input.value : '');
   setParam('fav', fav ? '1' : '');
   setParam('con', cp);
+  for (const x of ratingSels) setParam(`min-${x.dataset.rating}`, x.value);
   setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
 }
 
 // Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
-if (rows.length) {
+if (rows.length && !isRivers) {
   const favs = favSet();
   for (const el of rows) if (favs.has(el.dataset.id)) $('.tags', el)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
   fetch('/api/community/stats').then((r) => r.json()).then((st) => {
@@ -173,8 +187,13 @@ if (input) {
   }
   const favSel = $('#idx-fav');
   if (favSel) { favSel.value = params.get('fav') === '1' ? '1' : ''; favSel.addEventListener('change', apply); }
+  for (const x of ratingSels) {
+    const v = params.get(`min-${x.dataset.rating}`);
+    if (v && [...x.options].some((o) => o.value === v)) x.value = v;
+    x.addEventListener('change', apply);
+  }
   if (q) input.value = q;
-  if (q || imgSel?.value || favSel?.value) apply();
+  if (q || ratingSels.some((x) => x.value) || imgSel?.value || favSel?.value) apply();
   input.addEventListener('input', apply);
 }
 

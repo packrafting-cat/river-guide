@@ -1,6 +1,11 @@
 // Segunda tanda de textos de la interfaz (fichas, ajustes, mapa…). Va antes que ui.mjs: sus patrones
 // tienen prioridad. [castellano, inglés, catalán, francés, italiano]
 export default [
+  // Valoraciones en los índices de ríos y tramos
+  ['Mejor paisaje', 'Best scenery', 'Millor paisatge', 'Plus beaux paysages', 'Miglior paesaggio'],
+  ['Mejores aguas bravas', 'Best whitewater', 'Millors aigües braves', 'Meilleures eaux vives', 'Migliori acque bianche'],
+  ['Sin valorar', 'Not rated', 'Sense valorar', 'Sans note', 'Senza valutazione'],
+  ['La valoración de cada río es la media de sus tramos valorados.', "Each river's rating is the average of its rated sections.", 'La valoració de cada riu és la mitjana dels seus trams valorats.', 'La note de chaque rivière est la moyenne de ses tronçons notés.', 'La valutazione di ogni fiume è la media dei suoi tratti valutati.'],
   // Antes que «~Río {x}», que si no se queda con la frase entera
   ["~Río {x}: todos sus tramos", "River {x}: all its sections", "Riu {x}: tots els seus trams", "Rivière {x} : tous ses tronçons", "Fiume {x}: tutti i suoi tratti"],
   // Patrones de fechas y recuentos (los más específicos primero)
