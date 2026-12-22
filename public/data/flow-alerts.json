@@ -2920,6 +2920,26 @@
     ]
   },
   {
+    "id": "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral",
+    "river": "Ter",
+    "section": "Gorges del Ter de Susqueda al panta de Pasteral",
+    "grade": "III-IV",
+    "url": "/rios/ter/gorges-del-ter-de-susqueda-al-panta-de-pasteral/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC000166"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
     "id": "ter-packraft-al-riu-ter-del-pasteral-a-bonmati",
     "river": "Ter",
     "section": "Packraft al riu Ter del Pasteral a Bonmatí",
