@@ -9,6 +9,7 @@
  *   POST /api/propuestas/ai              → { text, stats, fields } → campos sugeridos por la IA     (público, limitado)
  *   GET  /api/propuestas                 → lista                                                  (admin)
  *   POST /api/propuestas/<id>/status     → { status: pending|approved|rejected|imported, note }   (admin)
+ *   GET/POST /api/propuestas/sync       → estado de configuración / solicita regeneración (admin)
  *   DELETE /api/propuestas/<id>          → borra la propuesta y su GPX                            (admin)
  *
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml, y la
@@ -28,6 +29,8 @@ const STATUSES = ['pending', 'approved', 'rejected', 'imported'];
 const RAW_MAX = 1.5e6;
 const MAX_PTS = 20000;
 const AI_PER_HOUR = 12;
+const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml';
+const SYNC_DISPATCH = 'https://api.github.com/repos/packrafting-cat/river-guide/actions/workflows/sync-data.yml/dispatches';
 
 function authorized(request, env) {
   const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -43,6 +46,7 @@ async function ensure(db) {
       status TEXT DEFAULT 'pending', keyhash TEXT, name TEXT, email TEXT, fields TEXT, stats TEXT, note TEXT, iph TEXT, ai INTEGER DEFAULT 0)`),
     db.prepare('CREATE TABLE IF NOT EXISTS gpx (wid TEXT PRIMARY KEY, name TEXT, pts TEXT, n INTEGER, km REAL, updated TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS ai_use (iph TEXT, ts INTEGER)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS proposal_sync (id INTEGER PRIMARY KEY, requested_at INTEGER NOT NULL)'),
   ]);
   for (const sql of ['ALTER TABLE gpx ADD COLUMN raw TEXT', "ALTER TABLE proposals ADD COLUMN kind TEXT DEFAULT 'new'", 'ALTER TABLE proposals ADD COLUMN sid TEXT', 'ALTER TABLE proposals ADD COLUMN orig TEXT']) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
@@ -161,6 +165,31 @@ async function aiFill(request, env, db) {
   }
 }
 
+async function syncGuide(request, env, db) {
+  if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+  if (request.method === 'GET') return json({ configured: !!env.GITHUB_SYNC_TOKEN, workflow: SYNC_WORKFLOW });
+  if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
+  if (!env.GITHUB_SYNC_TOKEN) return json({ error: 'La sincronización directa aún no está configurada.', code: 'not-configured', workflow: SYNC_WORKFLOW }, 503);
+  // Evitar lanzar varias regeneraciones por dobles clics o desde distintas pestañas.
+  const ts = Date.now();
+  const lock = await db.prepare('INSERT INTO proposal_sync (id, requested_at) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET requested_at = excluded.requested_at WHERE proposal_sync.requested_at < ? RETURNING requested_at')
+    .bind(ts, ts - 120000).first();
+  if (!lock) return json({ error: 'Ya se solicitó una sincronización hace menos de dos minutos. Consulta GitHub Actions.', workflow: SYNC_WORKFLOW }, 429);
+  try {
+    const response = await fetch(SYNC_DISPATCH, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.GITHUB_SYNC_TOKEN}`, accept: 'application/vnd.github+json',
+        'content-type': 'application/json', 'x-github-api-version': '2022-11-28', 'user-agent': 'packrafting-river-guide' },
+      body: JSON.stringify({ ref: 'main', inputs: { force: 'true' } }),
+    });
+    if (!response.ok) throw new Error('github');
+    return json({ ok: true, queued: true, workflow: SYNC_WORKFLOW }, 202);
+  } catch {
+    await db.prepare('DELETE FROM proposal_sync WHERE id = 1 AND requested_at = ?').bind(ts).run();
+    return json({ error: 'GitHub no ha aceptado la solicitud de sincronización. Comprueba los permisos del token o ejecútala manualmente.', workflow: SYNC_WORKFLOW }, 502);
+  }
+}
+
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'Base de datos no configurada' }, 500);
@@ -169,6 +198,7 @@ export async function onRequest({ request, env, params }) {
   const parts = [].concat(params.path || []).filter(Boolean);
   const m = request.method;
 
+  if (parts.length === 1 && parts[0] === 'sync') return syncGuide(request, env, db);
   if (parts[0] === 'ai' && m === 'POST') return aiFill(request, env, db);
 
   // Crear: ruta nueva (con GPX) o mejora de una ficha publicada (kind = edit, sid; el GPX es opcional)

@@ -8,6 +8,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const KEY = 'rg-fotos-v2';
 const SHEET_ID = '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
+const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml';
 let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
 const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const api = (p, opts = {}) => fetch(`/api/propuestas${p}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
@@ -67,7 +68,38 @@ async function renderPublicLink(p) {
   const href = await publishedRoute(p).catch(() => null);
   if (cur?.id !== p.id || !box.isConnected) return;
   if (href) box.innerHTML = `<a class="route-open" href="${esc(href)}" target="_blank" rel="noopener noreferrer">↗ Abrir ficha completa de la ruta</a>`;
-  else box.innerHTML = `<div><a class="route-open" href="/admin/propuestas/?vista=ficha#${p.id}" target="_blank" rel="noopener noreferrer">↗ Vista previa de la ficha completa</a><small>La ficha pública todavía no está disponible. Se habilitará al sincronizar la guía.</small></div>`;
+  else {
+    box.innerHTML = `<div><a class="route-open" href="/admin/propuestas/?vista=ficha#${p.id}" target="_blank" rel="noopener noreferrer">↗ Vista previa de la ficha completa</a>
+      <small>La ficha pública todavía no está disponible. ${p.status === 'imported' ? 'Puedes lanzar la sincronización de la guía.' : 'Primero incorpora la ruta a la hoja «Rutas»; sincronizar por sí solo no añade una propuesta.'}</small>
+      <div class="sync-actions"><button type="button" class="sync-force" data-sync>⟳ Forzar sincronización</button>
+      <button type="button" data-check>Comprobar publicación</button>
+      <a href="${SYNC_WORKFLOW}" target="_blank" rel="noopener noreferrer">GitHub Actions (manual) ↗</a></div>
+      <small data-sync-msg role="status"></small></div>`;
+    const btn = box.querySelector('[data-sync]'), feedback = box.querySelector('[data-sync-msg]');
+    box.querySelector('[data-check]').onclick = () => renderPublicLink(p);
+    let configured = null;
+    api('/sync').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !box.isConnected) return;
+      configured = d.configured;
+      if (!configured) {
+        btn.textContent = '⟳ Forzar sincronización en GitHub ↗';
+        feedback.textContent = 'En GitHub Actions, pulsa «Run workflow», marca force y ejecútala en main.';
+        box.querySelector('.sync-actions a').hidden = true;
+      }
+    }).catch(() => {});
+    btn.onclick = async () => {
+      if (configured === false) { window.open(SYNC_WORKFLOW, '_blank', 'noopener,noreferrer'); return; }
+      btn.disabled = true; feedback.textContent = 'Solicitando sincronización…';
+      try {
+        const r = await api('/sync', { method: 'POST' });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.queued) feedback.textContent = 'Sincronización solicitada. Consulta GitHub Actions y, después del despliegue, pulsa «Comprobar publicación».';
+        else if (d.code === 'not-configured') feedback.textContent = 'Para forzarla manualmente, abre GitHub Actions, pulsa «Run workflow», marca force y ejecútala en main. El botón directo necesita el secreto GITHUB_SYNC_TOKEN en Cloudflare.';
+        else feedback.textContent = d.error || 'No se ha podido solicitar la sincronización. Usa GitHub Actions.';
+      } catch { feedback.textContent = 'No se ha podido solicitar la sincronización. Usa GitHub Actions.'; }
+      finally { btn.disabled = false; }
+    };
+  }
 }
 async function open(id) {
   const r = await api(`/${id}`);

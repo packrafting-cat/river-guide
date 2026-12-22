@@ -34,6 +34,10 @@
     .public-route { padding:12px 14px; margin-bottom:12px; border:1px solid #a6d9cd; border-radius:10px; background:#e9f6f5; }
     .route-open { display:inline-block; background:#11665a; color:#fff; font-weight:700; padding:10px 15px; border-radius:8px; text-decoration:none; }
     .route-open:hover { background:#0b4d43; }
+    .sync-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+    .sync-force { background:#0d4f6c; color:#fff; font-weight:700; }
+    .sync-force:disabled { opacity:.6; cursor:wait; }
+    .sync-actions a { font-size:13px; font-weight:600; color:#0d4f6c; }
     .public-route small { display:block; margin-top:6px; color:#3e5a5d; }
     .proposal-preview main { display:block; max-width:1100px; }
     .proposal-preview aside, .proposal-preview .acts, .proposal-preview #out { display:none; }
@@ -57,6 +61,6 @@
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=5"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=6"></script>
 </body>
 </html>
