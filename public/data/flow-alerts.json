@@ -1696,6 +1696,118 @@
     ]
   },
   {
+    "id": "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio",
+    "river": "Lima",
+    "section": "T1 Alta Superiore (Ponte Sospeso - Centrale di Lucchio)",
+    "grade": "III",
+    "url": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/",
+    "stations": [
+      "cfr-toscana:TOS02004231"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.35,
+        "gmin": 1.5,
+        "gmax": 1.7,
+        "max": 1.8
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 1.35,
+        "gmin": 1.475,
+        "gmax": 1.7,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "lima-t2-alta-inferiore-centrale-di-lucchio-ponte-maggio",
+    "river": "Lima",
+    "section": "T2 Alta Inferiore (Centrale di Lucchio - Ponte Maggio)",
+    "grade": "III",
+    "url": "/rios/lima/t2-alta-inferiore-centrale-di-lucchio-ponte-maggio/",
+    "stations": [
+      "cfr-toscana:TOS02004231"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.05,
+        "gmin": 1.2,
+        "gmax": 1.6,
+        "max": 1.8
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 1.05,
+        "gmin": 1.175,
+        "gmax": 1.55,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "lima-t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero",
+    "river": "Lima",
+    "section": "T3 Strette di Cocciglia (Diga di Giardinetto - Ponte Nero)",
+    "grade": "V",
+    "url": "/rios/lima/t3-strette-di-cocciglia-diga-di-giardinetto-ponte-nero/",
+    "stations": [
+      "cfr-toscana:TOS02004231"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 1.1,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "lima-t4-media-ponte-nero-ponte-militare-di-cevoli",
+    "river": "Lima",
+    "section": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
+    "grade": "III-IV",
+    "url": "/rios/lima/t4-media-ponte-nero-ponte-militare-di-cevoli/",
+    "stations": [
+      "cfr-toscana:TOS02004231"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.4,
+        "gmax": 1.8,
+        "max": null
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.375,
+        "gmax": 1.65,
+        "max": 1.8
+      }
+    ]
+  },
+  {
     "id": "llobregat-t1-che-collets-a-panta-de-la-baells-alt-llobregat",
     "river": "Llobregat",
     "section": "T1 CHE Collets a Pantà de la Baells. Alt Llobregat",

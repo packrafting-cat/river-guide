@@ -1730,6 +1730,17 @@
    "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   },
   {
+   "t": "CFR Toscana",
+   "pages": 5,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
+  },
+  {
    "t": "Intercuenca Mediterraneo Norte",
    "pages": 5,
    "langs": [
@@ -2146,17 +2157,6 @@
     "it"
    ],
    "example": "/rios/koritnica/"
-  },
-  {
-   "t": "CFR Toscana",
-   "pages": 4,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/lima/t1-alta-superiore-ponte-sospeso-centrale-di-lucchio/"
   },
   {
    "t": "No Doubt - Sunday Morning",
