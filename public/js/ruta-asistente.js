@@ -1,7 +1,8 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=1';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=4';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=5';
+import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
 import { loadIndex, findSections, riverNames } from '/js/tramo-existente.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -36,9 +37,10 @@ const area = (label, k, f, ph) => `<label class="wide">${label}<textarea data-k=
 
 export const STEPS = {
   river: { title: '¿Qué río has bajado?', has: (f) => !!f.river,
-    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'list="pp-rivers" autocomplete="off" required')}${field('País', 'country', f, 'autocomplete="country-name"')}${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><datalist id="pp-rivers"></datalist><div id="pp-dup"></div>`,
+    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'list="pp-rivers" autocomplete="off" required')}${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><datalist id="pp-rivers"></datalist><div id="pp-dup"></div>`,
     async mount(root, f, read) {
       const box = root.querySelector('#pp-dup'), input = root.querySelector('[data-k="river"]'), country = root.querySelector('[data-k="country"]');
+      countryPicker(country);
       const names = riverNames(await loadIndex());
       const dl = root.querySelector('#pp-rivers');
       if (dl) dl.innerHTML = names.map((n) => `<option value="${esc(n.r)}">${esc(n.c)}</option>`).join('');
@@ -99,7 +101,7 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
     const read = () => {
       body.querySelectorAll('[data-k]').forEach((el) => {
         if (el.type === 'radio') { if (el.checked) f[el.dataset.k] = el.value; return; }
-        const v = el.value.trim();
+        const v = el.dataset.k === 'country' ? canonicalCountry(el.value) : el.value.trim();
         if (v) f[el.dataset.k] = v; else delete f[el.dataset.k];
       });
       onSave(f);

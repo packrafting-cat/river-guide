@@ -1,8 +1,8 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=4';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=5';
 import { thin } from '/js/gpx-stats.js?v=1';
-import { existingHtml } from '/js/ruta-asistente.js?v=1';
+import { existingHtml } from '/js/ruta-asistente.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

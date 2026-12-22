@@ -2,6 +2,7 @@
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=1';
+import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CATEGORIES = ['Packraft WW I-II', 'Packraft WW II', 'Packraft WW II-III', 'Packraft WW III', 'Packraft WW III-IV', 'Packraft WW IV', 'Packraft V', 'Packraft AT', 'Packraft Mar', 'Kayak'];
@@ -60,7 +61,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   const f = { ...fields };
   const days = stats?.days?.length > 1 ? stats.days : null;
   root.innerHTML = `<article class="pf">
-    <p class="pf-crumbs">${editable('country', f.country, 'País')} › ${editable('region', f.region, 'Región')} › ${editable('area', f.area, 'Zona o comarca')}</p>
+    <p class="pf-crumbs">${editable('country', countryLabel(f.country), 'País')} › ${editable('region', f.region, 'Región')} › ${editable('area', f.area, 'Zona o comarca')}</p>
     <h2 class="pf-title">${editable('river', f.river, 'Río')} <span class="pf-dot">·</span> ${editable('section', f.section, 'Embarque – Desembarque')}</h2>
     <div class="pf-facts">
       <label><span>Dificultad</span>${select('difficulty', f.difficulty, GRADES, 'Elige…')}</label>
@@ -94,7 +95,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   const read = () => {
     root.querySelectorAll('[data-f]').forEach((el) => {
       const v = el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
-      if (v) f[el.dataset.f] = v; else delete f[el.dataset.f];
+      if (v) f[el.dataset.f] = el.dataset.f === 'country' ? canonicalCountry(v) : v; else delete f[el.dataset.f];
     });
     return f;
   };
@@ -118,6 +119,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     onChange(f);
   });
 
+  countryPicker(root.querySelector('[data-f="country"]'));
   const pointOf = (k) => (f[`${k}Lat`] && f[`${k}Lon`] && Number.isFinite(+f[`${k}Lat`]) && Number.isFinite(+f[`${k}Lon`]) ? [+f[`${k}Lat`], +f[`${k}Lon`]] : null);
   const showCoords = () => { for (const k of ['start', 'end']) { const el = root.querySelector(`[data-coords="${k}"]`); if (el) el.textContent = (pointOf(k) || []).join(', '); } };
   let picker = null;
@@ -146,7 +148,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = v; }
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
       mark(); onChange(f); },
     lookAt: (p) => picker?.lookAt(p),

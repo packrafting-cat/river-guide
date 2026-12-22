@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePoint } from '../public/js/point-picker.js';
+import { canonicalCountry, searchCountries, countries } from '../public/js/paises.js';
 import { findSections, riverKey } from '../public/js/tramo-existente.js';
 
 test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
@@ -23,4 +24,18 @@ test('findSections: mismo río, mismo tramo y ríos con el mismo nombre', () => 
   assert.deepEqual(findSections(index, { river: 'otro', start: [43.389, -5.186], end: [43.431, -5.064] }).same.map((s) => s.id), ['a']);
   assert.equal(findSections(index, { river: 'Sella', start: [43.388, -5.185], end: [43.40, -5.15] }).near.length, 1);
   assert.equal(findSections(index, {}).river.length, 0);
+});
+
+test('países: filtro sin acentos, otros idiomas y nombres de la hoja', async () => {
+  const { readFile } = await import('node:fs/promises');
+  assert.equal(searchCountries('espa')[0].es, 'España');
+  assert.equal(searchCountries('mex')[0].es, 'México');
+  assert.equal(searchCountries('unid')[0].es.includes('Unid'), true);
+  assert.equal(canonicalCountry('spain'), 'España');
+  assert.equal(canonicalCountry('EEUU'), 'Estados Unidos');
+  assert.equal(canonicalCountry('Suiza-Francia'), 'Suiza-Francia');
+  assert.equal(searchCountries('zzz').length, 0);
+  const es = new Set(countries().map((c) => c.es));
+  const index = JSON.parse(await readFile(new URL('../public/data/index.json', import.meta.url)));
+  assert.deepEqual([...new Set(index.map((s) => s.c))].filter((c) => c && !c.includes('-') && !es.has(c)), []);
 });
