@@ -95,6 +95,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:58.717Z"
  },
+ "alberche-california": {
+  "key": "6a92b01404a5",
+  "status": "ok",
+  "km": 7.41,
+  "matched": true,
+  "at": "2026-12-22T19:34:55.430Z"
+ },
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "key": "7161ea548759",
   "status": "ok",
@@ -3145,8 +3152,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 6,
-  "at": "2026-12-21T05:40:31.282Z"
+  "tries": 7,
+  "at": "2026-12-22T19:34:13.017Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",

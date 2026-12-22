@@ -1,10 +1,10 @@
 {
- "pages": 1564,
+ "pages": 1570,
  "missing": 649,
  "list": [
   {
    "t": "Lat / Lon",
-   "pages": 533,
+   "pages": 536,
    "langs": [
     "en",
     "ca",
@@ -15,7 +15,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 533,
+   "pages": 536,
    "langs": [
     "en",
     "ca",
@@ -92,14 +92,14 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 139,
+   "pages": 140,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+   "example": "/rios/alberche/california/"
   },
   {
    "t": "(Licence Ouverte (Etalab))",
@@ -202,7 +202,7 @@
   },
   {
    "t": "Miguel Ángel Hernandez",
-   "pages": 41,
+   "pages": 42,
    "langs": [
     "en",
     "ca",

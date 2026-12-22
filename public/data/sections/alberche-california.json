@@ -1,0 +1,113 @@
+{
+  "id": "alberche-california",
+  "river": "Alberche",
+  "section": "California",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "Sierra de Gredos",
+  "basin": "Tajo",
+  "basinChain": null,
+  "putIn": "Garganta Fernandina (Navarrevisca)",
+  "takeOut": "Puente Morisco",
+  "start": [
+    40.387133,
+    -4.897467
+  ],
+  "end": [
+    40.396417,
+    -4.833883
+  ],
+  "km": 7,
+  "duration": "4h",
+  "transport": null,
+  "extra": {
+    "contact": {
+      "name": "Freddy de Govin Kayak Gredos"
+    }
+  },
+  "spotify": {
+    "id": "4CkF2DeTV5JAggq5113vUK",
+    "title": "Manel - Teresa Rampell"
+  },
+  "grade": "IV (5, X)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "IV (5, X)",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "OJO: no hecho por nosotros, solo expertos. Varios infranqueables por sifones y porteos delicados: mira en el artículo por qué orilla se portea cada uno. Tramo aislado. A partir de 15 m³/s cuesta mucho más parar. El artículo da IV (P) como nivel general y IV (5, X) en el desembarque.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": "212396121",
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": "published",
+  "source": {
+    "sheet": "Rutas",
+    "row": 832
+  },
+  "flow": {
+    "gauge": "AR 21 Alberche en Navaluenga",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+    "min": "7",
+    "good": null,
+    "max": "20",
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR21",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR21",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+        "label": "AR 21 Alberche en Navaluenga"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719695",
+    "wikiloc": "https://es.wikiloc.com/rutas-kayac/kayak-rio-alberche-t2-tramo-california-212396121",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
+    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing"
+  },
+  "countries": null,
+  "track": {
+    "km": 7.41,
+    "matched": true
+  },
+  "page": "/rios/alberche/california/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}
