@@ -3387,8 +3387,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 7,
-  "at": "2026-12-21T05:38:46.701Z"
+  "tries": 8,
+  "at": "2026-12-22T18:20:53.183Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -3489,8 +3489,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 7,
-  "at": "2026-12-21T05:38:45.988Z"
+  "tries": 8,
+  "at": "2026-12-22T18:20:52.398Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
