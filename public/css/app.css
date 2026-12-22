@@ -361,6 +361,13 @@ body.detail-open .leaflet-right { right: 412px; }
 [data-theme=dark] .cm-btn, [data-theme=dark] .cm-dialog, [data-theme=dark] .filters, [data-theme=dark] .drawer, [data-theme=dark] .search-box, [data-theme=dark] .results,
 [data-theme=dark] .cal-item, [data-theme=dark] .idx-tools, [data-theme=dark] .sect, [data-theme=dark] .block { background-color: #172a35; color: var(--ink); border-color: var(--line); }
 [data-theme=dark] input, [data-theme=dark] select, [data-theme=dark] textarea { background: #0f1c24; color: var(--ink); border-color: var(--line); }
+:root[data-theme=dark] :is(.searchbox, .legend) { background: #172a35; color: var(--ink); border-color: var(--line); }
+:root[data-theme=dark] .searchbox input { background: transparent; }
+:root[data-theme=dark] :is(.leaflet-bar a, .leaflet-control-layers) { background-color: #fff; color: #0f1f2a; }
+:root[data-theme=dark] .locate-btn svg { fill: #0f1f2a; }
+:root[data-theme=dark] .chip i { box-shadow: 0 0 0 1px #9db0bb; }
+:root[data-theme=dark] .chip { background: #0f1c24; color: var(--ink); border-color: #3a5361; }
+:root[data-theme=dark] .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #04201e; }
 [data-theme=dark] .btn { background: #20394a; color: var(--ink); border-color: #2f4d61; }
 [data-theme=dark] .btn.primary { background: var(--accent); color: #04201e; }
 [data-theme=dark] .cm-support { background: linear-gradient(135deg, #12313a, #2a2416); }
