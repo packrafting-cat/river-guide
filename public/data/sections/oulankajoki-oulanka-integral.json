@@ -66,12 +66,17 @@
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "syke",
+      "id": "1426",
+      "api": true
+    },
     "stations": [
       {
-        "src": "web",
-        "id": null,
-        "api": false,
-        "name": "rajapinnat.ymparisto.fi",
+        "src": "syke",
+        "id": "1426",
+        "api": true,
+        "name": "SYKE (Finlandia)",
         "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201426&$orderby=Aika%20desc&$top=30",
         "label": "SYKE Oulankajoki"
       }

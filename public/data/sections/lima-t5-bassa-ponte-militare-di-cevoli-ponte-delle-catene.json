@@ -61,10 +61,18 @@
     "gauge": "Casabasciana",
     "gaugeUrl": "https://io.adafruit.com/sebi1967/dashboards/idrometro-lima",
     "min": "45",
-    "good": "65-30",
+    "good": "65-130",
     "max": null,
     "units": "cm",
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.65,
+        "gmax": 1.3,
+        "max": null
+      },
       {
         "src": "RiverApp",
         "on": "h",

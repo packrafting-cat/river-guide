@@ -1220,6 +1220,37 @@
     ]
   },
   {
+    "src": "syke",
+    "id": "1415",
+    "name": "SYKE Juutuanjoki",
+    "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201415&$orderby=Aika%20desc&$top=30",
+    "tramos": [
+      "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari"
+    ]
+  },
+  {
+    "src": "syke",
+    "id": "1426",
+    "name": "SYKE Oulankajoki",
+    "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201426&$orderby=Aika%20desc&$top=30",
+    "tramos": [
+      "oulankajoki-t2-upper-part-oulanka-centro-visitantes",
+      "oulankajoki-t3-lower-part-centro-visitantes-rusia",
+      "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
+      "oulankajoki-oulanka-integral"
+    ]
+  },
+  {
+    "src": "syke",
+    "id": "1427",
+    "name": "SYKE Kitkajoki, Käylä",
+    "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/Virtaama?$filter=Paikka_Id%20eq%201427&$orderby=Aika%20desc&$top=30",
+    "tramos": [
+      "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
+      "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana"
+    ]
+  },
+  {
     "src": "usgs",
     "id": "09379500",
     "name": null,
