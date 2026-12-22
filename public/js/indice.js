@@ -213,3 +213,59 @@ if (input) {
   sel.addEventListener('change', apply);
   if (sel.value) apply();
 })();
+
+
+// Últimas altas: reutilizamos el feed Atom (primera aparición, no fecha del descenso ni de edición).
+// Clonamos solo los enlaces, nunca los elementos data-q del índice, para no duplicar sus filtros.
+async function showRecentSections() {
+  if (!listBox || isRivers || !/^\/(?:[a-z]{2}\/)?tramos\/?$/.test(location.pathname)) return;
+  const full = params.get('ultimos') === '1';
+  const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+  const section = document.createElement('section');
+  section.className = 'idx-recent';
+  section.setAttribute('aria-labelledby', 'idx-recent-heading');
+  section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">Últimos tramos añadidos</h2><a href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? 'Ver todos los tramos' : 'Ver todas las últimas rutas añadidas'} →</a></div><p class="idx-recent-loading">Cargando novedades…</p>`;
+  ($('#idx-tools') || listBox).before(section);
+  try {
+    const response = await fetch('/feed.xml', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('feed');
+    const doc = new DOMParser().parseFromString(await response.text(), 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('feed');
+    const byId = new Map(rows.map(row => [row.dataset.id, row]));
+    const hits = [];
+    for (const entry of doc.getElementsByTagNameNS('*', 'entry')) {
+      const idText = entry.getElementsByTagNameNS('*', 'id')[0]?.textContent || '';
+      const id = idText.match(/\/t\/([a-z0-9-]+)\/$/)?.[1];
+      const row = byId.get(id);
+      const card = row?.querySelector('a.card');
+      if (!card || hits.some(hit => hit.id === id)) continue;
+      hits.push({ id, card, date: entry.getElementsByTagNameNS('*', 'updated')[0]?.textContent || '' });
+    }
+    const visible = full ? hits : hits.slice(0, 3);
+    const list = document.createElement('ol');
+    list.className = 'sections ' + (full ? 'idx-recent-all' : 'idx-recent-grid');
+    for (const { card, date } of visible) {
+      const li = document.createElement('li');
+      const clone = card.cloneNode(true);
+      const stamp = new Date(date);
+      if (Number.isFinite(stamp.getTime())) {
+        const small = document.createElement('small');
+        small.className = 'idx-recent-date';
+        small.textContent = 'Añadido: ' + new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' }).format(stamp);
+        clone.querySelector('.cb')?.append(small);
+      }
+      li.append(clone); list.append(li);
+    }
+    if (!visible.length) throw new Error('empty');
+    section.querySelector('.idx-recent-loading').replaceWith(list);
+    if (full) {
+      document.body.classList.add('idx-recent-only');
+      const count = document.createElement('p'); count.className = 'muted'; count.textContent = `${hits.length} últimos tramos incorporados a la guía`;
+      section.querySelector('.idx-recent-head').after(count);
+    }
+  } catch {
+    if (full) section.querySelector('.idx-recent-loading').textContent = 'No se han podido consultar las novedades. Debajo tienes el índice completo.';
+    else section.remove();
+  }
+}
+showRecentSections();

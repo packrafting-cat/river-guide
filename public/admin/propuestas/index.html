@@ -31,6 +31,12 @@
     .acts { position: sticky; bottom: 0; z-index: 1100; display: flex; flex-wrap: wrap; gap: 6px; background: #0b2230; padding: 10px 12px; border-radius: 12px 12px 0 0; margin-top: 14px; align-items: center; }
     .acts .grow { flex: 1; color: #cfe8f2; font-size: 13px; min-width: 160px; }
     .ok { background: #2e8b57; color: #fff; } .no { background: #c0392b; color: #fff; } .ai { background: linear-gradient(135deg, #7b4dff, #19a7a0); color: #fff; }
+    .public-route { padding:12px 14px; margin-bottom:12px; border:1px solid #a6d9cd; border-radius:10px; background:#e9f6f5; }
+    .route-open { display:inline-block; background:#11665a; color:#fff; font-weight:700; padding:10px 15px; border-radius:8px; text-decoration:none; }
+    .route-open:hover { background:#0b4d43; }
+    .public-route small { display:block; margin-top:6px; color:#3e5a5d; }
+    .proposal-preview main { display:block; max-width:1100px; }
+    .proposal-preview aside, .proposal-preview .acts, .proposal-preview #out { display:none; }
     .empty { color: #5b6b76; font-style: italic; }
     .msg { padding: 8px 12px; border-radius: 8px; background: #e9f6f5; margin-bottom: 10px; }
     .msg.err { background: #fdeeee; }
@@ -51,6 +57,6 @@
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=4"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=5"></script>
 </body>
 </html>

@@ -12,6 +12,8 @@ let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token |
 const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const api = (p, opts = {}) => fetch(`/api/propuestas${p}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
 const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada', imported: 'En la hoja' };
+const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
+if (preview) document.body.classList.add('proposal-preview');
 let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
 
 function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
@@ -28,7 +30,7 @@ async function load(selectId) {
   all = (await r.json()).proposals;
   renderList();
   const want = selectId || Number(location.hash.slice(1));
-  if (want && all.some((p) => p.id === want)) open(want);
+  if (want && all.some((p) => p.id === want)) await open(want);
 }
 
 function renderList() {
@@ -43,6 +45,30 @@ $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-
 
 function msg(t, err = false) { const m = $('#msg'); if (!m) return; m.hidden = !t; m.textContent = t || ''; m.classList.toggle('err', err); }
 
+// No damos por publicada una propuesta solo porque se haya aprobado. Se verifica la ficha real.
+async function publishedRoute(p) {
+  const matchText = (a, b) => slug(a || '') === slug(b || '');
+  const candidate = p.kind === 'edit' ? p.sid : slug(`${p.fields.river || ''}-${p.fields.section || ''}`);
+  const fetchSection = async id => id && /^[a-z0-9-]+$/.test(id) ? fetch(`/data/sections/${id}.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+  let found = await fetchSection(candidate);
+  const matches = s => s && s.verified && (p.kind === 'edit' ? s.id === p.sid : matchText(s.river, p.fields.river) && matchText(s.section, p.fields.section) && (!p.fields.country || matchText(s.country, p.fields.country)));
+  if (!matches(found) && p.kind !== 'edit') {
+    const index = await fetch('/data/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+    const candidates = index.filter(s => s.ok && matchText(s.r, p.fields.river) && matchText(s.s, p.fields.section) && (!p.fields.country || matchText(s.c, p.fields.country)));
+    if (candidates.length === 1) found = await fetchSection(candidates[0].id);
+  }
+  if (!matches(found)) return null;
+  const page = found.page;
+  return typeof page === 'string' && /^\/rios\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(page) ? page : `/t/${encodeURIComponent(found.id)}/`;
+}
+async function renderPublicLink(p) {
+  const box = $('#public-route');
+  if (!box) return;
+  const href = await publishedRoute(p).catch(() => null);
+  if (cur?.id !== p.id || !box.isConnected) return;
+  if (href) box.innerHTML = `<a class="route-open" href="${esc(href)}" target="_blank" rel="noopener noreferrer">↗ Abrir ficha completa de la ruta</a>`;
+  else box.innerHTML = `<div><a class="route-open" href="/admin/propuestas/?vista=ficha#${p.id}" target="_blank" rel="noopener noreferrer">↗ Vista previa de la ficha completa</a><small>La ficha pública todavía no está disponible. Se habilitará al sincronizar la guía.</small></div>`;
+}
 async function open(id) {
   const r = await api(`/${id}`);
   if (!r.ok) return;
@@ -66,6 +92,7 @@ async function open(id) {
       ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : ''}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
+    ${!preview && ['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
     ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
     <div id="ficha"></div>
     <div class="acts">
@@ -87,6 +114,10 @@ async function open(id) {
     ...(edit ? { storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
+  if (preview) {
+    $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+    $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
+  } else if (['approved','imported'].includes(cur.status)) renderPublicLink(cur);
   $('#save').onclick = save;
   $('#ai').onclick = ai;
   $('#approve').onclick = async () => { if (await save()) { await status('approved'); showInstructions(); } };
