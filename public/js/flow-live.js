@@ -299,6 +299,8 @@ function levelOf(v, r) {
   if (r.max != null && v > r.max) return 'vhigh';
   if (r.gmin != null && v < r.gmin) return 'low';
   if (r.gmax != null && v > r.gmax) return 'high';
+  // Sin ningún tope conocido no se puede decir que esté bien: podría ir en crecida.
+  if (r.max == null && r.gmax == null) return null;
   if (r.gmin != null || r.gmax != null) return 'good';
   return 'in';
 }
@@ -380,8 +382,8 @@ export async function mountFlowStatus(el, d) {
       <div class="fs-row ${L2 ? L2.c : 'none'}${stale ? ' stale' : ''}">
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
-          <div class="fs-top"><b class="fs-state">${L2 ? esc(L2.t) : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
-          <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
+          <div class="fs-top"><b class="fs-state">${L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
           ${pick}
