@@ -6,10 +6,10 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 /** Columna «Transporte» (V) de la hoja: cómo se hace la lanzadera o el acceso. */
 export const TRANSPORT = {
   'Dos coches': ['🚗', 'Dos coches', 'Lanzadera con dos coches: uno en el desembarque y otro en el embarque.'],
-  'Packraft Solo': ['🎒', 'Packraft solo', 'Sin lanzadera: con el packraft a cuestas se vuelve a pie o por otros medios.'],
+  'Packraft Solo': ['🎒', 'Vuelta a pie u otros medios', 'Sin lanzadera: se vuelve a pie, con el material a cuestas, o por otros medios.'],
   'Packraft MultiDay': ['⛺', 'Travesía de varios días', 'Descenso de varios días con el material a bordo.'],
-  'Packraft trek': ['🥾', 'Packraft + trekking', 'Se llega o se vuelve caminando con el packraft en la mochila.'],
-  'Raft+Bike': ['🚲', 'Packraft + bici', 'La bici hace la lanzadera: se deja en el desembarque (o se lleva) para volver al coche.'],
+  'Packraft trek': ['🥾', 'Con aproximación a pie', 'Se llega o se vuelve caminando con el material a la espalda.'],
+  'Raft+Bike': ['🚲', 'Vuelta en bici', 'La bici hace la lanzadera: se deja en el desembarque (o se lleva) para volver al coche.'],
   'Bikeraft': ['🚵', 'Bikerafting', 'Bici y packraft juntos: la bici viaja en el bote y el recorrido combina pedalear y remar.'],
   'BusRafting': ['🚌', 'Autobús', 'Lanzadera en autobús de línea.'],
   'Trainrafting': ['🚆', 'Tren', 'Lanzadera en tren.'],

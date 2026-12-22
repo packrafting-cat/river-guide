@@ -6,10 +6,9 @@ import { sourceList } from '/js/puntos-fuentes.js?v=2';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const CATEGORIES = ['Packraft WW I-II', 'Packraft WW II', 'Packraft WW II-III', 'Packraft WW III', 'Packraft WW III-IV', 'Packraft WW IV', 'Packraft V', 'Packraft AT', 'Packraft Mar', 'Kayak'];
 export const TRANSPORTS = {
-  'Dos coches': 'Dos coches (lanzadera)', 'Packraft Solo': 'Solo packraft (vuelta a pie u otros medios)', 'Packraft trek': 'Packraft + trekking',
-  'Packraft MultiDay': 'Travesía de varios días', Bikeraft: 'Bikerafting (la bici en el bote)', 'Raft+Bike': 'Packraft + bici (la bici hace la lanzadera)',
+  'Dos coches': 'Dos coches (lanzadera)', 'Packraft Solo': 'Vuelta a pie u otros medios', 'Packraft trek': 'Con aproximación a pie',
+  'Packraft MultiDay': 'Travesía de varios días', Bikeraft: 'Bikerafting (la bici en el bote)', 'Raft+Bike': 'Vuelta en bici',
   BusRafting: 'Autobús', Trainrafting: 'Tren', Autostop: 'Autostop', 'Patinete-Packraft': 'Patinete',
 };
 export const GRADES = ['I', 'I-II', 'II', 'II-III', 'III', 'III-IV', 'IV', 'IV-V', 'V', 'AT (aguas tranquilas)'];
@@ -70,7 +69,6 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Dificultad</span>${select('difficulty', f.difficulty, GRADES, 'Elige…')}</label>
       <label><span>Distancia</span><span class="pf-num">${editable('km', f.km, 'km')} km</span></label>
       <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
-      <label><span>Tipo de ruta</span>${select('category', f.category, CATEGORIES, 'Elige…')}</label>
       <label><span>Lanzadera / logística</span>${select('transport', f.transport, TRANSPORTS, 'Elige…')}</label>
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
       <label><span>Fecha del descenso</span><input class="pf-in" type="date" data-f="date" value="${esc(f.date || '')}"></label>
@@ -161,7 +159,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     lookAt: (p) => picker?.lookAt(p),
     access: (l) => picker?.access(l),
     completeness() {
-      const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'category', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
+      const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
       const ok = need.filter((k) => f[k]);
       return { ok: ok.length, total: need.length, missing: need.filter((k) => !f[k]) };
     },

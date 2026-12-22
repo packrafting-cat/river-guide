@@ -240,7 +240,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
       <nav class="tr-crumbs" aria-label="Migas de pan">${crumbs.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('<span>›</span>')}<span>›</span><b>${esc(s.section)}</b></nav>
       <header class="tr-head">
         <div>
-          <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc((KIND[s.kind] || 'Otro') + (s.craft === 'kayak' ? ' · kayak' : ''))}</small>` : ''}</h1>
+          <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc(KIND[s.kind] || 'Otro')}</small>` : ''}</h1>
           ${place ? `<p class="tr-place">${[
             s.country && `<a href="${placePath(s.country)}" title="Rutas de packraft y kayak en ${esc(s.country)}">${esc(s.country)}</a>`,
             s.region && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),

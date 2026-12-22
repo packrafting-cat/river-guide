@@ -4,7 +4,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=16';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=17';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=10';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -605,7 +605,7 @@ function detailHtml(d) {
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
           : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
       ].filter(Boolean).join(' › ')}${d.country ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
-      <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'kayak' ? ' · kayak' : d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
+      <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}

@@ -1,9 +1,9 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=8';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=9';
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=2';
-import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=5';
+import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -263,7 +263,7 @@ function rowValues() {
     'Río': f.river, 'Tramo': f.section, 'Dia': ours ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
     'Cuenca Hidrográfica': f.basin, 'Inicio': f.putIn, 'Fin': f.takeOut, 'Ubicación': f.place || f.putIn, 'km': f.km, 'Duración': f.duration,
     'WW': starsTxt(f.ratingWW), 'Paisaje': starsTxt(f.ratingScenery), 'Rapidos, peligros o otros sitios de interés principal': f.highlights,
-    'Categoría': f.category, 'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Ideal Min': f.flowGoodMin, 'Caudal Ideal Max': f.flowGoodMax, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
+    'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Ideal Min': f.flowGoodMin, 'Caudal Ideal Max': f.flowGoodMax, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
     'Persona': cur.name || '', 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',

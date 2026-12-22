@@ -369,7 +369,7 @@ function buildSection(get, id, sourceRow) {
   // «Kayak» o «Packraft AT» en Categoría dicen con qué se navega, no la dificultad.
   const flatwater = kind !== 'river';
   if (flatwater) g = { min: 1, max: 1, label: 'AT' };
-  else if (!g && (/^kayak$/i.test(cat) || /\bAT\b/.test(cat))) g = { min: 1, max: 1, label: 'I' };
+  else if (!g && (/^kayak$/i.test(cat) || /\bAT\b/.test(cat) || /\bAT\b/.test(clean(get('river_class'))))) g = { min: 1, max: 1, label: 'I' };
   // Estado del artículo del blog (columna Publish): s = publicado, b = borrador, n = sin artículo.
   // Si hay enlace al blog pero Publish no es «s», se trata como borrador («en construcción»).
   const blogLink = url(get('blogURL'));
