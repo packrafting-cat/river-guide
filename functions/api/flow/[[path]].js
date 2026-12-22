@@ -19,10 +19,11 @@
  */
 import { SOURCES as BASE_SOURCES } from '../../_lib/flow-sources.js';
 import { ehyd } from '../../_lib/flow-ehyd.js';
+import { arpaPiemonte } from '../../_lib/flow-arpa.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { judge } from '../../_lib/flow-alerts.js';
 
-const SOURCES = { ...BASE_SOURCES, ehyd };
+const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte };
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 const BUCKET = 30 * 60e3;         // una lectura guardada cada 30 min
