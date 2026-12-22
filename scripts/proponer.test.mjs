@@ -39,3 +39,13 @@ test('países: filtro sin acentos, otros idiomas y nombres de la hoja', async ()
   const index = JSON.parse(await readFile(new URL('../public/data/index.json', import.meta.url)));
   assert.deepEqual([...new Set(index.map((s) => s.c))].filter((c) => c && !c.includes('-') && !es.has(c)), []);
 });
+
+test('puntos de whitewater.guide: mismo río, licencia abierta y dos puntos', async () => {
+  const { pick, openLicense } = await import('../functions/api/puntos.js');
+  const cc = { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' };
+  const n = (river, name, license, extra = {}) => ({ id: name, name, river: { name: river }, region: { id: 'r', name: 'R', license }, putIn: { coordinates: [0.4, 42.5, 900] }, takeOut: { coordinates: [0.3, 42.4, 800] }, ...extra });
+  const got = pick([n('Ésera', 'a', cc), n('Ésera', 'b', { name: 'Copyrighted license', url: null }), n('Ésera', 'c', null), n('Chiusella', 'd', cc), n('Ésera', 'e', cc, { takeOut: null }), n('Ésera', 'f', null, { license: cc }), n('Ésera Alto', 'g', cc)], 'Río Esera');
+  assert.deepEqual(got.map((x) => x.name), ['a', 'f']);
+  assert.deepEqual(got[0].start, [42.5, 0.4]);
+  assert.equal(openLicense({ url: 'https://creativecommons.org/licenses/by-nd/4.0/' }), false);
+});

@@ -1,6 +1,6 @@
 // ¿Este río o este tramo ya están en la guía? Compara el nombre del río (sin acentos ni «río/riu/river»)
 // y la posición del embarque y del desembarque con /data/index.json. Nunca bloquea: solo avisa.
-import { lineKm } from './point-picker.js?v=1';
+import { lineKm } from './point-picker.js?v=2';
 
 export const riverKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').replace(/\b(rio|riu|river|riviere|fiume|reka|the)\b/g, ' ').replace(/\s+/g, ' ').trim();

@@ -1,7 +1,7 @@
 // Ficha de tramo editable «en sitio»: se ve como quedará y cada apartado se edita directamente
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
-import { mountPicker } from '/js/point-picker.js?v=1';
+import { mountPicker } from '/js/point-picker.js?v=2';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -85,6 +85,8 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     <section class="pf-block"><h3>💧 Caudal</h3><div class="pf-grid">
       <label><span>Medidor o estación</span>${editable('gauge', f.gauge, 'Nombre o enlace de la estación de aforo')}</label>
       <label><span>Mínimo</span>${editable('flowMin', f.flowMin, 'm³/s')}</label>
+      <label><span>Ideal desde</span>${editable('flowGoodMin', f.flowGoodMin, 'm³/s')}</label>
+      <label><span>Ideal hasta</span>${editable('flowGoodMax', f.flowGoodMax, 'm³/s')}</label>
       <label><span>Máximo</span>${editable('flowMax', f.flowMax, 'm³/s')}</label></div></section>
     <section class="pf-block"><h3>🔗 Enlaces</h3><div class="pf-grid">${LINKS.map(([k, l]) => `<label><span>${l}</span>${editable(k, f[k], 'https://…')}</label>`).join('')}</div></section>
     ${stats?.wpts?.length ? `<section class="pf-block"><h3>📍 Puntos del GPX</h3><p class="pf-wpts">${stats.wpts.map((w) => esc(w.name)).join(' · ')}</p></section>` : ''}
@@ -152,6 +154,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
       mark(); onChange(f); },
     lookAt: (p) => picker?.lookAt(p),
+    access: (l) => picker?.access(l),
     completeness() {
       const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'category', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
       const ok = need.filter((k) => f[k]);
@@ -175,7 +178,14 @@ export function fieldsFromStats(stats, extra = {}) {
 }
 
 /** Nombres legibles de los campos (para avisos de lo que falta). */
-export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowMax: 'caudal máximo', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', flowMax: 'caudal máximo', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+
+/** Rango ideal publicado: el propio de la guía o, si no hay, el de la columna «Good» de la hoja («20-70»). */
+function ideal(fl) {
+  const own = (fl.ranges || []).find((r) => r.src === 'Packrafting.cat' && r.on === 'q' && r.gmin != null);
+  const g = own ? [own.gmin, own.gmax] : String(fl.good || '').replace(/,/g, '.').match(/\d+(?:\.\d+)?/g);
+  return g ? [g[0], g.at(-1)].map((x) => String(x ?? '').replace('.', ',')) : ['', ''];
+}
 
 /** Campos editables a partir de la ficha publicada (/data/sections/<id>.json). */
 export function sectionToFields(s) {
@@ -188,7 +198,7 @@ export function sectionToFields(s) {
     ratingWW: s.ratingWW ? String(Math.round(s.ratingWW)) : '', ratingScenery: s.ratingScenery ? String(Math.round(s.ratingScenery)) : '',
     description: s.description, highlights: s.highlights,
     lodging: ex.stay, food: ex.eat, activities: ex.do, park: ex.park, localContact: ex.contact,
-    gauge: fl.gauge, flowMin: fl.min, flowMax: fl.max,
+    gauge: fl.gauge, flowMin: fl.min, flowMax: fl.max, flowGoodMin: ideal(fl)[0], flowGoodMax: ideal(fl)[1],
     wikilocUrl: l.wikiloc, photosUrl: l.photos, videoUrl: (s.videos || [])[0]?.url || l.video, blogUrl: l.blog,
     startLat: s.start?.[0] != null ? String(s.start[0]) : '', startLon: s.start?.[1] != null ? String(s.start[1]) : '',
     endLat: s.end?.[0] != null ? String(s.end[0]) : '', endLon: s.end?.[1] != null ? String(s.end[1]) : '',
@@ -203,7 +213,7 @@ export const FIELD_HEADERS = {
   putIn: 'Inicio', takeOut: 'Fin', place: 'Ubicación', km: 'km', duration: 'Duración', difficulty: 'river_class', category: 'Categoría',
   transport: 'Transporte', ratingWW: 'WW', ratingScenery: 'Paisaje', highlights: 'Rapidos, peligros o otros sitios de interés principal',
   description: 'Descripción', lodging: 'Alojamiento recomendado', food: 'Donde comer?', activities: 'Actividades complementarias',
-  park: 'Park4Night', localContact: 'Club o contacto local o posibles guías', gauge: 'Medidor', flowMin: 'Caudal Min', flowMax: 'Caudal Max',
+  park: 'Park4Night', localContact: 'Club o contacto local o posibles guías', gauge: 'Medidor', flowMin: 'Caudal Min', flowGoodMin: 'Caudal Ideal Min', flowGoodMax: 'Caudal Ideal Max', flowMax: 'Caudal Max',
   wikilocUrl: 'wikilocUrl', photosUrl: 'photosUrl', videoUrl: 'videoUrl', blogUrl: 'blogURL',
   startLat: 'Latitud_inicio', startLon: 'Longitud_inicio', endLat: 'LatitudFin', endLon: 'LongitudFin',
 };

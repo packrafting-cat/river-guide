@@ -1,9 +1,10 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
-import { mountPicker } from '/js/point-picker.js?v=1';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=5';
+import { mountPicker } from '/js/point-picker.js?v=2';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=6';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=1';
 import { loadIndex, findSections, riverNames } from '/js/tramo-existente.js?v=1';
+import { mountSources, keepSource } from '/js/puntos-fuentes.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const pointsOf = (f) => ({
@@ -33,6 +34,15 @@ const GRADE_HELP = [
   ['IV', 'Rápidos potentes; conviene mirarlos desde la orilla'], ['IV-V', ''], ['V', 'Muy difícil y expuesto; solo expertos'],
 ];
 const field = (label, k, f, attrs = '') => `<label>${label}<input data-k="${k}" value="${esc(f[k] || '')}" maxlength="300" ${attrs}></label>`;
+/** Caudal: mínimo, rango ideal y máximo (de menos a más agua). */
+const flowFields = (f) => `<fieldset class="pp-flow"><legend>Caudal en m³/s, si lo sabes</legend>
+  <p>El ideal es el rango en el que el tramo tiene la dificultad que has indicado y se disfruta más.</p>
+  <div class="pp-flow-row">${field('Mínimo', 'flowMin', f, 'inputmode="decimal"')}${field('Ideal desde', 'flowGoodMin', f, 'inputmode="decimal"')}${field('Ideal hasta', 'flowGoodMax', f, 'inputmode="decimal"')}${field('Máximo', 'flowMax', f, 'inputmode="decimal"')}</div></fieldset>`;
+/** El caudal tiene que ir de menos a más. Devuelve el mensaje de error o ''. */
+export function flowError(f) {
+  const v = ['flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax'].map((k) => String(f[k] || '').replace(',', '.').match(/^\s*\d+(?:\.\d+)?/)?.[0]).filter((x) => x != null).map(Number);
+  return v.every((x, i) => !i || x >= v[i - 1]) ? '' : 'Revisa el caudal: tiene que ir de menos a más (mínimo, ideal y máximo).';
+}
 const area = (label, k, f, ph) => `<label class="wide">${label}<textarea data-k="${k}" rows="6" maxlength="3500" placeholder="${esc(ph)}">${esc(f[k] || '')}</textarea></label>`;
 
 export const STEPS = {
@@ -50,25 +60,31 @@ export const STEPS = {
       if (f.river) check();
     } },
   points: { title: '¿Dónde se entra y dónde se sale?', help: 'Con estos dos puntos dibujamos el recorrido por el río.', has: (f) => !!(f.startLat && f.endLat),
-    html: () => '<div id="pp-pick"></div><div id="pp-dup"></div>',
+    html: () => '<div id="pp-src"></div><div id="pp-pick"></div><div id="pp-dup"></div>',
     async mount(root, f) {
       const box = root.querySelector('#pp-dup');
       let n = 0;
-      const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: async (p) => {
+      let picked = null;
+      const moved = async (p) => {
         for (const k of ['start', 'end']) if (p[k]) { f[`${k}Lat`] = String(p[k][0]); f[`${k}Lon`] = String(p[k][1]); }
         if (!p.start || !p.end) return;
+        keepSource(f, picked);
         const i = ++n;
         const r = findSections(await loadIndex(), { river: f.river, country: f.country, ...p });
         const h = r.same.length || r.near.length ? await existingHtml(f) : '';
         if (i === n && box.isConnected) box.innerHTML = h;
-      } });
-      const near = findSections(await loadIndex(), { river: f.river, country: f.country }).river.find((s) => s.p);
-      if (near && root.isConnected) pk.lookAt(near.p);
+      };
+      const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: moved });
+      mountSources(root.querySelector('#pp-src'), f, pk, (x) => {
+        picked = x; f.pointsFrom = x.from;
+        pk.set(x); moved(x);
+        root.querySelector('#pp-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
     } },
   difficulty: { title: '¿Qué dificultad tiene?', help: 'La del tramo en general, con el nivel de agua que encontraste.', has: (f) => !!f.difficulty,
     html: (f) => `<div class="pp-grades" role="radiogroup" aria-label="Dificultad">${GRADE_HELP.map(([g, h]) => `<label><input type="radio" name="grade" data-k="difficulty" value="${esc(g)}"${f.difficulty === g ? ' checked' : ''}><b>${esc(g)}</b>${h ? `<small>${h}</small>` : ''}</label>`).join('')}</div>` },
   hazards: { title: '¿Qué hay que saber antes de bajarlo?', help: 'Rápidos, presas, porteos, árboles, sifones… Es lo que más ayuda a los demás.', has: (f) => !!f.highlights,
-    html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}${field('Caudal mínimo (m³/s, si lo sabes)', 'flowMin', f, 'inputmode="decimal"')}${field('Caudal máximo (m³/s, si lo sabes)', 'flowMax', f, 'inputmode="decimal"')}</div>` },
+    html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}</div>${flowFields(f)}` },
   logistics: { title: '¿Cómo te organizaste?', has: (f) => !!(f.transport || f.duration || f.logistics),
     html: (f) => `<div class="pp-form"><label>Cómo volver al coche<select data-k="transport"><option value="">Elige…</option>${Object.entries(TRANSPORTS).map(([v, l]) => `<option value="${esc(v)}"${f.transport === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
       ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}<label>Fecha del descenso<input type="date" data-k="date" max="${today()}" value="${esc(f.date || '')}"></label>
@@ -115,6 +131,7 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
       read(); onSave(f);
       const err = root.querySelector('[data-err]');
       if (k === 'river' && !f.river) { err.textContent = 'Escribe el nombre del río para seguir.'; err.hidden = false; body.querySelector('input').focus(); return; }
+      if (k === 'hazards' && flowError(f)) { err.textContent = flowError(f); err.hidden = false; return; }
       const date = body.querySelector('input[type="date"]');
       if (date && date.value > today()) { err.textContent = 'La fecha no puede ser futura.'; err.hidden = false; date.focus(); return; }
       if (k === 'river') f.river = f.river.replace(/^(r[ií]o|riu)\s+(?=\S)/i, ''); // en la guía, sin «río»

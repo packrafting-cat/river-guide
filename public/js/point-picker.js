@@ -29,7 +29,7 @@ export function lineKm(a, b) {
 
 const NAMES = { start: ['🟢', 'Embarque'], end: ['🔴', 'Desembarque'] };
 
-/** Monta el mapa en el. onChange({ start, end }) al mover un punto. Devuelve { set, get, lookAt }. */
+/** Monta el mapa en el. onChange({ start, end }) al mover un punto. Devuelve { set, get, lookAt, access }. */
 export function mountPicker(el, { start = null, end = null, track = [], wpts = [], center = null, onChange = () => {} } = {}) {
   const pt = { start, end };
   let mode = !start ? 'start' : !end ? 'end' : null;
@@ -41,7 +41,7 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
     <div class="pk-map"></div>`;
   const $ = (s) => el.querySelector(s);
   const hint = $('.pk-hint');
-  if (!window.L) { hint.textContent = 'No se ha podido cargar el mapa.'; return { set() {}, get: () => pt, lookAt() {} }; }
+  if (!window.L) { hint.textContent = 'No se ha podido cargar el mapa.'; return { set() {}, get: () => pt, lookAt() {}, access() {} }; }
 
   const map = L.map($('.pk-map'), { scrollWheelZoom: false });
   const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' });
@@ -72,6 +72,19 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
     if (next) mode = !pt.start ? 'start' : !pt.end ? 'end' : null;
     paint();
     onChange({ start: pt.start, end: pt.end });
+  }
+  // Accesos conocidos (tramos de la guía): se tocan para entrar o salir por ahí.
+  const known = L.layerGroup().addTo(map);
+  function access(list) {
+    known.clearLayers();
+    for (const a of list) {
+      const box = document.createElement('div');
+      box.className = 'pk-pop';
+      box.innerHTML = `<b>${esc(a.name)}</b><small>${esc(a.of || '')}</small><div><button type="button" data-k="start">Entrar aquí</button><button type="button" data-k="end">Salir aquí</button></div>`;
+      box.addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { map.closePopup(); put(k, a.p); } });
+      L.circleMarker(a.p, { radius: 9, color: '#5c4300', weight: 2, fillColor: '#ffc83d', fillOpacity: 1, bubblingMouseEvents: false }).bindPopup(box).addTo(known);
+    }
+    if (list.length && !pt.start && !pt.end && !track.length) map.fitBounds(L.latLngBounds(list.map((a) => a.p)), { padding: [30, 30], maxZoom: 13 });
   }
   function view() {
     const all = [...track.map((p) => [p[0], p[1]]), pt.start, pt.end].filter(Boolean);
@@ -116,6 +129,7 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
   return {
     get: () => pt,
     set(p) { pt.start = p.start || null; pt.end = p.end || null; mode = !pt.start ? 'start' : !pt.end ? 'end' : null; paint(); view(); },
+    access,
     lookAt(p) { if (p && !pt.start && !pt.end) map.setView(p, 11); },
   };
 }

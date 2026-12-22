@@ -2,9 +2,10 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=5';
-import { runWizard, tellScreen, existingHtml, missingSteps, pointsOf, today } from '/js/ruta-asistente.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=6';
+import { runWizard, tellScreen, existingHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=3';
 import { loadIndex, findSections } from '/js/tramo-existente.js?v=1';
+import { mountSources, keepSource } from '/js/puntos-fuentes.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
 
@@ -221,6 +222,7 @@ async function addGpx(file) {
 }
 
 function editor(fields) {
+  srcKey = ''; picked = null;
   const editing = !!state.id, open = !editing || state.status === 'pending';
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
@@ -229,6 +231,7 @@ function editor(fields) {
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
     <div id="dup"></div>
+    <div id="srcs"></div>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
       <h2>Tus datos</h2>
@@ -247,7 +250,7 @@ function editor(fields) {
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
   $('#ficha [data-f="date"]').max = today();
-  meter(); aiCheck(); duplicates(); lookAtRiver();
+  meter(); aiCheck(); duplicates(); sources(); lookAtRiver();
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
   $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
   for (const [k, sel] of [['name', '#cname'], ['email', '#cmail']]) $(sel).addEventListener('input', (e) => { state.contact[k] = e.target.value; saveDraft(state.ficha.get()); });
@@ -260,7 +263,8 @@ let pointsKey = '', dupTimer = 0;
 function changed(f) {
   if (!state.ficha) return; // la ficha aún se está montando
   meter(); aiCheck(); saveDraft(f);
-  clearTimeout(dupTimer); dupTimer = setTimeout(() => { duplicates(); lookAtRiver(); }, 600);
+  clearTimeout(dupTimer); dupTimer = setTimeout(() => { duplicates(); sources(); lookAtRiver(); }, 600);
+  if (picked && f.startLat && f.endLat) keepSource(f, picked);
   const p = JSON.stringify(pointsOf(f));
   if (p !== pointsKey) { pointsKey = p; addPlaces(f); }
 }
@@ -274,6 +278,22 @@ async function duplicates() {
   const h = await existingHtml(f);
   if (dupKey === k && box.isConnected) box.innerHTML = h;
 }
+/** Sin GPX ni puntos: sugiere los de otras guías para ese río. */
+let srcKey = '', picked = null;
+function sources() {
+  const box = $('#srcs');
+  if (!box || state.id || state.track.length) return;
+  const f = state.ficha.get();
+  if (!srcKey && f.startLat && f.endLat) return;
+  const k = JSON.stringify([f.river, f.country, f.section]);
+  if (k === srcKey || (picked && f.startLat)) return;
+  srcKey = k;
+  mountSources(box, f, state.ficha, (x) => {
+    picked = x;
+    state.ficha.set({ startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: x.from });
+    $('#pf-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+}
 /** Sin puntos todavía: acerca el mapa a los tramos que ya hay de ese río. */
 let lookedAt = '';
 async function lookAtRiver() {
@@ -285,7 +305,7 @@ async function lookAtRiver() {
 }
 
 /** Dificultad, peligros y caudal son datos de seguridad: si los ha puesto la IA, hay que confirmarlos. */
-const SAFETY = ['difficulty', 'highlights', 'flowMin', 'flowMax'];
+const SAFETY = ['difficulty', 'highlights', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax'];
 function aiCheck() {
   const box = $('#aicheck');
   if (!box) return;
@@ -341,6 +361,7 @@ async function send() {
   if (!f.river) { say('Falta el nombre del río.', true); $('#ficha [data-f="river"]').focus(); return; }
   const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
   if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) { say('Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.', true); return; }
+  if (flowError(f)) { say(flowError(f), true); return; }
   if (f.date && f.date > today()) { say('La fecha no puede ser futura.', true); return; }
   if ($('#aiok') && !$('#aiok').checked) { say('Comprueba los datos que ha puesto la IA y marca la casilla.', true); $('#aiok').focus(); return; }
   const b = $('#send'); b.disabled = true;

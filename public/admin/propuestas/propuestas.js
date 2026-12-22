@@ -1,8 +1,8 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=5';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=6';
 import { thin } from '/js/gpx-stats.js?v=1';
-import { existingHtml } from '/js/ruta-asistente.js?v=2';
+import { existingHtml } from '/js/ruta-asistente.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -133,6 +133,7 @@ async function open(id) {
       <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
       ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="/api/gpx/${cur.gpx}.gpx">descargar</a> · <a href="/api/gpx/${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
+      ${cur.fields.pointsFrom ? `<span>Puntos tomados de: ${esc(cur.fields.pointsFrom)}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
     ${!preview && ['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
     ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
@@ -234,17 +235,17 @@ function rowValues() {
   const id = slug(`${f.river || ''}-${f.section || ''}`);
   const water = f.water || 'river';
   const desc = [f.description, f.logistics ? `Logística: ${f.logistics}` : ''].filter(Boolean).join('\n\n');
-  const notes = [`Ruta aportada por ${cur.name || 'un colaborador'} desde /proponer/ (propuesta #${cur.id}, ${cur.created.slice(0, 10)}).`, !ours && f.date ? `Fecha del descenso: ${dmy(f.date)}.` : '', f.privateNotes || ''].filter(Boolean).join(' ');
+  const notes = [`Ruta aportada por ${cur.name || 'un colaborador'} desde /proponer/ (propuesta #${cur.id}, ${cur.created.slice(0, 10)}).`, f.pointsFrom ? `Embarque y desembarque tomados de ${f.pointsFrom}.` : '', !ours && f.date ? `Fecha del descenso: ${dmy(f.date)}.` : '', f.privateNotes || ''].filter(Boolean).join(' ');
   return {
     'Río': f.river, 'Tramo': f.section, 'Dia': ours ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
     'Cuenca Hidrográfica': f.basin, 'Inicio': f.putIn, 'Fin': f.takeOut, 'Ubicación': f.place || f.putIn, 'km': f.km, 'Duración': f.duration,
     'WW': starsTxt(f.ratingWW), 'Paisaje': starsTxt(f.ratingScenery), 'Rapidos, peligros o otros sitios de interés principal': f.highlights,
-    'Categoría': f.category, 'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
+    'Categoría': f.category, 'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Ideal Min': f.flowGoodMin, 'Caudal Ideal Max': f.flowGoodMax, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
     'Persona': cur.name || '', 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
     'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': f.startLat && f.startLon ? '1' : '',
-    'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
+    'wwGuideUrl': (f.pointsFrom || '').match(/https:\/\/whitewater\.guide\/\S+/)?.[0] || '', 'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
     'Section': f.section, 'River': f.river, 'id': id,
   };
 }
@@ -265,6 +266,7 @@ function editInstructions() {
     'Reglas:',
     '- Cambia solo estas celdas, buscando la columna por su cabecera exacta (fila 1). Antes de escribir, comprueba que el valor actual coincide con el de la izquierda; si no coincide, no lo cambies y dímelo.',
     '- No toques columnas con fórmulas ni ninguna otra celda. Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
+    '- Si faltan las columnas «Caudal Ideal Min» o «Caudal Ideal Max» y hay que escribirlas, créalas al final de la fila 1.',
     'Cambios:',
     ...lines,
     `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
@@ -284,6 +286,7 @@ function instructions() {
     '- Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
     v.Map ? '- Map = 1 porque está validada; Publish = n (no hay artículo en el blog).' : '- Deja Map vacío: la ruta no tiene embarque y no puede salir en el mapa todavía. Publish = n (no hay artículo en el blog).',
     ...(cur.gpx ? [] : ['- No hay GPX: deja vacías las columnas «GPX» y «KML».']),
+    '- Si faltan las columnas «Caudal Ideal Min», «Caudal Ideal Max» o «wwGuideUrl» y traen valor, créalas al final de la fila 1.',
     'Valores:',
     ...lines,
     `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
