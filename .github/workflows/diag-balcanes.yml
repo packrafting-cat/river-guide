@@ -1,0 +1,21 @@
+# Temporal: lee una vez las páginas públicas de caudales de Croacia, Montenegro y Vjosa para ver su formato.
+name: Diag Balcanes
+on:
+  push:
+    branches: [diag-caudales-balcanes]
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          show() { echo "=== $1"; rm -f o.txt; curl -sL --max-time 40 -A 'TheRiverGuide/1.0' -o o.txt -w '%{http_code} %{content_type} %{size_download}\n' "$1" || true; touch o.txt; }
+          show 'https://hidro.dhz.hr/robots.txt'; head -c 500 o.txt
+          show 'https://hidro.dhz.hr/hidroweb/skripte/hidrobazahtml.py?funkc=podaciautomatskih&jezik=en'; head -c 3500 o.txt; echo; echo '--- zrmanja'; grep -n -i -A14 -m3 'zrmanja' o.txt | cut -c1-900
+          show 'https://mvodostaji.voda.hr/robots.txt'; head -c 400 o.txt
+          show 'https://mvodostaji.voda.hr/Home/PregledVodostajaPostaje?sektorID=6&bpID=28&postajaID=577'; sed 's/^[ \t]*//' o.txt | grep -v '^\s*$' | head -c 9000
+          show 'https://www.meteo.co.me/robots.txt'; head -c 400 o.txt
+          show 'https://www.meteo.co.me/Hidrologija/aws-graph-h.php?s=10PERN10&d=14d&name=Pernica+Mora%C4%8Da'; head -c 5000 o.txt; echo ...; tail -c 1500 o.txt
+          show 'https://www.hydrovjosa.eu/robots.txt'; head -c 400 o.txt
+          show 'https://www.hydrovjosa.eu/data/permet_query.php'; head -c 3500 o.txt; echo ...; tail -c 800 o.txt
