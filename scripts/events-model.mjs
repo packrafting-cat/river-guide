@@ -34,6 +34,7 @@ const editor = {
  EV011:{own:true,priority:1,expeditionId:'galicia-packraft-tour-2027'},
  EV174:{own:true,priority:2,expeditionId:'mexico-2027'},
  EV013:{own:true,parentId:'EV174',endApprox:true},
+ EV018:{priority:1},
  EV036:{priority:3,info:'https://blog.packrafting.cat/calendario-packraft-y-kayak-2027'},
  EV068:{own:true,priority:4},
 };

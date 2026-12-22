@@ -82,7 +82,8 @@ async function start(){
   }
   if(view==='proximos'){
     const own=all.filter(e=>active(e)&&e.status==='confirmed'&&e.own&&!e.parentId).sort(dateSort).slice(0,3);
-    const picks=all.filter(e=>active(e)&&e.status==='confirmed'&&!e.own&&e.featured&&!e.parentId).sort((a,b)=>(a.priority||99)-(b.priority||99)||dateSort(a,b)).slice(0,4);
+    // Una fecha estimada solo entra si tiene prioridad editorial; la tarjeta lo avisa con su etiqueta.
+    const picks=all.filter(e=>active(e)&&(e.status==='confirmed'||e.status==='estimated'&&e.priority)&&!e.own&&e.featured&&!e.parentId).sort((a,b)=>(a.priority||99)-(b.priority||99)||dateSort(a,b)).slice(0,4);
     $('#events-featured').hidden=!own.length&&!picks.length;
     $('#events-featured').innerHTML=(own.length?'<h2>Próximas aventuras de Packrafting.cat</h2><div class="event-cards">'+own.map(card).join('')+'</div>':'')+(picks.length?'<h2>Otros eventos destacados</h2><div class="event-cards event-compact">'+picks.map(card).join('')+'</div>':'');
   }
