@@ -342,8 +342,8 @@ async function station(db, env, request, src, sid) {
   const last = lq || lh ? { t: Math.max(lq?.t || 0, lh?.t || 0), q: lq?.q ?? null, tq: lq?.t ?? null, h: lh?.h ?? null, th: lh?.t ?? null } : null;
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
-    source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home },
-    last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > 6 * HOUR : null,
+    source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
+    last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
     since: Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity) === Infinity ? null : Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity),
     daily,
@@ -433,9 +433,11 @@ async function status(db, env, request) {
 /**
  * Nivel actual de todos los tramos con estación: { now, late, tramos: { <id>: { l, on, v, t } } }.
  * l = vlow | low | good | high | vhigh (mismo criterio que la ficha), «norange» (hay lectura, pero no rango) o
- * «stale» (lectura de hace más de 6 h). Los tramos sin ninguna lectura no salen. `late`: estaciones atrasadas.
+ * «stale» (lectura de hace más de 6 h, o de lo que diga la fuente en `staleHours`). Los tramos sin ninguna lectura no salen. `late`: estaciones atrasadas.
  */
 const FRESH = 6 * HOUR;
+/** Cuánto vale una lectura como «actual»: 6 h, o las que diga la fuente (`staleHours`; SYKE solo da la media diaria). */
+const freshMs = (src) => (SOURCES[src]?.staleHours ? SOURCES[src].staleHours * HOUR : FRESH);
 async function levels(db, env, request) {
   const allowedList = await stationList(env, request);
   const ar = await env.ASSETS.fetch(new URL('/data/flow-alerts.json', request.url));
@@ -460,10 +462,13 @@ async function levels(db, env, request) {
     // El rango es de la estación principal (la de flow-alerts.json): con otra, el tramo sale «sin rango».
     const a = alerts.get(id);
     const js = keys.map((k) => rows.get(k)).filter((r) => r?.last_t)
-      .map((r) => judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, a?.stations.includes(r.key) ? a.ranges : [])).filter(Boolean);
+      .map((r) => {
+        const x = judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, a?.stations.includes(r.key) ? a.ranges : []);
+        return x && { ...x, fresh: now - x.t <= freshMs(r.key.split(':')[0]) };
+      }).filter(Boolean);
     if (!js.length) continue;
-    const j = js.find((x) => now - x.t <= FRESH) || js[0];
-    const l = now - j.t > FRESH ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
+    const j = js.find((x) => x.fresh) || js[0];
+    const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
     tramos[id] = { l, on: j.on, v: j.v, t: j.t };
   }
   return json({ now, late, tramos }, 200, 'public, max-age=30');

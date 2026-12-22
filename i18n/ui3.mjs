@@ -532,6 +532,8 @@ export default [
   ["~La estación ({x}) no ha dado lecturas. Consúltala en su web:", "The station ({x}) has given no readings. Check it on its website:", "L'estació ({x}) no ha donat lectures. Consulta-la al seu web:", "La station ({x}) n'a pas fourni de relevés. Consultez-la sur son site :", "La stazione ({x}) non ha dato letture. Consultala sul suo sito:"],
   ["~La estación ({x}) no ha dado lecturas {y}. Consúltala en su web:", "The station ({x}) has given no readings {y}. Check it on its website:", "L'estació ({x}) no ha donat lectures {y}. Consulta-la al seu web:", "La station ({x}) n'a pas fourni de relevés {y}. Consultez-la sur son site :", "La stazione ({x}) non ha dato letture {y}. Consultala sul suo sito:"],
   ["Las fuentes no coinciden en el estado para este valor", "The sources disagree on the status for this value", "Les fonts no coincideixen en l'estat per a aquest valor", "Les sources ne concordent pas sur l'état pour cette valeur", "Le fonti non concordano sullo stato per questo valore"],
+  ["~Media diaria del {x} · {y}", "Daily mean for {x} · {y}", "Mitjana diària del {x} · {y}", "Moyenne journalière du {x} · {y}", "Media giornaliera del {x} · {y}"],
+  ["~Media diaria del {x}", "Daily mean for {x}", "Mitjana diària del {x}", "Moyenne journalière du {x}", "Media giornaliera del {x}"],
   ["~⚠️ Valor no actualizado: es del {x} ({y}).", "⚠️ Outdated value: it is from {x} ({y}).", "⚠️ Valor no actualitzat: és del {x} ({y}).", "⚠️ Valeur non actualisée : elle date du {x} ({y}).", "⚠️ Valore non aggiornato: è del {x} ({y})."],
   ["Patinete", "Scooter", "Patinet", "Trottinette", "Monopattino"],
   ["Alojamiento recomendado", "Recommended accommodation", "Allotjament recomanat", "Hébergement recommandé", "Alloggio consigliato"],

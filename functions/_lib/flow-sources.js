@@ -54,6 +54,7 @@ function localToUtc(str, tz) {
 }
 
 import { dhmz } from './flow-dhmz.js';
+import { smhi, syke, nve } from './flow-nordic.js';
 
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
@@ -149,33 +150,9 @@ export const SOURCES = {
   // ------------------------------------------------------------------ Croacia (flow-dhmz.js)
   dhmz,
 
-  // ------------------------------------------------------------------ Suecia
-  smhi: {
-    name: 'SMHI', country: 'Suecia',
-    license: 'Creative Commons Attribution 4.0 (SMHI)', credit: 'SMHI (Sveriges meteorologiska och hydrologiska institut)', home: 'https://www.smhi.se/data/hydrologi',
-    page: (id) => `https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=${id},type=water`,
-    async fetch(id, since) {
-      // Caudal: parámetro 1 o 2 según la estación. No todas tienen todos los periodos (latest-hour,
-      // latest-day, latest-months): se prueban todos y se juntan los que respondan.
-      const base = 'https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter';
-      const pts = new Map();
-      let last = null;
-      for (const p of [1, 2]) {
-        for (const period of ['latest-months', 'latest-day', 'latest-hour']) {
-          try {
-            const j = await getJson(`${base}/${p}/station/${encodeURIComponent(id)}/period/${period}/data.json`);
-            for (const x of j.value || []) {
-              const t = Number(x.date), q = num(x.value);
-              if (t >= since - DAY && q != null) pts.set(t, { t, q, h: null });
-            }
-          } catch (e) { last = e; }
-        }
-        if (pts.size) break;
-      }
-      if (!pts.size && last) throw new Error(`SMHI: sin datos de caudal para la estación ${id} (${last.message})`);
-      return { points: [...pts.values()].sort((a, b) => a.t - b.t) };
-    },
-  },
+  // ------------------------------------------------------------------ Suecia, Finlandia y Noruega (flow-nordic.js)
+  smhi, syke, nve,
+
   // ------------------------------------------------------------------ Bosnia y Herzegovina · cuenca del Sava
   'voda-ba': {
     name: 'AVP Sava', country: 'Bosnia y Herzegovina',

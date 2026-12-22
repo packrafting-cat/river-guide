@@ -12,7 +12,10 @@ const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], 
 const DAYMS = 864e5;
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
-const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', riverapp: 'RiverApp', rivermap: 'Rivermap' };
+const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
+// Fuentes que solo dan la media diaria (SYKE): el valor vale más horas y se enseña el día, no la hora.
+const dayMean = (x) => x?.source?.step === 'day';
+const dayText = (t) => `Media diaria del ${new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
 
 const cfs = () => getSettings().units.flow === 'cfs';
 const nf = (n, d) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -152,7 +155,7 @@ export function mountFlow(el, d) {
         <div class="fl-meta">
           ${trText ? `<span class="fl-trend ${esc(tr.dir)}">${arrow} ${esc(trText)}</span>` : ''}
           ${stt ? `<span class="fl-status ${stt[0]}">${esc(stt[1])}</span>` : ''}
-          <span class="fl-time${Date.now() - tMain > 6 * 36e5 ? ' old' : ''}" title="${esc(new Date(tMain).toLocaleString('es-ES'))}">${Date.now() - tMain > 6 * 36e5 ? '⚠️ Dato antiguo: ' : ''}${esc(ago(tMain))} (${esc(clock(tMain, Date.now() - tMain > 20 * 36e5))})</span>
+          <span class="fl-time${Date.now() - tMain > (x.source?.staleHours || 6) * 36e5 ? ' old' : ''}" title="${esc(new Date(tMain).toLocaleString('es-ES'))}">${Date.now() - tMain > (x.source?.staleHours || 6) * 36e5 ? '⚠️ Dato antiguo: ' : ''}${dayMean(x) && Date.now() - tMain <= x.source.staleHours * 36e5 ? esc(dayText(tMain)) : `${esc(ago(tMain))} (${esc(clock(tMain, Date.now() - tMain > 20 * 36e5))})`}</span>
         </div>
       </div>
       <div class="fl-tools">
@@ -279,6 +282,7 @@ function bindChart(box, series, on, step) {
 // Si hay rangos de varias fuentes que no coinciden, se puede elegir cuál usar.
 const RKEY = 'rg-flow-range';
 const STALE_H = 3; // a partir de 3 h sin lecturas, el valor ya no es «actual»
+const staleH = (x) => x?.source?.staleHours || STALE_H;
 const LEVELS = {
   vlow: { c: 'vlow', t: 'Por debajo del mínimo', d: 'Seguramente no navegable: demasiado poca agua' },
   low: { c: 'low', t: 'Bajo · navegable', d: 'En el mínimo: más técnico y con más roca; la dificultad suele bajar un grado' },
@@ -335,7 +339,7 @@ export async function mountFlowStatus(el, d) {
   };
   let o = order[0], x = await get(o);
   for (const alt of order.slice(1)) {
-    if (x.last && (x.last.q != null || x.last.h != null) && Date.now() - x.last.t < STALE_H * 36e5) break;
+    if (x.last && (x.last.q != null || x.last.h != null) && Date.now() - x.last.t < staleH(x) * 36e5) break;
     const y = await get(alt);
     // Se queda con la que tenga el dato más reciente.
     if (y.last && (!x.last || y.last.t > x.last.t)) { o = alt; x = y; }
@@ -356,7 +360,7 @@ export async function mountFlowStatus(el, d) {
   const on = L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h';
   const v = on === 'q' ? L.q : L.h;
   const t = (on === 'q' ? L.tq : L.th) || L.t;
-  const stale = Date.now() - t > STALE_H * 36e5;
+  const stale = Date.now() - t > staleH(x) * 36e5;
   const usable = on === 'q' ? qR : hR;
   let rsaved = {};
   try { rsaved = JSON.parse(localStorage.getItem(RKEY)) || {}; } catch { /* nada */ }
@@ -378,7 +382,7 @@ export async function mountFlowStatus(el, d) {
         <div class="fs-main">
           <div class="fs-top"><b class="fs-state">${L2 ? esc(L2.t) : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           <small class="fs-desc">${L2 ? `${esc(L2.d)}${esc(gTxt)}.` : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
-          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
           ${pick}
         </div>
