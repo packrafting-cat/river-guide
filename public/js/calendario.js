@@ -34,6 +34,7 @@ const st = {
   blog: params.get('blog') || '',
   order: params.get('orden') || 'desc',
   img: params.get('imagen') === 'con' ? '1' : params.get('imagen') === 'sin' ? '0' : '',
+  who: params.get('quien') || '', // '' todos · 'pc' Packrafting.cat · 'cm' comunidad
   kind: params.get('tipo') || '', // '' todo · 'desc' descensos · 'vis' visitas
 };
 const isVisit = (e) => !!e.v;
@@ -57,6 +58,7 @@ function saveUrl() {
   if (st.order !== 'desc') p.set('orden', st.order);
   if (st.img) p.set('imagen', st.img === '1' ? 'con' : 'sin');
   if (st.kind) p.set('tipo', st.kind);
+  if (st.who) p.set('quien', st.who);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -64,6 +66,7 @@ function saveUrl() {
 function matchesFilters(e) {
   if (st.kind === 'desc' && isVisit(e)) return false;
   if (st.kind === 'vis' && !isVisit(e)) return false;
+  if (st.who && (st.who === 'cm') !== !!e.cm) return false;
   if (st.country && e.c !== st.country && !(e.cs || []).includes(st.country)) return false;
   if (st.grade !== '' && String(gradeKey(e)) !== st.grade) return false;
   if (st.blog !== '' && String(e.b || 0) !== st.blog) return false;
@@ -144,7 +147,7 @@ function renderList() {
   }
   if (st.order === 'asc') list = [...list].reverse();
   $('#list-title').textContent = `${title} · ${list.length}`;
-  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog || st.img || st.kind);
+  $('#cal-clear').hidden = !(st.day || st.month || st.q || st.country || st.grade || st.blog || st.img || st.kind || st.who);
 
   if (!list.length) { $('#cal-out').innerHTML = '<p class="idx-empty">No hay descensos con estos filtros.</p>'; return; }
   let html = '', cur = '';
@@ -161,7 +164,7 @@ function renderList() {
     const dayLabel = dt.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
     const color = e.at ? AT : gradeColor(e.g1);
     const blog = e.u ? `<a class="bm ${e.b === 1 ? 'pub' : 'draft'}" href="${esc(e.u)}" target="_blank" rel="noopener">${e.b === 1 ? 'blog' : 'blog · en construcción'}</a>` : '';
-    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), isVisit(e) ? '' : kmOf(e) ? `${fmtKm(kmOf(e))} km remados` : '', nOf(e) > 1 ? `${nOf(e)} descensos` : ''].filter(Boolean).join(' · '))}</small></span>${isVisit(e) ? '<em class="vis-tag" title="Fuimos al río, pero no lo bajamos: hay información de primera mano, pero no cuenta como descenso ni suma km">👀 Visita</em>' : ''}`;
+    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), isVisit(e) ? '' : kmOf(e) ? `${fmtKm(kmOf(e))} km remados` : '', nOf(e) > 1 ? `${nOf(e)} descensos` : ''].filter(Boolean).join(' · '))}</small></span>${isVisit(e) ? '<em class="vis-tag" title="Fuimos al río, pero no lo bajamos: hay información de primera mano, pero no cuenta como descenso ni suma km">👀 Visita</em>' : ''}${e.cm ? '<em class="vis-tag" title="Descenso aportado por la comunidad">Comunidad</em>' : ''}`;
     html += `<li${isVisit(e) ? ' class="is-vis"' : ''}><time datetime="${e.d}">${esc(dayLabel)}</time>${e.id ? `<a class="cal-item" href="/?t=${encodeURIComponent(e.id)}">${main}</a>` : `<div class="cal-item">${main}</div>`}${blog}</li>`;
   }
   $('#cal-out').innerHTML = html + '</ol>';
@@ -184,10 +187,10 @@ function bind() {
     if (st.day || st.month) $('#list-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   const on = (id, k, ev = 'change') => $(id).addEventListener(ev, (e) => { st[k] = e.target.value; render(); });
-  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order'); on('#cal-img', 'img'); on('#cal-kind', 'kind');
+  on('#cal-q', 'q', 'input'); on('#cal-scope', 'scope'); on('#cal-country', 'country'); on('#cal-grade', 'grade'); on('#cal-blog', 'blog'); on('#cal-order', 'order'); on('#cal-img', 'img'); on('#cal-kind', 'kind'); if ($('#cal-who')) on('#cal-who', 'who');
   $('#cal-clear').addEventListener('click', () => {
-    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '', img: '', kind: '' });
-    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog', '#cal-img', '#cal-kind']) $(id).value = '';
+    Object.assign(st, { day: '', month: '', q: '', country: '', grade: '', blog: '', img: '', kind: '', who: '' });
+    for (const id of ['#cal-q', '#cal-country', '#cal-grade', '#cal-blog', '#cal-img', '#cal-kind', '#cal-who']) if ($(id)) $(id).value = '';
     render();
   });
 }
@@ -208,7 +211,7 @@ async function init() {
   const countries = [...new Set(all.flatMap((e) => e.cs || [e.c]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#cal-country').innerHTML += countries.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#cal-q').value = st.q; $('#cal-scope').value = st.scope; $('#cal-country').value = st.country;
-  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img; $('#cal-kind').value = st.kind;
+  $('#cal-grade').value = st.grade; $('#cal-blog').value = st.blog; $('#cal-order').value = st.order; $('#cal-img').value = st.img; $('#cal-kind').value = st.kind; if ($('#cal-who')) $('#cal-who').value = st.who;
   bind();
   render();
 }

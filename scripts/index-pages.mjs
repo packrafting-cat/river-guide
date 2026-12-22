@@ -227,11 +227,12 @@ function statsPage(t, site) {
     <div class="idx-tools st-tools">
       <label>Periodo <select id="st-year"><option value="">Todos los años</option></select></label>
       <label>Tipo <select id="st-at"><option value="">Todo</option><option value="ww">Aguas bravas</option><option value="at">Aguas tranquilas</option></select></label>
+      <label>De quién <select id="st-who"><option value="">Todos</option><option value="pc">Packrafting.cat</option><option value="cm">Comunidad</option></select></label>
     </div>
     <div id="st-out"><p class="loading">Cargando…</p></div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/estadisticas.js?v=1');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/estadisticas.js?v=2');
 }
 
 function calendarPage(t, site) {
@@ -332,6 +333,7 @@ function calendarPage(t, site) {
         <label>Artículo <select id="cal-blog"><option value="">Todos</option><option value="1">Publicado</option><option value="2">En construcción</option><option value="0">Sin artículo</option></select></label>
         <label>Imagen <select id="cal-img"><option value="">Todas</option><option value="1">Con imagen</option><option value="0">Sin imagen</option></select></label>
         <label>Tipo <select id="cal-kind"><option value="">Descensos y visitas</option><option value="desc">Solo descensos</option><option value="vis">Solo visitas</option></select></label>
+        <label>De quién <select id="cal-who"><option value="">Todos</option><option value="pc">Packrafting.cat</option><option value="cm">Comunidad</option></select></label>
         <label>Orden <select id="cal-order"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
       </div>
       <div id="cal-out"><p class="loading">Cargando…</p></div>
@@ -339,7 +341,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=6');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=7');
 }
 
 function draftsPage(list, t, site) {

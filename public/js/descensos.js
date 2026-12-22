@@ -6,28 +6,43 @@ import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVide
 
 const API = '/api/community';
 
-function item(x) {
+/** x: descenso de la comunidad. known: compañeros que ya salen en ese día de la lista (sus enlaces). */
+function details(x, known = new Set()) {
+  const crew = x.crew.filter((c) => !known.has(`/companeros/${encodeURIComponent(c.id)}/`));
+  const others = known.size ? 0 : x.others;
   const chip = (c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/"><span class="cp-av cp-ini">${esc(c.n.charAt(0).toUpperCase())}</span>${esc(c.n)}</a>`;
-  const more = x.others ? ` <span class="muted">${x.crew.length ? 'y ' : ''}${x.others} ${x.others === 1 ? 'compañero' : 'compañeros'}${x.crew.length ? ' más' : ''}</span>` : '';
+  const more = others ? ` <span class="muted">${crew.length ? 'y ' : ''}${others} ${others === 1 ? 'compañero' : 'compañeros'}${crew.length ? ' más' : ''}</span>` : '';
   let photo = 0;
   const link = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow ugc">${isVideo(u) ? '▶️ Vídeo' : `📷 Fotos${photo++ ? ` ${photo}` : ''}`}</a>`;
-  return `<li data-d="${esc(x.d)}"><span class="tr-d-date">${dateHtml(x.d)}</span> <span class="tr-d-tag">Comunidad</span>${
-    x.crew.length || x.others ? `<p class="tr-crew"><span class="muted">Con</span> ${x.crew.map(chip).join('')}${more}</p>` : ''}${
+  return `${
+    crew.length || others ? `<p class="tr-crew"><span class="muted">Con</span> ${crew.map(chip).join('')}${more}</p>` : ''}${
     x.flow || x.feel ? `<p class="tr-d-flow">${x.flow ? `💧 <b>${esc(flowText(x.flow.on, x.flow.v))}</b> <small>${x.flow.src === 'hist' ? 'según el histórico del medidor' : 'según quien lo bajó'}</small>` : ''}${FEEL[x.feel] ? ` <span class="tr-d-tag">${FEEL[x.feel]}</span>` : ''}</p>` : ''}${
     x.minutes || x.craft?.length ? `<p class="tr-d-flow">${x.minutes ? `⏱️ <b>${esc(durationText(x.minutes))}</b> ` : ''}${(x.craft || []).map((k) => `<span class="tr-d-tag">${CRAFT[k] || ''}</span>`).join(' ')}</p>` : ''}${
     x.portage ? `<p class="tr-d-flow">🥾 <span>${x.portage === 'no' ? 'Sin porteos' : x.portages ? `${x.portages} ${x.portages === 1 ? 'porteo' : 'porteos'}` : 'Con porteos'}</span></p>` : ''}${
     x.hazards ? `<p class="tr-d-notes">⚠️ <b>Obstáculos ese día:</b> <span>${esc(x.hazards)}</span></p>` : ''}${
     x.notes ? `<p class="tr-d-notes">${esc(x.notes)}</p>` : ''}${
-    x.albums.length ? `<p class="tr-albums">${x.albums.map(link).join(' ')}</p>` : ''}</li>`;
+    x.albums.length ? `<p class="tr-albums">${x.albums.map(link).join(' ')}</p>` : ''}`;
 }
+const item = (x) => `<li data-d="${esc(x.d)}" data-cm><span class="tr-d-date">${dateHtml(x.d)}</span> <span class="tr-d-tag">Comunidad</span>${details(x)}</li>`;
 
 async function loadCommunity(list, sid) {
   const r = await fetch(`${API}/descents/${encodeURIComponent(sid)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   for (const x of r?.descents || []) {
+    // Mismo día que uno de la lista: es el mismo descenso; se completan sus datos.
+    const same = x.d.length === 10 && [...list.children].find((li) => li.dataset.d === x.d);
+    if (same) {
+      const extra = details(x, new Set([...same.querySelectorAll('a.cp-chip')].map((a) => new URL(a.href).pathname.replace(/^\/(en|ca|fr|it)(?=\/)/, ''))));
+      if (extra) same.insertAdjacentHTML('beforeend', extra);
+      continue;
+    }
     const next = [...list.children].find((li) => li.dataset.d < x.d);
     if (next) next.insertAdjacentHTML('beforebegin', item(x)); else list.insertAdjacentHTML('beforeend', item(x));
   }
   if (list.children.length) list.hidden = false;
+  if (list.querySelector('[data-cm]')) {
+    const n = list.closest('section')?.querySelector('h2 small');
+    if (n) n.textContent = list.children.length;
+  }
 }
 
 function openForm(d) {

@@ -252,4 +252,8 @@ export default [
   ["~{n} porteos", "{n} portages", "{n} portejos", "{n} portages", "{n} trasbordi"],
   ["Obstáculos ese día:", "Obstacles that day:", "Obstacles aquell dia:", "Obstacles ce jour-là :", "Ostacoli quel giorno:"],
   ["Cómo fue, qué ambiente había, qué recomendarías…", "How it went, what it was like, what you would recommend…", "Com va anar, quin ambient hi havia, què recomanaries…", "Comment c’était, l’ambiance, vos conseils…", "Com’è andata, che atmosfera c’era, cosa consiglieresti…"],
+  ["De quién", "Whose", "De qui", "De qui", "Di chi"],
+  ["Sin fecha", "No date", "Sense data", "Sans date", "Senza data"],
+  ["Descenso aportado por la comunidad", "Descent contributed by the community", "Descens aportat per la comunitat", "Descente proposée par la communauté", "Discesa proposta dalla comunità"],
+  ["Los descensos aportados por la comunidad suman uno cada uno, con los km del tramo, y no cuentan para el objetivo del año.", "Descents contributed by the community count as one each, with the section’s km, and do not count towards the yearly goal.", "Els descensos aportats per la comunitat sumen un cadascun, amb els km del tram, i no compten per a l'objectiu de l'any.", "Les descentes proposées par la communauté comptent pour une chacune, avec les km du tronçon, et ne comptent pas pour l’objectif de l’année.", "Le discese proposte dalla comunità contano una ciascuna, con i km del tratto, e non contano per l’obiettivo dell’anno."],
 ];
