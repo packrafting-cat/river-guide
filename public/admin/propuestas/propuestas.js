@@ -4,6 +4,7 @@ import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetVa
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
 import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=8';
+import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -162,7 +163,7 @@ async function open(id) {
       <button type="button" class="no" id="reject">✗ Descartar</button>
       <button type="button" id="copy">📋 Instrucciones para Claude</button>
       <button type="button" id="tsv">📋 Lista de valores</button>
-      <button type="button" id="imported">✔ En la hoja</button>
+      <button type="button" id="imported" title="Solo cambia la etiqueta de la propuesta: no escribe en la hoja">🏷 Marcar como ya añadida</button>
       ${cur.status !== 'pending' ? '<button type="button" id="reopen" title="El autor podrá volver a editarla">↩ Volver a pendiente</button>' : ''}
       <button type="button" id="del" title="Borra la propuesta y su GPX">🗑</button>
     </div>
@@ -187,7 +188,7 @@ async function open(id) {
   $('#ai').onclick = ai;
   $('#approve').onclick = async () => { if (await save()) { await status('approved'); showInstructions(); } };
   $('#reject').onclick = async () => { const note = prompt('Motivo (opcional, solo para ti):', ''); if (note !== null) status('rejected', note); };
-  $('#imported').onclick = () => status('imported');
+  $('#imported').onclick = markImported;
   if ($('#reopen')) $('#reopen').onclick = () => status('pending');
   $('#copy').onclick = showInstructions;
   $('#tsv').onclick = () => copy(tsv(), 'Lista «columna → valor» copiada.');
@@ -201,7 +202,7 @@ function descentInfo(p) {
   if (!d) return '';
   const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[d.feel];
   const rows = [['Fecha', dmy(p.fields.date) || 'sin indicar'], ['Compañeros', (d.companions || []).join(', ')], ['Caudal', d.flow ? `${d.flow.v} ${d.flow.on === 'h' ? 'm' : 'm³/s'}` : ''], ['Sensación', feel], ...[['Porteos', d.portage === 'no' ? 'no hubo' : d.portage ? String(d.portages || 'sí') : ''], ['Obstáculos', d.hazards], ['Duración', d.minutes ? `${Math.floor(d.minutes / 60)} h ${d.minutes % 60} min` : ''], ['Embarcación', (d.craft || []).join(', ')]], ['Notas', d.notes], ['Fotos y vídeos', d.albums]].filter(([, v]) => v);
-  return `<section class="pf-block"><h3>🛶 Descenso de quien aporta el tramo</h3><p>${rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p><small>Al pulsar «En la hoja» pasa a /admin/comunidad/ para publicarlo, salvo que marques «Cuenta como descenso nuestro».</small></p></section>`;
+  return `<section class="pf-block"><h3>🛶 Descenso de quien aporta el tramo</h3><p>${rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p><small>Al pulsar «Marcar como ya añadida» pasa a /admin/comunidad/ para publicarlo, salvo que marques «Cuenta como descenso nuestro».</small></p></section>`;
 }
 function renderDiff() {
   const el = $('#diff');
@@ -230,6 +231,23 @@ async function save() {
   if (!r.ok) { msg('No se ha podido guardar.', true); return false; }
   msg('✓ Guardado.');
   return true;
+}
+/** Marca la propuesta como añadida, avisando antes si el tramo no aparece en la hoja. No escribe en ella. */
+async function markImported() {
+  const b = $('#imported'), id = cur.id;
+  b.disabled = true;
+  let q;
+  if (cur.kind === 'edit') q = 'Este botón NO escribe en la hoja: solo cambia la etiqueta de la propuesta.\n\n¿Ya están los cambios en la hoja?';
+  else {
+    const get = (url, opts) => fetch(url, { cache: 'no-store', ...opts }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [index, sheet] = await Promise.all([get('/data/index.json'), get('/api/hoja', { headers: { authorization: `Bearer ${token}` } })]);
+    if (cur?.id !== id) return;
+    const rows = sheet?.data?.rows;
+    const found = findInSheet(ficha.get(), index || [], rows || []);
+    q = markQuestion(found, !!found || !!(index && rows));
+  }
+  b.disabled = false;
+  if (confirm(q)) await status('imported');
 }
 async function status(s, note) {
   const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
@@ -302,7 +320,7 @@ function editInstructions() {
     '- Si faltan las columnas «Caudal Ideal Min» o «Caudal Ideal Max» y hay que escribirlas, créalas al final de la fila 1.',
     'Cambios:',
     ...lines,
-    `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
+    `Cuando esté, pulsa «Marcar como ya añadida» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
   ].join('\n');
 }
 
@@ -322,7 +340,7 @@ function instructions() {
     '- Si faltan las columnas «Caudal Ideal Min», «Caudal Ideal Max», «wwGuideUrl» o «trailCodeUrl» y traen valor, créalas al final de la fila 1.',
     'Valores:',
     ...lines,
-    `Cuando esté, márcala como «En la hoja» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
+    `Cuando esté, pulsa «Marcar como ya añadida» en ${SITE}/admin/propuestas/#${cur.id} y lanza la sincronización.`,
   ].join('\n');
 }
 function tsv() {
