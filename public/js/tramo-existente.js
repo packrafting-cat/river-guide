@@ -1,6 +1,6 @@
 // ¿Este río o este tramo ya están en la guía? Compara el nombre del río (sin acentos ni «río/riu/river»)
 // y la posición del embarque y del desembarque con /data/index.json. Nunca bloquea: solo avisa.
-import { lineKm } from './point-picker.js?v=1';
+import { lineKm } from './point-picker.js?v=2';
 
 export const riverKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').replace(/\b(rio|riu|river|riviere|fiume|reka|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -87,4 +87,14 @@ export function whatIsNew(index, { river = '', country = '' } = {}) {
   else if (c && !mine.some((s) => inCountries(s, c))) { out.river = 'abroad'; out.where = [...new Set(mine.map((s) => s.c).filter(Boolean))]; }
   else out.river = 'known';
   return out;
+}
+
+/** Países en los que la guía ya tiene un río con ese nombre. Los ríos frontera («Suiza-Francia») cuentan en los dos; Catalunya y Escocia, con España y Reino Unido, son el mismo río. */
+export function countriesOf(index, river) {
+  const k = riverKey(river);
+  if (!k || /^(mar|lago|lake|lac|estany|embalse|pantano)$/.test(k)) return []; // nombres genéricos: no son un río
+  const out = new Set(index.filter((s) => s.c && riverKey(s.r) === k).flatMap((s) => (s.c.includes('-') ? (s.cs?.some((x) => !x.includes('-')) ? s.cs.filter((x) => !x.includes('-')) : s.c.split('-')) : [s.c])));
+  if (out.has('España')) out.delete('Catalunya');
+  if (out.has('Reino Unido')) out.delete('Escocia');
+  return [...out];
 }

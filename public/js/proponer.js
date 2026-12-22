@@ -2,9 +2,10 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=6';
-import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today } from '/js/ruta-asistente.js?v=3';
-import { loadIndex, findSections } from '/js/tramo-existente.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=7';
+import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=4';
+import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=3';
+import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=4';
 
@@ -140,7 +141,10 @@ function wizard(f, opts = {}) {
   runWizard(root, f, { ...opts,
     onSave: (x) => saveDraft(x),
     onStep: (k, x) => { if (k === 'points') addPlaces(x); },
-    onDone: (x) => { sectionName(x); editor(x); saveDraft(x, true); top(); },
+    onDone: (x) => {
+      // La dificultad de otra guía es un dato de seguridad: se confirma como la de la IA.
+      if (x._ext?.put.difficulty && x._ext.put.difficulty === x.difficulty) state.aiSafety = [...new Set([...state.aiSafety, 'difficulty'])];
+      sectionName(x); editor(x); saveDraft(x, true); top(); },
     onExit: opts.onExit || intro });
 }
 function tell(text) {
@@ -221,6 +225,7 @@ async function addGpx(file) {
 }
 
 function editor(fields) {
+  srcKey = ''; picked = null; lockedTo = '';
   const editing = !!state.id, open = !editing || state.status === 'pending';
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
@@ -228,7 +233,9 @@ function editor(fields) {
     ${editing && state.status !== 'pending' ? '<p class="pp-msg">Esta propuesta ya se ha revisado. Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>' : ''}
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
+    <div id="clock"></div>
     <div id="dup" aria-live="polite"></div>
+    <div id="srcs"></div>
     <div id="ficha"></div>
     <section class="pp-step" style="margin-top:16px">
       <h2>Tus datos</h2>
@@ -247,7 +254,7 @@ function editor(fields) {
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
   $('#ficha [data-f="date"]').max = today();
-  meter(); aiCheck(); duplicates(); lookAtRiver();
+  meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
   $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
   $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
@@ -261,7 +268,8 @@ let pointsKey = '', dupTimer = 0;
 function changed(f) {
   if (!state.ficha) return; // la ficha aún se está montando
   meter(); aiCheck(); saveDraft(f);
-  clearTimeout(dupTimer); dupTimer = setTimeout(() => { duplicates(); lookAtRiver(); }, 600);
+  clearTimeout(dupTimer); dupTimer = setTimeout(() => { lockCountry(); duplicates(); sources(); lookAtRiver(); }, 600);
+  if (picked && f.startLat && f.endLat) keepSource(f, picked);
   const p = JSON.stringify(pointsOf(f));
   if (p !== pointsKey) { pointsKey = p; addPlaces(f); }
 }
@@ -275,6 +283,43 @@ async function duplicates() {
   const h = await newHtml(f) + await existingHtml(f);
   if (dupKey === k && box.isConnected) box.innerHTML = h;
 }
+/** Río que ya está en la guía: el país es el suyo, salvo que se diga que es otro río (con GPX manda el track). */
+let lockedTo = '';
+async function lockCountry() {
+  const box = $('#clock');
+  if (!box || state.id || state.track.length) return;
+  const index = await loadIndex();
+  if (!box.isConnected || !state.ficha) return;
+  const f = state.ficha.get(), key = riverKey(f.river), list = countriesOf(index, f.river), el = $('#ficha [data-f="country"]');
+  const on = list.length === 1 && f._other !== key && (!f.country || f.country === list[0] || lockedTo);
+  el.setAttribute('contenteditable', on ? 'false' : 'plaintext-only');
+  if (!on) {
+    if (lockedTo && f.country === lockedTo) { lockedTo = ''; state.ficha.set({ country: '' }); }
+    lockedTo = ''; box.innerHTML = ''; return;
+  }
+  lockedTo = list[0];
+  if (f.country !== list[0]) state.ficha.set({ country: list[0] });
+  if (box.innerHTML) return;
+  box.innerHTML = '<p class="pp-msg pp-lock"><span>🔒 Este río ya está en la guía y su país no se cambia.</span> <button type="button" class="pp-link">Es otro río, en otro país</button></p>';
+  box.querySelector('button').onclick = async () => { state.ficha.get()._other = riverKey(state.ficha.get().river); await lockCountry(); $('#ficha [data-f="country"]').focus(); };
+}
+/** Sin GPX ni puntos: sugiere los de otras guías para ese río. */
+let srcKey = '', picked = null;
+function sources() {
+  const box = $('#srcs');
+  if (!box || state.id || state.track.length) return;
+  const f = state.ficha.get();
+  if (!srcKey && f.startLat && f.endLat) return;
+  const k = JSON.stringify([f.river, f.country, f.section]);
+  if (k === srcKey || (picked && f.startLat)) return;
+  srcKey = k;
+  mountSources(box, f, state.ficha, (x) => {
+    const src = { sources: f.sources }; setSource(src, x.source, picked?.source);
+    picked = x;
+    state.ficha.set({ sources: src.sources, startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: x.from });
+    $('#pf-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+}
 /** Sin puntos todavía: acerca el mapa a los tramos que ya hay de ese río. */
 let lookedAt = '';
 async function lookAtRiver() {
@@ -286,7 +331,7 @@ async function lookAtRiver() {
 }
 
 /** Dificultad, peligros y caudal son datos de seguridad: si los ha puesto la IA, hay que confirmarlos. */
-const SAFETY = ['difficulty', 'highlights', 'flowMin', 'flowMax'];
+const SAFETY = ['difficulty', 'highlights', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax'];
 function aiCheck() {
   const box = $('#aicheck');
   if (!box) return;
@@ -294,7 +339,7 @@ function aiCheck() {
   const key = JSON.stringify(list.map((k) => [k, f[k]]));
   if (box.dataset.key === key) return;
   box.dataset.key = key; // si cambia un valor, hay que volver a confirmarlo
-  box.innerHTML = list.length ? `<section class="pp-step pp-safety"><h2>⚠️ Comprueba estos datos</h2><p>Los ha rellenado la IA a partir de tu texto y son importantes para la seguridad.</p>
+  box.innerHTML = list.length ? `<section class="pp-step pp-safety"><h2>⚠️ Comprueba estos datos</h2><p>Los ha rellenado la IA o vienen de otra guía, y son importantes para la seguridad.</p>
     <dl>${list.map((k) => `<dt>${esc(LABELS[k])}</dt><dd>${esc(f[k])}</dd>`).join('')}</dl>
     <label class="pp-check"><input type="checkbox" id="aiok"> <span>He comprobado que estos datos son correctos.</span></label></section>` : '';
 }
@@ -342,8 +387,9 @@ async function send() {
   if (!f.river) { say('Falta el nombre del río.', true); $('#ficha [data-f="river"]').focus(); return; }
   const told = ['story', 'description', 'highlights', 'logistics'].reduce((n, k) => n + (f[k] || '').length, 0);
   if (!state.id && !state.gpxText && !(f.startLat && f.endLat) && told < 40) { say('Marca en el mapa dónde se entra y dónde se sale, o cuéntanos la ruta en un par de frases.', true); return; }
+  if (flowError(f)) { say(flowError(f), true); return; }
   if (f.date && f.date > today()) { say('La fecha no puede ser futura.', true); return; }
-  if ($('#aiok') && !$('#aiok').checked) { say('Comprueba los datos que ha puesto la IA y marca la casilla.', true); $('#aiok').focus(); return; }
+  if ($('#aiok') && !$('#aiok').checked) { say('Comprueba los datos señalados y marca la casilla.', true); $('#aiok').focus(); return; }
   const b = $('#send'); b.disabled = true;
   try {
     let r;

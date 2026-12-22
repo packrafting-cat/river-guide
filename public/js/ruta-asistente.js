@@ -1,9 +1,10 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
-import { mountPicker } from '/js/point-picker.js?v=1';
-import { TRANSPORTS } from '/js/ficha-editable.js?v=6';
-import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=2';
-import { loadIndex, findSections, riverKey, whatIsNew } from '/js/tramo-existente.js?v=2';
+import { mountPicker } from '/js/point-picker.js?v=2';
+import { TRANSPORTS } from '/js/ficha-editable.js?v=7';
+import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
+import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=3';
+import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const pointsOf = (f) => ({
@@ -32,8 +33,8 @@ export async function existingHtml(f) {
   const title = r.same.length ? 'Parece que este tramo ya está en la guía' : near.length ? 'Hay un tramo que empieza o acaba en el mismo sitio' : 'Este río ya está en la guía';
   return `<div class="pp-dup${near.length ? ' strong' : ''}"><b>${title}</b>
     <p>${near.length ? 'Si es el mismo, entra en su ficha: allí puedes añadir tu descenso o completarla. Si no lo es, sigue adelante.' : '¿Tu tramo es uno de estos? Si no lo es, sigue adelante.'}</p>
-    <ul>${list.slice(0, 5).map(li).join('')}</ul>
-    ${list.length > 5 ? `<details><summary>Ver todos los tramos</summary><ul>${list.slice(5).map(li).join('')}</ul></details>` : ''}</div>`;
+    <ul>${list.slice(0, 3).map(li).join('')}</ul>
+    ${list.length > 3 ? `<details><summary>Ver todos los tramos</summary><ul>${list.slice(3).map(li).join('')}</ul></details>` : ''}</div>`;
 }
 
 const GRADE_HELP = [
@@ -42,54 +43,137 @@ const GRADE_HELP = [
   ['IV', 'Rápidos potentes; conviene mirarlos desde la orilla'], ['IV-V', ''], ['V', 'Muy difícil y expuesto; solo expertos'],
 ];
 const field = (label, k, f, attrs = '') => `<label>${label}<input data-k="${k}" value="${esc(f[k] || '')}" maxlength="300" ${attrs}></label>`;
+/** Caudal: mínimo, rango ideal y máximo (de menos a más agua). */
+const flowFields = (f) => `<fieldset class="pp-flow"><legend>Caudal en m³/s, si lo sabes</legend>
+  <p>El ideal es el rango en el que el tramo tiene la dificultad que has indicado y se disfruta más.</p>
+  <div class="pp-flow-row">${field('Mínimo', 'flowMin', f, 'inputmode="decimal"')}${field('Ideal desde', 'flowGoodMin', f, 'inputmode="decimal"')}${field('Ideal hasta', 'flowGoodMax', f, 'inputmode="decimal"')}${field('Máximo', 'flowMax', f, 'inputmode="decimal"')}</div></fieldset>`;
+/** El caudal tiene que ir de menos a más. Devuelve el mensaje de error o ''. */
+export function flowError(f) {
+  const v = ['flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax'].map((k) => String(f[k] || '').replace(',', '.').match(/^\s*\d+(?:\.\d+)?/)?.[0]).filter((x) => x != null).map(Number);
+  return v.every((x, i) => !i || x >= v[i - 1]) ? '' : 'Revisa el caudal: tiene que ir de menos a más (mínimo, ideal y máximo).';
+}
 const area = (label, k, f, ph) => `<label class="wide">${label}<textarea data-k="${k}" rows="6" maxlength="3500" placeholder="${esc(ph)}">${esc(f[k] || '')}</textarea></label>`;
 
 export const STEPS = {
   river: { title: '¿Qué río has bajado?', has: (f) => !!f.river,
-    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'class="pp-pais" required')}${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><div id="pp-dup" aria-live="polite"></div>`,
+    html: (f) => `<div class="pp-form">${field('Río', 'river', f, 'class="pp-pais" required')}<div class="pp-country">${field('País', 'country', { country: countryLabel(f.country) }, 'class="pp-pais"')}<div id="pp-lock"></div></div>${field('Nombre del tramo (si lo sabes)', 'section', f)}</div><div id="pp-dup" aria-live="polite"></div><div id="pp-ext" aria-live="polite"></div>`,
     async mount(root, f, read) {
       const box = root.querySelector('#pp-dup'), input = root.querySelector('[data-k="river"]'), country = root.querySelector('[data-k="country"]');
-      let n = 0, timer = 0, shown = '';
+      let n = 0, shown = '';
       const check = async () => {
-        clearTimeout(timer); read();
+        read();
         const i = ++n, x = { river: f.river, country: f.country };
         const k = JSON.stringify(x);
         if (k === shown) return;
         const h = await newHtml(x) + (whatIsNew(await loadIndex(), x).river === 'abroad' ? '' : await existingHtml(x));
         if (i === n && box.isConnected) { shown = k; box.innerHTML = h; }
       };
-      const put = (r, c) => { input.value = r; if (c && !sameCountry(r, c)) country.value = countryLabel(c); };
-      // Un río transfronterizo puede estar en el país elegido aunque en la guía conste primero otro.
-      const sameCountry = (r, c) => { const cur = canonicalCountry(country.value); return !!cur && index.some((s) => s.r === r && s.c === c && (s.cs || [s.c]).some((x) => riverKey(x) === riverKey(cur))); };
-      let index = [];
-      loadIndex().then((d) => { index = d; });
       countryPicker(country);
+      // Al elegir un río de la lista ya se sabe su país.
+      const put = (r, c) => { input.value = r; delete f._other; if (c && !(countriesOf(index || [], r).includes(canonicalCountry(country.value)) && c.includes('-'))) setCountry(c.includes('-') ? '' : c); };
+      let index = null;
+      const setCountry = (es) => { country.value = countryLabel(es); read(); };
       riverPicker(input, { onPick: (o) => put(o.r, o.c) });
-      // Mientras se escribe, para que se vea antes de pulsar «Siguiente».
-      for (const el of [input, country]) { el.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(check, 500); }); el.addEventListener('change', check); }
-      box.addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) { put(b.dataset.river, b.dataset.country); check(); input.focus({ preventScroll: true }); input.blur(); } });
-      if (f.river) check();
+      // Tramos de otras guías que no tenemos: se buscan en cuanto hay río, sin esperar a nadie.
+      const ext = root.querySelector('#pp-ext');
+      let asked = '';
+      const discover = () => {
+        const k = [riverKey(f.river), f.country, f._other].join('|');
+        if (k === asked) return;
+        asked = k;
+        if (f._ext && f._ext.river !== riverKey(f.river)) pick(null);
+        mountDiscovery(ext, f, () => f._ext, pick);
+      };
+      function pick(x) {
+        const old = f._ext, sec = root.querySelector('[data-k="section"]');
+        if (old) { // quita lo que puso el anterior, si no se ha cambiado
+          for (const [k, v] of Object.entries(old.put)) if (f[k] === v) delete f[k];
+          setSource(f, null, old); delete f._ext;
+        }
+        if (x) {
+          const put = { section: x.name };
+          if (x.start) Object.assign(put, { startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: `${x.src} · ${x.name} (${x.license}) ${x.url}` });
+          if (x.km) put.km = String(x.km).replace('.', ',');
+          if (x.grade) put.difficulty = x.grade;
+          for (const k of Object.keys(put)) if (k !== 'section' && f[k]) delete put[k]; // lo escrito a mano manda
+          if (put.startLat === undefined || put.endLat === undefined) for (const k of ['startLat', 'startLon', 'endLat', 'endLon', 'pointsFrom']) delete put[k];
+          Object.assign(f, put);
+          setSource(f, { name: `${x.src} · ${f.river} · ${x.name}`, url: x.url });
+          f._ext = { url: x.url, river: riverKey(f.river), put };
+        }
+        sec.value = f.section || '';
+        read();
+      }
+      // Si el río ya está en la guía, el país es el suyo y no se cambia, salvo que se diga que es otro río.
+      const lockBox = root.querySelector('#pp-lock');
+      index = await loadIndex();
+      if (!root.isConnected) return;
+      let own = f.country || '', auto = false; // lo que puso la persona / lo que hemos puesto nosotros
+      
+      const lock = () => {
+        const list = countriesOf(index, input.value), key = riverKey(input.value);
+        const other = f._other === key;
+        if (!list.length || other) {
+          if (country.readOnly || (auto && !list.length)) { country.readOnly = false; setCountry(own); }
+          auto = false;
+          lockBox.innerHTML = other && list.length ? '<button type="button" class="pp-link" data-same>Es el río que ya está en la guía</button>' : '';
+          return;
+        }
+        if (list.length > 1) {
+          country.readOnly = true;
+          if (!list.includes(canonicalCountry(country.value))) setCountry('');
+          lockBox.innerHTML = `<p>Hay ríos con este nombre en varios países. ¿Cuál es?</p><div class="pp-chips">${list.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${canonicalCountry(country.value) === c}">${esc(countryLabel(c))}</button>`).join('')}</div><button type="button" class="pp-link" data-other>Es otro río, en otro país</button>`;
+        } else {
+          if (!country.readOnly || canonicalCountry(country.value) !== list[0]) setCountry(list[0]);
+          country.readOnly = true;
+          lockBox.innerHTML = '<p>🔒 Es el país de este río en la guía.</p><button type="button" class="pp-link" data-other>Es otro río, en otro país</button>';
+        }
+        auto = true;
+      };
+      const sync = () => { lock(); check(); discover(); };
+      lockBox.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.c) setCountry(b.dataset.c);
+        else if ('other' in b.dataset) { f._other = riverKey(input.value); if (countriesOf(index, input.value).includes(own)) own = ''; } else delete f._other;
+        sync();
+        if ('other' in b.dataset) country.focus();
+      });
+      // Mientras se escribe, para que se vea antes de pulsar «Siguiente»; la búsqueda fuera, al parar un momento.
+      let t = 0, t2 = 0;
+      const later = (fn, ms) => setTimeout(() => { if (root.isConnected) fn(); }, ms);
+      input.addEventListener('input', () => { clearTimeout(t); clearTimeout(t2); t = later(() => { lock(); check(); }, 300); t2 = later(sync, 900); });
+      input.addEventListener('change', () => { clearTimeout(t); clearTimeout(t2); sync(); });
+      country.addEventListener('change', () => { if (!country.readOnly) own = canonicalCountry(country.value); check(); discover(); });
+      box.addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) { put(b.dataset.river, b.dataset.country); sync(); } });
+      if (f.river) sync();
     } },
   points: { title: '¿Dónde se entra y dónde se sale?', help: 'Con estos dos puntos dibujamos el recorrido por el río.', has: (f) => !!(f.startLat && f.endLat),
-    html: () => '<div id="pp-pick"></div><div id="pp-dup"></div>',
+    html: () => '<div id="pp-src"></div><div id="pp-pick"></div><div id="pp-dup"></div>',
     async mount(root, f) {
       const box = root.querySelector('#pp-dup');
       let n = 0;
-      const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: async (p) => {
+      let picked = null;
+      const moved = async (p) => {
         for (const k of ['start', 'end']) if (p[k]) { f[`${k}Lat`] = String(p[k][0]); f[`${k}Lon`] = String(p[k][1]); }
         if (!p.start || !p.end) return;
+        keepSource(f, picked);
         const i = ++n;
         const r = findSections(await loadIndex(), { river: f.river, country: f.country, ...p });
         const h = r.same.length || r.near.length ? await existingHtml(f) : '';
         if (i === n && box.isConnected) box.innerHTML = h;
-      } });
-      const near = findSections(await loadIndex(), { river: f.river, country: f.country }).river.find((s) => s.p);
-      if (near && root.isConnected) pk.lookAt(near.p);
+      };
+      const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: moved });
+      mountSources(root.querySelector('#pp-src'), f, pk, (x) => {
+        setSource(f, x.source, picked?.source); picked = x; f.pointsFrom = x.from;
+        pk.set(x); moved(x);
+        root.querySelector('#pp-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
     } },
   difficulty: { title: '¿Qué dificultad tiene?', help: 'La del tramo en general, con el nivel de agua que encontraste.', has: (f) => !!f.difficulty,
     html: (f) => `<div class="pp-grades" role="radiogroup" aria-label="Dificultad">${GRADE_HELP.map(([g, h]) => `<label><input type="radio" name="grade" data-k="difficulty" value="${esc(g)}"${f.difficulty === g ? ' checked' : ''}><b>${esc(g)}</b>${h ? `<small>${h}</small>` : ''}</label>`).join('')}</div>` },
   hazards: { title: '¿Qué hay que saber antes de bajarlo?', help: 'Rápidos, presas, porteos, árboles, sifones… Es lo que más ayuda a los demás.', has: (f) => !!f.highlights,
-    html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}${field('Caudal mínimo (m³/s, si lo sabes)', 'flowMin', f, 'inputmode="decimal"')}${field('Caudal máximo (m³/s, si lo sabes)', 'flowMax', f, 'inputmode="decimal"')}</div>` },
+    html: (f) => `<div class="pp-form">${area('Rápidos, peligros y porteos', 'highlights', f, 'Por ejemplo: presa a mitad del tramo, porteo por la derecha; paso estrecho justo antes del puente')}</div>${flowFields(f)}` },
   logistics: { title: '¿Cómo te organizaste?', has: (f) => !!(f.transport || f.duration || f.logistics),
     html: (f) => `<div class="pp-form"><label>Cómo volver al coche<select data-k="transport"><option value="">Elige…</option>${Object.entries(TRANSPORTS).map(([v, l]) => `<option value="${esc(v)}"${f.transport === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
       ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}<label>Fecha del descenso<input type="date" data-k="date" max="${today()}" value="${esc(f.date || '')}"></label>
@@ -114,8 +198,7 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
       <div class="pp-prog" role="progressbar" aria-label="Progreso" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="${i + 1}">${steps.map((_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div>
       <h2 tabindex="-1">${s.title}</h2>${s.help ? `<p>${s.help}</p>` : ''}
       <div class="pp-wiz-body">${s.html(f)}</div>
-      <p class="pp-msg err" data-err role="alert" hidden></p>
-      <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span>
+      <div class="pp-wiz-nav"><p class="pp-msg err" data-err role="alert" hidden></p><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span>
         ${k === 'river' ? '' : '<button type="button" class="pp-btn alt" data-skip>Saltar</button>'}
         <button type="button" class="pp-btn" data-next>${last ? 'Ver la ficha' : 'Siguiente'}</button></div></section>`;
     const body = root.querySelector('.pp-wiz-body');
@@ -130,12 +213,16 @@ export function runWizard(root, f, { steps = Object.keys(STEPS), intro = '', onS
     body.addEventListener('input', () => { read(); root.querySelector('[data-err]').hidden = true; });
     s.mount?.(body, f, read);
     const go = (n) => { i = n; if (i >= steps.length) onDone(f); else draw(); };
+    // Sin esto, al pulsar se dispara antes el «change» del campo, la página se mueve y el toque se pierde.
+    root.querySelector('.pp-wiz').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
     root.querySelector('[data-back]').onclick = () => { read(); if (i) go(i - 1); else onExit(); };
     root.querySelector('[data-skip]')?.addEventListener('click', () => { onSave(f); onStep(k, f); go(i + 1); });
     root.querySelector('[data-next]').onclick = () => {
-      read(); onSave(f);
+      root.querySelector('[data-k="river"]')?.dispatchEvent(new Event('change')); read(); onSave(f);
       const err = root.querySelector('[data-err]');
       if (k === 'river' && !f.river) { err.textContent = 'Escribe el nombre del río para seguir.'; err.hidden = false; body.querySelector('input').focus(); return; }
+      if (k === 'river' && root.querySelector('#pp-lock .pp-chips') && !f.country) { err.textContent = 'Elige en qué país está el río.'; err.hidden = false; return; }
+      if (k === 'hazards' && flowError(f)) { err.textContent = flowError(f); err.hidden = false; return; }
       const date = body.querySelector('input[type="date"]');
       if (date && date.value > today()) { err.textContent = 'La fecha no puede ser futura.'; err.hidden = false; date.focus(); return; }
       if (k === 'river') f.river = f.river.replace(/^(r[ií]o|riu)\s+(?=\S)/i, ''); // en la guía, sin «río»

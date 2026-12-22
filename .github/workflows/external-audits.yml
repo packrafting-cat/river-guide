@@ -32,10 +32,10 @@ jobs:
         run: node scripts/external/run.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
       - name: Commit si hay cambios
         run: |
-          if [ -n "$(git status --porcelain public/data/externos.json data-cache/external public/img/fuentes)" ]; then
+          if [ -n "$(git status --porcelain public/data/externos.json public/data/fuentes-rios.json data-cache/external public/img/fuentes)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data/externos.json data-cache/external public/img/fuentes
+            git add public/data/externos.json public/data/fuentes-rios.json data-cache/external public/img/fuentes
             git commit -m "data: auditorías externas"
             git pull --rebase --autostash -X theirs -q origin ${{ github.ref_name }} && git push
           else

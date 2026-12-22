@@ -3,13 +3,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePoint } from '../public/js/point-picker.js';
 import { canonicalCountry, searchCountries, countries } from '../public/js/paises.js';
-import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew } from '../public/js/tramo-existente.js';
+import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew, countriesOf } from '../public/js/tramo-existente.js';
 
 test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
   assert.deepEqual(parsePoint('42.1234, 1.5'), [42.1234, 1.5]);
   assert.deepEqual(parsePoint('42,1234 1,5678'), [42.1234, 1.5678]);
   assert.deepEqual(parsePoint('https://www.google.com/maps/place/X/@42.1,1.2,15z/data=!3d42.333!4d1.444'), [42.333, 1.444]);
   assert.deepEqual(parsePoint('https://maps.google.com/?q=42.5,-1.25'), [42.5, -1.25]);
+  const near = (t, a, b) => { const p = parsePoint(t); assert.ok(p && Math.abs(p[0] - a) < 1e-4 && Math.abs(p[1] - b) < 1e-4, `${t} → ${p}`); };
+  for (const t of ['40°23\'13.7"N 4°53\'50.9"W', '40° 23’ 13,7” N, 4° 53’ 50,9” O', '40º23′13.7″N 4º53′50.9″W', '40°23.2283\'N 4°53.8483\'W', 'N40 23 13.7 W4 53 50.9', '40.387139°N 4.897472°W', "40°23'13.7''N 4°53'50.9''W",
+    'https://www.google.com/maps/place/40%C2%B023\'13.7%22N+4%C2%B053\'50.9%22W/@40.38,-4.89,17z']) near(t, 40.387139, -4.897472);
+  near('33°51\'25"S 151°12\'55"E', -33.856944, 151.215278);
+  assert.equal(parsePoint('40°73\'N 4°53\'W'), null);
   for (const bad of ['https://maps.app.goo.gl/abc', 'Sort', '95.1, 3.2', '']) assert.equal(parsePoint(bad), null);
 });
 
@@ -40,6 +45,16 @@ test('países: filtro sin acentos, otros idiomas y nombres de la hoja', async ()
   assert.deepEqual([...new Set(index.map((s) => s.c))].filter((c) => c && !c.includes('-') && !es.has(c)), []);
 });
 
+test('puntos de whitewater.guide: mismo río, licencia abierta y dos puntos', async () => {
+  const { pick, openLicense } = await import('../functions/api/puntos.js');
+  const cc = { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' };
+  const n = (river, name, license, extra = {}) => ({ id: name, name, river: { name: river }, region: { id: 'r', name: 'R', license }, putIn: { coordinates: [0.4, 42.5, 900] }, takeOut: { coordinates: [0.3, 42.4, 800] }, ...extra });
+  const got = pick([n('Ésera', 'a', cc), n('Ésera', 'b', { name: 'Copyrighted license', url: null }), n('Ésera', 'c', null), n('Chiusella', 'd', cc), n('Ésera', 'e', cc, { takeOut: null }), n('Ésera', 'f', null, { license: cc }), n('Ésera Alto', 'g', cc)], 'Río Esera');
+  assert.deepEqual(got.map((x) => x.name), ['a', 'f']);
+  assert.deepEqual(got[0].start, [42.5, 0.4]);
+  assert.equal(openLicense({ url: 'https://creativecommons.org/licenses/by-nd/4.0/' }), false);
+});
+
 test('whatIsNew: río nuevo, mismo nombre en otro país, país nuevo y parecidos', () => {
   const index = [
     { r: 'Sella', c: 'España' }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] }, { r: 'Noguera Pallaresa', c: 'España', cs: ['España', 'Catalunya'] },
@@ -60,4 +75,11 @@ test('whatIsNew: río nuevo, mismo nombre en otro país, país nuevo y parecidos
   assert.deepEqual(similarRivers(names, 'Noguera').map((n) => n.r), ['Noguera Pallaresa']);
   assert.deepEqual(similarRivers(names, 'Tera').map((n) => n.r), []);
   assert.deepEqual(searchRivers(names, 'pall').map((n) => n.r), ['Noguera Pallaresa']);
+});
+
+test('countriesOf: ríos frontera, Catalunya con España y nombres genéricos', () => {
+  const index = [{ r: 'Doubs', c: 'Suiza-Francia', cs: ['Suiza', 'Francia'] }, { r: 'Doubs', c: 'Francia' }, { r: 'Ter', c: 'España' }, { r: 'Ter', c: 'Catalunya', cs: ['Catalunya', 'España'] }, { r: 'Mar', c: 'Omán' }];
+  assert.deepEqual(countriesOf(index, 'Doubs').sort(), ['Francia', 'Suiza']);
+  assert.deepEqual(countriesOf(index, 'riu Ter'), ['España']);
+  assert.deepEqual(countriesOf(index, 'Mar'), []);
 });

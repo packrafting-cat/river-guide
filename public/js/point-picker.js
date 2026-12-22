@@ -8,10 +8,28 @@ const valid = (a, b) => {
   return Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? [+la.toFixed(6), +lo.toFixed(6)] : null;
 };
 
-/** Coordenadas escritas («42.1, 1.2» o «42,1 1,2») o enlace largo de Google Maps → [lat, lon] o null. */
+/** Grados con minutos y segundos: 40°23'13.7"N 4°53'50.9"W, 40° 23.228' N…, N 40 23 13.7 W 4 53 50.9 (O = oeste). */
+function parseDms(t) {
+  const NUM = '(\\d{1,3}(?:[.,]\\d+)?)', SEP = '\\s*[°ºd:\\s]\\s*', MIN = "\\s*['’′‘´:m\\s]?\\s*", SEC = `\\s*(?:"|”|″|“|''|’’|′′|s)?\\s*`;
+  const one = `${NUM}(?:${SEP}${NUM}(?:${MIN}${NUM})?)?${MIN}${SEC}[°º]?\\s*`;
+  const val = (d, m, s) => { const [a, b, c] = [d, m, s].map((x) => Number(String(x || 0).replace(',', '.'))); return b >= 60 || c >= 60 ? NaN : a + b / 60 + c / 3600; };
+  let m = t.match(new RegExp(`^${one}([NS])[\\s,;]*${one}([EWO])$`, 'i')), la, lo;
+  if (m) { la = [val(m[1], m[2], m[3]), m[4]]; lo = [val(m[5], m[6], m[7]), m[8]]; } else {
+    m = t.match(new RegExp(`^([NS])\\s*${one}[\\s,;]*([EWO])\\s*${one}$`, 'i'));
+    if (!m) return null;
+    la = [val(m[2], m[3], m[4]), m[1]]; lo = [val(m[6], m[7], m[8]), m[5]];
+  }
+  return valid(/s/i.test(la[1]) ? -la[0] : la[0], /[wo]/i.test(lo[1]) ? -lo[0] : lo[0]);
+}
+
+/** Coordenadas escritas («42.1, 1.2», «42,1 1,2» o 40°23'13.7"N 4°53'50.9"W) o enlace largo de Google Maps → [lat, lon] o null. */
 export function parsePoint(text) {
   let t = String(text || '').trim();
   try { t = decodeURIComponent(t); } catch { /* tal cual */ }
+  const dms = parseDms(t.replace(/\+/g, ' ').replace(/\s+/g, ' '));
+  if (dms) return dms;
+  const place = t.match(/\/place\/([^/@]+)/); // enlace de Google Maps a unas coordenadas en grados
+  if (place && !/!3d/.test(t)) { const p = parseDms(place[1].replace(/\+/g, ' ')); if (p) return p; }
   const N = '(-?\\d{1,3}\\.\\d+)';
   const m = t.match(new RegExp(`!3d${N}!4d${N}`))
     || t.match(new RegExp(`[?&/](?:q|query|ll|destination|search)[=/]${N},[\\s+]*${N}`))
@@ -29,7 +47,7 @@ export function lineKm(a, b) {
 
 const NAMES = { start: ['🟢', 'Embarque'], end: ['🔴', 'Desembarque'] };
 
-/** Monta el mapa en el. onChange({ start, end }) al mover un punto. Devuelve { set, get, lookAt }. */
+/** Monta el mapa en el. onChange({ start, end }) al mover un punto. Devuelve { set, get, lookAt, access }. */
 export function mountPicker(el, { start = null, end = null, track = [], wpts = [], center = null, onChange = () => {} } = {}) {
   const pt = { start, end };
   let mode = !start ? 'start' : !end ? 'end' : null;
@@ -41,7 +59,7 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
     <div class="pk-map"></div>`;
   const $ = (s) => el.querySelector(s);
   const hint = $('.pk-hint');
-  if (!window.L) { hint.textContent = 'No se ha podido cargar el mapa.'; return { set() {}, get: () => pt, lookAt() {} }; }
+  if (!window.L) { hint.textContent = 'No se ha podido cargar el mapa.'; return { set() {}, get: () => pt, lookAt() {}, access() {} }; }
 
   const map = L.map($('.pk-map'), { scrollWheelZoom: false });
   const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' });
@@ -72,6 +90,19 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
     if (next) mode = !pt.start ? 'start' : !pt.end ? 'end' : null;
     paint();
     onChange({ start: pt.start, end: pt.end });
+  }
+  // Accesos conocidos (tramos de la guía): se tocan para entrar o salir por ahí.
+  const known = L.layerGroup().addTo(map);
+  function access(list) {
+    known.clearLayers();
+    for (const a of list) {
+      const box = document.createElement('div');
+      box.className = 'pk-pop';
+      box.innerHTML = `<b>${esc(a.name)}</b><small>${esc(a.of || '')}</small><div><button type="button" data-k="start">Entrar aquí</button><button type="button" data-k="end">Salir aquí</button></div>`;
+      box.addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { map.closePopup(); put(k, a.p); } });
+      L.circleMarker(a.p, { radius: 9, color: '#5c4300', weight: 2, fillColor: '#ffc83d', fillOpacity: 1, bubblingMouseEvents: false }).bindPopup(box).addTo(known);
+    }
+    if (list.length && !pt.start && !pt.end && !track.length) map.fitBounds(L.latLngBounds(list.map((a) => a.p)), { padding: [30, 30], maxZoom: 13 });
   }
   function view() {
     const all = [...track.map((p) => [p[0], p[1]]), pt.start, pt.end].filter(Boolean);
@@ -116,6 +147,7 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
   return {
     get: () => pt,
     set(p) { pt.start = p.start || null; pt.end = p.end || null; mode = !pt.start ? 'start' : !pt.end ? 'end' : null; paint(); view(); },
+    access,
     lookAt(p) { if (p && !pt.start && !pt.end) map.setView(p, 11); },
   };
 }

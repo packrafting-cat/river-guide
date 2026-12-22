@@ -9,6 +9,7 @@ import { auditRiverApp } from './riverapp.mjs';
 import { fetchLogos } from './logos.mjs';
 import { auditTrailCode } from './trailcode.mjs';
 import { auditTcSources } from './tcsources.mjs';
+import { buildRiversIndex } from './rivers-index.mjs';
 
 const AUDITS = { eauxvives: auditEauxVives, wwguide: auditWwGuide, riverapp: auditRiverApp, logos: fetchLogos, trailcode: auditTrailCode, tcsources: auditTcSources };
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
@@ -32,3 +33,4 @@ for (const [k, fn] of Object.entries(AUDITS)) {
 out.at = new Date().toISOString();
 await writeJson(OUT, out);
 console.log('\nGuardado public/data/externos.json');
+await buildRiversIndex().catch((e) => console.log(`ERROR índice por río: ${e.message}`));

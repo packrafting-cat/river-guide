@@ -125,11 +125,16 @@ function flowRanges({ rivermap, ww, riverapp, sheet }) {
     if (o) { r.gmin = a ? +((a.v + o.v) / 2).toFixed(3) : o.v; r.gmax = z ? +((o.v + z.v) / 2).toFixed(3) : o.v; }
     if ((r.min != null || r.max != null) && ok(r)) out.push(r);
   }
-  // Columnas propias de la hoja (Caudal Min / Max).
+  // Columnas propias de la hoja (Caudal Min / Max y, opcionales, Caudal Ideal Min / Max).
   {
     const a = qty(sheet[0]), z = qty(sheet[1]);
-    const r = (a || z) && { src: 'Packrafting.cat', on: (a || z).on, min: a?.v ?? null, gmin: null, gmax: null, max: z?.v ?? null };
-    if (r && ok(r)) out.push(r);
+    const g = [qty(sheet[2]), qty(sheet[3])], g0 = g[0] || g[1], g1 = g[1] || g[0];
+    const all = [a, g0, g1, z].filter(Boolean), on = all[0]?.on;
+    const same = all.every((x) => x.on === on);
+    let r = on && { src: 'Packrafting.cat', on, min: a?.v ?? null, gmin: same ? g0?.v ?? null : null, gmax: same ? g1?.v ?? null : null, max: z?.v ?? null };
+    // Un ideal que no cuadra no debe tirar el mínimo y el máximo.
+    if (r && !ok(r)) r = { ...r, gmin: null, gmax: null };
+    if (r && (r.min != null || r.gmin != null || r.max != null) && ok(r)) out.push(r);
   }
   return out;
 }
@@ -403,7 +408,7 @@ function buildSection(get, id, sourceRow) {
     rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
-    sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max')],
+    sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   if (ranges.length) flow.ranges = ranges;
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
