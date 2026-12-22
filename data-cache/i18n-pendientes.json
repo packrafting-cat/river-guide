@@ -147,7 +147,7 @@
   },
   {
    "t": "Luis Mora",
-   "pages": 74,
+   "pages": 75,
    "langs": [
     "en",
     "ca",
@@ -1191,6 +1191,17 @@
    "example": "/rios/voxnan/del-rapido-6-al-60-vinstrommen/"
   },
   {
+   "t": "Daniel Velilla",
+   "pages": 6,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/daniel-velilla/"
+  },
+  {
    "t": "Kim Saemen",
    "pages": 6,
    "langs": [
@@ -1409,17 +1420,6 @@
     "it"
    ],
    "example": "/borradores/"
-  },
-  {
-   "t": "Daniel Velilla",
-   "pages": 5,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/daniel-velilla/"
   },
   {
    "t": "Adour › Nive",

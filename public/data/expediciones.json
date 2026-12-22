@@ -685,6 +685,44 @@
     ]
   },
   {
+    "id": "encuentro-mijares-2026",
+    "name": "Salida de club: 2n Encuentro Aguas Bravas Mijares 2026",
+    "status": "hecha",
+    "start": "2026-03-20",
+    "end": "2026-03-22",
+    "countries": [
+      "España"
+    ],
+    "regions": "Castellón, Montanejos",
+    "rivers": [
+      "Mijares"
+    ],
+    "days": 3,
+    "descents": 3,
+    "km": 6,
+    "companions": [
+      "daniel-velilla",
+      "angel-benedito",
+      "josemi-fortea"
+    ],
+    "blog": "https://blog.packrafting.cat/1r-encuentro-aguas-bravas-alto-mijares#section-6949490",
+    "description": "Salida de club al segundo encuentro de aguas bravas del Mijares, en Montanejos, con el tramo clásico del Chorro al estrecho de Chillapajaros.",
+    "image": "https://lh3.googleusercontent.com/pw/AP1GczOfcQPRBba4sssH1lbmIzZQ9tHvkNYuqC_i9ILzcOIPbP_ylZN0gOUfy3w7a2pkFvsMHc8DTh4jGbluKzZPTIWIoW3s2Urq2g5p8EgPilcy6Ichgm95",
+    "posts": 1,
+    "sections": [
+      {
+        "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+        "r": "Mijares",
+        "s": "Clásico- El chorro - Estrecho Chillapajaros",
+        "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
+        "g": "III-IV",
+        "k": 2,
+        "im": "https://lh3.googleusercontent.com/pw/AP1GczOfcQPRBba4sssH1lbmIzZQ9tHvkNYuqC_i9ILzcOIPbP_ylZN0gOUfy3w7a2pkFvsMHc8DTh4jGbluKzZPTIWIoW3s2Urq2g5p8EgPilcy6Ichgm95",
+        "b": 1
+      }
+    ]
+  },
+  {
     "id": "gran-canon-2026",
     "name": "Gran Cañón del Colorado 2026",
     "status": "hecha",
@@ -1530,7 +1568,6 @@
     "descents": 4,
     "km": 28,
     "companions": [
-      "miguel-angel-hernandez",
       "sergi-tur",
       "fredy",
       "chris-cuozzo",
