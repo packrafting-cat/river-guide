@@ -53,6 +53,8 @@ function localToUtc(str, tz) {
   return guess - (asLocal - guess);
 }
 
+import { dhmz } from './flow-dhmz.js';
+
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
   hubeau: {
@@ -143,6 +145,9 @@ export const SOURCES = {
       return { points: [{ t, q: num(tag('pretok')), h: h == null ? null : h / 100 }] };
     },
   },
+
+  // ------------------------------------------------------------------ Croacia (flow-dhmz.js)
+  dhmz,
 
   // ------------------------------------------------------------------ Suecia
   smhi: {

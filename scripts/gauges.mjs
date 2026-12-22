@@ -31,6 +31,8 @@ const SOURCES = [
   ['meteo-me', 'Meteo Montenegro', false, /meteo\.co\.me/, /[?&]s=([A-Z0-9]+)/i],
   ['hcmr', 'HCMR (Grecia)', false, /hcmr\.gr/, /station\/([a-z0-9-]+)/i],
   ['voda-hr', 'Hrvatske vode (Croacia)', false, /voda\.hr/, /postajaID=(\d+)/i],
+  // DHMZ: tabla pública con el último nivel (flow-dhmz.js). Enlace a la tabla con el código tras «#» (…&jezik=en#7401).
+  ['dhmz', 'DHMZ (Croacia)', true, /hidro\.dhz\.hr/, /#(\d{4})$/],
   ['riverapp', 'RiverApp', false, /riverapp\.net/, /station\/([0-9a-f]{24})/i],
   ['rivermap', 'Rivermap', false, /rivermap\.(org|ch)/, /uuid=([0-9a-f-]{36})/i],
   ['riverlevels-uk', 'riverlevels.uk', false, /riverlevels\.uk/, /riverlevels\.uk\/([a-z0-9-]+)/i],
@@ -75,7 +77,7 @@ export function gaugeStations(cell, label) {
     out.push({
       // La API de la ACA devuelve JSON: para «ver en la fuente original», su visor público.
       src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: st?.src === 'aca' && st?.id ? ACA_VIEWER : u,
-      label: i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || null,
+      label: i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || (st?.src === 'dhmz' && DHMZ[st.id]) || null,
     });
   }
   // Si hay sensor de la ACA con API, sobra el enlace genérico a su visor.
@@ -86,6 +88,11 @@ const VODA_BA = {
   2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
   2310: 'HS Ključ', 2320: 'HS Sanski Most', 3020: 'HS Daljan', 4220: 'HS Visoko (Fojnica)', 4410: 'HS Olovo', 4411: 'HS Bioštica',
   4420: 'HS Maoča', 5010: 'HS Goražde', 5101: 'HS Prača', 9017: 'HS Hrustovo', 9018: 'HS Sanica',
+};
+// Estaciones del DHMZ (Croacia) de los tramos de la hoja.
+const DHMZ = {
+  4022: 'Mrežnica - Juzbašići', 4042: 'Mrežnica - Mrzlo Polje', 7232: 'Cetina - Tisne Stine',
+  7237: 'Zrmanja - Žegar', 7251: 'Zrmanja - Mokro Polje', 7401: 'Zrmanja - Muškovci',
 };
 const ACA_VIEWER ='https://aplicacions.aca.gencat.cat/aetr/vishid/';
 const hostName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
