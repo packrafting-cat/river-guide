@@ -2144,6 +2144,134 @@
     ]
   },
   {
+    "id": "sesia-alpine-sprint",
+    "river": "Sesia",
+    "section": "Alpine Sprint",
+    "grade": "IV",
+    "url": "/rios/sesia/alpine-sprint/",
+    "stations": [
+      "arpa-piemonte:002025900"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.5,
+        "gmax": 0.9,
+        "max": 1
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.35,
+        "gmax": 0.675,
+        "max": 0.85
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.55,
+        "gmax": 0.85,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "sesia-clasico",
+    "river": "Sesia",
+    "section": "Clásico",
+    "grade": "III (IV)",
+    "url": "/rios/sesia/clasico/",
+    "stations": [
+      "arpa-piemonte:002025900"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.5,
+        "gmax": 1,
+        "max": 1.3
+      }
+    ]
+  },
+  {
+    "id": "sesia-de-piode-a-boss-kayak",
+    "river": "Sesia",
+    "section": "De Piode a Boss Kayak",
+    "grade": "III-IV",
+    "url": "/rios/sesia/de-piode-a-boss-kayak/",
+    "stations": [
+      "arpa-piemonte:002025900"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.65,
+        "gmax": 0.9,
+        "max": 1.1
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.38,
+        "gmin": 0.44,
+        "gmax": 0.65,
+        "max": 0.8
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.6,
+        "gmax": 0.975,
+        "max": 1.1
+      }
+    ]
+  },
+  {
+    "id": "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx",
+    "river": "Sesia",
+    "section": "Tramo clásico de después del rápido de Balmuccia a XXX",
+    "grade": "III",
+    "url": "/rios/sesia/tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx/",
+    "stations": [
+      "arpa-piemonte:002025900"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.5,
+        "gmax": 1,
+        "max": 1.3
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.25,
+        "gmin": 0.425,
+        "gmax": 0.85,
+        "max": 1.1
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.525,
+        "gmax": 1,
+        "max": 1.3
+      }
+    ]
+  },
+  {
     "id": "sil-canon-de-sobradelo-en-el-rio-sil",
     "river": "Sil",
     "section": "Cañón de Sobradelo en el río Sil",

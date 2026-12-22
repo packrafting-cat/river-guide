@@ -111,13 +111,13 @@
     "station": {
       "src": "arpa-piemonte",
       "id": "002025900",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "arpa-piemonte",
         "id": "002025900",
-        "api": false,
+        "api": true,
         "name": "ARPA Piemonte",
         "url": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
         "label": "Campertogno"

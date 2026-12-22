@@ -74,6 +74,18 @@
     ]
   },
   {
+    "src": "arpa-piemonte",
+    "id": "002025900",
+    "name": "Campertogno",
+    "url": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
+    "tramos": [
+      "sesia-de-piode-a-boss-kayak",
+      "sesia-alpine-sprint",
+      "sesia-tramo-clasico-de-despues-del-rapido-de-balmuccia-a-xxx",
+      "sesia-clasico"
+    ]
+  },
+  {
     "src": "arso",
     "id": "H3014",
     "name": "Kranjska Gora I",
