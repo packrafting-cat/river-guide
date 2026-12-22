@@ -21,6 +21,7 @@ async function image(url) {
 /** Icono que declara la propia web (el favicon de Google no conoce todas, p. ej. rivermap.org). */
 async function ownIcon(web) {
   const html = await get(web);
+  if (/rivermap/.test(web)) { console.log('DIAG', html.length); for (const m of html.matchAll(/<link\b[^>]*>|<img\b[^>]*>|<svg[\s\S]{0,3000}?<\/svg>|[^\n]{0,200}(?:logo|manifest)[^\n]{0,300}|<script[^>]*src[^>]*>/gi)) console.log('DIAG', m[0].slice(0, 3000).replace(/\n/g, ' ')); for (const u of ['/favicon.ico','/favicon.png','/icon/favicon.ico','/images/favicon.ico','/images/logo.png','/apple-touch-icon.png','/icon/logo.png','/map/favicon.ico','/manifest.json']) { const r = await fetch(new URL(u, web)); console.log('DIAG', u, r.status, r.headers.get('content-type'), r.headers.get('content-length')); } }
   const urls = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0])
     .filter((l) => /rel=["']?[^"'>]*icon/i.test(l) && !/mask-icon/i.test(l))
     .sort((a, b) => /apple-touch/i.test(b) - /apple-touch/i.test(a))
