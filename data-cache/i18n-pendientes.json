@@ -1,6 +1,6 @@
 {
  "pages": 1564,
- "missing": 1109,
+ "missing": 1110,
  "list": [
   {
    "t": "Material",
@@ -311,17 +311,6 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
-   "t": "Cauce (OpenStreetMap, orientativo)",
-   "pages": 406,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
-  },
-  {
    "t": "hoja de rutas de Packrafting.cat · ruta aportada por",
    "pages": 394,
    "langs": [
@@ -377,6 +366,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Track GPS del descenso",
+   "pages": 357,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "(Datos propios, sin API pública: solo enlazamos)",
    "pages": 357,
    "langs": [
@@ -408,6 +408,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
+   "pages": 319,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "Bibliografía:",
@@ -806,6 +817,17 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "Cauce (OpenStreetMap, orientativo)",
+   "pages": 137,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/t0-rampas-de-bujaruelo/"
+  },
+  {
    "t": "cauce de",
    "pages": 137,
    "langs": [
@@ -982,17 +1004,6 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "Track GPS del descenso",
-   "pages": 88,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
-  },
-  {
    "t": "Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro",
    "pages": 87,
    "langs": [
@@ -1002,17 +1013,6 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado.",
-   "pages": 86,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "White Water Pyrenees",
@@ -1334,6 +1334,17 @@
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
+   "t": "y 2 compañeros más",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
    "t": "Chris Cuozzo",
    "pages": 33,
    "langs": [
@@ -1376,6 +1387,17 @@
     "it"
    ],
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
+   "t": "y 1 compañero más",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/deza/t1-train-section/"
   },
   {
    "t": "Carlos Izquierdo",
@@ -1475,17 +1497,6 @@
     "it"
    ],
    "example": "/paises/espana/andalucia/"
-  },
-  {
-   "t": "y 2 compañeros más",
-   "pages": 27,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
    "t": "Rutas de packraft y kayak en Huesca",
@@ -1829,17 +1840,6 @@
    "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
-   "t": "y 1 compañero más",
-   "pages": 19,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/deza/t1-train-section/"
-  },
-  {
    "t": "Rutas de packraft y kayak en Ecrins. Alps Franceses",
    "pages": 19,
    "langs": [
@@ -2102,17 +2102,6 @@
     "it"
    ],
    "example": "/paises/bosnia-y-herzegovina/"
-  },
-  {
-   "t": "1 compañero",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/abiskojakka/abisko-canyon/"
   },
   {
    "t": "Rutas de packraft y kayak en Grecia",
@@ -3293,6 +3282,17 @@
   },
   {
    "t": "Greg Schwendinger y James «Rocky» Contos",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Mayan White Water",
    "pages": 7,
    "langs": [
     "en",
