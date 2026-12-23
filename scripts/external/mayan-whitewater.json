@@ -1,0 +1,15 @@
+{
+  "publicar": false,
+  "permiso": "Pendiente: pedir permiso al autor (Greg, mayanwhitewater.com). Poner «publicar» en true solo cuando lo dé, y anotar aquí la fecha y las condiciones.",
+  "repetidos": {
+    "mw-usumacinta-main": "usumacinta (T1 a T5)",
+    "mw-la-venta": "la-venta-integral-canon-rio-la-venta"
+  },
+  "paises": {
+    "mw-mid-chisay": "Guatemala",
+    "mw-lower-chisay": "Guatemala",
+    "mw-cahabon-far-upper": "Guatemala",
+    "mw-los-esclavos-top": "Guatemala",
+    "mw-selegua-2nd-canyon": "Guatemala"
+  }
+}

@@ -1685,4 +1685,11 @@ export default [
   ["⚠️ Un paso marcado con una X.", "⚠️ One spot marked with an X.", "⚠️ Un pas marcat amb una X.", "⚠️ Un passage marqué d'un X.", "⚠️ Un passaggio segnato con una X."],
   ["~⚠️ {n} pasos marcados con una X.", "⚠️ {n} spots marked with an X.", "⚠️ {n} passos marcats amb una X.", "⚠️ {n} passages marqués d'un X.", "⚠️ {n} passaggi segnati con una X."],
   ["En las guías suele ser un paso infranqueable, que hay que portear. RiverMap no dice dónde está: localízalo antes de embarcar.", "In guidebooks this usually means an unrunnable spot that must be portaged. RiverMap does not say where it is: locate it before you put in.", "A les guies sol ser un pas infranquejable, que cal portejar. RiverMap no diu on és: localitza'l abans d'embarcar.", "Dans les guides, c'est en général un passage infranchissable, à portager. RiverMap ne dit pas où il se trouve : repérez-le avant d'embarquer.", "Nelle guide di solito indica un passaggio non navigabile, da trasbordare. RiverMap non dice dove si trova: individualo prima di imbarcarti."],
+  ["Tramos de Mayan Whitewater", "Mayan Whitewater sections", "Trams de Mayan Whitewater", "Tronçons de Mayan Whitewater", "Tratti di Mayan Whitewater"],
+  ["Tramo de Mayan Whitewater", "Mayan Whitewater section", "Tram de Mayan Whitewater", "Tronçon de Mayan Whitewater", "Tratto di Mayan Whitewater"],
+  ["Ver en Mayan Whitewater ↗", "View on Mayan Whitewater ↗", "Veure a Mayan Whitewater ↗", "Voir sur Mayan Whitewater ↗", "Vedi su Mayan Whitewater ↗"],
+  ["Abrir el punto en Google Maps", "Open the point in Google Maps", "Obrir el punt a Google Maps", "Ouvrir le point dans Google Maps", "Apri il punto in Google Maps"],
+  ["Ubicación aproximada, sin verificar por Packrafting.cat.", "Approximate location, not verified by Packrafting.cat.", "Ubicació aproximada, sense verificar per Packrafting.cat.", "Position approximative, non vérifiée par Packrafting.cat.", "Posizione approssimativa, non verificata da Packrafting.cat."],
+  ["Todas las fuentes", "All sources", "Totes les fonts", "Toutes les sources", "Tutte le fonti"],
+  ["~unos {n} km", "about {n} km", "uns {n} km", "environ {n} km", "circa {n} km"],
 ];

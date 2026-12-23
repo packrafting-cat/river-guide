@@ -14,6 +14,7 @@ import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
+import { loadMayan, ICON as MW_ICON } from './mayan-layer.js?v=1';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -58,7 +59,7 @@ function syncUrl() {
   if (state.all) p.set('todos', '1');
   if (state.pending) p.set('pendientes', '1');
   if (state.done) p.set('realizados', '1');
-  if (state.onlyRm) p.set('fuente', 'rivermap'); else if (!layersOn.has('rivermap')) p.set('fuente', 'guia');
+  if (state.onlyRm) p.set('fuente', 'rivermap'); else if (!layersOn.has('rivermap') && !map.hasLayer(mayanLayer)) p.set('fuente', 'guia');
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
   const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
@@ -129,7 +130,7 @@ function syncLines(lines, want) {
 /** Orden en el lienzo, de abajo arriba: cauces de RiverMap, trazados propios, caudal y puntos. */
 function arrangeLines() {
   flowLayer.eachLayer((l) => l.bringToBack());
-  for (const lines of [trackLines, rmLines]) for (const l of lines.values()) if (map.hasLayer(l)) l.bringToBack();
+  for (const lines of [trackLines, rmLines, mwLines]) for (const l of lines.values()) if (map.hasLayer(l)) l.bringToBack();
 }
 
 // Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
@@ -172,7 +173,7 @@ function fillPoints(list, rm = []) {
   if (points) pairs = list.map((s) => [s.id, markers.get(s.id)]).concat(rm.map((s) => [s.id, s.m])).filter(([, m]) => m);
   else if (clusterOn) {
     pairs = list.filter((s) => s.p && ((tracks && tracksData?.[s.id]) || (flow && hasFlowLine(s))))
-      .concat(tracks ? rm.filter((s) => s.p && s.f && rmTracksData?.[s.id]) : []).map((s) => [s.id, ghost(s)]);
+      .concat(tracks ? rm.filter((s) => s.p && (s.mw ? mw.tracks[s.id] : s.f && rmTracksData?.[s.id])) : []).map((s) => [s.id, ghost(s)]);
   }
   const ms = pairs.map(([, m]) => m);
   // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
@@ -186,7 +187,7 @@ function fillPoints(list, rm = []) {
 }
 /** Pinta puntos, círculos, trazados y caudal. Los círculos van primero: deciden qué líneas se ven. */
 let painted = [];
-function paint(list = filtered(), rm = visibleRiverMap()) {
+function paint(list = filtered(), rm = visibleImported()) {
   painted = list;
   fillPoints(list, rm);
   renderTracks(list);
@@ -198,7 +199,7 @@ map.on('zoomend', () => {
   const z = Math.min(map.getZoom(), cluster.options.disableClusteringAtZoom);
   if (z === lineZoom) return;
   lineZoom = z;
-  if (clusterOn && painted.length + (rmAll?.length || 0)) { renderTracks(painted); renderFlow(painted); }
+  if (clusterOn && painted.length + (rmAll?.length || 0) + (mw?.sections.length || 0)) { renderTracks(painted); renderFlow(painted); }
 });
 /** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
 function setClustering(on) {
@@ -259,8 +260,18 @@ function renderRmTracks() {
   for (const s of list) if (!rmLines.has(s.id)) rmLines.set(s.id, rmTrackLine(s, rmTracksData[s.id]));
   if (syncLines(rmLines, new Set(list.map((s) => s.id)))) arrangeLines();
 }
+// Trazados de Mayan Whitewater: por zonas, solo las que están a la vista (mayan-layer.js).
+const mwLines = new Map();
+function renderMwTracks() {
+  const on = mw && map.hasLayer(tracksLayer) && map.hasLayer(mayanLayer);
+  if (on) mw.ensureTracks();
+  const list = on ? visibleMayan().filter((s) => mw.tracks[s.id] && !grouped(s)) : [];
+  for (const s of list) if (!mwLines.has(s.id)) mwLines.set(s.id, mw.line(s));
+  if (syncLines(mwLines, new Set(list.map((s) => s.id)))) arrangeLines();
+}
 function renderTracks(list) {
   renderRmTracks();
+  renderMwTracks();
   if (!tracksData) return;
   const showTracks = map.hasLayer(tracksLayer), showReturns = map.hasLayer(returnsLayer);
   const own = showTracks ? list.filter((s) => tracksData[s.id] && !grouped(s)) : [];
@@ -333,18 +344,36 @@ async function loadRiverMap() {
   rmAll = [...(file?.sections || []), ...(fresh?.sections || [])].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks, open: openTramo, canvas: CANVAS }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
-function rmFiltered() {
-  if (!rmAll || state.region || state.basin || state.flow.size || state.rating || state.blog || state.done || state.pending || expIds) return [];
-  return rmAll.filter((s) => (!state.country || inCountry(s, state.country)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
+const rmFiltered = () => importedFilter(rmAll);
+function importedFilter(from) {
+  if (!from || state.region || state.basin || state.flow.size || state.rating || state.blog || state.done || state.pending || expIds) return [];
+  return from.filter((s) => (!state.country || inCountry(s, state.country)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
     && (!state.kinds.size || state.kinds.has('river')) && matches(s, state.q));
 }
 function visibleRiverMap() {
   rmTracks.clearLayers();
   return map.hasLayer(riverMapLayer) && rmAll ? rmFiltered() : [];
 }
+// Tramos de Mayan Whitewater (sur de México y Centroamérica): mismos filtros que los de RiverMap. Llegan después del
+// mapa y, si no hay ninguno publicado, ni siquiera sale su casilla. Solo se guarda si se quita («rg-mayan»).
+const mayanLayer = L.layerGroup();
+let mw = null;
+const visibleMayan = () => (mw && map.hasLayer(mayanLayer) && !state.onlyRm ? importedFilter(mw.sections) : []);
+const visibleImported = () => visibleRiverMap().concat(visibleMayan());
+async function initMayan() {
+  mw = await loadMayan(L, { canvas: CANVAS, Line, map, onTracks: () => paint() });
+  if (!mw) return;
+  layersControl.addOverlay(mayanLayer, `${MW_ICON} Tramos de Mayan Whitewater`);
+  $('#f-source option[value="todas"]').textContent = 'Todas las fuentes';
+  map.on('moveend', () => { if (map.hasLayer(tracksLayer) && map.hasLayer(mayanLayer)) mw.ensureTracks(); });
+  let off = params.get('fuente') === 'guia';
+  try { off ||= localStorage.getItem('rg-mayan') === '0'; } catch { /* sin almacenamiento */ }
+  if (!off) map.addLayer(mayanLayer);
+}
 /** Filtro «Fuente»: guía propia, guía + RiverMap o solo RiverMap. Va unido a la capa del selector. */
 async function setSource(v) {
   state.onlyRm = v === 'rivermap';
+  if (mw && v !== 'rivermap') { if (v === 'guia') map.removeLayer(mayanLayer); else map.addLayer(mayanLayer); }
   if (v === 'guia') { if (map.hasLayer(riverMapLayer)) map.removeLayer(riverMapLayer); else render(); return; }
   await ensureRiverMap();
   if (map.hasLayer(riverMapLayer)) render(); else map.addLayer(riverMapLayer); // «overlayadd» guarda la capa y repinta
@@ -354,12 +383,13 @@ let credit = '';
 function syncCredit() {
   const own = !state.onlyRm && '<a href="https://www.packrafting.cat/">Packrafting.cat</a>';
   const rm = map.hasLayer(riverMapLayer) && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
-  const next = `Tramos: ${[own, rm].filter(Boolean).join(' · ')}`;
+  const mayan = map.hasLayer(mayanLayer) && !state.onlyRm && '<a href="https://www.mayanwhitewater.com/">Mayan Whitewater</a>';
+  const next = `Tramos: ${[own, rm, mayan].filter(Boolean).join(' · ')}`;
   if (next === credit) return;
   if (credit) map.attributionControl.removeAttribution(credit);
   map.attributionControl.addAttribution(credit = next);
 }
-const syncSource = () => { const el = $('#f-source'); if (el) el.value = state.onlyRm ? 'rivermap' : layersOn.has('rivermap') ? 'todas' : 'guia'; };
+const syncSource = () => { const el = $('#f-source'); if (el) el.value = state.onlyRm ? 'rivermap' : layersOn.has('rivermap') || map.hasLayer(mayanLayer) ? 'todas' : 'guia'; };
 const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
 async function loadExternal(key) {
   if (extLoaded[key]) return;
@@ -394,6 +424,11 @@ map.on('overlayadd overlayremove', async (e) => {
   if (e.layer === riverMapLayer) {
     if (e.type === 'overlayadd') { layersOn.add('rivermap'); await ensureRiverMap(); } else { layersOn.delete('rivermap'); state.onlyRm = false; }
     if (!booting) { setSettings({ rivermap: layersOn.has('rivermap') }); saveLayers(); }
+    syncSource(); refreshSelects(); render();
+    return;
+  }
+  if (e.layer === mayanLayer) {
+    try { if (e.type === 'overlayadd') localStorage.removeItem('rg-mayan'); else localStorage.setItem('rg-mayan', '0'); } catch { /* sin almacenamiento */ }
     syncSource(); refreshSelects(); render();
     return;
   }
@@ -492,7 +527,7 @@ let firstRender = true;
 function render({ fit = false } = {}) {
   syncCredit();
   const list = filtered();
-  const rm = visibleRiverMap();
+  const rm = visibleImported();
   paint(list, rm);
   $('#count').textContent = `${list.length + rm.length} tramos`;
   const n = activeFilterCount();
@@ -529,7 +564,7 @@ function countBy(list, key) {
 
 function refreshSelects() {
   const base = all.filter(byStatus);
-  const rm = layersOn.has('rivermap') && rmAll ? rmAll : [];
+  const rm = (layersOn.has('rivermap') && rmAll ? rmAll : []).concat(mw && map.hasLayer(mayanLayer) && !state.onlyRm ? mw.sections : []);
   fillSelect($('#f-country'), countCountries(state.onlyRm ? rm : base.concat(rm)), state.country, 'Todos');
   fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
   fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
@@ -648,14 +683,15 @@ function bindSearch() {
     if (q.length < 2) { results.hidden = true; return; }
     current = (state.onlyRm ? [] : all.filter((s) => byStatus(s) && matches(s, q))).slice(0, 8);
     if (map.hasLayer(riverMapLayer) && rmAll) current = current.concat(rmAll.filter((s) => matches(s, q))).slice(0, 8);
+    if (mw && map.hasLayer(mayanLayer) && !state.onlyRm) current = current.concat(mw.sections.filter((s) => matches(s, q))).slice(0, 8);
     active = -1;
     results.innerHTML = current.length
-      ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${colorFor(s)}"></i><span>${s.rm ? '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="RiverMap"> ' : ''}<b>${esc(s.r)}</b> · ${esc(s.s)}${s.hz ? ' <span title="Rápidos y peligros">⚠️</span>' : ''}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
+      ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${colorFor(s)}"></i><span>${s.rm ? '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="RiverMap"> ' : s.mw ? `${MW_ICON} ` : ''}<b>${esc(s.r)}</b> · ${esc(s.s)}${s.hz ? ' <span title="Rápidos y peligros">⚠️</span>' : ''}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
       : '<li class="empty">Sin resultados</li>';
     results.hidden = false;
   };
   const pick = (i) => { const s = current[i]; if (!s) return; results.hidden = true;
-    if (s.rm && !s.f) { map.setView(s.p, 12); s.m.openPopup(); return; }
+    if (s.mw || (s.rm && !s.f)) { map.setView(s.p, 12); s.m.openPopup(); return; }
     select(s.id, { fly: true }); };
 
   let t;
@@ -1012,6 +1048,7 @@ function initialView() {
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
   if (layersOn.has('caudales')) { map.addLayer(flowLayer); showFlowLayer(); }
   layersReady = true;
+  (window.requestIdleCallback || setTimeout)(() => initMayan());
   if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => paint());
   buildChips();
   refreshSelects();
