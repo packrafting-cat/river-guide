@@ -8,6 +8,8 @@
  *   POST   /api/auth/logout                  cierra la sesión de este navegador
  *   POST   /api/auth/register/options        { invite } → de quién es la invitación y reto para el alta
  *   POST   /api/auth/register/verify         { invite, credential, label } → gasta la invitación, guarda la passkey y entra
+ *   POST   /api/auth/register/info           { invite } → { name, member, email } de quién es, sin gastarla
+ *   POST   /api/auth/register/join           { invite } une una invitación de socio a la cuenta con la que he entrado
  *   POST   /api/auth/signup/options          { name } → reto para abrir una cuenta pública (papel «user»)
  *   POST   /api/auth/signup/verify           { credential, label } → crea la cuenta y entra
  *   PUT    /api/auth/account                 { name } cambia mi nombre                           (cuenta pública)
@@ -27,6 +29,12 @@
  *   POST   /api/auth/users/<id>/revoke       retira el acceso al momento                         (responsable)
  *   DELETE /api/auth/users/<id>              borra a alguien sin acceso                          (responsable)
  *   DELETE /api/auth/users/<id>/devices/<id> quita un dispositivo perdido                        (responsable)
+ *   GET    /api/auth/socios                  socios invitados                                    (responsable)
+ *   POST   /api/auth/socios                  { people: [{ name, email, number, paid, lang }] }   (responsable)
+ *   PUT    /api/auth/socios/<id>             { name?, email?, number?, paid?, lang? }            (responsable)
+ *   DELETE /api/auth/socios/<id>             lo quita de la lista                                (responsable)
+ *   GET    /api/auth/socios/<id>/preview     el email que recibiría, sin enviar nada             (responsable)
+ *   POST   /api/auth/socios/<id>/send        le envía la invitación                              (responsable)
  */
 import {
   AREAS, FRESH_SECONDS, ROLES, canRole, deny, ensureAuth, isAdminToken, now, openSession, personName, random, renewSession, sameOrigin, sessionCookie, sha, whoami,
@@ -36,6 +44,7 @@ import { cleanCredit } from '../../_lib/credits.js';
 import { deleteAccount, linkBrowser, signupAllowed, signupOpen } from '../../_lib/accounts.js';
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
+import { memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
 import { notifyAdmins, schema as pushSchema } from '../../_lib/push.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -83,7 +92,7 @@ async function invite(db, request, userId, kind, role) {
   return { url: `${new URL(request.url).origin}${role === 'user' ? (kind === 'recover' ? '/mi/#recuperar=' : '/mi/#alta=') : '/admin/accesos/alta/#'}${code}`, expires };
 }
 const openInvite = async (db, code) => (typeof code === 'string' && /^[\w-]{43}$/.test(code)
-  ? db.prepare("SELECT i.hash, i.recover, u.id, u.name, u.role FROM auth_invites i JOIN auth_users u ON u.id = i.user_id WHERE i.hash = ? AND i.used IS NULL AND i.expires > ? AND u.status != 'revoked'").bind(await sha(code), now()).first()
+  ? db.prepare("SELECT i.hash, i.recover, u.id, u.name, u.role, u.status FROM auth_invites i JOIN auth_users u ON u.id = i.user_id WHERE i.hash = ? AND i.used IS NULL AND i.expires > ? AND u.status != 'revoked'").bind(await sha(code), now()).first()
   : null);
 
 /** Otro responsable en activo, para no quedarse sin ninguno. */
@@ -117,14 +126,33 @@ async function login(request, env, db, step, body) {
   return json({ ok: true }, 200, { 'set-cookie': await openSession(db, { userId: saved.uid, credentialId: saved.id, role: saved.role }) });
 }
 
-async function register(request, env, db, step, body) {
+async function register(request, env, db, step, body, who) {
   const rp = relyingParty(request, env);
   if (!rp) return fail(`Abre el enlace en ${mainOrigin}`, 400, 'site');
   const inv = await openInvite(db, body.invite);
   if (!inv) return fail(BAD_INVITE, 410, 'invite');
+  // Solo las cuentas preparadas para un socio están sin estrenar y con el papel «user».
+  const member = inv.role === 'user' && inv.status === 'invited' ? await memberInvite(db, env, inv.id) : null;
+  if (step === 'info') return json({ name: inv.name, member: !!member, email: member?.email || null });
+  if (step === 'join') {
+    if (!member) return fail(BAD_INVITE, 410, 'invite');
+    if (!who?.id) return fail('Entra con tu passkey.', 401);
+    // Le pone un email de recuperación a la cuenta: hay que haber usado la passkey hace poco.
+    if (now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
+    const t = now();
+    if (!await db.prepare('UPDATE auth_invites SET used = ? WHERE hash = ? AND used IS NULL AND expires > ? RETURNING hash').bind(t, inv.hash, t).first()) return fail(BAD_INVITE, 410, 'invite');
+    await memberLink(db, env, member.row, who, t);
+    return json({ ok: true });
+  }
   const mine = await devicesOf(db, inv.id);
   if (!inv.recover && mine.length >= MAX_DEVICES) return fail(`Ya hay ${MAX_DEVICES} dispositivos. Quita uno antes de añadir otro.`, 409, 'full');
   if (step === 'options') {
+    if (member && 'name' in body) {
+      const name = personName(cleanCredit(body.name));
+      if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
+      await db.prepare("UPDATE auth_users SET name = ? WHERE id = ? AND status = 'invited'").bind(name, inv.id).run();
+      inv.name = name;
+    }
     return json({
       user: { name: inv.name, role: inv.role, first: !mine.length, recover: !!inv.recover },
       publicKey: creationOptions(rp, await newChallenge(db, 'register', inv.hash), inv, (inv.recover ? [] : mine).filter((d) => d.rp_id === rp.id).map((d) => d.id)),
@@ -145,6 +173,8 @@ async function register(request, env, db, step, body) {
     insertCredential(db, cred, inv.id, rp, body.label, t),
     db.prepare("UPDATE auth_users SET status = 'active' WHERE id = ? AND status = 'invited'").bind(inv.id),
   ]);
+  // La cuenta ya vale aunque esto falle.
+  if (member) await memberJoined(db, env, inv.id, t).catch((e) => console.error('socio:', e?.message));
   return json({ ok: true, devices: inv.recover ? 1 : mine.length + 1 }, 201, { 'set-cookie': await openSession(db, { userId: inv.id, credentialId: cred.id, role: inv.role }) });
 }
 
@@ -206,6 +236,7 @@ async function email(request, env, db, who, step, body) {
     const all = await indexes(env, await openEmail(env, c.enc, c.user_id));
     if (await db.prepare(`SELECT 1 AS x FROM auth_emails WHERE idx IN (${all.map(() => '?')}) AND user_id <> ?`).bind(...all, c.user_id).first()) return fail('Este email ya está en otra cuenta. Entra en ella con «He perdido mi dispositivo».', 409);
     await db.prepare('INSERT INTO auth_emails (user_id, enc, idx, created) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET enc = excluded.enc, idx = excluded.idx, created = excluded.created').bind(c.user_id, c.enc, c.idx, t).run();
+    await memberConfirmed(db, env, c.user_id, all, t).catch((e) => console.error('socio:', e?.message));
     return json({ ok: true });
   }
   if (!who?.id) return fail('Entra con tu passkey.', 401);
@@ -374,7 +405,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
 
   if (area === 'login' && m === 'POST' && ['options', 'verify'].includes(rest[0])) return login(request, env, db, rest[0], body);
-  if (area === 'register' && m === 'POST' && ['options', 'verify'].includes(rest[0])) return register(request, env, db, rest[0], body);
+  if (area === 'register' && m === 'POST' && ['options', 'verify', 'info', 'join'].includes(rest[0])) return register(request, env, db, rest[0], body, rest[0] === 'join' ? await whoami(request, env) : null);
   if (area === 'emergency' && m === 'POST') {
     if (!env.ADMIN_TOKEN) return fail('Falta la variable ADMIN_TOKEN en Cloudflare', 503);
     if (!isAdminToken(body.token, env)) return fail('La clave no es correcta.', 401);
@@ -410,11 +441,16 @@ export async function onRequest({ request, env, params, waitUntil }) {
     if (m === 'DELETE' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
     return account(request, db, who, body);
   }
-  if (area === 'devices' || area === 'users') {
-    if (area === 'users') { const no = await deny(request, env, 'accesos'); if (no) return no; }
+  if (area === 'devices' || area === 'users' || area === 'socios') {
+    if (area !== 'devices') { const no = await deny(request, env, 'accesos'); if (no) return no; }
     else if (!who?.id) return fail('Entra con tu passkey.', 401);
     // Un móvil olvidado con la sesión abierta no basta para dar ni quitar accesos.
     if (m !== 'GET' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
+    if (area === 'socios') {
+      if (!mailReady(env)) return fail('El email todavía no está disponible.', 503, 'mail');
+      const r = await members({ request, env, db, path: rest, body, notify: (x) => notifyAdmins(db, x) });
+      return r.error ? fail(r.error, r.status, r.code) : json(r.data, r.status || 200);
+    }
     return area === 'users' ? users(request, db, who, rest, body) : devices(request, db, who, rest, body);
   }
   return fail('no encontrado', 404);

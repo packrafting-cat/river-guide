@@ -3,6 +3,7 @@
  * Lo piden los workflows de caudales y de la hoja, y el Worker flow-cron si está activado: el primero que llega a partir de
  * las 8 lo envía y los demás no hacen nada. Complementa los avisos que salen al llegar cada cosa.
  */
+import { purgeMembers } from './members.js';
 import { notifyAdmins, schema } from './push.js';
 
 /** Horas de Madrid en las que se puede enviar. */
@@ -62,6 +63,7 @@ export async function sendDigest(db, now = Date.now(), notify = notifyAdmins) {
   const mine = await db.prepare("INSERT INTO config (k, v) VALUES ('digest', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v WHERE config.v < excluded.v").bind(day).run();
   if (!mine.meta.changes) return { result: 'hecho' };
   const retry = () => db.prepare("UPDATE config SET v = '' WHERE k = 'digest' AND v = ?").bind(day).run();
+  await purgeMembers(db, Math.floor(now / 1000)).catch((e) => console.error('socios:', e?.message));
   try {
     const work = await pendingWork(db);
     if (!work.length) return { result: 'nada' };

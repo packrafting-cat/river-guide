@@ -10,11 +10,14 @@ const saved = () => { try { return (JSON.parse(localStorage.getItem('rg-propuest
 let invite = (location.hash.match(/^#(?:alta|recuperar)=([\w-]{43})$/) || [])[1] || '';
 const recovering = location.hash.startsWith('#recuperar=');
 if (invite) history.replaceState(null, '', location.pathname);
+/** Invitación de socio: /mi/#socio=código. Crea la cuenta, o se une a la que ya esté abierta aquí. */
+let member = (location.hash.match(/^#socio=([\w-]{43})$/) || [])[1] || '', guest = null;
+if (member) history.replaceState(null, '', location.pathname);
 /** Confirmar el email: /mi/#correo=código. */
 let confirmCode = (location.hash.match(/^#correo=([\w-]{43})$/) || [])[1] || '';
 if (confirmCode) history.replaceState(null, '', location.pathname);
 const lang = () => document.documentElement.lang.slice(0, 2);
-let state = null, notice = '', good = false, show = !!confirmCode;
+let state = null, notice = '', good = false, show = !!(confirmCode || member);
 
 const CONFIRMED = 'Email confirmado. Ya puedes recuperar tu cuenta con él.';
 const me = async () => {
@@ -33,13 +36,19 @@ export const loadAccount = async () => {
       confirmCode = ''; notice = CONFIRMED; good = true; await me();
     } catch (x) { if (x.code !== 'press' && (x.status === 410 || x.status === 409)) { confirmCode = ''; notice = x.message; } }
   }
+  if (member && !guest) {
+    try {
+      guest = await call('register/info', 'POST', { invite: member });
+      if (!guest.member) { invite = member; member = ''; }
+    } catch (x) { if (x.status === 410) member = ''; notice = x.status === 410 ? 'Esta invitación ya se ha usado, ha caducado o hay otra más nueva. Mira si tienes un email más reciente o pídenos otra.' : x.message; }
+  }
   return state?.account || null;
 };
 
 /** unlinked: aportaciones de este navegador que no están en la cuenta. own: rutas propuestas que ya lo están. reload: vuelve a pintar la página. */
 export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   const a = state?.account;
-  if (!state || !state.passkeys || (!a && !state.signup && !invite && !confirmCode)) { el.remove(); return; }
+  if (!state || !state.passkeys || (!a && !state.signup && !invite && !confirmCode && !member)) { el.remove(); return; }
   const $ = (s) => el.querySelector(s);
   const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); m.classList.remove('is-good'); };
   const again = async (text = '', ok = false) => { notice = text; good = ok; await loadAccount(); await reload(); };
@@ -67,6 +76,38 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     return;
   }
   if (!supported()) { el.innerHTML = '<h2>👤 Tu cuenta</h2><p>Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.</p>' + msg; return; }
+  if (member && !guest) {
+    el.innerHTML = `<h2>👤 Tu cuenta de socio</h2>${msg}<button type="button" class="btn primary" data-retry>Reintentar</button>`;
+    on('[data-retry]', () => again());
+    return;
+  }
+  if (member) {
+    const done = async (text) => { member = ''; guest = null; await again(text, true); };
+    // Si el enlace ya no vale, se dice y se deja de ofrecer.
+    const use = async (fn) => { try { await fn(); } catch (x) { if (x.status !== 410) throw x; member = ''; guest = null; await again(x.message); return false; } return true; };
+    if (a) {
+      el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya tienes una cuenta abierta aquí:</p><p><b>${esc(a.name)}</b></p>
+        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p>`}
+        <button type="button" class="btn primary" data-unite>Unir a mi cuenta</button><p><button type="button" class="btn-link" data-logout>No soy yo: salir de esta cuenta</button></p>${msg}`;
+      on('[data-unite]', async () => { if (await use(() => call('register/join', 'POST', { invite: member }))) await done('Hecho: tu cuenta ya es de socio.'); });
+      on('[data-logout]', async () => { await call('logout', 'POST', {}); await again(); });
+      return;
+    }
+    el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya está preparada. Acepta y tu dispositivo te pedirá la huella, la cara o el PIN: así entrarás siempre, sin contraseña.</p>
+      <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(guest.name)}"></label><button class="btn primary">Aceptar y crear mi cuenta</button></form>
+      <p class="muted">Con este nombre saldrás en la guía cuando elijas aparecer.</p>
+      <p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta.</p>
+      <p><a href="/privacidad/">Política de privacidad</a></p>
+      <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}`;
+    const f = $('form');
+    f.onsubmit = act(f.querySelector('button'), async () => {
+      const name = f.elements.name.value.trim();
+      if (!name) { f.elements.name.focus(); throw new Error('Pon un nombre o alias.'); }
+      if (await use(async () => register(member, await call('register/options', 'POST', { invite: member, name }), deviceName()))) await done('¡Cuenta creada! Ya has entrado, y la próxima vez este dispositivo te recordará.');
+    });
+    on('[data-login]', async () => { await login(); await again(); });
+    return;
+  }
   if (invite && !a) {
     el.innerHTML = recovering
       ? `<h2>👤 Recuperar tu cuenta</h2><p>Entrarás desde este dispositivo, y los anteriores dejarán de tener acceso.</p><button type="button" class="btn primary" data-join>Usar este dispositivo</button>${msg}`
