@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
 import { embedHtml } from '../public/js/incrustado.js';
+import { riverMapUrl } from '../public/js/rivermap-enlace.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
@@ -82,7 +83,7 @@ export function creditsHtml(s) {
   const li = [];
   const lic = (id) => { const f = FUENTES.get(id); return f?.license && f.license.length < 60 && f.license !== '©' ? ` <small>(${esc(f.license)})</small>` : ''; };
   const src = (id, fallback) => { const f = FUENTES.get(id); return f ? `<a href="/fuentes/#${esc(id)}">${esc(f.name)}</a>${lic(id)}` : esc(fallback || id); };
-  if (s.rivermap) li.push(`<b>Datos del tramo:</b> <a href="https://rivermap.org/map/?inf=${s.rivermap.id}" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>${s.rivermap.date ? ` · extracto del ${esc(s.rivermap.date)}` : ''}. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.`);
+  if (s.rivermap) li.push(`<b>Datos del tramo:</b> <a href="${riverMapUrl(s.rivermap.id)}" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>${s.rivermap.date ? ` · extracto del ${esc(s.rivermap.date)}` : ''}. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');

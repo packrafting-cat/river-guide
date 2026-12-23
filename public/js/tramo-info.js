@@ -1,4 +1,5 @@
 import { embedHtml } from './incrustado.js';
+import { riverMapUrl } from './rivermap-enlace.js';
 // Datos de tramo que se pintan igual en la ficha del mapa (navegador) y en la ficha completa
 // (generada en Node por la sincronización): transporte y duración. Sin dependencias del navegador.
 
@@ -313,7 +314,7 @@ export function riverMapNote(s) {
   const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const kind = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' }[r.type];
   const spots = r.spots && `<span>Pasos concretos:</span> ${e(String(r.spots).replace(/^\(+|\)+$/g, ''))}`;
-  return `<p class="rm-note"><a class="rm-tag" href="https://rivermap.org/map/?inf=${Number(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${r.ban
+  return `<p class="rm-note"><a class="rm-tag" href="${riverMapUrl(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${r.ban
     ? '<div class="rm-ban"><b>⛔ Posible prohibición.</b> <span>RiverMap señala este tramo como prohibido o ilegal. Comprueba la normativa vigente antes de ir: puede no estar permitido navegarlo.</span></div>' : ''}${r.indirect
     ? '<p class="note">El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.</p>' : ''}`;
 }

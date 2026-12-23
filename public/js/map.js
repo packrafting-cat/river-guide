@@ -4,7 +4,7 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=18';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=19';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -12,7 +12,8 @@ import { hit } from './hit.js';
 import { abreCapa, cierraCapa } from './atras.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker, searchKey } from './rivermap-layer.js?v=5';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
+import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -811,7 +812,8 @@ async function select(id, { fly = true, first = false } = {}) {
   try {
     const d = await loadSection(id);
     if (state.selected !== id) return;
-    if (rmLinks[id] && !d.links?.rivermap) d.links = { ...d.links, rivermap: `https://rivermap.org/map/?inf=${rmLinks[id]}` };
+    if (rmLinks[id] && !d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapUrl(rmLinks[id]) };
+    else if (d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapLink(d.links.rivermap) };
     body.innerHTML = detailHtml(d);
     // 52 · Rápidos, peligros y otros puntos en el mapa (solo los situados).
     for (const p of (d.points || []).filter((x) => x.lat != null && /hazard|rapid|weir|portage/.test(x.type))) {

@@ -5,6 +5,7 @@ import { asRutas, endsOf, ownText } from './rivermap-layer.mjs';
 import { riverMapNote } from '../public/js/tramo-info.js';
 import { CONFIG, isRm } from '../public/js/config.js';
 import { creditsHtml } from './section-pages.mjs';
+import { riverMapId, riverMapLink } from '../public/js/rivermap-enlace.js';
 
 test('embarque y desembarque salen del nombre solo si está claro', () => {
   assert.deepEqual(endsOf('Clásico (Parzán - Bielsa)'), ['Parzán', 'Bielsa']);
@@ -32,7 +33,7 @@ test('la descripción escrita a mano se conserva; las frases automáticas no se 
 test('distintivo, prohibición y rutas de ficheros', () => {
   assert.equal(riverMapNote({}), '');
   const h = riverMapNote({ rivermap: { id: 7, spots: '(<b>V</b>)', ban: true } });
-  assert.match(h, /inf=7/); assert.match(h, /Posible prohibición/); assert.doesNotMatch(h, /<b>V/);
+  assert.match(h, /hinweise\.php\?id=7"/); assert.match(h, /Posible prohibición/); assert.doesNotMatch(h, /<b>V/);
   assert.ok(isRm('rm-7') && !isRm('rm-siete') && !isRm(null));
   assert.equal(CONFIG.sectionUrl('rm-7'), '/data/rivermap/rm-7.json');
   assert.equal(CONFIG.sectionUrl('ara-x'), '/data/sections/ara-x.json');
@@ -52,4 +53,12 @@ test('en un tramo de RiverMap no se ofrece editar la ficha ni pedir el artículo
   const rm = bar({ id: 'rm-7' }), own = bar({ id: 'ara-x' });
   assert.doesNotMatch(rm, /\/editar\/|data-want/); assert.match(rm, /data-fix/);
   assert.match(own, /\/editar\//); assert.match(own, /data-want/);
+});
+
+test('los enlaces a tramos van a su página, no al mapa: la app instalada de RiverMap ignora el tramo', () => {
+  const page = 'https://rivermap.org/hinweise.php?id=1121';
+  for (const u of ['https://rivermap.org/map/?inf=1121', 'https://rivermap.org/map/?inf=1121#qKz---XEmj', 'https://www.rivermap.org/map/?lang=fr&inf=1121', page]) {
+    assert.equal(riverMapLink(u), page); assert.equal(riverMapId(u), 1121);
+  }
+  for (const u of ['https://maps.app.goo.gl/abc?inf=3', 'https://rivermap.org/', null]) { assert.equal(riverMapLink(u), u); assert.equal(riverMapId(u), null); }
 });

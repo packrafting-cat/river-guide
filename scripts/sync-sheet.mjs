@@ -50,6 +50,7 @@ import { syncEvents } from './sync-events.mjs';
 import { pagePath, descentKey } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
+import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
@@ -483,7 +484,7 @@ function buildSection(get, id, sourceRow) {
       blog: hasPost ? blogLink : null,
       wikiloc: url(get('wikilocUrl')),
       myMaps: myMapsViewer(get('googleMapUrl')),
-      rivermap: url(get('riverMapUrl')),
+      rivermap: riverMapLink(url(get('riverMapUrl'))),
       // Eaux-Vives: «Eaux Vives Topo» enlaza a la página del río y «Eaux Vives Topo 2» al recorrido
       // (parcours). «eauxVivesUrl» trae uno u otro según la fila: se usa solo como respaldo.
       eauxVives: evRiver(url(get('__ev1'))) || evRiver(url(get('eauxVivesUrl'))),

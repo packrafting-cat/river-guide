@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { candidate, okPoint, km, simplify } from './rivermap-match.mjs';
+import { riverMapId as rmId } from '../../public/js/rivermap-enlace.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const EXTRACT = 'https://rivermap.org/public/ODBL/extract.json';
@@ -33,7 +34,6 @@ async function load(file, url) {
 
 /** Coordenada de la hoja («42,5», «42.5»). */
 const coord = (v) => (String(v ?? '').trim() ? Number(String(v).trim().replace(',', '.')) : null);
-const rmId = (u) => Number(String(u || '').match(/rivermap\.\w+\/.*?[?&]inf=(\d+)/i)?.[1]) || null;
 
 /** Nuestro recorrido por el río (sin vueltas a pie o en bici), para medir cuánto se solapan los tramos. */
 const tracks = await readJson(path.join(ROOT, 'public/data/tracks-all.json'), {});

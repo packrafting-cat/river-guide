@@ -1,6 +1,7 @@
 // Capa «RiverMap»: marcador y ficha de los tramos importados (datos ODbL de RiverMap, pestaña «RiverMap» de la hoja).
 import { colorFor } from './config.js?v=2';
 import { esc } from './data.js';
+import { riverMapUrl } from './rivermap-enlace.js';
 
 /** Texto para el buscador, normalizado como en data.js. */
 export const searchKey = (s) => `${s.r} ${s.s} ${s.c} rivermap`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -25,7 +26,7 @@ export function popupHtml(s, source) {
     ${desc ? `<p>${esc(desc)}</p>` : ''}
     ${s.va ? `<p><a href="/?t=${encodeURIComponent(s.va)}">Ver el tramo de la guía del que es variante</a></p>` : ''}
     <p><a href="${nav(s.p)}" target="_blank" rel="noopener">Ir al embarque</a>${s.e ? ` · <a href="${nav(s.e)}" target="_blank" rel="noopener">Ir al desembarque</a>` : ''}</p>
-    <p><a href="https://rivermap.org/map/?inf=${s.rm}" target="_blank" rel="noopener"><b>Ver en RiverMap ↗</b></a></p>
+    <p><a href="${riverMapUrl(s.rm)}" target="_blank" rel="noopener"><b>Ver en RiverMap ↗</b></a></p>
     <small>Fuente: <a href="${esc(source?.url || 'https://rivermap.org/')}" target="_blank" rel="noopener">RiverMap</a>, Riverzone y Jonathan Riddell · <a href="${esc(source?.licenseUrl || 'https://opendatacommons.org/licenses/odbl/1-0/')}" target="_blank" rel="noopener">ODbL</a> · trazado © OpenStreetMap</small></div>`;
 }
 /** Trazados de los tramos que aún no han pasado por la hoja: se piden al abrir la primera ficha. */

@@ -1,6 +1,7 @@
 // Validación de los tramos de RiverMap: semáforo, acciones en lote y deshacer. Lo decidido se guarda en /api/rivermap
 // y el Apps Script importar-rivermap.gs lo pasa a la hoja. Aquí no se publica ni se escribe nada en la hoja.
-import { flowText } from '/js/rivermap-layer.js?v=2';
+import { flowText } from '/js/rivermap-layer.js?v=6';
+import { riverMapUrl, riverMapLink } from '/js/rivermap-enlace.js';
 import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -76,7 +77,7 @@ async function open(d) {
   box.innerHTML = `<div class="map"></div><p class="muted"><span class="key" style="color:#d6336c"></span>RiverMap <span class="key" style="color:#1c7ed6;margin-left:10px"></span>Nuestro</p>
     <ul>${x.why.map((w) => `<li>${esc(w)}</li>`).join('')}${flowText(toFlow(x.flow)) ? `<li>Caudal: ${esc(flowText(toFlow(x.flow)))}</li>` : ''}${x.type !== 'section' ? `<li>Tipo: ${esc(x.type)}</li>` : ''}</ul>
     ${x.targets.length ? `<p><b>Tramos nuestros relacionados:</b></p><ul>${x.targets.map((t) => `<li>${t.map ? `<a href="/?t=${encodeURIComponent(t.id)}" target="_blank" rel="noopener">${esc(t.name)}</a>` : `${esc(t.name)} (sin publicar)`}${t.row ? ` · <a href="${SHEET}${t.row}" target="_blank" rel="noopener">fila ${t.row}</a>` : ''}</li>`).join('')}</ul>` : ''}
-    <p><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver en RiverMap ↗</a></p>
+    <p><a href="${esc(riverMapLink(x.url))}" target="_blank" rel="noopener">Ver en RiverMap ↗</a></p>
     <div class="acts">${x.targets.length ? `<select aria-label="Tramo nuestro">${x.targets.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}${t.row ? ` (fila ${t.row})` : ''}</option>`).join('')}</select><button type="button" data-one="same">Es el mismo</button>${x.p ? '<button type="button" data-one="variant">Es variante</button>' : ''}` : ''}
     ${x.p ? '<button type="button" class="main" data-one="add">Añadir</button>' : ''}<button type="button" data-one="later">Más tarde</button><button type="button" data-one="discard">Descartar</button>${st !== 'open' ? '<button type="button" data-one="none">Volver a revisar</button>' : ''}</div>`;
   paths ||= fetch('/data/rivermap-trazados.json').then((r) => r.json()).then((j) => j.paths || {}).catch(() => ({}));
@@ -190,6 +191,6 @@ async function noPath() {
   const l = await fetch('/data/rivermap-sin-cauce.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   if (!l.length) return;
   $('#nopath').hidden = false; $('#nopath-n').textContent = l.length;
-  $('#nopath-l').innerHTML = l.map((x) => `<li><a href="/?t=${esc(x.id)}" target="_blank" rel="noopener"><b>${esc(x.r)}</b> · ${esc(x.s)}</a> (${esc(x.c)}): ${esc(x.why)} · <a href="https://rivermap.org/map/?inf=${Number(x.rm)}" target="_blank" rel="noopener">RiverMap</a></li>`).join('');
+  $('#nopath-l').innerHTML = l.map((x) => `<li><a href="/?t=${esc(x.id)}" target="_blank" rel="noopener"><b>${esc(x.r)}</b> · ${esc(x.s)}</a> (${esc(x.c)}): ${esc(x.why)} · <a href="${riverMapUrl(x.rm)}" target="_blank" rel="noopener">RiverMap</a></li>`).join('');
 }
 gate('hoja', () => { noPath(); return load(); });
