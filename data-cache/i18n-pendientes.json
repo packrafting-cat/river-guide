@@ -1,6 +1,6 @@
 {
  "pages": 4262,
- "missing": 3452,
+ "missing": 3365,
  "list": [
   {
    "t": "RiverMap",
@@ -201,17 +201,6 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
-   "t": "Chequia",
-   "pages": 103,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/paises/chequia/"
-  },
-  {
    "t": "Rivières nature en France",
    "pages": 98,
    "langs": [
@@ -298,17 +287,6 @@
     "it"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
-  },
-  {
-   "t": "Eslovaquia",
-   "pages": 60,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/paises/eslovaquia/"
   },
   {
    "t": "Jules Galende",
@@ -496,17 +474,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Polonia",
-   "pages": 26,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/paises/"
   },
   {
    "t": "Andrés Sio González",
@@ -3301,6 +3268,39 @@
     "it"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Chievo - Ponte della Ferrovia",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
+  },
+  {
+   "t": "Forst (Lagundo - Marlengo)",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
+  },
+  {
+   "t": "Gola di Tel/Töllschlucht",
+   "pages": 7,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
   }
  ]
 }

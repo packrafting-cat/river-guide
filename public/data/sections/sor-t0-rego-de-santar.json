@@ -79,12 +79,12 @@
     "references": [
       {
         "src": "augas-galicia",
-        "id": "30440",
+        "id": "30441",
         "api": true,
         "name": "Augas de Galicia",
-        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
-        "label": "Sor",
-        "note": "Mide aguas abajo, cerca del final del tramo T1 Ambosores: recoge también el agua que entra por el camino."
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
+        "label": "Sor-Baixo",
+        "note": "Mide mucho más abajo, a unos 17 km en línea recta del desembarque: recoge también el agua que entra por el camino. Es la única estación del río Sor en servicio: la de Mañón ya no aparece en la red."
       }
     ]
   },

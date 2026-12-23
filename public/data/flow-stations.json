@@ -233,23 +233,14 @@
   },
   {
     "src": "augas-galicia",
-    "id": "30440",
-    "name": "Sor",
-    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
-    "tramos": [],
-    "referenceTramos": [
-      "sor-t0-rego-de-santar",
-      "sor-t1-ambosores",
-      "sor-t2-clasic"
-    ]
-  },
-  {
-    "src": "augas-galicia",
     "id": "30441",
     "name": "Sor-Baixo",
     "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
     "tramos": [],
     "referenceTramos": [
+      "sor-t0-rego-de-santar",
+      "sor-t1-ambosores",
+      "sor-t2-clasic",
       "sor-t3-clasic-lower",
       "sor-t4-school-run"
     ]
