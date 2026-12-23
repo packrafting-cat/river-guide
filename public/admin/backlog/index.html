@@ -49,13 +49,13 @@
     <div id="panel" hidden>
       <details id="doc" open>
         <summary>Documento <small id="count"></small></summary>
-        <div class="tools"><button type="button" id="copy2">Copiar en Markdown</button><a href="/api/backlog/md">Abrir como texto</a></div>
+        <div class="tools"><button type="button" id="copy2">Copiar en Markdown</button><button type="button" data-ai>Copiar instrucciones para la IA</button><a href="/api/backlog/md">Abrir como texto</a></div>
         <div id="md"></div>
       </details>
       <div class="bar"><button type="button" id="new" class="ok">Añadir tarea</button><input type="search" id="q" placeholder="Buscar tareas" aria-label="Buscar tareas"></div>
       <div class="tabs" id="tabs"></div>
       <div id="list"></div>
-      <div class="bar" style="margin-top:20px"><button type="button" id="reload">Actualizar</button><button type="button" id="copy">Copiar en Markdown</button><button type="button" id="imp">Importar</button><button type="button" id="me">Tu nombre</button></div>
+      <div class="bar" style="margin-top:20px"><button type="button" id="reload">Actualizar</button><button type="button" id="copy">Copiar en Markdown</button><button type="button" data-ai>Copiar instrucciones para la IA</button><button type="button" id="imp">Importar</button><button type="button" id="me">Tu nombre</button></div>
     </div>
   </main>
   <dialog id="edit" aria-labelledby="et"><form id="ef">
@@ -73,6 +73,6 @@
     <label>Texto<textarea id="text" placeholder="- [ ] **Título**: detalles"></textarea></label>
     <div class="acts"><button class="ok">Importar</button><button type="button" data-close>Cancelar</button></div>
   </form></dialog>
-  <script type="module" src="/admin/backlog/backlog.js?v=3"></script>
+  <script type="module" src="/admin/backlog/backlog.js?v=4"></script>
 </body>
 </html>

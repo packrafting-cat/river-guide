@@ -100,6 +100,17 @@ const copy = async () => {
   try { await navigator.clipboard.writeText(toMarkdown(tasks)); say('Backlog copiado en Markdown.'); } catch { say('El navegador no ha dejado copiar.', true); }
 };
 $('#copy').addEventListener('click', copy); $('#copy2').addEventListener('click', copy);
+// Lo que cada persona pega en las instrucciones de su IA.
+const FOR_AI = `El backlog común de River Guide está en
+${location.origin}/admin/backlog/
+Léelo antes de empezar (en texto: ${location.origin}/api/backlog/md).
+Al empezar una tarea, pásala a «En curso»; al acabar, a «Hecha».
+No uses el documento antiguo «Backlog River Guide».
+No copies el contenido del backlog al repositorio: es público.`;
+document.querySelectorAll('[data-ai]').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(FOR_AI); say('Instrucciones copiadas. Pégalas en las instrucciones de tu IA.'); } catch { say('El navegador no ha dejado copiar.', true); }
+  $('#msg').scrollIntoView({ block: 'nearest' });
+}));
 // El documento sale desplegado; si alguien lo pliega, se recuerda en ese navegador.
 $('#doc').open = ls('rg-backlog-doc') !== 'plegado';
 $('#doc').addEventListener('toggle', () => put('rg-backlog-doc', $('#doc').open ? 'abierto' : 'plegado'));
