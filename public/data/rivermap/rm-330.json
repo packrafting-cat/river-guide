@@ -1,0 +1,84 @@
+{
+  "id": "rm-330",
+  "river": "Doron de Champagny",
+  "section": "Laisonnay - Barrage après Chiserette",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Laisonnay",
+  "takeOut": "Barrage après Chiserette",
+  "start": [
+    45.45,
+    6.7766
+  ],
+  "end": [
+    45.4587,
+    6.7212
+  ],
+  "km": 4.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 420
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=330"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.7,
+    "matched": true
+  },
+  "page": "/rios/doron-de-champagny/laisonnay-barrage-apres-chiserette-rm330/",
+  "rivermap": {
+    "id": 330,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

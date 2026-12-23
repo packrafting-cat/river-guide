@@ -1,0 +1,114 @@
+{
+  "id": "rm-575",
+  "river": "Vecchio",
+  "section": "Bas (Pont de Noceta - Pont d'Ajuinta)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Noceta",
+  "takeOut": "Pont d'Ajuinta",
+  "start": [
+    42.2241,
+    9.2054
+  ],
+  "end": [
+    42.2275,
+    9.2428
+  ],
+  "km": 3.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 562
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "135",
+    "good": "180",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.35,
+        "gmin": 1.8,
+        "gmax": 1.8,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y902000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y902000101",
+        "label": "Le Vecchio à Venaco - Pont de Noceta",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=575",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/daec6cad-9067-4c5e-96db-c8d056a8ebe0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.7,
+    "matched": true
+  },
+  "page": "/rios/vecchio/bas-pont-de-noceta-pont-d-ajuinta-rm575/",
+  "rivermap": {
+    "id": 575,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

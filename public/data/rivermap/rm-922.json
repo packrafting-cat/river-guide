@@ -1,0 +1,114 @@
+{
+  "id": "rm-922",
+  "river": "Véronne",
+  "section": "Riom ès Montagnes - Retenue du barrage de Journiac",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Riom ès Montagnes",
+  "takeOut": "Retenue du barrage de Journiac",
+  "start": [
+    45.28,
+    2.6629
+  ],
+  "end": [
+    45.324,
+    2.6646
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 809
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "6",
+    "max": "7",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 6,
+        "gmax": 6,
+        "max": 7
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P055501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P055501001",
+        "label": "La Véronne à Riom-ès-Montagnes",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=922",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6,
+    "matched": true
+  },
+  "page": "/rios/veronne/riom-es-montagnes-retenue-du-barrage-de-journiac-rm922/",
+  "rivermap": {
+    "id": 922,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1183",
+  "river": "Linth",
+  "section": "Linthal - Rüti",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Linthal",
+  "takeOut": "Rüti",
+  "start": [
+    46.9267,
+    9.001
+  ],
+  "end": [
+    46.9339,
+    9.0112
+  ],
+  "km": 1.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 848
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1183",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ff3c40fb-afbf-5400-b187-8d4a6e53933e.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.2,
+    "matched": true
+  },
+  "page": "/rios/linth/linthal-ruti-rm1183/",
+  "rivermap": {
+    "id": 1183,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

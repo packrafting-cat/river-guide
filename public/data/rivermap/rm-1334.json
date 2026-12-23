@@ -1,0 +1,122 @@
+{
+  "id": "rm-1334",
+  "river": "Ardèche",
+  "section": "Aubenas (pont Jaune) - Vogüe",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Aubenas (pont Jaune)",
+  "takeOut": "Vogüe",
+  "start": [
+    44.6047,
+    4.4191
+  ],
+  "end": [
+    44.5444,
+    4.4123
+  ],
+  "km": 7.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1068
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 80,
+        "gmax": 200,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V501401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V501401001",
+        "label": "L'Ardèche à Vogüé",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1334",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/452e1baf-3ac5-4462-ae92-4fbc2bcfd51b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.9,
+    "matched": true
+  },
+  "page": "/rios/ardeche/aubenas-pont-jaune-vogue-rm1334/",
+  "rivermap": {
+    "id": 1334,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

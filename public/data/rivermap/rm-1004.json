@@ -1,0 +1,114 @@
+{
+  "id": "rm-1004",
+  "river": "Rance",
+  "section": "Notre Dame d'Orient - Balaguier",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Notre Dame d'Orient",
+  "takeOut": "Balaguier",
+  "start": [
+    43.8574,
+    2.6278
+  ],
+  "end": [
+    43.8967,
+    2.5785
+  ],
+  "km": 8.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 840
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "37",
+    "good": "60",
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.37,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": 0.9
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O375401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O375401001",
+        "label": "Le Rance à Saint-Sernin-sur-Rance",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1004",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cd8732bf-c1b9-4909-8886-b8902ff40c2e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.6,
+    "matched": true
+  },
+  "page": "/rios/rance/notre-dame-d-orient-balaguier-rm1004/",
+  "rivermap": {
+    "id": 1004,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

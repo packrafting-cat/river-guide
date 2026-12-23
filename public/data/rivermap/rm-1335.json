@@ -1,0 +1,84 @@
+{
+  "id": "rm-1335",
+  "river": "Boulogne",
+  "section": "Chateau de Boulogne - Saint Privat",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Chateau de Boulogne",
+  "takeOut": "Saint Privat",
+  "start": [
+    44.6895,
+    4.4386
+  ],
+  "end": [
+    44.6285,
+    4.4136
+  ],
+  "km": 10.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1079
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1335"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.2,
+    "matched": true
+  },
+  "page": "/rios/boulogne/chateau-de-boulogne-saint-privat-rm1335/",
+  "rivermap": {
+    "id": 1335,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

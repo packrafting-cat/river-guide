@@ -1,0 +1,114 @@
+{
+  "id": "rm-1215",
+  "river": "Chapeauroux",
+  "section": "Pont de Pierrefiche - Pont de la retenue d'Auroux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Pierrefiche",
+  "takeOut": "Pont de la retenue d'Auroux",
+  "start": [
+    44.6905,
+    3.7399
+  ],
+  "end": [
+    44.7377,
+    3.7351
+  ],
+  "km": 8.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 944
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "6",
+    "max": "8",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": 8
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K212301002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K212301002",
+        "label": "Le Chapeauroux à Pierrefiche - Pont de Baves",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 4,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1215",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.7,
+    "matched": true
+  },
+  "page": "/rios/chapeauroux/pont-de-pierrefiche-pont-de-la-retenue-d-auroux-rm1215/",
+  "rivermap": {
+    "id": 1215,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

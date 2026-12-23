@@ -1,0 +1,102 @@
+{
+  "id": "rm-1321",
+  "river": "Garbet",
+  "section": "Aulus les Bains - Alent",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Aulus les Bains",
+  "takeOut": "Alent",
+  "start": [
+    42.7934,
+    1.3308
+  ],
+  "end": [
+    42.8206,
+    1.3022
+  ],
+  "km": 4.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1131
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "95",
+    "good": "130",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.95,
+        "gmin": 1.3,
+        "gmax": 1.3,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1321",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4f04560e-a07f-419a-9cec-132d7973d800.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.3,
+    "matched": true
+  },
+  "page": "/rios/garbet/aulus-les-bains-alent-rm1321/",
+  "rivermap": {
+    "id": 1321,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

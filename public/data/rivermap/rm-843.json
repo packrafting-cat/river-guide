@@ -1,0 +1,97 @@
+{
+  "id": "rm-843",
+  "river": "Vézère",
+  "section": "Barrage de Treignac - Pont Lapeyre",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barrage de Treignac",
+  "takeOut": "Pont Lapeyre",
+  "start": [
+    45.5536,
+    1.8145
+  ],
+  "end": [
+    45.526,
+    1.737
+  ],
+  "km": 11.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 594
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P303101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P303101001",
+        "label": "La Vézère à Lestards [Monceaux]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=843"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.1,
+    "matched": true
+  },
+  "page": "/rios/vezere/barrage-de-treignac-pont-lapeyre-rm843/",
+  "rivermap": {
+    "id": 843,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

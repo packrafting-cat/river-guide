@@ -1,0 +1,102 @@
+{
+  "id": "rm-1330",
+  "river": "Auzène",
+  "section": "Pont d'Auzène - Le Moulinon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont d'Auzène",
+  "takeOut": "Le Moulinon",
+  "start": [
+    44.7949,
+    4.546
+  ],
+  "end": [
+    44.8162,
+    4.5963
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1134
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "9",
+    "max": "12",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 9,
+        "gmax": 9,
+        "max": 12
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1330",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/20a0d953-f7ed-3e73-bc3a-b66886ba228f.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.5,
+    "matched": true
+  },
+  "page": "/rios/auzene/pont-d-auzene-le-moulinon-rm1330/",
+  "rivermap": {
+    "id": 1330,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

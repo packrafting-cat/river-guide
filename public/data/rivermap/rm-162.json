@@ -1,0 +1,102 @@
+{
+  "id": "rm-162",
+  "river": "Weißach",
+  "section": "Golfparkstrecke (Aach - Brunnenau)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Aach",
+  "takeOut": "Brunnenau",
+  "start": [
+    47.523,
+    9.9642
+  ],
+  "end": [
+    47.5094,
+    9.9354
+  ],
+  "km": 3.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 224
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "13",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 13,
+        "gmax": 13,
+        "max": 20
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=162",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8394c19d-ad5c-5382-a990-d12324566789.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.2,
+    "matched": true
+  },
+  "page": "/rios/wei-ach/golfparkstrecke-aach-brunnenau-rm162/",
+  "rivermap": {
+    "id": 162,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

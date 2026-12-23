@@ -1,0 +1,114 @@
+{
+  "id": "rm-813",
+  "river": "Eyrieux",
+  "section": "Les Ollières sur Eyrieux - Pimpie",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Les Ollières sur Eyrieux",
+  "takeOut": "Pimpie",
+  "start": [
+    44.8042,
+    4.6145
+  ],
+  "end": [
+    44.8196,
+    4.6434
+  ],
+  "km": 3.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 670
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 15,
+        "gmax": 50,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V415401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V415401001",
+        "label": "L'Eyrieux aux Ollières-sur-Eyrieux",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=813",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/71b24f20-0560-4788-a425-c2379fb531f2.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.9,
+    "matched": true
+  },
+  "page": "/rios/eyrieux/les-ollieres-sur-eyrieux-pimpie-rm813/",
+  "rivermap": {
+    "id": 813,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

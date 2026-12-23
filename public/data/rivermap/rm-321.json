@@ -1,0 +1,97 @@
+{
+  "id": "rm-321",
+  "river": "Usses",
+  "section": "Ponts de la Caille - Pont de Chosal",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponts de la Caille",
+  "takeOut": "Pont de Chosal",
+  "start": [
+    46.0142,
+    6.1039
+  ],
+  "end": [
+    46.0267,
+    6.0745
+  ],
+  "km": 3.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 266
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V111401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V111401001",
+        "label": "Les Usses à Musièges [Pont des Douattes]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=321"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.2,
+    "matched": true
+  },
+  "page": "/rios/usses/ponts-de-la-caille-pont-de-chosal-rm321/",
+  "rivermap": {
+    "id": 321,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

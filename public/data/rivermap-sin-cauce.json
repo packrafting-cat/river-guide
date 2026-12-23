@@ -1,0 +1,178 @@
+[
+ {
+  "id": "rm-925",
+  "rm": 925,
+  "r": "Maronne",
+  "s": "Saint Martin Valmeroux - Retenue d'Enchanet (D42)",
+  "c": "Francia",
+  "p": [
+   45.1155,
+   2.4232
+  ],
+  "e": [
+   45.0719,
+   2.2616
+  ],
+  "why": "el desembarque está a 0.8 km del río"
+ },
+ {
+  "id": "rm-1402",
+  "rm": 1402,
+  "r": "Etna",
+  "s": "Etnesenn - Brendabrua",
+  "c": "Noruega",
+  "p": [
+   61.0901,
+   9.5047
+  ],
+  "e": [
+   61.0396,
+   9.5515
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-1403",
+  "rm": 1403,
+  "r": "Etna",
+  "s": "Brendabrua - Hestkinn",
+  "c": "Noruega",
+  "p": [
+   61.0395,
+   9.5515
+  ],
+  "e": [
+   61.0064,
+   9.5588
+  ],
+  "why": "el embarque está a 0.7 km del río"
+ },
+ {
+  "id": "rm-1509",
+  "rm": 1509,
+  "r": "Rotvolla",
+  "s": "Bergskardstølen - Brendabrua",
+  "c": "Noruega",
+  "p": [
+   61.0851,
+   9.5723
+  ],
+  "e": [
+   61.0396,
+   9.5516
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-4816",
+  "rm": 4816,
+  "r": "Cuileig",
+  "s": "Upper",
+  "c": "Reino Unido",
+  "p": [
+   57.7447,
+   -5.0584
+  ],
+  "e": [
+   57.7593,
+   -5.0344
+  ],
+  "why": "el desembarque está a 0.5 km del río"
+ },
+ {
+  "id": "rm-4938",
+  "rm": 4938,
+  "r": "Aubonne",
+  "s": "Poudrerie - Lac",
+  "c": "Suiza",
+  "p": [
+   46.4876,
+   6.4037
+  ],
+  "e": [
+   46.4643,
+   6.3863
+  ],
+  "why": "el desembarque está a 0.6 km del río"
+ },
+ {
+  "id": "rm-4910",
+  "rm": 4910,
+  "r": "Ebron",
+  "s": "Sendon - Confluence avec le Drac",
+  "c": "Francia",
+  "p": [
+   44.8241,
+   5.6696
+  ],
+  "e": [
+   44.8777,
+   5.6834
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-4800",
+  "rm": 4800,
+  "r": "Avon",
+  "s": "Glasgow",
+  "c": "Reino Unido",
+  "p": [
+   55.7039,
+   -3.9892
+  ],
+  "e": [
+   55.7895,
+   -4.0217
+  ],
+  "why": "el desembarque está a 1.0 km del río"
+ },
+ {
+  "id": "rm-4806",
+  "rm": 4806,
+  "r": "Blackwater",
+  "s": "Perthshire",
+  "c": "Reino Unido",
+  "p": [
+   56.6965,
+   -3.4092
+  ],
+  "e": [
+   56.5626,
+   -3.3973
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-5091",
+  "rm": 5091,
+  "r": "Poprad",
+  "s": "Stará Ľubovňa - Mníšek nad Popradom",
+  "c": "Eslovaquia",
+  "p": [
+   49.3054,
+   20.6823
+  ],
+  "e": [
+   49.415,
+   20.7273
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-5043",
+  "rm": 5043,
+  "r": "Irati",
+  "s": "Chalet Pedro - Lac d'Iraty",
+  "c": "España",
+  "p": [
+   43.037,
+   -1.075
+  ],
+  "e": [
+   43.0046,
+   -1.1434
+  ],
+  "why": "el cauce no lleva el nombre de ese río en OpenStreetMap"
+ }
+]

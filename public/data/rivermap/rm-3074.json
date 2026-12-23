@@ -1,0 +1,102 @@
+{
+  "id": "rm-3074",
+  "river": "Civasola",
+  "section": "1° ponte verso Gravagna - Confluenza Magra",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "1° ponte verso Gravagna",
+  "takeOut": "Confluenza Magra",
+  "start": [
+    44.4427,
+    9.941
+  ],
+  "end": [
+    44.4233,
+    9.9232
+  ],
+  "km": 4.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1324
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3074",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/48534fed-6f90-4f80-a84a-5f7b3f93404d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.2,
+    "matched": true
+  },
+  "page": "/rios/civasola/1-ponte-verso-gravagna-confluenza-magra-rm3074/",
+  "rivermap": {
+    "id": 3074,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

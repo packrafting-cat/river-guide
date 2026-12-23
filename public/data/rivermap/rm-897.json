@@ -1,0 +1,84 @@
+{
+  "id": "rm-897",
+  "river": "Ruisseau de Loubanère",
+  "section": "Espinchal (Pont D128) - Pont de Chanterelle",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Espinchal (Pont D128)",
+  "takeOut": "Pont de Chanterelle",
+  "start": [
+    45.3938,
+    2.8573
+  ],
+  "end": [
+    45.3827,
+    2.8127
+  ],
+  "km": 4.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 743
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=897"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.5,
+    "matched": true
+  },
+  "page": "/rios/ruisseau-de-loubanere/espinchal-pont-d128-pont-de-chanterelle-rm897/",
+  "rivermap": {
+    "id": 897,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

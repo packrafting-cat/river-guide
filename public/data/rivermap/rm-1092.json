@@ -1,0 +1,102 @@
+{
+  "id": "rm-1092",
+  "river": "Dourdou",
+  "section": "Arnac sur Dourdou - Brusque, VVF de Céras",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Arnac sur Dourdou",
+  "takeOut": "Brusque, VVF de Céras",
+  "start": [
+    43.7254,
+    2.929
+  ],
+  "end": [
+    43.7566,
+    2.9569
+  ],
+  "km": 8.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 903
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "85",
+    "good": "110",
+    "max": "125",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.85,
+        "gmin": 1.1,
+        "gmax": 1.1,
+        "max": 1.25
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1092",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5eecff15-f026-4ee9-a0e3-81b3026f403b.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.2,
+    "matched": true
+  },
+  "page": "/rios/dourdou/arnac-sur-dourdou-brusque-vvf-de-ceras-rm1092/",
+  "rivermap": {
+    "id": 1092,
+    "type": "section",
+    "spots": "(III+,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

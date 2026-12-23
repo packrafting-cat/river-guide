@@ -22,7 +22,8 @@
 .lead { max-width: 640px; font-size: 18px; line-height: 1.5; color: #d6e6ee; margin: 0; }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .btn.big { font-size: 16px; padding: 12px 18px; }
-.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+/* Letra blanca solo sobre la cabecera oscura; en el resto de la página, el botón normal de app.css. */
+.hero-guide .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; max-width: 720px; }
 .stats div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; }
 .stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9fb8c4; }
@@ -38,6 +39,12 @@
 .country-head:hover { background: #f0faf9; }
 .country-head h3 { margin: 0; font-size: 18px; }
 .country-head span { font-size: 13px; color: var(--muted); }
+.country-rm { display: flex; align-items: center; gap: 7px; padding: 9px 16px; font-size: 13px; color: var(--ink); text-decoration: none; }
+.country-rm:hover { text-decoration: underline; }
+.country-rm + ul { border-top: 1px solid var(--line); }
+.hero-guide .lead a { color: inherit; }
+.stats dd small { display: block; font-size: 12px; font-weight: 500; color: #c9d9e1; }
+.rm-credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .country ul { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .country li a { display: inline-block; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; }
 .country li a:hover { background: var(--deep); color: #fff; }
@@ -105,6 +112,13 @@
 .sections li small { display: block; color: var(--muted); font-size: 12px; }
 .gb { font-style: normal; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px; min-width: 46px; text-align: center; flex: none; }
 .bm { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex: none; }
+.bm.rm { background: #e6eef7; color: #1d4f86; }
+.sections li a.card .th-rm { background: var(--bg) url(/img/fuentes/rivermap.png) center / 22px no-repeat; }
+.rm-more { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: var(--muted); padding-left: 19px; background: url(/img/fuentes/rivermap.png) left center / 14px no-repeat; }
+.place-rm { margin: 8px 0 0; font-size: 14px; }
+.place-rm a { color: inherit; }
+/* Con más de 2.000 tarjetas, el navegador solo pinta los grupos que están cerca de la pantalla. */
+.page-index .az-group { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .bm.pub { background: #e3f4f2; color: #0f6f68; }
 .bm.draft { background: #fff1d6; color: #8a5a00; }
 .river-map { display: block; padding: 6px 16px 12px; font-size: 13px; font-weight: 600; color: var(--deep-2); text-decoration: none; }
@@ -117,6 +131,8 @@
 .idx-tools select { font: inherit; font-weight: 400; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 .az-wide a { min-width: 0; font-weight: 600; font-size: 13px; }
 .az-group h2 small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+#idx-more { display: none; }
+@media (max-width: 720px) { #idx-more { display: inline-flex; } #idx-more ~ label { display: none; } .idx-tools.open #idx-more ~ label { display: flex; } }
 @media (max-width: 720px) { .idx-tools label { width: 100%; justify-content: space-between; } .idx-tools select { flex: 1; max-width: 70%; } }
 
 /* Calendario de descensos */
@@ -200,6 +216,7 @@ a.cal-item:hover b { text-decoration: underline; }
 .me-tabs a { color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 20px; border-radius: 999px; transition: background .15s; }
 .me-tabs a:hover { background: rgba(255,255,255,.15); }
 .me-tabs a[aria-current] { background: #fff; color: var(--deep); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+@media (max-width: 720px) { .me-tabs { flex-wrap: wrap; border-radius: 20px; } .me-tabs a { font-size: 15px; padding: 8px 14px; } }
 
 /* Compañeros de ruta (/companeros/, filtros de índices y expediciones) */
 .idx-cp { display: inline-flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 14px; }
@@ -245,3 +262,9 @@ a.cal-item:hover b { text-decoration: underline; }
 .idx-recent-kind.is-new { color:#145c40; background:#d9f3e5; }
 .idx-recent-kind.is-descent { color:#1b5378; background:#dceef8; }
 .idx-recent-date { line-height:1.55; }
+
+/* /privacidad/ */
+.prv .sect { max-width: 760px; padding: 26px 0 0; }
+.prv .sect h2 { font-size: 21px; }
+.prv ul { margin: 8px 0 0; padding-left: 20px; }
+.prv li { margin: 0 0 10px; line-height: 1.55; overflow-wrap: anywhere; }

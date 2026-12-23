@@ -1,0 +1,102 @@
+{
+  "id": "rm-3111",
+  "river": "Ombrone",
+  "section": "Molino di Pari - Sasso d'Ombrone",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Molino di Pari",
+  "takeOut": "Sasso d'Ombrone",
+  "start": [
+    43.0754,
+    11.3649
+  ],
+  "end": [
+    42.9347,
+    11.322
+  ],
+  "km": 24.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1360
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "25",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.25,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3111",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dd7eeae1-a788-455e-8516-48d225f192f1.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 24.8,
+    "matched": true
+  },
+  "page": "/rios/ombrone/molino-di-pari-sasso-d-ombrone-rm3111/",
+  "rivermap": {
+    "id": 3111,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "rm-5181",
+  "river": "Lyon",
+  "section": "Upper",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    56.5423,
+    -4.5171
+  ],
+  "end": [
+    56.5454,
+    -4.4503
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1597
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": null,
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": null,
+        "gmax": null,
+        "max": 1
+      }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "14949",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14949",
+        "label": "Moar",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5181",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/75ab0bd4-6ae9-41a7-86dc-31696b11bf3d.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5,
+    "matched": true
+  },
+  "page": "/rios/lyon/upper-rm5181/",
+  "rivermap": {
+    "id": 5181,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

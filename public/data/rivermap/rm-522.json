@@ -1,0 +1,102 @@
+{
+  "id": "rm-522",
+  "river": "Windauer Ache",
+  "section": "Mauthaus - Lendwirt",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Mauthaus",
+  "takeOut": "Lendwirt",
+  "start": [
+    47.387,
+    12.2169
+  ],
+  "end": [
+    47.416,
+    12.1914
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 470
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "95",
+    "good": "120",
+    "max": "145",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.95,
+        "gmin": 1.2,
+        "gmax": 1.2,
+        "max": 1.45
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=522",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/163f960a-7cfb-5f7e-8390-7043ba3e6279.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5,
+    "matched": true
+  },
+  "page": "/rios/windauer-ache/mauthaus-lendwirt-rm522/",
+  "rivermap": {
+    "id": 522,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

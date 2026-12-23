@@ -1,0 +1,102 @@
+{
+  "id": "rm-743",
+  "river": "Lignon du Velay",
+  "section": "Pont de l'Enceinte - Montelly",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de l'Enceinte",
+  "takeOut": "Montelly",
+  "start": [
+    45.1637,
+    4.1701
+  ],
+  "end": [
+    45.2017,
+    4.1673
+  ],
+  "km": 10.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 606
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "20",
+    "max": "25",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.2,
+        "gmax": 0.2,
+        "max": 0.25
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=743",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d8125b6a-49cf-42b5-9437-a889419bab84.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.7,
+    "matched": true
+  },
+  "page": "/rios/lignon-du-velay/pont-de-l-enceinte-montelly-rm743/",
+  "rivermap": {
+    "id": 743,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

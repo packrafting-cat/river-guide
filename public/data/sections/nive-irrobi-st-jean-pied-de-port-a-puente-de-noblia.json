@@ -82,15 +82,15 @@
     "min": "30",
     "good": "50-150",
     "max": "450",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 50,
-        "gmax": 150,
-        "max": 450
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.5,
+        "max": 4.5
       }
     ],
     "station": {
@@ -171,7 +171,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nive-o-errobi-pais-vasco-frances",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-nive-errobi-ascarat-paso-de-roland-campo-slalom-178909867",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19pBWyGfkFcHpml6D-1TFQfWVuDJb6m4",
-    "rivermap": "https://rivermap.org/map/?inf=5040#lat=43.27770&lng=-1.35526&styled=1&zoom=13.25340&topic=geo",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5040",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/grande-nive",
     "video": "https://www.youtube.com/watch?v=gKp2osaTzfw",
     "photos": "https://photos.app.goo.gl/fxijvComYH2VY3Xf9",
@@ -533,9 +533,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
-    "basis": "pendiente media de 4 m/km y dificultad"
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
   }
 }

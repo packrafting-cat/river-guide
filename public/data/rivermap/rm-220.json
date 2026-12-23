@@ -1,0 +1,102 @@
+{
+  "id": "rm-220",
+  "river": "Isorno",
+  "section": "Bagni di Cravegia - Comologno",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bagni di Cravegia",
+  "takeOut": "Comologno",
+  "start": [
+    46.1976,
+    8.5407
+  ],
+  "end": [
+    46.2,
+    8.5758
+  ],
+  "km": 3.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 281
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "25",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 30,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=220",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4bd933f4-3822-5ccb-a76b-90495b988ab1.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.3,
+    "matched": true
+  },
+  "page": "/rios/isorno/bagni-di-cravegia-comologno-rm220/",
+  "rivermap": {
+    "id": 220,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

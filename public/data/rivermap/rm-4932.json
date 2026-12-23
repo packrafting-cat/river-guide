@@ -1,0 +1,102 @@
+{
+  "id": "rm-4932",
+  "river": "Weißach",
+  "section": "Oberste (Ehrenschwanger Tal)",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.521,
+    10.1051
+  ],
+  "end": [
+    47.5106,
+    10.0614
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1470
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "11",
+    "max": "14",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 11,
+        "gmax": 11,
+        "max": 14
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4932",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/54dd63ba-f206-5b72-ac1e-e62923ff49a2.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/wei-ach/oberste-ehrenschwanger-tal-rm4932/",
+  "rivermap": {
+    "id": 4932,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

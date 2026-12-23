@@ -423,6 +423,13 @@
   "matched": true,
   "at": "2026-12-22T19:59:27.728Z"
  },
+ "aveyron-compolibat-villefranche-de-rouergue": {
+  "key": "558e0ad042dd",
+  "status": "ok",
+  "km": 18.47,
+  "matched": true,
+  "at": "2026-12-23T10:20:15.185Z"
+ },
  "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey": {
   "key": "7c407ff25edb",
   "status": "ok",
@@ -2628,6 +2635,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:04.000Z"
  },
+ "noguera-pallaresa-sort-gerri-de-la-sal": {
+  "key": "1f8cf3ec0811",
+  "status": "ok",
+  "km": 28.23,
+  "matched": true,
+  "at": "2026-12-23T10:19:36.204Z"
+ },
  "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco": {
   "key": "b317697454eb",
   "status": "ok",
@@ -3075,6 +3089,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:14:46.384Z"
  },
+ "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet": {
+  "key": "21371755aefe",
+  "status": "ok",
+  "km": 21.28,
+  "matched": true,
+  "at": "2026-12-23T10:19:42.641Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
   "status": "ok",
@@ -3248,6 +3269,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:45.085Z"
+ },
+ "sor-t0-rego-de-santar": {
+  "key": "0c9ea7a2136e",
+  "status": "fail",
+  "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
+  "tries": 3,
+  "at": "2026-12-23T17:43:44.054Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",

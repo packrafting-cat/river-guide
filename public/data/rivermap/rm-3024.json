@@ -1,0 +1,102 @@
+{
+  "id": "rm-3024",
+  "river": "Savena",
+  "section": "Villa - Molino Grillara",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Villa",
+  "takeOut": "Molino Grillara",
+  "start": [
+    44.2146,
+    11.2805
+  ],
+  "end": [
+    44.254,
+    11.2825
+  ],
+  "km": 5.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1192
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3024",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/07c320ca-29f0-4ede-91f0-3be4c2df08f3.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.6,
+    "matched": true
+  },
+  "page": "/rios/savena/villa-molino-grillara-rm3024/",
+  "rivermap": {
+    "id": 3024,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

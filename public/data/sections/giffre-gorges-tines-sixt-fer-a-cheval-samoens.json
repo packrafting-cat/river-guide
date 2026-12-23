@@ -66,16 +66,8 @@
     "min": "38",
     "good": "47-35",
     "max": "75",
-    "units": null,
+    "units": "cm",
     "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 10,
-        "max": 50,
-        "gmin": 20,
-        "gmax": 40
-      },
       {
         "src": "RiverApp",
         "on": "h",
@@ -144,7 +136,7 @@
     "blog": "https://blog.packrafting.cat/packraft-a-les-gorges-tines-rio-le-giffre-de-sixt-fer-a-cheval-a-samoens",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-le-guifre-an-gorges-de-tignes-september-2022-121121607",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1mJNZrvJQViXZX1D4_b3ajjHZSKHpbhM",
-    "rivermap": "https://rivermap.org/map/?inf=313#mKv---XoCMTFC0yx6Yk9-P6JUs-O",
+    "rivermap": "https://rivermap.org/hinweise.php?id=313",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/giffre",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/giffre/parcours:994",
     "video": "https://youtu.be/eoe3efBf90s?si=CGLpk85Dd2Kvhz0e",

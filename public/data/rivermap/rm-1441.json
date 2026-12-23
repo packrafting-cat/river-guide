@@ -1,0 +1,97 @@
+{
+  "id": "rm-1441",
+  "river": "Bés",
+  "section": "Barles - Esclangon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barles",
+  "takeOut": "Esclangon",
+  "start": [
+    44.2639,
+    6.2694
+  ],
+  "end": [
+    44.1966,
+    6.2763
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1234
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "X122501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X122501001",
+        "label": "Le Bès à la Javie [Esclangon-Péroure]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1441"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/bes/barles-esclangon-rm1441/",
+  "rivermap": {
+    "id": 1441,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "rm-921",
+  "river": "Petite Rhue",
+  "section": "Pont D678 - Retenue du barrage de Journiac",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont D678",
+  "takeOut": "Retenue du barrage de Journiac",
+  "start": [
+    45.3123,
+    2.6807
+  ],
+  "end": [
+    45.324,
+    2.6646
+  ],
+  "km": 2.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 729
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P052401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P052401001",
+        "label": "La Petite Rhue à Marchastel [Pont de la Rodde]",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 4,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=921",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.6,
+    "matched": true
+  },
+  "page": "/rios/petite-rhue/pont-d678-retenue-du-barrage-de-journiac-rm921/",
+  "rivermap": {
+    "id": 921,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

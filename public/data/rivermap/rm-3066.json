@@ -1,0 +1,102 @@
+{
+  "id": "rm-3066",
+  "river": "Ambra",
+  "section": "Pogi - Molino di Mezzo",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pogi",
+  "takeOut": "Molino di Mezzo",
+  "start": [
+    43.4662,
+    11.6146
+  ],
+  "end": [
+    43.4918,
+    11.6177
+  ],
+  "km": 5.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1288
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "120",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3066",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/902577e4-63f8-47bb-8618-0cd5ea577a5c.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.6,
+    "matched": true
+  },
+  "page": "/rios/ambra/pogi-molino-di-mezzo-rm3066/",
+  "rivermap": {
+    "id": 3066,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

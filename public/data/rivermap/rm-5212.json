@@ -1,0 +1,114 @@
+{
+  "id": "rm-5212",
+  "river": "Lez",
+  "section": "Audressein - Engomer",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Audressein",
+  "takeOut": "Engomer",
+  "start": [
+    42.932,
+    1.0249
+  ],
+  "end": [
+    42.9483,
+    1.0588
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1679
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O048401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O048401001",
+        "label": "Le Lez à Engomer [Balaguères]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5212",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f018c9c8-728a-4ebb-9c33-6199597f37de.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/lez/audressein-engomer-rm5212/",
+  "rivermap": {
+    "id": 5212,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "rm-1185",
+  "river": "Vanoi",
+  "section": "Alto (Ponte Serrai - Centralina)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte Serrai",
+  "takeOut": "Centralina",
+  "start": [
+    46.2116,
+    11.6414
+  ],
+  "end": [
+    46.2047,
+    11.6612
+  ],
+  "km": 1.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 912
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1185",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b378393b-193f-4316-bed3-4f960c8dd45c"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.9,
+    "matched": true
+  },
+  "page": "/rios/vanoi/alto-ponte-serrai-centralina-rm1185/",
+  "rivermap": {
+    "id": 1185,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

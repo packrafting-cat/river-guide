@@ -1,0 +1,102 @@
+{
+  "id": "rm-1525",
+  "river": "Bingselva",
+  "section": "Svartbekk - Steinsrud",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Svartbekk",
+  "takeOut": "Steinsrud",
+  "start": [
+    59.8755,
+    9.7156
+  ],
+  "end": [
+    59.8654,
+    9.8317
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1217
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 20
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1525",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ad326164-7448-5698-a664-c0ded7a0042b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/bingselva/svartbekk-steinsrud-rm1525/",
+  "rivermap": {
+    "id": 1525,
+    "type": "section",
+    "spots": "(IV-V)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

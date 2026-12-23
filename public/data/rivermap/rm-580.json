@@ -1,0 +1,102 @@
+{
+  "id": "rm-580",
+  "river": "Fium Orbo",
+  "section": "Haut (Cavo - Parc accrobranche)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Cavo",
+  "takeOut": "Parc accrobranche",
+  "start": [
+    42.0781,
+    9.2053
+  ],
+  "end": [
+    42.1001,
+    9.2429
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 427
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": "60",
+    "max": "80",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": 0.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=580",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/45f41668-0191-35f6-bb0a-536599e88dc0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5,
+    "matched": true
+  },
+  "page": "/rios/fium-orbo/haut-cavo-parc-accrobranche-rm580/",
+  "rivermap": {
+    "id": 580,
+    "type": "section",
+    "spots": "(V+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

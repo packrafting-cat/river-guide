@@ -1,0 +1,85 @@
+{
+  "id": "rm-1230",
+  "river": "Cordevole",
+  "section": "Alto (Pian di Salisei - Sopracordevole)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pian di Salisei",
+  "takeOut": "Sopracordevole",
+  "start": [
+    46.4698,
+    11.9641
+  ],
+  "end": [
+    46.4547,
+    11.9838
+  ],
+  "km": 2.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 882
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1230",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/fc5f1924-bd39-3267-b4ca-8290d1dbd68f"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.6,
+    "matched": true
+  },
+  "page": "/rios/cordevole/alto-pian-di-salisei-sopracordevole-rm1230/",
+  "rivermap": {
+    "id": 1230,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

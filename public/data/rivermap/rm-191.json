@@ -1,0 +1,114 @@
+{
+  "id": "rm-191",
+  "river": "Valserine",
+  "section": "Chézery - Pont du Dragon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Chézery",
+  "takeOut": "Pont du Dragon",
+  "start": [
+    46.2234,
+    5.8677
+  ],
+  "end": [
+    46.1952,
+    5.8381
+  ],
+  "km": 4.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 165
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "14",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 14,
+        "gmax": 14,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V101503001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V101503001",
+        "label": "La Valserine à Chézery-Forens [Chézery]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=191",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/846d19c8-1921-326c-ae20-f6b3e268b279.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.4,
+    "matched": true
+  },
+  "page": "/rios/valserine/chezery-pont-du-dragon-rm191/",
+  "rivermap": {
+    "id": 191,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

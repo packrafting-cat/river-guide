@@ -1,0 +1,84 @@
+{
+  "id": "rm-608",
+  "river": "Erymanthos",
+  "section": "Upper 1 (Tripotama - Lambia power station)",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tripotama",
+  "takeOut": "Lambia power station",
+  "start": [
+    37.8672,
+    21.8896
+  ],
+  "end": [
+    37.8284,
+    21.8239
+  ],
+  "km": 9.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 504
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=608"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.2,
+    "matched": true
+  },
+  "page": "/rios/erymanthos/upper-1-tripotama-lambia-power-station-rm608/",
+  "rivermap": {
+    "id": 608,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "rm-4811",
+  "river": "Carron",
+  "section": "Easter Ross",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.8857,
+    -4.4309
+  ],
+  "end": [
+    57.886,
+    -4.3876
+  ],
+  "km": 2.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1468
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "80",
+    "good": "100",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 0.85,
+        "gmax": 1.4,
+        "max": 1.8
+      }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234305",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234305",
+        "label": "Sgodachail",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4811",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/59ba0665-4f0f-58ba-970d-62f922fc8e95.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.8,
+    "matched": true
+  },
+  "page": "/rios/carron/easter-ross-rm4811/",
+  "rivermap": {
+    "id": 4811,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1202",
+  "river": "Fersina",
+  "section": "Gola dell'Orco",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.0817,
+    11.1753
+  ],
+  "end": [
+    46.0752,
+    11.1518
+  ],
+  "km": 2.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 851
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "30",
+    "max": "45",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.3,
+        "gmax": 0.3,
+        "max": 0.45
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1202",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/eef573c8-c3a5-416f-92df-caa7fbbe0cab.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.2,
+    "matched": true
+  },
+  "page": "/rios/fersina/gola-dell-orco-rm1202/",
+  "rivermap": {
+    "id": 1202,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

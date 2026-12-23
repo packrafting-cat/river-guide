@@ -1,0 +1,102 @@
+{
+  "id": "rm-1252",
+  "river": "Gardon de Mialet",
+  "section": "Pont de Falguière - Passerelle submersible des Plans",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Falguière",
+  "takeOut": "Passerelle submersible des Plans",
+  "start": [
+    44.128,
+    3.8918
+  ],
+  "end": [
+    44.1244,
+    3.9145
+  ],
+  "km": 3.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 941
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "30",
+    "max": "60",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 60
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1252",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e0bf709e-8fa6-44b3-a5bd-a995cb2f411c.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.2,
+    "matched": true
+  },
+  "page": "/rios/gardon-de-mialet/pont-de-falguiere-passerelle-submersible-des-plans-rm1252/",
+  "rivermap": {
+    "id": 1252,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

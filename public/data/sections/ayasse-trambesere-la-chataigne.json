@@ -65,14 +65,14 @@
     "min": "30",
     "good": "35-50",
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 35,
-        "gmax": 50,
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.5,
         "max": null
       }
     ]
@@ -116,7 +116,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=625#sKD---9vNe2RFV5c-QDIel7Ey0uupa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=625",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ayasse",
     "riverApp": "https://www.riverapp.net/en/river/566d7e033264590d562f0978",
     "wwGuide": "https://whitewater.guide/regions/337f5be2-4242-11e8-aa0e-3f61b7eeb291/sections/347b5ad2-4242-11e8-aa0e-f3bbfc38185e",

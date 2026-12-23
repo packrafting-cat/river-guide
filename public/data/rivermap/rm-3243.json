@@ -1,0 +1,102 @@
+{
+  "id": "rm-3243",
+  "river": "Talvera/Talfer",
+  "section": "Bolzano Città / Stadtstrecke Bozen",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.5126,
+    11.3508
+  ],
+  "end": [
+    46.4893,
+    11.3425
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1327
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "25",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 25,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3243",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/44350ae3-d0c4-4414-bb7c-fbf45d3a7f7e.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3,
+    "matched": true
+  },
+  "page": "/rios/talvera-talfer/bolzano-citta-stadtstrecke-bozen-rm3243/",
+  "rivermap": {
+    "id": 3243,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

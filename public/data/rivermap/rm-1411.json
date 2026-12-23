@@ -1,0 +1,102 @@
+{
+  "id": "rm-1411",
+  "river": "Imsa",
+  "section": "Upper (Søndre Imssjøen - )",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    61.5481,
+    10.6616
+  ],
+  "end": [
+    61.5289,
+    10.7336
+  ],
+  "km": 4.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1034
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "12",
+    "max": "18",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 12,
+        "gmax": 12,
+        "max": 18
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1411",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/fca44011-4b19-5abb-b4a4-bef93bf27fea.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.8,
+    "matched": true
+  },
+  "page": "/rios/imsa/upper-s-ndre-imssj-en-rm1411/",
+  "rivermap": {
+    "id": 1411,
+    "type": "section",
+    "spots": "(III-IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

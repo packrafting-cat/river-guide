@@ -1,0 +1,102 @@
+{
+  "id": "rm-63",
+  "river": "Rhône / Rotten",
+  "section": "Serpentinen - Gletsch-Oberwald",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Serpentinen",
+  "takeOut": "Gletsch-Oberwald",
+  "start": [
+    46.5557,
+    8.3564
+  ],
+  "end": [
+    46.5353,
+    8.3504
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "VI",
+  "gmin": 6,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 5
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "1,5",
+    "good": "2,5",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 1.5,
+        "gmin": 2.5,
+        "gmax": 2.5,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=63",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/377b21de-7546-52fc-af5a-28f1423f8e6b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3,
+    "matched": true
+  },
+  "page": "/rios/rhone-rotten/serpentinen-gletsch-oberwald-rm63/",
+  "rivermap": {
+    "id": 63,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

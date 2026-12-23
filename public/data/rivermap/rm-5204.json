@@ -1,0 +1,114 @@
+{
+  "id": "rm-5204",
+  "river": "Mimente",
+  "section": "Pont des Crozes - St Julien d'Arpaon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont des Crozes",
+  "takeOut": "St Julien d'Arpaon",
+  "start": [
+    44.2799,
+    3.6968
+  ],
+  "end": [
+    44.3013,
+    3.6636
+  ],
+  "km": 4.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1669
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "150",
+    "good": "170",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.5,
+        "gmin": 1.55,
+        "gmax": 2,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O308435001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O308435001",
+        "label": "La Mimente à Cassagnas",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5204",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/12760159-6679-4b1f-b5c8-f199fc84538d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.7,
+    "matched": true
+  },
+  "page": "/rios/mimente/pont-des-crozes-st-julien-d-arpaon-rm5204/",
+  "rivermap": {
+    "id": 5204,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

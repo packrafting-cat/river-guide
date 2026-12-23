@@ -1,0 +1,102 @@
+{
+  "id": "rm-649",
+  "river": "San Bernardino",
+  "section": "Ponte Casletto - Centrale di Rovegro",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte Casletto",
+  "takeOut": "Centrale di Rovegro",
+  "start": [
+    45.9928,
+    8.483
+  ],
+  "end": [
+    45.9672,
+    8.4961
+  ],
+  "km": 3.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 472
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "190",
+    "good": "250",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.2,
+        "gmax": 3,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=649",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/43d6a447-de37-476f-a667-22ab9beaeaeb.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.6,
+    "matched": true
+  },
+  "page": "/rios/san-bernardino/ponte-casletto-centrale-di-rovegro-rm649/",
+  "rivermap": {
+    "id": 649,
+    "type": "section",
+    "spots": "(V,VI)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

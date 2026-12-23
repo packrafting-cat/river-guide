@@ -1,0 +1,114 @@
+{
+  "id": "rm-732",
+  "river": "Savinja",
+  "section": "Ljubno - Nazarje",
+  "country": "Eslovenia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ljubno",
+  "takeOut": "Nazarje",
+  "start": [
+    46.3678,
+    14.8028
+  ],
+  "end": [
+    46.3286,
+    14.8601
+  ],
+  "km": 7.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 652
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "60",
+    "max": "120",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 60,
+        "gmax": 60,
+        "max": 120
+      }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H6060",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H6060_g_1.html",
+        "label": "Nazarje",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 7,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=732",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a8a36c0c-f691-47ae-b43d-5262ac58d49c.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.7,
+    "matched": true
+  },
+  "page": "/rios/savinja/ljubno-nazarje-rm732/",
+  "rivermap": {
+    "id": 732,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

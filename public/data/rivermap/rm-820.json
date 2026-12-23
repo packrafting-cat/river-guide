@@ -1,0 +1,114 @@
+{
+  "id": "rm-820",
+  "river": "Corrèze",
+  "section": "Sarran (Pont de Rouffiat) - Corrèze (Camping)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.4111,
+    1.9174
+  ],
+  "end": [
+    45.3724,
+    1.8802
+  ],
+  "km": 7.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 672
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "45",
+    "good": "80",
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.2
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P335252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P335252001",
+        "label": "La Corrèze à Corrèze",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=820",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.2,
+    "matched": true
+  },
+  "page": "/rios/correze/sarran-pont-de-rouffiat-correze-camping-rm820/",
+  "rivermap": {
+    "id": 820,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

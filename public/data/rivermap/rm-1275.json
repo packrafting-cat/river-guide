@@ -1,0 +1,102 @@
+{
+  "id": "rm-1275",
+  "river": "Podgorna",
+  "section": "Standard",
+  "country": "Polonia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    50.8064,
+    15.6729
+  ],
+  "end": [
+    50.8184,
+    15.6797
+  ],
+  "km": 1.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1093
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "120",
+    "good": "130",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.3,
+        "gmax": 1.3,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1275",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/eb31cca5-f4d1-5c95-881e-b3076b24d414.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.5,
+    "matched": true
+  },
+  "page": "/rios/podgorna/standard-rm1275/",
+  "rivermap": {
+    "id": 1275,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

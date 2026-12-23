@@ -1,0 +1,114 @@
+{
+  "id": "rm-844",
+  "river": "Vézère",
+  "section": "Vigeois - Estivaux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Vigeois",
+  "takeOut": "Estivaux",
+  "start": [
+    45.3825,
+    1.5134
+  ],
+  "end": [
+    45.3218,
+    1.4749
+  ],
+  "km": 10.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 676
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "30",
+    "max": "60",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 60
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P320101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P320101001",
+        "label": "La Vézère à Voutezac [Le Saillant]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=844",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d439fd99-4624-4c94-9620-548d3f79fdc6.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.7,
+    "matched": true
+  },
+  "page": "/rios/vezere/vigeois-estivaux-rm844/",
+  "rivermap": {
+    "id": 844,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

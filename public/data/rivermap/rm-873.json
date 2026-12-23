@@ -1,0 +1,114 @@
+{
+  "id": "rm-873",
+  "river": "Doux",
+  "section": "Gorges (Pont des Etroits - Pont du Duzon)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont des Etroits",
+  "takeOut": "Pont du Duzon",
+  "start": [
+    45.0585,
+    4.7327
+  ],
+  "end": [
+    45.059,
+    4.7838
+  ],
+  "km": 10.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 773
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "12",
+    "good": "26",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 12,
+        "gmin": 26,
+        "gmax": 26,
+        "max": 40
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V372401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V372401001",
+        "label": "Le Doux à Colombier-le-Vieux",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=873",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6466f179-2266-30d9-ba3d-0aff3bd52a4c.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.8,
+    "matched": true
+  },
+  "page": "/rios/doux/gorges-pont-des-etroits-pont-du-duzon-rm873/",
+  "rivermap": {
+    "id": 873,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

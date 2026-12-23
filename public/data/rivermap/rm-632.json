@@ -1,0 +1,85 @@
+{
+  "id": "rm-632",
+  "river": "Kamneitikos (Lakmos/Acheloos)",
+  "section": "Steel bridge above the dam south of Pira - Lefeika",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Steel bridge above the dam south of Pira",
+  "takeOut": "Lefeika",
+  "start": [
+    39.5437,
+    21.3621
+  ],
+  "end": [
+    39.4726,
+    21.3096
+  ],
+  "km": 16.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 517
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=632",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/50783c5d-259b-3dcf-8661-7f2ea6e9e55e"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 16.1,
+    "matched": true
+  },
+  "page": "/rios/kamneitikos-lakmos-acheloos/steel-bridge-above-the-dam-south-of-pira-lefeika-rm632/",
+  "rivermap": {
+    "id": 632,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

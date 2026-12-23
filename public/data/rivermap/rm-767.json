@@ -1,0 +1,102 @@
+{
+  "id": "rm-767",
+  "river": "Leiblach",
+  "section": "Obernützenbrugg - Burgstall",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Obernützenbrugg",
+  "takeOut": "Burgstall",
+  "start": [
+    47.6336,
+    9.8144
+  ],
+  "end": [
+    47.5967,
+    9.7759
+  ],
+  "km": 7.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 681
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "22",
+    "max": "35",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 22,
+        "gmax": 22,
+        "max": 35
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=767",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/22713144-7cb5-58a9-8cea-51f44ca3b3db.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.5,
+    "matched": true
+  },
+  "page": "/rios/leiblach/obernutzenbrugg-burgstall-rm767/",
+  "rivermap": {
+    "id": 767,
+    "type": "section",
+    "spots": "(IV-)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

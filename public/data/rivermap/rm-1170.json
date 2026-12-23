@@ -1,0 +1,102 @@
+{
+  "id": "rm-1170",
+  "river": "Rolava",
+  "section": "Černá Voda - Nejdek",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Černá Voda",
+  "takeOut": "Nejdek",
+  "start": [
+    50.3743,
+    12.7006
+  ],
+  "end": [
+    50.3408,
+    12.7152
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 881
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "90",
+    "good": "105",
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.05,
+        "gmax": 1.05,
+        "max": 1.2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1170",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9abeddf8-eaed-40b0-9133-6076d3152e5c.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5,
+    "matched": true
+  },
+  "page": "/rios/rolava/cerna-voda-nejdek-rm1170/",
+  "rivermap": {
+    "id": 1170,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

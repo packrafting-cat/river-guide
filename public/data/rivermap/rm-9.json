@@ -1,0 +1,102 @@
+{
+  "id": "rm-9",
+  "river": "Murg",
+  "section": "Münchwilen - Aumühle",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Münchwilen",
+  "takeOut": "Aumühle",
+  "start": [
+    47.4756,
+    8.9965
+  ],
+  "end": [
+    47.541,
+    8.8964
+  ],
+  "km": 12.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 47
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "10",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 10,
+        "gmax": 10,
+        "max": 15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=9",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9cccd52a-52c8-5e60-a0eb-7c370484a0b6.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.7,
+    "matched": true
+  },
+  "page": "/rios/murg/munchwilen-aumuhle-rm9/",
+  "rivermap": {
+    "id": 9,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-776",
+  "river": "Lignon du Forez",
+  "section": "Pont Neuf (D110) - Pont du Diable",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont Neuf (D110)",
+  "takeOut": "Pont du Diable",
+  "start": [
+    45.6839,
+    3.9005
+  ],
+  "end": [
+    45.6957,
+    3.9358
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 629
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "95",
+    "good": "102",
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.95,
+        "gmin": 1.02,
+        "gmax": 1.02,
+        "max": 1.1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=776",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/54321abd-20b4-4c54-98f3-41615ee819b9.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4,
+    "matched": true
+  },
+  "page": "/rios/lignon-du-forez/pont-neuf-d110-pont-du-diable-rm776/",
+  "rivermap": {
+    "id": 776,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

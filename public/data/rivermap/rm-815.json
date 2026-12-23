@@ -1,0 +1,102 @@
+{
+  "id": "rm-815",
+  "river": "Doustre",
+  "section": "Pont sous Salins - Champagnac la Nouaille (Pont D60E)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.342,
+    2.0237
+  ],
+  "end": [
+    45.31,
+    2.0203
+  ],
+  "km": 4.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 618
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "55",
+    "good": "90",
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.55,
+        "gmin": 0.9,
+        "gmax": 0.9,
+        "max": 1.2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=815",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.8,
+    "matched": true
+  },
+  "page": "/rios/doustre/pont-sous-salins-champagnac-la-nouaille-pont-d60e-rm815/",
+  "rivermap": {
+    "id": 815,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-3000",
+  "river": "Aveto",
+  "section": "Diga di Boschi - Ruffinati",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Diga di Boschi",
+  "takeOut": "Ruffinati",
+  "start": [
+    44.5874,
+    9.4203
+  ],
+  "end": [
+    44.6326,
+    9.4047
+  ],
+  "km": 7.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1272
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "205",
+    "good": "210",
+    "max": "225",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2.05,
+        "gmin": 2.1,
+        "gmax": 2.1,
+        "max": 2.25
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3000",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/72381bb7-1577-407b-b373-fdfeb2552916.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.5,
+    "matched": true
+  },
+  "page": "/rios/aveto/diga-di-boschi-ruffinati-rm3000/",
+  "rivermap": {
+    "id": 3000,
+    "type": "section",
+    "spots": "(V+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

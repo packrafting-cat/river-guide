@@ -1,0 +1,102 @@
+{
+  "id": "rm-989",
+  "river": "Chavanon",
+  "section": "Gorges (Pont D1089 - Lac de Bort les Orgues)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont D1089",
+  "takeOut": "Lac de Bort les Orgues",
+  "start": [
+    45.6516,
+    2.5232
+  ],
+  "end": [
+    45.5446,
+    2.5181
+  ],
+  "km": 20.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 781
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": "80",
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=989",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 20.9,
+    "matched": true
+  },
+  "page": "/rios/chavanon/gorges-pont-d1089-lac-de-bort-les-orgues-rm989/",
+  "rivermap": {
+    "id": 989,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
+}

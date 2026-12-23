@@ -1,0 +1,114 @@
+{
+  "id": "rm-5010",
+  "river": "Gave d'Oloron",
+  "section": "Oloron - Moumour",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Oloron",
+  "takeOut": "Moumour",
+  "start": [
+    43.1943,
+    -0.6085
+  ],
+  "end": [
+    43.2209,
+    -0.6544
+  ],
+  "km": 5.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1609
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "80",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.4,
+        "gmax": 1.2,
+        "max": 1.6
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q700291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q700291001",
+        "label": "Le Gave d'Oloron à Oloron-Sainte-Marie [Pont SNCF]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5010",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.7,
+    "matched": true
+  },
+  "page": "/rios/gave-d-oloron/oloron-moumour-rm5010/",
+  "rivermap": {
+    "id": 5010,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

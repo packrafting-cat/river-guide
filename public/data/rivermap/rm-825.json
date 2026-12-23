@@ -1,0 +1,102 @@
+{
+  "id": "rm-825",
+  "river": "Vianon",
+  "section": "Saint Hilaire Luc - Retenue de la Luzège",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Saint Hilaire Luc",
+  "takeOut": "Retenue de la Luzège",
+  "start": [
+    45.3646,
+    2.2043
+  ],
+  "end": [
+    45.3179,
+    2.1831
+  ],
+  "km": 8.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 663
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "80",
+    "good": "110",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 1.1,
+        "gmax": 1.1,
+        "max": 1.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=825",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.1,
+    "matched": true
+  },
+  "page": "/rios/vianon/saint-hilaire-luc-retenue-de-la-luzege-rm825/",
+  "rivermap": {
+    "id": 825,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

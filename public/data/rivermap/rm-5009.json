@@ -1,0 +1,102 @@
+{
+  "id": "rm-5009",
+  "river": "Gave d'Oloron",
+  "section": "Navarrenx - Monfort",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Navarrenx",
+  "takeOut": "Monfort",
+  "start": [
+    43.3233,
+    -0.7642
+  ],
+  "end": [
+    43.377,
+    -0.8509
+  ],
+  "km": 11.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1662
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "80",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.4,
+        "gmax": 1.2,
+        "max": 1.6
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5009",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.2,
+    "matched": true
+  },
+  "page": "/rios/gave-d-oloron/navarrenx-monfort-rm5009/",
+  "rivermap": {
+    "id": 5009,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

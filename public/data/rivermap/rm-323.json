@@ -1,0 +1,114 @@
+{
+  "id": "rm-323",
+  "river": "Menoge",
+  "section": "Pont de Bonne - Bassin de slalom d'Annemasse",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Bonne",
+  "takeOut": "Bassin de slalom d'Annemasse",
+  "start": [
+    46.1656,
+    6.3218
+  ],
+  "end": [
+    46.169,
+    6.2722
+  ],
+  "km": 5.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 257
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 40
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V023502001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V023502001",
+        "label": "La Menoge à Bonne [Pont D 198]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=323",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6d225bc7-2ed8-3187-bec5-37e6a41aa165.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.2,
+    "matched": true
+  },
+  "page": "/rios/menoge/pont-de-bonne-bassin-de-slalom-d-annemasse-rm323/",
+  "rivermap": {
+    "id": 323,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

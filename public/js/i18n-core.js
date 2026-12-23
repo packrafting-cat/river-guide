@@ -18,6 +18,7 @@ export const decode = (s) => s.replace(/&nbsp;/g, '\u00a0').replace(/&#39;|&#x27
 export function makeTranslator(dict) {
   const exact = new Map();
   const patterns = [];
+  const seen = new Map();
   for (const [k, v] of Object.entries(dict || {})) {
     if (!v) continue;
     if (k.startsWith('~')) {
@@ -77,7 +78,8 @@ export function makeTranslator(dict) {
   function text(s) {
     const t = norm(s);
     if (!t || !/[A-Za-zÀ-ÿ]/.test(t)) return s;
-    const tr = one(t);
+    let tr = seen.get(t); // en los índices, los mismos textos salen cientos de veces
+    if (tr === undefined) { tr = one(t); if (seen.size > 5000) seen.clear(); seen.set(t, tr); }
     if (tr === t) return s;
     const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
     return lead + tr + trail;

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1462",
+  "river": "Gave d'Ossau",
+  "section": "Buzy - Herrère",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Buzy",
+  "takeOut": "Herrère",
+  "start": [
+    43.1192,
+    -0.4752
+  ],
+  "end": [
+    43.1568,
+    -0.5649
+  ],
+  "km": 12.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1231
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "18",
+    "good": "45",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.18,
+        "gmin": 0.35,
+        "gmax": 0.75,
+        "max": 1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1462",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/998d8785-9585-346a-b513-65689649e020.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.9,
+    "matched": true
+  },
+  "page": "/rios/gave-d-ossau/buzy-herrere-rm1462/",
+  "rivermap": {
+    "id": 1462,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

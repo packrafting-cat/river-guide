@@ -1,0 +1,102 @@
+{
+  "id": "rm-960",
+  "river": "Gulling",
+  "section": "Obere Waldschlucht (Hinterauer - Mündung Mittereggenbach)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Hinterauer",
+  "takeOut": "Mündung Mittereggenbach",
+  "start": [
+    47.4818,
+    14.2754
+  ],
+  "end": [
+    47.4947,
+    14.1831
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 731
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=960",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d4256877-3db6-3d66-ae09-99ec6c2d6cfd.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9,
+    "matched": true
+  },
+  "page": "/rios/gulling/obere-waldschlucht-hinterauer-mundung-mittereggenbach-rm960/",
+  "rivermap": {
+    "id": 960,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

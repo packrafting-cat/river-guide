@@ -1,0 +1,102 @@
+{
+  "id": "rm-1034",
+  "river": "Villgratenbach",
+  "section": "Standardstrecke",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.8032,
+    12.3846
+  ],
+  "end": [
+    46.7663,
+    12.4283
+  ],
+  "km": 6.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 800
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "160",
+    "good": "170",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.6,
+        "gmin": 1.7,
+        "gmax": 1.7,
+        "max": 1.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1034",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/264f43be-70d5-5377-a4db-f1a71faf91b8.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.3,
+    "matched": true
+  },
+  "page": "/rios/villgratenbach/standardstrecke-rm1034/",
+  "rivermap": {
+    "id": 1034,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

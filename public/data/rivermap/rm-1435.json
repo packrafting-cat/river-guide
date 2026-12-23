@@ -1,0 +1,114 @@
+{
+  "id": "rm-1435",
+  "river": "Tarnon",
+  "section": "Rousses - Pont de Racoules",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Rousses",
+  "takeOut": "Pont de Racoules",
+  "start": [
+    44.2055,
+    3.587
+  ],
+  "end": [
+    44.2547,
+    3.5847
+  ],
+  "km": 10.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1154
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "75",
+    "good": "100",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.75,
+        "gmin": 1,
+        "gmax": 1,
+        "max": 1.8
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O306404001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O306404001",
+        "label": "Le Tarnon à Vebron",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1435",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1df32cd2-bff2-4d86-b349-e444b6419912.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.5,
+    "matched": true
+  },
+  "page": "/rios/tarnon/rousses-pont-de-racoules-rm1435/",
+  "rivermap": {
+    "id": 1435,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

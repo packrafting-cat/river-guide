@@ -1,0 +1,102 @@
+{
+  "id": "rm-137",
+  "river": "Wiese",
+  "section": "Wolfsschlucht (Rothausbahn - Schlechtnau)",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Rothausbahn",
+  "takeOut": "Schlechtnau",
+  "start": [
+    47.8543,
+    7.9981
+  ],
+  "end": [
+    47.8178,
+    7.9382
+  ],
+  "km": 7.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 40
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "80",
+    "good": "100",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 1,
+        "gmax": 1,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=137",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c7fdaa49-2fc0-526e-acbe-d1f5cb6112d4.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.2,
+    "matched": true
+  },
+  "page": "/rios/wiese/wolfsschlucht-rothausbahn-schlechtnau-rm137/",
+  "rivermap": {
+    "id": 137,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

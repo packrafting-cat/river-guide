@@ -1,0 +1,114 @@
+{
+  "id": "rm-876",
+  "river": "Duzon",
+  "section": "Grenade (Pont D219) - Pont du Duzon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Grenade (Pont D219)",
+  "takeOut": "Pont du Duzon",
+  "start": [
+    44.9818,
+    4.745
+  ],
+  "end": [
+    45.0584,
+    4.7835
+  ],
+  "km": 14.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 749
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "40",
+    "max": "60",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 40,
+        "max": 60
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V374401301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V374401301",
+        "label": "Le Duzon à Saint-Barthélemy-le-Plain [SMBVD]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=876",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4bb60491-b9ef-3945-9339-4bb34fc7bff3.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 14.9,
+    "matched": true
+  },
+  "page": "/rios/duzon/grenade-pont-d219-pont-du-duzon-rm876/",
+  "rivermap": {
+    "id": 876,
+    "type": "section",
+    "spots": "(X,X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

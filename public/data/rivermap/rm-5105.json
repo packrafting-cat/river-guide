@@ -1,0 +1,114 @@
+{
+  "id": "rm-5105",
+  "river": "Arc",
+  "section": "Orelle - Saint-Michel-de-Maurienne",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Orelle",
+  "takeOut": "Saint-Michel-de-Maurienne",
+  "start": [
+    45.2069,
+    6.5485
+  ],
+  "end": [
+    45.2114,
+    6.4849
+  ],
+  "km": 5.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1606
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": null,
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": null,
+        "gmax": null,
+        "max": 1
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W103000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W103000101",
+        "label": "L'Arc à Orelle [aval Pont des Chèvres] - DREAL",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5105",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39e1d82a-f17e-4d56-b93a-66ce433625cc.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.2,
+    "matched": true
+  },
+  "page": "/rios/arc/orelle-saint-michel-de-maurienne-rm5105/",
+  "rivermap": {
+    "id": 5105,
+    "type": "section",
+    "spots": "(IV+,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "rm-998",
+  "river": "Leutascher Ache",
+  "section": "Schlucht (Gaistal)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.3668,
+    11.0628
+  ],
+  "end": [
+    47.3643,
+    11.1116
+  ],
+  "km": 4.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 776
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "2,5",
+    "good": "5,5",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 2.5,
+        "gmin": 4.5,
+        "gmax": 7,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "202127",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Klamm",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=998",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d12c2aa2-c9f9-5cf0-84b1-c8c7ac9490a6.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.1,
+    "matched": true
+  },
+  "page": "/rios/leutascher-ache/schlucht-gaistal-rm998/",
+  "rivermap": {
+    "id": 998,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

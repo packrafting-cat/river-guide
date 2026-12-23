@@ -1,0 +1,102 @@
+{
+  "id": "rm-1385",
+  "river": "Otta",
+  "section": "Vulavatnet - Pollfoss",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Vulavatnet",
+  "takeOut": "Pollfoss",
+  "start": [
+    62.0135,
+    7.7997
+  ],
+  "end": [
+    61.9717,
+    7.8926
+  ],
+  "km": 7.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1063
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "25",
+    "good": "32",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 25,
+        "gmin": 32,
+        "gmax": 32,
+        "max": 40
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1385",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c7d88710-d128-510a-969e-d2188881be1a.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.8,
+    "matched": true
+  },
+  "page": "/rios/otta/vulavatnet-pollfoss-rm1385/",
+  "rivermap": {
+    "id": 1385,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

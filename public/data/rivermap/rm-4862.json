@@ -1,0 +1,117 @@
+{
+  "id": "rm-4862",
+  "river": "Orchy",
+  "section": "Middle",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    56.5178,
+    -4.7701
+  ],
+  "end": [
+    56.4529,
+    -4.8482
+  ],
+  "km": 9.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1452
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": "80",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.6,
+        "gmax": 1.1,
+        "max": 1.5
+      }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "133087",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/133087",
+        "label": "Glen Orchy",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4862",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8576680c-7945-5fef-9618-81a37dda4d1d.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.6,
+    "matched": true
+  },
+  "page": "/rios/orchy/middle-rm4862/",
+  "rivermap": {
+    "id": 4862,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

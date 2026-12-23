@@ -1,0 +1,98 @@
+{
+  "id": "rm-520",
+  "river": "Kelchsauer Ache",
+  "section": "Mauthaus - Campingplatz",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Mauthaus",
+  "takeOut": "Campingplatz",
+  "start": [
+    47.3709,
+    12.1301
+  ],
+  "end": [
+    47.4316,
+    12.1526
+  ],
+  "km": 8.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 533
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201848",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Hörbrunn",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=520",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ee35bdc7-d9cd-5282-85ea-3d481b1443a5"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.6,
+    "matched": true
+  },
+  "page": "/rios/kelchsauer-ache/mauthaus-campingplatz-rm520/",
+  "rivermap": {
+    "id": 520,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

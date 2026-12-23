@@ -1,0 +1,114 @@
+{
+  "id": "rm-1071",
+  "river": "Naarn",
+  "section": "Naarnschlucht",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    48.3413,
+    14.7134
+  ],
+  "end": [
+    48.2814,
+    14.652
+  ],
+  "km": 8.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 853
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "220",
+    "good": "240",
+    "max": "250",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2.2,
+        "gmin": 2.4,
+        "gmax": 2.4,
+        "max": 2.5
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "206029",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Haid",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1071",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/aacb01bf-cff1-5f0a-8672-0abe4edcc569.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.9,
+    "matched": true
+  },
+  "page": "/rios/naarn/naarnschlucht-rm1071/",
+  "rivermap": {
+    "id": 1071,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

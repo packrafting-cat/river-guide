@@ -1,0 +1,102 @@
+{
+  "id": "rm-253",
+  "river": "Ticino",
+  "section": "Ticinetto - Giornico",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ticinetto",
+  "takeOut": "Giornico",
+  "start": [
+    46.4202,
+    8.8599
+  ],
+  "end": [
+    46.3994,
+    8.8807
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 262
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "69",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 69,
+        "gmin": 74,
+        "gmax": 104,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=253",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d7ddbd00-7e50-5137-b351-4310d55b72a0.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3,
+    "matched": true
+  },
+  "page": "/rios/ticino/ticinetto-giornico-rm253/",
+  "rivermap": {
+    "id": 253,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

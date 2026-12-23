@@ -1,0 +1,102 @@
+{
+  "id": "rm-1393",
+  "river": "Adour de Lesponne",
+  "section": "Chiroulet - Pont d'Abay",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Chiroulet",
+  "takeOut": "Pont d'Abay",
+  "start": [
+    42.9657,
+    0.0974
+  ],
+  "end": [
+    42.9912,
+    0.1173
+  ],
+  "km": 3.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1088
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "60",
+    "good": "80",
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1393",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/eeebe295-06ad-47d3-94bb-890d6e720218.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.5,
+    "matched": true
+  },
+  "page": "/rios/adour-de-lesponne/chiroulet-pont-d-abay-rm1393/",
+  "rivermap": {
+    "id": 1393,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

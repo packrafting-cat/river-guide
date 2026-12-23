@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Río Sava Bohinjka en packraft y kayak · The River Guide">
   <meta name="twitter:description" content="2 tramos del río Sava Bohinjka (Eslovenia) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=33">
+  <link rel="stylesheet" href="/css/app.css?v=37">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=20">
@@ -41,7 +41,7 @@
       <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
       <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
     </a>
-    <nav class="mainnav" aria-label="Principal">
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
       <a href="/rios/">Ríos A–Z</a>
@@ -49,15 +49,14 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
-      <a href="/proponer/" class="hide-sm" title="Aporta una ruta">➕ Aporta</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
-      <span class="lang-sw" id="lang-sw"></span>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
-      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
-      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   
@@ -67,6 +66,7 @@
       <h1>Río Sava Bohinjka</h1>
       <p class="lead"><a href="/paises/eslovenia/">Eslovenia</a> · 2 tramos · 23,1 km · cuenca: <a href="/cuencas/danubio/">Danubio</a></p>
       <p class="basin-chain">Danubio › Sava</p>
+      
       <div class="cta"><a class="btn primary big" href="/?q=Sava+Bohinjka">Ver en el mapa</a></div>
     </div></section>
     <div class="wrap idx">
@@ -100,7 +100,7 @@
       </section>
 
       <section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
-        <iframe class="tr-embed rio-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY" allowfullscreen></iframe>
+        <div class="emb" data-emb="google" data-src="https://www.google.com/maps/d/embed?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY" data-title="Mapa en Google My Maps" data-cls="tr-embed rio-embed"><p><button type="button" class="btn">Ver el mapa aquí</button> <a href="https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></p><small>Se carga de Google, que puede usar cookies.</small></div>
         <p class="note">Mapa de todo el río. <a href="https://www.google.com/maps/d/viewer?mid=1UMDbPOe1H06EUxv_4wlfUtmMyZLJYLY" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a></p>
         
       </section>
@@ -108,7 +108,7 @@
       <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
         <div class="links"><a class="btn" href="https://www.eauxvives.org/fr/rivieres/voir/Sava_Bohinjka" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn" href="https://www.riverapp.net/en/river/525330b6e4b07b7d87251ce6" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a></div>
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th><th><img class="src-ico" src="/img/fuentes/whitewater-guide.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</th><th><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</th><th><img class="src-ico" src="/img/fuentes/wikiloc.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Wikiloc</th></tr></thead>
-          <tbody><tr><td><a href="/rios/sava-bohinjka/lago-bohinj-a-presa/">Lago Bohinj a presa</a></td><td><span class="na">–</span></td><td><span class="na">–</span></td><td><span class="na">–</span></td><td><a href="https://loc.wiki/t/230166013?wa=sc" target="_blank" rel="noopener" title="Wikiloc · Lago Bohinj a presa">↗</a></td></tr><tr><td><a href="/rios/sava-bohinjka/presa-a-bohinjka-bela/">Presa a Bohinjka Bela</a></td><td><a href="https://rivermap.org/map/?inf=573" target="_blank" rel="noopener" title="Rivermap · Presa a Bohinjka Bela">↗</a></td><td><a href="https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/5cc88ad6-c44b-11ef-af9c-c3330b4491eb" target="_blank" rel="noopener" title="whitewater.guide · Presa a Bohinjka Bela">↗</a></td><td><a href="https://thetrailcode.com/rios/sava-bohinjka/soteska-a-bohinjska-bela" target="_blank" rel="noopener" title="The Trail Code · Presa a Bohinjka Bela">↗</a></td><td><a href="https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-sava-bohinjka-230169018" target="_blank" rel="noopener" title="Wikiloc · Presa a Bohinjka Bela">↗</a></td></tr></tbody></table></div>
+          <tbody><tr><td><a href="/rios/sava-bohinjka/lago-bohinj-a-presa/">Lago Bohinj a presa</a></td><td><span class="na">–</span></td><td><span class="na">–</span></td><td><span class="na">–</span></td><td><a href="https://loc.wiki/t/230166013?wa=sc" target="_blank" rel="noopener" title="Wikiloc · Lago Bohinj a presa">↗</a></td></tr><tr><td><a href="/rios/sava-bohinjka/presa-a-bohinjka-bela/">Presa a Bohinjka Bela</a></td><td><a href="https://rivermap.org/hinweise.php?id=573" target="_blank" rel="noopener" title="Rivermap · Presa a Bohinjka Bela">↗</a></td><td><a href="https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/5cc88ad6-c44b-11ef-af9c-c3330b4491eb" target="_blank" rel="noopener" title="whitewater.guide · Presa a Bohinjka Bela">↗</a></td><td><a href="https://thetrailcode.com/rios/sava-bohinjka/soteska-a-bohinjska-bela" target="_blank" rel="noopener" title="The Trail Code · Presa a Bohinjka Bela">↗</a></td><td><a href="https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-rio-sava-bohinjka-230169018" target="_blank" rel="noopener" title="Wikiloc · Presa a Bohinjka Bela">↗</a></td></tr></tbody></table></div>
         <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html" target="_blank" rel="noopener">Sveti Janez ↗</a><small>ARSO (Eslovenia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html" target="_blank" rel="noopener">Bodešče ↗</a><small>ARSO (Eslovenia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
@@ -118,7 +118,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Sava Bohinjka","map":[{"id":"sava-bohinjka-lago-bohinj-a-presa","n":"Lago Bohinj a presa","p":"/rios/sava-bohinjka/lago-bohinj-a-presa/","g":null,"c":"#8a97a0","s":[46.27804,13.88669],"e":[46.30965,14.06206],"t":true,"k":18.7},{"id":"sava-bohinjka-presa-a-bohinjka-bela","n":"Presa a Bohinjka Bela","p":"/rios/sava-bohinjka/presa-a-bohinjka-bela/","g":null,"c":"#8a97a0","s":[46.314292,14.062703],"e":[46.34627,14.07016],"t":true,"k":4.4}],"flow":[{"id":"sava-bohinjka-lago-bohinj-a-presa","kind":"river","grade":null,"flow":{"gauge":"Sveti Janez","gaugeUrl":"https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html","min":null,"good":null,"max":null,"units":null,"station":{"src":"arso","id":"H3200","api":true},"stations":[{"src":"arso","id":"H3200","api":true,"name":"ARSO (Eslovenia)","url":"https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html","label":"Sveti Janez"}]},"links":null},{"id":"sava-bohinjka-presa-a-bohinjka-bela","kind":"river","grade":null,"flow":{"gauge":"Bodešče","gaugeUrl":"https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html","min":null,"good":null,"max":null,"units":null,"station":{"src":"arso","id":"H3250","api":true},"stations":[{"src":"arso","id":"H3250","api":true,"name":"ARSO (Eslovenia)","url":"https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html","label":"Bodešče"}]},"links":{"rivermap":"https://rivermap.org/map/?inf=573"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Sava Bohinjka","map":[{"id":"sava-bohinjka-lago-bohinj-a-presa","n":"Lago Bohinj a presa","p":"/rios/sava-bohinjka/lago-bohinj-a-presa/","g":null,"c":"#8a97a0","s":[46.27804,13.88669],"e":[46.30965,14.06206],"t":true,"k":18.7},{"id":"sava-bohinjka-presa-a-bohinjka-bela","n":"Presa a Bohinjka Bela","p":"/rios/sava-bohinjka/presa-a-bohinjka-bela/","g":null,"c":"#8a97a0","s":[46.314292,14.062703],"e":[46.34627,14.07016],"t":true,"k":4.4}],"flow":[{"id":"sava-bohinjka-lago-bohinj-a-presa","kind":"river","grade":null,"flow":{"gauge":"Sveti Janez","gaugeUrl":"https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html","min":null,"good":null,"max":null,"units":null,"station":{"src":"arso","id":"H3200","api":true},"stations":[{"src":"arso","id":"H3200","api":true,"name":"ARSO (Eslovenia)","url":"https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html","label":"Sveti Janez"}]},"links":null},{"id":"sava-bohinjka-presa-a-bohinjka-bela","kind":"river","grade":null,"flow":{"gauge":"Bodešče","gaugeUrl":"https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html","min":null,"good":null,"max":null,"units":null,"station":{"src":"arso","id":"H3250","api":true},"stations":[{"src":"arso","id":"H3250","api":true,"name":"ARSO (Eslovenia)","url":"https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html","label":"Bodešče"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=573"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -133,6 +133,9 @@
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
         <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
@@ -151,7 +154,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=3"></script>
+  <script type="module" src="/js/rio.js?v=6"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

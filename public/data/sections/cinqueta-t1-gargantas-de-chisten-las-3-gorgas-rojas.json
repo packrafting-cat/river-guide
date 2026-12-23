@@ -56,7 +56,14 @@
     "sheet": "Rutas",
     "row": 393
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": "cm"
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -68,7 +75,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-cinqueta",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1K-86qVbqQEnpwjwDPSjUvsmJBWtWlFI",
-    "rivermap": "https://rivermap.org/map/?inf=5047",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5047",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/cinqueta/parcours:861",
     "riverApp": "https://www.riverapp.net/en/river/5c54378f5782af3c9c9aa8d4",

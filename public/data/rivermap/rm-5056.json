@@ -1,0 +1,102 @@
+{
+  "id": "rm-5056",
+  "river": "Zbirožský potok",
+  "section": "Skryjská jezírka",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.9429,
+    13.7433
+  ],
+  "end": [
+    49.9652,
+    13.7483
+  ],
+  "km": 3.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1570
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "3",
+    "good": "8",
+    "max": "12",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 3,
+        "gmin": 5,
+        "gmax": 10,
+        "max": 12
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5056",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/81761bf1-f3a6-32e6-884a-082ab176d451.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.6,
+    "matched": true
+  },
+  "page": "/rios/zbirozsky-potok/skryjska-jezirka-rm5056/",
+  "rivermap": {
+    "id": 5056,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

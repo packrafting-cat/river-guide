@@ -1,0 +1,98 @@
+{
+  "id": "rm-437",
+  "river": "Moselle",
+  "section": "Le Thillot - Ferdrupt",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Thillot",
+  "takeOut": "Ferdrupt",
+  "start": [
+    47.8796,
+    6.7586
+  ],
+  "end": [
+    47.9104,
+    6.7017
+  ],
+  "km": 7.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 419
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A405062001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A405062001",
+        "label": "La Moselle à Rupt-sur-Moselle",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=437",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9212c97e-e73a-427c-a8ef-2728eff8e380"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.3,
+    "matched": true
+  },
+  "page": "/rios/moselle/le-thillot-ferdrupt-rm437/",
+  "rivermap": {
+    "id": 437,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

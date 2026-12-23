@@ -1,0 +1,102 @@
+{
+  "id": "rm-5089",
+  "river": "Polhoranka",
+  "section": "Oravska Polhora - Rabča",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Oravska Polhora",
+  "takeOut": "Rabča",
+  "start": [
+    49.5644,
+    19.4099
+  ],
+  "end": [
+    49.4959,
+    19.4606
+  ],
+  "km": 9.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1616
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "65",
+    "good": "80",
+    "max": "95",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 0.95
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5089",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d0a38c3a-7aef-3de7-bbe0-4e578a7f4c12.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.8,
+    "matched": true
+  },
+  "page": "/rios/polhoranka/oravska-polhora-rabca-rm5089/",
+  "rivermap": {
+    "id": 5089,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1355",
+  "river": "Folla",
+  "section": "Moan - Dølplass",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Moan",
+  "takeOut": "Dølplass",
+  "start": [
+    62.1892,
+    10.2782
+  ],
+  "end": [
+    62.1919,
+    10.4497
+  ],
+  "km": 10.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1091
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "18",
+    "good": "30",
+    "max": "50",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 18,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 50
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1355",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c124c446-c566-5bb2-95e5-a0e43240c9d5.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.5,
+    "matched": true
+  },
+  "page": "/rios/folla/moan-d-lplass-rm1355/",
+  "rivermap": {
+    "id": 1355,
+    "type": "section",
+    "spots": "(IV-)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-131",
+  "river": "Kleine Emme",
+  "section": "Entlebuch - Chappelbodenbrücke",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Entlebuch",
+  "takeOut": "Chappelbodenbrücke",
+  "start": [
+    46.9948,
+    8.0597
+  ],
+  "end": [
+    47.0293,
+    8.0669
+  ],
+  "km": 4.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 18
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "13",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 13,
+        "gmin": 20,
+        "gmax": 40,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=131",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6f612243-1c60-5aa0-9c10-40559bf97688.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.6,
+    "matched": true
+  },
+  "page": "/rios/kleine-emme/entlebuch-chappelbodenbrucke-rm131/",
+  "rivermap": {
+    "id": 131,
+    "type": "section",
+    "spots": "(IV,VI)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1437",
+  "river": "Truyère",
+  "section": "Le Malzieu-Ville - Saint-Léger-du-Malzieu",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Malzieu-Ville",
+  "takeOut": "Saint-Léger-du-Malzieu",
+  "start": [
+    44.8544,
+    3.3266
+  ],
+  "end": [
+    44.8861,
+    3.3108
+  ],
+  "km": 4.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1227
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1437",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ba6c377c-90c3-5f5f-bbbe-9fb1929d6a44.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.6,
+    "matched": true
+  },
+  "page": "/rios/truyere/le-malzieu-ville-saint-leger-du-malzieu-rm1437/",
+  "rivermap": {
+    "id": 1437,
+    "type": "section",
+    "spots": "(III+,IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

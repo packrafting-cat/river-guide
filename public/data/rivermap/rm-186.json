@@ -1,0 +1,113 @@
+{
+  "id": "rm-186",
+  "river": "Vedeggio",
+  "section": "Camignolo - Lamone",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Camignolo",
+  "takeOut": "Lamone",
+  "start": [
+    46.1059,
+    8.937
+  ],
+  "end": [
+    46.045,
+    8.9247
+  ],
+  "km": 8.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 240
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "9",
+    "good": "18",
+    "max": "27",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 9,
+        "gmin": 18,
+        "gmax": 18,
+        "max": 27
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNc1rz9zQVdOLNyyTtuy7CB8p1Uinr7zqkabTY1vK1mjUoRe05MekwVTTdEGlm7pFlfViKHnuYG4lZXrMcEhBLJsslfLYFqU9EoobLtKMMSWzfwNTIv",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNc1rz9zQVdOLNyyTtuy7CB8p1Uinr7zqkabTY1vK1mjUoRe05MekwVTTdEGlm7pFlfViKHnuYG4lZXrMcEhBLJsslfLYFqU9EoobLtKMMSWzfwNTIv",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczNc1rz9zQVdOLNyyTtuy7CB8p1Uinr7zqkabTY1vK1mjUoRe05MekwVTTdEGlm7pFlfViKHnuYG4lZXrMcEhBLJsslfLYFqU9EoobLtKMMSWzfwNTIv",
+    "https://lh3.googleusercontent.com/pw/AP1GczO5Fpxw02x_oOD7292iTd_fh4RR5w0lmGTJdLx5geJtUF5eL_hB7mD6kgKMxwOHJjmQ_BSCmCn_VLHsQEh2-WfzgBo3N2lgxTlaqFkw7h4NNLtIYt9X",
+    "https://lh3.googleusercontent.com/pw/AP1GczOWPHvVl-WC_7jtRX81-B3-3uH2ZvqOlF0FuWuxqA993INWKiB5AYC_U8t2nUgHPVsnuJ9U4iLhYYmdEDMzyf8w2PrkBxmLLdm3qkTMyiHfbxeaXuVW",
+    "https://lh3.googleusercontent.com/pw/AP1GczNOrzkipq8zg3yCQBYiK9ehT7O42mnrgIzTsjPRSiH9AmQTkYt5q0rMCu1KPYQ5Bd9jmMtZ1mVwrtJ0j0UPzAnQSFVx6pK4kW3knTQ6GzcvN4gSmQsC",
+    "https://lh3.googleusercontent.com/pw/AP1GczPTDXtzMYgNVAxI9jpBYuliNOqi0L1j08PU1S5Uy_cVWSquBp3V6m5L5yfbE7ROU18slxF1U1sBxyEX-CTy2-MEcR1ZxkLCsCovfIxFO5c9kzc-_r8T",
+    "https://lh3.googleusercontent.com/pw/AP1GczOT4xz1cPeWymeV1YixPv_KQbsMs3SZ87bCBsUyWxN546KNKplyGGBeLcUXfRBoduN23M1h0yRjb0t77qLWyAweFxjzEGwM7YdqZsKVDi3CPlnAlJS-",
+    "https://lh3.googleusercontent.com/pw/AP1GczNzajuU0sWPxKA4-OPw9l2LEyoPANJd0jIvJBZfVIvy8wGKtPKMgGChGe8cjLku5KdTB3fIetCYxcUbuqbA4osu8gLw3yFyCbxZBI1IDyvH6Ab1tOi6",
+    "https://lh3.googleusercontent.com/pw/AP1GczPYG9qQBp1-2NodrLAl1pjNkZRr6rbVw1F9WujODwhtl8QA35YaZbPF8q1UYKmXCSNb5RCc-v2tiTbn19w3C9EzTCBv6eN9ly53dX2oqoDp2-3kFFp4",
+    "https://lh3.googleusercontent.com/pw/AP1GczO-BqaIkqeNxL76KyZuuyiCzWo_oNOyTIx524png2u2aicWaYdPEcPp4P7H02GfXZhdeVvRRkebVRQoGGSYwxhWwmNOT4qxYDT8U0N0bsu2dcIJKkAJ",
+    "https://lh3.googleusercontent.com/pw/AP1GczMZxBVSAA9BfmIhYVI_ob4b0iD-2lie2_-xGFdBxy4cPNADwyVVh3ZJkYAH7PWxz5-GFeOm2JZdSkK3qMtblw432sSGyI8Z26uNJLtA4jjxP6iyEvC9"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=186",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f7a45758-eb72-58aa-aebc-1316d6e1a2be.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.5,
+    "matched": true
+  },
+  "page": "/rios/vedeggio/camignolo-lamone-rm186/",
+  "rivermap": {
+    "id": 186,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

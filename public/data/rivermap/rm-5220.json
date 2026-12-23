@@ -1,0 +1,114 @@
+{
+  "id": "rm-5220",
+  "river": "Loire",
+  "section": "La Palisse - Pont de la Borie",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "La Palisse",
+  "takeOut": "Pont de la Borie",
+  "start": [
+    44.7896,
+    4.089
+  ],
+  "end": [
+    44.8196,
+    4.0491
+  ],
+  "km": 6.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1659
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "0,18",
+    "good": "0,22",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.0018,
+        "gmin": 0.002,
+        "gmax": 0.0024,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K003002010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K003002010",
+        "label": "La Loire à Issarlès - Pont de La Borie (Amont) - DREAL CVL",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5220",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6c343b24-52a4-4332-b9cf-c2da2fb7ef78.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.8,
+    "matched": true
+  },
+  "page": "/rios/loire/la-palisse-pont-de-la-borie-rm5220/",
+  "rivermap": {
+    "id": 5220,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

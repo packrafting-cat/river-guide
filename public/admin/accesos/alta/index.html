@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Crear tu acceso · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=1">
+</head>
+<body>
+  <header><h1>Administración · The River Guide</h1></header>
+  <main>
+    <div class="box card">
+      <h2 id="t" style="margin-top:0">Abriendo el enlace…</h2>
+      <p id="p"></p>
+      <p id="err" class="msg err" role="alert" hidden></p>
+      <form id="f" hidden>
+        <label>Nombre de este dispositivo<input name="label" maxlength="60" required autocomplete="off"></label>
+        <button class="go">Crear passkey</button>
+      </form>
+      <div class="acts"><button type="button" id="next" class="go" hidden></button><button type="button" id="skip" hidden>Más tarde</button></div>
+    </div>
+  </main>
+  <script type="module" src="/admin/accesos/alta/alta.js?v=1"></script>
+</body>
+</html>

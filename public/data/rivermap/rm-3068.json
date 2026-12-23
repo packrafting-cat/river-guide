@@ -1,0 +1,102 @@
+{
+  "id": "rm-3068",
+  "river": "Arno",
+  "section": "Basso Casentino (Rassina - Subbiano)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Rassina",
+  "takeOut": "Subbiano",
+  "start": [
+    43.6527,
+    11.8336
+  ],
+  "end": [
+    43.5857,
+    11.8718
+  ],
+  "km": 10.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1380
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "115",
+    "good": "145",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.15,
+        "gmin": 1.45,
+        "gmax": 1.45,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3068",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5b505555-276b-459d-957e-7692b6c53230.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.8,
+    "matched": true
+  },
+  "page": "/rios/arno/basso-casentino-rassina-subbiano-rm3068/",
+  "rivermap": {
+    "id": 3068,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1529",
+  "river": "Mår",
+  "section": "Steinsbølet - Flåten",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Steinsbølet",
+  "takeOut": "Flåten",
+  "start": [
+    60.0763,
+    8.6281
+  ],
+  "end": [
+    60.0465,
+    8.7348
+  ],
+  "km": 8.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1229
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "24",
+    "max": "28",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 24,
+        "gmax": 24,
+        "max": 28
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1529",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/72df23b4-8fb3-513c-942d-edb1bea43088.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.4,
+    "matched": true
+  },
+  "page": "/rios/mar/steinsb-let-flaten-rm1529/",
+  "rivermap": {
+    "id": 1529,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

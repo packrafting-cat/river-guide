@@ -1,0 +1,114 @@
+{
+  "id": "rm-195",
+  "river": "Bienne",
+  "section": "Usine hydroélectrique de Tancua - La Rixouse",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Usine hydroélectrique de Tancua",
+  "takeOut": "La Rixouse",
+  "start": [
+    46.5114,
+    5.9664
+  ],
+  "end": [
+    46.455,
+    5.8906
+  ],
+  "km": 10.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 154
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "2",
+    "good": "8",
+    "max": "14",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 2,
+        "gmin": 8,
+        "gmax": 8,
+        "max": 14
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V241403001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V241403001",
+        "label": "La Bienne à Morez",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 4,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=195",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2fe31ef5-5f25-3e5b-80ae-8606c096b403.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.9,
+    "matched": true
+  },
+  "page": "/rios/bienne/usine-hydroelectrique-de-tancua-la-rixouse-rm195/",
+  "rivermap": {
+    "id": 195,
+    "type": "section",
+    "spots": "(IV+,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

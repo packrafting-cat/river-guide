@@ -1,0 +1,102 @@
+{
+  "id": "rm-4933",
+  "river": "Sarine / Saane",
+  "section": "Montbovon - Broc",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Montbovon",
+  "takeOut": "Broc",
+  "start": [
+    46.506,
+    7.0536
+  ],
+  "end": [
+    46.6141,
+    7.0954
+  ],
+  "km": 13.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1489
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "25",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 15,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4933",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f6286159-2c6f-56ba-9037-9f07bb21e901.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 13.8,
+    "matched": true
+  },
+  "page": "/rios/sarine-saane/montbovon-broc-rm4933/",
+  "rivermap": {
+    "id": 4933,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

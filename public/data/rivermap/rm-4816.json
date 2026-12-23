@@ -1,0 +1,97 @@
+{
+  "id": "rm-4816",
+  "river": "Cuileig",
+  "section": "Upper",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.7447,
+    -5.0584
+  ],
+  "end": [
+    57.7593,
+    -5.0344
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1459
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": "130",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.2,
+        "gmax": 1.6,
+        "max": 1.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4816",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0101f314-44a8-53e1-bd62-18c96d13c1b9.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": null,
+  "page": "/rios/cuileig/upper-rm4816/",
+  "rivermap": {
+    "id": 4816,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": null
+}

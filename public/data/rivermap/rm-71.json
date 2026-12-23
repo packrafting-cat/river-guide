@@ -1,0 +1,102 @@
+{
+  "id": "rm-71",
+  "river": "Lonza",
+  "section": "Fafleralp - Kühmad",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Fafleralp",
+  "takeOut": "Kühmad",
+  "start": [
+    46.4337,
+    7.8611
+  ],
+  "end": [
+    46.4287,
+    7.8435
+  ],
+  "km": 1.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "VI",
+  "gmin": 6,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 132
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "8",
+    "max": "9",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 8,
+        "gmax": 8,
+        "max": 9
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=71",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/000312b2-d449-57bf-9c1d-c41c0d553a42.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.5,
+    "matched": true
+  },
+  "page": "/rios/lonza/fafleralp-kuhmad-rm71/",
+  "rivermap": {
+    "id": 71,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

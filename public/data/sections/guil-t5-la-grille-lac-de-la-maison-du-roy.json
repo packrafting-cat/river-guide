@@ -78,19 +78,27 @@
     "min": "30",
     "good": "35-80",
     "max": "0",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.8,
+        "max": null
+      },
+      {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 25,
-        "max": 80,
-        "gmin": 40,
-        "gmax": 67.5
+        "on": "h",
+        "min": 0.25,
+        "max": 0.8,
+        "gmin": 0.4,
+        "gmax": 0.675
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "max": 0.8,
         "gmin": 0.4,
@@ -165,7 +173,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-ro-guil-t5-la-grille-lac-de-la-maison-du-roy",
     "wikiloc": "https://loc.wiki/t/269473898?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10IQtNOTCdfkmha47puv7tDSXv3-q3X4",
-    "rivermap": "https://rivermap.org/map/?inf=379#sKx---9tVzRvxCmL_ETup7Ey2OOhG",
+    "rivermap": "https://rivermap.org/hinweise.php?id=379",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/guil",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/guil/parcours:1093",
     "photos": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7",

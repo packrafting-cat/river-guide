@@ -1,0 +1,102 @@
+{
+  "id": "rm-1367",
+  "river": "Schlücht",
+  "section": "Tannenmühle - Riedersteg",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tannenmühle",
+  "takeOut": "Riedersteg",
+  "start": [
+    47.76,
+    8.2783
+  ],
+  "end": [
+    47.7041,
+    8.3033
+  ],
+  "km": 8.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1081
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": "130",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.3,
+        "gmax": 1.3,
+        "max": 1.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1367",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2a5ef921-3eba-5c13-b788-8527cc9bbd7d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.9,
+    "matched": true
+  },
+  "page": "/rios/schlucht/tannenmuhle-riedersteg-rm1367/",
+  "rivermap": {
+    "id": 1367,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

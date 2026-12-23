@@ -1,0 +1,117 @@
+{
+  "id": "rm-4821",
+  "river": "Don",
+  "section": "Lower",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.1978,
+    -2.1721
+  ],
+  "end": [
+    57.1727,
+    -2.1058
+  ],
+  "km": 7.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1501
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "0",
+    "good": "100",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 0.4,
+        "gmax": 1.7,
+        "max": 2
+      }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234292",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234292",
+        "label": "Parkhill",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4821",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/44a2e90b-c9aa-577a-85f0-ebe6686eeac7.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.3,
+    "matched": true
+  },
+  "page": "/rios/don/lower-rm4821/",
+  "rivermap": {
+    "id": 4821,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

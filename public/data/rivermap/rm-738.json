@@ -1,0 +1,114 @@
+{
+  "id": "rm-738",
+  "river": "Radovna",
+  "section": "Upper (Perniki - Vintgar)",
+  "country": "Eslovenia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Perniki",
+  "takeOut": "Vintgar",
+  "start": [
+    46.3886,
+    14.0242
+  ],
+  "end": [
+    46.3918,
+    14.0845
+  ],
+  "km": 6.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 578
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "60",
+    "max": "100",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 60,
+        "gmax": 60,
+        "max": 100
+      }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H3180",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3180_g_1.html",
+        "label": "Podhom",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=738",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.5,
+    "matched": true
+  },
+  "page": "/rios/radovna/upper-perniki-vintgar-rm738/",
+  "rivermap": {
+    "id": 738,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

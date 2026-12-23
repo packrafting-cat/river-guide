@@ -1,0 +1,102 @@
+{
+  "id": "rm-5082",
+  "river": "Dunajec",
+  "section": "Červený Klaštor - Lesnica",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Červený Klaštor",
+  "takeOut": "Lesnica",
+  "start": [
+    49.3988,
+    20.415
+  ],
+  "end": [
+    49.4138,
+    20.4499
+  ],
+  "km": 7.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1652
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "70",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.7,
+        "gmax": 0.7,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5082",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/686082bc-3620-3181-b225-d06356a4d7d4.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.6,
+    "matched": true
+  },
+  "page": "/rios/dunajec/cerveny-klastor-lesnica-rm5082/",
+  "rivermap": {
+    "id": 5082,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

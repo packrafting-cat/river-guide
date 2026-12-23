@@ -1,0 +1,102 @@
+{
+  "id": "rm-1400",
+  "river": "Ardo",
+  "section": "Brent de l'Art - Farra",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Brent de l'Art",
+  "takeOut": "Farra",
+  "start": [
+    46.0377,
+    12.1463
+  ],
+  "end": [
+    46.0694,
+    12.1164
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1124
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "250",
+    "good": "300",
+    "max": "350",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2.5,
+        "gmin": 3,
+        "gmax": 3,
+        "max": 3.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1400",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ad757f15-4120-43f1-a8f9-ad6fe462cf23.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5,
+    "matched": true
+  },
+  "page": "/rios/ardo/brent-de-l-art-farra-rm1400/",
+  "rivermap": {
+    "id": 1400,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

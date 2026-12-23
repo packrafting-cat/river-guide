@@ -1,0 +1,102 @@
+{
+  "id": "rm-943",
+  "river": "Salza",
+  "section": "Mittellauf (Weichselboden - Fachwerk)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Weichselboden",
+  "takeOut": "Fachwerk",
+  "start": [
+    47.6563,
+    15.1525
+  ],
+  "end": [
+    47.6851,
+    14.9264
+  ],
+  "km": 23,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 722
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "170",
+    "good": "220",
+    "max": "270",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.7,
+        "gmin": 2.2,
+        "gmax": 2.2,
+        "max": 2.7
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=943",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c7d20be1-9d41-5c17-9144-2354f8708023.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 23,
+    "matched": true
+  },
+  "page": "/rios/salza/mittellauf-weichselboden-fachwerk-rm943/",
+  "rivermap": {
+    "id": 943,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "rm-973",
+  "river": "Dunières",
+  "section": "Pont du Terrières (D500) - Barrage de Cublaise",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont du Terrières (D500)",
+  "takeOut": "Barrage de Cublaise",
+  "start": [
+    45.2148,
+    4.2909
+  ],
+  "end": [
+    45.2328,
+    4.1543
+  ],
+  "km": 18.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 806
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "9",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 9,
+        "gmax": 9,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K045401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K045401001",
+        "label": "La Dunières à Sainte-Sigolène - Vaubarlet",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=973",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ea013396-449c-4727-8524-82b094d01c6b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 18.7,
+    "matched": true
+  },
+  "page": "/rios/dunieres/pont-du-terrieres-d500-barrage-de-cublaise-rm973/",
+  "rivermap": {
+    "id": 973,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

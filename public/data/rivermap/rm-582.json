@@ -1,0 +1,102 @@
+{
+  "id": "rm-582",
+  "river": "Asco",
+  "section": "Haut (Pont Genois - Pont de la D147)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont Genois",
+  "takeOut": "Pont de la D147",
+  "start": [
+    42.4467,
+    9.0313
+  ],
+  "end": [
+    42.4582,
+    9.0823
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 468
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=582",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f120390c-3202-42e6-b7c0-462ed622318c.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6,
+    "matched": true
+  },
+  "page": "/rios/asco/haut-pont-genois-pont-de-la-d147-rm582/",
+  "rivermap": {
+    "id": 582,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

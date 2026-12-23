@@ -1,0 +1,114 @@
+{
+  "id": "rm-842",
+  "river": "Saint-Bonnette",
+  "section": "Pont sous Bussière - Confluence avec la Saint Bonnette",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont sous Bussière",
+  "takeOut": "Confluence avec la Saint Bonnette",
+  "start": [
+    45.2432,
+    1.8081
+  ],
+  "end": [
+    45.2484,
+    1.7683
+  ],
+  "km": 5.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 689
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": "130",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.3,
+        "gmax": 1.3,
+        "max": 1.5
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P367401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P367401001",
+        "label": "La Saint-Bonnette [La Montane] à Laguenne",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=842",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5381b8a2-aeba-4662-8406-750655d23590.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.4,
+    "matched": true
+  },
+  "page": "/rios/saint-bonnette/pont-sous-bussiere-confluence-avec-la-saint-bonnette-rm842/",
+  "rivermap": {
+    "id": 842,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

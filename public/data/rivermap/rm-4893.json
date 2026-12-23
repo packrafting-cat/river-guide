@@ -1,0 +1,117 @@
+{
+  "id": "rm-4893",
+  "river": "Findhorn",
+  "section": "Middle New Gauge",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.4833,
+    -3.7468
+  ],
+  "end": [
+    57.525,
+    -3.6713
+  ],
+  "km": 8.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1434
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "35",
+    "good": "50",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.4,
+        "gmax": 0.8,
+        "max": 1
+      }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "567430",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/567430",
+        "label": "Logie Bridge",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4893",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/63aa6893-319c-4d02-8cc5-36d2ebc992ec.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.1,
+    "matched": true
+  },
+  "page": "/rios/findhorn/middle-new-gauge-rm4893/",
+  "rivermap": {
+    "id": 4893,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

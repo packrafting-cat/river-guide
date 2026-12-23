@@ -76,14 +76,14 @@
     "min": "20",
     "good": "30-70",
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 20,
-        "gmin": 30,
-        "gmax": 70,
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
         "max": null
       }
     ],
@@ -135,7 +135,7 @@
     "blog": "https://blog.packrafting.cat/packraft-gave-de-pau",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-gave-de-pau-villelongue-argeles-gazost-le-pont-de-fer-lourdes-197381932",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1sQxYp50bsZEb_9aW4iMAWZmZ4DRwC0U",
-    "rivermap": "https://rivermap.org/map/?inf=5031#mKt---XUDoA1BhrHhCUB_NMm9FdW",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5031",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gave-de-pau-1",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/gave-de-pau-1/parcours:1423",
     "photos": "https://photos.google.com/u/1/share/AF1QipNlQucfk9k9bbpSSI4LrYSimrM54J28QmVUWGf8pIqtgr7Z1-Qe9f5tUNxu_Eu_pg?key=cnIzWTd5Ql94OVVRYWQ3QjQ5V3BpWTVENzc1QjNn",

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1368",
+  "river": "Schlücht",
+  "section": "Riedersteg - Witznau",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Riedersteg",
+  "takeOut": "Witznau",
+  "start": [
+    47.7041,
+    8.3033
+  ],
+  "end": [
+    47.6804,
+    8.2559
+  ],
+  "km": 5.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1043
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "80",
+    "good": "120",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 1.2,
+        "gmax": 1.2,
+        "max": 1.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1368",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2a5ef921-3eba-5c13-b788-8527cc9bbd7d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.9,
+    "matched": true
+  },
+  "page": "/rios/schlucht/riedersteg-witznau-rm1368/",
+  "rivermap": {
+    "id": 1368,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

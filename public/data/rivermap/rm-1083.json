@@ -1,0 +1,102 @@
+{
+  "id": "rm-1083",
+  "river": "Thur",
+  "section": "Oberste (Neu St.Johann - Ebnat-Kappel)",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Neu St.Johann",
+  "takeOut": "Ebnat-Kappel",
+  "start": [
+    47.2249,
+    9.19
+  ],
+  "end": [
+    47.2564,
+    9.142
+  ],
+  "km": 6.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 977
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "15",
+    "max": "30",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 30
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1083",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bac7bdb7-3b09-5d43-a0c2-19d3a9c7bead.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.4,
+    "matched": true
+  },
+  "page": "/rios/thur/oberste-neu-st-johann-ebnat-kappel-rm1083/",
+  "rivermap": {
+    "id": 1083,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

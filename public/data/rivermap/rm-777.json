@@ -1,0 +1,114 @@
+{
+  "id": "rm-777",
+  "river": "Golo",
+  "section": "Bas (Barchetta - Casamozza)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barchetta",
+  "takeOut": "Casamozza",
+  "start": [
+    42.5067,
+    9.3724
+  ],
+  "end": [
+    42.5166,
+    9.439
+  ],
+  "km": 10.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 680
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": "150",
+    "max": "190",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.5,
+        "gmax": 1.5,
+        "max": 1.9
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y721000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y721000101",
+        "label": "Le Golo à Volpajola - Barchetta",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=777",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/94e4b494-fc48-4297-a642-53ea221e8bd2.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.3,
+    "matched": true
+  },
+  "page": "/rios/golo/bas-barchetta-casamozza-rm777/",
+  "rivermap": {
+    "id": 777,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

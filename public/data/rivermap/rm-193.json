@@ -1,0 +1,98 @@
+{
+  "id": "rm-193",
+  "river": "Semine",
+  "section": "Le Martinet - Saint-Germain-de-Joux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Martinet",
+  "takeOut": "Saint-Germain-de-Joux",
+  "start": [
+    46.2076,
+    5.7528
+  ],
+  "end": [
+    46.1824,
+    5.7384
+  ],
+  "km": 3.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 259
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V101582001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V101582001",
+        "label": "La Semine à Saint-Germain-de-Joux [Les Marionnettes]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=193",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e5db740f-ad94-334e-9669-13eb3a4b377e"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.6,
+    "matched": true
+  },
+  "page": "/rios/semine/le-martinet-saint-germain-de-joux-rm193/",
+  "rivermap": {
+    "id": 193,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

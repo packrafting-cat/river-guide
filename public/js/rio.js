@@ -1,6 +1,7 @@
 // Página de un río (/rios/<río>/, backlog 99), y también de país, región y cuenca (56): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
-import { mountFlowStatus } from './flow-live.js?v=10';
+import './incrustado.js'; // mapas de Google: se cargan al pulsar
+import { mountFlowStatus } from './flow-live.js?v=12';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -30,9 +31,9 @@ if (el && window.L && secs.length) {
   // Muchos tramos (país, región, cuenca): un solo fichero con todos los trazados en vez de uno por tramo.
   const many = secs.filter((s) => s.t).length > 12;
   const allTracks = many ? fetch('/data/tracks-all.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null;
-  const trackOf = (s) => (many
+  const trackOf = (s) => (many && !/^rm-/.test(s.id) // los de RiverMap no están en ese fichero (otra licencia)
     ? allTracks.then((all) => (all[s.id]?.c ? { coords: all[s.id].c } : null))
-    : fetch(`/data/tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
+    : fetch(`/data/${/^rm-/.test(s.id) ? 'rivermap/' : ''}tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
   for (const s of secs) {
     bounds.extend(s.s);
     if (s.e) bounds.extend(s.e);

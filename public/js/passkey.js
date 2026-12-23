@@ -1,0 +1,76 @@
+// Passkeys en el navegador: entrar y dar de alta. No sabe nada de /admin/, para poder usarlo también con usuarios públicos.
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
+const b64u = (b) => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+
+export const supported = () => !!(window.PublicKeyCredential && navigator.credentials?.create && navigator.credentials?.get);
+
+/** Llama a /api/auth. Los errores llevan { status, code }. */
+export async function call(path, method = 'GET', body) {
+  let r;
+  try {
+    r = await fetch(`/api/auth/${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
+  } catch { throw Object.assign(new Error('Sin conexión. Vuelve a intentarlo.'), { status: 0 }); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || `Error ${r.status}`), { status: r.status, code: j.code });
+  return j;
+}
+
+function explain(e, creating) {
+  if (e.status !== undefined) return e;
+  const text = {
+    NotAllowedError: creating ? 'No se ha creado la passkey: se ha cancelado o ha pasado demasiado tiempo. Vuelve a intentarlo.' : 'No se ha entrado: se ha cancelado o este dispositivo no tiene tu passkey.',
+    InvalidStateError: 'Este dispositivo ya tiene tu passkey (quizá sincronizada). Entra con ella, o abre el enlace en otro dispositivo.',
+    NotSupportedError: 'Este dispositivo no puede guardar passkeys.',
+    ConstraintError: 'Activa el bloqueo de pantalla (huella, cara o PIN) en este dispositivo y vuelve a intentarlo.',
+    SecurityError: 'Las passkeys no funcionan en esta dirección.',
+  }[e.name];
+  return Object.assign(new Error(text || 'El dispositivo no ha podido usar la passkey. Vuelve a intentarlo.'), { code: e.name });
+}
+
+export async function login() {
+  try {
+    const { publicKey: o } = await call('login/options', 'POST', {});
+    const c = await navigator.credentials.get({ publicKey: { ...o, challenge: bytes(o.challenge), allowCredentials: [] } });
+    const r = c.response;
+    await call('login/verify', 'POST', {
+      credential: {
+        id: c.id,
+        response: { clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData), signature: b64u(r.signature), userHandle: r.userHandle?.byteLength ? b64u(r.userHandle) : null },
+      },
+    });
+  } catch (e) { throw explain(e, false); }
+}
+
+async function create(o, path, extra) {
+  const c = await navigator.credentials.create({
+    publicKey: { ...o, challenge: bytes(o.challenge), user: { ...o.user, id: bytes(o.user.id) }, excludeCredentials: o.excludeCredentials.map((x) => ({ ...x, id: bytes(x.id) })) },
+  });
+  const r = c.response;
+  if (!r.getPublicKey?.()) throw Object.assign(new Error(), { name: 'NotSupportedError' });
+  return call(path, 'POST', {
+    ...extra,
+    credential: {
+      id: c.id,
+      response: {
+        clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.getAuthenticatorData()), publicKey: b64u(r.getPublicKey()),
+        publicKeyAlgorithm: r.getPublicKeyAlgorithm(), transports: r.getTransports?.() || [],
+      },
+    },
+  });
+}
+/** options: lo que devuelve register/options para esta invitación. */
+export async function register(invite, options, label) {
+  try { return await create(options.publicKey, 'register/verify', { invite, label }); } catch (e) { throw explain(e, true); }
+}
+/** Cuenta pública nueva. */
+export async function signup(name, label) {
+  try { return await create((await call('signup/options', 'POST', { name })).publicKey, 'signup/verify', { label }); } catch (e) { throw explain(e, true); }
+}
+
+/** Nombre sencillo para reconocer el dispositivo en la lista. */
+export function deviceName() {
+  const u = navigator.userAgent;
+  const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /CrOS/.test(u) ? 'Chromebook' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : /Linux/.test(u) ? 'Linux' : 'Dispositivo';
+  const app = /Edg/.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : '';
+  return app ? `${os} · ${app}` : os;
+}

@@ -116,6 +116,14 @@
     "stations": [
       {
         "src": "arso",
+        "id": "H8080",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
+        "label": "Kobarid"
+      },
+      {
+        "src": "arso",
         "id": "H8060",
         "api": true,
         "name": "ARSO (Eslovenia)",
@@ -152,7 +160,7 @@
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-tramo-slap-boka-tronovo-2-justo-antes-campo-eslalom-178507641",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
-    "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWROMmDafpV7Ey3owYa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=557",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
     "video": "https://www.youtube.com/@Packraftexplorers/search?query=soca",

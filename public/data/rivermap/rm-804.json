@@ -1,0 +1,114 @@
+{
+  "id": "rm-804",
+  "river": "Baume",
+  "section": "Pont du Gua - Pont des Malines",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont du Gua",
+  "takeOut": "Pont des Malines",
+  "start": [
+    44.5424,
+    4.1906
+  ],
+  "end": [
+    44.5158,
+    4.2084
+  ],
+  "km": 5.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 668
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "30",
+    "max": "200",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 200
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V503502001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V503502001",
+        "label": "La Baume à Rosières",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=804",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/347fb05d-a18e-4b6b-8178-2e341d724f54.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.9,
+    "matched": true
+  },
+  "page": "/rios/baume/pont-du-gua-pont-des-malines-rm804/",
+  "rivermap": {
+    "id": 804,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "rm-384",
+  "river": "Romanche",
+  "section": "Micro centrale du Grand Clot - Limite départementale",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Micro centrale du Grand Clot",
+  "takeOut": "Limite départementale",
+  "start": [
+    45.039,
+    6.253
+  ],
+  "end": [
+    45.036,
+    6.2154
+  ],
+  "km": 3.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 300
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W271000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W271000101",
+        "label": "La Romanche à Mizoën [Chambon amont] - EDF",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=384",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/aa07a456-1dfd-36f2-a563-04873a66240a"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.1,
+    "matched": true
+  },
+  "page": "/rios/romanche/micro-centrale-du-grand-clot-limite-departementale-rm384/",
+  "rivermap": {
+    "id": 384,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

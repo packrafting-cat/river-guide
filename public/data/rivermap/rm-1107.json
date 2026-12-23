@@ -1,0 +1,85 @@
+{
+  "id": "rm-1107",
+  "river": "Grand Buëch",
+  "section": "Saint Julien en Beauchêne -Serres",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    44.6176,
+    5.7058
+  ],
+  "end": [
+    44.4256,
+    5.7151
+  ],
+  "km": 29.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 976
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1107",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dc310202-20dd-47e7-b9c3-d3b594bae092"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 29.4,
+    "matched": true
+  },
+  "page": "/rios/grand-buech/saint-julien-en-beauchene-serres-rm1107/",
+  "rivermap": {
+    "id": 1107,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 5,
+    "max": 7.5,
+    "text": "5–7,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

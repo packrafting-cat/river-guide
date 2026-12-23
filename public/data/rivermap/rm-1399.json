@@ -1,0 +1,114 @@
+{
+  "id": "rm-1399",
+  "river": "Adour",
+  "section": "Bassin de Slalom de Bagnères de B. - Bassin de Slalom de Tarbes",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bassin de Slalom de Bagnères de B.",
+  "takeOut": "Bassin de Slalom de Tarbes",
+  "start": [
+    43.0647,
+    0.1533
+  ],
+  "end": [
+    43.2357,
+    0.0861
+  ],
+  "km": 22.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1039
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "60",
+    "good": "80",
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.1
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q012006002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q012006002",
+        "label": "L'Adour à Tarbes",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1399",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/eeebe295-06ad-47d3-94bb-890d6e720218.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 22.4,
+    "matched": true
+  },
+  "page": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/",
+  "rivermap": {
+    "id": 1399,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

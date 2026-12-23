@@ -1,0 +1,104 @@
+{
+  "id": "rm-349",
+  "river": "Romanche",
+  "section": "Séchilienne - La Rochette",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Séchilienne",
+  "takeOut": "La Rochette",
+  "start": [
+    45.0516,
+    5.8367
+  ],
+  "end": [
+    45.0561,
+    5.7717
+  ],
+  "km": 5.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 301
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W276721401",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W276721401",
+        "label": "La Romanche à Notre-Dame-de-Mésage",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=349",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ae1494e2-6674-356c-a622-e879de430f5f.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.9,
+    "matched": true
+  },
+  "page": "/rios/romanche/sechilienne-la-rochette-rm349/",
+  "rivermap": {
+    "id": 349,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

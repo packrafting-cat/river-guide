@@ -1,0 +1,102 @@
+{
+  "id": "rm-1259",
+  "river": "Bahra",
+  "section": "Markersbach - Mündung in die Gottleuba",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Markersbach",
+  "takeOut": "Mündung in die Gottleuba",
+  "start": [
+    50.8457,
+    13.9951
+  ],
+  "end": [
+    50.8844,
+    13.9825
+  ],
+  "km": 5.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1041
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "8",
+    "max": "16",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 8,
+        "gmax": 8,
+        "max": 16
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1259",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/fa129f12-42a1-3ddc-8ed1-da2b2f3a1e16.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.7,
+    "matched": true
+  },
+  "page": "/rios/bahra/markersbach-mundung-in-die-gottleuba-rm1259/",
+  "rivermap": {
+    "id": 1259,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

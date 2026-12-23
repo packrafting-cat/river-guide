@@ -1,0 +1,102 @@
+{
+  "id": "rm-1222",
+  "river": "Haßlach",
+  "section": "Standardstrecke",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    50.3615,
+    11.3227
+  ],
+  "end": [
+    50.2742,
+    11.3002
+  ],
+  "km": 11.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 878
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "190",
+    "good": "210",
+    "max": "240",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.1,
+        "gmax": 2.1,
+        "max": 2.4
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1222",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/76094c1d-2e58-5804-bccd-bbc64cd83f96.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.6,
+    "matched": true
+  },
+  "page": "/rios/ha-lach/standardstrecke-rm1222/",
+  "rivermap": {
+    "id": 1222,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

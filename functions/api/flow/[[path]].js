@@ -346,7 +346,7 @@ async function station(db, env, request, src, sid) {
   const last = lq || lh ? { t: Math.max(lq?.t || 0, lh?.t || 0), q: lq?.q ?? null, tq: lq?.t ?? null, h: lh?.h ?? null, th: lh?.t ?? null } : null;
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
-    source: { name: S.name, country: S.country, license: S.license, credit: S.credit, home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
+    source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
     last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
     since: Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity) === Infinity ? null : Math.min(first?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity),
@@ -366,7 +366,7 @@ async function refreshAll(db, env, request) {
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
   await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('refresh', ?1)").bind(String(Date.now())).run();
-  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed);
+  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed && !s.lazy);
   const { results } = await db.prepare('SELECT * FROM flow_stations').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
   const late = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
@@ -422,7 +422,7 @@ async function ingest(db, env, request) {
 }
 
 async function status(db, env, request) {
-  const list = [...(await stationList(env, request)).values()];
+  const list = [...(await stationList(env, request)).values()].filter((s) => !s.lazy);
   const { results } = await db.prepare('SELECT key, fetched, last_t, last_q, last_h, error, n_ok, n_err, (SELECT COUNT(*) FROM flow_readings r WHERE r.key = s.key) AS n FROM flow_stations s').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
   return json({
@@ -456,6 +456,7 @@ async function levels(db, env, request) {
   const references = new Map();
   let late = 0;
   for (const [key, s] of allowedList) {
+    if (s.lazy) continue; // solo se consulta al abrir la ficha
     if (SOURCES[s.src] && !SOURCES[s.src].pushed && now - (rows.get(key)?.fetched || 0) > TTL) late++;
     for (const id of s.referenceTramos || []) {
       if (!references.has(id)) references.set(id, []);
@@ -502,7 +503,7 @@ export async function onRequest({ request, env, params }) {
   try {
     if (isIngest) return await ingest(env.DB, env, request);
     await ensure(env.DB);
-    if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
+    if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, ...(s.licenseUrl ? { licenseUrl: s.licenseUrl, changes: s.changes } : {}), credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'levels') return await levels(env.DB, env, request);
     if (parts[0] === 'day') {

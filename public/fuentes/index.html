@@ -5,7 +5,7 @@
   <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fuentes · The River Guide by Packrafting.cat</title>
-  <meta name="description" content="Las 18 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
+  <meta name="description" content="Las 27 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
   <meta name="theme-color" content="#0b2230">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="The River Guide by Packrafting.cat">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Fuentes · The River Guide by Packrafting.cat">
-  <meta property="og:description" content="Las 18 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
+  <meta property="og:description" content="Las 27 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
   <meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/fuentes/">
   <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,9 +25,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@packrafting_cat">
   <meta name="twitter:title" content="Fuentes · The River Guide by Packrafting.cat">
-  <meta name="twitter:description" content="Las 18 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
+  <meta name="twitter:description" content="Las 27 fuentes que usa The River Guide: guías y apps de ríos, datos oficiales de caudal, libros, topos, mapas y meteorología.">
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
-  <link rel="stylesheet" href="/css/app.css?v=33">
+  <link rel="stylesheet" href="/css/app.css?v=37">
   <link rel="stylesheet" href="/css/guia.css?v=5">
 </head>
 <body class="page-guide page-index">
@@ -36,7 +36,7 @@
       <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
       <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
     </a>
-    <nav class="mainnav" aria-label="Principal">
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
       <a href="/rios/">Ríos A–Z</a>
@@ -44,27 +44,26 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
-      <a href="/proponer/" class="hide-sm" title="Aporta una ruta">➕ Aporta</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
-      <span class="lang-sw" id="lang-sw"></span>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
-      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
-      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   <section class="hero-guide hero-index hero-pic" style="--hero-img:url('https://lh3.googleusercontent.com/pw/AP1GczNGwIh32v8_mBbhj15Ribf3zV_DADjcgdcG81nlXbqfo23b3ngFz1gS9gciF9iUrVosGf-NgqGzzSscW4p4veKVweTQCGojaK6Yoy3M-EjZ70kIRKYC=w1400-h900-c')">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Fuentes</h1>
-      <p class="lead">De dónde salen los datos de la guía: además de nuestra experiencia, enlazamos y consultamos estas 18 apps, guías, libros y fuentes oficiales. Gracias a todas.</p>
-      <nav class="src-jump"><a href="#guias">Guías y apps de ríos <small>7</small></a><a href="#oficiales">Datos oficiales de caudal <small>3</small></a><a href="#libros">Libros y topos <small>2</small></a><a href="#mapas">Mapas, tracks y meteorología <small>6</small></a><a href="#pendiente-y-dificultad">Pendiente y dificultad</a></nav>
+      <p class="lead">De dónde salen los datos de la guía: además de nuestra experiencia, enlazamos y consultamos estas 27 apps, guías, libros y fuentes oficiales. Gracias a todas.</p>
+      <nav class="src-jump"><a href="#guias">Guías y apps de ríos <small>10</small></a><a href="#oficiales">Datos oficiales de caudal <small>7</small></a><a href="#libros">Libros y topos <small>2</small></a><a href="#mapas">Mapas, tracks y meteorología <small>8</small></a><a href="#pendiente-y-dificultad">Pendiente y dificultad</a></nav>
     </div>
   </section>
   <main class="wrap idx">
-    <section class="sect" id="guias"><h2>Guías y apps de ríos <small>7</small></h2><div class="src-grid"><article class="src-card" id="rivermap">
+    <section class="sect" id="guias"><h2>Guías y apps de ríos <small>10</small></h2><div class="src-grid"><article class="src-card" id="rivermap">
       <h3><img src="/img/fuentes/rivermap.png?v=2" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">Rivermap</h3>
       <p>Guía europea de ríos de aguas bravas con tramos, dificultad y caudal en tiempo real de los medidores.</p>
       <p class="src-chips"><span class="src-chip">App y web</span><span class="src-chip">🌍 Europa</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span></p>
@@ -99,7 +98,22 @@
       <p>Guía de 68 tramos de aguas bravas en las cuencas del Sonora, Yaqui, Mayo, Fuerte, Sinaloa y Conchos (4.498 km).</p>
       <p class="src-chips"><span class="src-chip">Guía (libro y web)</span><span class="src-chip">🌍 México (Barrancas del Cobre: Sonora, Chihuahua, Sinaloa)</span><span class="src-chip">Libro de pago</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ Datos de tramos (nombres, km, clase, cotas) tomados de la lista pública de ríos; el texto de la guía es de sus autores y no se reproduce</span></p>
       <p class="src-foot"><a href="https://www.sierrarios.org/PagesGeneral/RioList.html" target="_blank" rel="noopener">sierrarios.org ↗</a></p>
-    </article></div></section><section class="sect" id="oficiales"><h2>Datos oficiales de caudal <small>3</small></h2><div class="src-grid"><article class="src-card" id="saih">
+    </article><article class="src-card" id="whitewater-gorge">
+      <h3><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">whitewater-guide / Gorge</h3>
+      <p>Repositorio técnico de integraciones hidrológicas. Útil para desarrollar adaptadores a fuentes oficiales.</p>
+      <p class="src-chips"><span class="src-chip">Código abierto / conectores hidrológicos</span><span class="src-chip">🌍 Internacional, incluida Nueva Zelanda</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip" title="Tiene API para consultar los datos">API Adaptadores en código; no implica API pública de Whitewater Guide</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ MIT (código); condiciones independientes de cada proveedor de datos</span></p>
+      <p class="src-foot"><a href="https://github.com/whitewater-guide/gorge" target="_blank" rel="noopener">github.com ↗</a></p>
+    </article><article class="src-card" id="nz-whitewater-gitlab">
+      <h3><img src="https://www.google.com/s2/favicons?domain=gitlab.com&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">NZ Whitewater River Guide · Marek Kuziel</h3>
+      <p>Proyecto Python de consulta de la guía neozelandesa. Referencia para localizar información histórica de tramos.</p>
+      <p class="src-chips"><span class="src-chip">Repositorio / guía histórica</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip" title="Tiene API para consultar los datos">API Wrapper histórico de rivers.org.nz</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ Licencia por archivo/dataset; confirmar y atribuir antes de reutilizar</span></p>
+      <p class="src-foot"><a href="https://gitlab.com/markuz/nz-whitewater-river-guide" target="_blank" rel="noopener">gitlab.com ↗</a></p>
+    </article><article class="src-card" id="nz-linz-river-names">
+      <h3><img src="https://www.google.com/s2/favicons?domain=data.linz.govt.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">LINZ · NZ River Name Lines y Polygons (Pilot)</h3>
+      <p>Ríos identificados por nombre, geometrías lineales y poligonales; referencia GIS, no track navegable.</p>
+      <p class="src-chips"><span class="src-chip">Cartografía hidrográfica abierta</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip" title="Tiene API para consultar los datos">API ArcGIS REST: JSON/GeoJSON, SR 4326, max 2000 registros</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ CC BY 4.0 para capas piloto de nombres consultadas; atribuir LINZ / Crown. Verificar licencia de otras capas.</span></p>
+      <p class="src-foot"><a href="https://data.linz.govt.nz/layer/103632-nz-river-name-lines-pilot/" target="_blank" rel="noopener">data.linz.govt.nz ↗</a></p>
+    </article></div></section><section class="sect" id="oficiales"><h2>Datos oficiales de caudal <small>7</small></h2><div class="src-grid"><article class="src-card" id="saih">
       <h3><img src="/img/fuentes/saih.png?v=2" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">SAIH (confederaciones hidrográficas)</h3>
       <p>Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.</p>
       <p class="src-chips"><span class="src-chip">Oficial</span><span class="src-chip">🌍 España</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip" title="Tiene API para consultar los datos">API Según confederación</span><span class="src-chip">Gratis</span></p>
@@ -114,6 +128,26 @@
       <p>API pública francesa con la altura y el caudal en casi tiempo real de unas 3000 estaciones.</p>
       <p class="src-chips"><span class="src-chip">Oficial</span><span class="src-chip">🌍 Francia</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip" title="Tiene API para consultar los datos">API REST</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ Licence Ouverte (Etalab)</span></p>
       <p class="src-foot"><a href="https://hubeau.eaufrance.fr/page/api-hydrometrie" target="_blank" rel="noopener">hubeau.eaufrance.fr ↗</a></p>
+    </article><article class="src-card" id="nz-linz">
+      <h3><img src="https://www.google.com/s2/favicons?domain=linz.govt.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">LINZ Data Service</h3>
+      <p>Cartografía y datos topográficos abiertos; capa NZ River Centrelines 1:50k.</p>
+      <p class="src-chips"><span class="src-chip">Oficial / cartografía</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip" title="Tiene API para consultar los datos">API LDS y ArcGIS REST; consultas LINZ por nombre verificadas</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ CC BY 4.0 para Topo50 consultados; confirmar licencia específica de otras capas</span></p>
+      <p class="src-foot"><a href="https://www.linz.govt.nz/products-services/data/linz-data-service" target="_blank" rel="noopener">linz.govt.nz ↗</a></p>
+    </article><article class="src-card" id="nz-doc">
+      <h3><img src="https://www.google.com/s2/favicons?domain=doc.govt.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">Department of Conservation (NZ) · DOC</h3>
+      <p>Información oficial de conservación, itinerarios terrestres y algunas rutas de navegación. Consultar alertas y restricciones vigentes.</p>
+      <p class="src-chips"><span class="src-chip">Oficial / accesos, alertas, refugios</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ CC BY 4.0 salvo excepciones; atribuir DOC NZ. https://www.doc.govt.nz/footer-links/copyright</span></p>
+      <p class="src-foot"><a href="https://www.doc.govt.nz/" target="_blank" rel="noopener">doc.govt.nz ↗</a></p>
+    </article><article class="src-card" id="nz-doc-gis">
+      <h3><img src="https://www.google.com/s2/favicons?domain=arcgis.com&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">DOC · Walking and Tramping / Huts GIS</h3>
+      <p>Localización de senderos y refugios DOC. El estado operativo se debe contrastar con ficha y alertas.</p>
+      <p class="src-chips"><span class="src-chip">Cartografía oficial / senderos y puntos</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip" title="Tiene API para consultar los datos">API DOC Tracks Open Data FeatureServer/0/query: ArcGIS REST JSON/GeoJSON/PBF, native EPSG:2193, outSR=4326; límite capa 2000, servicio 1000.</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ CC BY 4.0 metadatos de DOC Tracks Open Data; crédito DOC, © Crown y fecha de extracción.</span></p>
+      <p class="src-foot"><a href="https://www.arcgis.com/home/item.html?id=8de802e1239c4906947c3b4b8a98c1e3" target="_blank" rel="noopener">arcgis.com ↗</a></p>
+    </article><article class="src-card" id="nz-doc-fiordland-biosecurity">
+      <h3><img src="https://www.google.com/s2/favicons?domain=doc.govt.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">DOC · Bioseguridad de Fiordland</h3>
+      <p>Orientación para evitar la propagación de plagas de agua dulce, incluido didymo.</p>
+      <p class="src-chips"><span class="src-chip">Oficial / restricciones y bioseguridad</span><span class="src-chip">🌍 Fiordland, Nueva Zelanda</span><span class="src-chip" title="Tiene API para consultar los datos">API Enlace a instrucciones vigentes</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ DOC: CC BY 4.0 salvo excepciones</span></p>
+      <p class="src-foot"><a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/know-before-you-go/prevent-the-spread-of-freshwater-pests/" target="_blank" rel="noopener">doc.govt.nz ↗</a></p>
     </article></div></section><section class="sect" id="libros"><h2>Libros y topos <small>2</small></h2><div class="src-grid"><article class="src-card" id="rivieres-nature">
       <h3><img src="/img/fuentes/rivieres-nature.png?v=2" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">Rivières Nature</h3>
       <p>Guía en papel de ríos.</p>
@@ -124,7 +158,7 @@
       <p>Topos de tramos dibujados por Dirk Höwing.</p>
       <p class="src-chips"><span class="src-chip">Topos</span><span class="src-chip">🌍 Varios países</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ ©</span></p>
       <p class="src-foot"><span>Enlazada en <b>35</b> tramos</span></p>
-    </article></div></section><section class="sect" id="mapas"><h2>Mapas, tracks y meteorología <small>6</small></h2><div class="src-grid"><article class="src-card" id="wikiloc">
+    </article></div></section><section class="sect" id="mapas"><h2>Mapas, tracks y meteorología <small>8</small></h2><div class="src-grid"><article class="src-card" id="wikiloc">
       <h3><img src="/img/fuentes/wikiloc.png?v=2" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">Wikiloc</h3>
       <p>Tracks GPS de nuestros descensos.</p>
       <p class="src-chips"><span class="src-chip">Web de tracks</span><span class="src-chip">🌍 Mundial</span><span class="src-chip">Gratis + premium</span></p>
@@ -154,6 +188,16 @@
       <p>170 estaciones de nivel, caudal y lluvia recopiladas por Mayan Whitewater, con enlace a la fuente oficial de cada una.</p>
       <p class="src-chips"><span class="src-chip">Mapa de medidores (KML en Google My Maps)</span><span class="src-chip">🌍 Sur de México y Centroamérica (Chiapas, Guatemala, Belice, El Salvador, Honduras, Nicaragua)</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip">Gratis</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ Cada estación es de su organismo (NOAA HADS, INSIVUMEH, INDE/AMM, MARN/SNET, CENAOS/COPECO, Conagua, Weather Underground); solo enlazamos</span></p>
       <p class="src-foot"><a href="https://www.mayanwhitewater.com/geoxml/mwwmapAll.html" target="_blank" rel="noopener">mayanwhitewater.com ↗</a></p>
+    </article><article class="src-card" id="packraftingtrips-nz">
+      <h3><img src="https://www.google.com/s2/favicons?domain=packraftingtrips.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">PackraftingTrips NZ / 20 Great Paddles</h3>
+      <p>Guía local de itinerarios mixtos, fichas de río, alertas, trazados descargables y referencias de caudal.</p>
+      <p class="src-chips"><span class="src-chip">Web y mapa</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip">Gratis + membresía</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ ©; permiso escrito para reutilizar contenidos. https://www.packraftingtrips.nz/terms-of-use/</span></p>
+      <p class="src-foot"><a href="https://www.packraftingtrips.nz/" target="_blank" rel="noopener">packraftingtrips.nz ↗</a></p>
+    </article><article class="src-card" id="packraftingtrips-nz-mapa">
+      <h3><img src="https://www.google.com/s2/favicons?domain=map.packraftingtrips.nz&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">PackraftingTrips.NZ · mapa interactivo</h3>
+      <p>Localizador de itinerarios de packraft, filtros y referencia a aforos regionales. Enlace externo; no redistribuimos sus fichas ni trazados.</p>
+      <p class="src-chips"><span class="src-chip">Mapa de itinerarios y caudales</span><span class="src-chip">🌍 Nueva Zelanda</span><span class="src-chip flow" title="Publica nivel o caudal de los ríos">💧 Caudal</span><span class="src-chip">Gratis + membresía</span><span class="src-chip" title="Licencia o condiciones de uso">⚖️ © Kiwi Canyons Ltd y autores. https://www.packraftingtrips.nz/terms-of-use/</span></p>
+      <p class="src-foot"><a href="https://map.packraftingtrips.nz/" target="_blank" rel="noopener">map.packraftingtrips.nz ↗</a></p>
     </article></div></section>
     <section class="sect" id="pendiente-y-dificultad"><h2>Pendiente y dificultad</h2>
     <p>En cada ficha comparamos la pendiente del tramo con la del resto de la guía y con la de los tramos de su misma clase. Así es como lo calculamos:</p>
@@ -183,6 +227,9 @@
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
         <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>

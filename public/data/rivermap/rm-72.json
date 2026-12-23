@@ -1,0 +1,102 @@
+{
+  "id": "rm-72",
+  "river": "Lonza",
+  "section": "Kühmad - Minigolf Wiler",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Kühmad",
+  "takeOut": "Minigolf Wiler",
+  "start": [
+    46.4287,
+    7.8435
+  ],
+  "end": [
+    46.4066,
+    7.7912
+  ],
+  "km": 4.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 32
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "10",
+    "max": "12",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 10,
+        "gmax": 10,
+        "max": 12
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=72",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/000312b2-d449-57bf-9c1d-c41c0d553a42.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.9,
+    "matched": true
+  },
+  "page": "/rios/lonza/kuhmad-minigolf-wiler-rm72/",
+  "rivermap": {
+    "id": 72,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Ahansal · Tramo 1 - Zahouit Ahansal - Gite Catedrale · The River Guide">
   <meta name="twitter:description" content="Grado IV · 13 km · Atlas Medio, Marruecos. Taxi de Abdhoo al principi de las gorgas Ahansal">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczOUilay7xqJvesXWZmZP_W2NWA6-2SnmUL9H_z8G4PkTZHR7PphO4PjoctD6KPFehQvESvIeLM9Id06GW9Wk96sGVwvWIZ4SwC7UkQh6na4zh477ngf=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=33">
+  <link rel="stylesheet" href="/css/app.css?v=37">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=20">
@@ -41,7 +41,7 @@
       <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
       <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
     </a>
-    <nav class="mainnav" aria-label="Principal">
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
       <a href="/rios/">Ríos A–Z</a>
@@ -49,15 +49,14 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
-      <a href="/proponer/" class="hide-sm" title="Aporta una ruta">➕ Aporta</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
-      <span class="lang-sw" id="lang-sw"></span>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
-      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
-      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   
@@ -80,6 +79,7 @@
         <div data-flow-status></div>
       </header>
       <div id="cm-bar-slot"></div>
+      
       
       
       <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Rápidos y puntos (7)</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#galeria">Galería</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#musica">🎵 Música</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
@@ -140,7 +140,7 @@
             <p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/31.924/-6.097?31.924,-6.097,10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>
           </section>
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
-            <div class="tr-embeds"><div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=178622432&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>
+            <div class="tr-embeds"><div><h3>Track en Wikiloc</h3><div class="emb" data-emb="wikiloc" data-src="https://www.wikiloc.com/wikiloc/embedv2.do?id=178622432&amp;elevation=on&amp;images=on&amp;maptype=H" data-title="Track en Wikiloc" data-cls="tr-embed"><p><button type="button" class="btn">Ver el track aquí</button> <a href="https://ca.wikiloc.com/rutes-rafting/packraft-entrada-gorges-ahansal-tramo-0-hasta-la-catedral-178622432" target="_blank" rel="noopener">Abrir en Wikiloc ↗</a></p><small>Se carga de Wikiloc, que puede usar cookies.</small></div></div>
             </div>
           </section>
           <section id="galeria" class="tr-block"><h2>Galería de imágenes <small>29</small></h2>
@@ -169,7 +169,7 @@
           
           <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/t1-packraft-en-el-rio-ahansal-marruecos-gorges-ahansal-de-zaouiat-ahansal-al-gite-etape-la-cathedrale" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/packrafting-cat.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://ca.wikiloc.com/rutes-rafting/packraft-entrada-gorges-ahansal-tramo-0-hasta-la-catedral-178622432" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/wikiloc.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Track en Wikiloc</a><a class="btn " href="https://www.eauxvives.org/en/rivieres/voir/oued-ahansal" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://whitewater.guide/regions/758cd7f0-9753-11e9-bdfa-7371b1be86d7/sections/889467ea-c2fa-11ea-a7e6-3b85c63e314c" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/whitewater-guide.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</a><a class="btn " href="https://thetrailcode.com/rios/ahansal/hasta-union-con-el-melloul" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://photos.app.goo.gl/j2517STjxyioCpgZ7" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-photos.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Fotos</a><a class="btn " href="https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-photos.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Más fotos</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
-          <section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2><div class="tr-spotify"><iframe title="Canción del tramo: Diamond - Klint Snatch" src="https://open.spotify.com/embed/track/1oVfmklPMMw8pJwHjhcCTV?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><p class="note">La canción que elegimos para este descenso: <b>Diamond - Klint Snatch</b>.</p></section>
+          <section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2><div class="tr-spotify"><div class="emb" data-emb="spotify" data-src="https://open.spotify.com/embed/track/1oVfmklPMMw8pJwHjhcCTV?utm_source=generator&amp;theme=0" data-title="Canción del tramo: Diamond - Klint Snatch" data-height="80"><p><button type="button" class="btn">Escuchar aquí</button> <a href="https://open.spotify.com/track/1oVfmklPMMw8pJwHjhcCTV" target="_blank" rel="noopener">Abrir en Spotify ↗</a></p><small>Se carga de Spotify, que puede usar cookies.</small></div></div><p class="note">La canción que elegimos para este descenso: <b>Diamond - Klint Snatch</b>.</p></section>
           
           <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat · ruta aportada por <a href="/companeros/sergi-tur/">Sergi Tur</a> <small>· Packrafting.cat</small>.</li><li><b>Trazado:</b> track GPS grabado en el descenso (publicado en <a href="/fuentes/#wikiloc">Wikiloc</a>).</li><li><b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.</li><li><b>Información enlazada:</b> <a href="/fuentes/#eaux-vives">Eaux-Vives.org</a>, <a href="/fuentes/#whitewater-guide">whitewater.guide</a>, <a href="/fuentes/#trailcode">The Trail Code</a> <small>(© Todos los derechos reservados: solo enlazamos)</small>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li><li><b>Fotos:</b> crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.</li><li><b>Música:</b> reproductor de Spotify.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
@@ -196,6 +196,9 @@
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
         <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
@@ -214,7 +217,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=30"></script>
+  <script type="module" src="/js/tramo.js?v=32"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

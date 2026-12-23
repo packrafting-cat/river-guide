@@ -1,0 +1,102 @@
+{
+  "id": "rm-3071",
+  "river": "Bagnone",
+  "section": "Medio (Ponte su SP 22B - Bagnone)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte su SP 22B",
+  "takeOut": "Bagnone",
+  "start": [
+    44.3353,
+    10.0139
+  ],
+  "end": [
+    44.3199,
+    9.9945
+  ],
+  "km": 2.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1384
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "95",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.95,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3071",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7c37f03f-d968-45f2-a2c7-d85d698b0540.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.9,
+    "matched": true
+  },
+  "page": "/rios/bagnone/medio-ponte-su-sp-22b-bagnone-rm3071/",
+  "rivermap": {
+    "id": 3071,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

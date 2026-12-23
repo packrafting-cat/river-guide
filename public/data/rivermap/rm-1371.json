@@ -1,0 +1,102 @@
+{
+  "id": "rm-1371",
+  "river": "Viaur",
+  "section": "Pont de La Roque - La Vicasse",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de La Roque",
+  "takeOut": "La Vicasse",
+  "start": [
+    44.1877,
+    2.1618
+  ],
+  "end": [
+    44.1815,
+    2.0831
+  ],
+  "km": 12.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1057
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "40",
+    "max": "70",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.4,
+        "gmax": 0.4,
+        "max": 0.7
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1371",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/37a23f03-4331-4675-9ecf-f6be5b16bf9e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.7,
+    "matched": true
+  },
+  "page": "/rios/viaur/pont-de-la-roque-la-vicasse-rm1371/",
+  "rivermap": {
+    "id": 1371,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -117,6 +117,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "V505401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V505401001",
+        "label": "Vallon-Pont-d'Arc"
+      },
+      {
+        "src": "hubeau",
         "id": "V506401001",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",
@@ -161,7 +169,7 @@
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-gorgas-rio-ardeche-free",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-ardeche-integral-vallon-pont-darc-aigueze-177910642",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=10cu-K1CKUx1nu9Dwvd8vgPuwhM9Bkz8",
-    "rivermap": "https://rivermap.org/map/?inf=795#mKw---XxgZwPjJEl5J_uF19XZmUY",
+    "rivermap": "https://rivermap.org/hinweise.php?id=795",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-basse",
     "video": "https://youtube.com/shorts/DXgQcDbyJOg?si=iWCPvYuWjD39WSXE",
     "photos": "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9",

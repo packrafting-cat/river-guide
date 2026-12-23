@@ -1,0 +1,103 @@
+{
+  "id": "rm-456",
+  "river": "Giffre",
+  "section": "Pont du Giffre - Marignier",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont du Giffre",
+  "takeOut": "Marignier",
+  "start": [
+    46.1228,
+    6.4929
+  ],
+  "end": [
+    46.0896,
+    6.5022
+  ],
+  "km": 4.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 318
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V015401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V015401001",
+        "label": "Le Giffre à Marignier [Plan séraphin]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM7Bs-YEms4PmFFQsogPYuR5745i9h-ZBQZ1hgp7G-7zGwY-NrwZfmUtcZ1vrIbADgnn58FoEaZsm0WGoh-I3EaUbNogrSdVQIn0HqfTCpsGGigmhCv",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7Bs-YEms4PmFFQsogPYuR5745i9h-ZBQZ1hgp7G-7zGwY-NrwZfmUtcZ1vrIbADgnn58FoEaZsm0WGoh-I3EaUbNogrSdVQIn0HqfTCpsGGigmhCv",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczM7Bs-YEms4PmFFQsogPYuR5745i9h-ZBQZ1hgp7G-7zGwY-NrwZfmUtcZ1vrIbADgnn58FoEaZsm0WGoh-I3EaUbNogrSdVQIn0HqfTCpsGGigmhCv",
+    "https://lh3.googleusercontent.com/pw/AP1GczMPZoIuCX-K3sCEJL2hudz2XvJNa7CtxVL23hJRsm3bDCB79FwsudQNGLAuZYt6rnZM49NN77oJGrmZbmk7XVqGu76CFGTyQ3_ppzAYgk7ydD9zE2cH",
+    "https://lh3.googleusercontent.com/pw/AP1GczPDIht1PUCbuQ6l3xIr06D5TPFd_H-tzvqCzVU3z88Az6Xb8_FArbh-yJavWDIpTZXHYel5UjJ_-at-pY5LLoJPIofOko1pl5TDoHOu9N2lcSXwSwvs",
+    "https://lh3.googleusercontent.com/pw/AP1GczOnp31SEUXsrYwviur4GVDPjtgPRtu2S8LJmPPzABMkAHLTRheGLSlcpzk_Mj4GX94rilnUhnol4FXWEO7Me87CgSNaoBLKVADteR8SUGAdlaE67s11",
+    "https://lh3.googleusercontent.com/pw/AP1GczPS8DdYhBx0E4-ucrnMjYLT0QO6VzjjVLHfs1gNUzGqj2RpavccaNkGLs5l6eWS2DgH6j6B5jN1Z-pH_WT4IVN90lfv-l2b6UghYqdT8v7Lspp4sdNm"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=456"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.8,
+    "matched": true
+  },
+  "page": "/rios/giffre/pont-du-giffre-marignier-rm456/",
+  "rivermap": {
+    "id": 456,
+    "type": "section",
+    "spots": "(II)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-1406",
+  "river": "Etna",
+  "section": "Høljerast - Kvernstugu",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Høljerast",
+  "takeOut": "Kvernstugu",
+  "start": [
+    60.8273,
+    9.8038
+  ],
+  "end": [
+    60.8379,
+    9.8483
+  ],
+  "km": 2.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1090
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "12",
+    "good": "35",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 12,
+        "gmin": 35,
+        "gmax": 35,
+        "max": 40
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1406",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b593d6d3-2b56-587a-aafd-49399e8cec2d.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.8,
+    "matched": true
+  },
+  "page": "/rios/etna/h-ljerast-kvernstugu-rm1406/",
+  "rivermap": {
+    "id": 1406,
+    "type": "section",
+    "spots": "(IV-)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

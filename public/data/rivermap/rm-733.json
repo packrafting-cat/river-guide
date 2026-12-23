@@ -1,0 +1,98 @@
+{
+  "id": "rm-733",
+  "river": "Kolpa",
+  "section": "Osilnica - Bosljiva Loka",
+  "country": "Eslovenia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Osilnica",
+  "takeOut": "Bosljiva Loka",
+  "start": [
+    45.5322,
+    14.6861
+  ],
+  "end": [
+    45.5114,
+    14.7693
+  ],
+  "km": 9.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 615
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "arso",
+        "id": "H4820",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H4820_g_1.html",
+        "label": "Petrina",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=733",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7a896106-4f6a-4bcd-94a3-f40438c0ffe8"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.8,
+    "matched": true
+  },
+  "page": "/rios/kolpa/osilnica-bosljiva-loka-rm733/",
+  "rivermap": {
+    "id": 733,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-592",
+  "river": "Codi",
+  "section": "Pont de Passava sous Quenza - Barrage du Rizzanese",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Passava sous Quenza",
+  "takeOut": "Barrage du Rizzanese",
+  "start": [
+    41.7632,
+    9.1283
+  ],
+  "end": [
+    41.7355,
+    9.1158
+  ],
+  "km": 4.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 540
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "45",
+    "good": "60",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=592",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2e90fee3-65c6-5105-b105-607abbc1beb2.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.1,
+    "matched": true
+  },
+  "page": "/rios/codi/pont-de-passava-sous-quenza-barrage-du-rizzanese-rm592/",
+  "rivermap": {
+    "id": 592,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

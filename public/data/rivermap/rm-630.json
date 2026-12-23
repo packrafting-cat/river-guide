@@ -1,0 +1,84 @@
+{
+  "id": "rm-630",
+  "river": "Perivoliotis (Aspropotamos)",
+  "section": "Upper (Below Agios Nikolaos church/animal farm - Forest road/Mikrolivado)",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Below Agios Nikolaos church/animal farm",
+  "takeOut": "Forest road/Mikrolivado",
+  "start": [
+    39.9824,
+    21.1477
+  ],
+  "end": [
+    39.9662,
+    21.2135
+  ],
+  "km": 8.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 509
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=630"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.6,
+    "matched": true
+  },
+  "page": "/rios/perivoliotis-aspropotamos/upper-below-agios-nikolaos-church-animal-farm-forest-road-mi-rm630/",
+  "rivermap": {
+    "id": 630,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

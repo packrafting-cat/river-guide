@@ -1,0 +1,102 @@
+{
+  "id": "rm-3086",
+  "river": "Mangiola",
+  "section": "Centralina - Ponte di Mulazzo",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Centralina",
+  "takeOut": "Ponte di Mulazzo",
+  "start": [
+    44.2995,
+    9.8572
+  ],
+  "end": [
+    44.3195,
+    9.8922
+  ],
+  "km": 4.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1307
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "140",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.4,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3086",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e4530bc2-bfdf-4089-8865-4040fa380943.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.1,
+    "matched": true
+  },
+  "page": "/rios/mangiola/centralina-ponte-di-mulazzo-rm3086/",
+  "rivermap": {
+    "id": 3086,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

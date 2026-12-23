@@ -1,0 +1,102 @@
+{
+  "id": "rm-1534",
+  "river": "Smědá",
+  "section": "Bílý potok",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    50.8714,
+    15.2347
+  ],
+  "end": [
+    50.8746,
+    15.2045
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1255
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "10",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 7,
+        "gmax": 12,
+        "max": 15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1534",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4b8863a4-08fe-4052-b153-b1831166556a.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.5,
+    "matched": true
+  },
+  "page": "/rios/smeda/bily-potok-rm1534/",
+  "rivermap": {
+    "id": 1534,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

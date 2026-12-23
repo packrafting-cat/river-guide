@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bandeja de revisión · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; }
+    header a { color: #fff; }
+    main { max-width: 760px; margin: 0 auto; padding: 14px 14px 90px; }
+    button, select, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer; background: #dfe8ec; color: #1d2b33; text-decoration: none; display: inline-flex; align-items: center; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #e7a400; outline-offset: 2px; }
+    .on, .ok { background: #237046; color: #fff; } .off, .no { background: #b03426; color: #fff; }
+    [hidden] { display: none !important; }
+    h2 { margin: 24px 0 8px; font-size: 17px; }
+    .item { background: #fff; border-radius: 10px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 1px 2px #0002; border-left: 5px solid #cfd9de; overflow-wrap: anywhere; }
+    .item.l0 { border-left-color: #b03426; }
+    .item .where { font-weight: 700; color: #0d5f82; }
+    .meta { font-size: 14px; color: #52626c; margin: 2px 0; }
+    .late { color: #b03426; font-weight: 700; }
+    .text { margin: 8px 0; white-space: pre-line; }
+    .checks { list-style: none; margin: 8px 0; padding: 0; font-size: 14px; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .reject { margin-top: 10px; display: grid; gap: 8px; }
+    .reject select, .reject textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; }
+    .bulk { background: #e2f1e8; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .bulk p { margin: 0 0 8px; }
+    .empty { color: #52626c; }
+    #msg { min-height: 24px; }
+    a { color: #0d5f82; }
+  </style>
+</head>
+<body>
+  <header><h1>Bandeja de revisión</h1><a href="/admin/">Administración</a>
+    <button type="button" id="conn" class="off">○ Sin entrar</button></header>
+  <main>
+    <p id="sum"></p>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div class="bulk" id="bulk" hidden><p></p><button type="button" class="ok">Publicar todo lo correcto</button></div>
+    <div id="list"></div>
+    <p id="other" class="meta"></p>
+    <details id="active" hidden><summary></summary><div></div></details>
+    <details id="credits" hidden><summary>Agradecimientos publicados</summary><div></div></details>
+  </main>
+  <script type="module" src="/admin/revision/revision.js?v=5"></script>
+</body>
+</html>

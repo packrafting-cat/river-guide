@@ -1,0 +1,102 @@
+{
+  "id": "rm-643",
+  "river": "Passirio/Passer",
+  "section": "San Leonardo/St.Leonhard - San Martino/St.Martin",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "San Leonardo/St.Leonhard",
+  "takeOut": "San Martino/St.Martin",
+  "start": [
+    46.8147,
+    11.2419
+  ],
+  "end": [
+    46.7916,
+    11.2316
+  ],
+  "km": 2.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 508
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "30",
+    "max": "80",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 80
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=643",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/abb4b4fa-2e34-4175-a077-c5f717914322.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.7,
+    "matched": true
+  },
+  "page": "/rios/passirio-passer/san-leonardo-st-leonhard-san-martino-st-martin-rm643/",
+  "rivermap": {
+    "id": 643,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

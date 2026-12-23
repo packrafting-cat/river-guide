@@ -1,0 +1,114 @@
+{
+  "id": "rm-1434",
+  "river": "Loire",
+  "section": "Pont en amont de Salettes - Goudet",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont en amont de Salettes",
+  "takeOut": "Goudet",
+  "start": [
+    44.8562,
+    3.9827
+  ],
+  "end": [
+    44.8904,
+    3.9223
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1204
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6,5",
+    "good": "12",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6.5,
+        "gmin": 12,
+        "gmax": 12,
+        "max": 20
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K010002010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K010002010",
+        "label": "La Loire à Goudet",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1434",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9661d71f-b98c-4c81-b5b8-9f142d3d654d.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/loire/pont-en-amont-de-salettes-goudet-rm1434/",
+  "rivermap": {
+    "id": 1434,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

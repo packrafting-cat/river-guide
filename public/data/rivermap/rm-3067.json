@@ -1,0 +1,102 @@
+{
+  "id": "rm-3067",
+  "river": "Arno",
+  "section": "Alto Casentino (Ponte a Poppi - Rassina)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte a Poppi",
+  "takeOut": "Rassina",
+  "start": [
+    43.7275,
+    11.7677
+  ],
+  "end": [
+    43.6527,
+    11.8336
+  ],
+  "km": 12.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1392
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "115",
+    "good": "145",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.15,
+        "gmin": 1.45,
+        "gmax": 1.45,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3067",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5b505555-276b-459d-957e-7692b6c53230.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.4,
+    "matched": true
+  },
+  "page": "/rios/arno/alto-casentino-ponte-a-poppi-rassina-rm3067/",
+  "rivermap": {
+    "id": 3067,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

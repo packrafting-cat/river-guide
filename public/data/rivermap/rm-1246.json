@@ -1,0 +1,85 @@
+{
+  "id": "rm-1246",
+  "river": "Arzino",
+  "section": "Gola 1 (Valentins - Cerdevol)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Valentins",
+  "takeOut": "Cerdevol",
+  "start": [
+    46.2975,
+    12.929
+  ],
+  "end": [
+    46.2802,
+    12.9368
+  ],
+  "km": 2.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 928
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1246",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bc23906c-e973-44d3-9e55-91cfc58f33f2"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.6,
+    "matched": true
+  },
+  "page": "/rios/arzino/gola-1-valentins-cerdevol-rm1246/",
+  "rivermap": {
+    "id": 1246,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

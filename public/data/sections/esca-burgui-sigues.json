@@ -50,7 +50,7 @@
     "min": "8",
     "good": "12-30",
     "max": "30",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -79,7 +79,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1491#qKt---XE7zRrqVXLe05H-NMmwmsa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=1491",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esca"
   },
   "countries": null,

@@ -1,0 +1,102 @@
+{
+  "id": "rm-32",
+  "river": "Simme",
+  "section": "Garstatt - Heideweidli",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Garstatt",
+  "takeOut": "Heideweidli",
+  "start": [
+    46.5934,
+    7.3753
+  ],
+  "end": [
+    46.6551,
+    7.4381
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 55
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "11",
+    "good": "22",
+    "max": "35",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 11,
+        "gmin": 22,
+        "gmax": 22,
+        "max": 35
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=32",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e27377bf-b508-5359-ae3d-1c2307f94544.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/simme/garstatt-heideweidli-rm32/",
+  "rivermap": {
+    "id": 32,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

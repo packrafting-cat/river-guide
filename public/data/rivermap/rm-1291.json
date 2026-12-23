@@ -1,0 +1,102 @@
+{
+  "id": "rm-1291",
+  "river": "Vydra",
+  "section": "Modrava - Antýgl",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Modrava",
+  "takeOut": "Antýgl",
+  "start": [
+    49.025,
+    13.4965
+  ],
+  "end": [
+    49.06,
+    13.5114
+  ],
+  "km": 4.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1049
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "9",
+    "good": "12",
+    "max": "25",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 9,
+        "gmin": 12,
+        "gmax": 12,
+        "max": 25
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1291",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b864a33a-085a-4ffe-81dd-ee8359635740.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.7,
+    "matched": true
+  },
+  "page": "/rios/vydra/modrava-antygl-rm1291/",
+  "rivermap": {
+    "id": 1291,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

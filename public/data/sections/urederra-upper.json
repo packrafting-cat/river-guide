@@ -62,15 +62,15 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 90,
-        "max": 180,
-        "gmin": 120,
-        "gmax": 165
+        "on": "h",
+        "min": 0.9,
+        "max": 1.8,
+        "gmin": 1.2,
+        "gmax": 1.65
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.9,
         "max": 1.8,
         "gmin": 1.175,
@@ -149,7 +149,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-urederra-navarra",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18zyzzuAskNrcF6hkKWTEWazZxb_RNQ0",
-    "rivermap": "https://rivermap.org/map/?inf=1496",
+    "rivermap": "https://rivermap.org/hinweise.php?id=1496",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Urederra",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Urederra/parcours:2754",
     "photos": "https://photos.app.goo.gl/9JfLsVuSaq9pfogn8",

@@ -1,0 +1,102 @@
+{
+  "id": "rm-5100",
+  "river": "Zázrivka",
+  "section": "Sokol - Párnica",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sokol",
+  "takeOut": "Párnica",
+  "start": [
+    49.2308,
+    19.1557
+  ],
+  "end": [
+    49.1896,
+    19.1921
+  ],
+  "km": 6.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1666
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "73",
+    "good": "85",
+    "max": "95",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.73,
+        "gmin": 0.85,
+        "gmax": 0.85,
+        "max": 0.95
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5100",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ae7fd63f-d50a-3a7f-b865-a9e6fc920973.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.6,
+    "matched": true
+  },
+  "page": "/rios/zazrivka/sokol-parnica-rm5100/",
+  "rivermap": {
+    "id": 5100,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

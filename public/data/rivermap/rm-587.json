@@ -1,0 +1,97 @@
+{
+  "id": "rm-587",
+  "river": "Golo",
+  "section": "Intermédiaire (Sous le Barrage de Calacuccia - Pont de Marze)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sous le Barrage de Calacuccia",
+  "takeOut": "Pont de Marze",
+  "start": [
+    42.3308,
+    9.0241
+  ],
+  "end": [
+    42.3421,
+    9.0431
+  ],
+  "km": 2.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 487
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y700000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y700000201",
+        "label": "Le Golo à Albertacce",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 4,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=587"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.3,
+    "matched": true
+  },
+  "page": "/rios/golo/intermediaire-sous-le-barrage-de-calacuccia-pont-de-marze-rm587/",
+  "rivermap": {
+    "id": 587,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

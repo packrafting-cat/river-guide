@@ -1,0 +1,102 @@
+{
+  "id": "rm-841",
+  "river": "Montane",
+  "section": "Pont de la Prade - Confluence avec la Saint Bonnette",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de la Prade",
+  "takeOut": "Confluence avec la Saint Bonnette",
+  "start": [
+    45.2769,
+    1.8036
+  ],
+  "end": [
+    45.2484,
+    1.7683
+  ],
+  "km": 5.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 564
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": "125",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.25,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=841",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5381b8a2-aeba-4662-8406-750655d23590.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.7,
+    "matched": true
+  },
+  "page": "/rios/montane/pont-de-la-prade-confluence-avec-la-saint-bonnette-rm841/",
+  "rivermap": {
+    "id": 841,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rm-5130",
+  "river": "Rothbach",
+  "section": "Steile Meile",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.7663,
+    15.0889
+  ],
+  "end": [
+    47.7513,
+    15.0748
+  ],
+  "km": 2.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1602
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "3",
+    "good": "5",
+    "max": "7",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 3,
+        "gmin": 4,
+        "gmax": 6,
+        "max": 7
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5130",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8b911554-6640-43c8-bcbb-0f1f5a8549f3.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.7,
+    "matched": true
+  },
+  "page": "/rios/rothbach/steile-meile-rm5130/",
+  "rivermap": {
+    "id": 5130,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

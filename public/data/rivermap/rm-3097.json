@@ -1,0 +1,102 @@
+{
+  "id": "rm-3097",
+  "river": "Sieve",
+  "section": "Valdisieve Monte (Dicomano - Rufina)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Dicomano",
+  "takeOut": "Rufina",
+  "start": [
+    43.8872,
+    11.5187
+  ],
+  "end": [
+    43.8461,
+    11.497
+  ],
+  "km": 7.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1313
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "35",
+    "good": "70",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.7,
+        "gmax": 0.7,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3097",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d6af408a-4915-4476-82e3-63e6901675f0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.4,
+    "matched": true
+  },
+  "page": "/rios/sieve/valdisieve-monte-dicomano-rufina-rm3097/",
+  "rivermap": {
+    "id": 3097,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

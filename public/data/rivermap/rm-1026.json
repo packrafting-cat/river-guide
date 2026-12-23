@@ -1,0 +1,102 @@
+{
+  "id": "rm-1026",
+  "river": "Ötscherbach",
+  "section": "Unterlauf + Hintere Tormäuer (Ötscherhias - Erlaufboden)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ötscherhias",
+  "takeOut": "Erlaufboden",
+  "start": [
+    47.8439,
+    15.2636
+  ],
+  "end": [
+    47.8772,
+    15.2696
+  ],
+  "km": 5.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 715
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "14,5",
+    "good": "18",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 14.5,
+        "gmin": 18,
+        "gmax": 18,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1026",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4c21c9b5-bf9c-4416-8386-bf1bb74dd61f.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.9,
+    "matched": true
+  },
+  "page": "/rios/otscherbach/unterlauf-hintere-tormauer-otscherhias-erlaufboden-rm1026/",
+  "rivermap": {
+    "id": 1026,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

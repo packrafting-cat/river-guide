@@ -1,0 +1,149 @@
+{
+ "rm-1062": {
+  "key": "b1ae03b708e4",
+  "status": "ok",
+  "km": 3.46,
+  "matched": true,
+  "at": "2026-12-23T09:44:14.621Z"
+ },
+ "rm-1070": {
+  "key": "f9786992f93a",
+  "status": "ok",
+  "km": 3.07,
+  "matched": true,
+  "at": "2026-12-23T10:08:04.999Z"
+ },
+ "rm-1206": {
+  "key": "2b3db413c553",
+  "status": "ok",
+  "km": 3.67,
+  "matched": true,
+  "at": "2026-12-23T09:44:20.312Z"
+ },
+ "rm-1264": {
+  "key": "1769b507560a",
+  "status": "ok",
+  "km": 4.45,
+  "matched": true,
+  "at": "2026-12-23T10:17:08.999Z"
+ },
+ "rm-1342": {
+  "key": "30d77113306e",
+  "status": "ok",
+  "km": 5.41,
+  "matched": true,
+  "at": "2026-12-23T10:17:03.089Z"
+ },
+ "rm-1402": {
+  "key": "429a2d313515",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 3,
+  "at": "2026-12-23T16:09:32.726Z"
+ },
+ "rm-1403": {
+  "key": "0326f0930c7e",
+  "status": "fail",
+  "error": "el embarque está a 0.7 km del río",
+  "tries": 2,
+  "at": "2026-12-23T12:31:23.265Z"
+ },
+ "rm-1509": {
+  "key": "099bb4098fd3",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 3,
+  "at": "2026-12-23T17:39:23.016Z"
+ },
+ "rm-4800": {
+  "key": "382b787e90a2",
+  "status": "fail",
+  "error": "el desembarque está a 1.0 km del río",
+  "tries": 2,
+  "at": "2026-12-23T12:34:20.798Z"
+ },
+ "rm-4806": {
+  "key": "95d7a685f4aa",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 2,
+  "at": "2026-12-23T12:43:43.225Z"
+ },
+ "rm-4808": {
+  "key": "9cd9f4bd1262",
+  "status": "ok",
+  "km": 2.03,
+  "matched": true,
+  "at": "2026-12-23T10:24:54.463Z"
+ },
+ "rm-4816": {
+  "key": "8a311c794792",
+  "status": "fail",
+  "error": "el desembarque está a 0.5 km del río",
+  "tries": 3,
+  "at": "2026-12-23T17:40:06.739Z"
+ },
+ "rm-4910": {
+  "key": "dcc22a101ab2",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 3,
+  "at": "2026-12-23T17:41:05.149Z"
+ },
+ "rm-4938": {
+  "key": "9aff0ba8d752",
+  "status": "fail",
+  "error": "el desembarque está a 0.6 km del río",
+  "tries": 3,
+  "at": "2026-12-23T17:40:12.342Z"
+ },
+ "rm-5043": {
+  "key": "b1b346ec6b7a",
+  "status": "fail",
+  "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
+  "tries": 2,
+  "at": "2026-12-23T14:56:59.557Z"
+ },
+ "rm-5091": {
+  "key": "5caab16b89b4",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 2,
+  "at": "2026-12-23T14:56:53.764Z"
+ },
+ "rm-5206": {
+  "key": "fb46d6326de3",
+  "status": "ok",
+  "km": 3.13,
+  "matched": true,
+  "at": "2026-12-23T10:25:17.473Z"
+ },
+ "rm-5229": {
+  "key": "b82a455e1458",
+  "status": "ok",
+  "km": 6.1,
+  "matched": true,
+  "at": "2026-12-23T11:29:16.205Z"
+ },
+ "rm-5251": {
+  "key": "030ef3fd7e9b",
+  "status": "ok",
+  "km": 11.65,
+  "matched": true,
+  "at": "2026-12-23T11:48:37.542Z"
+ },
+ "rm-703": {
+  "key": "42036c6e8a7d",
+  "status": "ok",
+  "km": 12.17,
+  "matched": true,
+  "at": "2026-12-23T10:13:28.900Z"
+ },
+ "rm-925": {
+  "key": "40952072d0fa",
+  "status": "fail",
+  "error": "el desembarque está a 0.8 km del río",
+  "tries": 3,
+  "at": "2026-12-23T17:36:50.372Z"
+ }
+}

@@ -47,10 +47,20 @@
   "flow": {
     "gauge": "HS Visoko (Fojnica)",
     "gaugeUrl": "https://vodostaji.voda.ba/#4220",
-    "min": null,
+    "min": "-10",
     "good": null,
     "max": null,
-    "units": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.1,
+        "gmin": 0.05,
+        "gmax": 0.25,
+        "max": null
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": "4220",
@@ -76,7 +86,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5168",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5168",
     "bhWhiteWater": "https://white-water.ba/rivers/fojnica"
   },
   "countries": null,

@@ -1,0 +1,102 @@
+{
+  "id": "rm-3292",
+  "river": "Pesio",
+  "section": "Certosa Pesio - Vigna",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Certosa Pesio",
+  "takeOut": "Vigna",
+  "start": [
+    44.2399,
+    7.6613
+  ],
+  "end": [
+    44.2942,
+    7.6731
+  ],
+  "km": 6.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1361
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "105",
+    "good": "120",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.05,
+        "gmin": 1.2,
+        "gmax": 1.2,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3292",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.7,
+    "matched": true
+  },
+  "page": "/rios/pesio/certosa-pesio-vigna-rm3292/",
+  "rivermap": {
+    "id": 3292,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

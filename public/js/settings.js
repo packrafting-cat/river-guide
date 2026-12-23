@@ -3,7 +3,8 @@ const KEY = 'rg-settings';
 
 export const DEFAULTS = {
   base: 'topo', // topo | osm | sat
-  layers: ['puntos'], // puntos, trazados, vueltas
+  layers: ['puntos', 'trazados'], // puntos, trazados, vueltas
+  rivermap: true, // ver también los tramos importados de RiverMap
   view: 'default', // default | last | location | place
   place: { pais: '', region: '' },
   maxGrade: 0, // 0 = sin límite; 4 = ocultar V o más; 3 = ocultar IV o más
@@ -28,6 +29,25 @@ function merge(base, extra) {
   }
   return out;
 }
+
+/**
+ * Hasta el 23/12/2026 el mapa guardaba las capas él solo al abrirse, así que quien ya lo había visitado se quedó con
+ * «puntos», lo que venía entonces de entrada, y no veía los trazados (ni los cauces de RiverMap). Una sola vez, ese
+ * valor se toma como «sin elegir». Cualquier otra combinación la eligió la persona y no se toca.
+ * Devuelve si se ha quitado «puntos» de las capas guardadas.
+ */
+export function migrateLayers(store) {
+  try {
+    if (store.getItem('rg-capas-v')) return false;
+    store.setItem('rg-capas-v', '2');
+    const old = store.getItem('rg-capa') === 'puntos';
+    if (old) store.removeItem('rg-capa');
+    const s = JSON.parse(store.getItem(KEY) || 'null');
+    if (Array.isArray(s?.layers) && s.layers.join() === 'puntos') { delete s.layers; store.setItem(KEY, JSON.stringify(s)); }
+    return old;
+  } catch { return false; /* sin almacenamiento */ }
+}
+export const layersReset = typeof localStorage !== 'undefined' && migrateLayers(localStorage);
 
 export function getSettings() {
   try { return merge(DEFAULTS, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return clone(DEFAULTS); }

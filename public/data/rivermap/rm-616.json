@@ -1,0 +1,84 @@
+{
+  "id": "rm-616",
+  "river": "Trikeriotis",
+  "section": "Junction with Krikelopotamos/Trikeriotis - Kremasta reservoir",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Junction with Krikelopotamos/Trikeriotis",
+  "takeOut": "Kremasta reservoir",
+  "start": [
+    38.7796,
+    21.6814
+  ],
+  "end": [
+    38.8226,
+    21.6168
+  ],
+  "km": 9.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 489
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=616"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.2,
+    "matched": true
+  },
+  "page": "/rios/trikeriotis/junction-with-krikelopotamos-trikeriotis-kremasta-reservoir-rm616/",
+  "rivermap": {
+    "id": 616,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

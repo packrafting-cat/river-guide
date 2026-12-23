@@ -1,0 +1,102 @@
+{
+  "id": "rm-5014",
+  "river": "Gave de Larrau",
+  "section": "Etchelu - Pont de la Centrale",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Etchelu",
+  "takeOut": "Pont de la Centrale",
+  "start": [
+    43.0265,
+    -0.9239
+  ],
+  "end": [
+    43.0483,
+    -0.8859
+  ],
+  "km": 4.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1664
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "120",
+    "good": "140",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.25,
+        "gmax": 1.5,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5014",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39fc148c-2c41-4857-98b1-2fcaf42687f1.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.4,
+    "matched": true
+  },
+  "page": "/rios/gave-de-larrau/etchelu-pont-de-la-centrale-rm5014/",
+  "rivermap": {
+    "id": 5014,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

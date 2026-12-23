@@ -1,0 +1,114 @@
+{
+  "id": "rm-742",
+  "river": "Eyrieux",
+  "section": "Le Nassier - Saint-Sauveur-de-Montagut",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Nassier",
+  "takeOut": "Saint-Sauveur-de-Montagut",
+  "start": [
+    44.8675,
+    4.5547
+  ],
+  "end": [
+    44.8227,
+    4.5819
+  ],
+  "km": 7.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 675
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "155",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.55,
+        "gmin": 1.7,
+        "gmax": 2.3,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V414521101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V414521101",
+        "label": "L'Eyrieux à Beauvène [Pont de Chervil]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=742",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/431abecd-23f0-413a-a248-3720145c28da.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.9,
+    "matched": true
+  },
+  "page": "/rios/eyrieux/le-nassier-saint-sauveur-de-montagut-rm742/",
+  "rivermap": {
+    "id": 742,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

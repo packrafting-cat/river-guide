@@ -1,0 +1,102 @@
+{
+  "id": "rm-764",
+  "river": "Obere Argen",
+  "section": "Eistobel Ende - Malleichen",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Eistobel Ende",
+  "takeOut": "Malleichen",
+  "start": [
+    47.6408,
+    10.0302
+  ],
+  "end": [
+    47.6542,
+    9.9705
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 603
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "72",
+    "good": "100",
+    "max": "130",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.72,
+        "gmin": 1,
+        "gmax": 1,
+        "max": 1.3
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=764",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c3e206db-5068-5132-955e-c44aa76f8d1d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7,
+    "matched": true
+  },
+  "page": "/rios/obere-argen/eistobel-ende-malleichen-rm764/",
+  "rivermap": {
+    "id": 764,
+    "type": "section",
+    "spots": "(IV-)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

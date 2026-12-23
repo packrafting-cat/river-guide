@@ -1,0 +1,102 @@
+{
+  "id": "rm-101",
+  "river": "Urnäsch",
+  "section": "Untere Urnäschschlucht (Hundwiler Brücke - St. Gallen)",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Hundwiler Brücke",
+  "takeOut": "St. Gallen",
+  "start": [
+    47.3622,
+    9.3055
+  ],
+  "end": [
+    47.4084,
+    9.3212
+  ],
+  "km": 7.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 39
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 20
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=101",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/64968afd-4124-57b5-9e8d-fa5f6c36cb28.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.1,
+    "matched": true
+  },
+  "page": "/rios/urnasch/untere-urnaschschlucht-hundwiler-brucke-st-gallen-rm101/",
+  "rivermap": {
+    "id": 101,
+    "type": "section",
+    "spots": "(IV,VI)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

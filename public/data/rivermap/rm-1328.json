@@ -1,0 +1,97 @@
+{
+  "id": "rm-1328",
+  "river": "Loire",
+  "section": "Barrage de Grangent - Base de Loisirs St Just St Rambert",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barrage de Grangent",
+  "takeOut": "Base de Loisirs St Just St Rambert",
+  "start": [
+    45.4709,
+    4.2464
+  ],
+  "end": [
+    45.4999,
+    4.259
+  ],
+  "km": 3.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1029
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K060001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K060001001",
+        "label": "La Loire à Saint-Just-Saint-Rambert - Barrage de Grangent",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1328"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.5,
+    "matched": true
+  },
+  "page": "/rios/loire/barrage-de-grangent-base-de-loisirs-st-just-st-rambert-rm1328/",
+  "rivermap": {
+    "id": 1328,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

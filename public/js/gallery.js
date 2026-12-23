@@ -1,4 +1,5 @@
 import { realImage } from './config.js?v=2';
+import { abreCapa, cierraCapa } from './atras.js';
 /**
  * Visor de fotos a pantalla completa (lightbox), preparado para galerías.
  *
@@ -109,6 +110,7 @@ export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {
   if (!items.length) return;
   lastFocus = document.activeElement;
   root.hidden = false;
+  abreCapa('fotos', hideGallery);
   document.documentElement.classList.add('lb-open');
   root.querySelector('.lb-mosaic').innerHTML = '';
   toggleMosaic(false);
@@ -119,6 +121,9 @@ export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {
 
 export function closeGallery() {
   if (!root || root.hidden) return;
+  hideGallery(); cierraCapa('fotos');
+}
+function hideGallery() {
   root.hidden = true;
   img.removeAttribute('src');
   document.documentElement.classList.remove('lb-open');

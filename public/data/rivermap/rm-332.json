@@ -1,0 +1,114 @@
+{
+  "id": "rm-332",
+  "river": "Arc",
+  "section": "Termignon - Bramans",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Termignon",
+  "takeOut": "Bramans",
+  "start": [
+    45.2758,
+    6.8143
+  ],
+  "end": [
+    45.2256,
+    6.7666
+  ],
+  "km": 8.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 388
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "120",
+    "good": "135",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.25,
+        "gmax": 1.5,
+        "max": 2
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W102000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W102000201",
+        "label": "L'Arc à Bramans - EDF",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=332",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7f0b66d5-2766-4168-b2df-ab755846680e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.6,
+    "matched": true
+  },
+  "page": "/rios/arc/termignon-bramans-rm332/",
+  "rivermap": {
+    "id": 332,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,10 +1,9 @@
 // Panel de estadísticas de visitas (tarea 75). Datos de /api/stats (Web Analytics + contador propio de fichas).
+import { api, gate } from '/admin/session.js?v=1';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = (n) => Number(n || 0).toLocaleString('es-ES');
-const KEY = 'rg-fotos-v2';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const LANGS = ['en', 'ca', 'fr', 'it'];
 const DEVICE = { desktop: 'Ordenador', mobile: 'Móvil', tablet: 'Tableta', smarttv: 'Televisor', '': 'Desconocido' };
 
@@ -120,26 +119,18 @@ function render(r) {
 
 async function load() {
   const days = $('#days').value;
-  const r = token ? await fetch(`/api/stats?days=${days}`, { headers: { authorization: `Bearer ${token}` } }).catch(() => null) : null;
+  const r = await api(`/api/stats?days=${days}`).catch(() => null);
   const ok = r?.ok;
-  $('#conn').className = ok ? 'on' : 'off';
-  $('#conn').textContent = ok ? '● Conectado' : '○ Sin conectar';
-  $('#lock').hidden = !!ok; $('#panel').hidden = !ok;
+  $('#panel').hidden = !ok; $('#err').textContent = '';
   if (!ok) {
-    if (r) $('#err').textContent = r.status === 401 ? 'La clave no es correcta.' : `Error ${r.status}: ${(await r.json().catch(() => ({}))).error || ''}`;
+    $('#err').textContent = r ? `Error ${r.status}: ${(await r.json().catch(() => ({}))).error || ''}` : 'Sin conexión. Recarga la página.';
     return;
   }
   render(await r.json());
 }
 
-$('#unlock').addEventListener('click', () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
-$('#conn').addEventListener('click', () => $('#unlock').click());
 $('#days').addEventListener('change', () => {
   const u = new URL(location.href); u.searchParams.set('dias', $('#days').value); history.replaceState(null, '', u);
   load();
 });
-loadNames().then(load);
+loadNames().then(() => gate('estadisticas', load));

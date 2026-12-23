@@ -4,6 +4,7 @@ import { countryLabel } from './paises.js';
 import { mainCountry } from './places.js';
 import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=1';
 import { cid } from './comunidad.js?v=6';
+import { creditHtml, mountCredit, readCredit } from './credits.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 
 /** sid: tramo ya elegido (enlace desde otra página). onNew(río): dar de alta un tramo que no está. */
@@ -56,10 +57,12 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
     root.innerHTML = `<section class="pp-step"><h2 tabindex="-1">Añadir un descenso</h2>
       <div class="ds-sel"><div><b>${esc(s.r)} · ${esc(s.s)}</b><small>${esc(countryLabel(s.c))}</small></div><button type="button" class="pp-link" data-change>Cambiar de tramo</button></div>
       <div data-ds></div>
+      ${creditHtml()}
       <p class="pp-note">Se publicará en la ficha cuando lo revisemos. Pon solo nombres de personas que estén de acuerdo en aparecer.</p>
       <p class="pp-msg err" role="alert" hidden></p>
       <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span><button type="button" class="pp-btn" data-send>Enviar el descenso</button></div></section>`;
     const f = mountDescentForm(root.querySelector('[data-ds]'), { sid: s.id, onChange: () => { err.hidden = true; } });
+    mountCredit(root);
     const err = root.querySelector('.pp-msg.err'), btn = root.querySelector('[data-send]');
     const same = () => pick(names.find((r) => r.r === s.r && r.c === mainCountry(s.c, s.cs)) || null);
     root.querySelector('[data-change]').onclick = same;
@@ -69,7 +72,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       err.hidden = !bad; err.textContent = bad?.text || '';
       if (bad) { bad.el.focus(); return; }
       btn.disabled = true;
-      const r = await sendDescent(s.id, f.get(), cid());
+      const r = await sendDescent(s.id, { ...f.get(), credit: readCredit(root) }, cid());
       if (!r.ok) { err.textContent = r.error; err.hidden = false; btn.disabled = false; return; }
       root.innerHTML = `<section class="pp-step pp-done"><h2 tabindex="-1">¡Gracias! 🛶</h2><p><b>${esc(s.r)} · ${esc(s.s)}</b></p><p>Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p>
         <div data-notice></div><p><button type="button" class="pp-btn" data-more>Añadir otro descenso</button> <a class="pp-btn alt" href="/t/${encodeURIComponent(s.id)}/">Ver la ficha</a></p></section>`;

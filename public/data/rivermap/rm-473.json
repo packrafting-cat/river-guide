@@ -1,0 +1,105 @@
+{
+  "id": "rm-473",
+  "river": "Inn",
+  "section": "Bahnhof Landeck - Bahnhof Imst-Pitztal",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bahnhof Landeck",
+  "takeOut": "Bahnhof Imst-Pitztal",
+  "start": [
+    47.1493,
+    10.579
+  ],
+  "end": [
+    47.2192,
+    10.7572
+  ],
+  "km": 18.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-north-alps",
+      "title": "White Water North Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 313
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201293",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Perjen",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=473"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 18.1,
+    "matched": true
+  },
+  "page": "/rios/inn/bahnhof-landeck-bahnhof-imst-pitztal-rm473/",
+  "rivermap": {
+    "id": 473,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

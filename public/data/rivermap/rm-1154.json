@@ -1,0 +1,85 @@
+{
+  "id": "rm-1154",
+  "river": "Chiusella",
+  "section": "Fondo ponte romano - Primo ponte stradale",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Fondo ponte romano",
+  "takeOut": "Primo ponte stradale",
+  "start": [
+    45.5316,
+    7.6854
+  ],
+  "end": [
+    45.5264,
+    7.7038
+  ],
+  "km": 1.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 979
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1154",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a31b40a1-6733-42ee-beb0-e14869b7dadb"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.8,
+    "matched": true
+  },
+  "page": "/rios/chiusella/fondo-ponte-romano-primo-ponte-stradale-rm1154/",
+  "rivermap": {
+    "id": 1154,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

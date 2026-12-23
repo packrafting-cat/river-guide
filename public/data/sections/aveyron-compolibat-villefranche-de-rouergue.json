@@ -1,0 +1,148 @@
+{
+  "id": "aveyron-compolibat-villefranche-de-rouergue",
+  "river": "Aveyron",
+  "section": "Compolibat – Villefranche-de-Rouergue",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Aveyron",
+  "basin": "Garona",
+  "basinChain": "Garona › Tarn › Aveyron",
+  "putIn": "Aire de loisirs de Compolibat — playa cartografiada (acceso a verificar)",
+  "takeOut": "Gourgassies (D269) — salida probable; sendero y acceso al agua a verificar",
+  "start": [
+    44.374047,
+    2.195073
+  ],
+  "end": [
+    44.358461,
+    2.081668
+  ],
+  "km": 18.31,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "author": {
+    "name": "Dirk Howing",
+    "id": "dirk-howing",
+    "avatar": null
+  },
+  "reviewed": {
+    "people": [
+      {
+        "name": "Sergi Tur",
+        "org": "Packrafting.cat",
+        "id": "sergi-tur"
+      }
+    ],
+    "anon": 0,
+    "date": null
+  },
+  "topo": {
+    "name": "Topos Dirk© — Dirk Howing",
+    "url": null
+  },
+  "grade": "II-III (+)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Presas y azudes, algunos con tobogán, según croquis de 2023. Marcas gráficas cerca de PK 0, 2, 15, 20 y 22; ubicación y pasos actuales por comprobar. En el sector de Cayla están anotados pasos de grado III/III+. El P1 de Eauxvives advierte de antiguos molinos y azudes. No se han comprobado accesos, estado de obras ni porteos.",
+  "description": "Contribución: Dirk Howing (Topos Dirk©). Validación documental: Sergi Tur. Tramo de referencia en el valle encajado del Aveyron, entre Compolibat y los alrededores de Villefranche-de-Rouergue. Trazado cartográfico provisional del eje fluvial de OpenStreetMap (relación 417055, © colaboradores de OpenStreetMap, ODbL), 18,31 km desde la playa cartografiada de la zona de ocio de Compolibat hasta el sector de Gourgassies. No es un GPX registrado ni un itinerario comprobado sobre el terreno. El croquis marca unos 20 km desde el Pont de Roquenoubal: Cayla PK ~8 (OSM 8,4 desde el puente), Vézis PK ~15 (OSM 14,9), Phalips PK ~18 (OSM 18,1). Gourgassies, a PK 18,9 desde el puente, coincide con la salida antes del PK 20; es una hipótesis cartográfica, no una confirmación del lugar exacto de desembarque de Dirk. Acceso de salida documentado por la D269, con sendero pendiente/empinado: comprobar orilla, permisos, viabilidad y alternativas antes de navegar. Dirk indica INPUT en Cayla (embarque alternativo estimado, PK 7,8 del trazado desde la zona de ocio); el descenso registrado el 09/04/2023 no demuestra que se haya recorrido todo el tramo. En ese descenso anotó unos 8 m³/s, nivel bajo y WW I–II (III−), sin medidor indicado: no es un umbral de navegación. Estación oficial de referencia: Villefranche-de-Rouergue (O519254001). Eauxvives describe el subtramo Cayla–Vézis como 6,5 km, II (III) E1. GPX cartográfico (no GPS real): https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/aveyron-compolibat-villefranche-de-rouergue-osm.gpx",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1087
+  },
+  "flow": {
+    "gauge": "L’Aveyron à Villefranche-de-Rouergue [HE] · Vigicrues O519254001",
+    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/O519254001",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "hubeau",
+      "id": "O519254001",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "hubeau",
+        "id": "O519254001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O519254001",
+        "label": "L’Aveyron à Villefranche-de-Rouergue [HE] · Vigicrues O519254001"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aveyron-1/parcours%3A1417"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Pont du Cayla",
+      "grade": null,
+      "lat": 44.3672,
+      "lon": 2.158,
+      "pk": 7.8,
+      "desc": "INPUT indicado por Dirk hacia PK 8 del croquis. Desde el embarque propuesto son 7,8 km por el cauce. Coordenada del puente; confirmar acceso, restricciones y orilla.",
+      "src": "hoja"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Vézis (D269)",
+      "grade": null,
+      "lat": 44.3618,
+      "lon": 2.1136,
+      "pk": 14.2,
+      "desc": "Puente de referencia, PK 14,2 del trazado propuesto (14,9 desde Roquenoubal). No acredita acceso a la orilla.",
+      "src": "hoja"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont des Phalips",
+      "grade": null,
+      "lat": 44.3625,
+      "lon": 2.08722,
+      "pk": 17.4,
+      "desc": "Referencia en el cauce, PK 17,4 desde playa (18,1 desde Roquenoubal). No tratar como acceso confirmado.",
+      "src": "hoja"
+    }
+  ],
+  "countries": null,
+  "track": {
+    "km": 18.47,
+    "matched": true
+  },
+  "page": "/rios/aveyron/compolibat-villefranche-de-rouergue/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

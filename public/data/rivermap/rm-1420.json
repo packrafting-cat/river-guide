@@ -1,0 +1,102 @@
+{
+  "id": "rm-1420",
+  "river": "Vigda",
+  "section": "Aurvollen - Vallneset",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Aurvollen",
+  "takeOut": "Vallneset",
+  "start": [
+    63.5363,
+    11.5273
+  ],
+  "end": [
+    63.4964,
+    11.4387
+  ],
+  "km": 7.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1070
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "35",
+    "good": "55",
+    "max": "75",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 35,
+        "gmin": 55,
+        "gmax": 55,
+        "max": 75
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1420",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e0cdd43c-aca4-5d7e-b839-82ab11150809.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.6,
+    "matched": true
+  },
+  "page": "/rios/vigda/aurvollen-vallneset-rm1420/",
+  "rivermap": {
+    "id": 1420,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

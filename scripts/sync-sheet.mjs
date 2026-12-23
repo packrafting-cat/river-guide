@@ -24,6 +24,7 @@
  *   SHEET_ID                     ID de la hoja (por defecto, la hoja de rutas de Packrafting.cat)
  *   SHEET_RANGE                  Rango a leer (por defecto «Rutas»)
  */
+import { buildDashboardQuality } from './dashboard-quality.mjs';
 import { mergeCommunity } from './community-descents.mjs';
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
@@ -31,29 +32,34 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
-import { autoRows, autoEnds, neededGpx } from './auto-coords.mjs';
+import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
-import { countriesOf } from './countries.mjs';
-import { countryList } from '../public/js/places.js';
+import { countriesAt, countriesOf } from './countries.mjs';
+import { countRivers, countryList } from '../public/js/places.js';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
-import { gpsSplit as gpsSplitOf, tracksLayerEntry } from './track-split.mjs';
+import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
 import { pagePath, descentKey } from './section-pages.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
+import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
+import { flowRanges } from './flow-ranges.mjs';
+import { matchRangeGauge } from './range-gauge.mjs';
+import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
+import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,6 +68,15 @@ const SECTIONS = path.join(OUT, 'sections');
 const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
 // Resultados de las auditorías externas (scripts/external, Action «Auditorías externas»).
+/** Unidad de los rangos de RiverMap según su extracto oficial, para las filas en que la hoja no la dice. */
+const RM_SECTIONS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })();
+const RM_UNITS = new Map(RM_SECTIONS.filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
+/** Medidor de cada rango de RiverMap: tramo → UUID de la estación → nombre y página oficial (scripts/range-gauge.mjs). */
+const RM_STATION = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x.station]));
+const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-stations.json'), 'utf8')).estaciones;
+const GAUGE_LOG = [];
+/** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
+const DOUBTFUL = [];
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
@@ -97,54 +112,6 @@ function slugify(s) {
 }
 
 /** Número con coma o punto decimal («43,388» o «43.388»). */
-/** Número con unidad opcional («25», «0,55m», «40 cm», «1m») → { v, on: 'q'|'h' } (nivel en metros). */
-function qty(v, units) {
-  const t = String(v ?? '').trim().replace(',', '.');
-  const m = t.match(/-?\d+(?:\.\d+)?/);
-  if (!m) return null;
-  const n = Number(m[0]);
-  const u = (t.slice(m.index + m[0].length) || units || '').toLowerCase();
-  if (/cm/.test(u)) return { v: n / 100, on: 'h' };
-  if (/^\s*m\b(?!³|3)|metro/.test(u)) return { v: n, on: 'h' };
-  return { v: n, on: 'q' };
-}
-/** Rangos de navegación de cada fuente, normalizados a { src, on, min, gmin, gmax, max }. */
-function flowRanges({ rivermap, ww, riverapp, sheet }) {
-  const out = [];
-  const ok = (r) => r && [r.min, r.gmin, r.gmax, r.max].filter((x) => x != null).every((x, i, a) => i === 0 || x >= a[i - 1]);
-  // Rivermap: mínimo, rango ideal «20-70» y máximo; unidades de su columna.
-  {
-    const [mn, good, mx, units] = rivermap;
-    const a = qty(mn, units), z = qty(mx, units);
-    const g = String(good ?? '').replace(/,/g, '.').match(/\d+(?:\.\d+)?/g)?.map((x) => qty(x, units));
-    const on = (a || z || g?.[0])?.on;
-    const r = on && { src: 'Rivermap', on, min: a?.v ?? null, gmin: g?.[0]?.v ?? null, gmax: g?.at(-1)?.v ?? null, max: z?.v ?? null };
-    if (r && ok(r)) out.push(r);
-  }
-  // whitewater.guide (min / opt / max) y RiverApp (Low / Med / High): la zona ideal va de la mitad entre
-  // el mínimo y el óptimo a la mitad entre el óptimo y el máximo.
-  for (const [src, [mn, op, mx]] of [['whitewater.guide', ww], ['RiverApp', riverapp]]) {
-    const a = qty(mn), o = qty(op), z = qty(mx);
-    const on = (a || o || z)?.on;
-    if (!on || [a, o, z].some((x) => x && x.on !== on)) continue;
-    const r = { src, on, min: a?.v ?? null, max: z?.v ?? null, gmin: null, gmax: null };
-    if (o) { r.gmin = a ? +((a.v + o.v) / 2).toFixed(3) : o.v; r.gmax = z ? +((o.v + z.v) / 2).toFixed(3) : o.v; }
-    if ((r.min != null || r.max != null) && ok(r)) out.push(r);
-  }
-  // Columnas propias de la hoja (Caudal Min / Max y, opcionales, Caudal Ideal Min / Max).
-  {
-    const a = qty(sheet[0]), z = qty(sheet[1]);
-    const g = [qty(sheet[2]), qty(sheet[3])], g0 = g[0] || g[1], g1 = g[1] || g[0];
-    const all = [a, g0, g1, z].filter(Boolean), on = all[0]?.on;
-    const same = all.every((x) => x.on === on);
-    let r = on && { src: 'Packrafting.cat', on, min: a?.v ?? null, gmin: same ? g0?.v ?? null : null, gmax: same ? g1?.v ?? null : null, max: z?.v ?? null };
-    // Un ideal que no cuadra no debe tirar el mínimo y el máximo.
-    if (r && !ok(r)) r = { ...r, gmin: null, gmax: null };
-    if (r && (r.min != null || r.gmin != null || r.max != null) && ok(r)) out.push(r);
-  }
-  return out;
-}
-
 function num(v) {
   const s = clean(v).replace(/\s/g, '');
   if (!s) return null;
@@ -410,13 +377,18 @@ function buildSection(get, id, sourceRow) {
   };
   // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
-  const ranges = flowRanges({
+  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
+  const { ranges, units, doubtful } = flowRanges({
+    rmUnits: RM_UNITS.get(rmId),
     rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   if (ranges.length) flow.ranges = ranges;
+  // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
+  if (!rmUnits && units && units !== 'm³/s') flow.units = units;
+  if (doubtful.length) DOUBTFUL.push(`${river} · ${section}: ${doubtful.join(', ')}`);
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
   // Desnivel y pendientes que vienen en la hoja (copiados de RiverApp): para comparar con los del GPX.
   const refDrop = num(get('Drop')), refGrad = num(get('Gradient')), refTop = num(get('Top gradient'));
@@ -426,6 +398,15 @@ function buildSection(get, id, sourceRow) {
   // Todas las fuentes del caudal en tiempo real (backlog 72): una o varias en medidorUrl.
   const stations = gaugeStations(get('medidorUrl'), flow.gauge);
   if (stations.length) flow.stations = stations;
+  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
+  if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
+    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Packrafting.cat'); // el nuestro se pone para el medidor en directo
+    if (!flow.ranges.length) delete flow.ranges;
+  }
+  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
+  const matched = matchRangeGauge(flow, RM_GAUGES[rmStation]);
+  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
+  else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api)) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
 
   return {
     id,
@@ -503,7 +484,7 @@ function buildSection(get, id, sourceRow) {
       blog: hasPost ? blogLink : null,
       wikiloc: url(get('wikilocUrl')),
       myMaps: myMapsViewer(get('googleMapUrl')),
-      rivermap: url(get('riverMapUrl')),
+      rivermap: riverMapLink(url(get('riverMapUrl'))),
       // Eaux-Vives: «Eaux Vives Topo» enlaza a la página del río y «Eaux Vives Topo 2» al recorrido
       // (parcours). «eauxVivesUrl» trae uno u otro según la fila: se usa solo como respaldo.
       eauxVives: evRiver(url(get('__ev1'))) || evRiver(url(get('eauxVivesUrl'))),
@@ -613,6 +594,13 @@ async function main() {
     s.wlGpx = s.wikilocGpxKey ? WLGPX[s.wikilocGpxKey].updated : null;
     if (!s.storeGpx) delete s.storeGpx; // solo se guarda en la ficha cuando existe
   }
+  // Sin GPX, el desembarque del sitio de «Fin» se pone ya: si no, el tramo nunca llegaba a tener cauce. Al ser una
+  // coordenada deducida, su cauce solo se acepta con las comprobaciones estrictas (trackDoubt).
+  if (rows) {
+    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
+    placeEnds(sections.filter((s) => !(s.publicGpx || s.gpxId || s.wlGpx)), { raw: rawCoords, fixed: AUTO.fixed });
+    for (const s of sections) if (s.auto?.end === 'sitio') Object.defineProperty(s, 'strictTrack', { value: true }); // no enumerable: no va a la ficha
+  }
   let tracks = new Map();
   if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
@@ -621,7 +609,6 @@ async function main() {
   }
   // 123 · Si hay GPX, manda el GPX; los puntos de otras fuentes que están en el río quedan como alternativos.
   if (rows) {
-    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
     await autoEnds(sections, { tracksDir: TRACKS, raw: rawCoords, fixed: AUTO.fixed });
   }
   // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
@@ -669,7 +656,7 @@ async function main() {
     if (isSlalom(s)) s.slalom = true; // campo de slalom (85): sin desembarque «real»
     s.split = gpsSplit(s);
     s.profile = gpsProfile(s);
-    s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
+    s.durationEst = sectionDuration(s, trackOf(s));
   }
   await extractVariants(sections, tracks);
   if (rows) await addCommunity(sections);
@@ -687,13 +674,15 @@ async function main() {
   if (rows) await writeGear(sections);
   if (rows) await writeExtras(sections);
   if (rows) await writeExternalLayers();
+  const imported = await riverMapSections(rows);
   await writeAll(sections, prevMeta, sourceModified, metaFile);
+  await writeIfChanged(path.join(OUT, 'dashboard-quality.json'), buildDashboardQuality(sections));
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
-  await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections));
+  await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections, imported));
   // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
   await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
@@ -701,6 +690,8 @@ async function main() {
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
+  if (GAUGE_LOG.length) console.log(`Medidores de los rangos de RiverMap (${GAUGE_LOG.length}):\n - ${GAUGE_LOG.join('\n - ')}`);
+  if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
     const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
@@ -708,7 +699,7 @@ async function main() {
   } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
-  const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
+  const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
   const announce = await pendingAnnouncements(sections, CACHE);
   if (announce) console.log(`Avisos pendientes: ${announce.ids.join(', ')}`);
@@ -723,6 +714,8 @@ async function main() {
  * construcción, descripción, peligros, dificultad, distancia, embarques, caudal, descensos nuevos
  * y fotos. Guarda la «huella» de cada tramo en data-cache/follow-fp.json.
  */
+/** Qué rango manda no es una novedad del tramo: la huella los ordena siempre igual. */
+const ownLast = (l) => [...l.filter((r) => r.src !== 'Packrafting.cat'), ...l.filter((r) => r.src === 'Packrafting.cat')];
 async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
@@ -734,7 +727,7 @@ async function followUpdates(sections) {
     if (!s.verified) continue;
     const fp = {
       blog: s.blogState || '', desc: sha(s.description || ''), hz: sha(s.highlights || ''), grade: s.grade || '', km: s.km || '',
-      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify({ ...(s.flow || {}), stations: undefined })), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
+      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify({ ...(s.flow || {}), ...(s.flow?.ranges ? { ranges: ownLast(s.flow.ranges) } : {}), stations: undefined })), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
     };
     next[s.id] = fp;
     const o = prev && prev[s.id];
@@ -1268,6 +1261,63 @@ async function writeExternalLayers() {
   } catch (e) { console.log(`Capas externas: ${e.message}`); }
 }
 
+// ------------------------------------------------ tramos importados de RiverMap (pestaña «RiverMap»)
+/**
+ * Tramos validados en /admin/rivermap/ (los pasa a la hoja scripts/apps-script/importar-rivermap.gs). La hoja es la única fuente.
+ * Cada fila con Publicar = s tiene la misma ficha que las nuestras, pero en ficheros aparte (/data/rivermap/, licencia ODbL): no cuentan
+ * en las estadísticas ni en las auditorías y nunca generan avisos. Si un tramo pasa a «Rutas» con su Rivermap UUID y Map = 1, deja de salir aquí.
+ */
+async function riverMapSections(rows) {
+  const dir = path.join(OUT, 'rivermap'), tdir = path.join(dir, 'tracks');
+  const ids = async () => (existsSync(dir) ? (await readdir(dir)).filter((f) => /^rm-\d+\.json$/.test(f)) : []);
+  const saved = async () => Promise.all((await ids()).sort().map(async (f) => JSON.parse(await readFile(path.join(dir, f), 'utf8'))));
+  if (!rows || !TOKEN) return saved();
+  try {
+    const tab = await readTab(TOKEN, 'RiverMap');
+    if (!tab.length) { console.log('RiverMap: pestaña sin crear o vacía; no se cambia nada.'); return saved(); }
+    const H = (rows[0] || []).map((h) => clean(h)), iu = H.indexOf('Rivermap UUID'), im = H.indexOf('Map');
+    const ours = new Set(iu < 0 ? [] : rows.slice(1).filter((r) => clean(r[im] || '') === '1').map((r) => clean(r[iu] || '').toLowerCase()).filter(Boolean));
+    let tracks = {};
+    try { tracks = JSON.parse(await readFile(path.join(OUT, 'rivermap-trazados.json'), 'utf8')).paths || {}; } catch { /* sin trazados */ }
+    let gauges = {};
+    try { gauges = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'rivermap-gauges.json'), 'utf8')).sections || {}; } catch { /* sin medidores cercanos */ }
+    const own = await computedTracks(CACHE); // cauces que RiverMap no trae y hemos calculado (rivermap-cauces.mjs)
+    await mkdir(tdir, { recursive: true });
+    const seen = new Set(), sections = [], layer = [];
+    for (const [i, r] of tab.entries()) {
+      const x = riverMapSection(r, tracks);
+      if (!x || ours.has(x.uuid) || seen.has(x.uuid)) continue;
+      const s = buildSection(asRutas(r), x.id, i + 2);
+      if (!s) continue;
+      seen.add(x.uuid);
+      const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
+      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
+        track: line?.length > 1 ? { km: x.k ?? mine?.km ?? null, matched: true } : null,
+        page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
+        rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
+      if (x.ty === 'slalom') s.slalom = true;
+      if (x.graph) s.links = { ...s.links, rivermapGauge: x.graph };
+      applyRiverMapGauge(s, gauges[x.id]);
+      s.durationEst = estimateDuration(s, null, null);
+      sections.push(s);
+      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
+      await writeIfChanged(path.join(dir, `${x.id}.json`), s);
+      const tf = path.join(tdir, `${x.id}.json`);
+      if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: s.track.km, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
+      else if (existsSync(tf)) await unlink(tf);
+    }
+    for (const f of await ids()) if (!sections.some((s) => `${s.id}.json` === f)) { await unlink(path.join(dir, f)); if (existsSync(path.join(tdir, f))) await unlink(path.join(tdir, f)); }
+    await writeText(path.join(OUT, 'rivermap.json'), `{"source":${JSON.stringify(RIVERMAP_SOURCE)},\n"sections":[\n${layer.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`);
+    await writeRiverMapTracksLayer(OUT);
+    console.log(`RiverMap: ${sections.length} fichas (${sections.filter((s) => s.track).length} con trazado).`);
+    return sections;
+  } catch (e) { console.log(`RiverMap: ${e.message}`); return saved(); }
+}
+async function writeText(file, text) {
+  if (existsSync(file) && await readFile(file, 'utf8') === text) return;
+  await writeFile(file, text);
+}
+
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)
 /**
  * Inventario de apps, webs, libros y fuentes oficiales. Cada fila puede apuntar a la columna de
@@ -1345,6 +1395,11 @@ function gpsProfile(s) {
 }
 
 /** Rutas circulares y con aproximación (93): reparto del GPX entre el río y la parte en tierra (ver track-split.mjs). */
+/** Track publicado del tramo, o null. */
+function trackOf(s) {
+  if (!s.track) return null;
+  try { return JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8')); } catch { return null; }
+}
 function gpsSplit(s) {
   if (!s.track || s.kind !== 'river' || s.slalom) return null;
   try { return gpsSplitOf(s, JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'))); } catch { return null; }
@@ -1809,7 +1864,7 @@ async function writeAll(sections, prevMeta, sourceModified, metaFile) {
     version: sha(JSON.stringify(index)),
     counts: {
       sections: sections.length,
-      rivers: new Set(sections.map((s) => `${s.country}|${s.river}`)).size,
+      rivers: countRivers(sections.filter((s) => s.verified).map((s) => s.river)),
       countries: new Set(sections.flatMap((s) => s.countries || [s.country]).filter(Boolean)).size,
       km: Math.round(sections.filter((s) => s.verified).reduce((a, s) => a + (s.km || 0), 0)),
     },

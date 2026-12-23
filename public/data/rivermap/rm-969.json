@@ -1,0 +1,114 @@
+{
+  "id": "rm-969",
+  "river": "Cère",
+  "section": "Thiézac - Vic sur Cère",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Thiézac",
+  "takeOut": "Vic sur Cère",
+  "start": [
+    45.0113,
+    2.6668
+  ],
+  "end": [
+    44.9773,
+    2.629
+  ],
+  "km": 5.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 831
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "15",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 20
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P171291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P171291001",
+        "label": "La Cère à Vic-sur-Cère [Comblat-le-Pont]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=969",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c8d310b7-c526-4294-99f2-1dfb1ac5fac8.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.8,
+    "matched": true
+  },
+  "page": "/rios/cere/thiezac-vic-sur-cere-rm969/",
+  "rivermap": {
+    "id": 969,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -63,23 +63,23 @@
     "min": "15",
     "good": "20-50",
     "max": "70",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 15,
-        "gmin": 20,
-        "gmax": 50,
-        "max": 70
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.2,
+        "gmax": 0.5,
+        "max": 0.7
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 10,
+        "on": "h",
+        "min": 0.1,
         "max": null,
-        "gmin": 22.5,
-        "gmax": 35
+        "gmin": 0.225,
+        "gmax": 0.35
       }
     ],
     "station": {
@@ -88,6 +88,14 @@
       "api": true
     },
     "stations": [
+      {
+        "src": "voda-ba",
+        "id": "2031",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2031",
+        "label": "Bihać"
+      },
       {
         "src": "voda-ba",
         "id": "2020",
@@ -214,7 +222,7 @@
     "blog": "https://blog.packrafting.cat/rio-una-la-joya-del-kayak-en-los-balcanes-packraft-en-bosnia-herzegovina",
     "wikiloc": "https://loc.wiki/t/228899727?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1zZKayHLw6YmUwz6DruJk0Y49KeczEwE",
-    "rivermap": "https://rivermap.org/map/?inf=1142#qKy---XEoXRvnzZMpNIVF0pmCIQwa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=1142",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Una",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/Una/parcours:3205",
     "video": "https://youtube.com/shorts/OFLhDj2Tdhc?si=rR8olq7i5XjWZ8XO",

@@ -3,8 +3,9 @@
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
-import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=19';
+import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=20';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
+import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const TRANSPORTS = {
@@ -68,7 +69,7 @@ const fmtH = (h) => (h == null ? '–' : `${Math.floor(h)} h ${String(Math.round
 const sourcesHtml = (f) => sourceList(f).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('');
 
 /** Pinta la ficha en root. Devuelve { get() → campos, set(campos), completeness() }. */
-export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null, pick = false, center = null } = {}) {
+export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null, pick = false, center = null, ranges = [] } = {}) {
   const f = { ...fields };
   const days = stats?.days?.length > 1 ? stats.days : null;
   root.innerHTML = `<article class="pf">
@@ -93,11 +94,15 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     ${days ? `<section class="pf-block"><h3>🗓️ Etapas (del GPX)</h3><table class="pf-days"><thead><tr><th>Día</th><th>Fecha</th><th>Km</th><th>En movimiento</th><th>Total</th></tr></thead><tbody>${days.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.date)}</td><td>${d.km}</td><td>${fmtH(d.movingHours)}</td><td>${fmtH(d.hours)}</td></tr>`).join('')}</tbody></table></section>` : ''}
     ${BLOCKS.map(([k, t, ph]) => `<section class="pf-block"><h3>${t}</h3>${editable(k, f[k], ph, { tag: 'div', multi: true })}</section>`).join('')}
     <section class="pf-block"><h3>💧 Caudal</h3><div class="pf-grid">
-      <label><span>Medidor o estación</span>${editable('gauge', f.gauge, 'Nombre o enlace de la estación de aforo')}</label>
+      <label><span>Medidor o estación</span>${editable('gauge', f.gauge, 'Nombre o enlace de la estación de aforo')}</label></div></section>
+    <section class="pf-block" id="rango" style="scroll-margin-top:70px"><h3>🌊 Rango de caudal</h3>
+      <p class="pf-calc">Con cuánta agua se baja, según ese medidor. Rellena los cuatro valores y di de dónde salen. En m³/s o, si el medidor da el nivel, con «m» o «cm».</p>
+      ${ranges.length ? `<p class="pf-calc"><span>Ya hay rangos de otras fuentes. El tuyo no los borra: se guarda aparte.</span>${ranges.map((r) => `<br><b>${esc(r.src)}</b>: <span>${esc(rangeText(r))}</span>`).join('')}</p>` : ''}<div class="pf-grid">
       <label><span>Mínimo</span>${editable('flowMin', f.flowMin, 'm³/s')}</label>
       <label><span>Ideal desde</span>${editable('flowGoodMin', f.flowGoodMin, 'm³/s')}</label>
       <label><span>Ideal hasta</span>${editable('flowGoodMax', f.flowGoodMax, 'm³/s')}</label>
-      <label><span>Máximo</span>${editable('flowMax', f.flowMax, 'm³/s')}</label></div></section>
+      <label><span>Máximo</span>${editable('flowMax', f.flowMax, 'm³/s')}</label>
+      <label><span>De dónde sale</span>${editable('flowSource', f.flowSource, 'Tu experiencia, una guía o una web')}</label></div></section>
     <section class="pf-block"><h3>🔗 Enlaces</h3><div class="pf-grid">${LINKS.map(([k, l]) => `<label><span>${l}</span>${editable(k, f[k], 'https://…')}</label>`).join('')}</div></section>
     <section class="pf-block" id="pf-sources"${f.sources ? '' : ' hidden'}><h3>📚 Fuentes</h3><ul class="pf-src">${sourcesHtml(f)}</ul></section>
     ${stats?.wpts?.length ? `<section class="pf-block"><h3>📍 Puntos del GPX</h3><p class="pf-wpts">${stats.wpts.map((w) => esc(w.name)).join(' · ')}</p></section>` : ''}
@@ -193,14 +198,10 @@ export function fieldsFromStats(stats, extra = {}) {
 }
 
 /** Nombres legibles de los campos (para avisos de lo que falta). */
-export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', flowSource: 'fuente del rango', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
 
-/** Rango ideal publicado: el propio de la guía o, si no hay, el de la columna «Good» de la hoja («20-70»). */
-function ideal(fl) {
-  const own = (fl.ranges || []).find((r) => r.src === 'Packrafting.cat' && r.on === 'q' && r.gmin != null);
-  const g = own ? [own.gmin, own.gmax] : String(fl.good || '').replace(/,/g, '.').match(/\d+(?:\.\d+)?/g);
-  return g ? [g[0], g.at(-1)].map((x) => String(x ?? '').replace('.', ',')) : ['', ''];
-}
+/** Rangos de las demás fuentes, para enseñarlos junto al formulario. */
+export const otherRanges = (s) => (s?.flow?.ranges || []).filter((r) => r !== ownRange(s.flow));
 
 /** Campos editables a partir de la ficha publicada (/data/sections/<id>.json). */
 export function sectionToFields(s) {
@@ -213,7 +214,7 @@ export function sectionToFields(s) {
     ratingWW: s.ratingWW ? String(Math.round(s.ratingWW)) : '', ratingScenery: s.ratingScenery ? String(Math.round(s.ratingScenery)) : '',
     description: s.description, highlights: s.highlights,
     lodging: ex.stay, food: ex.eat, activities: ex.do, park: ex.park, localContact: ex.contact,
-    gauge: fl.gauge, flowMin: fl.min, flowMax: fl.max, flowGoodMin: ideal(fl)[0], flowGoodMax: ideal(fl)[1],
+    gauge: fl.gauge, ...ownFields(fl),
     wikilocUrl: l.wikiloc, photosUrl: l.photos, videoUrl: (s.videos || [])[0]?.url || l.video, blogUrl: l.blog,
     startLat: s.start?.[0] != null ? String(s.start[0]) : '', startLon: s.start?.[1] != null ? String(s.start[1]) : '',
     endLat: s.end?.[0] != null ? String(s.end[0]) : '', endLon: s.end?.[1] != null ? String(s.end[1]) : '',

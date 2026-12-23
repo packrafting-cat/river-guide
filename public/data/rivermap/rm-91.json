@@ -1,0 +1,102 @@
+{
+  "id": "rm-91",
+  "river": "Saane / Sarine",
+  "section": "Saanen - Camping Le Berceau",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Saanen",
+  "takeOut": "Camping Le Berceau",
+  "start": [
+    46.4859,
+    7.2323
+  ],
+  "end": [
+    46.4661,
+    7.1257
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 51
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "25",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.25,
+        "gmin": 0.45,
+        "gmax": 0.8,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=91",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5ac7d866-917a-4951-9430-eb178652f10f.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/saane-sarine/saanen-camping-le-berceau-rm91/",
+  "rivermap": {
+    "id": 91,
+    "type": "section",
+    "spots": "(III-IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

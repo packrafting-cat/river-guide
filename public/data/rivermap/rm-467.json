@@ -1,0 +1,102 @@
+{
+  "id": "rm-467",
+  "river": "Noce",
+  "section": "Monclassico - Ponte Stori",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Monclassico",
+  "takeOut": "Ponte Stori",
+  "start": [
+    46.3319,
+    10.8899
+  ],
+  "end": [
+    46.3848,
+    10.9826
+  ],
+  "km": 10.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 298
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "35",
+    "good": "65",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.5,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=467",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/04d0980c-a251-422a-a2c0-e699c84936fe.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.1,
+    "matched": true
+  },
+  "page": "/rios/noce/monclassico-ponte-stori-rm467/",
+  "rivermap": {
+    "id": 467,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

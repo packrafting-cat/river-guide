@@ -1,0 +1,114 @@
+{
+  "id": "rm-1037",
+  "river": "Malta",
+  "section": "Wasserspiele",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.0205,
+    13.4118
+  ],
+  "end": [
+    46.9813,
+    13.4645
+  ],
+  "km": 7.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 832
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "16",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 16,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "212498",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Sandriesen",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 9,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1037",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b57aedb8-fa47-5715-9b74-8bfa4ea251a6.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.3,
+    "matched": true
+  },
+  "page": "/rios/malta/wasserspiele-rm1037/",
+  "rivermap": {
+    "id": 1037,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "rm-341",
+  "river": "Gresse",
+  "section": "Pont Miribel Lanchâtre - Pont Essart Garin",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont Miribel Lanchâtre",
+  "takeOut": "Pont Essart Garin",
+  "start": [
+    44.964,
+    5.6171
+  ],
+  "end": [
+    44.9994,
+    5.6435
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 328
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W280402001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W280402001",
+        "label": "La Gresse à Gresse-en-Vercors [Pont Jacquet]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=341"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.5,
+    "matched": true
+  },
+  "page": "/rios/gresse/pont-miribel-lanchatre-pont-essart-garin-rm341/",
+  "rivermap": {
+    "id": 341,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

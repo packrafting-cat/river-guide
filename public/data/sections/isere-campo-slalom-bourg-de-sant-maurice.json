@@ -122,6 +122,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "W010000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W010000101",
+        "label": "Landry"
+      },
+      {
+        "src": "hubeau",
         "id": "W004000201",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",
@@ -151,7 +159,7 @@
     "blog": "https://blog.packrafting.cat/campo-de-eslalon-kayak-packraft-en-el-rio-isere-bourg-de-sant-maurice",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/campo-slalom-bourg-de-saint-maurice-montrigon-orbassy-177912038",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1evVMrysd3B1A955oK_LqG1ddcZrp1QM",
-    "rivermap": "https://rivermap.org/map/?inf=324#mKv---XoIgTB5rCx65bE-P6JMoIG",
+    "rivermap": "https://rivermap.org/hinweise.php?id=324",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
     "video": "https://youtu.be/bB6sUfYozgE?si=udfS3x1lPvrFwnqE",
     "riverApp": "https://www.riverapp.net/en/river/52a0ca1de4b03f58295e767c",

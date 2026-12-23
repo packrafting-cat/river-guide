@@ -75,10 +75,20 @@
   "flow": {
     "gauge": "Station Embrun [La Clapière] (Durance)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "50",
+    "good": "120",
+    "max": "200",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 50,
+        "gmin": 120,
+        "gmax": 120,
+        "max": 200
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "X031001001",
@@ -106,7 +116,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
-    "rivermap": "https://rivermap.org/map/?inf=368#sKx---9tUbRvkqMf_qBYp7_y5gcmG",
+    "rivermap": "https://rivermap.org/hinweise.php?id=368",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5132cfc-2925-11e9-b3c9-0b4ea7435444"

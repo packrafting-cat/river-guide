@@ -1,0 +1,84 @@
+{
+  "id": "rm-631",
+  "river": "Perivoliotis (Aspropotamos)",
+  "section": "Lower (Forest road/Mikrolivado - Mileapotamos)",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Forest road/Mikrolivado",
+  "takeOut": "Mileapotamos",
+  "start": [
+    39.9662,
+    21.2135
+  ],
+  "end": [
+    39.9706,
+    21.2309
+  ],
+  "km": 2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 525
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=631"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2,
+    "matched": true
+  },
+  "page": "/rios/perivoliotis-aspropotamos/lower-forest-road-mikrolivado-mileapotamos-rm631/",
+  "rivermap": {
+    "id": 631,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

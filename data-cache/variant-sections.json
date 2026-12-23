@@ -144,7 +144,7 @@
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-noguera-pallaresa-rialp-sort-178801007",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=5018#mKx---XUC1A1noVrxh4jp7Ey1_HAa",
+      "rivermap": "https://rivermap.org/hinweise.php?id=5018",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:905",
       "photos": "https://photos.app.goo.gl/XTTGTf1z1LbU3Ku77",
@@ -410,12 +410,20 @@
       "España",
       "Catalunya"
     ],
-    "track": null,
+    "track": {
+      "km": 28.23,
+      "matched": true
+    },
     "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
     "engagement": null,
     "split": null,
     "profile": null,
-    "durationEst": null
+    "durationEst": {
+      "min": 6.5,
+      "max": 9.5,
+      "text": "6,5–9,5 h (varias jornadas)",
+      "basis": "distancia y dificultad"
+    }
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats",
@@ -529,7 +537,7 @@
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-noguera-pallaresa-pont-de-baena-congost-de-collegats-font-de-la-figuereta-121577575",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=5017#mKx---XUCYA1j8HXxiIcp7oy1_HAa",
+      "rivermap": "https://rivermap.org/hinweise.php?id=5017",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
       "photos": "https://photos.app.goo.gl/5aEpH9FXABkyqeAU6",
@@ -727,7 +735,7 @@
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "wikiloc": "https://loc.wiki/t/230736713?wa=sc",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+      "rivermap": "https://rivermap.org/hinweise.php?id=5017",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
       "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
@@ -1038,7 +1046,7 @@
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "wikiloc": "https://loc.wiki/t/286732637?wa=sc",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=1569#mKu---XFejRq4B1fmWvH-tZgGvrq",
+      "rivermap": "https://rivermap.org/hinweise.php?id=1569",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
       "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
@@ -1252,7 +1260,7 @@
     "links": {
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+      "rivermap": "https://rivermap.org/hinweise.php?id=5017",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
       "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",
@@ -1462,7 +1470,7 @@
     "links": {
       "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
       "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-      "rivermap": "https://rivermap.org/map/?inf=5017#mKw---XUCYA1mm_Ht3WfF19XLfce",
+      "rivermap": "https://rivermap.org/hinweise.php?id=5017",
       "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
       "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:906",
       "video": "https://youtu.be/bo5wlQOkOUw?si=nqk_LNlWp8VvRlS_",

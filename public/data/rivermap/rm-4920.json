@@ -1,0 +1,102 @@
+{
+  "id": "rm-4920",
+  "river": "Landquart",
+  "section": "Serneus - Küblis",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Serneus",
+  "takeOut": "Küblis",
+  "start": [
+    46.8897,
+    9.8448
+  ],
+  "end": [
+    46.9124,
+    9.7816
+  ],
+  "km": 5.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1529
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "118",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.18,
+        "gmin": 1.25,
+        "gmax": 1.7,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4920",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6a4e2300-abf7-3a38-ae92-a31ae50dda07.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.8,
+    "matched": true
+  },
+  "page": "/rios/landquart/serneus-kublis-rm4920/",
+  "rivermap": {
+    "id": 4920,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

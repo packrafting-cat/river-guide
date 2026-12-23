@@ -67,12 +67,13 @@ function optionsFor(d) {
   // Fichas generadas antes de la lista de fuentes: se usa el medidor principal (flow.station).
   const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: SRC_NAME[f.station.src] || f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
   const toOption = (s) => ({
-    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, reference: !!s.reference, note: s.note,
-    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference ? ' · Referencia orientativa' : ''}${s.api ? '' : ' (solo enlace)'}`,
+    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, reference: !!s.reference, note: s.note, unconfirmed: !!s.unconfirmed, direct: !!s.direct,
+    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api ? '' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
   if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
   list.push(...(f.references || []).map(s => toOption({ ...s, reference: true })));
+  if (d.links?.rivermapGauge) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
   if (d.links?.rivermap && !list.some((o) => o.url === d.links.rivermap)) list.push({ key: `link:${d.links.rivermap}`, api: false, url: d.links.rivermap, label: 'Rivermap · tramo (solo enlace)' });
   return list;
 }
@@ -94,12 +95,12 @@ export function mountFlow(el, d) {
   // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
   const baseRange = rangeOf(d.flow || {});
   const mainKey = opts.find((o) => o.api && !o.reference)?.key;
-  const referenceNote = o => o.reference ? `<p class="fl-msg"><b>Medidor orientativo: no mide el tramo.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
+  const referenceNote = o => o.direct ? `<p class="fl-msg">${esc(o.note || '')}</p>` : o.reference ? `<p class="fl-msg"><b>Medidor orientativo: ${o.unconfirmed ? 'sin confirmar para este tramo' : 'no mide el tramo'}.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
 
   el.classList.add('fl');
   el.innerHTML = `
     <div class="fl-head">
-      <span class="fl-live"${st.opt.api ? '' : ' hidden'}>● ${st.opt.reference ? 'Referencia orientativa' : 'En directo'}</span>
+      <span class="fl-live"${st.opt.api ? '' : ' hidden'}>● ${st.opt.reference && !st.opt.direct ? 'Referencia orientativa' : 'En directo'}</span>
       ${opts.length > 1 ? `<label class="fl-src">Fuente <select>${opts.map((o) => `<option value="${esc(o.key)}"${o === st.opt ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`
         : `<span class="fl-src1">${esc(st.opt.label)}</span>`}
     </div>
@@ -109,7 +110,7 @@ export function mountFlow(el, d) {
     st.opt = opts.find((o) => o.key === e.target.value) || opts[0];
     st.on = null;
     el.querySelector('.fl-live').hidden = !st.opt.api;
-    el.querySelector('.fl-live').textContent = st.opt.reference ? '● Referencia orientativa' : '● En directo';
+    el.querySelector('.fl-live').textContent = st.opt.reference && !st.opt.direct ? '● Referencia orientativa' : '● En directo';
     try { saved[d.id] = st.opt.key; localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* nada */ }
     load();
   });
@@ -171,7 +172,7 @@ export function mountFlow(el, d) {
       ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); desde entonces, las lecturas que guarda la guía.</p>`
         : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
       ${x.step && x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
-      <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${esc(x.source.license)})</span>` : ''}.
+      <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${x.source.licenseUrl ? `<a href="${esc(x.source.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.source.license)}</a>` : esc(x.source.license)})</span>${x.source.changes ? `. <span>${esc(x.source.changes.replace(/\.$/, ''))}</span>` : ''}` : ''}.
         Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`;
     body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
     body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; render(o, x); }));
@@ -326,7 +327,7 @@ export async function mountFlowStatus(el, d) {
   const api = opts.filter((o) => o.api);
   const ranges = rangesOf(d.flow);
   const links = opts.filter((o) => !o.api);
-  const ownLinks = links.filter(l => !l.label.startsWith('Rivermap · tramo'));
+  const ownLinks = links.filter(l => !/^river ?map · /i.test(l.label));
   const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
 
   if (!api.length) {
@@ -357,7 +358,7 @@ export async function mountFlowStatus(el, d) {
   const L = x.last;
   if (!L || (L.q == null && L.h == null)) {
     cache.delete(k);
-    el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>${o.reference ? "Referencia orientativa sin lecturas" : "Ahora no hay datos de caudal"}</b>
+    el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>${o.reference && !o.direct ? "Referencia orientativa sin lecturas" : "Ahora no hay datos de caudal"}</b>
       <small>${o.reference ? esc(o.note || "") + " " : ""}La estación (${esc(o.label)}) no ha dado lecturas${x.error ? ` (${esc(x.error)})` : ''}. Consúltala en su web: </small>${linkHtml([{ ...o, url: x.station?.url || o.url }, ...links])}</div></div>`;
     return;
   }
@@ -366,7 +367,9 @@ export async function mountFlowStatus(el, d) {
   const other = o.reference || (o.key !== ownApi[0]?.key && ranges.length > 0);
   const own = other ? [] : ranges;
   const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
-  const on = L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h';
+  // Si el primero es el de Packrafting.cat, manda también en la magnitud (igual que judge de _lib/flow-alerts.js).
+  const lead = own[0]?.src === 'Packrafting.cat' && L[own[0].on] != null ? own[0].on : null;
+  const on = lead || (L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h');
   const v = on === 'q' ? L.q : L.h;
   const t = (on === 'q' ? L.tq : L.th) || L.t;
   const stale = Date.now() - t > staleH(x) * 36e5;
@@ -389,11 +392,13 @@ export async function mountFlowStatus(el, d) {
       <div class="fs-row ${L2 ? L2.c : 'none'}${stale ? ' stale' : ''}">
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
-          <div class="fs-top"><b class="fs-state">${o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
+          ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
+          ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
           ${o.reference && ownLinks.length ? `<small>Medidor propio: ${linkHtml(ownLinks)}</small>` : ""}
         </div>
       </div>`;

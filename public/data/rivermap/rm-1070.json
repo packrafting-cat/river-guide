@@ -1,0 +1,97 @@
+{
+  "id": "rm-1070",
+  "river": "Naarn",
+  "section": "Obere",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    48.3767,
+    14.7766
+  ],
+  "end": [
+    48.3606,
+    14.7546
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 969
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "150",
+    "good": "170",
+    "max": "190",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.5,
+        "gmin": 1.7,
+        "gmax": 1.7,
+        "max": 1.9
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1070",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c685c396-01eb-5d84-b062-d83a1db52912.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.07,
+    "matched": true
+  },
+  "page": "/rios/naarn/obere-rm1070/",
+  "rivermap": {
+    "id": 1070,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": null
+}

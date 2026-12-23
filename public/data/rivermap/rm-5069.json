@@ -1,0 +1,102 @@
+{
+  "id": "rm-5069",
+  "river": "Belá",
+  "section": "Tichá Dolina - Podbanské",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tichá Dolina",
+  "takeOut": "Podbanské",
+  "start": [
+    49.154,
+    19.9213
+  ],
+  "end": [
+    49.1429,
+    19.9048
+  ],
+  "km": 2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1583
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "55",
+    "good": null,
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.55,
+        "gmin": 0.7,
+        "gmax": 0.8,
+        "max": 1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5069",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6b0cfc21-abf4-3da2-ac88-8dee0d73580c.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2,
+    "matched": true
+  },
+  "page": "/rios/bela/ticha-dolina-podbanske-rm5069/",
+  "rivermap": {
+    "id": 5069,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

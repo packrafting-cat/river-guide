@@ -1,0 +1,102 @@
+{
+  "id": "rm-1267",
+  "river": "Astico",
+  "section": "Alto (Buse - Busatti)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Buse",
+  "takeOut": "Busatti",
+  "start": [
+    45.9236,
+    11.2463
+  ],
+  "end": [
+    45.9198,
+    11.2599
+  ],
+  "km": 1.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1002
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "48",
+    "good": "55",
+    "max": "65",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.48,
+        "gmin": 0.55,
+        "gmax": 0.55,
+        "max": 0.65
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1267",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d7064371-f426-4f19-a855-54d1cc547498.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.2,
+    "matched": true
+  },
+  "page": "/rios/astico/alto-buse-busatti-rm1267/",
+  "rivermap": {
+    "id": 1267,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

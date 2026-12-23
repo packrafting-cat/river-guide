@@ -22,8 +22,8 @@ const SOURCES = [
   // Guadalquivir: enlace a su página de tiempo real con el punto tras «#» (p. ej. EmbalJA.aspx#E01 → «EmbalJA:E01»).
   ['saih-guadalquivir', 'SAIH Guadalquivir', true, /chguadalquivir\.es\/saih/, /saih\/([A-Za-z]+\.aspx#[A-Z]\d{2,3})/],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
-  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY). Pasar a true cuando esté la clave.
-  ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
+  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY en Cloudflare Pages, flow-meteogalicia.js).
+  ['augas-galicia', 'Augas de Galicia', true, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
   ['smhi', 'SMHI (Suecia)', true, /smhi\.se/, /stationid=(\d+)/i],
   // SYKE: API abierta con la media diaria (flow-nordic.js). El enlace de la hoja es la propia consulta.
@@ -93,7 +93,7 @@ export function gaugeStations(cell, label) {
 }
 // Nombre de las estaciones del Sava, para distinguirlas en el desplegable cuando un tramo tiene más de una.
 const VODA_BA = {
-  2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
+  2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2031: 'HS Bihać', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
   2310: 'HS Ključ', 2320: 'HS Sanski Most', 3020: 'HS Daljan', 4220: 'HS Visoko (Fojnica)', 4410: 'HS Olovo', 4411: 'HS Bioštica',
   4420: 'HS Maoča', 5010: 'HS Goražde', 5101: 'HS Prača', 9017: 'HS Hrustovo', 9018: 'HS Sanica',
 };
@@ -119,15 +119,38 @@ export function applyGaugeReferences(sections, config) {
     for (const ref of refs) {
       const st = gaugeStations(ref.url, ref.label)[0];
       if (!st?.api || !st.id || !ref.label?.trim() || !ref.note?.trim()) throw new Error(`Referencia de caudal inválida: ${s.id}`);
-      if ([...own, ...out].some(x => x.src === st.src && x.id === st.id)) continue;
-      out.push({ ...st, note: ref.note, ...(ref.sourceSection ? { sourceSection: ref.sourceSection } : {}) });
+      const same = x => x.src === st.src && x.id === st.id;
+      if (out.some(same)) continue;
+      if (own.some(same)) {
+        if (!ref.replacesOwn) continue;
+        dropOwnStation(s.flow, same);
+      }
+      out.push({ ...st, note: ref.note, ...(ref.direct ? { direct: true } : {}), ...(ref.sourceSection ? { sourceSection: ref.sourceSection } : {}) });
     }
     if (out.length) (s.flow ||= {}).references = out;
   }
 }
 
+/** `replacesOwn`: el medidor de la hoja está fuera del tramo y pasa a orientativo (sin rangos, colores ni avisos). */
+function dropOwnStation(flow, same) {
+  const rest = stationsForFlow(flow).filter(x => !same(x));
+  delete flow.station;
+  if (rest.length) { flow.stations = rest; flow.gauge = rest[0].label || null; flow.gaugeUrl = rest[0].url; return; }
+  delete flow.stations;
+  flow.gauge = null;
+  flow.gaugeUrl = null;
+}
+
+/** Estación oficial cercana de un tramo importado de RiverMap (scripts/rivermap-gauges.json): nunca lleva rangos, colores ni avisos. `direct` = está en el propio tramo; si no, es orientativa. */
+export function applyRiverMapGauge(s, g) {
+  const st = g && gaugeStation(g.url);
+  const src = g?.src === 'ehyd' ? { src: 'ehyd', id: g.id, api: /^\d{6}$/.test(g.id), name: 'ehyd.gv.at (Austria)' } : st;
+  if (!src?.api || !src.id || src.src !== g.src || src.id !== g.id || !g.note || s.kind !== 'river') return;
+  (s.flow ||= {}).references = [{ ...src, url: g.url, label: g.label || null, note: g.note, ...(g.direct ? { direct: true } : { unconfirmed: true }) }];
+}
+
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
-export function flowStationList(sections) {
+export function flowStationList(sections, imported = []) {
   const map = new Map();
   for (const s of sections) {
     for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) {
@@ -142,6 +165,12 @@ export function flowStationList(sections) {
       } else if (!e.tramos.includes(s.id)) e.tramos.push(s.id);
       map.set(k, e);
     }
+  }
+  // Referencias de los tramos importados de RiverMap: `lazy` = solo se consultan cuando alguien abre la ficha. Son cientos: el recolector
+  // horario no las lee, no cuentan como atrasadas y no salen en la capa de caudal.
+  for (const st of imported.flatMap((s) => s.flow?.references || [])) {
+    const k = `${st.src}:${st.id}`;
+    if (st.api && !map.has(k)) map.set(k, { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [], lazy: true });
   }
   return [...map.values()].sort((a, b) => `${a.src}:${a.id}`.localeCompare(`${b.src}:${b.id}`));
 }

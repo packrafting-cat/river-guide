@@ -1,0 +1,102 @@
+{
+  "id": "rm-4919",
+  "river": "Landquart",
+  "section": "Gulfia - Serneus",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Gulfia",
+  "takeOut": "Serneus",
+  "start": [
+    46.8817,
+    9.8633
+  ],
+  "end": [
+    46.8897,
+    9.8448
+  ],
+  "km": 1.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1559
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "125",
+    "good": "160",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.6,
+        "gmax": 1.6,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4919",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6a4e2300-abf7-3a38-ae92-a31ae50dda07.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.7,
+    "matched": true
+  },
+  "page": "/rios/landquart/gulfia-serneus-rm4919/",
+  "rivermap": {
+    "id": 4919,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

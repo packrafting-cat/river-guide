@@ -1,0 +1,119 @@
+{
+  "id": "rm-999",
+  "river": "Leutascher Ache",
+  "section": "Standard (Klamm - Telfs)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Klamm",
+  "takeOut": "Telfs",
+  "start": [
+    47.3611,
+    11.1224
+  ],
+  "end": [
+    47.373,
+    11.1625
+  ],
+  "km": 3.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 797
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "202127",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Klamm",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczN7gC5p7L_Qq8kMIlUMod021UcnSsJg3gGps-YQpmB47rDiybelsvwWrLNfNxYv464umk8WaDHezBH-8CN-2Wc0ehfhGStEB7wGzOgJ2Dym9WTCWEGt",
+    "https://lh3.googleusercontent.com/pw/AP1GczNkkRtMT67ADTfL1udo3Uau4BO7hguf0Fdw2gQmuOioq9W40_T9Ld0yqRlQ7FpkrVm97ScdfRd7AW53lQM_hTCso6UaNmVHCk_00sL_5FQ4lpt19uZC",
+    "https://lh3.googleusercontent.com/pw/AP1GczNZJoaVJ1WX16VFSmQ2ff4fkwKq5yhTZYrBmLlJC0x0T8H-ydzknrYHMkV-50WXAMFqQ07TNtY-nYmL1-otzoObVfKFleft1WP6iu50bPvdC24WeeRv",
+    "https://lh3.googleusercontent.com/pw/AP1GczOahGwU8xZJCixxQNU9oHeNCxJUnQ-HHWHg9ONuCTtsXcPCHH1RTKDcqYko2kBxTuiLJkxgzUwHtiTH_1oOiQdif1GQVxgNvf6q4v_Uw8sO909F4UGN"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=999",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bdc2409a-2f58-518f-9bad-11a34b6b49a0.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.7,
+    "matched": true
+  },
+  "page": "/rios/leutascher-ache/standard-klamm-telfs-rm999/",
+  "rivermap": {
+    "id": 999,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

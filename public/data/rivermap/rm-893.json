@@ -1,0 +1,114 @@
+{
+  "id": "rm-893",
+  "river": "Burande",
+  "section": "Singles (Pont D 73) - Pont Vieux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Singles (Pont D 73)",
+  "takeOut": "Pont Vieux",
+  "start": [
+    45.5384,
+    2.6167
+  ],
+  "end": [
+    45.5421,
+    2.5424
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 817
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "1,6",
+    "good": "2,3",
+    "max": "3",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 1.6,
+        "gmin": 2.3,
+        "gmax": 2.3,
+        "max": 3
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P011501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P011501001",
+        "label": "Le Burande à la Tour-d'Auvergne",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=893",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d92e80d1-ffe2-3f03-b70f-880243444630.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7,
+    "matched": true
+  },
+  "page": "/rios/burande/singles-pont-d-73-pont-vieux-rm893/",
+  "rivermap": {
+    "id": 893,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -8,13 +8,15 @@ const PLACEHOLDER_RE = /AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV|AP1GczMxw8kj-sddsYn8oA4
 export const realImage = (u) => (u && /^https?:\/\//.test(u) && !PLACEHOLDER_RE.test(u) ? u : null);
 /** Cabecera de relleno con el logo de Packrafting.cat (ficha del mapa). */
 export const heroPlaceholder = (cls = 'hero hero-empty hero-logo') => `<div class="${cls}" role="img" aria-label="Packrafting.cat: tramo sin foto todavía"><img src="${PLACEHOLDER_LOGO}=w240-h240" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
+export const isRm = (id) => /^rm-\d+$/.test(id || '');
 export const CONFIG = {
   appName: 'The River Guide',
   by: 'Packrafting.cat',
   logo: 'https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png',
   dataUrl: '/data/index.json',
-  sectionUrl: (id) => `/data/sections/${id}.json`,
-  trackUrl: (id) => `/data/tracks/${id}.json`,
+  // Los tramos importados de RiverMap («rm-…») van aparte, con su licencia (ODbL).
+  sectionUrl: (id) => (isRm(id) ? `/data/rivermap/${id}.json` : `/data/sections/${id}.json`),
+  trackUrl: (id) => (isRm(id) ? `/data/rivermap/tracks/${id}.json` : `/data/tracks/${id}.json`),
   shareUrl: (id) => `${location.origin}/t/${id}/`,
   links: {
     web: 'https://packrafting.cat',

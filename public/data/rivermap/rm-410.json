@@ -1,0 +1,98 @@
+{
+  "id": "rm-410",
+  "river": "Issole",
+  "section": "Pont de la D219 vers Lambruisse - St.André les Alpes",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de la D219 vers Lambruisse",
+  "takeOut": "St.André les Alpes",
+  "start": [
+    44.034,
+    6.4854
+  ],
+  "end": [
+    43.9613,
+    6.5137
+  ],
+  "km": 9.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 304
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "X211401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X211401001",
+        "label": "L'Issole à Saint-André-les-Alpes [Mourefrey] - DREAL",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=410",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/71ac3727-52ca-38ad-912f-d1cdbd466c6d"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.6,
+    "matched": true
+  },
+  "page": "/rios/issole/pont-de-la-d219-vers-lambruisse-st-andre-les-alpes-rm410/",
+  "rivermap": {
+    "id": 410,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

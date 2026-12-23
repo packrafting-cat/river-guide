@@ -1,0 +1,102 @@
+{
+  "id": "rm-1333",
+  "river": "Jonte",
+  "section": "Les Douzes - Le Rozier",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Les Douzes",
+  "takeOut": "Le Rozier",
+  "start": [
+    44.2067,
+    3.2979
+  ],
+  "end": [
+    44.1903,
+    3.2075
+  ],
+  "km": 8.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1135
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "25",
+    "good": "35",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.25,
+        "gmin": 0.35,
+        "gmax": 0.35,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1333",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f6ca4d60-f655-456d-a524-0c04344e02f4.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.6,
+    "matched": true
+  },
+  "page": "/rios/jonte/les-douzes-le-rozier-rm1333/",
+  "rivermap": {
+    "id": 1333,
+    "type": "section",
+    "spots": "(X,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

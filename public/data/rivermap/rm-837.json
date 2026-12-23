@@ -1,0 +1,114 @@
+{
+  "id": "rm-837",
+  "river": "Corrèze",
+  "section": "Tulle - Saint-Hilaire-Peyroux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tulle",
+  "takeOut": "Saint-Hilaire-Peyroux",
+  "start": [
+    45.2378,
+    1.7335
+  ],
+  "end": [
+    45.2029,
+    1.6615
+  ],
+  "km": 9.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 646
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "15",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 40
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P350251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P350251001",
+        "label": "La Corrèze à Tulle [Pont des soldats]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=837",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5dbd49ba-c07b-4975-9118-c7be686e64bb.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.1,
+    "matched": true
+  },
+  "page": "/rios/correze/tulle-saint-hilaire-peyroux-rm837/",
+  "rivermap": {
+    "id": 837,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

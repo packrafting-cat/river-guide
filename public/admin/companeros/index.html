@@ -59,7 +59,7 @@
   <main>
     <p id="err" class="muted"></p>
     <div id="app" hidden>
-      <p class="priv">🔒 Esta página es privada (clave de administración). En la web pública solo salen los compañeros con <b>Publicar = s</b>; el resto cuenta como «otro compañero» sin nombre. Las fotos del selector se comparten automáticamente. Los demás cambios se guardan en el panel y se pasan a la hoja con «🤖 Instrucciones para la IA».</p>
+      <p class="priv">🔒 Esta página es privada (solo para el equipo). En la web pública solo salen los compañeros con <b>Publicar = s</b>; el resto cuenta como «otro compañero» sin nombre. Las fotos del selector se comparten automáticamente. Los demás cambios se guardan en el panel y se pasan a la hoja con «🤖 Instrucciones para la IA».</p>
       <div class="kpis" id="kpis"></div>
       <div class="wrap2 tabs" role="tablist">
         <button type="button" data-tab="lista" aria-pressed="true">Compañeros</button>
@@ -97,7 +97,7 @@
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=4"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=5"></script>
 </body>
 </html>
 

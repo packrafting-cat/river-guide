@@ -1,0 +1,98 @@
+{
+  "id": "rm-1104",
+  "river": "Méouge",
+  "section": "Lachau - Barret sur Méouge",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Lachau",
+  "takeOut": "Barret sur Méouge",
+  "start": [
+    44.2336,
+    5.6326
+  ],
+  "end": [
+    44.2661,
+    5.7579
+  ],
+  "km": 14.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 892
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "X105000302",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X105000302",
+        "label": "La Méouge à Châteauneuf-de-Chabre [Pommet - EDF]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1104",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/01d128e7-3b05-305d-b36e-e769c268e3d6"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 14.3,
+    "matched": true
+  },
+  "page": "/rios/meouge/lachau-barret-sur-meouge-rm1104/",
+  "rivermap": {
+    "id": 1104,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

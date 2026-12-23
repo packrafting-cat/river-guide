@@ -1,0 +1,114 @@
+{
+  "id": "rm-301",
+  "river": "Dranse",
+  "section": "Centrale électrique de Bioge - 800m sous le pont de la D902",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Centrale électrique de Bioge",
+  "takeOut": "800m sous le pont de la D902",
+  "start": [
+    46.3247,
+    6.5949
+  ],
+  "end": [
+    46.3377,
+    6.569
+  ],
+  "km": 2.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 182
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "15",
+    "max": "25",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 25
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V033401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V033401001",
+        "label": "La Dranse à Reyvroz [Bioge]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=301",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b49e45e5-73ce-3e0d-ade8-945e713307c5.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.8,
+    "matched": true
+  },
+  "page": "/rios/dranse/centrale-electrique-de-bioge-800m-sous-le-pont-de-la-d902-rm301/",
+  "rivermap": {
+    "id": 301,
+    "type": "section",
+    "spots": "(V+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

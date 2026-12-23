@@ -1,0 +1,97 @@
+{
+  "id": "rm-445",
+  "river": "Oignin",
+  "section": "St-Martin-du-Fresne - Sous Brion",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "St-Martin-du-Fresne",
+  "takeOut": "Sous Brion",
+  "start": [
+    46.1443,
+    5.5448
+  ],
+  "end": [
+    46.1816,
+    5.5425
+  ],
+  "km": 5.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 346
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V251501002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V251501002",
+        "label": "L'Oignin à Maillat [Pontet]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=445"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.3,
+    "matched": true
+  },
+  "page": "/rios/oignin/st-martin-du-fresne-sous-brion-rm445/",
+  "rivermap": {
+    "id": 445,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

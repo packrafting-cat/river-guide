@@ -1,0 +1,102 @@
+{
+  "id": "rm-3291",
+  "river": "Pesio",
+  "section": "Sentiero nel Parco - Certosa Pesio",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sentiero nel Parco",
+  "takeOut": "Certosa Pesio",
+  "start": [
+    44.2215,
+    7.6629
+  ],
+  "end": [
+    44.2402,
+    7.6608
+  ],
+  "km": 2.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1291
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "105",
+    "good": "120",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.05,
+        "gmin": 1.2,
+        "gmax": 1.2,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3291",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.3,
+    "matched": true
+  },
+  "page": "/rios/pesio/sentiero-nel-parco-certosa-pesio-rm3291/",
+  "rivermap": {
+    "id": 3291,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

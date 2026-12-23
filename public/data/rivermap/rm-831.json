@@ -1,0 +1,114 @@
+{
+  "id": "rm-831",
+  "river": "Brezou",
+  "section": "Pont de Bleygeat (D156) - Confluence avec la Vézère",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Bleygeat (D156)",
+  "takeOut": "Confluence avec la Vézère",
+  "start": [
+    45.3605,
+    1.5171
+  ],
+  "end": [
+    45.364,
+    1.5033
+  ],
+  "km": 1.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 671
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "6",
+    "max": "10",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 6,
+        "max": 10
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P319431001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P319431001",
+        "label": "La Brézou à Vigeois [Pont de Bleygeat]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=831",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f9fcda6c-9579-4295-804b-44defcf46a49.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.6,
+    "matched": true
+  },
+  "page": "/rios/brezou/pont-de-bleygeat-d156-confluence-avec-la-vezere-rm831/",
+  "rivermap": {
+    "id": 831,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

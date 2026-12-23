@@ -81,16 +81,6 @@
     "good": null,
     "max": null,
     "units": null,
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.6,
-        "max": 1.25,
-        "gmin": 0.775,
-        "gmax": 1.1
-      }
-    ],
     "station": {
       "src": "saih-minosil",
       "id": "A031",

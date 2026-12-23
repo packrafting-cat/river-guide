@@ -1,0 +1,85 @@
+{
+  "id": "rm-610",
+  "river": "Erymanthos",
+  "section": "Lower (Bidiaki - Brdige Elea)",
+  "country": "Grecia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bidiaki",
+  "takeOut": "Brdige Elea",
+  "start": [
+    37.779,
+    21.7958
+  ],
+  "end": [
+    37.7008,
+    21.8087
+  ],
+  "km": 10.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 422
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=610",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cba1a120-201b-3ba3-8993-d6757325ad31"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.4,
+    "matched": true
+  },
+  "page": "/rios/erymanthos/lower-bidiaki-brdige-elea-rm610/",
+  "rivermap": {
+    "id": 610,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

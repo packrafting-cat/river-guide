@@ -1,0 +1,98 @@
+{
+  "id": "rm-400",
+  "river": "Var",
+  "section": "Pont St.Roch - Entraunes",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont St.Roch",
+  "takeOut": "Entraunes",
+  "start": [
+    44.2189,
+    6.7481
+  ],
+  "end": [
+    44.1858,
+    6.749
+  ],
+  "km": 4.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 311
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y600203001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y600203001",
+        "label": "Le Var à Villeneuve-d'Entraunes [Pont d'Enaux]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 7,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=400",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/17f1cff9-1d45-43b7-b817-9a42e58d5560"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.2,
+    "matched": true
+  },
+  "page": "/rios/var/pont-st-roch-entraunes-rm400/",
+  "rivermap": {
+    "id": 400,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

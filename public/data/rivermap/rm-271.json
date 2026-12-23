@@ -1,0 +1,98 @@
+{
+  "id": "rm-271",
+  "river": "Ötztaler Ache",
+  "section": "Achestürze (Tumpen - Habichen)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tumpen",
+  "takeOut": "Habichen",
+  "start": [
+    47.1773,
+    10.9124
+  ],
+  "end": [
+    47.1844,
+    10.9097
+  ],
+  "km": 0.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V-VI",
+  "gmin": 5,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 222
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201434",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Tumpen",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=271",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7fc9dec9-583c-5615-91dd-71aaecfdf0d0"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 0.8,
+    "matched": true
+  },
+  "page": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/",
+  "rivermap": {
+    "id": 271,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -6,6 +6,12 @@ import { labels as companionLabels, publishLists } from './companion-proposals.j
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
+import { loadAccount, mountAccount } from './cuenta.js?v=3';
+import { mountPermission } from './conocen.js?v=1';
+import { mountDucks } from './patos.js?v=2';
+import { mountGifts, mountRiver } from './regalos.js?v=1';
+import { gotasHtml } from './gotas.js?v=2';
+import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
 const $ = (s) => document.querySelector(s);
@@ -13,6 +19,10 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 const date = (s) => (s || '').slice(0, 10).split('-').reverse().join('/');
 const ST = { ok: ['publicado', 'ok'], pending: ['pendiente de revisar', 'pend'], rejected: ['no publicado', 'rej'], open: ['abierta', 'pend'], done: ['aceptada ✓', 'ok'], superseded: ['sustituida', ''] };
+/** Motivo de un descarte, si lo hay. */
+const why = (x) => (x.note ? `<p class="mi-text"><b>Motivo:</b> <span>${esc(x.note)}</span></p>` : '');
+const HST = { open: ['Sin confirmar', 'pend'], ok: ['Confirmado', 'ok'], gone: ['Ya no está', ''], rejected: ['no publicado', 'rej'] };
+const hzTag = (s) => { const [l, c] = HST[s] || [s, '']; return `<span class="mi-tag ${c}">${esc(l)}</span>`; };
 const tag = (s) => { const [l, c] = ST[s] || [s, '']; return `<span class="mi-tag ${c}">${esc(l)}</span>`; };
 
 let index = new Map();
@@ -25,7 +35,7 @@ const section = (id, title, n, inner, empty) => `<section class="mi-sec" id="${i
 
 const imgs = new Map();
 async function loadImages(ids) {
-  await Promise.all(ids.filter((id) => !imgs.has(id)).map((id) => fetch(`/data/sections/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { imgs.set(id, d?.image || null); }).catch(() => imgs.set(id, null))));
+  await Promise.all(ids.filter((id) => !imgs.has(id)).map((id) => fetch(`/data/${/^rm-/.test(id) ? 'rivermap' : 'sections'}/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { imgs.set(id, d?.image || null); }).catch(() => imgs.set(id, null))));
   for (const [id, im] of imgs) { const s = index.get(id); if (s) s.im = im; }
 }
 
@@ -113,7 +123,9 @@ function bindMe() {
   });
 }
 
-async function render() {
+let goTo = /^#[a-z-]+$/.test(location.hash) ? location.hash.slice(1) : '';
+async function render(giftNote = '', duckNote = '') {
+  const account = await loadAccount();
   const favs = [...favorites()], gos = [...wishlist()];
   const [mine, st] = await Promise.all([
     fetch(`/api/community/mine?cid=${encodeURIComponent(cid())}`).then((r) => r.json()).catch(() => ({ ratings: [], votes: [], corrections: [] })),
@@ -121,36 +133,61 @@ async function render() {
   ]);
   const follows = st.follows || [];
   // Rutas y mejoras enviadas desde /proponer/ y /editar/ (con su clave, guardada en este navegador).
-  const props = await Promise.all((() => { try { return JSON.parse(localStorage.getItem('rg-propuestas')) || []; } catch { return []; } })().slice(0, 30)
-    .map((p) => fetch(`/api/propuestas/${p.id}?key=${encodeURIComponent(p.key)}`).then((x) => (x.ok ? x.json() : null)).then((d) => ({ ...p, status: d?.status || 'desconocido' })).catch(() => ({ ...p, status: 'desconocido' }))));
+  const local = (() => { try { return JSON.parse(localStorage.getItem('rg-propuestas')) || []; } catch { return []; } })();
+  // Las de la cuenta vienen con su estado; la clave para seguir editándolas solo la tiene el navegador que las envió.
+  const own = (mine.proposals || []).map((x) => {
+    const s = index.get(x.sid), name = [x.river || s?.r, x.section || s?.s].filter(Boolean).join(' · ');
+    return { ...x, name: x.kind === 'edit' ? `Mejora: ${name}` : name, key: local.find((l) => l.id === x.id)?.key || '' };
+  });
+  const props = [...own, ...await Promise.all(local.filter((p) => !own.some((x) => x.id === p.id)).slice(0, 30)
+    .map((p) => fetch(`/api/propuestas/${p.id}?key=${encodeURIComponent(p.key)}`).then((x) => (x.ok ? x.json() : null)).then((d) => ({ ...p, status: d?.status || 'desconocido' })).catch(() => ({ ...p, status: 'desconocido' }))))]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const PST = { pending: ['en revisión', ''], approved: ['aprobada', 'ok'], imported: ['publicada', 'ok'], rejected: ['descartada', 'no'], desconocido: ['—', ''] };
   const r = mine.ratings || [], v = mine.votes || [], c = mine.corrections || [];
-  const cp=mine.companionProposals||[], ds=mine.descents||[], covers=mine.coverProposals||[];
+  const cp=mine.companionProposals||[], ds=mine.descents||[], hz=mine.hazards||[], covers=mine.coverProposals||[];
   const comments = r.filter((x) => x.text);
-  await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid)])].slice(0, 120));
+  await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
+    <section class="mi-me" id="cuenta"></section>
+    ${mine.gotas ? `<p><a class="btn primary" href="/participa/">🙌 Participa: qué puedes hacer hoy</a></p><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>` : ''}
+    ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
+    ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
+    ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
+    ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
+    <section class="mi-me" id="patos" hidden></section>
+    <section class="mi-me" id="rio-comun" hidden></section>
     ${meSection()}
     <section class="mi-sec" id="avisos"><h2>🔔 Avisos de mis propuestas</h2><div id="mi-notices"></div></section>
-    <div class="mi-stats">
+    <div class="mi-stats" id="aportaciones-todas">
       <a href="#favoritos"><b>${favs.length}</b>favoritos</a><a href="#quiero-ir"><b>${gos.length}</b>donde quiero ir</a><a href="#sigo"><b>${follows.length}</b>tramos que sigo</a>
       <a href="#valoraciones"><b>${r.length}</b>valoraciones${comments.length ? ` · ${comments.length} con comentario` : ''}</a>
-      <a href="#votos"><b>${v.length}</b>votos a artículos</a><a href="#correcciones"><b>${c.length}</b>correcciones propuestas</a><a href="#aportaciones"><b>${props.length}</b>rutas y mejoras</a><a href="#companeros"><b>${cp.length}</b>propuestas de compañeros</a><a href="#descensos"><b>${ds.length}</b>descensos aportados</a><a href="#portadas"><b>${covers.length}</b>fotos propuestas</a>
+      <a href="#votos"><b>${v.length}</b>votos a artículos</a><a href="#correcciones"><b>${c.length}</b>correcciones propuestas</a><a href="#aportaciones"><b>${props.length}</b>rutas y mejoras</a><a href="#companeros"><b>${cp.length}</b>propuestas de compañeros</a><a href="#descensos"><b>${ds.length}</b>descensos aportados</a><a href="#peligros"><b>${hz.length}</b>avisos de peligro</a><a href="#portadas"><b>${covers.length}</b>fotos propuestas</a>
     </div>
     ${section('favoritos', '★ Ríos favoritos', favs.length, `<ul class="mi-list">${favs.map((id) => card(id, `<button type="button" class="btn-link" data-unfav="${esc(id)}">Quitar de favoritos</button>`)).join('')}</ul>`, 'Todavía no tienes favoritos. Pulsa «☆ Favorito» en la ficha de un tramo.')}
     ${section('quiero-ir', '📌 Ríos donde quiero ir', gos.length, `<ul class="mi-list">${gos.map((id) => card(id, `<button type="button" class="btn-link" data-ungo="${esc(id)}">Quitar de la lista</button>`)).join('')}</ul>`, 'Todavía no has guardado ninguno. Pulsa «📌 Quiero ir» en la ficha de un tramo.')}
     ${people.some((x) => x.id === getMe()) ? '<p><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : favs.length || gos.length ? '<p class="muted">Estas dos listas solo las ves tú. Si tienes ficha en Compañeros de ruta, <a href="#yo">dinos quién eres</a> y podrás publicarlas en ella.</p>' : ''}
     ${section('sigo', '🔔 Tramos que sigo', follows.length, `<ul class="mi-list">${follows.map((id) => card(id, `${(st.flowFollows || []).includes(id) ? '<span class="mi-flow" title="Aviso cuando el caudal está en su punto">🌊 aviso de caudal</span> · ' : ''}<button type="button" class="btn-link" data-unfollow="${esc(id)}">Dejar de seguir</button>`)).join('')}</ul>`, 'No sigues ningún tramo. Con «🔔 Seguir» te avisamos cuando un tramo cambia, y con «🌊 Aviso de caudal», cuando está en su punto.')}
-    ${section('valoraciones', '⭐ Mis valoraciones y comentarios', r.length, `<ul class="mi-list">${r.map((x) => card(x.sid, `<div class="mi-rate"><span class="stars">${stars(x.stars)}</span> ${x.text ? tag(x.status) : ''} <small>${date(x.date)}</small></div>${x.text ? `<p class="mi-text">${esc(x.text)}</p>` : ''}<a class="btn-link" href="/?t=${encodeURIComponent(x.sid)}">Editar en la ficha</a>`)).join('')}</ul>`, 'Aún no has valorado ningún tramo.')}
+    ${section('valoraciones', '⭐ Mis valoraciones y comentarios', r.length, `<ul class="mi-list">${r.map((x) => card(x.sid, `<div class="mi-rate"><span class="stars">${stars(x.stars)}</span> ${[['Paisaje', x.scenery], ['Aguas bravas', x.ww]].filter(([, n]) => n).map(([t, n]) => `<small><span>${t}</span> <span class="stars">${stars(n)}</span></small> `).join('')}${x.text ? tag(x.status) : ''} <small>${date(x.date)}</small></div>${x.text ? `<p class="mi-text">${esc(x.text)}</p>` : ''}<a class="btn-link" href="/?t=${encodeURIComponent(x.sid)}">Editar en la ficha</a>`)).join('')}</ul>`, 'Aún no has valorado ningún tramo.')}
     ${section('votos', '♥ Mis votos a próximos artículos', v.length, `<ul class="mi-list">${v.map((x) => card(x.sid, `<small>${x.total} voto${x.total === 1 ? '' : 's'} en total · votado el ${date(x.date)}</small>`)).join('')}</ul>`, 'No has votado ningún artículo. <a href="/borradores/">Vota los próximos artículos</a>.')}
-    ${section('correcciones', '✎ Mis correcciones propuestas', c.length, `<ul class="mi-list">${c.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>`)).join('')}</ul>`, 'No has propuesto ninguna corrección.')}
+    ${section('correcciones', '✎ Mis correcciones propuestas', c.length, `<ul class="mi-list">${c.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>${why(x)}`)).join('')}</ul>`, 'No has propuesto ninguna corrección.')}
     ${section('companeros','Propuestas de compañeros',cp.length,`<ul class="mi-list mi-props">${cp.map(p=>`<li><a href="/companeros/${encodeURIComponent(p.companion)}/">${esc(p.label)}</a> · ${esc(companionLabels[p.kind]||p.kind)} ${tag(p.status)} <small>${date(p.date)}</small></li>`).join('')}</ul>`,'No has propuesto cambios en compañeros.')}
-    ${section('descensos','Mis descensos aportados',ds.length,`<ul class="mi-list">${ds.map(x=>card(x.sid,`<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>`)).join('')}</ul>`,'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>')}
+    ${section('descensos','Mis descensos aportados',ds.length,`<ul class="mi-list">${ds.map(x=>card(x.sid,`<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>${why(x)}`)).join('')}</ul>`,'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>')}
+    ${section('peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.')}
     ${section('portadas','Mis fotos de eventos y expediciones',covers.length,`<ul class="mi-list mi-props">${covers.map(x=>`<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`,'Todavía no has propuesto portadas.')}
-    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
-    <p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`;
+    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li>${p.kind === 'edit' || p.key ? `<a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a>` : `<b>${esc(p.name || `Propuesta ${p.id}`)}</b>`} <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
+    ${mine.gotas ? '<p class="muted mi-note">Tus aportaciones, gotas e insignias están en tu cuenta. Los favoritos, las listas y los tramos que sigues se guardan solo en este navegador; para pasarlos a otro, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a>.</p>' : `<p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const parts = [];
+  if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
+  const patos = $('#patos');
+  parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; }));
+  const rio = $('#rio-comun'); parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));
+  if ($('#regalos')) parts.push(mountGifts($('#regalos'), (t) => render(t).then(() => $('#regalos')?.scrollIntoView({ block: 'start' })), giftNote));
+  parts.push(mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: () => render() }));
+  // Los avisos llevan a un apartado (/mi/#regalos): se salta cuando ya está todo pintado, y solo la primera vez.
+  if (goTo) { const id = goTo; goTo = ''; Promise.allSettled(parts).then(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })); }
   $('#mi').querySelectorAll('[data-unfav]').forEach((b) => { b.onclick = () => { toggleFav(b.dataset.unfav); render(); }; });
   $('#mi').querySelectorAll('[data-ungo]').forEach((b) => { b.onclick = () => { toggleGo(b.dataset.ungo); render(); }; });
   const pub = $('#mi [data-publish-lists]'); if (pub) pub.onclick = () => publishLists(people.find((x) => x.id === getMe()));
@@ -160,6 +197,9 @@ async function render() {
 Promise.all([
   fetch('/data/index.json').then((r) => r.json()).then((list) => { index = new Map(list.map((s) => [s.id, s])); }).catch(() => {}),
   loadPeople(),
-]).finally(render);
+]).then(async () => {
+  // Favoritos y seguidos de RiverMap: solo se pide su lista si hay alguno.
+  if (/"rm-\d+"/.test(JSON.stringify(Object.values({ ...localStorage })))) for (const s of (await fetch('/data/rivermap.json').then((r) => r.json()).catch(() => ({}))).sections || []) index.set(s.id, s);
+}).finally(render);
 
 

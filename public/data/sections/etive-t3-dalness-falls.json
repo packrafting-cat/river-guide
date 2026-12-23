@@ -74,19 +74,19 @@
     "min": "30",
     "good": "40-65",
     "max": "75",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 40,
-        "gmax": 65,
-        "max": 75
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.75
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "max": 0.65,
         "gmin": 0.41,
@@ -94,7 +94,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "max": 0.65,
         "gmin": 0.41,
@@ -196,7 +196,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/glen-etive-packraft-en-escocia-clasico-de-aguas-bravas-en-kayak-en-escocia",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11K8Qz2qfKERUYYAEvt3hbKXgu9McmUY",
-    "rivermap": "https://rivermap.org/map/?inf=5122#sKC--Z_n1aJxxfTmlO6sn-29XGlOW",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5122",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/etive",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/etive/parcours:2039",
     "video": "https://youtu.be/hh_aS5RhmUc?si=G-Ge9mmIQaGT9p9C",

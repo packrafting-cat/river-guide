@@ -1,0 +1,114 @@
+{
+  "id": "rm-5215",
+  "river": "Gagne",
+  "section": "Les Pandraux - Peyrard",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Les Pandraux",
+  "takeOut": "Peyrard",
+  "start": [
+    45.0089,
+    3.9899
+  ],
+  "end": [
+    45.0307,
+    3.9431
+  ],
+  "km": 5.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1615
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "3,5",
+    "good": "8",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 3.5,
+        "gmin": 8,
+        "gmax": 8,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K021401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K021401001",
+        "label": "La Gagne à Saint-Germain-Laprade - Les Pandraux",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5215",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/15483a31-9a7a-4074-8a7d-53aa00d14192.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.1,
+    "matched": true
+  },
+  "page": "/rios/gagne/les-pandraux-peyrard-rm5215/",
+  "rivermap": {
+    "id": 5215,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

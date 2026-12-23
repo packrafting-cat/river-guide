@@ -108,6 +108,14 @@
     "stations": [
       {
         "src": "arso",
+        "id": "H8060",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
+        "label": "Log Čezsoški"
+      },
+      {
+        "src": "arso",
         "id": "H8031",
         "api": true,
         "name": "ARSO (Eslovenia)",
@@ -145,7 +153,7 @@
     "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://www.wikiloc.com/hiking-trails/packrafting-rio-soca-camping-liza-ultimo-tramo-koritnica-log-cezsoski-slap-boka-bridge-179376394",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
-    "rivermap": "https://rivermap.org/map/?inf=570#mKx---XwoJwWROMmDafpV7Ey3owYa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=570",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1496",
     "video": "https://youtu.be/gsBy4XLsCIs?si=7Agkk3rMXLpk03Qp",

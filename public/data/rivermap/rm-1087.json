@@ -1,0 +1,114 @@
+{
+  "id": "rm-1087",
+  "river": "Gurk",
+  "section": "Gurkklamm",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.8026,
+    14.079
+  ],
+  "end": [
+    46.8215,
+    14.0756
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 940
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "115",
+    "good": "135",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.15,
+        "gmin": 1.35,
+        "gmax": 1.35,
+        "max": 1.5
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "212886",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Weitensfeld-Ost",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 10 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1087",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8f6873b2-3554-5de5-bff5-54307baa94a7.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.5,
+    "matched": true
+  },
+  "page": "/rios/gurk/gurkklamm-rm1087/",
+  "rivermap": {
+    "id": 1087,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

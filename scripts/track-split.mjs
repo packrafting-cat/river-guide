@@ -3,6 +3,7 @@
 import { riverProfile } from '../public/js/profile-clean.js';
 import { splitCoords, hasLandPart, km as haversineKm } from '../public/js/split-coords.js';
 import { simplify } from './river-tracks.mjs';
+import { estimateDuration } from '../public/js/tramo-info.js';
 
 /** Rutas circulares en las que la vuelta también es en el agua (p. ej. el Dee: se baja el río y se vuelve
  * remando por el canal de Llangollen). También vale poner «canal» en la columna Transporte. */
@@ -95,4 +96,37 @@ export function tracksLayerEntry(t, split, loop) {
   } else out.c = round(t.coords);
   if (loop) out.l = 1;
   return out;
+}
+
+/**
+ * Parte del track que corresponde al tramo, cuando el mismo GPX sirve para varios (p. ej. el Tara entero en
+ * sus tres etapas). Sin esto, la duración de cada etapa salía de los km de todo el GPX.
+ *  - embarque y desembarque están en el track (a menos de 500 m): lo que hay entre los dos, con su pendiente
+ *  - alguno cae fuera y el track es mucho más largo que el tramo: la distancia de la hoja, sin pendiente
+ *  - si no, null: vale todo el track. Si la distancia de la hoja se parece más al track entero, también.
+ */
+export function sectionReach(s, t) {
+  const whole = s.track?.km;
+  if (!whole || s.track.loop || s.split || !(t?.coords?.length > 1)) return null;
+  const near = (p) => {
+    if (!p) return null;
+    let best = 0, dist = Infinity;
+    t.coords.forEach((c, i) => { const d = haversineKm(c, p); if (d < dist) { dist = d; best = i; } });
+    return dist <= 0.5 ? best : null;
+  };
+  const a = near(s.start), b = near(s.end);
+  if (a == null || b == null) return s.km && whole > 1.3 * s.km ? { km: s.km, grad: null } : null;
+  const length = (i, j) => { let k = 0; for (let n = i + 1; n <= j; n++) k += haversineKm(t.coords[n - 1], t.coords[n]); return k; };
+  const total = length(0, t.coords.length - 1), part = b > a && total ? (length(a, b) / total) * whole : 0;
+  if (!(part > 0.3) || part >= 0.9 * whole || (s.km && Math.abs(part - s.km) >= Math.abs(whole - s.km))) return null;
+  const e = t.ele?.length === t.coords.length ? t.ele : null, drop = e && e[a] != null && e[b] != null ? e[a] - e[b] : 0;
+  return { km: Math.round(part * 10) / 10, grad: drop > 0 ? Math.round((drop / part) * 10) / 10 : null };
+}
+
+/** Duración estimada de la ficha (null si la hoja ya la trae). */
+export function sectionDuration(s, t) {
+  if (s.duration) return null;
+  const reach = sectionReach(s, t);
+  if (reach) return estimateDuration({ ...s, km: reach.km }, reach.grad, null);
+  return estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
 }

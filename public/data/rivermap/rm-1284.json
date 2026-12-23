@@ -1,0 +1,110 @@
+{
+  "id": "rm-1284",
+  "river": "Inn",
+  "section": "Scuol - Martina",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Scuol",
+  "takeOut": "Martina",
+  "start": [
+    46.806,
+    10.3302
+  ],
+  "end": [
+    46.883,
+    10.4629
+  ],
+  "km": 15.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-north-alps",
+      "title": "White Water North Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1006
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1284",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/56019ba1-76c3-3219-82ef-41d9a85800fd.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 15.4,
+    "matched": true
+  },
+  "page": "/rios/inn/scuol-martina-rm1284/",
+  "rivermap": {
+    "id": 1284,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

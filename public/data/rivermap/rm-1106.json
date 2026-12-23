@@ -1,0 +1,85 @@
+{
+  "id": "rm-1106",
+  "river": "Grand Buëch",
+  "section": "Lus la Croix haute - Saint Julien en Beauchêne",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Lus la Croix haute",
+  "takeOut": "Saint Julien en Beauchêne",
+  "start": [
+    44.6495,
+    5.7018
+  ],
+  "end": [
+    44.6176,
+    5.7058
+  ],
+  "km": 4.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 964
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1106",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dc310202-20dd-47e7-b9c3-d3b594bae092"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.5,
+    "matched": true
+  },
+  "page": "/rios/grand-buech/lus-la-croix-haute-saint-julien-en-beauchene-rm1106/",
+  "rivermap": {
+    "id": 1106,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

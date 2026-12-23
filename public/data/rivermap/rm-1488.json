@@ -1,0 +1,114 @@
+{
+  "id": "rm-1488",
+  "river": "Maltsch (Malše)",
+  "section": "Unterwald - Zettwing",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Unterwald",
+  "takeOut": "Zettwing",
+  "start": [
+    48.6179,
+    14.5905
+  ],
+  "end": [
+    48.6036,
+    14.5624
+  ],
+  "km": 3.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1215
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "200",
+    "good": "210",
+    "max": "220",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2,
+        "gmin": 2.1,
+        "gmax": 2.1,
+        "max": 2.2
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "206557",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Leopoldschlag",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 4,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1488",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b3cf5bc7-df94-5e81-b9a2-0a8742db0d60.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.5,
+    "matched": true
+  },
+  "page": "/rios/maltsch-malse/unterwald-zettwing-rm1488/",
+  "rivermap": {
+    "id": 1488,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -70,7 +70,7 @@
     "min": "3",
     "good": "5-15",
     "max": "25",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -117,7 +117,7 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-esera-congosto-del-ventamillo",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/kayak-packraft-rio-esera-congosto-de-ventamillo-el-run-seira-185280955",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
-    "rivermap": "https://rivermap.org/map/?inf=5020#lat=42.21748&lng=0.65936&styled=1&zoom=9.98994&topic=water",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5020",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:881",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-ventamillo",

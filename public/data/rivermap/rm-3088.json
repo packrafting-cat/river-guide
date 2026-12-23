@@ -1,0 +1,102 @@
+{
+  "id": "rm-3088",
+  "river": "Merse",
+  "section": "Bassa (Ponte di Macereto - Montepescini)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte di Macereto",
+  "takeOut": "Montepescini",
+  "start": [
+    43.1489,
+    11.2877
+  ],
+  "end": [
+    43.0969,
+    11.3271
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1356
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "-30",
+    "good": "-10",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.3,
+        "gmin": -0.1,
+        "gmax": -0.1,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3088",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b70ed93e-f813-4bad-ab4f-a85845ed8d4a.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9,
+    "matched": true
+  },
+  "page": "/rios/merse/bassa-ponte-di-macereto-montepescini-rm3088/",
+  "rivermap": {
+    "id": 3088,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

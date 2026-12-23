@@ -70,7 +70,7 @@
     "min": "3",
     "good": "5-15",
     "max": "25",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -125,7 +125,7 @@
     "blog": "https://blog.packrafting.cat/packraft-rio-esera-congosto-de-seira",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-rio-esera-congosto-de-seira-seira-beleder-185282003",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Oxy0qMt1rnm1rfqHDhlHCxLu0qdT3kw",
-    "rivermap": "https://rivermap.org/map/?inf=5016#mKw---XUCWA1iybbtqFqF19XMg91",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5016",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera/",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/esera/parcours:882",
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-esera-congosto-de-seira",

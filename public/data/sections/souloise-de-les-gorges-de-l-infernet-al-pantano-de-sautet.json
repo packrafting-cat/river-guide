@@ -78,7 +78,7 @@
     "min": "100cm",
     "good": "115-150cm",
     "max": "160cm",
-    "units": null,
+    "units": "cm",
     "station": {
       "src": "rivermap",
       "id": "c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",
@@ -133,7 +133,7 @@
     "blog": "https://blog.packrafting.cat/packrafting-en-el-rio-souloise",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/mekong-packraft-festival-souloise-167409745",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=15neAUpU8GyiYxKA4Z2mf4RJX_4KL314",
-    "rivermap": "https://rivermap.org/map/?inf=360#mKv---Xo1gTv7hOx3yLu-P6JCxzy",
+    "rivermap": "https://rivermap.org/hinweise.php?id=360",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/souloise",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/souloise/parcours:939",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",

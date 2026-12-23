@@ -1,0 +1,102 @@
+{
+  "id": "rm-3040",
+  "river": "Graveglia",
+  "section": "Orrido di Pian di Fieno - Frisolino",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Orrido di Pian di Fieno",
+  "takeOut": "Frisolino",
+  "start": [
+    44.3451,
+    9.4562
+  ],
+  "end": [
+    44.331,
+    9.4246
+  ],
+  "km": 3.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1397
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "65",
+    "good": "75",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.75,
+        "gmax": 0.75,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3040",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4e01dd53-1be5-4cef-b5d6-180f19f3fdc7.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.5,
+    "matched": true
+  },
+  "page": "/rios/graveglia/orrido-di-pian-di-fieno-frisolino-rm3040/",
+  "rivermap": {
+    "id": 3040,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

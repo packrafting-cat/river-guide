@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Río Usses en packraft y kayak · The River Guide</title>
+  <meta name="description" content="1 tramo del río Usses (Francia) en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="The River Guide · Nuevos tramos" href="/feed.xml">
+  <link rel="canonical" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/usses/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The River Guide by Packrafting.cat">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Río Usses en packraft y kayak · The River Guide">
+  <meta property="og:description" content="1 tramo del río Usses (Francia) en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.">
+  <meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/rios/usses/">
+  <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@packrafting_cat">
+  <meta name="twitter:title" content="Río Usses en packraft y kayak · The River Guide">
+  <meta name="twitter:description" content="1 tramo del río Usses (Francia) en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.">
+  <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <link rel="stylesheet" href="/css/app.css?v=37">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=20">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=1">
+</head>
+<body class="page-guide page-tramo">
+  <header class="topbar">
+    <a class="brand" href="/guia/" title="The River Guide by Packrafting.cat">
+      <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
+      <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
+      <a href="/">Mapa</a>
+      <a href="/guia/">Guía y regiones</a>
+      <a href="/rios/">Ríos A–Z</a>
+      <a href="/tramos/" class="hide-sm">Tramos</a>
+      <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
+      <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+      <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
+    </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
+  </header>
+
+  
+  <main class="tramo rio">
+    <section class="hero-guide hero-index"><div class="wrap">
+      <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
+      <h1>Río Usses</h1>
+      <p class="lead"><a href="/paises/francia/">Francia</a> · 1 tramo · 3,2 km</p>
+      
+      <p class="place-rm"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramos importados de RiverMap, aún sin comprobar por nosotros.</span></p>
+      <div class="cta"><a class="btn primary big" href="/?q=Usses">Ver en el mapa</a></div>
+    </div></section>
+    <div class="wrap idx">
+      
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Kilómetros</dt><dd><span data-km="3.2">3,2 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase III a IV</dd></div></dl>
+      
+
+      <section id="tramos" class="tr-block"><h2>Tramos <small>1</small></h2>
+        <ol class="sections tr-river-list"><li><a href="/rios/usses/ponts-de-la-caille-pont-de-chosal-rm321/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:#e0671f">III-IV</i><span><b><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="RiverMap" title="Tramo de RiverMap" width="14" height="14"> Ponts de la Caille - Pont de Chosal</b><small>Francia · 3,2 km</small></span></a></li></ol>
+      </section>
+
+      <section id="mapa" class="tr-block"><h2>Mapa del río</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa con los tramos del río"></div>
+        <p class="rio-legend"><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/usses/ponts-de-la-caille-pont-de-chosal-rm321/"><i class="gb" style="background:#e0671f">III-IV</i>Ponts de la Caille - Pont de Chosal</a><div data-rio-flow="0"></div></li></ul>
+      </section>
+
+      
+
+      
+
+      
+
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        
+        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
+          <tbody><tr><td><a href="/rios/usses/ponts-de-la-caille-pont-de-chosal-rm321/">Ponts de la Caille - Pont de Chosal</a></td><td><a href="https://rivermap.org/hinweise.php?id=321" target="_blank" rel="noopener" title="Rivermap · Ponts de la Caille - Pont de Chosal">↗</a></td></tr></tbody></table></div>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/V111401001" target="_blank" rel="noopener">Les Usses à Musièges [Pont des Douattes] ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
+
+      
+
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
+    </div>
+  </main>
+  <script type="application/json" id="rio-data">{"river":"Usses","map":[{"id":"rm-321","n":"Ponts de la Caille - Pont de Chosal","p":"/rios/usses/ponts-de-la-caille-pont-de-chosal-rm321/","g":"III-IV","c":"#e0671f","s":[46.0142,6.1039],"e":[46.0267,6.0745],"t":true,"k":3.2}],"flow":[{"id":"rm-321","kind":"river","grade":"III-IV","flow":{"references":[{"src":"hubeau","id":"V111401001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/V111401001","label":"Les Usses à Musièges [Pont des Douattes]","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 8,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=321"}}]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="30">
+        <p>The River Guide by Packrafting.cat</p>
+      </div>
+      <nav aria-label="Packrafting.cat">
+        <a href="/fuentes/">Fuentes</a>
+        <a href="/material/">Material</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/colaboradores/">Colaboradores</a>
+        <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
+        <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
+        <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+        <a href="/app-antigua/">App antigua (AppSheet)</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+      </nav>
+      <nav aria-label="Redes sociales" class="social">
+        <a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@packrafting_cat" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/p/packraftingcat-61563360628362/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://es.wikiloc.com/wikiloc/user.do?id=82727" target="_blank" rel="noopener">Wikiloc</a>
+        <a href="https://github.com/packrafting-cat/river-guide" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="wrap small" id="updated"></p>
+  </footer>
+
+  <script type="module" src="/js/rio.js?v=6"></script>
+  <script type="module" src="/js/push.js?v=3"></script>
+  <script type="module" src="/js/lang.js?v=2"></script>
+</body>
+</html>

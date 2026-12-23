@@ -1,0 +1,114 @@
+{
+  "id": "rm-1005",
+  "river": "Rance",
+  "section": "Plaisance - Saint Pierre",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Plaisance",
+  "takeOut": "Saint Pierre",
+  "start": [
+    43.9242,
+    2.5468
+  ],
+  "end": [
+    43.9465,
+    2.5046
+  ],
+  "km": 6.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 714
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "27",
+    "good": "60",
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.27,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": 0.9
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O375401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O375401001",
+        "label": "Le Rance à Saint-Sernin-sur-Rance",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1005",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cd8732bf-c1b9-4909-8886-b8902ff40c2e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.9,
+    "matched": true
+  },
+  "page": "/rios/rance/plaisance-saint-pierre-rm1005/",
+  "rivermap": {
+    "id": 1005,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -2,6 +2,7 @@
   "name": "The River Guide by Packrafting.cat",
   "short_name": "River Guide",
   "description": "Ríos y tramos para packraft y kayak documentados por la asociación Packrafting.cat.",
+  "id": "/",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

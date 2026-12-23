@@ -2,13 +2,13 @@
 // + decisiones guardadas en D1 (/api/coords). No escribe en la hoja: las decisiones se exportan como lista
 // de celdas para aplicarlas después (con la IA y el conector de Google Sheets, a mano o con un Apps Script).
 /* global L */
+import { gpxWithAlternatives } from './gpx-alternatives.js?v=1';
+import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const SHEET_ID = '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SHEET = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=198795228&range=A`;
-const token = (() => { try { return JSON.parse(localStorage.getItem('rg-fotos-v2'))?.token || ''; } catch { return ''; } })();
-const auth = { authorization: `Bearer ${token}` };
 
 const KIND = {
   sinfin: 'Sin desembarque (el GPX lo propone)',
@@ -66,7 +66,7 @@ const km = (d) => (d == null ? '—' : d < 1 ? `${Math.round(d * 1000)} m` : `${
 const ll = (p) => (p ? `${p[0].toFixed(6)}, ${p[1].toFixed(6)}` : '—');
 const gm = (p) => (p ? ` <a href="https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}" target="_blank" rel="noopener" title="Google Maps">↗</a>` : '');
 const dcls = (d) => (d == null ? '' : d > (audit.tolKm || 1.5) ? 'far' : 'near');
-const api = (path, opts = {}) => fetch(`/api/coords${path}`, { ...opts, headers: { ...auth, ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(opts.headers || {}) } })
+const api = (path, opts = {}) => request(`/api/coords${path}`, { ...opts, headers: { ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(opts.headers || {}) } })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `error ${r.status}`); return j; });
 const stateOf = (x) => fixes[x.id]?.status || 'todo';
 const confOf = (x) => x.fixes[0]?.conf || 'none';
@@ -152,6 +152,7 @@ function setDraftPoint(k, p) {
   draft = { ...(draft || { loop: !!cur.loop }), fixKey: 'manual' };
   draft[k] = [r6(p[0]), r6(p[1])];
   draft.action = draft.start && draft.end ? 'both' : draft.start ? 'start' : 'end';
+  if (draft.alts) draft.alts = draft.alts.filter(a => ![draft.start || cur.start, draft.end || cur.end].some(q => q && dist(q, a.p) <= 0.15));
   renderPanel(false);
   drawMap(cur, false);
 }
@@ -222,6 +223,7 @@ function renderPanel() {
   if (x.split) { const sp = x.split, M = { walk: '🥾 a pie', bike: '🚲 en bici', scooter: '🛴 en patinete', canal: '🛶 por el canal', car: '🚗 en coche', train: '🚆 en tren', bus: '🚌 en autobús', plane: '🛩️ en avioneta' }; rows.push(`<tr><th>Río / tierra ${src('GPX', 'Reparto del GPX: el río va del embarque al desembarque (o se detecta por el perfil); el modo sale de la columna Transporte')}</th><td colspan="2">🚣 ${km(sp.river)} en el río · ${M[sp.mode] || sp.mode} ${km(sp.before + sp.after)}${sp.before >= 0.3 ? ` (aproximación ${km(sp.before)})` : ''}${sp.after >= 0.3 ? ` (vuelta ${km(sp.after)})` : ''}</td><td><small class="msg">${sp.src === 'hoja' ? 'cortado por embarque y desembarque' : 'detectado por el perfil'}</small></td></tr>`); }
   rows.push(`<tr><th>Longitud</th><td>${x.km ? km(x.km) : '—'} ${col('km')}${x.start && x.end ? ` <small class="msg">(${km(dist(x.start, x.end))} en línea recta)</small>` : ''}</td><td>${g?.km ? `${km(g.km)} ${CALC}` : '—'}</td><td></td></tr>`);
 
+  const altGpx = gpxWithAlternatives(x, gpxDraft(x, draft?.loop ?? !!x.loop), dist);
   const fixBtns = x.fixes.map((fx, i) => `<div class="fix"><button data-fix="${i}" class="${draft?.fixKey === fx.k ? 'on' : ''}">${i + 1}. ${esc(fx.l)}</button><span class="cf ${fx.conf}">${fx.conf}</span>${fx.why ? `<small>${esc(fx.why)}</small>` : ''}</div>`).join('');
   const preview = draft && draft.action !== 'keep' ? `<div class="prev"><b>Se escribirá en la fila ${x.row}:</b> ${[
     draft.start && `Latitud_inicio / Longitud_inicio ${col('Latitud_inicio', 'Longitud_inicio')} = <span class="ll">${ll(draft.start)}</span> (a ${km(dist(x.start, draft.start))} del actual)`,
@@ -236,6 +238,7 @@ function renderPanel() {
     <table class="c">${rows.join('')}</table>
     ${x.shared ? `<div class="warn">⚠️ ${x.shared} fichas usan este mismo GPX: es más largo que el tramo. Sus extremos no son el embarque ni el desembarque; no uses «manda» sin mirarlo.</div>` : ''}
     ${g ? `<div class="fix"><button data-gpx class="gpxbtn${draft?.fixKey === 'gpx' ? ' on' : ''}" title="Tecla W">★ ${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'El GPX'} manda: ${(() => { const d = gpxDraft(x); return d.action === 'keep' ? 'la hoja ya coincide con el GPX' : [d.start && 'embarque = principio del GPX', d.end && (x.loop ? 'desembarque = punto más bajo del GPX' : 'desembarque = final del GPX')].filter(Boolean).join(' y '); })()}</button><small>solo cambia lo que falta o no cuadra; lo validas tú</small></div>` : ''}
+    ${altGpx ? `<div class="fix"><button data-gpx-alts class="gpxbtn${draft?.fixKey === 'gpx-alts' ? ' on' : ''}">★ El GPX manda y conservar los accesos anteriores como alternativos</button><small>Revisa en el mapa que sean accesos válidos al río; puedes desmarcarlos. Los que queden fuera del trazado pueden no tener PK.</small></div>` : ''}
     ${x.fixes.length ? `<div class="fixes">${fixBtns}</div>` : '<p class="msg">Sin propuesta automática: coloca los puntos a mano en el mapa o marca que la hoja está bien.</p>'}
     <div class="row2">
       <button data-place="start">Colocar embarque en el mapa</button>
@@ -258,6 +261,7 @@ $('#panel').addEventListener('click', (e) => {
   if (!b || !cur) return;
   if (b.dataset.fix != null) return chooseFix(Number(b.dataset.fix));
   if (b.dataset.gpx != null) return chooseGpx();
+  if (b.dataset.gpxAlts != null) return chooseGpx(true);
   if (b.dataset.place) { placing = b.dataset.place; map.getContainer().style.cursor = 'crosshair'; b.textContent = 'Haz clic en el mapa…'; return; }
   if (b.dataset.keep != null) { draft = { action: 'keep', loop: $('#loop').checked, fixKey: 'keep' }; renderPanel(); drawMap(cur, false); return; }
   if (b.id === 'save') return save();
@@ -273,6 +277,7 @@ $('#panel').addEventListener('change', (e) => {
   }
   if (e.target.id !== 'loop' || !cur) return;
   draft = { ...(draft || { action: 'loop' }), loop: e.target.checked };
+  if (draft.loop && draft.fixKey === 'gpx-alts') draft = { action: 'loop', loop: true, fixKey: 'manual' };
   if (!draft.start && !draft.end && draft.action !== 'keep' && draft.action !== 'invert') draft.action = 'loop';
   renderPanel();
 });
@@ -281,7 +286,7 @@ $('#panel').addEventListener('change', (e) => {
  * «El GPX manda»: embarque = principio del GPX y desembarque = final (o el punto más bajo si es circular),
  * solo en los valores que faltan o que están a más de la tolerancia; los que ya cuadran no se tocan.
  */
-function gpxDraft(x) {
+function gpxDraft(x, loop = $('#loop') ? $('#loop').checked : !!x.loop) {
   const g = x.gps;
   if (!g) return null;
   const tol = audit.tolKm || 1.5;
@@ -290,10 +295,11 @@ function gpxDraft(x) {
   if (!x.loop) end = !x.end || dist(x.end, g.b) > tol ? g.b : null;
   else if (!x.end && g.low) end = g.low.p;
   const action = start && end ? 'both' : start ? 'start' : end ? 'end' : 'keep';
-  return { action, start, end, loop: $('#loop') ? $('#loop').checked : !!x.loop, fixKey: 'gpx', note: `${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'GPX'} manda` };
+  return { action, start, end, loop, fixKey: 'gpx', note: `${x.gpxFrom === 'wikiloc' ? 'Wikiloc' : 'GPX'} manda` };
 }
-function chooseGpx() {
-  const d = cur && gpxDraft(cur);
+function chooseGpx(withAlternatives = false) {
+  const normal = cur && gpxDraft(cur);
+  const d = withAlternatives && cur ? gpxWithAlternatives(cur, normal, dist) : normal;
   if (!d) return;
   draft = d;
   renderPanel();
@@ -425,7 +431,7 @@ ${exp.points.map(ptLine).join('\n')}` : ''}`;
   navigator.clipboard.writeText(txt).then(() => { $('#cpAi').textContent = '✓ Copiado'; setTimeout(() => { $('#cpAi').textContent = 'Copiar instrucciones para la IA'; }, 1500); });
 });
 $('#markApplied').addEventListener('click', async () => {
-  if (!exp?.fixes.length || !confirm(`¿Los ${exp.fixes.length} cambios ya están escritos en la hoja?`)) return;
+  if (!exp?.fixes.length || !confirm(`¿Los ${exp.fixes.length} cambios ya están escritos en «Rutas»${exp.points?.length ? ` y las ${exp.points.length} filas de accesos alternativos en «Puntos»` : ''}?`)) return;
   try { await api('/applied', { method: 'POST', body: JSON.stringify({ ids: exp.fixes.map((f) => f.id) }) }); } catch (err) { alert(err.message); return; }
   for (const f of exp.fixes) if (fixes[f.id]) fixes[f.id].status = 'aplicado';
   $('#dlg').close();
@@ -434,9 +440,7 @@ $('#markApplied').addEventListener('click', async () => {
 });
 
 // ---------------------------------------------------------------- arranque
-(async () => {
-  const ok = token && (await fetch('/api/picks/auth', { headers: auth }).then((r) => r.ok).catch(() => false));
-  if (!ok) { $('#lock').hidden = false; return; }
+gate('trazados', async () => {
   const [a, f] = await Promise.all([
     fetch('/data/auditoria.json', { cache: 'no-store' }).then((r) => r.json()),
     api('').catch((err) => { alert(`No se pueden leer las decisiones guardadas: ${err.message}`); return { fixes: {} }; }),
@@ -455,4 +459,4 @@ $('#markApplied').addEventListener('click', async () => {
   $('#q').addEventListener('input', filter);
   filter();
   if (shown[0]) select(shown[0]);
-})();
+});

@@ -1,0 +1,114 @@
+{
+  "id": "rm-5007",
+  "river": "Gave d'Oloron",
+  "section": "Monfort - Sauveterre",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Monfort",
+  "takeOut": "Sauveterre",
+  "start": [
+    43.377,
+    -0.8509
+  ],
+  "end": [
+    43.395,
+    -0.9439
+  ],
+  "km": 9.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1677
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "80",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.4,
+        "gmax": 1.2,
+        "max": 1.6
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q741291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q741291001",
+        "label": "Le Gave d'Oloron à Escos",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 6,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5007",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.4,
+    "matched": true
+  },
+  "page": "/rios/gave-d-oloron/monfort-sauveterre-rm5007/",
+  "rivermap": {
+    "id": 5007,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

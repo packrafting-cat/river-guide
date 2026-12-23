@@ -52,17 +52,17 @@
 <body>
   <header><h1>Rutas propuestas · The River Guide</h1>
     <a href="/admin/">← Admin</a> <a href="/proponer/" target="_blank" rel="noopener">Página pública ↗</a>
-    <button type="button" id="conn" class="off">○ Sin conectar</button></header>
+    <button type="button" id="conn" class="off">○ Sin entrar</button></header>
   <main>
     <aside>
       <p class="help">Rutas nuevas que suben los colaboradores en <a href="/proponer/">/proponer/</a> (con o sin GPX) y ✏️ <b>mejoras</b> de fichas publicadas (botón «Editar la ficha»; ves lo que cambia frente a la ficha actual). <b>Nada se publica sin tu validación.</b> Revisa y corrige la ficha pulsando sobre cada apartado, <b>Guarda</b>, y al <b>Aprobar</b> se copian unas instrucciones: <b>pégaselas a Claude</b> para que añada la fila. Aprobar no escribe en la hoja, y «Marcar como ya añadida» tampoco: púlsalo solo cuando la fila esté puesta.</p>
-      <p class="help" id="use" style="font-size:13px">Uso de /proponer/: conéctate para verlo.</p>
+      <p class="help" id="use" style="font-size:13px">Uso de /proponer/: entra para verlo.</p>
       <div class="tabs" id="tabs"></div>
-      <div class="list" id="list"><p class="empty">Conéctate con la clave de administración.</p></div>
+      <div class="list" id="list"><p class="empty">Entra para ver las propuestas.</p></div>
     </aside>
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=17"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=19"></script>
 </body>
 </html>

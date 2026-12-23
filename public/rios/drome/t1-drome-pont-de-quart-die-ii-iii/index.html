@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Drôme · T1 Drôme Pont de Quart - Die II (III) · The River Guide">
   <meta name="twitter:description" content="Grado II · Alpes Franceses, Francia">
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
-  <link rel="stylesheet" href="/css/app.css?v=33">
+  <link rel="stylesheet" href="/css/app.css?v=37">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=20">
@@ -41,7 +41,7 @@
       <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
       <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
     </a>
-    <nav class="mainnav" aria-label="Principal">
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
       <a href="/rios/">Ríos A–Z</a>
@@ -49,15 +49,14 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
-      <a href="/proponer/" class="hide-sm" title="Aporta una ruta">➕ Aporta</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
-      <span class="lang-sw" id="lang-sw"></span>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
-      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
-      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   
@@ -80,6 +79,7 @@
         <div data-flow-status></div>
       </header>
       <div id="cm-bar-slot"></div>
+      
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
       <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#caudal">Caudal</a><a href="#meteo">Meteo</a><a href="#mapas">Wikiloc y My Maps</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#enlaces">Enlaces</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#bibliografia">📚 Bibliografía</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
@@ -141,7 +141,7 @@
           </section>
           <section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">
-            <div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA" allowfullscreen></iframe></div></div>
+            <div><h3>Mapa en Google My Maps</h3><div class="emb" data-emb="google" data-src="https://www.google.com/maps/d/embed?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA" data-title="Mapa en Google My Maps" data-cls="tr-embed"><p><button type="button" class="btn">Ver el mapa aquí</button> <a href="https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></p><small>Se carga de Google, que puede usar cookies.</small></div></div></div>
           </section>
           
           <section id="tracks" class="tr-block"><h2>Tracks</h2>
@@ -163,7 +163,7 @@
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Dr%C3%B4me%20%C2%B7%20T1%20Dr%C3%B4me%20Pont%20de%20Quart%20-%20Die%20II%20(III)" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
-          <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/packrafting-cat.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://rivermap.org/map/?inf=856" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/drome" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/64429f83f9487552275efeba" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/drome/pont-de-quart-a-die" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
+          <section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links"><a class="btn draft" href="https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/packrafting-cat.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Artículo en el blog <small>· en construcción</small></a><a class="btn " href="https://rivermap.org/hinweise.php?id=856" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</a><a class="btn " href="https://www.eauxvives.org/fr/rivieres/voir/drome" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/eaux-vives.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Eaux-Vives · río</a><a class="btn " href="https://www.riverapp.net/en/river/64429f83f9487552275efeba" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a><a class="btn " href="https://thetrailcode.com/rios/drome/pont-de-quart-a-die" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</a><a class="btn " href="https://www.google.com/maps/d/viewer?mid=1fGyE8QKZtbRe8dh00fadlrXj56QZeGA" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/google-my-maps.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Google My Maps</a></div><p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p></section>
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           <section id="bibliografia" class="tr-block tr-biblio"><h2>📚 Bibliografía <small>1</small></h2><ul class="biblio biblio-full"><li class="bib-item"><a class="bib-cover" href="/libros/#rivieres-nature"><img src="/img/libros/rivieres-nature.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><div class="bib-body"><h3 class="bib-title"><a href="/libros/#rivieres-nature">Rivières nature en France</a> <small class="bib-ours" title="Lo tenemos en Packrafting.cat">📗 Lo tenemos</small></h3>
@@ -179,7 +179,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"drome-t1-drome-pont-de-quart-die-ii-iii","start":[44.708,5.4007],"end":[44.748299,5.376],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":null,"gaugeUrl":"https://www.hydro.eaufrance.fr/stationhydro/V421401001/fiche","stations":[{"src":"hubeau","id":"V421401001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.hydro.eaufrance.fr/stationhydro/V421401001/fiche","label":null}],"station":{"src":"hubeau","id":"V421401001","api":true},"ranges":null},"links":{"rivermap":"https://rivermap.org/map/?inf=856"},"image":null,"imageFull":null,"imageAlt":"Drôme · T1 Drôme Pont de Quart - Die II (III)","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans","draft":true,"blogState":"draft","river":"Drôme","section":"T1 Drôme Pont de Quart - Die II (III)","title":"Drôme · T1 Drôme Pont de Quart - Die II (III)","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/drome/t1-drome-pont-de-quart-die-ii-iii/","km":5.83,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"drome-t1-drome-pont-de-quart-die-ii-iii","start":[44.708,5.4007],"end":[44.748299,5.376],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","flow":{"min":null,"good":null,"max":null,"units":null,"gauge":null,"gaugeUrl":"https://www.hydro.eaufrance.fr/stationhydro/V421401001/fiche","stations":[{"src":"hubeau","id":"V421401001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.hydro.eaufrance.fr/stationhydro/V421401001/fiche","label":null}],"station":{"src":"hubeau","id":"V421401001","api":true},"ranges":null},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=856"},"image":null,"imageFull":null,"imageAlt":"Drôme · T1 Drôme Pont de Quart - Die II (III)","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":"https://blog.packrafting.cat/packraft-en-el-rio-drome-francia-de-die-a-salhans","draft":true,"blogState":"draft","river":"Drôme","section":"T1 Drôme Pont de Quart - Die II (III)","title":"Drôme · T1 Drôme Pont de Quart - Die II (III)","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/drome/t1-drome-pont-de-quart-die-ii-iii/","km":5.83,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -194,6 +194,9 @@
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
         <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
@@ -212,7 +215,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=30"></script>
+  <script type="module" src="/js/tramo.js?v=32"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

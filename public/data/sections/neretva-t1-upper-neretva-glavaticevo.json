@@ -64,15 +64,15 @@
     "min": "150",
     "good": "200-450",
     "max": "600",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 150,
-        "gmin": 200,
-        "gmax": 450,
-        "max": 600
+        "on": "h",
+        "min": 1.5,
+        "gmin": 2,
+        "gmax": 4.5,
+        "max": 6
       }
     ],
     "station": {
@@ -156,7 +156,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-neretva-bosnia-y-herzegovina",
     "wikiloc": "https://loc.wiki/t/236297176?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1ChJA8riCmQbhgarpT_tWuGwsecI6oQI",
-    "rivermap": "https://rivermap.org/map/?inf=5175#qKB---XUHUA1X9NHNeRRv-P6JAnbK",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5175",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/NERETVA/parcours:2651",
     "photos2": "https://photos.app.goo.gl/VJhCTTGePECodEZx7",

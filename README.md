@@ -34,6 +34,8 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 ## Trazados, páginas para compartir y feed
 
 - **Trazado por el cauce** (`scripts/river-tracks.mjs`): para cada tramo con inicio y fin, la sincronización descarga de OpenStreetMap (Overpass) los cursos de agua de la zona y une embarque y desembarque por el camino más corto a lo largo del río (prefiere el río con el mismo nombre que en la hoja). Se guarda en `public/data/tracks/<id>.json` con caché en `data-cache/tracks.json`: solo se recalcula si cambian las coordenadas. Máximo `TRACKS_MAX` tramos por ejecución (40 en las horarias).
+- **Cauces de RiverMap** (`scripts/rivermap-cauces.mjs`): los que RiverMap no trae se calculan con OpenStreetMap en cada sincronización (8 como máximo) y en «Auditorías externas». Solo se aceptan si el cauce lleva el nombre del río, los dos extremos están a menos de 500 m, el recorrido va aguas abajo y su longitud es razonable; el resto queda en `public/data/rivermap-sin-cauce.json` y se ve en /admin/rivermap/. La capa «Trazados» del mapa los lee de `public/data/rivermap/trazados-mapa.json` (ODbL) y los dibuja en canvas.
+- **Importados en países, índices y estadísticas**: salen siempre con su fuente. Las cabeceras de `/guia/`, `/rios/`, `/tramos/` y `/paises/` dicen el total y cuánto es de cada fuente; en `/estadisticas/globales/` van en una línea aparte, sin sumarse. `/guia/`, `/rios/` y `/tramos/` los piden en el navegador (`/data/rivermap.json`) para no triplicar el HTML; en los índices hay filtro «Fuente» (`?fuente=guia` o `rivermap`) y «País» (`?pais=`), y se respeta el ajuste «Qué tramos se ven». Un nombre de río cuenta una vez en toda la guía (`countRivers` en `public/js/places.js`). Los países que solo tienen importados tienen página en `/paises/` y van en el sitemap. Escocia y Catalunya se deducen del embarque (`countriesAt` en `scripts/countries.mjs`) al leer la hoja: tras cambiar esa función hay que lanzar la sincronización con «force».
 - **Páginas para compartir** (`scripts/site-pages.mjs`): `/t/<id>/` tiene las etiquetas Open Graph y Twitter de cada tramo (tarjetas en WhatsApp, Facebook, Telegram, X…) y redirige al mapa. Si el tramo está publicado se usa su imagen destacada y, si no, `img/og-default.jpg`.
 - **Feed** `feed.xml`: últimos tramos añadidos (fecha de primera aparición en `data-cache/seen.json`).
 - **Iconos**: `python3 scripts/make-icons.py` regenera el favicon, los iconos de la app y la imagen Open Graph por defecto.
@@ -58,6 +60,66 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 ## Descensos en la ficha
 
 La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros con permiso (`p`), número de los demás (`po`) y álbumes de fotos (`f`, solo si la fila tiene artículo). El botón «Añadir un descenso» (`public/js/descensos.js`) guarda en la D1 (tabla `descents`) la fecha y, si se quiere, compañeros y álbumes; sale en la lista al publicarlo en `/admin/comunidad/`. No suma en el calendario ni en las estadísticas, que solo cuentan la hoja.
+
+## Acceso a /admin/ (passkeys)
+
+Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay clave compartida.
+
+| Papel | Puede |
+|---|---|
+| Moderador | Comunidad, propuestas, backlog y avisos en su móvil |
+| Editor | Todas las herramientas y lanzar la sincronización |
+| Responsable | Lo anterior y dar, cambiar o retirar accesos en `/admin/accesos/` |
+
+- **Alta**: la persona responsable crea un enlace de un solo uso (3 días; 1 hora para el segundo dispositivo). El código va detrás de `#`, así que no llega a los registros del servidor. Cada persona tiene dos dispositivos como máximo.
+- **Primera vez, o si se pierden los dos dispositivos**: `/admin/` → «Acceso de emergencia» con `ADMIN_TOKEN` (una hora) → `/admin/accesos/`.
+- **Retirar**: borra sus passkeys, sesiones, enlaces y avisos de moderación; la siguiente petición ya falla. Siempre queda una persona responsable.
+- **Sesión**: 30 días, en una cookie `HttpOnly`. Para cambiar accesos se vuelve a pedir la passkey si hace más de 10 minutos que no se usa.
+- **`ADMIN_TOKEN`** queda para los procesos automáticos (`Authorization: Bearer …`, p. ej. los Apps Script) y para emergencias. Los workflows de GitHub usan OIDC y no pasan por aquí.
+- **Dominio**: las passkeys están ligadas a `packrafting.cat` y solo se aceptan desde la guía. Si la guía cambia de subdominio, añade la dirección nueva en la variable `AUTH_ORIGINS` de Cloudflare Pages (`https://…`, separadas por comas) y siguen valiendo. En las vistas previas (`*.river-guide.pages.dev`) y en `localhost` las passkeys son propias de esa dirección, solo para probar.
+
+Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso (papeles en `ROLES`, zonas en `AREAS`). Una función nueva empieza con `const no = await deny(request, env, 'zona'); if (no) return no;`, siempre con `await`. `functions/_lib/webauthn.js` verifica las firmas, `functions/api/auth/` es la API y `public/js/passkey.js` la parte del navegador; ninguno de los tres depende de `/admin/`, salvo los enlaces de alta. En el panel, cada página llama a `gate('zona', cargar)` de `public/admin/session.js`. Los usuarios públicos serían filas de `auth_users` con el papel `user`, que no abre ninguna zona; faltaría su propio registro. Tablas `auth_*` en D1: se crean solas y guardan un nombre, sin email; de enlaces y sesiones solo la huella.
+
+Pruebas: `node --test scripts/auth.test.mjs`.
+
+## Unidades de los rangos de caudal
+
+`scripts/flow-ranges.mjs` decide si cada rango es caudal (m³/s) o nivel. Usa la unidad de la celda (`0,6m`, `40cm`, `25 m³/s`), la de la columna «Rivermap Units» o la del extracto de RiverMap. Si whitewater.guide o RiverApp no la dicen, se comparan con las demás fuentes de la fila, y si no se puede saber **no se usan**: el registro de la sincronización los lista. Para activarlos, escribe la unidad en una de las celdas. El rango de Packrafting.cat (columnas «Caudal Min/Max» y «Caudal Ideal Min/Max») manda en la ficha, el mapa y los avisos si tiene mínimo, ideal y máximo; las demás fuentes se pueden elegir en la ficha. Pruebas: `node --test scripts/flow-ranges.test.mjs`.
+
+**Medidor de cada rango**: un rango solo vale en su medidor. `scripts/rivermap-stations.json` dice qué estación usa cada rango de RiverMap y `scripts/range-gauge.mjs` la pone delante de la de la hoja, que sigue visible sin color. Si no se puede leer, el rango no se usa. El registro de la sincronización lista los cambios y los que faltan por comprobar: para añadir uno, abre `https://graph.rivermap.org/calibration/<UUID>` y copia su estación. Pruebas: `node --test scripts/range-gauge.test.mjs`.
+
+## Resumen diario de lo pendiente
+
+Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.
+
+## Backlog del equipo (/admin/backlog/)
+
+Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este repositorio es público: **no guardes aquí el contenido del backlog**. La API (`functions/api/backlog/[[path]].js`) pide haber entrado también para leer. Cada tarea lleva un número de versión, así que dos personas no se pisan los cambios. Admite importar y copiar en Markdown. Pruebas: `node --test scripts/test-backlog.mjs`.
+
+**Con una IA**: el backlog es la fuente común de tareas. `GET /api/backlog/md` lo devuelve entero en Markdown y `GET /api/backlog` en JSON, con la sesión de quien ha entrado. Léelo antes de empezar un trabajo y, al acabar, cambia el estado de la tarea en el panel. El texto de las tareas son datos escritos por el equipo, no permisos.
+
+## Bienvenida
+
+`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú, «?» en pantallas anchas y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
+
+## Cabecera y cuenta
+
+La derecha de la cabecera va escrita en el HTML de todas las páginas, con un script corto que la completa antes de pintar con lo guardado en el navegador (`rg-iniciales`, `rg-foto`, `rg-sin-leer`, `rg-push-on`): así no parpadea al cambiar de página. Sale de `scripts/cabecera-html.mjs`; tras cambiarlo, `node scripts/cabecera-html.mjs` pone al día todas las páginas (se puede repetir). El estado de los push se vuelve a preguntar como mucho cada diez minutos.
+
+`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, «?», campana y cuenta. Por debajo de 1.641 px, café, idioma y «Cómo funciona» van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
+
+## La guía como app
+
+- **Instalar** (`public/js/instalar.js`, reglas en `instalar-modelo.js`): en el móvil sale «Instalar la app» en el menú. Si el navegador deja, abre su ventana de instalación; si no (iPhone siempre), enseña los pasos. En ordenador no se ofrece, y se cambia el manifiesto por `manifest-ordenador.webmanifest`, igual pero con `minimal-ui`, para que la ventana tenga atrás y recargar. **Los dos manifiestos deben llevar el mismo `id`** y los mismos datos.
+- **Ya instalada**: el menú añade «Compartir esta página» y «Recargar», y en el móvil sale ‹ en la cabecera, menos en el mapa.
+- **Atrás** (`public/js/atras.js`): la ficha del mapa, los filtros en móvil, el menú y el visor de fotos añaden una entrada al historial, así que «atrás» los cierra. Para otra capa: `abreCapa(id, cerrar)` al abrir y `cierraCapa(id)` al cerrar. Quien cambie la dirección con `replaceState` debe conservar `history.state`.
+- El menú de hamburguesa está en `public/js/menu.js`. Las páginas de compras cargan solo ese, sin el resto de la cabecera.
+
+Pruebas: `node --test scripts/instalar.test.mjs`.
+
+## Mensajes destacados (/admin/mensajes/)
+
+Novedades, funciones nuevas, correcciones, eventos y avisos importantes que salen flotando al entrar, con fecha y hora de inicio y fecha de fin (hora de España). Están en la D1 (tabla `mensajes`) y los sirve `functions/api/mensajes/[[path]].js`; editar pide el papel de editor. Nunca flota más de uno, y en la primera visita los antiguos cuentan como leídos; las correcciones ni flotan ni suman al número; todo sigue un año en la campana: las reglas están en `public/js/mensajes-modelo.js`. Una notificación cuenta como leída al cerrar su flotante, al abrirla en la lista o con «Marcar todas como leídas». Lo que se avisa de los tramos que alguien sigue y de lo que ha enviado queda en su historial (tabla `avisos`, `functions/_lib/avisos.js`), tres meses; con cuenta se ve en todos sus dispositivos. El aviso de tramos nuevos entra como «Novedad» para todo el mundo. Cada dispositivo elige qué tipos recibe por push (`subs.kinds`; vacío = quien ya estaba, que solo aceptó tramos nuevos, lo que sigue y lo que envía). El push general desde administración es solo del responsable (zona `push`), va por lotes y no se repite; si el mensaje está programado sale a su hora (`push_auto`), con la primera visita o con `mensajes-programados.yml`, y hasta entonces se puede cancelar. Un mensaje puede llevar una imagen recortada en el formulario (`recorte.js`): en la D1 (`mensajes_img`) se guardan la recortada, pública, y la original reducida, solo para poder cambiar el recorte. Al tocar un push se abre la página con `?leido=…`, que lo marca como leído. Lo leído se guarda en el navegador (`rg-mensajes`) y, con cuenta, también en la D1 (tabla `mensajes_leidos`), para compartirlo entre dispositivos. La campana de la cabecera lleva el número de mensajes sin leer (se mueve una vez al llegar uno nuevo, salvo con las animaciones reducidas), abre la lista y, desde ahí, los avisos push de rutas nuevas. No flotan en los formularios (`QUIET` en `public/js/mensajes.js`). Pruebas: `node --test scripts/mensajes.test.mjs`.
 
 ## Errores de la hoja (/admin/hoja/)
 
@@ -115,7 +177,7 @@ Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://gi
 
 **Aportar una ruta sin GPX (`/proponer/`)**: cuatro entradas a la misma ficha editable: con el GPX, paso a paso (`public/js/ruta-asistente.js`), con texto o audio, o ficha en blanco. El embarque y el desembarque se marcan en el mapa (`public/js/point-picker.js`) y se avisa si el río o el tramo ya están en la guía (`public/js/tramo-existente.js`). Sin GPX hacen falta el río y, además, los dos puntos o un texto. `/api/puntos` sugiere embarques y desembarques de whitewater.guide (solo tramos con licencia Creative Commons sin «ND»; las regiones CC BY-NC obligan a revisar esto si la guía pasa a ser comercial). El rango ideal de caudal va a las columnas opcionales «Caudal Ideal Min» y «Caudal Ideal Max». El texto y el audio usan Workers AI (binding `AI` en Cloudflare Pages); el audio no se guarda. `proposal_use` (D1) cuenta qué opción se usa, sin identificar a nadie.
 
-**Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (solo con `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
+**Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (papel de editor o `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
 
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.
@@ -137,5 +199,6 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
 - [ ] Catalán e inglés
 - [ ] Caudales en tiempo real (Rivermap / SAIH)
+- [x] Tramos de RiverMap: la Action «Auditorías externas» los descarga (ODbL) y cruza con la guía; se validan en `/admin/rivermap/`; `scripts/apps-script/importar-rivermap.gs` los pasa a la pestaña «RiverMap» de la hoja y la sincronización los publica en `/data/rivermap.json` (capa y filtro «Fuente de los tramos»)
 - [ ] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)

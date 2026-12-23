@@ -1,0 +1,114 @@
+{
+  "id": "rm-1554",
+  "river": "Kamp",
+  "section": "Roiten - Gschwendt",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Roiten",
+  "takeOut": "Gschwendt",
+  "start": [
+    48.5341,
+    15.1265
+  ],
+  "end": [
+    48.5811,
+    15.142
+  ],
+  "km": 7.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1222
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "175",
+    "good": "210",
+    "max": "250",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.75,
+        "gmin": 2.1,
+        "gmax": 2.1,
+        "max": 2.5
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "207944",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Zwettl (Bahnbrücke)",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1554",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a1ca40f7-76ed-4b6b-9b19-b37f8071d36c.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.5,
+    "matched": true
+  },
+  "page": "/rios/kamp/roiten-gschwendt-rm1554/",
+  "rivermap": {
+    "id": 1554,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

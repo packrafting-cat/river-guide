@@ -1,0 +1,94 @@
+{
+  "id": "rm-910",
+  "river": "Taugl",
+  "section": "Klamm (Strubklamm - Römerbrücke)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Strubklamm",
+  "takeOut": "Römerbrücke",
+  "start": [
+    47.6558,
+    13.2216
+  ],
+  "end": [
+    47.6628,
+    13.1569
+  ],
+  "km": 6.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 828
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMqH72lOGFZ3deNWXEVfgPI2yi6prWS9b0i8ehi4u8l1TBr2xyFMpCcTkneVX6zJrW4HOZHfri70nXqHWvMwJtKYcBGqzcBXHAC6_E0JWrcqNDZlj2-",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMqH72lOGFZ3deNWXEVfgPI2yi6prWS9b0i8ehi4u8l1TBr2xyFMpCcTkneVX6zJrW4HOZHfri70nXqHWvMwJtKYcBGqzcBXHAC6_E0JWrcqNDZlj2-",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMqH72lOGFZ3deNWXEVfgPI2yi6prWS9b0i8ehi4u8l1TBr2xyFMpCcTkneVX6zJrW4HOZHfri70nXqHWvMwJtKYcBGqzcBXHAC6_E0JWrcqNDZlj2-",
+    "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
+    "https://lh3.googleusercontent.com/pw/AP1GczOSpvFOBuvc4JvuXZcSRdmRIys4y2B13F7uYKXnvJad1fPWCs8bNqQNlnVshJNkijExSJ3J9TZolvf2KNincv8ZI91bSQsSBvExXzS1yGNUgCqCDKYf",
+    "https://lh3.googleusercontent.com/pw/AP1GczM5Go17hdF6nXr8uqvG3VviVKcsWgBuu8ejijBkGcBLPC2Ec1tYFWhH6WFikHsprIOXEDFs3ljZ-17KdR0So9pNVf45qtGzuO8N8It9eEPCGXCMwxVC",
+    "https://lh3.googleusercontent.com/pw/AP1GczNu0-uzHi43EZD_KHWR23-uYimrnsBa92zylHc7zN5g8ffXlWe0FC88MFE2Ag4-ZECOOuTqVjKV595aLRvYDCzUtoQMRYKhZPrXPcMmVOnt0J8BJ5Iq",
+    "https://lh3.googleusercontent.com/pw/AP1GczOt8eOBDXXD3RoyAImrzT8DUyrHCWe-e-AOeSQbHvEbGnbi3l2V0i1uoMxGGWM_dSJNdx2ZTFDaU1ZTcMawCuvpJSzib3y235OdqTiE12vry-6lj0c5",
+    "https://lh3.googleusercontent.com/pw/AP1GczO1SRLJS0LQy8UhVTiGrI8NhTbQvjqLuSPXcpyhHJZn4Qjs3w3vAAuXISPdC-Xv7_wolKWfUPjwnxeXV5iof3UWMdvUyWmFOsPZFycHYv8bM6mHjHyn",
+    "https://lh3.googleusercontent.com/pw/AP1GczOJO3l50KvgRr-fUIr0OcnXvrVpl7HlbaPTJm48tRn6sgAjPXV3P8EoE3BrydNuiCFkE4ZOQKgsdNuvC92ln7FiVP7PfDGuca9AlxQ-wELATwmsx99n",
+    "https://lh3.googleusercontent.com/pw/AP1GczNWdAa04THLfMnBmO_oFwFhXQ3zEELsSUYB8nJ270UvGy7rTzN2zzclEjI38kujfpsu3B1NFMgDRhcD-NkMJSOLicpTzu4y_nF0lSZXT5igVMRwuZFF"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=910"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.1,
+    "matched": true
+  },
+  "page": "/rios/taugl/klamm-strubklamm-romerbrucke-rm910/",
+  "rivermap": {
+    "id": 910,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

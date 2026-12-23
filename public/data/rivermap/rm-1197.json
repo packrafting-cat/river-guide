@@ -1,0 +1,102 @@
+{
+  "id": "rm-1197",
+  "river": "Avisio",
+  "section": "Alto (Moena - Predazzo)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Moena",
+  "takeOut": "Predazzo",
+  "start": [
+    46.3685,
+    11.6524
+  ],
+  "end": [
+    46.3236,
+    11.599
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 950
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "65",
+    "good": "75",
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.75,
+        "gmax": 0.75,
+        "max": 0.9
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1197",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/db29bb4e-0b9f-484d-a9d5-a3a32203ce00.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7,
+    "matched": true
+  },
+  "page": "/rios/avisio/alto-moena-predazzo-rm1197/",
+  "rivermap": {
+    "id": 1197,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -65,7 +65,7 @@
     "min": "10",
     "good": "12-25",
     "max": "30",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -82,14 +82,6 @@
         "max": 30,
         "gmin": 15,
         "gmax": 24
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 1.6,
-        "max": null,
-        "gmin": 1.8,
-        "gmax": 2
       }
     ]
   },
@@ -109,7 +101,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-ara",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VXHFDZwF4781vcNolugLEcHw9MHCNcI",
-    "rivermap": "https://rivermap.org/map/?inf=5023#sKx---9BNpMTcxF_t3EBV7EyXxsuG",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5023",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ara-rio/parcours:1042",
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",

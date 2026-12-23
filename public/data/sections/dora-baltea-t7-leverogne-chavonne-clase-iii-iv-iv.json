@@ -71,11 +71,19 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": null,
-    "min": null,
+    "min": "20",
     "good": null,
     "max": null,
-    "units": null,
+    "units": "m³/s",
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 35,
+        "gmax": 80,
+        "max": null
+      },
       {
         "src": "whitewater.guide",
         "on": "h",
@@ -172,7 +180,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-la-dora-baltea",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
-    "rivermap": "https://rivermap.org/map/?inf=429#qKv---XpwMTCSsSx8wHC-P6JSc3Q",
+    "rivermap": "https://rivermap.org/hinweise.php?id=429",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea",
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9",
     "riverApp": "https://www.riverapp.net/en/river/553d509de4b0e9b94e423d62",

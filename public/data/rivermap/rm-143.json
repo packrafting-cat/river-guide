@@ -1,0 +1,102 @@
+{
+  "id": "rm-143",
+  "river": "Alb",
+  "section": "Tiefenstein - Albbruck",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tiefenstein",
+  "takeOut": "Albbruck",
+  "start": [
+    47.6215,
+    8.089
+  ],
+  "end": [
+    47.5902,
+    8.1294
+  ],
+  "km": 5.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 84
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "77",
+    "good": "105",
+    "max": "135",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.77,
+        "gmin": 0.93,
+        "gmax": 1.23,
+        "max": 1.35
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=143",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2304ffae-4083-4589-904e-0146b1323a5e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.2,
+    "matched": true
+  },
+  "page": "/rios/alb/tiefenstein-albbruck-rm143/",
+  "rivermap": {
+    "id": 143,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,10 +1,9 @@
 // Errores de la hoja (tarea 123, fase 1): lista, propuestas y marcas. No escribe en la hoja: copia el valor
 // y abre la celda exacta para pegarlo. Los datos los deja la sincronización en /api/hoja (privado).
+import { api as request, gate } from '/admin/session.js?v=1';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2'; // misma clave que el resto de /admin/
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
 const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&range=';
 const PAGE = 40;
 const NAMES = { inicio: 'Embarque', fin: 'Desembarque' };
@@ -16,7 +15,7 @@ const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 
 let msgT;
 function say(t) { const m = $('#msg'); m.textContent = t; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, 5000); }
-const api = (path, o = {}) => fetch('/api/hoja' + path, { ...o, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
+const api = (path, o = {}) => request('/api/hoja' + path, { ...o, headers: { 'content-type': 'application/json' } });
 
 const pass = (x, skipType) => {
   const m = marks[x.key]?.mark || (x.idea ? 'idea' : '');
@@ -120,10 +119,10 @@ $('#more').addEventListener('click', () => { shown += PAGE; render(); });
 for (const id of ['#q', '#has', '#mark']) $(id).addEventListener('input', () => { shown = PAGE; render(); });
 
 async function load() {
-  const r = token ? await api('').catch(() => null) : null;
+  const r = await api('').catch(() => null);
   const ok = !!r?.ok;
-  $('#lock').hidden = ok; $('#panel').hidden = !ok;
-  if (!ok) { $('#err').textContent = !token ? '' : r?.status === 401 ? 'La clave no es correcta.' : 'No se han podido leer los datos. Prueba otra vez.'; return; }
+  $('#panel').hidden = !ok; $('#err').textContent = '';
+  if (!ok) { $('#err').textContent = 'No se han podido leer los datos. Recarga la página.'; return; }
   const j = await r.json();
   data = j.data; marks = j.marks || {};
   if (!data) { $('#panel').innerHTML = '<p>Todavía no hay datos. Aparecerán después de la próxima sincronización con la hoja.</p>'; return; }
@@ -137,9 +136,4 @@ async function load() {
     $('#auto .body').innerHTML = did.map((x) => `<p><a href="${esc(`${SHEET}A${x.row}`)}" target="_blank" rel="noopener">${esc(x.r)} · ${esc(x.s)}</a> <span class="muted">fila ${x.row}</span><br>${x.did.map((d) => (d.what === 'map' ? what.map : d.src === 'fila' ? (d.what === 'inicio' ? `Otro descenso del tramo de la fila ${d.row}: cuenta en su ficha` : '') : `${what[d.what]} ${from[d.src] || ''}`)).filter(Boolean).map(esc).join(' · ')}</p>`).join('');
   }
 }
-$('#unlock').addEventListener('click', () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
-load();
+gate('hoja', load);

@@ -1,0 +1,114 @@
+{
+  "id": "rm-4995",
+  "river": "Ain",
+  "section": "Pont-d'Ain - Anthon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont-d'Ain",
+  "takeOut": "Anthon",
+  "start": [
+    46.0457,
+    5.3334
+  ],
+  "end": [
+    45.7939,
+    5.1753
+  ],
+  "km": 40.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1483
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "60",
+    "max": "300",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 60,
+        "gmax": 60,
+        "max": 300
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V294201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V294201001",
+        "label": "L'Ain à Chazey-sur-Ain",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4995",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a17ffb5f-24d9-4a19-bc85-4c164c356d25.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 40.2,
+    "matched": true
+  },
+  "page": "/rios/ain/pont-d-ain-anthon-rm4995/",
+  "rivermap": {
+    "id": 4995,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 6,
+    "max": 9,
+    "text": "6–9 h",
+    "basis": "distancia y dificultad"
+  }
+}

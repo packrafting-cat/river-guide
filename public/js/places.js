@@ -12,6 +12,9 @@ export function placePath(country, region) {
   return r ? `/paises/${c}/${r}/` : `/paises/${c}/`;
 }
 
+/** Enlace al mapa completo con solo los tramos de RiverMap de un país. */
+export const importedMapHref = (country) => `/?${new URLSearchParams({ ...(country ? { pais: country } : {}), fuente: 'rivermap' })}`;
+
 /** Enlace al mapa completo filtrado por país y región (lo de siempre). */
 export function placeMapHref(country, region) {
   const p = new URLSearchParams();
@@ -42,3 +45,17 @@ export const regionIsCountry = (region, list) => list.some((c) => PARENT[slug(c)
 export const isInnerCountry = (c) => !!PARENT[slug(c)];
 /** País con el que se agrupa un río: el mismo río no se parte en España y Catalunya. */
 export const mainCountry = (country, countries) => (PARENT[slug(country)] && countryList(country, countries)[0]) || country || '';
+
+/** Nombre de río → su página, /rios/<slug>/. Un nombre es un río, como en el índice: así se cuentan en toda la guía. */
+export const riverSlugOf = (name) => slug(name) || 'rio';
+export const countRivers = (names) => new Set(names.filter(Boolean).map(riverSlugOf)).size;
+/** Tramos importados de RiverMap por país: Map(país → { n, rivers }), de más a menos tramos. Acepta el índice y las fichas. */
+export function importedByCountry(list) {
+  const m = new Map();
+  for (const s of list) for (const c of countryList(s.c ?? s.country, s.cs ?? s.countries)) {
+    if (!m.has(c)) m.set(c, { n: 0, names: [] });
+    const x = m.get(c);
+    x.n++; x.names.push(s.r ?? s.river);
+  }
+  return new Map([...m].map(([c, x]) => [c, { n: x.n, rivers: countRivers(x.names) }]).sort((a, b) => b[1].n - a[1].n));
+}

@@ -9,7 +9,9 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
-import { countryList } from '../public/js/places.js';
+import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
+import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
+import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 import { stockPhoto } from '../public/js/event-photos.js';
@@ -103,7 +105,22 @@ const avgRating = (list, k) => {
   return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100 : '';
 };
 
+const SOURCE_FILTERS = `<label>Fuente
+        <select id="idx-src">
+          <option value="">Guía + RiverMap</option>
+          <option value="guia">Guía de Packrafting.cat</option>
+          <option value="rivermap">Solo RiverMap</option>
+        </select>
+      </label>
+      <label>País
+        <select id="idx-pais"><option value="">Todos</option></select>
+      </label>
+      <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
+const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>`;
+const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+
 const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
+      ${SOURCE_FILTERS}
       <label>Ordenar por
         <select id="idx-sort">
           <option value="rio">Río (A–Z)</option>
@@ -121,6 +138,7 @@ const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
     </div>`;
 
 const SORT_BAR = `<div class="idx-tools" id="idx-tools">
+      ${SOURCE_FILTERS}
       <label>Ordenar por
         <select id="idx-sort">
           <option value="rio">Río (A–Z)</option>
@@ -162,12 +180,13 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
 
 const letterNav = (letters) => `<nav class="az" aria-label="Índice alfabético">${letters.map((l) => `<a href="#l-${l}">${l}</a>`).join('')}</nav>`;
 
-function riversPage(rivers, total, t, site) {
+function riversPage(rivers, total, t, site, imported) {
+  const all = countRivers([...rivers.map((r) => r.name), ...imported.map((s) => s.river)]), more = all - rivers.length;
   const letters = [...new Set(rivers.map((r) => r.letter))];
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <div class="rivers">${rivers.filter((r) => r.letter === L).map((r) => `
-        <details class="river" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
+        <details class="river" data-cs="${esc(r.places.join('|'))}" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
           <summary><b>${esc(r.name)}</b><small>${esc(r.places.join(' · '))}</small><span>${r.list.length} ${r.list.length === 1 ? 'tramo' : 'tramos'}${r.km ? ` · ${fmtKm(r.km)} km` : ''}</span></summary>
           <ul>${r.list.map((s) => `<li><a href="${tLink(s)}">${thumb(s)}${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
           <p class="river-links"><a class="river-map" href="/rios/${r.slug}/">Página del río ${esc(r.name)} →</a><a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Verlo en el mapa →</a></p>
@@ -176,13 +195,13 @@ function riversPage(rivers, total, t, site) {
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
-    desc: `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
+    desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${rivers.length} ríos`, 'Filtra por río, país o tramo…')
-    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de ríos', more ? `<span>${thousands(all)} ríos: ${rivers.length} de la guía y ${thousands(more)} importados de RiverMap.</span> <span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.` : `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…')
+    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
-function sectionsPage(list, rivers, t, site) {
+function sectionsPage(list, rivers, t, site, imported) {
   const letters = [...new Set(list.map((s) => letterOf(s.river)))];
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
@@ -192,15 +211,17 @@ function sectionsPage(list, rivers, t, site) {
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
-    desc: `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
+    desc: imported.length ? `${thousands(list.length + imported.length)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat y ${thousands(imported.length)} importados de RiverMap. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${list.length} tramos`, 'Filtra por río, tramo, región, grado…')
-    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…')
+    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
-const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
+/** Botón de /companeros/ a los podios. companion-pages.mjs lo quita de la ficha de cada persona. */
+const PODIUM_LINK = '<p class="hero-links"><a class="btn big ghost" href="/podios/">🏅 Podios del año</a></p>';
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
@@ -695,14 +716,14 @@ function sourcesPage(list, t, site) {
   ` + t.foot;
 }
 
-function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs }) {
+function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs, extra = '' }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>${esc(h1)}</h1>
       <p class="lead">${lead}</p>
-      ${tabs ? `<nav class="me-tabs" aria-label="Mi River Guide y Ajustes"><a href="/mi/"${tabs === 'mi' ? ' aria-current="page"' : ''}>👤 Mi River Guide</a><a href="/ajustes/"${tabs === 'ajustes' ? ' aria-current="page"' : ''}>⚙️ Ajustes</a></nav>` : ''}
+      ${tabs ? `<nav class="me-tabs" aria-label="Mi River Guide y Ajustes"><a href="/mi/"${tabs === 'mi' ? ' aria-current="page"' : ''}>👤 Mi River Guide</a><a href="/ajustes/"${tabs === 'ajustes' ? ' aria-current="page"' : ''}>⚙️ Ajustes</a></nav>` : extra}
     </div>
   </section>
   <main class="wrap idx">${body}</main>
@@ -710,8 +731,62 @@ function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, `<script type="module" src="${script}"></script>`);
 }
 
+/** /reto/: el reto en marcha. La lista la pinta js/reto.js con data/reto-niveles.json. */
+export async function challengePage(publicDir, site) {
+  const t = await template(publicDir, 'reto');
+  return shellPage(t, site, {
+    path: 'reto', title: 'Pon nivel a tu río', desc: 'Reto de The River Guide: poner el rango de caudal a los tramos que ya tienen medidor en directo.',
+    h1: 'Pon nivel a tu río', lead: 'Estos tramos ya tienen el caudal en directo, pero no sabemos con cuánta agua se bajan. Si los conoces, ayúdanos a poner su rango.',
+    body: '<div id="reto"><p class="loading">Cargando…</p></div>', script: '/js/reto.js?v=2',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+}
+
+/** /gotas/: las reglas. Se llega desde Mi guía. */
+export async function dropsPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=6' })
+    .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+}
+
+/** /podios/: medallas del año (js/podios.js). */
+export async function podiumPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'podios'), site, {
+    path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
+    h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
+    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1', extra: STATS_TABS('podios'),
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+}
+
+/** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
+export async function participatePage(publicDir, site) {
+  const wait = '<p class="loading">Cargando…</p>';
+  return shellPage(await template(publicDir, 'participa'), site, {
+    path: 'participa', title: 'Participa', desc: 'Valora los tramos que has bajado, elige tus ríos preferidos, gana gotas e insignias y vota el próximo artículo del blog.',
+    h1: 'Participa', lead: 'La guía la hacemos entre todos. Un minuto tuyo ayuda a quien baja el río después.',
+    body: `<div class="pa-cols"><div><section class="pa-today" aria-labelledby="pa-h-hoy"><h2 id="pa-h-hoy">Qué puedes hacer hoy</h2><div id="pa-hoy" tabindex="-1">${wait}</div></section>
+    <section class="sect"><h2>Tus logros</h2><div id="pa-tu">${wait}</div></section></div>
+    <section class="sect" id="pa-elige"><h2>Elige tus ríos</h2><div id="pa-elige-in">${wait}</div></section></div>
+    <section class="sect"><h2>Entre todos</h2><div class="pa-kpis" id="pa-cifras"></div><section class="mi-me" id="pa-rio">${wait}</section></section>
+    <section class="sect"><h2>Galardones</h2><ul class="pa-links"><li><a href="/podios/">🏅 Podios del año</a></li><li><a href="/gotas/">💧 Gotas, insignias y regalos</a></li><li><a href="/estadisticas/">📊 Estadísticas</a></li></ul></section>
+    <section class="sect" id="pa-aporta"><h2>Más formas de aportar</h2><ul class="pa-links"><li><a href="/proponer/">➕ Aporta una ruta</a></li><li><a href="/proponer/?descenso">🛶 Añade un descenso</a></li><li><a href="/reto/">🌊 Pon nivel a tu río</a></li></ul><p class="muted">Para avisar de un peligro o corregir un dato, abre la ficha del tramo.</p></section>
+    <section class="sect" id="pa-articulos"><h2>Vota el próximo artículo del blog</h2><p>Estos tramos ya tienen un borrador. Los más votados se publican antes.</p><div id="pa-art-in">${wait}</div></section>`,
+    script: '/js/participa.js?v=4',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
+}
+
+export async function privacyPage(publicDir, site) {
+  const t = await template(publicDir, 'privacidad');
+  return meta(t.head, { title: `${PRV_TITLE} · The River Guide by Packrafting.cat`, desc: PRV_DESC, url: `${site}/privacidad/` }) + `<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="eyebrow">The River Guide by Packrafting.cat</p>
+      <h1>${PRV_TITLE}</h1>
+      <p class="lead">${PRV_LEAD}</p>
+    </div>
+  </section>
+  ${privacyMain()}${t.foot}`;
+}
+
 let publicDirG = 'public';
-export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
+export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
   publicDirG = publicDir;
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
@@ -733,10 +808,15 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   const withPic = (html, img) => (img ? html.replace('<section class="hero-guide hero-index">', `<section class="hero-guide hero-index hero-pic" style="--hero-img:url('${img}')">`) : html);
   const [tr, ts] = [await template(publicDir, 'rios'), await template(publicDir, 'tramos')];
   let n = 0;
-  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site), pic(1)))) n++;
-  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site, imported), pic(1)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site, imported), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
@@ -747,8 +827,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=5',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>'))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=11',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
@@ -764,7 +844,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=8',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=9', extra: PODIUM_LINK,
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.
@@ -772,7 +852,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=14',
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=15',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=11">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).
@@ -780,7 +860,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'editar', 'index.html'), shellPage(tEd, site, {
     path: 'editar', title: 'Mejora una ficha', desc: 'Corrige o completa la ficha de un tramo de The River Guide directamente sobre la ficha; revisamos los cambios antes de publicarlos.',
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
-    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=10',
+    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=11',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=11">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);

@@ -1,0 +1,102 @@
+{
+  "id": "rm-221",
+  "river": "Maggia",
+  "section": "Peccia - Klamm von Brontallo",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Peccia",
+  "takeOut": "Klamm von Brontallo",
+  "start": [
+    46.409,
+    8.6414
+  ],
+  "end": [
+    46.3593,
+    8.6475
+  ],
+  "km": 6.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 157
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "55",
+    "max": "70",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": 55,
+        "gmax": 55,
+        "max": 70
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=221",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/422e1f3c-f920-5984-9a3a-dee4f4c6676b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.6,
+    "matched": true
+  },
+  "page": "/rios/maggia/peccia-klamm-von-brontallo-rm221/",
+  "rivermap": {
+    "id": 221,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

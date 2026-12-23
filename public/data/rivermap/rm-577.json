@@ -1,0 +1,114 @@
+{
+  "id": "rm-577",
+  "river": "Vecchio",
+  "section": "Gorge Haute (Canaglia - Pont de la N193)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Canaglia",
+  "takeOut": "Pont de la N193",
+  "start": [
+    42.163,
+    9.1423
+  ],
+  "end": [
+    42.193,
+    9.1674
+  ],
+  "km": 5.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V-VI",
+  "gmin": 5,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 560
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "145",
+    "good": "160",
+    "max": "170",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.45,
+        "gmin": 1.6,
+        "gmax": 1.6,
+        "max": 1.7
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y902000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y902000101",
+        "label": "Le Vecchio à Venaco - Pont de Noceta",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=577",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/daec6cad-9067-4c5e-96db-c8d056a8ebe0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.3,
+    "matched": true
+  },
+  "page": "/rios/vecchio/gorge-haute-canaglia-pont-de-la-n193-rm577/",
+  "rivermap": {
+    "id": 577,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

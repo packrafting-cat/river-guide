@@ -1,0 +1,106 @@
+{
+  "id": "rm-1216",
+  "river": "Hérault",
+  "section": "Le Mercou - Confluence avec la Vis",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Mercou",
+  "takeOut": "Confluence avec la Vis",
+  "start": [
+    43.9805,
+    3.6911
+  ],
+  "end": [
+    43.9393,
+    3.6897
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes-2",
+      "title": "Kayak Cévennes 2",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 876
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y210001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y210001001",
+        "label": "L'Hérault à Ganges",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1216",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/37501d60-d55b-4f59-ba71-d8dc978bde96"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6,
+    "matched": true
+  },
+  "page": "/rios/herault/le-mercou-confluence-avec-la-vis-rm1216/",
+  "rivermap": {
+    "id": 1216,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

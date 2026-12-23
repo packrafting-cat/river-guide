@@ -1,0 +1,102 @@
+{
+  "id": "rm-5114",
+  "river": "Strona",
+  "section": "Lower (Diga di Vallestrona - Omegna)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Diga di Vallestrona",
+  "takeOut": "Omegna",
+  "start": [
+    45.9086,
+    8.3482
+  ],
+  "end": [
+    45.8803,
+    8.4043
+  ],
+  "km": 6.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1569
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "39",
+    "good": "50",
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.39,
+        "gmin": 0.4,
+        "gmax": 0.6,
+        "max": 0.9
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5114",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c4a62595-4832-401d-99ee-80472a4ff87f.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.6,
+    "matched": true
+  },
+  "page": "/rios/strona/lower-diga-di-vallestrona-omegna-rm5114/",
+  "rivermap": {
+    "id": 5114,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

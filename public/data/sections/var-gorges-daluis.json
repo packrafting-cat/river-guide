@@ -72,16 +72,6 @@
     "good": null,
     "max": null,
     "units": null,
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.1,
-        "max": 0.35,
-        "gmin": 0.175,
-        "gmax": 0.3
-      }
-    ],
     "station": {
       "src": "hubeau",
       "id": "Y600203601",
@@ -153,7 +143,7 @@
     "blog": "https://blog.packrafting.cat/packraft-garganta-de-daluis-var-river-packrafting-gorgas",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-rio-var-gorges-de-daluis-178497582",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WuNtaLP9mnb9TRzSkRCcOewn0f5OLGE",
-    "rivermap": "https://rivermap.org/map/?inf=404#mKv---XpkgTp2d9x7nEW-Q6JGxdK",
+    "rivermap": "https://rivermap.org/hinweise.php?id=404",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/var",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/var/parcours:1030",
     "video": "https://youtu.be/bPu31Kjof9Q?si=DPOntpfnPtDlfGWE",

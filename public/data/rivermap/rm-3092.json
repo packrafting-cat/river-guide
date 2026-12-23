@@ -1,0 +1,102 @@
+{
+  "id": "rm-3092",
+  "river": "Pavone",
+  "section": "Montecastelli - Berignone",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Montecastelli",
+  "takeOut": "Berignone",
+  "start": [
+    43.2533,
+    10.9436
+  ],
+  "end": [
+    43.3283,
+    10.8903
+  ],
+  "km": 15.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1328
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "85",
+    "good": "100",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.85,
+        "gmin": 1,
+        "gmax": 1,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3092",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/389bb1a6-3cfe-4cee-af4a-ef4edaf37c05.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 15.5,
+    "matched": true
+  },
+  "page": "/rios/pavone/montecastelli-berignone-rm3092/",
+  "rivermap": {
+    "id": 3092,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
+}

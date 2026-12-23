@@ -70,18 +70,18 @@
   "flow": {
     "gauge": "Estació d'Argentière-la-Bessee (Durance)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X013001001",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "120",
+    "good": "135",
+    "max": "150",
+    "units": "m³/s",
     "ranges": [
       {
-        "src": "whitewater.guide",
+        "src": "Rivermap",
         "on": "q",
-        "min": 0.3,
-        "max": 0.8,
-        "gmin": 0.35,
-        "gmax": 0.6
+        "min": 120,
+        "gmin": 135,
+        "gmax": 135,
+        "max": 150
       }
     ],
     "station": {
@@ -90,6 +90,14 @@
       "api": true
     },
     "stations": [
+      {
+        "src": "hubeau",
+        "id": "X031001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X031001001",
+        "label": "Embrun [La Clapière]"
+      },
       {
         "src": "hubeau",
         "id": "X013001001",
@@ -116,7 +124,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-el-rio-durance-todos-los-tramos-del-rio-que-vertebra-la-meca-del-kayak-i-packraft-en-francia-los-ecrins",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1gBckiEwLOVYnvfTcYsVBdCq2AUcFnJo",
-    "rivermap": "https://rivermap.org/map/?inf=366#sKx---9tTXRvH79L_r7LV7_y1W0PG",
+    "rivermap": "https://rivermap.org/hinweise.php?id=366",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:889",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",

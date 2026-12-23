@@ -68,7 +68,24 @@
     "sheet": "Rutas",
     "row": 275
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "20",
+    "max": "35",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 30,
+        "max": 35
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPaBEXSiu7hIbTDji9VVWyxjMLOyFDnyDw3DPYbQmd09FZ8WQMXTt_h2ei9KnRQ66x-5lRH-ivbp1W0scr8zsJPmtkH_Ga4Lv4_m4IpFicL9g74fsAX",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPaBEXSiu7hIbTDji9VVWyxjMLOyFDnyDw3DPYbQmd09FZ8WQMXTt_h2ei9KnRQ66x-5lRH-ivbp1W0scr8zsJPmtkH_Ga4Lv4_m4IpFicL9g74fsAX",
@@ -150,7 +167,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-la-dora-baltea",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
-    "rivermap": "https://rivermap.org/map/?inf=792#qKw---XxgdwUNoel0tfoF19X3bBv",
+    "rivermap": "https://rivermap.org/hinweise.php?id=792",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:946",
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9",

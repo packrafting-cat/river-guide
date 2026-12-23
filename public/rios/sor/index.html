@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Río Sor en packraft y kayak · The River Guide">
   <meta name="twitter:description" content="5 tramos del río Sor (España) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.">
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPxIS9dbleQxmCTmuQ4i3W2uTa2hPGfpytn2UsFphLzkSKZwuTe1RQBx6ZaSPfmpNCMlEl24-c-ff8LumkIFQfJxUYEPQPPtOyGTpc049ugyWGA8pdx=w1200-h630-p-l65-no-gm">
-  <link rel="stylesheet" href="/css/app.css?v=33">
+  <link rel="stylesheet" href="/css/app.css?v=37">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=20">
@@ -41,7 +41,7 @@
       <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
       <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
     </a>
-    <nav class="mainnav" aria-label="Principal">
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
       <a href="/rios/">Ríos A–Z</a>
@@ -49,15 +49,14 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/borradores/" class="hide-sm" title="Vota los próximos artículos">♥ Vota</a>
-      <a href="/proponer/" class="hide-sm" title="Aporta una ruta">➕ Aporta</a>
+      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
       <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
-      <span class="lang-sw" id="lang-sw"></span>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
-      <a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a>
-      <button type="button" class="nav-bell" data-push title="Avisos de rutas nuevas" aria-label="Avisos de rutas nuevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><span class="hide-sm">Avisos</span></button>
     </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   
@@ -66,6 +65,7 @@
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>Río Sor</h1>
       <p class="lead"><a href="/paises/espana/">España</a> · 5 tramos · cuenca: <a href="/cuencas/galicia-costa/">Galicia-Costa</a></p>
+      
       
       <div class="cta"><a class="btn primary big" href="/?q=Sor">Ver en el mapa</a></div>
     </div></section>
@@ -97,7 +97,7 @@
       </section>
 
       <section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
-        <iframe class="tr-embed rio-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY" allowfullscreen></iframe>
+        <div class="emb" data-emb="google" data-src="https://www.google.com/maps/d/embed?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY" data-title="Mapa en Google My Maps" data-cls="tr-embed rio-embed"><p><button type="button" class="btn">Ver el mapa aquí</button> <a href="https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></p><small>Se carga de Google, que puede usar cookies.</small></div>
         <p class="note">Mapa de todo el río. <a href="https://www.google.com/maps/d/viewer?mid=1N82qbKKCBXR6D5-aK9tHpZwTAx7W0tY" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a></p>
         
       </section>
@@ -106,7 +106,7 @@
         <div class="links"><a class="btn" href="https://www.riverapp.net/en/river/6b23b327f98f1e0191b9b82d" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a></div>
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/whitewater-guide.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</th><th><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</th></tr></thead>
           <tbody><tr><td><a href="/rios/sor/t0-rego-de-santar/">T0 Rego de Santar</a></td><td><span class="na">–</span></td><td><span class="na">–</span></td></tr><tr><td><a href="/rios/sor/t1-ambosores/">T1 Ambosores</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/85a5850a-c7fb-11ee-bb4a-83cfa09e51c0" target="_blank" rel="noopener" title="whitewater.guide · T1 Ambosores">↗</a></td><td><a href="https://thetrailcode.com/rios/sor/del-vado-de-rodas-a-ponte-segade" target="_blank" rel="noopener" title="The Trail Code · T1 Ambosores">↗</a></td></tr><tr><td><a href="/rios/sor/t2-clasic/">T2 Clasic</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34d70094-4242-11e8-aa0e-a39cc62111e3" target="_blank" rel="noopener" title="whitewater.guide · T2 Clasic">↗</a></td><td><a href="https://thetrailcode.com/rios/sor/ponte-segade-a-ponte-do-porto" target="_blank" rel="noopener" title="The Trail Code · T2 Clasic">↗</a></td></tr><tr><td><a href="/rios/sor/t3-clasic-lower/">T3 Clasic Lower</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/55f1e7fa-c7ff-11ee-8a92-a72daae948d3" target="_blank" rel="noopener" title="whitewater.guide · T3 Clasic Lower">↗</a></td><td><a href="https://thetrailcode.com/rios/sor/ponte-do-porto-al-refugio-de-ullo" target="_blank" rel="noopener" title="The Trail Code · T3 Clasic Lower">↗</a></td></tr><tr><td><a href="/rios/sor/t4-school-run/">T4 School run</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34d7a724-4242-11e8-aa0e-ab4227ee4bb5" target="_blank" rel="noopener" title="whitewater.guide · T4 School run">↗</a></td><td><a href="https://thetrailcode.com/rios/sor/del-refugio-de-ullo-al-puente-del-sor" target="_blank" rel="noopener" title="The Trail Code · T4 School run">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441" target="_blank" rel="noopener">Sor-Baixo ↗</a><small>Augas de Galicia · con gráfica en la ficha · 0 tramo con medidor propio · 5 orientativos</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -115,7 +115,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Sor","map":[{"id":"sor-t0-rego-de-santar","n":"T0 Rego de Santar","p":"/rios/sor/t0-rego-de-santar/","g":"III-IV","c":"#e0671f","s":[43.53,-7.702],"e":[43.556199,-7.748176],"t":false,"k":null},{"id":"sor-t1-ambosores","n":"T1 Ambosores","p":"/rios/sor/t1-ambosores/","g":"II","c":"#2f9e5b","s":[43.556319,-7.748202],"e":[43.622057,-7.736929],"t":true,"k":null},{"id":"sor-t2-clasic","n":"T2 Clasic","p":"/rios/sor/t2-clasic/","g":"III-IV","c":"#e0671f","s":[43.622057,-7.736929],"e":[43.659945,-7.692374],"t":true,"k":null},{"id":"sor-t3-clasic-lower","n":"T3 Clasic Lower","p":"/rios/sor/t3-clasic-lower/","g":"II-III","c":"#2378c8","s":[43.659945,-7.692374],"e":[43.687732,-7.713321],"t":true,"k":null},{"id":"sor-t4-school-run","n":"T4 School run","p":"/rios/sor/t4-school-run/","g":"II-III","c":"#2378c8","s":[43.687732,-7.713321],"e":[43.69622,-7.710857],"t":false,"k":null}],"flow":[{"id":"sor-t0-rego-de-santar","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":40,"gmin":20,"gmax":35}]},"links":null},{"id":"sor-t1-ambosores","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":30,"gmin":15,"gmax":25}]},"links":null},{"id":"sor-t2-clasic","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":16,"max":40,"gmin":21.5,"gmax":33.5}]},"links":null},{"id":"sor-t3-clasic-lower","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":50,"gmin":20,"gmax":40}]},"links":null},{"id":"sor-t4-school-run","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":20,"max":100,"gmin":30,"gmax":70}]},"links":null}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Sor","map":[{"id":"sor-t0-rego-de-santar","n":"T0 Rego de Santar","p":"/rios/sor/t0-rego-de-santar/","g":"III-IV","c":"#e0671f","s":[43.53,-7.702],"e":[43.556199,-7.748176],"t":false,"k":null},{"id":"sor-t1-ambosores","n":"T1 Ambosores","p":"/rios/sor/t1-ambosores/","g":"II","c":"#2f9e5b","s":[43.556319,-7.748202],"e":[43.622057,-7.736929],"t":true,"k":null},{"id":"sor-t2-clasic","n":"T2 Clasic","p":"/rios/sor/t2-clasic/","g":"III-IV","c":"#e0671f","s":[43.622057,-7.736929],"e":[43.659945,-7.692374],"t":true,"k":null},{"id":"sor-t3-clasic-lower","n":"T3 Clasic Lower","p":"/rios/sor/t3-clasic-lower/","g":"II-III","c":"#2378c8","s":[43.659945,-7.692374],"e":[43.687732,-7.713321],"t":true,"k":null},{"id":"sor-t4-school-run","n":"T4 School run","p":"/rios/sor/t4-school-run/","g":"II-III","c":"#2378c8","s":[43.687732,-7.713321],"e":[43.69622,-7.710857],"t":false,"k":null}],"flow":[{"id":"sor-t0-rego-de-santar","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":40,"gmin":20,"gmax":35}],"references":[{"src":"augas-galicia","id":"30441","api":true,"name":"Augas de Galicia","url":"https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441","label":"Sor-Baixo","note":"Mide mucho más abajo, a unos 17 km en línea recta del desembarque: recoge también el agua que entra por el camino. Es la única estación del río Sor en servicio: la de Mañón ya no aparece en la red."}]},"links":null},{"id":"sor-t1-ambosores","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":30,"gmin":15,"gmax":25}],"references":[{"src":"augas-galicia","id":"30441","api":true,"name":"Augas de Galicia","url":"https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441","label":"Sor-Baixo","note":"Mide mucho más abajo, a unos 10 km en línea recta del desembarque: recoge también el agua que entra por el camino. Es la única estación del río Sor en servicio: la de Mañón ya no aparece en la red."}]},"links":null},{"id":"sor-t2-clasic","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":16,"max":40,"gmin":21.5,"gmax":33.5}],"references":[{"src":"augas-galicia","id":"30441","api":true,"name":"Augas de Galicia","url":"https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441","label":"Sor-Baixo","note":"Mide aguas abajo, a unos 5 km en línea recta del desembarque: recoge también el agua que entra por el camino. Es la única estación del río Sor en servicio: la de Mañón ya no aparece en la red."}]},"links":null},{"id":"sor-t3-clasic-lower","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":10,"max":50,"gmin":20,"gmax":40}],"references":[{"src":"augas-galicia","id":"30441","api":true,"name":"Augas de Galicia","url":"https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441","label":"Sor-Baixo","note":"Mide aguas abajo de este tramo, a unos 2 km en línea recta del desembarque."}]},"links":null},{"id":"sor-t4-school-run","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":20,"max":100,"gmin":30,"gmax":70}],"references":[{"src":"augas-galicia","id":"30441","api":true,"name":"Augas de Galicia","url":"https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441","label":"Sor-Baixo","note":"Mide aguas abajo de este tramo, a unos 1,5 km en línea recta del desembarque."}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -130,6 +130,9 @@
         <a href="/colaboradores/">Colaboradores</a>
         <a href="/libros/">Libros</a>
         <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
         <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
         <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
         <a href="/app-antigua/">App antigua (AppSheet)</a>
@@ -148,7 +151,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=3"></script>
+  <script type="module" src="/js/rio.js?v=6"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

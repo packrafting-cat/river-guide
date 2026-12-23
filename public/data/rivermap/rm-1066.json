@@ -1,0 +1,114 @@
+{
+  "id": "rm-1066",
+  "river": "Große Mühl",
+  "section": "Untere",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    48.4828,
+    14.0042
+  ],
+  "end": [
+    48.431,
+    13.9844
+  ],
+  "km": 9.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 886
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "200",
+    "good": "215",
+    "max": "225",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2,
+        "gmin": 2.15,
+        "gmax": 2.15,
+        "max": 2.25
+      }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "204933",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Teufelmühle",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 7,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1066",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b0439a92-f831-362b-9466-bdaa4057f40d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.3,
+    "matched": true
+  },
+  "page": "/rios/gro-e-muhl/untere-rm1066/",
+  "rivermap": {
+    "id": 1066,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

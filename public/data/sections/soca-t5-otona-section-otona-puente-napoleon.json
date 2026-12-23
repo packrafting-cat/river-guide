@@ -81,7 +81,7 @@
     "min": "7",
     "good": "20-70",
     "max": "150",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -162,7 +162,7 @@
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-en-la-seccion-otona-kobarid",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-soca-otono-section-otona-a-puente-napoleon-parking-posterior-en-el-lado-izquiedo-180216257",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
-    "rivermap": "https://rivermap.org/map/?inf=558#mKx---XwlJwWI6omC87-V7Ey89Ksa",
+    "rivermap": "https://rivermap.org/hinweise.php?id=558",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "video": "https://youtu.be/FTK6jDWQmJ8?si=2WOxGMP7gL06nAQT",
     "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7",

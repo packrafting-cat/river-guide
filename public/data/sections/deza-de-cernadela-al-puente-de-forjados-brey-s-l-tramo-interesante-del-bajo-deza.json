@@ -90,6 +90,18 @@
         "gmin": 22.5,
         "gmax": 65
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30552",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+        "label": "Deza",
+        "note": "La estación está en el desembarque de este tramo.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,

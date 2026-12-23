@@ -1,3 +1,5 @@
+import { embedHtml } from './incrustado.js';
+import { riverMapUrl } from './rivermap-enlace.js';
 // Datos de tramo que se pintan igual en la ficha del mapa (navegador) y en la ficha completa
 // (generada en Node por la sincronización): transporte y duración. Sin dependencias del navegador.
 
@@ -307,10 +309,10 @@ export function reviewedHtml(r) {
 }
 
 // ---------------------------------------------------------------- 39 · canción de Spotify
-export function spotifyHtml(sp, { lazy = true } = {}) {
+export function spotifyHtml(sp) {
   if (!sp?.id) return '';
-  const src = `https://open.spotify.com/embed/track/${encodeURIComponent(sp.id)}?utm_source=generator&amp;theme=0`;
-  return `<div class="tr-spotify"><iframe title="${esc(sp.title ? `Canción del tramo: ${sp.title}` : 'Canción del tramo en Spotify')}" src="${src}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"${lazy ? ' loading="lazy"' : ''}></iframe></div>`;
+  const id = encodeURIComponent(sp.id);
+  return `<div class="tr-spotify">${embedHtml({ site: 'spotify', height: '80', title: sp.title ? `Canción del tramo: ${sp.title}` : 'Canción del tramo en Spotify', src: `https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0`, href: `https://open.spotify.com/track/${id}` })}</div>`;
 }
 
 // ---------------------------------------------------------------- 41 · Topos Dirk©
@@ -320,3 +322,15 @@ export function topoHtml(t, s) {
   return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
 }
 
+
+/** Distintivo de los tramos importados de RiverMap y, si lo señalan como prohibido, su aviso. */
+export function riverMapNote(s) {
+  const r = s.rivermap;
+  if (!r) return '';
+  const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const kind = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' }[r.type];
+  const spots = r.spots && `<span>Pasos concretos:</span> ${e(String(r.spots).replace(/^\(+|\)+$/g, ''))}`;
+  return `<p class="rm-note"><a class="rm-tag" href="${riverMapUrl(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${r.ban
+    ? '<div class="rm-ban"><b>⛔ Posible prohibición.</b> <span>RiverMap señala este tramo como prohibido o ilegal. Comprueba la normativa vigente antes de ir: puede no estar permitido navegarlo.</span></div>' : ''}${r.indirect
+    ? '<p class="note">El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.</p>' : ''}`;
+}

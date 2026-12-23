@@ -1,0 +1,85 @@
+{
+  "id": "rm-1248",
+  "river": "Raccolana",
+  "section": "Centrale Idroelettrica - Ponte SP76 Chiusaforte",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Centrale Idroelettrica",
+  "takeOut": "Ponte SP76 Chiusaforte",
+  "start": [
+    46.3995,
+    13.3231
+  ],
+  "end": [
+    46.4044,
+    13.3171
+  ],
+  "km": 0.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 877
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1248",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a7c7fe50-48d4-4276-bd4b-c1373c4ebd4a"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 0.8,
+    "matched": true
+  },
+  "page": "/rios/raccolana/centrale-idroelettrica-ponte-sp76-chiusaforte-rm1248/",
+  "rivermap": {
+    "id": 1248,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

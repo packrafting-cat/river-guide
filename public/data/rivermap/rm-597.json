@@ -1,0 +1,114 @@
+{
+  "id": "rm-597",
+  "river": "Taravo",
+  "section": "Sous le Pont d'Abra (T40/N196) - Pont de Cassone",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sous le Pont d'Abra (T40/N196)",
+  "takeOut": "Pont de Cassone",
+  "start": [
+    41.8107,
+    8.9576
+  ],
+  "end": [
+    41.7885,
+    8.9217
+  ],
+  "km": 5.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 432
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": "150",
+    "max": "190",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.5,
+        "gmax": 1.5,
+        "max": 1.9
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y862000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y862000101",
+        "label": "Le Taravo à Zigliara [Pont d'Abra]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=597",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5eb70f6d-d61a-3881-923d-c37150b54758.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.6,
+    "matched": true
+  },
+  "page": "/rios/taravo/sous-le-pont-d-abra-t40-n196-pont-de-cassone-rm597/",
+  "rivermap": {
+    "id": 597,
+    "type": "section",
+    "spots": "(IV,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

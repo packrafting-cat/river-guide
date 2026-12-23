@@ -1,17 +1,15 @@
 // Panel de moderación: comentarios pendientes y correcciones propuestas.
 import { pushState, enable } from '/js/push.js?v=3';
+import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
+const api = (path, opts = {}) => request(`/api/community/${path}`, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
-const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',lists:'Publicar sus listas de ríos',other:'Otros ajustes'};
-const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo','lists']);
+const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',lists:'Publicar sus listas de ríos',top5:'Enseñar su top 5 en la ficha',other:'Otros ajustes'};
+const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo','lists','top5']);
 const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 // «Completa tu ficha»: campos propuestos y fila lista para pegar en «Compañeros» (Qué aporta · … · Instagram · Web / blog · YouTube · Wikiloc).
 const PF=[['who','Quién lo envía'],['about','Presentación (→ Qué aporta)'],['zone','Dónde rema'],['boat','Packraft o kayak (→ Packrafts)'],['instagram','Instagram'],['web','Web / blog'],['youtube','YouTube'],['wikiloc','Wikiloc'],['strava','Strava (sin columna: va en notas)']];
@@ -28,7 +26,7 @@ function cpItem(c,closed=false){
  const p=c.payload?.photo, image=https(p?.url||c.payload?.url), source=https(p?.source);
  const automatic=autoKinds.has(c.kind);
  const isPrivacy=c.kind==='unpublish'||c.kind==='noindex';
- const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':c.kind==='lists'?'Comprueba que lo envía la propia persona. Al aprobar, estas listas sustituyen a las que haya en su ficha.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
+ const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':c.kind==='top5'?'Comprueba que esa cuenta es de esta persona (arriba sale el nombre de la cuenta). Solo se aprueba una vez: después, sus cambios salen al momento.':c.kind==='lists'?'Comprueba que lo envía la propia persona. Al aprobar, estas listas sustituyen a las que haya en su ficha.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
  return `<div class="item cp-proposal-item"><div class="meta"><span class="tag">Compañero</span><b>${esc(c.label)}</b> · ${esc(cpKinds[c.kind]||c.kind)} · ${date(c.date)}${closed?`<span class="tag ${c.status==='done'?'okk':'rej'}">${c.status==='done'?'✓ aprobada / hecha':'descartada'}</span>`:''}<a class="goto" href="/companeros/${encodeURIComponent(c.companion)}/" target="_blank" rel="noopener">Abrir perfil ↗</a></div>
  ${c.name||c.email?`<p class="meta">Propuesta por ${esc(c.name||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`:''}
  ${c.text?`<p>${esc(c.text)}</p>`:''}
@@ -69,12 +67,6 @@ window.rgPreviewCover=async(id,b)=>{
   catch(e){alert(e.message);b.disabled=false;}
 };
 
-function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
-$('#conn').addEventListener('click', async () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
 
 async function setStatus(kind, id, status) {
   if(kind==='companion'&&status==='done'&&!confirm('¿Confirmas que has revisado la propuesta, incluida la identidad y los permisos?'))return;
@@ -97,8 +89,7 @@ window.rgSet = setStatus;
 async function load() {
   const all = $('#showAll').checked;
   const r = await api(all ? 'admin?all=1' : 'admin').catch(() => null);
-  if (!r || !r.ok) { setConn(false); return; }
-  setConn(true);
+  if (!r || !r.ok) { $('#moderation-result').textContent = 'No se han podido leer los datos. Recarga la página.'; return; }
   const d = await r.json();
   $('#tR').textContent = d.totals.ratings; $('#tC').textContent = d.totals.comments; $('#tV').textContent = d.totals.votes;
   $('#comments').innerHTML = d.comments.length ? d.comments.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')}${goto(c.sid)}</div><p>${esc(c.text)}</p>
@@ -125,7 +116,7 @@ $('#dev').addEventListener('click', async () => {
     let st = await pushState();
     if (!st.subscribed) { await enable(false); st = await pushState(); }
     const on = !st.admin;
-    const r = await fetch('/api/push/admin', { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: st.endpoint, on }) });
+    const r = await request('/api/push/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: st.endpoint, on }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'error');
     paintDev(on);
@@ -133,7 +124,7 @@ $('#dev').addEventListener('click', async () => {
 });
 function paintDev(on) { const b = $('#dev'); b.className = on ? 'on' : ''; b.textContent = on ? '🔔 Avisos activados aquí' : '🔔 Avisos en este dispositivo'; }
 
-fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); load(); }).catch(load);
+fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); }).catch(() => {}).then(() => gate('comunidad', load));
 pushState().then((st) => paintDev(!!st.admin)).catch(() => {});
 
 

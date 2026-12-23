@@ -81,7 +81,7 @@
     "min": "7",
     "good": "20-70",
     "max": "150",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -116,6 +116,14 @@
     "stations": [
       {
         "src": "arso",
+        "id": "H8080",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
+        "label": "Kobarid"
+      },
+      {
+        "src": "arso",
         "id": "H8060",
         "api": true,
         "name": "ARSO (Eslovenia)",
@@ -147,7 +155,7 @@
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-sprenica-1-tronovo1-180206198",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1CIhV0v0QCoDubqfQMftGmAgiSwaapUo",
-    "rivermap": "https://rivermap.org/map/?inf=557#mKx---XwltwWM6YmC5EMV7Ey8mC7a",
+    "rivermap": "https://rivermap.org/hinweise.php?id=557",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
     "photos2": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8",

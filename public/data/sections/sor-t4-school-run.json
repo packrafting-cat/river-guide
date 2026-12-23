@@ -79,6 +79,17 @@
         "gmin": 30,
         "gmax": 70
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30441",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
+        "label": "Sor-Baixo",
+        "note": "Mide aguas abajo de este tramo, a unos 1,5 km en línea recta del desembarque."
+      }
     ]
   },
   "profileRef": null,

@@ -65,7 +65,7 @@
     "min": "14",
     "good": "18-26",
     "max": "30",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
@@ -112,7 +112,7 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-isabena",
     "wikiloc": "https://loc.wiki/t/250928098?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1oydrvgXp2oDlIK8M-XjB89365wkzWRU",
-    "rivermap": "https://rivermap.org/map/?inf=5115#sKw---9BN0MTcZrms0nP-29XL3OO",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5115",
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928098.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/250928098.kml",

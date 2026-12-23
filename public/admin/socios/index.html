@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Socios · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; }
+    header a { color: #fff; }
+    main { max-width: 760px; margin: 0 auto; padding: 14px 14px 90px; }
+    button, select, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer; background: #dfe8ec; color: #1d2b33; text-decoration: none; display: inline-flex; align-items: center; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #e7a400; outline-offset: 2px; }
+    .on, .ok { background: #237046; color: #fff; } .off, .no { background: #b03426; color: #fff; }
+    [hidden] { display: none !important; }
+    h2 { margin: 24px 0 8px; font-size: 17px; }
+    .item { background: #fff; border-radius: 10px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 1px 2px #0002; border-left: 5px solid #cfd9de; overflow-wrap: anywhere; }
+    .item.l0 { border-left-color: #b03426; }
+    .item .where { font-weight: 700; color: #0d5f82; }
+    .meta { font-size: 14px; color: #52626c; margin: 2px 0; }
+    .late { color: #b03426; font-weight: 700; }
+    .text { margin: 8px 0; white-space: pre-line; }
+    .box { background: #fff; border-radius: 10px; padding: 12px 14px; margin: 12px 0; box-shadow: 0 1px 2px #0002; }
+    .box summary { cursor: pointer; font-weight: 700; color: #0d5f82; min-height: 32px; }
+    .box label, .item label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; margin: 8px 0; }
+    input, textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid #8a9ca7; border-radius: 8px; background: #fff; color: inherit; }
+    .item label.tick, .box label.tick { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-size: 16px; }
+    .tick input { width: 22px; height: 22px; flex: none; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; } .filters [aria-pressed=true] { background: #0d4f6c; color: #fff; }
+    .bar { position: fixed; inset: auto 0 0; background: #fff; box-shadow: 0 -2px 8px #0002; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 10px; justify-content: center; }
+    dialog { width: min(620px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); border: 0; border-radius: 12px; padding: 16px; color: inherit; } dialog::backdrop { background: #0b2230aa; }
+    dialog h2 { margin-top: 0; } dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 10px; font-size: 14px; } dialog dd { margin: 0; overflow-wrap: anywhere; } dt { font-weight: 700; }
+    iframe { width: 100%; height: min(430px, 48dvh); border: 1px solid #cfd9de; border-radius: 8px; background: #fff; }
+    .sent { border-left-color: #e7a400; }
+    .empty { color: #52626c; }
+    #msg { min-height: 24px; }
+    a { color: #0d5f82; }
+    .live { border-left-color: #237046; }
+  </style>
+</head>
+<body>
+  <header><h1>Socios</h1><a href="/admin/">Administración</a>
+    <button type="button" id="conn" class="off">○ Sin entrar</button></header>
+  <main>
+    <p id="sum"></p>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <details class="box" id="paste"><summary>Añadir desde la hoja de altas</summary>
+      <p>Copia las filas enteras de la hoja y pégalas aquí. Solo se usan el nombre, el email, el número de socio y si ha pagado. El DNI, el teléfono y la dirección no salen de este dispositivo.</p>
+      <label>Filas copiadas<textarea id="rows" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
+      <div id="read"></div>
+    </details>
+    <details class="box" id="one"><summary>Añadir a una persona</summary>
+      <form><label>Nombre<input name="name" maxlength="40" required autocomplete="off"></label><label>Email<input name="email" type="email" maxlength="120" required autocomplete="off"></label>
+        <label>Número de socio<input name="number" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label class="tick"><input type="checkbox" name="paid"> Ha pagado la cuota</label><button class="ok">Añadir</button></form>
+    </details>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </main>
+  <div class="bar" id="bar" hidden><button type="button" class="ok" id="go"></button></div>
+  <dialog id="mail" aria-labelledby="mailT"><h2 id="mailT"></h2><dl><dt>Para</dt><dd id="mTo"></dd><dt>Asunto</dt><dd id="mSub"></dd></dl><iframe id="mBody" sandbox title="Vista previa del email"></iframe>
+    <div class="acts" id="mNav"><button type="button" id="prev">← Anterior</button><button type="button" id="next">Siguiente →</button></div>
+    <p id="mMsg" role="status" aria-live="polite"></p>
+    <div class="acts"><button type="button" class="ok" id="send"></button><button type="button" id="close">Cerrar</button></div></dialog>
+  <script type="module" src="/admin/socios/socios.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "id": "rm-3021",
+  "river": "Rabbi",
+  "section": "Bivio per Fiumicello - Premilcuore",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bivio per Fiumicello",
+  "takeOut": "Premilcuore",
+  "start": [
+    43.9524,
+    11.7472
+  ],
+  "end": [
+    43.9763,
+    11.7767
+  ],
+  "km": 4.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1267
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3021",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/40323144-9e10-30fa-86d0-c7f7cc9028f3"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.3,
+    "matched": true
+  },
+  "page": "/rios/rabbi/bivio-per-fiumicello-premilcuore-rm3021/",
+  "rivermap": {
+    "id": 3021,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

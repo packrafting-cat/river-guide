@@ -61,17 +61,9 @@
         "src": "Rivermap",
         "on": "h",
         "min": -0.5,
-        "gmin": 0.25,
-        "gmax": 0.25,
+        "gmin": -0.25,
+        "gmax": -0.25,
         "max": null
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": -0.5,
-        "max": 0.1,
-        "gmin": -0.375,
-        "gmax": -0.075
       }
     ],
     "references": [
@@ -101,7 +93,7 @@
   "videos": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-serchio-apeninos-toscana-italiana",
-    "rivermap": "https://rivermap.org/map/?inf=3094",
+    "rivermap": "https://rivermap.org/hinweise.php?id=3094",
     "riverApp": "https://www.riverapp.net/en/river/5ab109405782af191847d4d6",
     "trailCode": "https://thetrailcode.com/rios/serchio/castelnuovo-a-campia"
   },

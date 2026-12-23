@@ -74,16 +74,6 @@
     "good": "24-95",
     "max": "150",
     "units": null,
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 4,
-        "gmin": 24,
-        "gmax": 95,
-        "max": 150
-      }
-    ],
     "station": {
       "src": "hubeau",
       "id": "U214201001",
@@ -117,7 +107,7 @@
     "blog": "https://blog.packrafting.cat/packrafting-rio-doubs-de-soubey--camping-tariche-frontera-suiza-francia",
     "wikiloc": "https://fr.wikiloc.com/itineraires-rafting/bikerafting-packrafting-doubs-river-soubey-a-camping-177801176",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WoqJ5CpUdQbNa86FtLy9-h-TVZ7xry8",
-    "rivermap": "https://rivermap.org/map/?inf=22#mKr---WUXRAv4Sf_Qx1p7Ey2Cl3a",
+    "rivermap": "https://rivermap.org/hinweise.php?id=22",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/doubs",
     "photos": "https://photos.app.goo.gl/kVpjdvkGBMta2cdu9",
     "riverApp": "https://www.riverapp.net/en/river/51e0360de4b0de39d23d7625",

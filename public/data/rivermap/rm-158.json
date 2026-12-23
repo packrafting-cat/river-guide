@@ -1,0 +1,102 @@
+{
+  "id": "rm-158",
+  "river": "Wutach",
+  "section": "Mittlere Wutach / Wanderstrecke (Schattenmühle - Wutachmühle)",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Schattenmühle",
+  "takeOut": "Wutachmühle",
+  "start": [
+    47.843,
+    8.319
+  ],
+  "end": [
+    47.8487,
+    8.4499
+  ],
+  "km": 13.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 159
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "90",
+    "good": "125",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.25,
+        "gmax": 1.25,
+        "max": 1.6
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=158",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/78a335a3-6cf1-5e87-99d8-4d6fbef3c823.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 13.3,
+    "matched": true
+  },
+  "page": "/rios/wutach/mittlere-wutach-wanderstrecke-schattenmuhle-wutachmuhle-rm158/",
+  "rivermap": {
+    "id": 158,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

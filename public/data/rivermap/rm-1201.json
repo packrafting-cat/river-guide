@@ -1,0 +1,85 @@
+{
+  "id": "rm-1201",
+  "river": "Avisio",
+  "section": "Basso (Pozzolago - Lavis)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pozzolago",
+  "takeOut": "Lavis",
+  "start": [
+    46.1673,
+    11.2332
+  ],
+  "end": [
+    46.1379,
+    11.118
+  ],
+  "km": 11.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 910
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1201",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/05c0f5ff-0f90-40a4-8405-eb7d10bc5cdd"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.9,
+    "matched": true
+  },
+  "page": "/rios/avisio/basso-pozzolago-lavis-rm1201/",
+  "rivermap": {
+    "id": 1201,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

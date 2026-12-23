@@ -1,0 +1,127 @@
+{
+  "id": "rm-290",
+  "river": "Borrey",
+  "section": "Sous la cascade de la Roche Lamartine - Pont d'Oisselaz",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sous la cascade de la Roche Lamartine",
+  "takeOut": "Pont d'Oisselaz",
+  "start": [
+    46.0834,
+    5.5218
+  ],
+  "end": [
+    46.1024,
+    5.5269
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 290
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "7",
+    "good": "16",
+    "max": "25",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 16,
+        "gmax": 16,
+        "max": 25
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOhbzKCAo-9B7zFHfktpxEblNXes1HhvWZKGihMIlHhO4wE32gCwlRb8HhsTPjap3hGBpZxDxgipSrOPF6u34aUL6Rqw4MwF26EHcSRCeK3dpVf0TLA",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOhbzKCAo-9B7zFHfktpxEblNXes1HhvWZKGihMIlHhO4wE32gCwlRb8HhsTPjap3hGBpZxDxgipSrOPF6u34aUL6Rqw4MwF26EHcSRCeK3dpVf0TLA",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOhbzKCAo-9B7zFHfktpxEblNXes1HhvWZKGihMIlHhO4wE32gCwlRb8HhsTPjap3hGBpZxDxgipSrOPF6u34aUL6Rqw4MwF26EHcSRCeK3dpVf0TLA",
+    "https://lh3.googleusercontent.com/pw/AP1GczNvVjEJd0hOvIQ3N3Pv8EZ27jvF7OZnZq0GoE9nSnXYzWHfoz-jA1vYxo5JLkPHSdRwyrsyO_lh8izuFSNaVUWuxdMyucesqkBBviolzzhC1R3W0164",
+    "https://lh3.googleusercontent.com/pw/AP1GczMXzRC3gHuDIl80r6A18MkKX6as-9LeTlqq8AuVKRPWu-qzvn87f2nyEcT1yIFHu3JCfM5DI26G9K0qLVpcdHxCCdahkXJTYnoiAXU9M93h1y4U56e4",
+    "https://lh3.googleusercontent.com/pw/AP1GczM2CtQuygEyBlPcBcphIiPIkC-1NHLzMkmA52ko2FikaKEWwSRNSGHpCAx8kXgcWIQ6BfsS6Uu1EyANJz-SvhSiYOg9b_YP_nkfVh1SLy5hy4zfosX2",
+    "https://lh3.googleusercontent.com/pw/AP1GczPM4AFeXYHpyMRlDfmlZDgiJi9jYFaOBMmUfOF7tZJqulv1sGHU2PjX42dU3f6nP4oXDdn3Dd6k4h9VVa2f3BqtSahcGV5Ngsa7RERky5f7d5dzf2FF",
+    "https://lh3.googleusercontent.com/pw/AP1GczPrgCzjDcp8OGB6ibKrfcUqkKnKkXzzdJG7b9Ey31Aaw2eUbOO8YHVFkoroNMCuLvU3SfFCc2gw3wMM_lq-P3VsGQow3csMrtt0odtWW95YO0OIABok",
+    "https://lh3.googleusercontent.com/pw/AP1GczM7onEtkioqY3anSjuwD798S4tQdH57M7GfEdTSYh-Ra52Q6I55JPMVtHg29V46P4rqhYWW0CFEtF4bYR_2ZlNhRkQbGfCE33JNLaJF-RzT7ETllG4G",
+    "https://lh3.googleusercontent.com/pw/AP1GczNY0FtSbOp3v3VdffqzBxIi9RxFQjZP6vTlUzCe-mD6D2kp0UtflFGp5bWWqJyAivmXUCNr3AhuEhyPBH-wbyVBtwReK6gcEUBaPwJ5t2SD9xhJNpjg",
+    "https://lh3.googleusercontent.com/pw/AP1GczNgW2_FXH7fNfyv4aDAXwavnVShGpmLXnDtORjc4VxS8wf_b0EeLb-xl12rK50os7cGFB9vXo-W2IfTBxvP5V9hClCsZ8xRU2rajKlJlS9gM1D9EITz",
+    "https://lh3.googleusercontent.com/pw/AP1GczNXgN88-ismghR1V2DXy0ldx-DkVS4QdvK_SCaloNhI3RB_Hatkhy9OyMggQ6fcgzM-mbBtU6oY4B-YBncRVTtTRPW3MR9NstJyT0tJ64up4ui3deLR",
+    "https://lh3.googleusercontent.com/pw/AP1GczN7Ng7P5L7ZaVt4g6IXF1fGBLsBQGjxon9HwVhSnjEdqVHGkc5PnXe7PIxkbwIxdwWCKZLtqXSw-oomCdd0EfHr_6Qts_63SY49pBsBpm1aWrK2dg1a",
+    "https://lh3.googleusercontent.com/pw/AP1GczPSgB7XG3J08JwwTyl2UnlZVGvmlRID1br1ydONb2yIqcKM-cjRB-22d8GJbpA20_vcGih7u1pCcRRaBZi6_w7X39-H5GyAijcvvR1SRNjEl_VgxJEy",
+    "https://lh3.googleusercontent.com/pw/AP1GczPIYTd82juQfJF8q19jTjzFrFJtZYm6QnsXCF3ul3jAvUqHF0w9IsB8WSVhRUsFsg-iQITju_PKR5P0OjulIb4ddyoSBhjEibVyRI7b7oavrcT7KOhP",
+    "https://lh3.googleusercontent.com/pw/AP1GczNSobr2nsCz42NGeOPWy8mcdsAWcBod_SNu27oC533a6B84mWOW9V9fwPrEIA1OneDybDuEbjelHcF7GOI6v12peWbCpCdiD5CKqmNMwMnnIxqEfrZY",
+    "https://lh3.googleusercontent.com/pw/AP1GczNcM0PRTqfiW01PPmcL3tAqguol9dtkJn0yFZBfFJAyIsvCwaCujtllgVWHvVJVCnuFGkYNu3jMaLiM3bt_KhzUvxQRfHPQyqtzc9P7JbyTq6YI8yvj",
+    "https://lh3.googleusercontent.com/pw/AP1GczOlRQVMMCugd8DQ2zAFDLsHFB3PiZWILFx_l6okQhSdccA-sYZDXji8sJOoQL2jwr3Ji6fgwS72ssx0czi0Q2h4r44CuSVhb_ZrrsL3SLhaM3Nah-JL",
+    "https://lh3.googleusercontent.com/pw/AP1GczPoeQ8wMTnJd144bEgmJ5Y7eAG7ecruantOKFRdapC64hZExU3xbi2DCaqMEV_2sVpwyNH67pVFCbiUyWNwWewk9eTxC7ZUTEeyN4DEs1XOrI_1XxkH",
+    "https://lh3.googleusercontent.com/pw/AP1GczPZfDOw_QMFigQkNrW0nys1Z5Hw_Ag8esRm3oLd13b8Ufnhsieop6XnBMoUWoIEmAtSovDzrbYvP1QVZ3uN6E5QOF46ptyLUhQYoewUwJkObBHhoL1h",
+    "https://lh3.googleusercontent.com/pw/AP1GczPFHwzn7d4kxQHqdKmO3cVTHPfgs-CFOwDscrt_cy9R-XtwBTIC-sashjs7nbQX2_VnuasFSdRQbWxX5rvbuh7tA6haWYjXpoVjNqR-Beu_v7QY58_F",
+    "https://lh3.googleusercontent.com/pw/AP1GczPr-5rJKdggEvUjUWZ8M_bRybN3NaLaztBhprT070CzPHVBTVw3xo51KHp_3c0uWbqW0Kpog0XmH2_Jq7UWGTopzZ1eZxg2OHcxGlNr2kR5bnt2KtN1",
+    "https://lh3.googleusercontent.com/pw/AP1GczMFpFc2DHuWUEfGYvYfJClA_dSOXcgAD_z1IpdqU6LtbqZaN0TyGDk3iOj3u5BCRueWq1BiegUb7irAuTTUXXf2F31TmROcfIyYcnEKAv2Qz8fcUs2l",
+    "https://lh3.googleusercontent.com/pw/AP1GczOvdE_1rIxCJCA-wr8JyyNCORk7N5KWgzLe_GuZefDBnB8NwMisSpdxGNheVINEAxlXeEzFFX8uKz6aI2qRu4e0G0-Z-WXYp-RXOUH3vteO8lw1SS3L",
+    "https://lh3.googleusercontent.com/pw/AP1GczNH2l8bo3AYs9jrdkvfFW7CPPYMPciJVvC_2fBh97OmtPLZlZK4oa7QGuHq70Ds7aAOkqTvwAkPtfc-2j7ZpXSBOHwgwQESzK4OUYFBgBwUMGeaWM2S",
+    "https://lh3.googleusercontent.com/pw/AP1GczMgRQhOuNzPJU23n5OmGEYq1xgxYDs3WKS9Ok0fnSEoX6CXGdGjkDOsI_ONGhI1nR0_MA_rEd32SDLg_NexBVe1MPgsXeG1yC3XMQrJU3XJCb2ETE2L"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=290",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/af5d895c-f9da-3cc9-b1eb-c6f6e4ccdd5b.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.5,
+    "matched": true
+  },
+  "page": "/rios/borrey/sous-la-cascade-de-la-roche-lamartine-pont-d-oisselaz-rm290/",
+  "rivermap": {
+    "id": 290,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

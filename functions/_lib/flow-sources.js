@@ -55,6 +55,7 @@ function localToUtc(str, tz) {
 
 import { dhmz } from './flow-dhmz.js';
 import { smhi, syke, nve } from './flow-nordic.js';
+import { augasGalicia } from './flow-meteogalicia.js';
 
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
@@ -288,23 +289,7 @@ export const SOURCES = {
     },
   },
   // ------------------------------------------------------------------ España · Galicia-Costa (Augas de Galicia / MeteoGalicia)
-  'augas-galicia': {
-    name: 'Augas de Galicia · MeteoGalicia', country: 'España',
-    license: 'Servicio JSON público y gratuito de la red de aforos de MeteoGalicia y Augas de Galicia (con clave de usuario)', credit: 'MeteoGalicia · Augas de Galicia (Xunta de Galicia)', home: 'https://servizos.meteogalicia.gal/mgafos/estacions/estacions.action?request_locale=es',
-    page: (id) => `https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=${id}`,
-    // Solo el estado actual (último caudal y nivel): la serie se forma con las lecturas que guardamos.
-    // Clave personal en la variable secreta METEOGALICIA_KEY de Cloudflare Pages (no va nunca en el código).
-    async fetch(id, since, env) {
-      if (!env?.METEOGALICIA_KEY) throw new Error('Falta la clave de MeteoGalicia (METEOGALICIA_KEY)');
-      const j = await getJson(`https://servizos.meteogalicia.gal/mgafos/json/estadoActual.action?cod=${encodeURIComponent(env.METEOGALICIA_KEY)}&idEst=${encodeURIComponent(id)}`);
-      const e = (j.listEstadoActual || []).find((x) => String(x.idEstacion) === String(id)) || (j.listEstadoActual || [])[0];
-      if (!e) throw new Error(`MeteoGalicia: sin datos de la estación ${id}`);
-      const t = Date.parse(`${String(e.dataUTC).slice(0, 19)}Z`);
-      const q = num(e.valorCaudal);
-      const h = num(e.valorNivel);
-      return { points: [{ t, q: q == null || q <= -9999 ? null : q, h: h == null || h <= -9999 ? null : h / 100 }] }; // nivel en cm
-    },
-  },
+  'augas-galicia': augasGalicia, // flow-meteogalicia.js (clave en METEOGALICIA_KEY)
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',

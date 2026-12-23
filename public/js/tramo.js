@@ -1,5 +1,6 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
+import './incrustado.js'; // Spotify, Google y Wikiloc: se cargan al pulsar
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
@@ -10,7 +11,7 @@ import { mountDescents } from './descensos.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=10';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=12';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
@@ -19,7 +20,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const fmt = (n, d = 0) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
 // Trazado por el cauce (si existe); lo usan el mapa, el perfil y el GPX.
 const trackPromise = data.track
-  ? fetch(`/data/tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  ? fetch(`/data/${/^rm-/.test(data.id) ? 'rivermap/' : ''}tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   : Promise.resolve(null);
 
 // Variantes del tramo (otros embarques y desembarques): su trazado se pide al usarlo.

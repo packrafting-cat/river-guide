@@ -169,7 +169,7 @@
     "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-kayak-llavorsi-pont-de-gulleri-santuari-darbolo-monestir-de-santa-maria-de-gerri-ortone-146116606",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VV7HfxJk69DHp85H9WssJ_65pBaLYK8",
-    "rivermap": "https://rivermap.org/map/?inf=1569#mKu---XFejRq4B1fmWvH-tZgGvrq",
+    "rivermap": "https://rivermap.org/hinweise.php?id=1569",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/noguera-pallaresa/parcours:903",
     "video": "https://youtu.be/8ZDYsMLsoqg?si=fmHIwGACtv0qK1-e",
@@ -231,10 +231,10 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 8.5,
-    "max": 12.5,
-    "text": "8,5–12,5 h (varias jornadas)",
-    "basis": "pendiente media de 7,2 m/km y dificultad"
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 8,4 m/km y dificultad"
   },
   "variants": [
     {
@@ -279,10 +279,10 @@
         42.323656,
         1.065907
       ],
-      "km": 0,
+      "km": 28.23,
       "grade": "III-IV",
       "done": false,
-      "track": false,
+      "track": true,
       "gps": false,
       "loop": false,
       "days": [],

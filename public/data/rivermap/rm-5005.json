@@ -1,0 +1,114 @@
+{
+  "id": "rm-5005",
+  "river": "Gave d'Aspe",
+  "section": "Etsaut - Bedous",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Etsaut",
+  "takeOut": "Bedous",
+  "start": [
+    42.9107,
+    -0.5708
+  ],
+  "end": [
+    42.9702,
+    -0.61
+  ],
+  "km": 8.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1574
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "55",
+    "good": "75",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.55,
+        "gmin": 0.65,
+        "gmax": 0.85,
+        "max": null
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q633252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q633252001",
+        "label": "Le Gave d'Aspe à Osse-en-Aspe [Bedous]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5005",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bbe7b14e-b706-46fd-a614-5c471f8e464a.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.7,
+    "matched": true
+  },
+  "page": "/rios/gave-d-aspe/etsaut-bedous-rm5005/",
+  "rivermap": {
+    "id": 5005,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

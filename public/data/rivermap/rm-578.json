@@ -1,0 +1,114 @@
+{
+  "id": "rm-578",
+  "river": "Tavignano",
+  "section": "Gorge (Ernella - Pont de la N200)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ernella",
+  "takeOut": "Pont de la N200",
+  "start": [
+    42.2073,
+    9.3432
+  ],
+  "end": [
+    42.1817,
+    9.3867
+  ],
+  "km": 7.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 514
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "125",
+    "good": "170",
+    "max": "230",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.25,
+        "gmin": 1.7,
+        "gmax": 1.7,
+        "max": 2.3
+      }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y911000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y911000201",
+        "label": "Le Tavignano à Antisanti - Pont du Faïo",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=578",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b0c23e94-04e0-4842-88f4-7ed0e6ee1c25.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.9,
+    "matched": true
+  },
+  "page": "/rios/tavignano/gorge-ernella-pont-de-la-n200-rm578/",
+  "rivermap": {
+    "id": 578,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

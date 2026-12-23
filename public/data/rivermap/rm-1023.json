@@ -1,0 +1,102 @@
+{
+  "id": "rm-1023",
+  "river": "Erlauf",
+  "section": "Vordere Tormäuer (Standardstrecke)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.8772,
+    15.2696
+  ],
+  "end": [
+    47.9168,
+    15.1837
+  ],
+  "km": 10.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 811
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8,5",
+    "good": "18",
+    "max": "24",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8.5,
+        "gmin": 18,
+        "gmax": 18,
+        "max": 24
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1023",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4c21c9b5-bf9c-4416-8386-bf1bb74dd61f.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.3,
+    "matched": true
+  },
+  "page": "/rios/erlauf/vordere-tormauer-standardstrecke-rm1023/",
+  "rivermap": {
+    "id": 1023,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

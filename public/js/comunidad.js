@@ -1,3 +1,6 @@
+import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=1';
+import { mountKnow } from './conocen.js?v=1';
+import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
@@ -65,9 +68,10 @@ export function communityBar(d) {
     <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
     ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
-    <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
+    ${/^rm-/.test(d.id) ? '' : `<a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>`}
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
-    ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
+    <button type="button" class="cm-btn" data-danger title="¿Has visto un árbol cruzado u otro peligro? Avisa a los demás">⚠️ <span>Avisar de un peligro</span></button>
+    ${published(d) || /^rm-/.test(d.id) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
   </div>`;
 }
 
@@ -101,7 +105,7 @@ export function supportBlock({ heading = 'h3' } = {}) {
       <a class="btn" href="${SUPPORT.member}" target="_blank" rel="noopener">🛶 Hazte socio</a>
       <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Unirme al WhatsApp</a>
       <a class="btn" href="${SUPPORT.whatsappInfo}" target="_blank" rel="noopener">Comunidad de WhatsApp: qué es</a>
-      <a class="btn" href="/borradores/">♥ Vota los próximos artículos</a>
+      <a class="btn" href="/participa/#pa-articulos">♥ Vota los próximos artículos</a>
       <a class="btn" href="${SUPPORT.instagram}" target="_blank" rel="noopener">✉️ Contacto</a>
     </div>
   </section>`;
@@ -124,17 +128,19 @@ function correctionDialog(d) {
     <form class="cm-fix" novalidate>
       <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; hay un árbol atravesado en el km 4 (fecha)…"></textarea></label>
       <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      ${creditHtml()}
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cm-actions"><button type="submit" class="btn primary">Enviar</button></div>
       <p class="cm-msg" role="status"></p>
     </form>`);
   const f = dlg.querySelector('form.cm-fix');
+  mountCredit(f);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = f.querySelector('.cm-msg');
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, cid: cid(), web: f.web.value }) }).catch(() => null);
+    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, credit: readCredit(f), cid: cid(), web: f.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
@@ -265,10 +271,13 @@ export function bindCommunity(root, d) {
     });
     const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
+    mountHazards(bar, d.id);
+    bar.querySelector('[data-danger]')?.addEventListener('click', () => hazardDialog(d, cid(), () => mountHazards(bar, d.id)));
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }
   // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
+  if (block) mountCredits(block, d.id).then(() => mountKnow(block, d.id));
   if (block) { bindForm(block, d); loadBlock(block, d); }
 }
 

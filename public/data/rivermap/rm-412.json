@@ -1,0 +1,98 @@
+{
+  "id": "rm-412",
+  "river": "Esteron",
+  "section": "Vascognes - Le Ranc",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Vascognes",
+  "takeOut": "Le Ranc",
+  "start": [
+    43.8535,
+    6.9311
+  ],
+  "end": [
+    43.8549,
+    7.0439
+  ],
+  "km": 12.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 383
+  },
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y642401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y642401001",
+        "label": "L'Esteron à Sigale [Pont du Coude]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=412",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5b5c587a-f254-3964-a2fc-51b9aab2d0d0"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.8,
+    "matched": true
+  },
+  "page": "/rios/esteron/vascognes-le-ranc-rm412/",
+  "rivermap": {
+    "id": 412,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}
