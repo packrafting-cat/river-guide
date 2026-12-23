@@ -39,6 +39,13 @@ a { color: var(--accent-ink); }
 .mainnav { display: flex; gap: 4px; }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
+/* «Cómo funciona» (js/lang.js): texto en el menú de hamburguesa, solo «?» en la barra ancha. */
+.nav-how b { display: none; }
+@media (min-width: 1501px) {
+  .mainnav .nav-how { display: grid; place-items: center; box-sizing: border-box; width: 32px; padding: 0; border: 1px solid rgba(255,255,255,.35); }
+  .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 1501px) and (max-width: 1700px) { .mainnav > a:not([class*=nav-]) { padding-inline: 8px; } }
 
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }

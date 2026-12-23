@@ -1,6 +1,10 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas) y menú de hamburguesa en móvil.
 import './app-links.js';
 import { initMensajes } from './mensajes.js?v=1';
+import { initWelcome, openWelcome } from './bienvenida.js?v=1';
+
+// La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
+const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);
 
 // Menú de hamburguesa (mobile first): en pantallas estrechas el menú principal se abre como un panel.
 const bar = document.querySelector('.topbar');
@@ -9,6 +13,18 @@ const nav = bar?.querySelector('.mainnav');
 const calendarLabels = {es:'Calendario y eventos',ca:'Calendari i esdeveniments',en:'Calendar & events',fr:'Calendrier et événements',it:'Calendario ed eventi'};
 const calendarLocale = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
 nav?.querySelectorAll('a[href]').forEach(a => { if (/\/(?:calendario)\/$/.test(new URL(a.href, location.href).pathname)) a.textContent = calendarLabels[calendarLocale]; });
+// «Cómo funciona»: vuelve a abrir la bienvenida, en el menú y en el pie. Se añade aquí porque las páginas son estáticas.
+const howTo = () => {
+  const a = document.createElement('a');
+  a.href = '/?bienvenida=1'; a.append(Object.assign(document.createElement('span'), { textContent: 'Cómo funciona' }));
+  a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openWelcome(); });
+  return a;
+};
+// En pantallas anchas el menú ya va lleno: ahí queda solo el «?» (css/app.css).
+const inMenu = howTo(), mark = document.createElement('b');
+mark.textContent = '?'; mark.setAttribute('aria-hidden', 'true'); inMenu.className = 'nav-how'; inMenu.title = 'Cómo funciona'; inMenu.prepend(mark);
+nav?.querySelector('#lang-sw')?.before(inMenu);
+document.querySelector('footer nav:not(.social)')?.prepend(howTo());
 if (bar && nav && !bar.querySelector('.nav-toggle')) {
   nav.id ||= 'mainnav';
   const t = document.createElement('button');
@@ -45,4 +61,5 @@ if (box) {
 }
 
 // Mensajes destacados y campana (después del menú: la campana se coloca junto a su botón).
-initMensajes();
+// La invitación a la bienvenida espera a los mensajes: nunca salen los dos a la vez.
+initWelcome(opened, initMensajes());
