@@ -9,6 +9,7 @@ import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
+import { abreCapa, cierraCapa } from './atras.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=5';
@@ -62,7 +63,7 @@ function syncUrl() {
   const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
   if ([...other].sort().join() !== 'puntos,trazados') p.set('capa', other.join(',') || 'ninguna');
   const qs = p.toString();
-  history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  history.replaceState(history.state, '', qs ? `?${qs}` : location.pathname);
 }
 
 // ------------------------------------------------------------------ mapa
@@ -579,7 +580,13 @@ function toggleDrawer(id, force) {
   const open = force ?? el.hidden;
   el.hidden = !open;
   if (id === 'filters') $('#btn-filters').setAttribute('aria-expanded', open);
-  if (open && id === 'filters' && window.innerWidth < 720) closeDetail();
+  if (id !== 'filters') return;
+  if (!open) cierraCapa('filtros');
+  else if (window.innerWidth < 720) {
+    closeDetail();
+    abreCapa('filtros', () => { el.hidden = true; $('#btn-filters').setAttribute('aria-expanded', 'false'); });
+    syncUrl();
+  }
 }
 
 // -------------------------------------------------------------- buscador
@@ -769,9 +776,12 @@ function detailHtml(d) {
     </div>`;
 }
 
-async function select(id, { fly = true } = {}) {
+async function select(id, { fly = true, first = false } = {}) {
   const s = findTramo(id);
   if (!s) return;
+  if (window.innerWidth < 720) toggleDrawer('filters', false);
+  // «Atrás» cierra la ficha y deja el mapa. Un enlace que ya trae la ficha no añade nada: ahí «atrás» sale, como siempre.
+  if (!first || history.state?.rgCapa) abreCapa('ficha', hideDetail);
   state.selected = id; syncUrl();
   selectionLayer.clearLayers();
   L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
@@ -793,7 +803,6 @@ async function select(id, { fly = true } = {}) {
     const bounds = L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]);
     map.flyToBounds(bounds, { ...pad, maxZoom: s.e ? 13 : 12, duration: 0.8 });
   }
-  if (window.innerWidth < 720) toggleDrawer('filters', false);
   body.innerHTML = '<p class="loading">Cargando…</p>';
   try {
     const d = await loadSection(id);
@@ -874,14 +883,22 @@ async function drawTrack(s, fly, full = false) {
   }
 }
 
-function closeDetail() {
+/** Con entrada propia en el historial, la dirección se arregla al llegar a la de antes (rg:atras). */
+function closeDetail() { hideDetail(); if (!cierraCapa('ficha')) syncUrl(); }
+function hideDetail() {
   $('#detail').hidden = true;
   document.body.classList.remove('detail-open');
   selectionLayer.clearLayers();
-  state.selected = ''; syncUrl();
+  state.selected = '';
   document.title = 'Mapa · The River Guide by Packrafting.cat';
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) closeDetail(); });
+// «Adelante» vuelve a abrir la ficha; al volver atrás, la dirección recupera los filtros de ahora.
+document.addEventListener('rg:adelante', () => {
+  const id = new URLSearchParams(location.search).get('t');
+  if (id && $('#detail').hidden) select(id);
+});
+document.addEventListener('rg:atras', () => { if (all.length) syncUrl(); });
 
 // ------------------------------------------------------------------ init
 /** Vista inicial según los ajustes (si el enlace no pide un tramo, filtros o una expedición). */
@@ -946,6 +963,6 @@ function initialView() {
   if (state.selected) {
     const s = findTramo(state.selected);
     if (s && !s.rm && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
-    select(state.selected, { fly: true });
+    select(state.selected, { fly: true, first: true });
   }
 })();

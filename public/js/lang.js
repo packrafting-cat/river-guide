@@ -1,12 +1,12 @@
-// Cabecera: selector de idioma (enlaza la misma página en los otros idiomas) y menú de hamburguesa en móvil.
+// Cabecera: selector de idioma (enlaza la misma página en los otros idiomas). El menú de hamburguesa está en menu.js.
 import './app-links.js';
+import './menu.js';
 import { initMensajes } from './mensajes.js?v=2';
 import { initHeader } from './cabecera.js?v=1';
 import { initWelcome, openWelcome } from './bienvenida.js?v=2';
 // La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
 const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);
 
-// Menú de hamburguesa (mobile first): en pantallas estrechas el menú principal se abre como un panel.
 const bar = document.querySelector('.topbar');
 const nav = bar?.querySelector('.mainnav');
 // También actualiza las páginas estáticas generadas antes del cambio.
@@ -25,23 +25,6 @@ const inMenu = howTo(), mark = document.createElement('b');
 mark.textContent = '?'; mark.setAttribute('aria-hidden', 'true'); inMenu.className = 'nav-how'; inMenu.title = 'Cómo funciona'; inMenu.prepend(mark);
 nav?.querySelector('#lang-sw')?.before(inMenu);
 document.querySelector('footer nav:not(.social)')?.prepend(howTo());
-if (bar && nav && !bar.querySelector('.nav-toggle')) {
-  nav.id ||= 'mainnav';
-  const t = document.createElement('button');
-  t.type = 'button';
-  t.className = 'nav-toggle';
-  t.setAttribute('aria-controls', nav.id);
-  t.setAttribute('aria-expanded', 'false');
-  t.setAttribute('aria-label', 'Menú');
-  t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg>';
-  bar.insertBefore(t, nav);
-  const set = (open) => { bar.classList.toggle('nav-open', open); t.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-lock', open); };
-  t.addEventListener('click', (e) => { e.stopPropagation(); set(!bar.classList.contains('nav-open')); });
-  nav.addEventListener('click', (e) => { if (e.target.closest('a[href]:not(.lang-btn)')) set(false); });
-  document.addEventListener('click', (e) => { if (bar.classList.contains('nav-open') && !bar.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-  matchMedia('(min-width: 1641px)').addEventListener('change', (m) => { if (m.matches) set(false); });
-}
 
 const LANGS = { es: 'ES', en: 'EN', ca: 'CA', fr: 'FR', it: 'IT' };
 const NAMES = { es: 'Castellano', en: 'English', ca: 'Català', fr: 'Français', it: 'Italiano' };

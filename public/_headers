@@ -18,6 +18,9 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
+/manifest-ordenador.webmanifest
+  Content-Type: application/manifest+json
+
 /sw.js
   Cache-Control: no-cache
 

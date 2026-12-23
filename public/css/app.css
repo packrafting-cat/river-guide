@@ -461,6 +461,14 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 
 /* ---------- Menú de hamburguesa en móvil (mobile first) ---------- */
 .nav-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: transparent; color: #fff; cursor: pointer; flex: none; }
+/* La guía como app (js/instalar.js): «Instalar la app», compartir y recargar en el menú; ‹ en la cabecera. */
+.nav-app { display: none; }
+.nav-app b { display: inline-block; min-width: 1.4em; font-weight: 400; }
+.nav-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+.nav-back svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.nav-back:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.nav-back + .brand { margin-right: auto; }
+.app-steps { margin: 12px 0; padding-left: 22px; line-height: 1.5; } .app-steps li + li { margin-top: 8px; }
 .nav-toggle svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
 .nav-toggle path { transition: transform .2s, opacity .2s; transform-origin: 12px 12px; }
 .topbar.nav-open .nav-toggle .l1 { transform: translateY(6px) rotate(45deg); }
@@ -479,6 +487,8 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
   .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
   .mainnav a, .mainnav .hide-sm { display: block; }
   .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }
+  .nav-app:not([hidden]) { display: block; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: none; color: #d6e6ee; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+  .nav-app:hover { background: rgba(255,255,255,.1); color: #fff; }
   .mainnav .nav-me, .mainnav .nav-coffee { display: flex; justify-content: flex-start; margin: 6px 0 0; padding: 12px; font-size: 16px; width: 100%; }
   .mainnav .nav-me .hide-sm, .mainnav .nav-coffee .hide-sm { display: inline; }
   .mainnav .lang-sw { margin: 6px 0 0; }
