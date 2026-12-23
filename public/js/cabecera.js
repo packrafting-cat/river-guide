@@ -1,4 +1,4 @@
-// Zona derecha de la cabecera: café, idioma, «?», campana y cuenta. Sin sitio para la barra ancha, idioma y «Cómo funciona» van en el menú; el café, solo en el móvil.
+// Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
 import { getMe } from './me.js';
 import { openPush } from './push.js?v=3';
@@ -167,10 +167,10 @@ export function initHeader() {
   const nav = bar?.querySelector('.mainnav'), toggle = bar?.querySelector('.nav-toggle');
   if (!nav || !toggle) return;
   const wide = matchMedia('(min-width: 1641px)'), roomy = matchMedia('(min-width: 720px)'), end = bar.querySelector('.nav-end') || el('div', 'nav-end');
-  const [coffee, lang, how, bell] = ['.nav-coffee', '.lang-sw', '.nav-how', '.nav-bell'].map((s) => bar.querySelector(s));
+  const [coffee, lang, bell] = ['.nav-coffee', '.lang-sw', '.nav-bell'].map((s) => bar.querySelector(s));
   box = end.querySelector('.acct') || el('div', 'acct');
   const place = () => {
-    const extra = [coffee, lang, how].filter(Boolean);
+    const extra = [coffee, lang].filter(Boolean);
     if (wide.matches) { if (extra.some((x) => x.parentNode !== end)) end.prepend(...extra); if (nav.nextElementSibling !== end) nav.after(end); }
     else {
       const inMenu = roomy.matches ? extra.filter((x) => x !== coffee) : extra;

@@ -42,10 +42,8 @@ a { color: var(--accent-ink); }
 /* «Participa» y «Aporta»: destacados, siempre juntos. En el menú de hamburguesa comparten fila. */
 .mainnav .nav-cta { color: #c3f0ec; font-weight: 700; background: rgba(159,227,221,.14); box-shadow: inset 0 0 0 1px rgba(159,227,221,.5); }
 .mainnav .nav-cta:is(:hover, [aria-current]) { color: #fff; background: rgba(159,227,221,.3); }
-/* «Cómo funciona» (js/lang.js): texto en el menú de hamburguesa, solo «?» en la barra ancha. */
-.nav-how b { display: none; }
 
-/* Derecha de la cabecera (js/cabecera.js): café, idioma, «?», campana y cuenta. */
+/* Derecha de la cabecera (js/cabecera.js): café, idioma, campana y cuenta. */
 .nav-end { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 .nav-end .nav-bell { position: relative; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 10px; }
 .nav-end .nav-bell svg { width: 20px; height: 20px; } .nav-end .nav-bell .hide-sm { display: none; }
@@ -88,9 +86,6 @@ a { color: var(--accent-ink); }
   .mainnav > :is(.lang-sw, .nav-me, .nav-coffee, .nav-bell) { display: none; }
   .nav-end > :is(.lang-sw, .nav-coffee) { margin: 0; }
   .nav-end .lang-btn, .nav-end .nav-coffee { min-height: 36px; }
-  .nav-end .nav-how { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; color: #d6e6ee; font-size: 14px; text-decoration: none; }
-  .nav-end .nav-how:hover { background: rgba(255,255,255,.1); color: #fff; }
-  .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
 @media (min-width: 1641px) and (max-width: 1759px) { .mainnav > a { padding-inline: 6px; } }

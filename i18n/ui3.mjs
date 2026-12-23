@@ -1431,7 +1431,7 @@ export default [
   ["🔎 Busca un río", "🔎 Find a river", "🔎 Busca un riu", "🔎 Chercher une rivière", "🔎 Cerca un fiume"],
   ["🛶 Añade un descenso", "🛶 Add a descent", "🛶 Afegeix un descens", "🛶 Ajouter une descente", "🛶 Aggiungi una discesa"],
   ["👤 Crea tu cuenta", "👤 Create your account", "👤 Crea el teu compte", "👤 Créer votre compte", "👤 Crea il tuo account"],
-  ["Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.", "See this again any time: “How it works” in the menu, or the “?” button on large screens.", "Torna-la a veure quan vulguis: «Com funciona» al menú, o el botó «?» en pantalles grans.", "À revoir quand vous voulez : « Comment ça marche » dans le menu, ou le bouton « ? » sur grand écran.", "Rivedila quando vuoi: «Come funziona» nel menu, o il pulsante «?» sugli schermi grandi."],
+  ["Vuelve a verla cuando quieras: «Cómo funciona», en el menú de tu cuenta o al pie de las páginas.", "See this again any time: “How it works”, in your account menu or at the foot of the pages.", "Torna-la a veure quan vulguis: «Com funciona», al menú del teu compte o al peu de les pàgines.", "À revoir quand vous voulez : « Comment ça marche », dans le menu de votre compte ou en bas des pages.", "Rivedila quando vuoi: «Come funziona», nel menu del tuo account o in fondo alle pagine."],
   ["Se abre en otra pestaña", "Opens in a new tab", "S'obre en una altra pestanya", "S'ouvre dans un nouvel onglet", "Si apre in un'altra scheda"],
   ["Seguir con la guía", "Continue the tour", "Continua amb la guia", "Reprendre la visite", "Continua con la guida"],
   ["Terminar la guía", "End the tour", "Acaba la guia", "Terminer la visite", "Termina la guida"],
