@@ -224,6 +224,66 @@
     ]
   },
   {
+    "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
+    "river": "Arnego",
+    "section": "2 últimos tramos, claśico y bajo Arnego",
+    "grade": "III-IV",
+    "url": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 25,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "arnego-bajo-arnego",
+    "river": "Arnego",
+    "section": "Bajo Arnego",
+    "grade": "III-IV",
+    "url": "/rios/arnego/bajo-arnego/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 19,
+        "gmax": 40,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "arnego-tramo-clasico",
+    "river": "Arnego",
+    "section": "Tramo clásico",
+    "grade": "III-IV",
+    "url": "/rios/arnego/tramo-clasico/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 25,
+        "max": 30
+      }
+    ]
+  },
+  {
     "id": "aude-t4-gorges-de-saint-georges",
     "river": "Aude",
     "section": "T4 Gorges de Saint Georges",
@@ -716,6 +776,26 @@
         "gmin": 283,
         "gmax": 565.5,
         "max": 707
+      }
+    ]
+  },
+  {
+    "id": "deza-t4-canon-del-deza-clasico-clase-iv",
+    "river": "Deza",
+    "section": "T4 Canón del Deza. Clásico clase IV",
+    "grade": "IV",
+    "url": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/",
+    "stations": [
+      "augas-galicia:30552"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "gmin": 17.5,
+        "gmax": 36.5,
+        "max": 50
       }
     ]
   },

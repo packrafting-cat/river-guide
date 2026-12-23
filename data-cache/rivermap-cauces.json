@@ -66,8 +66,8 @@
   "key": "95d7a685f4aa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-23T10:25:11.761Z"
+  "tries": 2,
+  "at": "2026-12-23T12:43:43.225Z"
  },
  "rm-4808": {
   "key": "9cd9f4bd1262",
