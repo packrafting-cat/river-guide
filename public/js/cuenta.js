@@ -7,8 +7,13 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const saved = () => { try { return (JSON.parse(localStorage.getItem('rg-propuestas')) || []).map(({ id, key }) => ({ id, key })); } catch { return []; } };
 /** Enlace para añadir un dispositivo: /mi/#alta=código. Se lee una vez y se quita de la dirección. */
-let invite = (location.hash.match(/^#alta=([\w-]{43})$/) || [])[1] || '';
+let invite = (location.hash.match(/^#(?:alta|recuperar)=([\w-]{43})$/) || [])[1] || '';
+const recovering = location.hash.startsWith('#recuperar=');
 if (invite) history.replaceState(null, '', location.pathname);
+/** Confirmar el email: /mi/#correo=código. */
+let confirmCode = (location.hash.match(/^#correo=([\w-]{43})$/) || [])[1] || '';
+if (confirmCode) history.replaceState(null, '', location.pathname);
+const lang = () => document.documentElement.lang.slice(0, 2);
 let state = null, notice = '';
 
 export const loadAccount = async () => { state = await call('me').catch(() => null); return state?.account || null; };
@@ -16,7 +21,7 @@ export const loadAccount = async () => { state = await call('me').catch(() => nu
 /** unlinked: aportaciones de este navegador que no están en la cuenta. own: rutas propuestas que ya lo están. reload: vuelve a pintar la página. */
 export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   const a = state?.account;
-  if (!state || !state.passkeys || (!a && !state.signup && !invite)) { el.remove(); return; }
+  if (!state || !state.passkeys || (!a && !state.signup && !invite && !confirmCode)) { el.remove(); return; }
   const $ = (s) => el.querySelector(s);
   const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); };
   const again = async (text = '') => { notice = text; await loadAccount(); await reload(); };
@@ -34,8 +39,20 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
 
   if (!supported()) { el.innerHTML = '<h2>👤 Tu cuenta</h2><p>Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.</p>'; return; }
 
+  if (confirmCode) {
+    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p>Lo usaremos solo para que puedas recuperar tu cuenta.</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
+    on('[data-confirm]', async () => {
+      const code = confirmCode;
+      try { await call('email/confirm', 'POST', { code }); } catch (x) { if (x.status !== 410 && x.status !== 409) throw x; confirmCode = ''; return again(x.message); }
+      confirmCode = '';
+      return again('Email confirmado. Ya puedes recuperar tu cuenta con él.');
+    });
+    return;
+  }
   if (invite && !a) {
-    el.innerHTML = `<h2>👤 Añadir este dispositivo</h2><p>Podrás entrar en tu cuenta también desde aquí, con la huella, la cara o el PIN.</p><button type="button" class="btn primary" data-join>Añadir este dispositivo</button>${msg}`;
+    el.innerHTML = recovering
+      ? `<h2>👤 Recuperar tu cuenta</h2><p>Entrarás desde este dispositivo, y los anteriores dejarán de tener acceso.</p><button type="button" class="btn primary" data-join>Usar este dispositivo</button>${msg}`
+      : `<h2>👤 Añadir este dispositivo</h2><p>Podrás entrar en tu cuenta también desde aquí, con la huella, la cara o el PIN.</p><button type="button" class="btn primary" data-join>Añadir este dispositivo</button>${msg}`;
     on('[data-join]', async () => {
       const code = invite, o = await call('register/options', 'POST', { invite: code });
       await register(code, o, deviceName());
@@ -49,15 +66,21 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       <p>Con una cuenta tus aportaciones te siguen en cualquier dispositivo. Es opcional: puedes seguir usando la guía sin ella.</p>
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(getSettings().alias || '')}"></label><button class="btn primary">Crear mi cuenta</button></form>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}
+      ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
-        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. No pedimos email. Puedes borrar la cuenta cuando quieras.</p></details>`;
+        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p></details>`;
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {
       const name = f.elements.name.value.trim();
       if (!name) { f.elements.name.focus(); throw new Error('Pon un nombre o alias.'); }
       await signup(name, deviceName());
       await again('¡Cuenta creada!');
+    });
+    const rf = $('[data-recover]');
+    if (rf) rf.onsubmit = act(rf.querySelector('button'), async () => {
+      await call('recover', 'POST', { email: rf.elements.email.value, lang: lang() });
+      say('Si ese email tiene una cuenta, te llegará un enlace en unos minutos. Mira también en el correo no deseado.', false);
     });
     on('[data-login]', async () => { await login(); await again('Has entrado.'); });
     return;
@@ -68,9 +91,19 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${msg}
     <div data-devices></div>
+    ${a.staff || !state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div>
     ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : '<details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details>'}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
+  const mf = $('[data-mail]');
+  if (mf) mf.onsubmit = act(mf.querySelector('button'), async () => {
+    await call('email', 'PUT', { email: mf.elements.email.value, lang: lang() });
+    say('Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.', false);
+  });
+  on('[data-nomail]', async () => {
+    if (!confirm('¿Quitar tu email de recuperación?')) return;
+    await call('email', 'DELETE'); await again('Email quitado.');
+  });
   on('[data-logout]', async () => { await call('logout', 'POST', {}); tried(null); await again('Has salido de tu cuenta en este dispositivo.'); });
   on('[data-rename]', async () => {
     const name = prompt('Nombre o alias', a.name);
@@ -90,7 +123,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     if (!d || !box) return;
     const one = d.devices.length < 2;
     box.innerHTML = `<h3>Dispositivos</h3><ul class="ac-dev">${d.devices.map((x) => `<li><span><b>${esc(x.label)}</b>${x.current ? ' <small>este</small>' : ''}<br><small>Añadido el ${day(x.created)}</small></span>${one ? '' : `<button type="button" class="btn-link" data-del="${esc(x.id)}">Quitar</button>`}</li>`).join('')}</ul>
-      ${one ? `<p>${d.devices[0]?.synced ? 'Tu passkey se guarda también en tu cuenta de Google, Apple o tu gestor de contraseñas. Aun así, conviene añadir otro dispositivo.' : '⚠️ Tu passkey solo está en este dispositivo. Si lo pierdes, no podremos recuperar tu cuenta: añade otro.'}</p>` : ''}
+      ${one ? `<p>${a.email ? 'Si lo pierdes, podrás volver a entrar con tu email.' : d.devices[0]?.synced ? 'Tu passkey se guarda también en tu cuenta de Google, Apple o tu gestor de contraseñas. Aun así, conviene añadir otro dispositivo.' : '⚠️ Tu passkey solo está en este dispositivo. Si lo pierdes, no podremos recuperar tu cuenta: añade otro.'}</p>` : ''}
       ${d.devices.length < d.max ? '<button type="button" class="btn" data-add>Añadir otro dispositivo</button><div data-url hidden><p>Abre este enlace en el otro dispositivo. Vale una hora y una sola vez. No lo compartas con nadie: da acceso a tu cuenta.</p><input readonly aria-label="Enlace para el otro dispositivo"><button type="button" class="btn" data-copy>Copiar el enlace</button></div>' : ''}`;
     on('[data-add]', async () => {
       const { url } = await call('devices/invite', 'POST', {}), u = box.querySelector('[data-url]'), i = u.querySelector('input');

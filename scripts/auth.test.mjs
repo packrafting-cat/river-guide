@@ -9,6 +9,8 @@ import { onRequest as propuestas } from '../functions/api/propuestas/[[path]].js
 import { AREAS, COOKIE, canRole } from '../functions/_lib/auth.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
+import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
+import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', KEY = 'clave-de-prueba';
 const b64u = (b) => Buffer.from(b).toString('base64url');
@@ -31,6 +33,7 @@ for (const [h, path] of [[community, 'stats'], [propuestas, 'x']]) await h({ env
 const TABLES = model.sql.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%'").all().map((x) => x.sql).join(';');
 const setup = () => { const DB = d1(); DB.sql.exec(TABLES); return { DB, ADMIN_TOKEN: KEY }; };
 
+const background = [];
 /** Un navegador: guarda la cookie y manda Origin como los de verdad. */
 function browser(env, { site = SITE } = {}) {
   let jar = '';
@@ -38,7 +41,8 @@ function browser(env, { site = SITE } = {}) {
     const h = { ...(jar ? { cookie: `otra=1; ${COOKIE}=${jar}` } : {}), ...(method === 'GET' ? {} : { origin: site }), ...headers };
     for (const k of Object.keys(h)) if (h[k] === null) delete h[k];
     const request = new Request(site + base + path, { method, headers: h, body: raw ?? (body && JSON.stringify(body)) });
-    const r = await handler({ env, request, params: { path: path.split('?')[0].split('/').filter(Boolean) } });
+    const r = await handler({ env, request, params: { path: path.split('?')[0].split('/').filter(Boolean) }, waitUntil: (p) => { background.push(p); } });
+    await Promise.all(background.splice(0));
     const set = r.headers.get('set-cookie');
     if (set) { go.cookie = set; jar = set.split(';')[0].slice(COOKIE.length + 1); }
     return { s: r.status, j: await r.json().catch(() => ({})) };
@@ -424,4 +428,104 @@ test('límite de altas por conexión', async () => {
   for (let i = 0; i < 21; i++) last = await browser(env)('signup/options', 'POST', { name: 'Ana' }, { headers });
   assert.equal(last.s, 429);
   assert.equal((await browser(env)('signup/options', 'POST', { name: 'Ana' }, { headers: { 'cf-connecting-ip': '192.0.2.2' } })).s, 200);
+});
+
+// ------------------------------------------------------------------ recuperar por email
+const SECRET = '1:una-frase-secreta-de-prueba-bien-larga';
+/** Mailjet simulado: guarda lo enviado y no deja salir nada a internet. */
+function mailbox(t, { status = 200 } = {}) {
+  const sent = [], real = globalThis.fetch;
+  globalThis.fetch = async (url, o) => {
+    assert.equal(url, 'https://api.mailjet.com/v3.1/send');
+    const m = JSON.parse(o.body).Messages[0];
+    sent.push({ to: m.To[0].Email, m, code: m.TextPart.match(/#(?:correo|recuperar)=([\w-]{43})/)[1], auth: o.headers.authorization });
+    return Response.json({ Messages: [{ Status: status === 200 ? 'success' : 'error' }] }, { status });
+  };
+  t.after(() => { globalThis.fetch = real; });
+  return sent;
+}
+const mailSite = () => ({ ...openSite(), MAILJET_API_KEY: 'k', MAILJET_SECRET_KEY: 's', MAIL_FROM: 'cuentas@example.com', EMAIL_SECRET: SECRET });
+
+test('email: confirmar, recuperar con un dispositivo nuevo y cortar los anteriores', async (t) => {
+  const sent = mailbox(t), env = mailSite(), old = browser(env), lost = await device();
+  await join(old, lost); const id = env.DB.sql.prepare('SELECT id FROM auth_users').get().id;
+  assert.equal((await old('email', 'PUT', { email: 'no-es-un-email' })).s, 400);
+  assert.deepEqual((await old('email', 'PUT', { email: ' Marta@Example.com ', lang: 'ca' })).j, { ok: true, sent: 'm•••@example.com' });
+  assert.equal(sent[0].to, 'marta@example.com'); assert.match(sent[0].m.Subject, /^Confirma el teu correu/);
+  assert.deepEqual([sent[0].m.TrackClicks, sent[0].m.TrackOpens], ['disabled', 'disabled']);
+  assert.equal((await old('me')).j.account.email, null, 'sin confirmar no cuenta');
+  await browser(env)('recover', 'POST', { email: 'marta@example.com' }); assert.equal(sent.length, 1, 'ni sirve para recuperar');
+  assert.equal((await browser(env)('email/confirm', 'POST', { code: sent[0].code })).s, 200);
+  assert.equal((await browser(env)('email/confirm', 'POST', { code: sent[0].code })).s, 410, 'una sola vez');
+  assert.equal((await old('me')).j.account.email, 'm•••@example.com');
+
+  const a = await browser(env)('recover', 'POST', { email: 'MARTA@example.com', lang: 'en' }), b = await browser(env)('recover', 'POST', { email: 'nadie@example.com' });
+  assert.deepEqual(a, b, 'no se puede saber qué emails tienen cuenta'); assert.equal(sent.length, 2);
+  assert.match(sent[1].m.Subject, /^Recover your account/); assert.match(sent[1].m.TextPart, /\/mi\/#recuperar=/);
+  const now = browser(env), phone = await device(), o = await now('register/options', 'POST', { invite: sent[1].code });
+  assert.equal(o.j.user.recover, true);
+  assert.equal((await now('register/verify', 'POST', { invite: sent[1].code, credential: await phone.create(o.j.publicKey) })).s, 201);
+  assert.deepEqual([(await now('me')).j.account.name, (await now('me')).j.account.devices], ['Marta', 1]);
+  assert.equal((await old('me')).j.account, null, 'la sesión del móvil perdido se corta');
+  assert.equal((await enter(old, lost)).s, 401, 'y su passkey deja de valer');
+  assert.equal(env.DB.sql.prepare('SELECT id FROM auth_users').get().id, id);
+
+  const dump = JSON.stringify(env.DB.sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map(({ name }) => env.DB.sql.prepare(`SELECT * FROM ${name}`).all()));
+  assert.ok(!/marta@|example\.com/i.test(dump), 'el email no está en claro'); assert.ok(!sent.some((x) => dump.includes(x.code)), 'ni los enlaces');
+  await now('account', 'DELETE');
+  assert.equal(env.DB.sql.prepare('SELECT (SELECT COUNT(*) FROM auth_emails) + (SELECT COUNT(*) FROM auth_email_codes) AS n').get().n, 0);
+});
+test('email: una dirección, una cuenta; pide passkey reciente; el equipo no se recupera por email', async (t) => {
+  const sent = mailbox(t), env = mailSite(), a = browser(env), b = browser(env);
+  await join(a, await device()); await join(b, await device(), 'Leo');
+  await a('email', 'PUT', { email: 'x@example.com' }); await b('email', 'PUT', { email: 'x@example.com' });
+  assert.equal((await a('email/confirm', 'POST', { code: sent[0].code })).s, 200);
+  assert.equal((await b('email/confirm', 'POST', { code: sent[1].code })).s, 409);
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
+  assert.equal((await a('email', 'PUT', { email: 'y@example.com' })).j.code, 'verify'); assert.equal((await a('email', 'DELETE')).j.code, 'verify');
+  assert.equal((await (await person(env, 'owner')).go('email', 'PUT', { email: 'y@example.com' })).s, 409);
+  assert.equal((await browser(env)('email', 'PUT', { email: 'y@example.com' })).s, 401);
+  const off = openSite(), g = browser(off); await join(g, await device());
+  assert.deepEqual([(await g('me')).j.mail, (await g('email', 'PUT', { email: 'x@example.com' })).s, (await g('recover', 'POST', { email: 'x@example.com' })).s], [false, 503, 503], 'sin claves, apagado');
+});
+test('emails: topes por dirección, por conexión, del día y del mes, y sitio reservado para recuperar', async (t) => {
+  const sent = mailbox(t), env = mailSite(), notes = []; await browser(env)('me');
+  const day = 86400 * 20000, send = (kind, n, at = day + 100) => sendMail(env.DB, env, { kind, to: 'x@example.com', who: `w${n}`, lang: 'es', url: `https://x/#correo=${'a'.repeat(43)}`, t: at, notify: async (m) => notes.push(m) });
+  const many = async (kind, from, n, at) => { const r = []; for (let i = 0; i < n; i++) r.push(await send(kind, from + i, at)); return r.filter((x) => x === 'sent').length; };
+  assert.deepEqual([await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno')], ['sent', 'sent', 'sent', 'full']);
+  assert.equal(await many('verify', 0, 120), CAPS.verifyDay);
+  assert.equal(await many('recover', 1000, 80), CAPS.day - CAPS.verifyDay - 3);
+  assert.equal(sent.length, CAPS.day); assert.ok(CAPS.day < 200 && CAPS.month < 6000);
+  assert.equal(notes.length, 1, 'un solo aviso al 80 %');
+  assert.equal(await send('recover', 'manana', day + 86400), 'sent', 'al día siguiente se abre');
+  env.DB.sql.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${CAPS.month}) INSERT INTO mail_log (at, kind, who) SELECT ${day - 86400 * 5}, 'recover', 'm' || i FROM n`);
+  assert.equal(await send('recover', 'mes', day + 86400), 'full');
+  const go = browser(mailSite()); let last;
+  for (let i = 0; i <= CAPS.ipHour; i++) last = await go('recover', 'POST', { email: `n${i}@example.com` }, { headers: { 'cf-connecting-ip': '192.0.2.9' } });
+  assert.equal(last.s, 429);
+});
+test('emails: si Mailjet falla se dice, y no se repite solo', async (t) => {
+  const sent = mailbox(t, { status: 500 }), env = mailSite(), go = browser(env); await join(go, await device());
+  assert.equal((await go('email', 'PUT', { email: 'x@example.com' })).s, 502); assert.equal(sent.length, 1);
+});
+test('emails: textos en cinco idiomas y cifrado con cambio de clave', async () => {
+  for (const l of ['es', 'en', 'ca', 'fr', 'it']) for (const k of ['verify', 'recover']) { const m = compose(k, l, 'https://x/'); assert.ok(m.TextPart.includes('https://x/') && m.HTMLPart.includes('href="https://x/"')); }
+  assert.equal(compose('verify', 'zz', 'u').Subject, compose('verify', 'es', 'u').Subject);
+  const e1 = { EMAIL_SECRET: SECRET }, e2 = { EMAIL_SECRET: `${SECRET},2:otra-frase-secreta-mucho-mas-nueva-y-larga` }, box = await seal(e1, 'a@b.es', 'u1');
+  assert.equal(await openEmail(e2, box, 'u1'), 'a@b.es'); assert.match(await seal(e2, 'a@b.es', 'u1'), /^2\./);
+  assert.ok((await indexes(e2, 'a@b.es')).includes((await indexes(e1, 'a@b.es'))[0]));
+  await assert.rejects(openEmail(e1, box, 'u2'), 'no vale para otra cuenta');
+  await assert.rejects(seal({ EMAIL_SECRET: '1:corta' }, 'a@b.es', 'u1'));
+  for (const x of ['a@b', 'a b@c.es', 'a@b.es,c@d.es', '<a@b.es>', 'a@b.es\nBcc: c@d.es', 'x'.repeat(120) + '@b.es']) assert.equal(normalizeEmail(x), '', x);
+});
+test('sesión: un año para las cuentas públicas, que se renueva; el equipo sigue con 30 días', async () => {
+  const env = openSite(), go = browser(env); await join(go, await device());
+  assert.match(go.cookie, /Max-Age=31536000;/);
+  const before = go.cookie; await go('me'); assert.equal(go.cookie, before, 'no se renueva a cada visita');
+  env.DB.sql.exec('UPDATE auth_sessions SET expires = expires - 86400 * 40, verified = 5');
+  await go('me'); assert.match(go.cookie, /Max-Age=31536000;/);
+  const s = env.DB.sql.prepare('SELECT expires, verified FROM auth_sessions').get();
+  assert.ok(s.expires > Date.now() / 1000 + 364 * 86400); assert.equal(s.verified, 5, 'renovar no cuenta como usar la passkey');
+  const staff = await person(env, 'owner'); assert.match(staff.go.cookie, /Max-Age=2592000;/);
+  const c = staff.go.cookie; env.DB.sql.exec('UPDATE auth_sessions SET expires = expires - 86400 * 9'); await staff.go('me'); assert.equal(staff.go.cookie, c);
 });
