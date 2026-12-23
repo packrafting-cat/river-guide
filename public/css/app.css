@@ -172,7 +172,17 @@ a { color: var(--accent-ink); }
 .drawer-body { padding: 6px 16px 12px; overflow: auto; flex: 1; }
 .drawer-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); font-weight: 600; }
 .close { border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 4px; }
-.close.floating { position: sticky; top: 8px; float: right; margin: 8px 8px -40px 0; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: var(--ink); }
+.close.floating { flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: #0f1f2a; }
+/* Al bajar por la ficha, la × va en una barra con el nombre del tramo: así no tapa el texto. Arriba solo se ve la ×. */
+.detail-bar { position: sticky; top: 0; height: 0; z-index: 5; }
+.detail-bar > div { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px 0 18px; margin-top: 0; }
+.detail-bar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; visibility: hidden; }
+.detail-bar b span { font-weight: 400; color: var(--muted); }
+.is-scrolled > .detail-bar > div { background: var(--panel, #fff); box-shadow: 0 1px 0 var(--line); }
+[data-theme=dark] .is-scrolled > .detail-bar > div { background: #172a35; }
+.is-scrolled > .detail-bar b { visibility: visible; }
+.is-scrolled > .detail-bar .close.floating { background: none; box-shadow: none; color: var(--ink); }
+#detail .block { scroll-margin-top: 46px; }
 .field { display: block; border: 0; padding: 0; margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .field legend { padding: 0; margin-bottom: 6px; }
 .field select { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 15px; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
@@ -387,6 +397,8 @@ body.detail-open .leaflet-right { right: 412px; }
 .aj-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 .aj-col { flex-direction: column; align-items: flex-start; }
 .aj-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.aj-opt select { min-width: 0; max-width: 100%; }
+.aj-col .aj-opt { max-width: 100%; }
 .aj-opt small { color: var(--muted); }
 .aj-card select, .aj-card input[type=text], .aj-card input:not([type]) { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .aj-saved { position: fixed; right: 16px; bottom: 16px; background: var(--accent-ink); color: #fff; padding: 6px 12px; border-radius: 999px; z-index: 50; }
@@ -642,6 +654,7 @@ a.cm-btn { text-decoration: none; }
 .pts-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
 .pts-list li { padding: 3px 0; border-bottom: 1px dashed #e3e8eb; }
 .pts-list li b { display: inline-block; min-width: 56px; color: #3c4d57; font-variant-numeric: tabular-nums; }
+[data-theme=dark] .pts-list li b { color: var(--ink); }
 .pts-list .pt-hazard { color: #a1281b; }
 .pts-more { font-size: 13px; margin: 6px 0 0; }
 .pt-grade { font-style: normal; font-size: 11px; font-weight: 700; background: #2378c8; color: #fff; border-radius: 4px; padding: 0 5px; }
