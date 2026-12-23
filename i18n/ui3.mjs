@@ -1429,4 +1429,15 @@ export default [
   ["🛶 Añade un descenso", "🛶 Add a descent", "🛶 Afegeix un descens", "🛶 Ajouter une descente", "🛶 Aggiungi una discesa"],
   ["👤 Crea tu cuenta", "👤 Create your account", "👤 Crea el teu compte", "👤 Créer votre compte", "👤 Crea il tuo account"],
   ["Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.", "See this again any time: “How it works” in the menu, or the “?” button on large screens.", "Torna-la a veure quan vulguis: «Com funciona» al menú, o el botó «?» en pantalles grans.", "À revoir quand vous voulez : « Comment ça marche » dans le menu, ou le bouton « ? » sur grand écran.", "Rivedila quando vuoi: «Come funziona» nel menu, o il pulsante «?» sugli schermi grandi."],
+
+  // Cuenta en la cabecera (js/cabecera.js)
+  ["Entrar", "Sign in", "Entra", "Connexion", "Accedi"],
+  ["Tu cuenta", "Your account", "El teu compte", "Votre compte", "Il tuo account"],
+  ["Notificaciones push", "Push notifications", "Notificacions push", "Notifications push", "Notifiche push"],
+  ["Cerrar sesión", "Sign out", "Tanca la sessió", "Se déconnecter", "Esci"],
+  ["Entrar en la guía", "Sign in to the guide", "Entra a la guia", "Se connecter au guide", "Accedi alla guida"],
+  ["Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.", "With your device's fingerprint, face or PIN. No password.", "Amb l'empremta, la cara o el PIN del teu dispositiu. Sense contrasenya.", "Avec l'empreinte, le visage ou le code PIN de votre appareil. Sans mot de passe.", "Con l'impronta, il volto o il PIN del tuo dispositivo. Senza password."],
+  ["¿Es tu primera vez?", "New here?", "És la primera vegada?", "Première fois ?", "È la prima volta?"],
+  ["Abrir Mi guía sin cuenta", "Open My guide without an account", "Obre La meva guia sense compte", "Ouvrir Mon guide sans compte", "Apri La mia guida senza account"],
+  ["Las passkeys no funcionan en esta dirección.", "Passkeys don't work at this address.", "Les passkeys no funcionen en aquesta adreça.", "Les passkeys ne fonctionnent pas à cette adresse.", "Le passkey non funzionano a questo indirizzo."],
 ];
