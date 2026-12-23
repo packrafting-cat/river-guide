@@ -1685,4 +1685,5 @@ export default [
   ["⚠️ Un paso marcado con una X.", "⚠️ One spot marked with an X.", "⚠️ Un pas marcat amb una X.", "⚠️ Un passage marqué d'un X.", "⚠️ Un passaggio segnato con una X."],
   ["~⚠️ {n} pasos marcados con una X.", "⚠️ {n} spots marked with an X.", "⚠️ {n} passos marcats amb una X.", "⚠️ {n} passages marqués d'un X.", "⚠️ {n} passaggi segnati con una X."],
   ["En las guías suele ser un paso infranqueable, que hay que portear. RiverMap no dice dónde está: localízalo antes de embarcar.", "In guidebooks this usually means an unrunnable spot that must be portaged. RiverMap does not say where it is: locate it before you put in.", "A les guies sol ser un pas infranquejable, que cal portejar. RiverMap no diu on és: localitza'l abans d'embarcar.", "Dans les guides, c'est en général un passage infranchissable, à portager. RiverMap ne dit pas où il se trouve : repérez-le avant d'embarquer.", "Nelle guide di solito indica un passaggio non navigabile, da trasbordare. RiverMap non dice dove si trova: individualo prima di imbarcarti."],
+  ["Créditos de la foto", "Photo credits", "Crèdits de la foto", "Crédits de la photo", "Crediti della foto"],
 ];

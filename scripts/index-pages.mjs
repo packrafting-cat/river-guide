@@ -261,7 +261,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=6">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -366,7 +366,7 @@ function calendarPage(t, site) {
     </div>
   </main>
 
-  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=7');
+  ` + t.foot.replace(/\/js\/indice\.js(\?v=\d+)?/, '/js/eventos.js?v=8');
 }
 
 function draftsPage(list, t, site) {
@@ -414,7 +414,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
   const card = (e) => `<article class="exp-card" id="${esc(e.id)}">
       ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : stockExpedition(e)}
       <div class="exp-body">
-        <p class="exp-when">${esc(dateRange(e.start, e.end))}${e.countries.length ? ` · ${esc(e.countries.join(', '))}` : ''}</p>
+        <p class="exp-when">${[dateRange(e.start, e.end), e.countries.join(', ')].filter(Boolean).map(esc).join(' · ')}</p>
         <h3>${esc(e.name)}</h3>
         ${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${e.status === 'hecha' && e.descents ? `<p class="exp-stats"><span><b>${e.days}</b> días</span><span><b>${e.descents}</b> descensos</span><span><b>${e.km}</b> km</span><span><b>${e.sections.length}</b> tramos</span>${e.posts ? `<span><b>${e.posts}</b> artículos</span>` : ''}</p>` : ''}
@@ -426,7 +426,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
     </article>`;
   const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const section = (id, title, items, lead = '') => items.length ? `<section class="sect exp-group" id="${id}"><h2>${title} <small>${items.length}</small></h2>${lead ? `<p class="muted">${lead}</p>` : ''}<div class="exp-grid">${items.map(card).join('')}</div></section>` : '';
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=6">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
     title: 'Expediciones · The River Guide by Packrafting.cat',
     desc: `Las expediciones y viajes de packraft de Packrafting.cat: ${done.length} realizadas por ${countries.size} países, las próximas y nuestra lista de deseos.`,
     url: `${site}/expediciones/`,
@@ -446,7 +446,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
     ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
   </main>
 
-  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '<script type="module" src="/js/expedition-covers.js?v=1"></script>');
+  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '<script type="module" src="/js/expedition-covers.js?v=2"></script>');
 }
 
 /** /fuentes/: inventario de apps, guías, libros y datos oficiales (pestaña «Fuentes» de la hoja). */
