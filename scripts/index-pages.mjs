@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
+import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
 import { countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
@@ -721,6 +722,12 @@ export async function challengePage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
 }
 
+/** /gotas/: las reglas. Sin indexar hasta que se abran las cuentas; se llega desde Mi guía. */
+export async function dropsPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=6' })
+    .replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+}
+
 /** /podios/: medallas del año (js/podios.js). */
 export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
@@ -769,6 +776,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;

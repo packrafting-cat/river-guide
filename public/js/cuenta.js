@@ -116,7 +116,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     try { await gone(); } catch (x) { if (x.code !== 'verify') throw x; await login(); await gone(); }
     tried(null); await again('Tu cuenta se ha borrado. Quita también la passkey en los ajustes de tu dispositivo.');
   });
-  if (!a.staff) devices();
+  return a.staff ? undefined : devices();
 
   async function devices() {
     const box = $('[data-devices]'), d = await call('devices').catch(() => null);
