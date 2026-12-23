@@ -19,7 +19,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
-import { askFicha } from '../../_lib/ai-ficha.js';
+import { askFicha, checkRiver } from '../../_lib/ai-ficha.js';
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
@@ -236,7 +236,7 @@ async function aiFill(request, env, db) {
     ];
     const out = await askFicha((response_format) => env.AI.run(AI_MODEL, { messages, max_tokens: 1200, temperature: 0.2, response_format }), console.warn);
     if (!out) return json({ error: 'La IA no ha sabido ordenar este texto. Prueba otra vez o cuéntalo con más detalle.' }, 502);
-    return json({ fields: cleanFields(out), model: AI_MODEL });
+    return json({ fields: cleanFields(checkRiver(out, `${text}\n${b.fields?.river || ''}`)), model: AI_MODEL });
   } catch (e) {
     return json({ error: `La IA no ha podido responder ahora mismo (${String(e?.message || e).slice(0, 120)}).` }, 502);
   }
