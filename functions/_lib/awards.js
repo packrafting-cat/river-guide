@@ -6,6 +6,8 @@
  * obliga a tocarla. Al retirar una aportación se borran sus filas.
  * Los topes, la caducidad y las insignias se calculan al leer.
  */
+import { during } from '../../public/js/reto-datos.js';
+
 export const POINTS = { hazard: 50, range: 40, section: 40, correction: 20, gpx: 20, photo: 5 };
 /** Datos de un descenso: 25 como mucho. */
 export const DESCENT = { day: 5, flow: 3, feel: 2, hazards: 5, albums: 5, notes: 2, portage: 1, minutes: 1, craft: 1 };
@@ -18,7 +20,7 @@ export const EXPIRY_MONTHS = 24;
 /** Categorías que elige quien revisa una corrección. */
 export const CORRECTION_CATS = ['correction', 'range', 'gpx'];
 
-/** Insignias y aportaciones para 1, 2 y 3 palas. */
+/** Insignias y aportaciones para 1, 2 y 3 palas; con un solo escalón, no tienen niveles. x: salidas acompañadas (_lib/ducks.js). */
 export const BADGES = [
   { id: 'vigia', steps: [1, 5, 15], count: (r) => r.filter((x) => x.cat === 'hazard').length },
   { id: 'aforador', steps: [1, 5, 20], count: (r) => r.filter((x) => x.cat === 'range').length },
@@ -27,6 +29,9 @@ export const BADGES = [
   { id: 'cronista', steps: [5, 25, 100], count: (r) => r.filter((x) => x.cat === 'descent' && x.full).length },
   { id: 'fotografo', steps: [3, 15, 50], count: (r) => r.filter((x) => x.cat === 'photo').length },
   { id: 'explorador', steps: [5, 25, 75], count: (r) => new Set(r.filter((x) => x.cat === 'descent' && x.river).map((x) => x.river)).size },
+  { id: 'mamapato', steps: [3, 10, 30], count: (r, x) => x.led },
+  { id: 'patito', steps: [1], count: (r, x) => x.followed },
+  { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.at)).length },
 ];
 
 /** ref: columna con la que se une a la aportación; ok: estados aprobados. */
@@ -156,8 +161,8 @@ export function balance(rows, now = new Date().toISOString(), spent = []) {
 }
 
 /** → [{ id, level: 0-3, n, next }] · next: lo que hace falta para la pala siguiente (null con las tres). */
-export const badgesOf = (rows) => BADGES.map((b) => {
-  const n = b.count(rows), level = b.steps.filter((x) => n >= x).length;
+export const badgesOf = (rows, ducks = {}) => BADGES.map((b) => {
+  const n = b.count(rows, { led: 0, followed: 0, ...ducks }), level = b.steps.filter((x) => n >= x).length;
   return { id: b.id, level, n, next: b.steps[level] ?? null };
 });
 

@@ -10,14 +10,15 @@ const api = (path, body) => request(`/api/${path}`, { method: body ? 'POST' : 'G
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username ? u.href : ''; } catch { return ''; } };
 const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 
-const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
-const DONE = { descent: 'ok', comment: 'ok', correction: 'done', hazard: 'ok' };
+const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta', outing: 'Salida acompañada', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
+const DONE = { descent: 'ok', comment: 'ok', outing: 'ok', correction: 'done', hazard: 'ok' };
 let names = new Map(), items = [], fixed = null;
 
 function summary(it) {
   const { x } = it;
   if (it.type === 'comment') return `${'★'.repeat(x.stars)}${'☆'.repeat(5 - x.stars)} · ${esc(x.name || 'Anónimo')}\n${esc(x.text)}`;
   if (it.type === 'hazard') return `<b>${esc(HAZARD[x.kind] || HAZARD.other)}</b> · visto el ${esc(day(x.day))}\nDónde: ${esc(x.place)}${x.text ? `\n${esc(x.text)}` : ''}`;
+  if (it.type === 'outing') return `<b>${esc(x.leader || 'Cuenta borrada')}</b> dice que acompañó a gente el ${esc(day(x.day))}.\nLo confirman (${x.people.length}): ${esc(x.people.join(', ') || 'nadie todavía')}`;
   if (it.type === 'correction') return esc(x.text);
   if (it.type === 'proposal') {
     const f = Object.entries(x.fields || {}).filter(([k, v]) => v && typeof v !== 'object' && k !== 'privateNotes');
@@ -51,7 +52,7 @@ function card(it, i) {
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
     ${it.type === 'correction' ? '<label class="meta">Qué aporta <select data-cat><option value="correction">Una corrección (20 gotas)</option><option value="range">Un rango de caudal con su fuente (40)</option><option value="gpx">Un GPX o un acceso (20)</option></select></label>' : ''}
     <div class="acts">${it.type === 'proposal' ? '<a class="btn" href="/admin/propuestas/">Abrir en Rutas propuestas</a>'
-      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
+      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
     <div class="reject" hidden></div>
   </article>`;
 }
@@ -59,7 +60,7 @@ function card(it, i) {
 const say = (t) => { $('#msg').textContent = t; };
 let won = 0; // gotas de la última aprobación
 const setStatus = async (it, status, note, cat) => {
-  const r = await api(`community/admin/${it.type}/${it.id}`, { status, note, cat }).catch(() => null);
+  const r = await api(it.type === 'outing' ? `patos/admin/${it.id}` : `community/admin/${it.type}/${it.id}`, { status, note, cat }).catch(() => null);
   if (r?.ok) {
     const j = await r.json().catch(() => ({}));
     won = j.gotas || 0;
@@ -118,13 +119,13 @@ $('#bulk button').addEventListener('click', async (e) => {
 
 async function load() {
   fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
-  const [data, com, pro] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null)]);
+  const [data, com, pro, pat] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null)]);
   if (!com?.ok) { $('#sum').textContent = 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
   if (!data) { $('#sum').textContent = 'No se ha podido cargar la guía, y sin ella no se puede comprobar nada. Recarga la página.'; return; }
   const c = await com.json(), p = pro?.ok ? (await pro.json()).proposals || [] : [];
   const [index, calendar] = data;
   names = new Map(index.map((s) => [s.id, s]));
-  items = reviewQueue({ community: c, proposals: p, index, calendar });
+  items = reviewQueue({ community: c, proposals: p, outings: pat?.ok ? (await pat.json()).outings : [], index, calendar });
   const late = items.filter((x) => x.days > TARGET_DAYS).length, clean = items.filter((x) => x.clean).length;
   $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : 'No hay nada por revisar.';
   $('#bulk').hidden = !clean;

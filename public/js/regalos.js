@@ -20,7 +20,8 @@ export async function mountRiver(el) {
   const next = r.goals.find((g) => r.total < g);
   el.innerHTML = `<h2>🏞️ El río común</h2><p>Las gotas de todos llenan el mismo río. Nadie pierde las suyas.</p>
     <p class="gt-total"><b>${nf(r.total)}</b> <span>${r.total === 1 ? 'gota' : 'gotas'}</span></p>
-    ${next ? `${bar(r.total, next, 'El río común')}<p class="muted">Faltan ${nf(next - r.total)} para la próxima meta: ${nf(next)}.</p>` : '<p><b>¡Hemos llegado a todas las metas!</b></p>'}`;
+    ${next ? `${bar(r.total, next, 'El río común')}<p class="muted">Faltan ${nf(next - r.total)} para la próxima meta: ${nf(next)}.</p>` : '<p><b>¡Hemos llegado a todas las metas!</b></p>'}
+    <p><a href="/reto/">Reto en marcha: pon nivel a tu río →</a></p>`;
 }
 
 export async function mountGifts(el, reload, note = '') {

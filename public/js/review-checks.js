@@ -13,7 +13,7 @@ const kmText = (n) => `${n.toLocaleString('es-ES', { maximumFractionDigits: 1 })
 const HAZARD = /(?<!\p{L})(peligr|perill|pericol|danger|hazard|arbol|arbre|alber[oi]|tree|tronco|strainer|sifon|siphon|syphon|presa|azud|weir|ferralla|cable|atrap|derrumb|despren|accident|ahog|drown|rappel)/u;
 export const isHazard = (...t) => HAZARD.test(plain(t.join(' ')));
 
-export const LEVELS = ['Posible peligro', 'Correcciones y mejoras', 'Rutas nuevas', 'Descensos', 'Comentarios'];
+export const LEVELS = ['Posible peligro', 'Correcciones y mejoras', 'Rutas nuevas', 'Descensos', 'Comentarios', 'Salidas acompañadas'];
 /** Plazo que se quiere cumplir, en días. */
 export const TARGET_DAYS = 7;
 export const REASONS = [
@@ -78,13 +78,17 @@ function proposal(x, ctx) {
   return { level: x.kind === 'edit' ? (isHazard(...text) ? 0 : 1) : 2, checks: c, bulk: false };
 }
 const hazard = (x, ctx) => ({ level: 0, checks: ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }], bulk: false });
-const RULES = { hazard, descent, comment, correction, proposal };
+const outing = (x, ctx) => ({ level: 5, checks: [
+  ...(ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }]),
+  ...(x.people.length ? [] : [{ ok: false, text: 'Nadie la ha confirmado todavía: espera antes de aprobarla.' }]),
+], bulk: false });
+const RULES = { outing, hazard, descent, comment, correction, proposal };
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
  * → [{ type, id, sid, date, days, level, checks, clean, x }] · clean: se puede publicar en bloque.
  */
-export function reviewQueue({ community = {}, proposals = [], index = [], calendar = [] }, now = Date.now()) {
+export function reviewQueue({ community = {}, proposals = [], outings = [], index = [], calendar = [] }, now = Date.now()) {
   const ctx = {
     index: new Map(index.map((s) => [s.id, s])),
     calendar: new Set(calendar.map((e) => `${e.id}|${e.d}`)),
@@ -95,6 +99,7 @@ export function reviewQueue({ community = {}, proposals = [], index = [], calend
     ...(community.descents || []).map((x) => ['descent', x]),
     ...(community.corrections || []).map((x) => ['correction', x]),
     ...(community.comments || []).map((x) => ['comment', x]),
+    ...outings.map((x) => ['outing', x]),
     ...proposals.filter((x) => x.status === 'pending').map((x) => ['proposal', { ...x, date: x.created }]),
   ];
   return all.map(([type, x]) => {

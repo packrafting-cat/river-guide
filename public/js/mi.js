@@ -7,6 +7,7 @@ import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=1';
+import { mountDucks } from './patos.js?v=1';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=1';
 import { HAZARD } from './hazards.js?v=1';
@@ -121,8 +122,8 @@ function bindMe() {
   });
 }
 
-async function render(giftNote = '') {
-  await loadAccount();
+async function render(giftNote = '', duckNote = '') {
+  const account = await loadAccount();
   const favs = [...favorites()], gos = [...wishlist()];
   const [mine, st] = await Promise.all([
     fetch(`/api/community/mine?cid=${encodeURIComponent(cid())}`).then((r) => r.json()).catch(() => ({ ratings: [], votes: [], corrections: [] })),
@@ -148,6 +149,7 @@ async function render(giftNote = '') {
     <section class="mi-me" id="cuenta"></section>
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
+    <section class="mi-me" id="patos" hidden></section>
     <section class="mi-me" id="rio-comun" hidden></section>
     ${meSection()}
     <section class="mi-sec" id="avisos"><h2>🔔 Avisos de mis propuestas</h2><div id="mi-notices"></div></section>
@@ -172,6 +174,8 @@ async function render(giftNote = '') {
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const patos = $('#patos');
+  mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; });
   const rio = $('#rio-comun'); mountRiver(rio).then(() => { rio.hidden = false; });
   if ($('#regalos')) mountGifts($('#regalos'), (t) => render(t).then(() => $('#regalos')?.scrollIntoView({ block: 'start' })), giftNote);
   mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: () => render() });

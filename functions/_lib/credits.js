@@ -1,4 +1,5 @@
 import { awardsOf, badgesOf } from './awards.js';
+import { duckCounts } from './ducks.js';
 
 /**
  * Agradecimientos en la ficha: el nombre o alias con el que quiere salir quien aporta algo. Es opcional; vacío = anónimo.
@@ -53,9 +54,9 @@ export async function tramoCredits(db, sid, showBadges = false) {
   const list = [...out.values()].slice(0, 60);
   // Dos cuentas con el mismo nombre: no se sabe de quién son las insignias y no se enseñan.
   const owner = (x) => (x.owners.size === 1 ? [...x.owners][0] : null);
-  const won = showBadges ? await awardsOf(db, list.map(owner).filter(Boolean)) : {};
+  const ids = showBadges ? list.map(owner).filter(Boolean) : [], won = await awardsOf(db, ids), ducks = await duckCounts(db, ids);
   return list.map((x) => {
-    const badges = won[owner(x)] ? badgesOf(won[owner(x)]).filter((b) => b.level).map(({ id, level }) => ({ id, level })) : [];
+    const badges = won[owner(x)] ? badgesOf(won[owner(x)], ducks[owner(x)]).filter((b) => b.level).map(({ id, level }) => ({ id, level })) : [];
     return { name: x.name, kinds: x.kinds, ...(badges.length ? { badges } : {}) };
   });
 }

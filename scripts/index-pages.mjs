@@ -711,6 +711,16 @@ function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs
   ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, `<script type="module" src="${script}"></script>`);
 }
 
+/** /reto/: el reto en marcha. La lista la pinta js/reto.js con data/reto-niveles.json. */
+export async function challengePage(publicDir, site) {
+  const t = await template(publicDir, 'reto');
+  return shellPage(t, site, {
+    path: 'reto', title: 'Pon nivel a tu río', desc: 'Reto de The River Guide: poner el rango de caudal a los tramos que ya tienen medidor en directo.',
+    h1: 'Pon nivel a tu río', lead: 'Estos tramos ya tienen el caudal en directo, pero no sabemos con cuánta agua se bajan. Si los conoces, ayúdanos a poner su rango.',
+    body: '<div id="reto"><p class="loading">Cargando…</p></div>', script: '/js/reto.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+}
+
 export async function privacyPage(publicDir, site) {
   const t = await template(publicDir, 'privacidad');
   return meta(t.head, { title: `${PRV_TITLE} · The River Guide by Packrafting.cat`, desc: PRV_DESC, url: `${site}/privacidad/` }) + `<section class="hero-guide hero-index">
@@ -750,6 +760,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
