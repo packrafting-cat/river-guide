@@ -6,7 +6,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=18';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
-import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
+import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
@@ -260,13 +260,18 @@ async function showFlowLayer() {
   await Promise.all([ensureTracksData(), ensureLevels(onLevels)]);
   renderFlow(filtered());
 }
+// La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
+if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : ['puntos', 'trazados']);
 // RiverMap se ve de entrada, salvo que se quite en Ajustes, en las capas o en el enlace (?fuente=guia).
 if (params.get('fuente') === 'guia' || (!params.has('fuente') && !SET.rivermap && !(params.get('capa') || '').includes('rivermap'))) layersOn.delete('rivermap');
 else layersOn.add('rivermap');
+// Las capas solo se guardan cuando las cambia la persona, no al ponerlas el propio mapa al abrirse: si no, un cambio
+// de las que vienen de entrada no llegaría a quien ya lo había visitado.
+let layersReady = false;
 function saveLayers() {
-  try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); } catch { /* sin almacenamiento */ }
+  if (layersReady) try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
 // Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
@@ -354,8 +359,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
   const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
   if (ext) {
-    if (e.type === 'overlayadd') { layersOn.add(ext); await loadExternal(ext); } else layersOn.delete(ext);
-    saveLayers();
+    if (e.type === 'overlayadd') { layersOn.add(ext); saveLayers(); await loadExternal(ext); } else { layersOn.delete(ext); saveLayers(); }
     return;
   }
   const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : e.layer === flowLayer ? 'caudales' : null;
@@ -928,6 +932,7 @@ function initialView() {
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
   if (layersOn.has('caudales')) { map.addLayer(flowLayer); showFlowLayer(); }
+  layersReady = true;
   if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => renderTracks(filtered()));
   buildChips();
   refreshSelects();
