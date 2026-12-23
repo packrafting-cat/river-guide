@@ -18,6 +18,7 @@ export default [
   ["Compártela con nosotros →", "Share it with us →", "Comparteix-la amb nosaltres →", "Partagez-les avec nous →", "Condividile con noi →"],
   ["Fuentes y créditos", "Sources and credits", "Fonts i crèdits", "Sources et crédits", "Fonti e crediti"],
   ["Datos del tramo:", "Section data:", "Dades del tram:", "Données du tronçon :", "Dati del tratto:"],
+  [", con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.", ", with the author's permission. Packrafting.cat has not yet checked it on the river.", ", amb permís del seu autor. Packrafting.cat encara no les ha comprovat al riu.", ", avec l'autorisation de leur auteur. Packrafting.cat ne les a pas encore vérifiées sur la rivière.", ", con il permesso dell'autore. Packrafting.cat non li ha ancora verificati sul fiume."],
   ["Meteo:", "Weather:", "Meteo:", "Météo :", "Meteo:"],
   ["Perfil:", "Profile:", "Perfil:", "Profil :", "Profilo:"],
   ["Perfil de", "Profile of", "Perfil de", "Profil de", "Profilo di"],

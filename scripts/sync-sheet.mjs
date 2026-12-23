@@ -317,6 +317,9 @@ function riverGuruLinks(article, pdf) {
   return { kayakingSpain: a || null, kayakingSpainPdf: p || null, ...(article && RG_GENERIC.test(article) && !a ? { __rgGeneric: true } : {}) };
 }
 
+/** Valores admitidos en «Fuente de datos» (id de la pestaña «Fuentes»). Vacío = datos propios. */
+const DATA_SOURCES = new Set(['mayan-whitewater']);
+
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
   const pick = pickFor(id, sourceRow);
@@ -441,6 +444,8 @@ function buildSection(get, id, sourceRow) {
       : undefined,
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
     category: cat || null,
+    // Tramos importados de otra guía con permiso: la ficha dice de quién son los datos («Fuente de datos»).
+    dataSource: DATA_SOURCES.has(clean(get('Fuente de datos')).toLowerCase()) ? clean(get('Fuente de datos')).toLowerCase() : undefined,
     kind,
     craft: /kayak/i.test(cat) ? 'kayak' : /sail/i.test(cat) ? 'sailraft' : /\bAT\b/.test(cat) && kind !== 'river' ? 'packraft-at' : 'packraft',
     rating: stars(get('VAL')) ?? num(get('stars')),
@@ -499,6 +504,7 @@ function buildSection(get, id, sourceRow) {
       trailCode: url(get('trailCodeUrl')),
       whitewaterGuidebook: url(get('whitewaterGuidebookUrl')),
       bhWhiteWater: url(get('bhWhiteWaterUrl')),
+      mayanWhitewater: url(get('mayanWhitewaterUrl')),
       // Descarga original de un tercero: solo enlace, no se ingiere ni se presenta como GPX propio.
       bhWhiteWaterGpx: /^https:\/\/white-water\.ba\/static\/media\/[a-z0-9._-]+\.gpx$/i.test(clean(get('GPX'))) ? url(get('GPX')) : null,
     }).filter(([, v]) => v)),
