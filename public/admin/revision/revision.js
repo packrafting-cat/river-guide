@@ -1,23 +1,23 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
 import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
+import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=11';
+import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-const api = (path, body) => fetch(`/api/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+const api = (path, body) => request(`/api/${path}`, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username ? u.href : ''; } catch { return ''; } };
 const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 
-const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta' };
-const DONE = { descent: 'ok', comment: 'ok', correction: 'done' };
+const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
+const DONE = { descent: 'ok', comment: 'ok', correction: 'done', hazard: 'ok' };
 let names = new Map(), items = [], fixed = null;
 
 function summary(it) {
   const { x } = it;
   if (it.type === 'comment') return `${'★'.repeat(x.stars)}${'☆'.repeat(5 - x.stars)} · ${esc(x.name || 'Anónimo')}\n${esc(x.text)}`;
+  if (it.type === 'hazard') return `<b>${esc(HAZARD[x.kind] || HAZARD.other)}</b> · visto el ${esc(day(x.day))}\nDónde: ${esc(x.place)}${x.text ? `\n${esc(x.text)}` : ''}`;
   if (it.type === 'correction') return esc(x.text);
   if (it.type === 'proposal') {
     const f = Object.entries(x.fields || {}).filter(([k, v]) => v && typeof v !== 'object' && k !== 'privateNotes');
@@ -50,7 +50,7 @@ function card(it, i) {
     ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
     <div class="acts">${it.type === 'proposal' ? '<a class="btn" href="/admin/propuestas/">Abrir en Rutas propuestas</a>'
-      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : 'Publicar'}</button><button type="button" class="no" data-no>Descartar</button>${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
+      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
     <div class="reject" hidden></div>
   </article>`;
 }
@@ -79,7 +79,8 @@ $('#list').addEventListener('click', async (e) => {
   } else if (b.hasAttribute('data-reject')) {
     const v = box.querySelector('select').value;
     act(b, it, 'rejected', v === '*' ? box.querySelector('textarea').value : v);
-  } else if (b.hasAttribute('data-ok')) act(b, it, DONE[it.type]);
+  } else if (b.hasAttribute('data-gone')) act(b, it, 'gone');
+  else if (b.hasAttribute('data-ok')) act(b, it, DONE[it.type]);
   else if (b.hasAttribute('data-anon')) { b.disabled = true; await uncredit(it.type, it.id); }
 });
 async function act(b, it, status, note = '') {
@@ -93,6 +94,8 @@ async function uncredit(kind, id) {
 }
 $('#credits').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { b.disabled = true; uncredit(b.dataset.kind, b.dataset.id); } });
 
+$('#active').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b, { type: 'hazard', id: b.dataset.id }, 'gone'); });
+
 $('#bulk button').addEventListener('click', async (e) => {
   const list = items.filter((x) => x.clean);
   if (!list.length || !confirm(`¿Publicar ${list.length} ${list.length === 1 ? 'aportación' : 'aportaciones'}? Han pasado todas las comprobaciones, pero nadie las ha leído todavía.`)) return;
@@ -105,18 +108,10 @@ $('#bulk button').addEventListener('click', async (e) => {
   e.target.disabled = false;
 });
 
-function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
-$('#conn').addEventListener('click', () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
-
 async function load() {
   fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
   const [data, com, pro] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null)]);
-  setConn(!!com?.ok);
-  if (!com?.ok) { $('#sum').textContent = com?.status === 401 ? 'Pulsa «Sin conectar» y escribe la clave de administración.' : 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
+  if (!com?.ok) { $('#sum').textContent = 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
   if (!data) { $('#sum').textContent = 'No se ha podido cargar la guía, y sin ella no se puede comprobar nada. Recarga la página.'; return; }
   const c = await com.json(), p = pro?.ok ? (await pro.json()).proposals || [] : [];
   const [index, calendar] = data;
@@ -132,8 +127,12 @@ async function load() {
   }).join('');
   const photos = (c.coverProposals || []).length, people = (c.companionProposals || []).length;
   $('#other').innerHTML = photos + people ? `Aparte, en <a href="/admin/comunidad/">Comunidad</a> hay ${[photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '', people ? `${people} ${people === 1 ? 'propuesta' : 'propuestas'} de compañeros` : ''].filter(Boolean).join(' y ')} por revisar.` : '';
-  const pub = [...(c.closed || []).filter((x) => x.status === 'done').map((x) => ['correction', x]), ...(c.descentsClosed || []).filter((x) => x.status === 'ok').map((x) => ['descent', x]), ...p.filter((x) => x.status === 'imported').map((x) => ['proposal', x])].filter(([, x]) => x.credit);
+  const active = c.hazardsActive || [];
+  $('#active').hidden = !active.length;
+  $('#active summary').textContent = `Peligros confirmados que siguen en la guía (${active.length})`;
+  $('#active div').innerHTML = active.map((x) => { const s = names.get(x.sid); return `<div class="item"><a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(s ? `${s.r} · ${s.s}` : x.sid)}</a><p class="text"><b>${esc(HAZARD[x.kind] || HAZARD.other)}</b> · visto el ${esc(day(x.day))}\n${esc(x.place)}</p><div class="acts"><button type="button" data-id="${esc(x.id)}">Ya no está</button></div></div>`; }).join('');
+  const pub = [...[...active, ...(c.hazardsClosed || []).filter((x) => x.status === 'gone')].map((x) => ['hazard', x]), ...(c.closed || []).filter((x) => x.status === 'done').map((x) => ['correction', x]), ...(c.descentsClosed || []).filter((x) => x.status === 'ok').map((x) => ['descent', x]), ...p.filter((x) => x.status === 'imported').map((x) => ['proposal', x])].filter(([, x]) => x.credit);
   $('#credits').hidden = !pub.length;
-  $('#credits div').innerHTML = pub.map(([k, x]) => `<div class="item"><b>${esc(x.credit)}</b><p class="meta">${TYPE[k]} · ${esc(names.get(x.sid) ? `${names.get(x.sid).r} · ${names.get(x.sid).s}` : x.sid)}</p><div class="acts"><button type="button" data-kind="${k}" data-id="${esc(x.id)}">Quitar el nombre</button></div></div>`).join('');
+  $('#credits div').innerHTML = pub.map(([k, x]) => `<div class="item"><b>${esc(x.credit)}</b><p class="meta">${k === 'hazard' ? 'Aviso de peligro' : TYPE[k]} · ${esc(names.get(x.sid) ? `${names.get(x.sid).r} · ${names.get(x.sid).s}` : x.sid)}</p><div class="acts"><button type="button" data-kind="${k}" data-id="${esc(x.id)}">Quitar el nombre</button></div></div>`).join('');
 }
-load();
+gate('comunidad', load);

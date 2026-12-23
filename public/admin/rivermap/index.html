@@ -12,7 +12,7 @@
     * { box-sizing: border-box; }
     body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: var(--ink); }
     header { background: var(--brand); color: #fff; padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    header img { width: 22px; height: 22px; border-radius: 4px; } header h1 { font-size: 18px; margin: 0; flex: 1; } header a { color: #cfe6f1; font-size: 14px; }
+    header img { width: 22px; height: 22px; border-radius: 4px; } header h1 { font-size: 18px; margin: 0; flex: 1; } header a { color: #cfe6f1; font-size: 14px; } #conn { min-height: 34px; padding: 3px 11px; font-size: 13px; background: #0a3f57; color: #fff; border-color: #3b7690; }
     main { max-width: 900px; margin: 0 auto; padding: 12px 14px 150px; }
     button, select, input { font: inherit; }
     button { min-height: 40px; border: 1px solid #b9c8d0; background: #fff; color: var(--ink); border-radius: 9px; padding: 6px 13px; cursor: pointer; }
@@ -43,9 +43,8 @@
   </style>
 </head>
 <body>
-  <header><img src="/img/fuentes/rivermap.png" alt=""><h1>Tramos de RiverMap</h1><a href="/admin/">← Administración</a></header>
+  <header><img src="/img/fuentes/rivermap.png" alt=""><h1>Tramos de RiverMap</h1><button type="button" id="conn">…</button><a href="/admin/">← Administración</a></header>
   <main>
-    <div id="lock" class="warn" hidden>Hace falta la clave de administración. <button type="button" id="unlock">Poner la clave</button></div>
     <p class="muted" id="when">Cargando…</p>
     <div id="notes"></div>
     <div id="app" hidden>

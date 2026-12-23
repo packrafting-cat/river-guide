@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Accesos · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=1">
+</head>
+<body>
+  <header><h1>Accesos</h1><a href="/admin/">← Admin</a><button type="button" id="conn" class="off">○ Sin entrar</button></header>
+  <main id="app" hidden>
+    <p id="msg" class="msg" role="status" hidden></p>
+    <div id="old" class="warn" hidden>
+      <p><b>La clave ADMIN_TOKEN sigue guardada en este navegador.</b> Ya no hace falta para entrar. Guárdala en tu gestor de contraseñas y bórrala de aquí: Cloudflare no te la vuelve a enseñar.</p>
+      <div class="acts"><button type="button" id="oldCopy">Copiar la clave</button><button type="button" id="oldDel" class="no">Borrarla de este navegador</button></div>
+    </div>
+    <section id="first" class="box" hidden>
+      <h2 style="margin-top:0">Crea tu acceso</h2>
+      <p>Todavía no hay nadie con passkey. Crea la tuya como responsable: podrás invitar y retirar a los demás.</p>
+      <form id="firstForm"><label>Tu nombre<input name="name" maxlength="60" required autocomplete="name"></label><button class="go">Continuar</button></form>
+    </section>
+    <section id="mine" hidden>
+      <h2>Mis dispositivos</h2>
+      <p class="muted" id="mineInfo"></p>
+      <div class="box" id="devs"></div>
+    </section>
+    <section id="team" hidden>
+      <h2>Personas</h2>
+      <p class="muted">Responsable: todo, y también dar y quitar accesos. Editor: todas las herramientas. Moderador: comunidad, propuestas y backlog.</p>
+      <div id="people"></div>
+      <form id="add" class="box">
+        <h3 style="margin-bottom:10px">Invitar a alguien</h3>
+        <label>Nombre<input name="name" maxlength="60" required autocomplete="off"></label>
+        <label>Papel<select name="role"><option value="moderator">Moderador</option><option value="editor">Editor</option><option value="owner">Responsable</option></select></label>
+        <button class="go">Crear enlace de invitación</button>
+      </form>
+    </section>
+  </main>
+  <dialog id="link" aria-labelledby="linkT">
+    <h2 id="linkT"></h2><p id="linkP"></p>
+    <input id="linkU" class="link" readonly aria-label="Enlace">
+    <div class="acts"><button type="button" id="share" class="go">Compartir</button><button type="button" id="copy" class="go">Copiar enlace</button><button type="button" id="close">Cerrar</button></div>
+  </dialog>
+  <script type="module" src="/admin/accesos/accesos.js?v=1"></script>
+</body>
+</html>

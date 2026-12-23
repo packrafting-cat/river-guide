@@ -12,15 +12,18 @@
  *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
  *   GET  /api/community/credits/<id>       → { credits: [{ name, kinds }] } a quién dar las gracias en la ficha (solo aprobado)
+ *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: se publica al momento como «sin confirmar»
+ *   GET  /api/community/hazards/<id>       → { hazards: [{ kind, place, text, day, confirmed }] }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
- * Administración (Authorization: Bearer ADMIN_TOKEN):
+ * Administración (zona «comunidad», _lib/auth.js):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
  *   POST /api/community/admin/comment/<n>  → { status: 'ok' | 'rejected' }
  *   POST /api/community/admin/descent/<n>  → { status: 'open' | 'ok' | 'rejected' }
  *   POST /api/community/admin/correction/<n> → { status: 'open' | 'done' | 'rejected' }
  *        descent y correction aceptan «note» al descartar: el motivo, que su autor ve en Mi guía
- *   POST /api/community/admin/credit/<correction|descent|proposal>/<n> → { credit } cambia o quita el agradecimiento
+ *   POST /api/community/admin/hazard/<n>   → { status: 'open' | 'ok' | 'gone' | 'rejected', note? }
+ *   POST /api/community/admin/credit/<correction|descent|proposal|hazard>/<n> → { credit } cambia o quita el agradecimiento
  *
  * Privacidad: no se guardan IP ni datos de navegador. «cid» es un identificador aleatorio del
  * navegador (se guarda resumido con SHA-256) para que cada uno vote una vez; la IP solo se usa
@@ -28,8 +31,10 @@
  * solo lo ve el administrador.
  */
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
-import { notifyAdmins, isAdmin } from '../../_lib/push.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
+import { notifyAdmins } from '../../_lib/push.js';
+import { deny } from '../../_lib/auth.js';
+import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
@@ -57,6 +62,7 @@ async function schema(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS cover_status ON cover_proposals(status,target)"),
   ]);
   await ensureDescents(db);
+  await ensureHazards(db);
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   for (const t of ['corrections', 'descents']) {
     await creditColumn(db, t);
@@ -87,7 +93,7 @@ async function limited(db, ip) {
   if (!ip) return false;
   const since = new Date(Date.now() - 3600e3).toISOString();
   const q = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ip = ? AND created > ?`).bind(ip, since).first();
-  const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals'].map(q));
+  const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards'].map(q));
   return all.reduce((t, x) => t + x.n, 0) >= 30;
 }
 
@@ -171,6 +177,23 @@ async function correction(request, env, db) {
   const cid = /^[\w-]{16,64}$/.test(String(b.cid || '')) ? await sha(`rg-cid:${b.cid}`) : null;
   await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip, cid, credit) VALUES (?, ?, ?, 'open', ?, ?, ?, ?)").bind(b.sid, text, email, now(), ip, cid, cleanCredit(b.credit)).run();
   await notifyAdmins(db, { title: `Corrección propuesta · ${s.r} · ${s.s}`, body: text.slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  return json({ ok: true });
+}
+
+// Avisos de peligro: salen en la ficha sin esperar a la revisión, y se avisa al equipo al momento.
+async function hazard(request, env, db) {
+  const b = await body(request);
+  if (b.web) return json({ ok: true });
+  const s = await tramo(env, request, b.sid);
+  if (!s) return json({ error: 'tramo no encontrado' }, 400);
+  if (!/^[\w-]{16,64}$/.test(String(b.cid || ''))) return json({ error: 'identificador no válido' }, 400);
+  const h = normalizeHazard(b);
+  if (h.error) return json({ error: h.error }, 400);
+  const ip = await ipHash(request);
+  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  const r = await addHazard(db, b.sid, h, { ip, cid: await sha(`rg-cid:${b.cid}`), credit: cleanCredit(b.credit), at: now() });
+  if (r.error) return json({ error: r.error }, r.status);
+  if (!r.repeated) await notifyAdmins(db, { title: `⚠️ Aviso de peligro · ${s.r} · ${s.s}`, body: [h.place, h.text].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/revision/' }).catch(() => {});
   return json({ ok: true });
 }
 
@@ -361,8 +384,9 @@ async function mine(request, db) {
   const c = await db.prepare("SELECT sid, text, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM corrections WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
   const d = await db.prepare("SELECT sid,date AS day,status,created AS date,updated,CASE WHEN status='rejected' THEN note END AS note FROM descents WHERE cid=? ORDER BY id DESC").bind(hc).all();
+  const hz = await db.prepare("SELECT sid, kind, place, day, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM hazards WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const covers = await db.prepare('SELECT target,label,status,created AS date,updated FROM cover_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
-  return json({ ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents:d.results, coverProposals:covers.results });
+  return json({ ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents:d.results, hazards: hz.results, coverProposals:covers.results });
 }
 
 // ------------------------------------------------------------ administración
@@ -379,7 +403,7 @@ async function admin(request, env, db, route) {
       ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
       : [];
     const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false), coverProposals:await coverList(db,true), coverClosed:await coverList(db,false) });
+    return json({ comments: c.results, corrections: k.results, closed: recent.results, reviewed: done, totals, hazards: await hazardList(db, "status = 'open' ORDER BY id"), hazardsActive: await hazardList(db, "status = 'ok' ORDER BY day DESC LIMIT 200"), hazardsClosed: await hazardList(db, "status IN ('gone', 'rejected') ORDER BY id DESC LIMIT 30"), descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false), coverProposals:await coverList(db,true), coverClosed:await coverList(db,false) });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();
@@ -397,6 +421,17 @@ async function admin(request, env, db, route) {
   if (request.method === 'POST' && cr && creditKinds.includes(cr[1])) {
     const { credit } = await body(request);
     return await setCredit(db, cr[1], Number(cr[2]), credit) ? json({ ok: true, credit: cleanCredit(credit) }) : json({ error: 'No encontrado' }, 404);
+  }
+  const hz = route.match(/^admin\/hazard\/(\d+)$/);
+  if (request.method === 'POST' && hz) {
+    const { status, note } = await body(request), id = Number(hz[1]);
+    if (!HAZARD_STATUSES.includes(status)) return json({ error: 'estado no válido' }, 400);
+    const row = await db.prepare('SELECT cid, status FROM hazards WHERE id = ?').bind(id).first();
+    if (!row) return json({ error: 'No encontrado' }, 404);
+    if (row.status === status) return json({ ok: true });
+    const r = await db.prepare('UPDATE hazards SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?').bind(status, reason(status, note), now(), id, row.status).run();
+    if (!r.meta.changes) return json({ error: 'El estado ha cambiado.' }, 409);
+    return json({ ok: true, notification: status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
   }
   const ds = route.match(/^admin\/descent\/(\d+)$/);
   if (request.method === 'POST' && ds) {
@@ -452,6 +487,11 @@ export async function onRequest({ request, env, params }) {
       const sid = route.slice(8);
       return SID.test(sid) ? json({ credits: await tramoCredits(db, sid) }, 200, { 'cache-control': 'public, max-age=60' }) : json({ error: 'tramo no válido' }, 400);
     }
+    if (m === 'GET' && route.startsWith('hazards/')) {
+      const sid = route.slice(8);
+      return SID.test(sid) ? json({ hazards: await publicHazards(db, sid) }) : json({ error: 'tramo no válido' }, 400);
+    }
+    if (m === 'POST' && route === 'hazard') return hazard(request, env, db);
     if (m === 'POST' && route === 'descent') return addDescent(request, env, db);
     if (m === 'GET' && route === 'mine') return mine(request, db);
     if (m === 'POST' && route === 'notice-preference') {
@@ -466,7 +506,8 @@ export async function onRequest({ request, env, params }) {
     if (m === 'POST' && route === 'companion-proposal') return companionProposal(request, env, db);
     if (m === 'POST' && route === 'correction') return correction(request, env, db);
     if (route === 'admin' || route.startsWith('admin/')) {
-      if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+      const no = await deny(request, env, 'comunidad');
+      if (no) return no;
       return admin(request, env, db, route);
     }
     return json({ error: 'no encontrado' }, 404);

@@ -5,18 +5,16 @@ import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
 import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=8';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=2';
+import { api as request, can, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
 const SHEET_ID = '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-const api = (p, opts = {}) => fetch(`/api/propuestas${p}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
-// El GPX de una propuesta sin aprobar solo se sirve con la clave de administración: no vale un enlace normal.
-const getGpx = (file) => fetch(`/api/gpx/${file}`, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
+const api = (p, opts = {}) => request(`/api/propuestas${p}`, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
+// El GPX de una propuesta sin aprobar solo se sirve al equipo.
+const getGpx = (file) => request(`/api/gpx/${file}`);
 $('#detail').addEventListener('click', async (e) => {
   const a = e.target.closest('[data-dl]');
   if (!a) return;
@@ -32,17 +30,10 @@ const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
 if (preview) document.body.classList.add('proposal-preview');
 let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
 
-function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
-$('#conn').addEventListener('click', () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
 
 async function load(selectId) {
   const r = await api('').catch(() => null);
-  if (!r || !r.ok) { setConn(false); return; }
-  setConn(true);
+  if (!r || !r.ok) { $('#list').innerHTML = '<p class="empty">No se han podido leer las propuestas. Recarga la página.</p>'; return; }
   all = (await r.json()).proposals;
   renderList(); renderUse();
   const want = selectId || Number(location.hash.slice(1));
@@ -102,7 +93,7 @@ async function renderPublicLink(p) {
     const btn = box.querySelector('[data-sync]'), feedback = box.querySelector('[data-sync-msg]');
     box.querySelector('[data-check]').onclick = () => renderPublicLink(p);
     let configured = null;
-    api('/sync').then(r => r.ok ? r.json() : null).then(d => {
+    if (can('sincronizar')) api('/sync').then(r => r.ok ? r.json() : null).then(d => {
       if (!d || !box.isConnected) return;
       configured = d.configured;
       if (!configured) {
@@ -111,6 +102,7 @@ async function renderPublicLink(p) {
         box.querySelector('.sync-actions a').hidden = true;
       }
     }).catch(() => {});
+    if (!can('sincronizar')) { btn.hidden = true; box.querySelector('.sync-actions a').hidden = true; feedback.textContent = 'La sincronización se hace sola cada hora; si corre prisa, la lanza un editor.'; }
     btn.onclick = async () => {
       if (configured === false) { window.open(SYNC_WORKFLOW, '_blank', 'noopener,noreferrer'); return; }
       btn.disabled = true; feedback.textContent = 'Solicitando sincronización…';
@@ -240,7 +232,7 @@ async function markImported() {
   if (cur.kind === 'edit') q = 'Este botón NO escribe en la hoja: solo cambia la etiqueta de la propuesta.\n\n¿Ya están los cambios en la hoja?';
   else {
     const get = (url, opts) => fetch(url, { cache: 'no-store', ...opts }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [index, sheet] = await Promise.all([get('/data/index.json'), get('/api/hoja', { headers: { authorization: `Bearer ${token}` } })]);
+    const [index, sheet] = await Promise.all([get('/data/index.json'), can('hoja') ? get('/api/hoja') : null]);
     if (cur?.id !== id) return;
     const rows = sheet?.data?.rows;
     const found = findInSheet(ficha.get(), index || [], rows || []);
@@ -354,4 +346,4 @@ function showInstructions() {
 }
 function copy(t, ok) { navigator.clipboard?.writeText(t).then(() => msg(ok), () => msg('Copia el texto de abajo a mano.')); }
 
-load();
+gate('propuestas', () => load());

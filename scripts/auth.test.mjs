@@ -1,0 +1,327 @@
+/** Acceso con passkeys: autenticador simulado + SQLite en memoria (adaptador D1). Node >=22.13. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { onRequest as authApi } from '../functions/api/auth/[[path]].js';
+import { AREAS, COOKIE, canRole } from '../functions/_lib/auth.js';
+import { schema as pushSchema } from '../functions/_lib/push.js';
+import { relyingParty } from '../functions/_lib/webauthn.js';
+
+const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', KEY = 'clave-de-prueba';
+const b64u = (b) => Buffer.from(b).toString('base64url');
+const utf = (s) => new TextEncoder().encode(s);
+const digest = async (b) => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+
+function d1() {
+  const sql = new DatabaseSync(':memory:');
+  const make = (q, args = []) => ({
+    bind: (...v) => make(q, v),
+    first: async () => sql.prepare(q).get(...args) ?? null,
+    all: async () => ({ results: sql.prepare(q).all(...args) }),
+    run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...args).changes) } }),
+  });
+  return { sql, prepare: (q) => make(q), batch: async (l) => { for (const s of l) await s.run(); } };
+}
+// Las tablas de avisos se crean una sola vez por proceso: se copian a cada base de datos de prueba.
+const model = d1(); await pushSchema(model);
+const TABLES = model.sql.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%'").all().map((x) => x.sql).join(';');
+const setup = () => { const DB = d1(); DB.sql.exec(TABLES); return { DB, ADMIN_TOKEN: KEY }; };
+
+/** Un navegador: guarda la cookie y manda Origin como los de verdad. */
+function browser(env, { site = SITE } = {}) {
+  let jar = '';
+  const go = async (path, method = 'GET', body, { handler = authApi, base = '/api/auth/', headers = {}, raw } = {}) => {
+    const h = { ...(jar ? { cookie: `otra=1; ${COOKIE}=${jar}` } : {}), ...(method === 'GET' ? {} : { origin: site }), ...headers };
+    for (const k of Object.keys(h)) if (h[k] === null) delete h[k];
+    const request = new Request(site + base + path, { method, headers: h, body: raw ?? (body && JSON.stringify(body)) });
+    const r = await handler({ env, request, params: { path: path.split('?')[0].split('/').filter(Boolean) } });
+    const set = r.headers.get('set-cookie');
+    if (set) { go.cookie = set; jar = set.split(';')[0].slice(COOKIE.length + 1); }
+    return { s: r.status, j: await r.json().catch(() => ({})) };
+  };
+  go.jar = (v) => { if (v !== undefined) jar = v; return jar; };
+  return go;
+}
+
+/** Un dispositivo con su passkey. */
+async function device() {
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const id = crypto.getRandomValues(new Uint8Array(20));
+  const self = { id: b64u(id), counter: 0, user: null };
+  const authData = async (rp, flags, extra = new Uint8Array()) => Buffer.concat([await digest(utf(rp)), Buffer.from([flags]), Buffer.from(new Uint32Array([self.counter]).buffer).reverse(), extra]);
+  const client = (type, challenge, origin, more = {}) => utf(JSON.stringify({ type, challenge, origin, crossOrigin: false, ...more }));
+  self.create = async (o, { origin = SITE, rp = o.rp.id, flags = 0x45, type = 'webauthn.create' } = {}) => {
+    self.user = o.user.id;
+    const att = Buffer.concat([Buffer.alloc(16), Buffer.from([0, id.length]), id, Buffer.from([0xa0])]);
+    return { id: self.id, response: { clientDataJSON: b64u(client(type, o.challenge, origin)), authenticatorData: b64u(await authData(rp, flags, att)), publicKey: b64u(await crypto.subtle.exportKey('spki', pair.publicKey)), publicKeyAlgorithm: -7, transports: ['internal'] } };
+  };
+  self.get = async (o, { origin = SITE, rp = o.rpId, flags = 0x05, type = 'webauthn.get', user = self.user, more, breakSig } = {}) => {
+    const cd = client(type, o.challenge, origin, more), ad = await authData(rp, flags);
+    const raw = Buffer.from(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pair.privateKey, Buffer.concat([ad, await digest(cd)])));
+    const int = (b) => { let x = b; while (x.length > 1 && x[0] === 0) x = x.subarray(1); if (x[0] & 0x80) x = Buffer.concat([Buffer.from([0]), x]); return Buffer.concat([Buffer.from([2, x.length]), x]); };
+    const body = Buffer.concat([int(raw.subarray(0, 32)), int(raw.subarray(32))]);
+    const sig = Buffer.concat([Buffer.from([0x30, body.length]), body]);
+    if (breakSig) sig[sig.length - 1] ^= 1;
+    return { id: self.id, response: { clientDataJSON: b64u(cd), authenticatorData: b64u(ad), signature: b64u(sig), userHandle: user } };
+  };
+  return self;
+}
+const codeOf = (url) => new URL(url).hash.slice(1);
+async function enrol(go, url, dev, over) {
+  const invite = codeOf(url), o = await go('register/options', 'POST', { invite });
+  if (o.s !== 200) return o;
+  return go('register/verify', 'POST', { invite, label: 'Móvil', credential: await dev.create(o.j.publicKey, over) });
+}
+async function enter(go, dev, over) {
+  const o = await go('login/options', 'POST', {});
+  return go('login/verify', 'POST', { credential: await dev.get(o.j.publicKey, over) });
+}
+const bearer = { authorization: `Bearer ${KEY}` };
+/** Persona nueva con un dispositivo y su navegador dentro. */
+async function person(env, role, name = role) {
+  const inv = await browser(env)('users', 'POST', { name, role }, { headers: bearer });
+  const go = browser(env), dev = await device();
+  assert.equal((await enrol(go, inv.j.url, dev)).s, 201);
+  return { go, dev, id: inv.j.id };
+}
+
+test('primer acceso: clave de emergencia, invitación, passkey y entrada', async () => {
+  const env = setup(), go = browser(env);
+  assert.equal((await go('me')).j.user, null);
+  assert.equal((await go('emergency', 'POST', { token: 'otra' })).s, 401);
+  assert.equal((await go('emergency', 'POST', { token: KEY })).s, 200);
+  assert.match(go.cookie, /^__Host-rg_session=[\w-]{43}; Path=\/; Max-Age=3600; HttpOnly; Secure; SameSite=Strict$/);
+  assert.equal((await go('me')).j.user.via, 'emergency');
+  const inv = await go('users', 'POST', { name: '  Sergi ', role: 'owner' });
+  assert.equal(inv.s, 201); assert.match(inv.j.url, /\/admin\/accesos\/alta\/#[\w-]{43}$/);
+  const dev = await device(), phone = browser(env);
+  assert.equal((await enrol(phone, inv.j.url, dev)).s, 201);
+  const me = (await phone('me')).j;
+  assert.deepEqual([me.user.name, me.user.role, me.user.via, me.user.devices], ['Sergi', 'owner', 'passkey', 1]);
+  assert.equal((await phone('logout', 'POST', {})).s, 200);
+  assert.equal((await phone('me')).j.user, null);
+  assert.equal((await enter(phone, dev)).s, 200);
+  assert.equal((await phone('me')).j.user.name, 'Sergi');
+});
+
+test('la invitación vale una vez, caduca y la nueva sustituye a la anterior', async () => {
+  const env = setup(), t = browser(env);
+  const a = (await t('users', 'POST', { name: 'Ana', role: 'editor' }, { headers: bearer })).j;
+  const b = (await t(`users/${a.id}/invite`, 'POST', {}, { headers: bearer })).j;
+  assert.equal((await enrol(browser(env), a.url, await device())).s, 410);
+  assert.equal((await enrol(browser(env), b.url, await device())).s, 201);
+  assert.equal((await enrol(browser(env), b.url, await device())).s, 410);
+  const c = (await t(`users/${a.id}/invite`, 'POST', {}, { headers: bearer })).j;
+  env.DB.sql.exec('UPDATE auth_invites SET expires = 1');
+  assert.equal((await enrol(browser(env), c.url, await device())).s, 410);
+  // Dos personas abren a la vez el mismo enlace: solo entra una.
+  const d = (await t(`users/${a.id}/invite`, 'POST', {}, { headers: bearer })).j, code = codeOf(d.url);
+  const g1 = browser(env), g2 = browser(env), d1x = await device(), d2x = await device();
+  const [o1, o2] = [await g1('register/options', 'POST', { invite: code }), await g2('register/options', 'POST', { invite: code })];
+  const c1 = await d1x.create(o1.j.publicKey), c2 = await d2x.create(o2.j.publicKey);
+  const r = await Promise.all([g1('register/verify', 'POST', { invite: code, credential: c1 }), g2('register/verify', 'POST', { invite: code, credential: c2 })]);
+  assert.deepEqual(r.map((x) => x.s).sort(), [201, 410]);
+});
+
+test('dos dispositivos por persona; no se puede quitar el último', async () => {
+  const env = setup(), { go, dev, id } = await person(env, 'editor');
+  assert.equal((await go(`devices/${dev.id}`, 'DELETE')).s, 409);
+  const link = await go('devices/invite', 'POST', {});
+  const pc = browser(env), dev2 = await device();
+  assert.equal((await enrol(pc, link.j.url, dev2)).j.devices, 2);
+  assert.equal((await go('devices/invite', 'POST', {})).s, 409);
+  assert.equal((await browser(env)(`users/${id}/invite`, 'POST', {}, { headers: bearer })).s, 409);
+  // Perdido el primero, se quita desde el segundo y su sesión se corta.
+  assert.equal((await go('me')).j.user.role, 'editor');
+  assert.equal((await pc(`devices/${dev.id}`, 'DELETE')).s, 200);
+  assert.equal((await go('me')).j.user, null);
+  assert.equal((await enter(go, dev)).s, 401);
+  assert.equal((await enter(pc, dev2)).s, 200);
+});
+
+test('retirar el acceso corta la sesión, las passkeys, los enlaces y los avisos', async () => {
+  const env = setup(), owner = await person(env, 'owner'), ed = await person(env, 'editor', 'Ana');
+  const link = (await ed.go('devices/invite', 'POST', {})).j.url;
+  const { onRequest: push } = await import('../functions/api/push/[[path]].js');
+  const P = { handler: push, base: '/api/push/' };
+  await ed.go('subscribe', 'POST', { subscription: { endpoint: 'https://push.example/1' } }, P);
+  assert.equal((await ed.go('admin', 'POST', { endpoint: 'https://push.example/1' }, P)).s, 200);
+  assert.equal((await ed.go('state', 'POST', { endpoint: 'https://push.example/1' }, P)).j.admin, true);
+  assert.equal((await owner.go(`users/${ed.id}/revoke`, 'POST', {})).s, 200);
+  assert.equal((await ed.go('me')).j.user, null);
+  assert.equal((await enter(ed.go, ed.dev)).s, 401);
+  assert.equal((await enrol(browser(env), link, await device())).s, 410);
+  assert.equal((await owner.go('state', 'POST', { endpoint: 'https://push.example/1' }, P)).j.admin, false);
+  // Se puede volver a invitar.
+  const again = (await owner.go(`users/${ed.id}/invite`, 'POST', {})).j.url;
+  assert.equal((await enrol(ed.go, again, await device())).s, 201);
+});
+
+test('siempre queda una persona responsable', async () => {
+  const env = setup(), a = await person(env, 'owner', 'A');
+  assert.equal((await a.go(`users/${a.id}/revoke`, 'POST', {})).s, 409);
+  assert.equal((await a.go(`users/${a.id}`, 'PUT', { role: 'editor' })).s, 409);
+  const b = await person(env, 'owner', 'B');
+  assert.equal((await b.go(`users/${a.id}`, 'PUT', { role: 'moderator' })).s, 200);
+  assert.equal((await a.go('users')).s, 403); // el cambio de papel vale al momento
+  assert.equal((await b.go(`users/${b.id}/revoke`, 'POST', {})).s, 409);
+});
+
+test('solo la persona responsable gestiona accesos, y con la passkey reciente', async () => {
+  const env = setup(), owner = await person(env, 'owner');
+  for (const role of ['editor', 'moderator']) {
+    const { go } = await person(env, role);
+    assert.equal((await go('users')).s, 403);
+    assert.equal((await go('users', 'POST', { name: 'X', role: 'owner' })).s, 403);
+    assert.equal((await go(`users/${owner.id}/revoke`, 'POST', {})).s, 403);
+  }
+  assert.equal((await browser(env)('users')).s, 401);
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
+  assert.equal((await owner.go('users')).s, 200);
+  const r = await owner.go('users', 'POST', { name: 'X', role: 'editor' });
+  assert.deepEqual([r.s, r.j.code], [403, 'verify']);
+  await enter(owner.go, owner.dev);
+  assert.equal((await owner.go('users', 'POST', { name: 'X', role: 'editor' })).s, 201);
+  for (const role of ['user', 'admin', '__proto__', undefined]) assert.equal((await owner.go('users', 'POST', { name: 'X', role })).s, 400);
+});
+
+test('se rechazan las passkeys falsificadas o de otro sitio', async () => {
+  const env = setup(), { go, dev } = await person(env, 'editor');
+  await go('logout', 'POST', {});
+  const evil = 'https://blog.packrafting.cat';
+  for (const over of [{ breakSig: true }, { origin: evil }, { origin: `${SITE}.evil.example` }, { rp: 'evil.example' }, { flags: 0x01 }, { flags: 0x04 }, { flags: 0x15 }, { type: 'webauthn.create' }, { user: 'otra' }, { more: { crossOrigin: true } }]) {
+    assert.equal((await enter(go, dev, over)).s, 401, JSON.stringify(over));
+    assert.equal((await go('me')).j.user, null);
+  }
+  // Otra clave con el mismo identificador.
+  const fake = await device(); fake.id = dev.id; fake.user = dev.user;
+  assert.equal((await enter(go, fake)).s, 401);
+  // El reto se gasta: repetir una respuesta buena no vale.
+  const o = await go('login/options', 'POST', {}), credential = await dev.get(o.j.publicKey);
+  assert.equal((await go('login/verify', 'POST', { credential })).s, 200);
+  assert.equal((await browser(env)('login/verify', 'POST', { credential })).s, 400);
+  // Un reto inventado o de un alta tampoco.
+  assert.equal((await go('login/verify', 'POST', { credential: await dev.get({ challenge: b64u(new Uint8Array(32)), rpId: 'packrafting.cat' }) })).s, 400);
+  for (const c of [undefined, null, {}, { id: 'x', response: {} }, { id: 1, response: { clientDataJSON: '***' } }]) assert.equal((await go('login/verify', 'POST', { credential: c })).s, 401);
+});
+
+test('un contador que no avanza se rechaza (llave copiada)', async () => {
+  const env = setup(), { go, dev } = await person(env, 'editor');
+  dev.counter = 5; assert.equal((await enter(go, dev)).s, 200);
+  dev.counter = 5; assert.equal((await enter(go, dev)).s, 401);
+  dev.counter = 6; assert.equal((await enter(go, dev)).s, 200);
+});
+
+test('altas falsificadas', async () => {
+  const env = setup(), t = browser(env);
+  const { url } = (await t('users', 'POST', { name: 'Ana', role: 'editor' }, { headers: bearer })).j;
+  for (const over of [{ origin: 'https://blog.packrafting.cat' }, { rp: 'evil.example' }, { flags: 0x41 }, { flags: 0x05 }, { type: 'webauthn.get' }]) assert.equal((await enrol(browser(env), url, await device(), over)).s, 400, JSON.stringify(over));
+  // El reto de una invitación no sirve para otra.
+  const other = (await t('users', 'POST', { name: 'Eva', role: 'owner' }, { headers: bearer })).j;
+  const o = await t('register/options', 'POST', { invite: codeOf(url) });
+  assert.equal((await t('register/verify', 'POST', { invite: codeOf(other.url), credential: await (await device()).create(o.j.publicKey) })).s, 400);
+  assert.equal((await enrol(browser(env), url, await device())).s, 201);
+});
+
+test('una web ajena, o un subdominio, no puede hacer cambios con la sesión', async () => {
+  const env = setup(), { go, id } = await person(env, 'owner');
+  for (const origin of ['https://blog.packrafting.cat', 'https://evil.example', 'null', null]) {
+    assert.equal((await go('users', 'POST', { name: 'X', role: 'owner' }, { headers: { origin } })).s, 403);
+    assert.equal((await go(`users/${id}`, 'DELETE', undefined, { headers: { origin } })).s, 403);
+    const { onRequest: backlog } = await import('../functions/api/backlog/[[path]].js');
+    assert.equal((await go('', 'POST', { title: 'x' }, { handler: backlog, base: '/api/backlog/', headers: { origin } })).s, 401);
+  }
+});
+
+test('en la base de datos no hay nada con lo que entrar', async () => {
+  const env = setup(), { go } = await person(env, 'owner');
+  const link = (await go('devices/invite', 'POST', {})).j.url;
+  const all = ['auth_users', 'auth_credentials', 'auth_invites', 'auth_sessions', 'auth_challenges'].map((t) => JSON.stringify(env.DB.sql.prepare(`SELECT * FROM ${t}`).all())).join();
+  for (const secret of [go.jar(), codeOf(link), KEY]) assert.ok(secret && !all.includes(secret));
+  env.DB.sql.exec('UPDATE auth_sessions SET expires = 1');
+  assert.equal((await go('me')).j.user, null);
+  go.jar(env.DB.sql.prepare('SELECT hash FROM auth_sessions').get()?.hash || 'x');
+  assert.equal((await go('me')).j.user, null);
+});
+
+test('sin ADMIN_TOKEN no hay emergencia, y su sesión deja de valer', async () => {
+  const env = setup(), go = browser(env);
+  await go('emergency', 'POST', { token: KEY });
+  env.ADMIN_TOKEN = '';
+  assert.equal((await go('me')).j.user, null);
+  for (const token of ['', undefined, null]) assert.equal((await go('emergency', 'POST', { token })).s, 503);
+  assert.equal((await go('users', 'GET', undefined, { headers: { authorization: 'Bearer ' } })).s, 503);
+});
+
+test('dominio de las passkeys', () => {
+  const rp = (url, env) => relyingParty(new Request(url), env)?.id ?? null;
+  assert.equal(rp(`${SITE}/x`), 'packrafting.cat');
+  assert.equal(rp('https://rios.packrafting.cat/x'), null);
+  assert.equal(rp('https://rios.packrafting.cat/x', { AUTH_ORIGINS: 'https://rios.packrafting.cat' }), 'packrafting.cat');
+  assert.equal(rp('https://evil.example/', { AUTH_ORIGINS: 'https://evil.example' }), null);
+  assert.equal(rp('https://river-guide.pages.dev/'), null);
+  assert.equal(rp('https://rama.river-guide.pages.dev/'), 'rama.river-guide.pages.dev');
+  assert.equal(rp('https://rama.river-guide.pages.dev.evil.example/'), null);
+});
+
+// ---------------------------------------------------------------- papeles en cada API
+const PRIVATE = [
+  // api, ruta, método, zona, cuerpo
+  ['backlog', '', 'GET', 'backlog'], ['backlog', '', 'POST', 'backlog', { title: 'T' }],
+  ['community', 'admin', 'GET', 'comunidad'], ['community', 'admin/rating/1', 'POST', 'comunidad', { status: 'ok' }],
+  ['community', 'admin/credit/descent/1', 'POST', 'comunidad', { credit: '' }],
+  ['propuestas', '', 'GET', 'propuestas'], ['propuestas', 'uso', 'GET', 'propuestas'], ['propuestas', '1/status', 'POST', 'propuestas', { status: 'approved' }],
+  ['propuestas', '1', 'DELETE', 'propuestas'], ['propuestas', '1', 'GET', 'propuestas'], ['propuestas', 'sync', 'GET', 'sincronizar'],
+  ['push', 'admin', 'POST', 'avisos', { endpoint: 'x' }],
+  ['picks', 'auth', 'GET', 'fotos'], ['picks', 'x', 'PUT', 'fotos', {}], ['picks', 'x', 'DELETE', 'fotos'],
+  ['gpx', '12345', 'PUT', 'gpx', {}], ['gpx', '12345', 'DELETE', 'gpx'],
+  ['coords', '', 'GET', 'trazados'], ['coords', 'applied', 'POST', 'trazados', { ids: [] }],
+  ['hoja', '', 'GET', 'hoja'], ['hoja', 'summary', 'GET', 'hoja'], ['hoja', 'marks/x', 'PUT', 'hoja', { mark: 'luego' }],
+  ['companions', 'data', 'GET', 'companeros'], ['companions', 'decisions', 'GET', 'companeros'], ['companions', 'photos', 'GET', 'companeros'],
+  ['stats', '', 'GET', 'estadisticas'],
+];
+test('cada API privada respeta el papel, y la clave de los procesos automáticos sigue valiendo', async () => {
+  const env = setup(), who = {};
+  for (const role of ['owner', 'editor', 'moderator']) who[role] = (await person(env, role)).go;
+  const nobody = browser(env);
+  for (const [name, path, method, area, body] of PRIVATE) {
+    const { onRequest: handler } = await import(`../functions/api/${name}/[[path]].js`);
+    const at = { handler, base: `/api/${name}/` }, label = `${method} ${name}/${path}`;
+    assert.equal((await nobody(path, method, body, at)).s, 401, `${label} sin entrar`);
+    assert.equal((await nobody(path, method, body, { ...at, headers: { authorization: 'Bearer otra' } })).s, 401, `${label} con otra clave`);
+    assert.ok(![401, 403, 503].includes((await nobody(path, method, body, { ...at, headers: { ...bearer, origin: null } })).s), `${label} con ADMIN_TOKEN`);
+    for (const [role, go] of Object.entries(who)) {
+      const s = (await go(path, method, body, at)).s;
+      if (canRole(role, area)) assert.ok(![401, 403, 503].includes(s), `${label} como ${role}: ${s}`);
+      else assert.ok([401, 403].includes(s), `${label} como ${role}: ${s}`);
+    }
+  }
+  assert.deepEqual(Object.keys(AREAS).filter((a) => canRole('moderator', a)).sort(), ['avisos', 'backlog', 'comunidad', 'propuestas']);
+  assert.deepEqual(Object.keys(AREAS).filter((a) => canRole('user', a)), []); // futuros usuarios públicos: nada
+  for (const x of ['constructor', '', undefined]) assert.equal(canRole('owner', x), false);
+});
+
+test('el backlog firma con el nombre de quien ha entrado', async () => {
+  const env = setup(), { go } = await person(env, 'moderator', 'Ana');
+  const { onRequest: handler } = await import('../functions/api/backlog/[[path]].js');
+  assert.equal((await go('', 'POST', { title: 'T', by: 'Otra' }, { handler, base: '/api/backlog/' })).j.task.by, 'Ana');
+});
+
+test('el acceso solo se comprueba en _lib/auth.js', () => {
+  const files = readdirSync(new URL('../functions', import.meta.url), { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`);
+  for (const f of files) {
+    if (f.endsWith('_lib/auth.js')) continue;
+    const src = readFileSync(f, 'utf8');
+    assert.ok(!/===?\s*(String\()?env\.ADMIN_TOKEN|encode\(env\.ADMIN_TOKEN/.test(src), `${f} compara ADMIN_TOKEN por su cuenta`);
+    // Sin «await», la promesa siempre es verdadera y dejaría pasar a cualquiera.
+    for (const [line] of src.matchAll(/^.*\b(?:allowed|deny|whoami)\((?:request|r)\b.*$/gm)) assert.match(line, /await (?:allowed|deny|whoami)\(/, `${f}: falta await en «${line.trim()}»`);
+  }
+});
+
+test('ninguna página de /admin/ pide ni envía la clave por su cuenta', () => {
+  for (const f of readdirSync(new URL('../public/admin', import.meta.url), { recursive: true, withFileTypes: true })) {
+    if (!f.name.endsWith('.js') || f.name === 'session.js') continue;
+    assert.ok(!/authorization|Bearer|\.token\b(?!,)/i.test(readFileSync(`${f.parentPath}/${f.name}`, 'utf8').replace(/c\.token|elements\.token/g, '')), `${f.parentPath}/${f.name}`);
+  }
+});

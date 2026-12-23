@@ -1,5 +1,5 @@
 /**
- * Decisiones sobre los tramos de RiverMap (/admin/rivermap/). Todo requiere Authorization: Bearer ADMIN_TOKEN.
+ * Decisiones sobre los tramos de RiverMap (/admin/rivermap/). Zona «hoja» (editor, o la clave de los procesos automáticos).
  * Los candidatos son estáticos (/data/rivermap-candidatos.json, los deja la Action «Auditorías externas»); aquí solo
  * se guarda qué se ha decidido. El Apps Script importar-rivermap.gs lo pasa a la hoja, que sigue siendo la base de datos.
  *
@@ -9,7 +9,7 @@
  *   GET  /api/rivermap/export     → { orders: [...], more }                          (Apps Script)
  *   POST /api/rivermap/ack        → { items: [{ uuid, updated, op, msg? }] }          (Apps Script)
  */
-import { isAdmin } from '../../_lib/push.js';
+import { deny } from '../../_lib/auth.js';
 import { cleanItem, order } from '../../_lib/rivermap.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -19,8 +19,8 @@ const MAX = 300, PAGE = 150;
 const DUE = "(exported IS NULL OR exported <> updated) AND (action IN ('add', 'variant', 'same') OR in_sheet = 1)";
 
 export async function onRequest({ request, env, params }) {
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'hoja');
+  if (no) return no;
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   await db.prepare(`CREATE TABLE IF NOT EXISTS rivermap_decisions (uuid TEXT PRIMARY KEY, action TEXT NOT NULL, target TEXT, hash TEXT, light TEXT, data TEXT,

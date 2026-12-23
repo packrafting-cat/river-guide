@@ -18,7 +18,7 @@ export async function noticePreference(db, cid, endpoint, on) {
   return { subscribed: !!await db.prepare('SELECT 1 FROM community_notice_subs WHERE cid=? AND endpoint=?').bind(cid, endpoint).first() };
 }
 
-const sections = { companion: 'companeros', correction: 'correcciones', descent: 'descensos', cover: 'portadas' };
+const sections = { companion: 'companeros', correction: 'correcciones', descent: 'descensos', cover: 'portadas', hazard: 'peligros' };
 /** Llamar únicamente después de una transición de estado confirmada. No expone datos personales en el aviso. */
 export async function notifyCommunityAccepted(db, cid, kind) {
   if (!cid || !Object.hasOwn(sections, kind)) return { sent: 0 };

@@ -1,6 +1,6 @@
 /**
  * Backlog compartido del equipo (/admin/backlog/). Todo es privado, también la lectura:
- * cada petición necesita Authorization: Bearer ADMIN_TOKEN. Datos en D1 (tabla backlog).
+ * cada petición necesita la zona «backlog» (_lib/auth.js). Datos en D1 (tabla backlog).
  *
  *   GET    /api/backlog         → { tasks: [{ id, title, body, status, owner, by, created, updated, rev }] }
  *   POST   /api/backlog         → crea { title, body?, status?, owner?, by? }
@@ -8,7 +8,7 @@
  *   PUT    /api/backlog/<id>    → cambia los campos enviados; «rev» es la versión leída (409 si otra persona la cambió)
  *   DELETE /api/backlog/<id>?rev=
  */
-import { isAdmin } from '../../_lib/push.js';
+import { deny, whoami } from '../../_lib/auth.js';
 import { parseBacklog } from '../../_lib/backlog-import.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -21,8 +21,8 @@ const same = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 const INSERT = 'INSERT INTO backlog (title, body, status, owner, by, created, updated, rev) VALUES (?, ?, ?, ?, ?, ?, ?, 1)';
 
 export async function onRequest({ request, env, params }) {
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'backlog');
+  if (no) return no;
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   await db.prepare('CREATE TABLE IF NOT EXISTS backlog (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, body TEXT, status TEXT NOT NULL, owner TEXT, by TEXT, created TEXT, updated TEXT, rev INTEGER NOT NULL DEFAULT 1)').run();
@@ -43,7 +43,7 @@ export async function onRequest({ request, env, params }) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) b = {};
     if ('status' in b && !STATUS.includes(b.status)) return json({ error: 'estado no válido' }, 400);
   }
-  const at = new Date().toISOString(), by = clean(b.by, 60);
+  const at = new Date().toISOString(), by = (await whoami(request, env)).name || clean(b.by, 60); // con passkey, el nombre lo pone el servidor
 
   if (m === 'POST' && !key) {
     const title = clean(b.title, LIMITS.title);

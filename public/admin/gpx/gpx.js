@@ -1,31 +1,15 @@
 // Guardar en la River Guide los GPX de Wikiloc descargados a mano (Wikiloc pide una verificación
 // antibots en cada descarga, así que el clic en «Descarga» lo hace la persona). Aquí se arrastran
 // todos los archivos de golpe; cada uno se identifica por el id de Wikiloc que lleva dentro.
+import { api, gate, me, relock } from '/admin/session.js?v=1';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
-
-const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-let token = store.token || '';
-let connected = false;
 let list = [];
 let saved = {};
 const opened = new Set();
 const names = new Map();
 
-const setConn = (ok) => { connected = ok; const b = $('#conn'); b.className = `conn ${ok ? 'on' : 'off'}`; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; };
-async function check() {
-  if (!token) return setConn(false);
-  const r = await fetch('/api/picks/auth', { headers: { authorization: `Bearer ${token}` } }).catch(() => null);
-  setConn(!!(r && r.ok));
-}
-async function connect() {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); await check();
-}
-$('#conn').addEventListener('click', connect);
 
 const pending = () => list.filter((x) => !saved[x.w]);
 function render() {
@@ -80,7 +64,7 @@ async function upload(file) {
   if (!wid) return row(null, file.name, 'err', 'no lleva el id de Wikiloc dentro');
   const label = names.get(wid) || `${file.name} (no está en la lista de pendientes)`;
   try {
-    const r = await fetch(`/api/gpx/${wid}`, { method: 'PUT', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/gpx+xml' }, body: text });
+    const r = await api(`/api/gpx/${wid}`, { method: 'PUT', headers: { 'content-type': 'application/gpx+xml' }, body: text });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || `error ${r.status}`);
     saved[wid] = { n: j.n, km: j.km };
@@ -88,7 +72,7 @@ async function upload(file) {
   } catch (e) { row(wid, label, 'err', e.message); }
 }
 async function handle(files) {
-  if (!connected) { await connect(); if (!connected) return; }
+  if (!me.user) { relock('Entra para guardar los GPX y vuelve a elegirlos.'); return; }
   const gpx = [...files].filter((f) => /\.gpx$/i.test(f.name) || /gpx/.test(f.type));
   $('#status').textContent = `Guardando ${gpx.length} GPX…`;
   for (const f of gpx) await upload(f);
@@ -110,4 +94,4 @@ async function load() {
   for (const x of list) names.set(x.w, x.n);
   render();
 }
-await Promise.all([check(), load()]);
+await gate('gpx', load);

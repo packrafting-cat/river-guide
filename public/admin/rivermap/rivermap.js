@@ -1,12 +1,10 @@
 // Validación de los tramos de RiverMap: semáforo, acciones en lote y deshacer. Lo decidido se guarda en /api/rivermap
 // y el Apps Script importar-rivermap.gs lo pasa a la hoja. Aquí no se publica ni se escribe nada en la hoja.
 import { flowText } from '/js/rivermap-layer.js?v=1';
+import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
-const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
-let token = saved().token || '';
-const api = (p = '', o = {}) => fetch(`/api/rivermap${p}`, { cache: 'no-store', ...o, headers: { authorization: `Bearer ${token}`, ...(o.body ? { 'content-type': 'application/json' } : {}) } });
+const api = (p = '', o = {}) => request(`/api/rivermap${p}`, { ...o, headers: o.body ? { 'content-type': 'application/json' } : {} });
 const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&range=A';
 
 const LIGHTS = { verde: 'Fiable', naranja: 'Mirar antes', rojo: 'Con errores' };
@@ -157,7 +155,6 @@ document.addEventListener('click', async (e) => {
   else if (b.id === 'all') { const l = list(); const on = l.every((x) => sel.has(x.uuid)); l.forEach((x) => (on ? sel.delete(x.uuid) : sel.add(x.uuid))); render(); }
   else if (b.id === 'greens') { const l = list().filter((x) => x.light === 'verde').map(proposed); await bulk(l, `Validar ${nice(l.length, 'tramo verde', 'tramos verdes')}`); }
   else if (b.id === 'undo') { const u = undo; undo = null; if (u) await save(u, { remember: false }); }
-  else if (b.id === 'unlock') { const t = prompt('Clave de administración:'); if (t) { token = t.trim(); try { localStorage.setItem(KEY, JSON.stringify({ ...saved(), token })); } catch { /* nada */ } load(); } }
   else if (b.dataset.bulk === 'clear') { sel.clear(); render(); }
   else if (b.dataset.bulk) {
     const xs = list().filter((x) => sel.has(x.uuid)), a = b.dataset.bulk;
@@ -183,9 +180,9 @@ async function load() {
   $('#when').innerHTML = `${data.total.toLocaleString('es-ES')} tramos · datos de RiverMap del ${f(data.extractDate)} · <a href="${esc(data.source.licenseUrl)}" target="_blank" rel="noopener">${esc(data.source.license)}</a>`;
   $('#notes').innerHTML = data.crossedWith === 'hoja' ? '' : '<div class="warn">Esta vez no se pudo leer la hoja: solo se ha comparado con lo publicado. <b>No valides en lote</b>, puede haber repetidos.</div>';
   const r = await api().catch(() => null);
-  $('#lock').hidden = !!r?.ok; $('#app').hidden = !r?.ok;
-  if (!r?.ok) { if (r && r.status !== 401) $('#when').textContent = 'No se han podido leer las decisiones guardadas.'; return; }
+  $('#app').hidden = !r?.ok;
+  if (!r?.ok) { $('#when').textContent = 'No se han podido leer las decisiones guardadas.'; return; }
   dec = (await r.json()).decisions;
   render();
 }
-load();
+gate('hoja', load);

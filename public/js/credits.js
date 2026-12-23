@@ -25,7 +25,7 @@ export function readCredit(root) {
   return on ? name : '';
 }
 
-const KIND = { correction: 'corrigió datos', descent: 'aportó un descenso', proposal: 'mejoró la ficha' };
+const KIND = { correction: 'corrigió datos', descent: 'aportó un descenso', proposal: 'mejoró la ficha', hazard: 'avisó de un peligro' };
 /** Añade «Gracias a…» al final del bloque de la comunidad, si hay a quién. */
 export async function mountCredits(block, sid) {
   const r = await fetch(`/api/community/credits/${encodeURIComponent(sid)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
