@@ -6,6 +6,7 @@ import { labels as companionLabels, publishLists } from './companion-proposals.j
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
+import { loadAccount, mountAccount } from './cuenta.js?v=1';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -119,6 +120,7 @@ function bindMe() {
 }
 
 async function render() {
+  await loadAccount();
   const favs = [...favorites()], gos = [...wishlist()];
   const [mine, st] = await Promise.all([
     fetch(`/api/community/mine?cid=${encodeURIComponent(cid())}`).then((r) => r.json()).catch(() => ({ ratings: [], votes: [], corrections: [] })),
@@ -126,14 +128,22 @@ async function render() {
   ]);
   const follows = st.follows || [];
   // Rutas y mejoras enviadas desde /proponer/ y /editar/ (con su clave, guardada en este navegador).
-  const props = await Promise.all((() => { try { return JSON.parse(localStorage.getItem('rg-propuestas')) || []; } catch { return []; } })().slice(0, 30)
-    .map((p) => fetch(`/api/propuestas/${p.id}?key=${encodeURIComponent(p.key)}`).then((x) => (x.ok ? x.json() : null)).then((d) => ({ ...p, status: d?.status || 'desconocido' })).catch(() => ({ ...p, status: 'desconocido' }))));
+  const local = (() => { try { return JSON.parse(localStorage.getItem('rg-propuestas')) || []; } catch { return []; } })();
+  // Las de la cuenta vienen con su estado; la clave para seguir editándolas solo la tiene el navegador que las envió.
+  const own = (mine.proposals || []).map((x) => {
+    const s = index.get(x.sid), name = [x.river || s?.r, x.section || s?.s].filter(Boolean).join(' · ');
+    return { ...x, name: x.kind === 'edit' ? `Mejora: ${name}` : name, key: local.find((l) => l.id === x.id)?.key || '' };
+  });
+  const props = [...own, ...await Promise.all(local.filter((p) => !own.some((x) => x.id === p.id)).slice(0, 30)
+    .map((p) => fetch(`/api/propuestas/${p.id}?key=${encodeURIComponent(p.key)}`).then((x) => (x.ok ? x.json() : null)).then((d) => ({ ...p, status: d?.status || 'desconocido' })).catch(() => ({ ...p, status: 'desconocido' }))))]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const PST = { pending: ['en revisión', ''], approved: ['aprobada', 'ok'], imported: ['publicada', 'ok'], rejected: ['descartada', 'no'], desconocido: ['—', ''] };
   const r = mine.ratings || [], v = mine.votes || [], c = mine.corrections || [];
   const cp=mine.companionProposals||[], ds=mine.descents||[], hz=mine.hazards||[], covers=mine.coverProposals||[];
   const comments = r.filter((x) => x.text);
   await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
+    <section class="mi-me" id="cuenta"></section>
     ${meSection()}
     <section class="mi-sec" id="avisos"><h2>🔔 Avisos de mis propuestas</h2><div id="mi-notices"></div></section>
     <div class="mi-stats">
@@ -152,11 +162,12 @@ async function render() {
     ${section('descensos','Mis descensos aportados',ds.length,`<ul class="mi-list">${ds.map(x=>card(x.sid,`<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>${why(x)}`)).join('')}</ul>`,'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>')}
     ${section('peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.')}
     ${section('portadas','Mis fotos de eventos y expediciones',covers.length,`<ul class="mi-list mi-props">${covers.map(x=>`<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`,'Todavía no has propuesto portadas.')}
-    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
+    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li>${p.kind === 'edit' || p.key ? `<a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a>` : `<b>${esc(p.name || `Propuesta ${p.id}`)}</b>`} <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
     <p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`;
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: render });
   $('#mi').querySelectorAll('[data-unfav]').forEach((b) => { b.onclick = () => { toggleFav(b.dataset.unfav); render(); }; });
   $('#mi').querySelectorAll('[data-ungo]').forEach((b) => { b.onclick = () => { toggleGo(b.dataset.ungo); render(); }; });
   const pub = $('#mi [data-publish-lists]'); if (pub) pub.onclick = () => publishLists(people.find((x) => x.id === getMe()));

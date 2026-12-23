@@ -21,6 +21,7 @@
  */
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
+import { identity, proposalOwner } from '../../_lib/accounts.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
@@ -58,6 +59,7 @@ async function ensure(db) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
   }
   await creditColumn(db, 'proposals');
+  await proposalOwner(db);
   ready = true;
 }
 
@@ -316,9 +318,9 @@ export async function onRequest({ request, env, params }) {
     if (edit && !Object.keys(fields).length && !hasGpx) return json({ error: 'No has cambiado nada.' }, 400);
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
-    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit, cid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
-        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null).first();
+        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null, await identity(request, env, null)).first();
     let g = null;
     if (hasGpx) {
       g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · ') || sid);

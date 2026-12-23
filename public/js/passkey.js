@@ -41,26 +41,30 @@ export async function login() {
   } catch (e) { throw explain(e, false); }
 }
 
+async function create(o, path, extra) {
+  const c = await navigator.credentials.create({
+    publicKey: { ...o, challenge: bytes(o.challenge), user: { ...o.user, id: bytes(o.user.id) }, excludeCredentials: o.excludeCredentials.map((x) => ({ ...x, id: bytes(x.id) })) },
+  });
+  const r = c.response;
+  if (!r.getPublicKey?.()) throw Object.assign(new Error(), { name: 'NotSupportedError' });
+  return call(path, 'POST', {
+    ...extra,
+    credential: {
+      id: c.id,
+      response: {
+        clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.getAuthenticatorData()), publicKey: b64u(r.getPublicKey()),
+        publicKeyAlgorithm: r.getPublicKeyAlgorithm(), transports: r.getTransports?.() || [],
+      },
+    },
+  });
+}
 /** options: lo que devuelve register/options para esta invitación. */
 export async function register(invite, options, label) {
-  try {
-    const o = options.publicKey;
-    const c = await navigator.credentials.create({
-      publicKey: { ...o, challenge: bytes(o.challenge), user: { ...o.user, id: bytes(o.user.id) }, excludeCredentials: o.excludeCredentials.map((x) => ({ ...x, id: bytes(x.id) })) },
-    });
-    const r = c.response;
-    if (!r.getPublicKey?.()) throw Object.assign(new Error(), { name: 'NotSupportedError' });
-    return await call('register/verify', 'POST', {
-      invite, label,
-      credential: {
-        id: c.id,
-        response: {
-          clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.getAuthenticatorData()), publicKey: b64u(r.getPublicKey()),
-          publicKeyAlgorithm: r.getPublicKeyAlgorithm(), transports: r.getTransports?.() || [],
-        },
-      },
-    });
-  } catch (e) { throw explain(e, true); }
+  try { return await create(options.publicKey, 'register/verify', { invite, label }); } catch (e) { throw explain(e, true); }
+}
+/** Cuenta pública nueva. */
+export async function signup(name, label) {
+  try { return await create((await call('signup/options', 'POST', { name })).publicKey, 'signup/verify', { label }); } catch (e) { throw explain(e, true); }
 }
 
 /** Nombre sencillo para reconocer el dispositivo en la lista. */

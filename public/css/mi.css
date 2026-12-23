@@ -25,3 +25,19 @@
 .mi-log time { display: inline-block; min-width: 92px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mi-log a { color: var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* /mi/ · «Tu cuenta» */
+.ac-new { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.ac-new label { flex: 1 1 200px; display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+#cuenta input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+#cuenta .btn { min-height: 44px; }
+#cuenta details { margin-top: 12px; }
+#cuenta summary { cursor: pointer; padding: 8px 0; }
+.ac-msg:empty { display: none; }
+.ac-msg { font-weight: 600; } .ac-msg.is-bad { color: #b03426; }
+[data-theme=dark] .ac-msg.is-bad { color: #ffa79b; }
+.ac-link { border: 1px solid var(--accent); border-radius: 10px; padding: 4px 14px 14px; margin: 10px 0; }
+.ac-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ac-dev { list-style: none; margin: 0; padding: 0; }
+.ac-dev li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+[data-url] { display: grid; gap: 8px; } [data-url][hidden] { display: none; }
