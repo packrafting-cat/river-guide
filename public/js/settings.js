@@ -3,7 +3,7 @@ const KEY = 'rg-settings';
 
 export const DEFAULTS = {
   base: 'topo', // topo | osm | sat
-  layers: ['puntos'], // puntos, trazados, vueltas
+  layers: ['puntos', 'trazados'], // puntos, trazados, vueltas
   rivermap: true, // ver también los tramos importados de RiverMap
   view: 'default', // default | last | location | place
   place: { pais: '', region: '' },

@@ -32,7 +32,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
-import { autoRows, autoEnds, neededGpx } from './auto-coords.mjs';
+import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
@@ -56,6 +56,7 @@ import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
+import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -615,6 +616,13 @@ async function main() {
     s.wlGpx = s.wikilocGpxKey ? WLGPX[s.wikilocGpxKey].updated : null;
     if (!s.storeGpx) delete s.storeGpx; // solo se guarda en la ficha cuando existe
   }
+  // Sin GPX, el desembarque del sitio de «Fin» se pone ya: si no, el tramo nunca llegaba a tener cauce. Al ser una
+  // coordenada deducida, su cauce solo se acepta con las comprobaciones estrictas (trackDoubt).
+  if (rows) {
+    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
+    placeEnds(sections.filter((s) => !(s.publicGpx || s.gpxId || s.wlGpx)), { raw: rawCoords, fixed: AUTO.fixed });
+    for (const s of sections) if (s.auto?.end === 'sitio') Object.defineProperty(s, 'strictTrack', { value: true }); // no enumerable: no va a la ficha
+  }
   let tracks = new Map();
   if (doTracks) tracks = await updateTracks(sections, { outDir: TRACKS, cacheFile: path.join(CACHE, 'tracks.json'), max: tracksMax, budgetMin: Number(process.env.TRACKS_BUDGET_MIN || 12), gpxBase: process.env.PUSH_BASE || SITE });
   else if (existsSync(path.join(CACHE, 'tracks.json'))) {
@@ -623,7 +631,6 @@ async function main() {
   }
   // 123 · Si hay GPX, manda el GPX; los puntos de otras fuentes que están en el río quedan como alternativos.
   if (rows) {
-    for (const r of Object.values(rawCoords)) { r.inPt = AUTO.links[r.inLink] || null; r.outPt = AUTO.links[r.outLink] || null; }
     await autoEnds(sections, { tracksDir: TRACKS, raw: rawCoords, fixed: AUTO.fixed });
   }
   // 52 · Rápidos, peligros y puntos con PK (waypoints de los GPX + pestaña «Puntos»).
@@ -1290,6 +1297,7 @@ async function riverMapSections(rows) {
     const ours = new Set(iu < 0 ? [] : rows.slice(1).filter((r) => clean(r[im] || '') === '1').map((r) => clean(r[iu] || '').toLowerCase()).filter(Boolean));
     let tracks = {};
     try { tracks = JSON.parse(await readFile(path.join(OUT, 'rivermap-trazados.json'), 'utf8')).paths || {}; } catch { /* sin trazados */ }
+    const own = await computedTracks(CACHE); // cauces que RiverMap no trae y hemos calculado (rivermap-cauces.mjs)
     await mkdir(tdir, { recursive: true });
     const seen = new Set(), sections = [], layer = [];
     for (const [i, r] of tab.entries()) {
@@ -1298,9 +1306,9 @@ async function riverMapSections(rows) {
       const s = buildSection(asRutas(r), x.id, i + 2);
       if (!s) continue;
       seen.add(x.uuid);
-      const line = x.l;
+      const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
       Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: null, split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
-        track: line?.length > 1 ? { km: x.k, matched: true } : null,
+        track: line?.length > 1 ? { km: x.k ?? mine?.km ?? null, matched: true } : null,
         page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
         rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
       if (x.ty === 'slalom') s.slalom = true;
@@ -1309,11 +1317,12 @@ async function riverMapSections(rows) {
       layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
       await writeIfChanged(path.join(dir, `${x.id}.json`), s);
       const tf = path.join(tdir, `${x.id}.json`);
-      if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: x.k, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
+      if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: s.track.km, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
       else if (existsSync(tf)) await unlink(tf);
     }
     for (const f of await ids()) if (!sections.some((s) => `${s.id}.json` === f)) { await unlink(path.join(dir, f)); if (existsSync(path.join(tdir, f))) await unlink(path.join(tdir, f)); }
     await writeText(path.join(OUT, 'rivermap.json'), `{"source":${JSON.stringify(RIVERMAP_SOURCE)},\n"sections":[\n${layer.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`);
+    await writeRiverMapTracksLayer(OUT);
     console.log(`RiverMap: ${sections.length} fichas (${sections.filter((s) => s.track).length} con trazado).`);
     return sections;
   } catch (e) { console.log(`RiverMap: ${e.message}`); return saved(); }

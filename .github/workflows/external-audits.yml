@@ -51,13 +51,14 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts @rapideditor/country-coder@6 || true
           node scripts/external/rivermap.mjs
+          node scripts/rivermap-cauces.mjs --max=30 || true
       - name: Commit si hay cambios
         if: ${{ !cancelled() }}
         run: |
-          if [ -n "$(git status --porcelain public/data/externos.json public/data/fuentes-rios.json public/data/rivermap-candidatos.json public/data/rivermap-trazados.json data-cache/external public/img/fuentes)" ]; then
+          if [ -n "$(git status --porcelain public/data/externos.json public/data/fuentes-rios.json public/data/rivermap-candidatos.json public/data/rivermap-trazados.json public/data/rivermap-sin-cauce.json data-cache/rivermap-cauces data-cache/rivermap-cauces.json data-cache/external public/img/fuentes)" ]; then
             git config user.name "river-guide-bot"
             git config user.email "river-guide-bot@users.noreply.github.com"
-            git add public/data/externos.json public/data/fuentes-rios.json public/data/rivermap-candidatos.json public/data/rivermap-trazados.json data-cache/external public/img/fuentes
+            git add public/data/externos.json public/data/fuentes-rios.json public/data/rivermap-candidatos.json public/data/rivermap-trazados.json public/data/rivermap-sin-cauce.json data-cache/rivermap-cauces data-cache/rivermap-cauces.json data-cache/external public/img/fuentes
             git commit -m "data: auditorías externas"
             git pull --rebase --autostash -X theirs -q origin ${{ github.ref_name }} && git push
           else
