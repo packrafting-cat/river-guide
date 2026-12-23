@@ -1,5 +1,5 @@
 // /participa/: qué puedes hacer hoy, tus gotas, tu top 5, el top de la comunidad y el próximo artículo.
-import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, riverId, suggestions } from './preferidos-modelo.js?v=1';
+import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, nextCat, riverId, suggestions } from './preferidos-modelo.js?v=2';
 import { cid } from './comunidad.js?v=6';
 import { getSettings } from './settings.js?v=3';
 import { loadAccount } from './cuenta.js?v=4';
@@ -178,7 +178,7 @@ function you() {
 // ------------------------------------------------------------------ 3 · Elige tus ríos y top de la comunidad
 // En ordenador el top de la comunidad empieza plegado, para que todo quepa en la parte visible.
 let topOpen = !matchMedia('(min-width: 900px)').matches;
-let current = CATS.some((c) => c.id === location.hash.slice(1)) ? location.hash.slice(1) : 'rio', note = '';
+let current = CATS.some((c) => c.id === location.hash.slice(1)) ? location.hash.slice(1) : nextCat(picks), note = '';
 /** Por defecto el top 5 sale en la ficha: se pide solo, y el equipo comprueba una vez que la cuenta es de esa persona. */
 async function publish() {
   if (!byDefault || profile || !me || !Object.values(picks).some((l) => l.length)) return;

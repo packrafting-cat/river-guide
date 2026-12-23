@@ -9,7 +9,7 @@ import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { awardsByYear, closeYear, community as tops, juryOf } from '../functions/_lib/favorites.js';
-import { CATS, fits, rank, riverId, suggestions } from '../public/js/preferidos-modelo.js';
+import { CATS, fits, nextCat, rank, riverId, suggestions } from '../public/js/preferidos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const DATA = {
@@ -176,4 +176,15 @@ test('estrellas: paisaje y aguas bravas son opcionales y no se pierden al cambia
 test('qué puedes hacer hoy: primero valorar lo bajado; el caudal no se pregunta', () => {
   assert.deepEqual(suggestions({ rides: ['a', 'b', 'a'], rated: new Set(['b']), account: true, picks: { rio: ['x'] } }).map((x) => x.sid || x.cat || x.kind), ['a', 'tramo', 'vote', 'descent', 'challenge']);
   assert.deepEqual(suggestions({}).map((x) => x.kind), ['find', 'account', 'vote', 'descent', 'challenge']);
+});
+
+test('al entrar se abre una categoría pendiente: antes las vacías que las que están a medias', () => {
+  const five = ['a', 'b', 'c', 'd', 'e'], all = Object.fromEntries(CATS.map((c) => [c.id, five]));
+  assert.equal(nextCat({}), 'rio');
+  assert.equal(nextCat(null), 'rio');
+  assert.equal(nextCat({ rio: five }), 'tramo');
+  assert.equal(nextCat({ rio: five, tramo: ['a'] }), 'bravas');
+  assert.equal(nextCat({ ...all, tramo: ['a'], travesia: [] }), 'travesia');
+  assert.equal(nextCat({ ...all, paisaje: ['a', 'b'] }), 'paisaje');
+  assert.equal(nextCat(all), 'rio');
 });
