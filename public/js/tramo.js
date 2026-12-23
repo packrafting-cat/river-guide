@@ -7,10 +7,10 @@ import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-d
 import { CONFIG, colorFor } from './config.js';
 import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { mountDescents } from './descensos.js?v=2';
+import { mountDescents } from './descensos.js?v=4';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
-import { hit } from './hit.js';
+import { hit } from './hit.js?v=2';
 import { mountFlow, mountFlowStatus } from './flow-live.js?v=12';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');

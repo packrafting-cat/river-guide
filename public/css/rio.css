@@ -1,5 +1,6 @@
 /* Página de un río (/rios/<río>/, backlog 99) */
-.rio .basin-chain { margin: 4px 0 0; opacity: .85; font-size: 14px; }
+.rio .basin-chain { margin: 4px 0 0; font-size: 14px; }
+.hero-guide .basin-chain { color: #c9d9e1; } /* sobre el azul de la cabecera, el gris no se lee */
 .rio .tr-jump { margin: 18px 0 6px; }
 .rio-stats { margin: 14px 0 8px; }
 .rio-stats dd small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }

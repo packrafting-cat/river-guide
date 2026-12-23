@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Accesos · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=1">
+  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=2">
 </head>
 <body>
   <header><h1>Accesos</h1><a href="/admin/">← Admin</a><button type="button" id="conn" class="off">○ Sin entrar</button></header>
@@ -37,12 +37,27 @@
         <button class="go">Crear enlace de invitación</button>
       </form>
     </section>
+    <section id="public" hidden>
+      <h2>Cuentas públicas</h2>
+      <p class="muted">Quien ha abierto su cuenta en la guía. Aquí puedes borrar una con todo lo que ha aportado.</p>
+      <label>Buscar por nombre<input id="pubQ" type="search" autocomplete="off"></label>
+      <div class="box" id="pubList"></div>
+    </section>
   </main>
+  <dialog id="wipe" aria-labelledby="wipeT">
+    <h2 id="wipeT"></h2>
+    <div id="wipeB"></div>
+    <form id="wipeF">
+      <label><span id="wipeL"></span><input name="name" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <p class="msg err" role="alert" hidden></p>
+      <div class="acts"><button class="off" disabled>Borrar para siempre</button><button type="button" data-x>Cancelar</button></div>
+    </form>
+  </dialog>
   <dialog id="link" aria-labelledby="linkT">
     <h2 id="linkT"></h2><p id="linkP"></p>
     <input id="linkU" class="link" readonly aria-label="Enlace">
     <div class="acts"><button type="button" id="share" class="go">Compartir</button><button type="button" id="copy" class="go">Copiar enlace</button><button type="button" id="close">Cerrar</button></div>
   </dialog>
-  <script type="module" src="/admin/accesos/accesos.js?v=1"></script>
+  <script type="module" src="/admin/accesos/accesos.js?v=2"></script>
 </body>
 </html>

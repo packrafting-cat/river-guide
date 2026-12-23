@@ -290,7 +290,8 @@ function gpxDraft(x, loop = $('#loop') ? $('#loop').checked : !!x.loop) {
   const g = x.gps;
   if (!g) return null;
   const tol = audit.tolKm || 1.5;
-  const start = !x.start || dist(x.start, g.a) > tol ? g.a : null;
+  // Circular con el embarque en el recorrido: el GPX empieza donde se dejó el coche, no en el embarque.
+  const start = !x.start || (dist(x.start, g.a) > tol && !x.startOn) ? g.a : null;
   let end = null;
   if (!x.loop) end = !x.end || dist(x.end, g.b) > tol ? g.b : null;
   else if (!x.end && g.low) end = g.low.p;

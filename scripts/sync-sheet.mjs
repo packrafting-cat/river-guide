@@ -694,7 +694,7 @@ async function main() {
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
-    const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
+    const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
   } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }

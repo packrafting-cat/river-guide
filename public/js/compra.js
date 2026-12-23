@@ -1,6 +1,6 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
 import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=5';
-import { face } from '/js/compra-cara.js?v=3';
+import { face } from '/js/compra-cara.js?v=4';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
 import { openPush } from '/js/push.js?v=3';

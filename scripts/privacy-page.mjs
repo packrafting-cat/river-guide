@@ -23,7 +23,7 @@ export const SECTIONS = [
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
-    'Cuántas veces se abre cada ficha, sin guardar quién lo hace si no has entrado en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
+    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace si no has entrado en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',

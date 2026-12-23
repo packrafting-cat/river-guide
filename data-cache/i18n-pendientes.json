@@ -1,7 +1,18 @@
 {
  "pages": 4262,
- "missing": 3365,
+ "missing": 3366,
  "list": [
+  {
+   "t": "Menú",
+   "pages": 3704,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/ajustes/"
+  },
   {
    "t": "RiverMap",
    "pages": 2730,
@@ -3282,17 +3293,6 @@
   },
   {
    "t": "Forst (Lagundo - Marlengo)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
-  },
-  {
-   "t": "Gola di Tel/Töllschlucht",
    "pages": 7,
    "langs": [
     "en",
