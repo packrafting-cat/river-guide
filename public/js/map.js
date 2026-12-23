@@ -11,7 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker } from './rivermap-layer.js?v=1';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=1';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -213,7 +213,7 @@ const extLoaded = { guias: false, estaciones: false };
 const riverMapLayer = L.layerGroup([], { attribution: 'Tramos: <a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)' });
 const rmCluster = L.markerClusterGroup({
   showCoverageOnHover: false, maxClusterRadius: 50, disableClusteringAtZoom: 11,
-  iconCreateFunction: (c) => L.divIcon({ html: `<span>${c.getChildCount()}</span>`, className: 'rm-cluster', iconSize: [34, 34] }),
+  iconCreateFunction: (c) => L.divIcon({ html: `<span>${c.getChildCount()}</span>`, className: 'rm-cluster', iconSize: [46, 34] }),
 });
 riverMapLayer.addLayer(rmCluster);
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
@@ -221,7 +221,7 @@ let rmAll = null;
 async function ensureRiverMap() {
   if (rmAll) return;
   const d = await fetch('/data/rivermap.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  rmAll = (d?.sections || []).map((s) => ({ ...s, m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
+  rmAll = (d?.sections || []).map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
 function rmFiltered() {

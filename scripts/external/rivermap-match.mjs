@@ -212,6 +212,9 @@ export function relate(s, ours, { path = null } = {}) {
     return { kind: same ? 'mismo' : 'variante', action: same ? 'same' : 'variant', targets: T(over.map((y) => y.o)), level: 1,
       notes: [`${same ? 'Casi el mismo recorrido que' : 'Coincide en parte con'} un tramo nuestro (el ${pc(x.c.s)} del suyo y el ${pc(x.c.o)} del nuestro)${x.r ? '' : ', con otro nombre de río'}`] };
   }
+  // Tramo corto de RiverMap que cae entero dentro del nuestro, aunque los trazados no se superpongan bien.
+  const inside = placed.filter((x) => x.r && s.end && x.o.line?.length > 1 && Math.max(kmToLine(s.start, x.o.line), kmToLine(s.end, x.o.line)) <= 1.2);
+  if (inside.length) return { kind: 'variante', action: 'variant', targets: T(inside.map((x) => x.o)), level: 1, notes: ['Cae dentro de un tramo nuestro: puede ser una parte de él'] };
   const touch = placed.filter((x) => x.r && !x.o.end && kmToLine(x.o.start, line) <= OVERLAP);
   if (touch.length) return { kind: 'variante', action: 'variant', targets: T(touch.map((x) => x.o)), level: 1, notes: ['Un embarque nuestro sin desembarque cae en este tramo: puede ser el mismo'] };
   const loose = ours.filter((o) => !o.start && sameRiver(o.river, s.river) && (!o.country || !s.countryName || norm(o.country) === norm(s.countryName) || /catalunya|escocia/i.test(o.country)));

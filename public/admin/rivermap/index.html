@@ -27,7 +27,7 @@
     .dot.verde { background: var(--verde); } .dot.naranja { background: #f08c00; } .dot.rojo { background: var(--rojo); }
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; } .tabs button { white-space: nowrap; border-radius: 999px; } .tabs button[aria-pressed=true] { background: var(--brand); color: #fff; border-color: var(--brand); }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; } .filters select, .filters input { width: 100%; min-height: 42px; border: 1px solid #b9c8d0; border-radius: 9px; padding: 6px 9px; background: #fff; color: var(--ink); }
-    .batch { background: #e8f3ea; border: 1px solid #b7d8bb; border-radius: 11px; padding: 11px 13px; margin: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .batch p { margin: 0; flex: 1 1 260px; }
+    .batch { background: #e8f3ea; border: 1px solid #b7d8bb; border-radius: 11px; padding: 11px 13px; margin: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .batch[hidden] { display: none; } .batch p { margin: 0; flex: 1 1 260px; }
     .it { background: #fff; border-radius: 11px; box-shadow: 0 1px 3px #0002; margin: 8px 0; display: grid; grid-template-columns: 46px 1fr; }
     .it > label { display: grid; place-items: center; cursor: pointer; } .it > label input { width: 21px; height: 21px; }
     .it details { min-width: 0; } .it summary { padding: 10px 12px 10px 0; cursor: pointer; list-style: none; } .it summary::-webkit-details-marker { display: none; }
