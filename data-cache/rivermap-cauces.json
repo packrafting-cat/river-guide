@@ -59,8 +59,8 @@
   "key": "382b787e90a2",
   "status": "fail",
   "error": "el desembarque está a 1.0 km del río",
-  "tries": 2,
-  "at": "2026-12-23T12:34:20.798Z"
+  "tries": 3,
+  "at": "2026-12-23T19:22:44.602Z"
  },
  "rm-4806": {
   "key": "95d7a685f4aa",
@@ -101,15 +101,15 @@
   "key": "b1b346ec6b7a",
   "status": "fail",
   "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
-  "tries": 2,
-  "at": "2026-12-23T14:56:59.557Z"
+  "tries": 3,
+  "at": "2026-12-23T19:23:39.176Z"
  },
  "rm-5091": {
   "key": "5caab16b89b4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-23T14:56:53.764Z"
+  "tries": 3,
+  "at": "2026-12-23T19:22:51.282Z"
  },
  "rm-5206": {
   "key": "fb46d6326de3",
