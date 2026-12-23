@@ -41,11 +41,49 @@ a { color: var(--accent-ink); }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
 /* «Cómo funciona» (js/lang.js): texto en el menú de hamburguesa, solo «?» en la barra ancha. */
 .nav-how b { display: none; }
+
+/* Derecha de la cabecera (js/cabecera.js): café, idioma, «?», campana y cuenta. */
+.nav-end { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.nav-end .nav-bell { position: relative; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 10px; }
+.nav-end .nav-bell svg { width: 20px; height: 20px; } .nav-end .nav-bell .hide-sm { display: none; }
+.nav-end + .nav-toggle { margin-left: 0; }
+.acct { position: relative; display: flex; }
+.acct-in { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #9fe3dd; color: #0b2230; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.acct-in:hover { background: #c3f0ec; }
+.acct-me { width: 44px; height: 44px; padding: 2px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.acct-face { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border: 2px solid #9fe3dd; border-radius: 50%; background: #12364a; color: #fff; font-size: 14px; font-weight: 700; }
+.acct-face img { width: 100%; height: 100%; object-fit: cover; }
+.topbar :is(.acct-in, .acct-me, .nav-bell, .nav-toggle, .lang-btn):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 220px; max-width: min(300px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
+.acct-menu[hidden] { display: none; }
+.acct-menu p { margin: 0; padding: 8px 12px; font-size: 14px; overflow-wrap: anywhere; } .acct-msg:empty { display: none; }
+.acct-who { margin-bottom: 4px !important; border-bottom: 1px solid var(--line); }
+.acct-menu :is(a, button) { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
+.acct-menu :is(a, button):is(:hover, :focus-visible) { background: rgba(25,167,160,.16); }
+[data-theme=dark] .acct-menu { background: #172a35; color: #e3edf2; }
+/* Con un menú de la cabecera abierto, por encima del buscador y de la ficha del mapa. */
+.topbar.acct-open, .topbar:has(.lang-btn[aria-expanded="true"]) { z-index: 3000; }
+.acct-dialog [data-ways] > .btn, .acct-new .btn { width: 100%; min-height: 44px; font-size: 15px; }
+.acct-dialog [data-ways] > .btn { margin-top: 12px; }
+.acct-new { display: grid; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); } .acct-new[hidden], .acct-dialog [data-ways][hidden] { display: none; }
+.acct-new h3 { margin: 0; font-size: 16px; } .acct-new label { display: grid; gap: 4px; font-size: 14px; }
+.acct-new input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
+.acct-more { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; } .acct-more a { padding: 10px 0; }
+
+/* Barra ancha: el menú, centrado; si un lado no cabe en su tercio, se desplaza lo justo. */
 @media (min-width: 1641px) {
-  .mainnav .nav-how { display: grid; place-items: center; box-sizing: border-box; width: 32px; padding: 0; border: 1px solid rgba(255,255,255,.35); }
+  .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .nav-end { justify-self: end; }
+  /* Las páginas estáticas los traen dentro del menú: cabecera.js los pasa a la derecha. */
+  .mainnav > :is(.lang-sw, .nav-me, .nav-coffee, .nav-bell) { display: none; }
+  .nav-end > :is(.lang-sw, .nav-coffee) { margin: 0; }
+  .nav-end .lang-btn, .nav-end .nav-coffee { min-height: 36px; }
+  .nav-end .nav-how { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; color: #d6e6ee; font-size: 14px; text-decoration: none; }
+  .nav-end .nav-how:hover { background: rgba(255,255,255,.1); color: #fff; }
   .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (min-width: 1641px) and (max-width: 1919px) { .mainnav > a:not([class*=nav-]) { padding-inline: 8px; } }
+/* Hasta aquí, en francés no caben los textos completos: el café se queda en su icono. */
+@media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } .nav-end .nav-coffee .hide-sm { display: none; } }
 
 /* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
 @media (max-width: 1919px) { .topbar .brand-text { display: none; } }
@@ -53,8 +91,8 @@ a { color: var(--accent-ink); }
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
 .nav-me:hover { background: rgba(255,255,255,.1); color: #fff !important; }
-.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #2b2200 !important; background: #ffdd00; border: 1px solid #e6c500; border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
-.nav-coffee:hover { background: #ffe633; }
+.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #ffe680 !important; background: none; border: 1px solid rgba(255,230,128,.5); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.nav-coffee:hover { background: rgba(255,230,128,.14); }
 .nav-bell { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-left: 4px; }
 .nav-bell svg { width: 16px; height: 16px; fill: currentColor; }
 .nav-bell:hover { color: #fff; background: rgba(255,255,255,.1); }
@@ -441,8 +479,8 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
   .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
   .mainnav a, .mainnav .hide-sm { display: block; }
   .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }
-  .mainnav .nav-me, .mainnav .nav-coffee, .mainnav .nav-bell { display: flex; justify-content: flex-start; margin: 6px 0 0; padding: 12px; font-size: 16px; width: 100%; }
-  .mainnav .nav-me .hide-sm, .mainnav .nav-coffee .hide-sm, .mainnav .nav-bell .hide-sm { display: inline; }
+  .mainnav .nav-me, .mainnav .nav-coffee { display: flex; justify-content: flex-start; margin: 6px 0 0; padding: 12px; font-size: 16px; width: 100%; }
+  .mainnav .nav-me .hide-sm, .mainnav .nav-coffee .hide-sm { display: inline; }
   .mainnav .lang-sw { margin: 6px 0 0; }
   .mainnav .lang-sw .lang-btn { width: 100%; justify-content: flex-start; padding: 12px; font-size: 16px; }
   .mainnav .lang-sw .lang-menu { position: static; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; box-shadow: none; background: transparent; }

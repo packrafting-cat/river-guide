@@ -224,6 +224,66 @@
     ]
   },
   {
+    "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
+    "river": "Arnego",
+    "section": "2 últimos tramos, claśico y bajo Arnego",
+    "grade": "III-IV",
+    "url": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 25,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "arnego-bajo-arnego",
+    "river": "Arnego",
+    "section": "Bajo Arnego",
+    "grade": "III-IV",
+    "url": "/rios/arnego/bajo-arnego/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 19,
+        "gmax": 40,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "arnego-tramo-clasico",
+    "river": "Arnego",
+    "section": "Tramo clásico",
+    "grade": "III-IV",
+    "url": "/rios/arnego/tramo-clasico/",
+    "stations": [
+      "augas-galicia:30546"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 25,
+        "max": 30
+      }
+    ]
+  },
+  {
     "id": "aude-t4-gorges-de-saint-georges",
     "river": "Aude",
     "section": "T4 Gorges de Saint Georges",
@@ -720,6 +780,26 @@
     ]
   },
   {
+    "id": "deza-t4-canon-del-deza-clasico-clase-iv",
+    "river": "Deza",
+    "section": "T4 Canón del Deza. Clásico clase IV",
+    "grade": "IV",
+    "url": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/",
+    "stations": [
+      "augas-galicia:30552"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "gmin": 17.5,
+        "gmax": 36.5,
+        "max": 50
+      }
+    ]
+  },
+  {
     "id": "doubs-presa-grobois-a-saint-hippolyte",
     "river": "Doubs",
     "section": "Presa Grobois a Saint- Hippolyte",
@@ -896,6 +976,46 @@
         "gmin": 30,
         "gmax": 85,
         "max": 120
+      }
+    ]
+  },
+  {
+    "id": "durance-slalom-l-argentiere-la-bessee",
+    "river": "Durance",
+    "section": "Slalom L'Argentière la Bessée",
+    "grade": "III",
+    "url": "/rios/durance/slalom-l-argentiere-la-bessee/",
+    "stations": [
+      "hubeau:X013001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 50,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "durance-slalom-st-clement",
+    "river": "Durance",
+    "section": "Slalom St.Clément",
+    "grade": "III",
+    "url": "/rios/durance/slalom-st-clement/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 50,
+        "gmin": 120,
+        "gmax": 120,
+        "max": 200
       }
     ]
   },

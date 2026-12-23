@@ -159,12 +159,8 @@ export async function initMensajes() {
   const from = arrival();
   const bar = document.querySelector('.topbar'), bell = bar?.querySelector('.nav-bell');
   if (!bell || window.self !== window.top) return;
-  const narrow = matchMedia('(max-width: 1640px)');
   bell.title = 'Novedades y avisos'; bell.setAttribute('aria-label', 'Novedades y avisos');
   const num = el('b', 'mz-num'); num.hidden = true; num.setAttribute('aria-hidden', 'true'); bell.append(num);
-  // Siempre fuera del menú, a la vista: junto al botón del menú o, si el menú está desplegado, al final.
-  const place = () => (narrow.matches ? bar.insertBefore(bell, bar.querySelector('.nav-toggle')) : bar.append(bell));
-  place(); narrow.addEventListener('change', place);
 
   let start; const ready = new Promise((done) => { start = done; });
   let list = [], own = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;

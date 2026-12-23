@@ -37,7 +37,7 @@ export function parseUtc(s) {
 export function readStation(list, id) {
   const ids = [String(id), NEW_CODE[id]].filter(Boolean);
   const e = list.find((x) => ids.includes(String(x.idEstacion))) || list.find((x) => ids.includes(String(x.codigo)));
-  if (!e) throw new Error(`MeteoGalicia: la estación ${id} no está ahora en servicio`);
+  if (!e) throw new Error(`MeteoGalicia: la estación ${id} no está ahora en servicio (${list.length} en la red: ${list.slice(0, 5).map((x) => `${x.idEstacion}/${x.codigo}/${x.estacion}`).join(', ')})`.slice(0, 250));
   const t = parseUtc(e.dataUTC);
   const q = num(e.valorCaudal);
   if (t == null) throw new Error(`MeteoGalicia: la estación ${id} no trae fecha`);

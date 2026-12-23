@@ -228,6 +228,31 @@
     "lazy": true
   },
   {
+    "src": "augas-galicia",
+    "id": "30546",
+    "name": "Arnego_Ulla",
+    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+    "tramos": [
+      "arnego-tramo-clasico",
+      "arnego-bajo-arnego",
+      "arnego-2-ultimos-tramos-clasico-y-bajo-arnego"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30552",
+    "name": "Deza",
+    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+    "tramos": [
+      "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
+      "deza-t1-train-section",
+      "deza-t2-alto-deza",
+      "deza-t3-clasico-clase-iii",
+      "deza-t5-bajo-deza",
+      "deza-t4-canon-del-deza-clasico-clase-iv"
+    ]
+  },
+  {
     "src": "cfr-toscana",
     "id": "TOS02004165",
     "name": "Ponte di Campia",

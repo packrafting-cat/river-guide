@@ -81,7 +81,7 @@
     "station": {
       "src": "augas-galicia",
       "id": null,
-      "api": false
+      "api": true
     },
     "stations": [
       {

@@ -5225,7 +5225,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "durance-t5-l-argentiere-la-roche-de-rame": {
       "gps": false,
@@ -5277,7 +5277,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "durance-t8-saint-clement-le-rabioux": {
       "gps": false,
