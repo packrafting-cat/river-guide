@@ -63,6 +63,9 @@
 .fs-row small { display: block; font-size: 13px; line-height: 1.4; margin-top: 3px; color: #46545e; }
 .fs-row .fs-warn { color: #8a5a00; background: #fff4d6; border-radius: 6px; padding: 3px 7px; margin-top: 6px; display: inline-block; }
 .fs-row .fs-range { color: #5b6b76; }
+.fs-r { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fs-r.low { color: #1648a8; } .fs-r.good { color: #147a39; } .fs-r.vhigh { color: #a8261d; }
+[data-theme=dark] .fs-r.low { color: #8fb4ff; } [data-theme=dark] .fs-r.good { color: #7ddc9c; } [data-theme=dark] .fs-r.vhigh { color: #ffa79e; }
 .fs-links a { font-size: 13px; }
 .fs-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: #46545e; }
 .fs-pick select { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid #cfd9df; background: #fff; }
@@ -84,6 +87,9 @@
 }
 :root[data-theme="dark"] .fs-row { background: #1e2a31; border-color: #33434d; }
 :root[data-theme="dark"] .fs-row small { color: #b7c4cc; }
+:root[data-theme="dark"] .fs-pick { color: #b7c4cc; }
+:root[data-theme="dark"] .fs-pick select { background: #13242e; color: #e6eef2; border-color: #4a5d68; }
+:root[data-theme="dark"] .fs-diff { background: #4a3510; color: #ffd28a; }
 @media (max-width: 420px) { .fl-seg button { padding: 4px 7px; font-size: 11.5px; } }
 
 /* 49 · Rangos largos y estadísticas del periodo */
