@@ -284,9 +284,10 @@ const extLoaded = { guias: false, estaciones: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
 const riverMapLayer = L.layerGroup();
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
-let rmAll = null, rmLinks = {}, booting = true;
-async function ensureRiverMap() {
-  if (rmAll) return;
+let rmAll = null, rmLinks = {}, booting = true, rmLoading = null;
+/** Al arrancar se pide desde dos sitios a la vez: se descarga y se monta una sola vez. */
+const ensureRiverMap = () => (rmLoading ||= loadRiverMap());
+async function loadRiverMap() {
   // La hoja es la única fuente (/data/rivermap.json). Solo mientras su pestaña no exista, se enseña lo validado en el panel.
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const file = await get('/data/rivermap.json'), fresh = file?.sections?.length ? null : await get('/api/rivermap/capa');
@@ -709,18 +710,21 @@ function shareHtml(d) {
 }
 
 function detailHtml(d) {
-  const facts = [
+  // Lo que decide si interesa el tramo, en una línea bajo el título: dificultad, distancia y duración.
+  const key = [
     d.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>${d.engagement ? engagementHtml(d.engagement, d.links, (location.pathname.match(/^\/(en|ca|fr|it)\//) || [])[1] || '') : ''}`],
     d.split ? ['Distancia', splitHtml(d.split, fmtDist)] : d.km && ['Distancia', fmtDist(d.km)],
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
+  ].filter(Boolean);
+  const star = (n) => `<span class="stars">${stars(n)}</span>`;
+  const rates = [d.rating && ['General', star(d.rating)], d.ratingWW && ['Aguas bravas', star(d.ratingWW)], d.ratingScenery && ['Paisaje', star(d.ratingScenery)]].filter(Boolean);
+  const facts = [
     d.transport && ['Transporte', transportHtml(d.transport)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !d.slalom && d.track?.loop && ['Track', loopBadge(d) + loopToggleHtml(d.split)],
-    d.rating && ['Valoración', `<span class="stars">${stars(d.rating)}</span>`],
-    d.ratingWW && ['Aguas bravas', `<span class="stars">${stars(d.ratingWW)}</span>`],
-    d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
+    rates.length && ['Valoración', rates.map(([k, v]) => `<span class="fact-rate"><span>${k}</span> ${v}</span>`).join('')],
     trackFact(d, fmtDist),
     (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
     ['Descensos', '<span data-descents-fact>…</span>'],
@@ -751,10 +755,11 @@ function detailHtml(d) {
       ].filter(Boolean).join(' › ')}${d.country && !d.rivermap ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
+      ${key.length ? `<dl class="keyline">${key.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
       ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
-      ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.links?.blog ? `<a class="btn primary blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a> ` : ''}${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
-      ${communityBar(d)}
+      ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.page ? `<a class="btn primary to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.links?.blog ? ` <a class="btn blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener" title="${draft ? 'Artículo en construcción' : 'Artículo en el blog'}">📖 Blog</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
+      ${communityBar(d, { compact: true })}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       ${riverMapNote(d)}
       ${d.done === false ? '<p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Datos de otras fuentes, sin comprobar en el río.</p>' : ''}
@@ -786,6 +791,18 @@ function detailHtml(d) {
     </div>`;
 }
 
+/**
+ * Lleva el mapa a `bounds` dejando libre la zona que ocupa la ficha (derecha en escritorio, abajo en móvil).
+ * Sin `animate` va directo: el vuelo desde la vista general descarga los mapas de todos los zooms intermedios.
+ */
+function frame(bounds, { animate = true, ...o }) {
+  const mobile = window.innerWidth < 720;
+  const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
+                     : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
+  if (animate) map.flyToBounds(bounds, { ...pad, ...o }); else map.fitBounds(bounds, { ...pad, ...o, animate: false });
+}
+const frameTramo = (s, animate) => frame(L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]), { maxZoom: s.e ? 13 : 12, duration: 0.8, animate });
+
 async function select(id, { fly = true, first = false } = {}) {
   const s = findTramo(id);
   if (!s) return;
@@ -805,14 +822,7 @@ async function select(id, { fly = true, first = false } = {}) {
   const panel = $('#detail'); const body = $('#detail-body');
   panel.hidden = false;
   document.body.classList.add('detail-open');
-  if (fly) {
-    // Deja libre la zona que ocupa la ficha (derecha en escritorio, abajo en móvil).
-    const mobile = window.innerWidth < 720;
-    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
-                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
-    const bounds = L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]);
-    map.flyToBounds(bounds, { ...pad, maxZoom: s.e ? 13 : 12, duration: 0.8 });
-  }
+  if (fly) frameTramo(s, !first);
   body.innerHTML = '<p class="loading">Cargando…</p>';
   try {
     const d = await loadSection(id);
@@ -858,7 +868,7 @@ async function select(id, { fly = true, first = false } = {}) {
       navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: shareUrl(d) }).catch(() => {});
     });
     selTrack = null;
-    if (s.tr) drawTrack(s, fly);
+    if (s.tr) drawTrack(s, fly, false, !first);
     // Ruta circular: el mapa muestra solo el río; el botón añade (o quita) la vuelta fuera del agua.
     body.querySelector('[data-loop-full]')?.addEventListener('click', (e) => {
       const b = e.currentTarget;
@@ -879,7 +889,7 @@ async function select(id, { fly = true, first = false } = {}) {
  * defecto solo el río; `full` añade la aproximación y la vuelta fuera del agua.
  */
 let selTrack = null;
-async function drawTrack(s, fly, full = false) {
+async function drawTrack(s, fly, full = false, animate = true) {
   const t = await loadTrack(s.id);
   if (!t || state.selected !== s.id) return;
   const d = await loadSection(s.id).catch(() => null);
@@ -888,12 +898,7 @@ async function drawTrack(s, fly, full = false) {
   selTrack = L.layerGroup().addTo(selectionLayer);
   const { line, landHidden } = drawTrackParts(L, selTrack, t, d?.split || null, { full });
   const whole = landHidden ? line : L.polyline(t.coords);
-  if (fly) {
-    const mobile = window.innerWidth < 720;
-    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
-                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
-    map.flyToBounds(whole.getBounds(), { ...pad, maxZoom: 14, duration: 0.6 });
-  }
+  if (fly) frame(whole.getBounds(), { maxZoom: 14, duration: 0.6, animate });
 }
 
 /** Con entrada propia en el historial, la dirección se arregla al llegar a la de antes (rg:atras). */
@@ -936,6 +941,9 @@ function initialView() {
     console.error(e);
     return;
   }
+  // Un enlace a un tramo abre el mapa ya en su sitio, antes de dibujar nada.
+  const linked = state.selected && all.find((x) => x.id === state.selected);
+  if (linked) frameTramo(linked, false);
   for (const s of all) markers.set(s.id, markerFor(s));
   if (state.exp) {
     const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);

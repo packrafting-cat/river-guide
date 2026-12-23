@@ -1,5 +1,5 @@
 /**
- * Gotas e insignias. Solo cuenta lo aprobado.
+ * Gotas e insignias. Solo cuenta lo aprobado, salvo las gotas por activar los push (_lib/activity.js).
  *
  * Tabla «awards»: una fila por aportación aprobada y categoría, con las gotas que valía ese día (cambiar POINTS no toca
  * lo ya ganado). No guarda de quién es: se sabe por el «cid» de la aportación, así que unir o borrar una cuenta no
@@ -7,6 +7,7 @@
  * Los topes, la caducidad y las insignias se calculan al leer.
  */
 import { during } from '../../public/js/reto-datos.js';
+import { pushRows } from './activity.js';
 
 export const POINTS = { hazard: 50, range: 40, section: 40, correction: 20, gpx: 20, photo: 5 };
 /** Datos de un descenso: 25 como mucho. */
@@ -33,6 +34,9 @@ export const BADGES = [
   { id: 'patito', steps: [1], count: (r, x) => x.followed },
   { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.sent || a.at)).length },
   { id: 'jurado', steps: [1], count: (r, x) => x.jury || 0 },
+  { id: 'rastreador', steps: [10, 50, 150], count: (r, x) => x.rios || 0 },
+  { id: 'lector', steps: [25, 100, 300], count: (r, x) => x.tramos || 0 },
+  { id: 'habitual', steps: [10, 50, 150], count: (r, x) => x.dias || 0 },
   { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
   { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
 ];
@@ -113,6 +117,7 @@ export async function awardsOf(db, ids) {
     const { results } = await db.prepare(`SELECT s.cid, s.created AS sent, a.* FROM awards a JOIN ${s.table} s ON s.id = a.ref WHERE a.kind = ? AND s.cid IN (${ids.map(() => '?')})`).bind(kind, ...ids).all().catch(() => ({ results: [] }));
     for (const { cid, complete, ...r } of results) out[cid].push({ ...r, full: !!complete });
   }
+  for (const { uid, ...r } of await pushRows(db, ids.filter((x) => x.startsWith('u:')).map((x) => x.slice(2)))) out[`u:${uid}`].push(r);
   return out;
 }
 
@@ -132,6 +137,7 @@ const addMonths = (iso, n) => { const d = new Date(iso); d.setUTCMonth(d.getUTCM
 /**
  * Saldo a partir de las filas. Descensos y fotos: MONTH_CAP al mes entre los dos, y el mismo tramo una vez al día.
  * Tras EXPIRY_MONTHS sin aportar nada, el saldo vuelve a cero; una aportación lo renueva entero.
+ * Los push (bonus) no renuevan: solo abren el plazo si no había nada antes.
  * spent: canjes sin cancelar, [{ price, at, name }]. Canjear no renueva el saldo.
  */
 export function balance(rows, now = new Date().toISOString(), spent = []) {
@@ -139,9 +145,9 @@ export function balance(rows, now = new Date().toISOString(), spent = []) {
   let total = 0, last = '';
   const events = [...rows, ...spent.map((x) => ({ ...x, kind: 'zz', ref: 0, spend: true }))].sort((a, b) => a.at.localeCompare(b.at) || a.kind.localeCompare(b.kind) || a.ref - b.ref);
   for (const r of events) {
-    if (last && addMonths(last, EXPIRY_MONTHS) <= r.at) total = 0;
+    if (last && addMonths(last, EXPIRY_MONTHS) <= r.at) { total = 0; last = ''; }
     if (r.spend) { total -= r.price; history.push({ cat: 'gift', name: r.name, at: r.at, points: -r.price }); continue; }
-    last = r.at;
+    if (!r.bonus || !last) last = r.at;
     let p = r.points, why = '';
     if (r.cat === 'descent') {
       const k = `${r.sid}|${r.day}`;

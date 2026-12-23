@@ -1,11 +1,12 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=13';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=14';
 import { thin } from '/js/gpx-stats.js?v=1';
-import { sourceList } from '/js/puntos-fuentes.js?v=3';
-import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=10';
+import { sourceList } from '/js/puntos-fuentes.js?v=4';
+import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=11';
+import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
-import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=2';
+import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -167,7 +168,7 @@ async function open(id) {
     ...(edit ? { ranges: otherRanges(sec), storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
-  if (!edit && !preview) Promise.all([newHtml(cur.fields), existingHtml(cur.fields)]).then((h) => {
+  if (!edit && !preview) Promise.all([newHtml(cur.fields), existingHtml(cur.fields, { admin: true })]).then((h) => {
     const d = $('#dup');
     if (!d || cur?.id !== id) return;
     d.innerHTML = h.join('');
@@ -341,6 +342,7 @@ function instructions() {
     '- Escribe cada valor en la columna con esa cabecera exacta (fila 1). No toques las columnas con fórmulas ni ninguna otra.',
     '- Las coordenadas son números con punto decimal. «⏎» es un salto de línea dentro de la celda.',
     v.Map ? '- Map = 1 porque está validada; Publish = n (no hay artículo en el blog).' : '- Deja Map vacío: la ruta no tiene embarque y no puede salir en el mapa todavía. Publish = n (no hay artículo en el blog).',
+    ...(rmOf(cur.fields) ? [`- Completa un tramo importado de RiverMap (${riverMapUrl(rmOf(cur.fields))}). Cuando la fila esté en «Rutas», hay que marcarlo como «Es el mismo» en ${SITE}/admin/rivermap/ para que no salga dos veces.`] : []),
     ...(cur.gpx ? [] : ['- No hay GPX: deja vacías las columnas «GPX» y «KML».']),
     '- Si faltan las columnas «Caudal Ideal Min», «Caudal Ideal Max», «wwGuideUrl» o «trailCodeUrl» y traen valor, créalas al final de la fila 1.',
     'Valores:',

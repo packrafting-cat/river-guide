@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePoint } from '../public/js/point-picker.js';
 import { canonicalCountry, searchCountries, countries } from '../public/js/paises.js';
-import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew, countriesOf } from '../public/js/tramo-existente.js';
+import { findSections, riverKey, riverNames, searchRivers, similarRivers, whatIsNew, countriesOf, riverKeys, sameRiver, isRm, sectionHref, candidates } from '../public/js/tramo-existente.js';
 
 test('parsePoint: coordenadas y enlaces largos de Google Maps', () => {
   assert.deepEqual(parsePoint('42.1234, 1.5'), [42.1234, 1.5]);
@@ -100,4 +100,36 @@ test('nombres de otras guías: códigos con el río y al final, y sin restos cor
   if (!fullName) return; // sus import son rutas de la web
   assert.equal(fullName('Ésera', 'P4'), 'Ésera · P4');
   assert.deepEqual(byName([{ name: 'P4' }, { name: 'Congosto' }]).map((x) => x.name), ['Congosto', 'P4']);
+});
+
+test('RiverMap: ningún tramo publicado se toma por un río o un país nuevo, y todos se reconocen por sus puntos', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async (f) => JSON.parse(await readFile(new URL(`../public/data/${f}.json`, import.meta.url)));
+  const rm = (await read('rivermap')).sections, index = [...await read('index'), ...rm];
+  assert.ok(rm.length > 1000);
+  for (const s of rm) {
+    const w = whatIsNew(index, { river: s.r, country: s.c });
+    assert.deepEqual([w.river, w.country], ['known', 'known'], `${s.r} (${s.c})`);
+    // Con otro nombre de río, basta con los puntos.
+    if (s.p && s.e) assert.ok(findSections(index, { river: 'otro', start: s.p, end: s.e }).same.includes(s), s.id);
+  }
+});
+
+test('RiverMap: ríos con dos nombres y letras de otros idiomas', () => {
+  assert.ok(sameRiver('Rhône / Rotten', 'Rotten') && sameRiver('rio rhone', 'Rhône / Rotten') && sameRiver('Adige/Etsch', 'Etsch'));
+  assert.ok(sameRiver('Rissbach', 'Rißbach') && sameRiver('Bovra', 'Bøvra') && sameRiver('Maltsch (Malše)', 'Malse'));
+  assert.ok(!sameRiver('Rhône / Rotten', 'Rodano') && !sameRiver('', '') && !sameRiver('Alp/Sihl', 'Alpe'));
+  assert.deepEqual([...riverKeys('Sella')], ['sella']);
+  const names = riverNames([{ r: 'Drôme', c: 'Francia' }, { r: 'Drome', c: 'Francia', id: 'rm-1' }, { r: 'Rhône / Rotten', c: 'Suiza', id: 'rm-2' }]);
+  assert.deepEqual(names.map((n) => [n.r, n.n]), [['Drôme', 2], ['Rhône / Rotten', 1]]);
+  assert.equal(searchRivers(names, 'rotten')[0].r, 'Rhône / Rotten');
+});
+
+test('RiverMap: enlace de cada ficha y tramos sin validar', () => {
+  assert.ok(isRm({ id: 'rm-7' }) && !isRm({ id: 'rmc-7' }) && !isRm({ id: 'sella' }) && !isRm(null));
+  assert.equal(sectionHref({ id: 'rm-7' }), '/?t=rm-7');
+  assert.equal(sectionHref({ id: 'sella' }), '/t/sella/');
+  const x = { id: 1, r: 'A', s: 'b', c: 'Italia', p: [45, 9], e: null };
+  const got = candidates([{ ...x, light: 'naranja', kind: 'rio-nuevo' }, { ...x, light: 'verde', kind: 'rio-nuevo' }, { ...x, light: 'naranja', kind: 'enlazado' }, { ...x, p: null, light: 'naranja', kind: 'sin-coordenadas' }]);
+  assert.deepEqual(got.map((s) => [s.id, s.wait, s.p]), [['rmc-1', 1, [45, 9]], ['rmc-1', 1, null]]);
 });

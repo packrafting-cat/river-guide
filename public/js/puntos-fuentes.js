@@ -1,7 +1,7 @@
 // Sugerencias de embarque y desembarque para /proponer/ a partir del río, el país y el tramo ya escritos:
 // los accesos de los tramos de la guía y los tramos de whitewater.guide con licencia abierta (/api/puntos).
 // Del resto de fuentes (Eaux-Vives, RiverApp, Trail Code…) solo se enlaza la ficha: no dejan copiar sus datos.
-import { loadIndex, findSections, riverKey } from '/js/tramo-existente.js?v=4';
+import { loadIndex, findSections, riverKey, isRm } from '/js/tramo-existente.js?v=5';
 import { lineKm } from '/js/point-picker.js?v=2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -107,7 +107,8 @@ export async function mountSources(box, f, picker, onPick) {
   if (!box || !f.river) { if (box) box.innerHTML = ''; return; }
   const token = {}; box.rgToken = token;
   const alive = () => box.isConnected && box.rgToken === token;
-  const own = findSections(await loadIndex(), { river: f.river, country: f.country }).river;
+  // Los accesos que se copian con un toque son solo los nuestros: los de RiverMap tienen otra licencia y van con su fuente.
+  const own = findSections(await loadIndex(), { river: f.river, country: f.country }).river.filter((s) => !isRm(s));
   if (!alive()) return;
   picker.access(accesses(own));
   if (f.startLat && f.endLat) { box.innerHTML = ''; return; } // ya hay puntos (p. ej. del tramo elegido en el primer paso)

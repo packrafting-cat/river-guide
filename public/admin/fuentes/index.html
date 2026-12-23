@@ -34,7 +34,7 @@
     code { background: #eef2f4; padding: 0 4px; border-radius: 4px; }
   </style>
 </head>
-<body>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
   <header><h1>Fuentes externas · The River Guide</h1><a href="/fuentes/">Página pública de fuentes</a><a href="/admin/">← Administración</a></header>
   <main>
     <p class="muted" id="when"></p>
@@ -44,6 +44,7 @@
     <h2>Cómo se actualiza</h2>
     <div class="box muted">Lo calcula la Action <a href="https://github.com/packrafting-cat/river-guide/actions/workflows/external-audits.yml" target="_blank" rel="noopener">«Auditorías externas»</a> cada lunes (o a mano con «Run workflow»). Solo propone: nada se escribe en la hoja. Para aceptar propuestas, pulsa «✓ Validar» en las que estén bien y, al acabar, «🤖 Instrucciones para la IA» (abajo): copia un texto para pedirle a Claude que las escriba en la hoja. También puedes copiar un enlace y pegarlo a mano.</div>
   </main>
+  <script type="module">import { showAccount } from '/admin/session.js?v=1'; showAccount();</script>
   <script type="module" src="/admin/fuentes/fuentes.js?v=2"></script>
 </body>
 </html>

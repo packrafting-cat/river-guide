@@ -11,6 +11,9 @@ export const BADGE = {
   patito: ['🐥', 'Patito', 'Tu primera salida acompañado'],
   niveles: ['🌊', 'Pon nivel a tu río', 'Un rango de caudal durante el reto'],
   jurado: ['⚖️', 'Jurado', 'Elegir algo en todas las categorías de «Elige tus ríos»'],
+  rastreador: ['🔎', 'Rastreador', 'Ríos distintos que has consultado'],
+  lector: ['📖', 'Lector', 'Tramos distintos que has consultado'],
+  habitual: ['📅', 'Habitual', 'Días distintos que has entrado en la guía'],
   pionero: ['🚩', 'Pionero', 'De las primeras personas en mejorar la guía'],
   honor: ['🎖️', 'Socio de honor', 'Lo concede la asociación'],
 };

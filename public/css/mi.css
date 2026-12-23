@@ -26,7 +26,12 @@
 .mi-log a { color: var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* /mi/ · cabecera baja: lo primero que se ve tiene que ser lo que se puede hacer */
+.hero-index:has(+ main > #mi) { padding: 18px 0 16px; } .hero-index:has(+ main > #mi) :is(.eyebrow, .lead) { display: none; }
+.hero-index:has(+ main > #mi) h1 { font-size: clamp(28px, 4vw, 40px); margin: 0; } .hero-index:has(+ main > #mi) .me-tabs { margin-top: 12px; }
+
 /* /mi/ · «Tu cuenta» */
+.ac-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; } .ac-head p { margin: 0; } .ac-head .ac-acts { margin-top: 0; }
 .ac-new { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .ac-new label { flex: 1 1 200px; display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
 #cuenta input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
@@ -50,6 +55,9 @@
 /* /mi/ · gotas e insignias */
 .gt-total b { font-size: 34px; } .gt-total { margin: 4px 0; }
 #gotas summary { cursor: pointer; padding: 8px 0; }
+.gt-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; } .gt-top > * { margin: 0 !important; } .mi-me .gt-top + .gt-h { margin-top: 10px; }
+/* Las explicaciones van al final y en pequeño; lo plegado comparte línea y, al abrirse, ocupa todo el ancho. */
+.gt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: 13px; color: var(--muted); } .gt-foot > p { flex: 1 1 100%; margin: 0; line-height: 1.45; } .gt-foot > details[open] { flex: 1 1 100%; } .gt-foot > a { padding: 8px 0; }
 .gt-list { list-style: none; margin: 0; padding: 0; }
 .gt-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .gt-list li > b { white-space: nowrap; }
@@ -78,12 +86,16 @@
 /* /podios/ y «Tramos que conoces» */
 .pd-year { display: inline-grid; gap: 4px; font-weight: 600; margin-top: 18px; } .pd-year select { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .pd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
-.pd-grid section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; } .pd-grid h2 { font-size: 18px; margin: 0 0 6px; }
+.pd-grid section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; } .pd-grid :is(h2, h3) { font-size: 18px; margin: 0 0 6px; }
 .pd-grid ol { list-style: none; margin: 0; padding: 0; } .pd-grid li { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; } .pd-grid li a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #conozco .btn { min-height: 44px; } #conozco input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
 
 /* /mi/ · índice de la página */
-.mi-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; } .mi-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; }
+.mi-bar, .mi-jump { display: flex; gap: 8px; } .mi-bar { margin: 14px 0; } .mi-bar > .btn { flex: none; display: inline-flex; align-items: center; box-sizing: border-box; min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 16px; white-space: nowrap; }
+.mi-short { display: none; }
+/* Si no cabe todo, el botón se acorta y la fila se desliza hacia un lado, sin ocupar una segunda línea. */
+@media (max-width: 1100px) { .mi-long { display: none; } .mi-short { display: inline; } .mi-bar { margin-inline: -20px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; } .mi-bar::-webkit-scrollbar { display: none; } }
+.mi-jump a { flex: none; box-sizing: border-box; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; }
 #mi [id] { scroll-margin-top: 70px; }
 .gt-soon { padding: 12px 14px; }
 .prv .bd-list { padding: 0; } .prv .gt-list { padding: 0; } .prv .gt-list li, .prv .bd-list li { margin: 0; } .prv ol { padding-left: 22px; }
@@ -117,3 +129,5 @@
 .pa-cols .sect, .pa-cols ~ .sect { padding-block: 14px; margin-block: 0 14px; scroll-margin-top: 64px; } .pa-cols .sect > h2, .pa-cols ~ .sect > h2 { margin: 0 0 10px; }
 .pa-cols .sect .vote-btn, .pa-cols ~ .sect .vote-btn { border-radius: 999px; min-height: 44px; align-self: center; flex: none; }
 @media (max-width: 480px) { .pa-kpis { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } #pa-cifras { grid-template-columns: 1fr 1fr; } }
+#actividad-top li [translate=no] { flex: 1; min-width: 0; overflow-wrap: anywhere; } #actividad-top li > span:first-child { min-width: 1.4em; text-align: center; }
+#actividad { scroll-margin-top: 80px; }

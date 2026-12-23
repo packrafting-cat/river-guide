@@ -1,10 +1,11 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { transportPicker, readMulti } from '/js/ficha-editable.js?v=13';
-import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
-import { loadIndex, findSections, countriesOf, riverKey, whatIsNew } from '/js/tramo-existente.js?v=4';
-import { mountSources, mountDiscovery, keepSource, setSource } from '/js/puntos-fuentes.js?v=3';
+import { transportPicker, readMulti } from '/js/ficha-editable.js?v=14';
+import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
+import { loadIndex, loadCandidates, findSections, countriesOf, riverKey, whatIsNew, isRm, sectionHref } from '/js/tramo-existente.js?v=5';
+import { riverMapUrl, riverMapId } from '/js/rivermap-enlace.js';
+import { mountSources, mountDiscovery, keepSource, setSource, sourceList } from '/js/puntos-fuentes.js?v=4';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const pointsOf = (f) => ({
@@ -22,14 +23,70 @@ export async function newHtml(f) {
   return out.map((h) => `<div class="pp-new">${h}</div>`).join('');
 }
 
-/** Aviso «este río o tramo ya está en la guía» (vacío si no hay nada que avisar). */
-export async function existingHtml(f) {
-  const { start, end } = pointsOf(f);
-  const r = findSections(await loadIndex(), { river: f.river, country: f.country, start, end });
+/** Etiqueta de los tramos importados de RiverMap (o, en administración, de los que esperan validación). */
+export const rmTag = (s) => (isRm(s) || s.wait ? ` <span class="pp-rm"><img src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> ${s.wait ? 'RiverMap, sin validar' : 'RiverMap'}</span>` : '');
+
+/** Tramo de RiverMap que esta ficha completa: es el que consta en sus fuentes. */
+export const rmOf = (f) => sourceList(f).map((x) => riverMapId(x.url)).find(Boolean) || null;
+
+/** Pone (o quita, con null) un tramo de otra guía en la ficha: rellena lo vacío y lo deja como fuente. Lo escrito a mano manda. */
+export function applyExt(f, x) {
+  const old = f._ext;
+  if (old) { // quita lo que puso el anterior, si no se ha cambiado
+    for (const [k, v] of Object.entries(old.put)) if (f[k] === v) delete f[k];
+    setSource(f, null, old); delete f._ext;
+  }
+  if (!x) return;
+  const put = { section: x.name };
+  if (x.start && x.end) Object.assign(put, { startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: `${x.src} · ${x.name} (${x.license}) ${x.url}` });
+  if (x.km) put.km = String(x.km).replace('.', ',');
+  if (x.grade) put.difficulty = x.grade;
+  if (x.country) put.country = x.country;
+  for (const k of Object.keys(put)) if (k !== 'section' && f[k]) delete put[k];
+  if (x.keepName && f.section) delete put.section;
+  if (put.startLat === undefined || put.endLat === undefined) for (const k of ['startLat', 'startLon', 'endLat', 'endLon', 'pointsFrom']) delete put[k];
+  Object.assign(f, put);
+  setSource(f, { name: `${x.src} · ${f.river} · ${x.name}`, url: x.url });
+  f._ext = { url: x.url, river: riverKey(f.river), put };
+}
+/** «Completarla» en un tramo de RiverMap. Sin su dificultad: es un dato de seguridad y la pone quien lo ha bajado. */
+export async function completeRm(f, id) {
+  const s = (await loadIndex()).find((x) => x.id === id);
+  if (s) applyExt(f, { src: 'RiverMap', name: s.s, license: 'ODbL 1.0', url: riverMapUrl(s.rm), start: s.p, end: s.e, km: s.k, country: s.c, keepName: true });
+}
+/** Deja de completar el tramo de RiverMap, también si la ficha viene de un borrador antiguo. */
+export function dropRm(f) {
+  if (f._ext && riverMapId(f._ext.url)) applyExt(f, null);
+  for (const x of sourceList(f)) if (riverMapId(x.url)) setSource(f, null, x);
+}
+
+/** Botones «Completarla» y «No es este tramo» del aviso. get() → ficha; done(ficha) después de cambiarla. */
+export function rmButtons(box, get, done) {
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-rm], [data-rm-off]');
+    if (!b) return;
+    const f = get();
+    if (b.dataset.rm) await completeRm(f, b.dataset.rm); else dropRm(f);
+    done(f);
+  });
+}
+
+/**
+ * Aviso «este río o tramo ya está en la guía» (vacío si no hay nada que avisar).
+ * admin: mira también los tramos de RiverMap sin validar y no ofrece los botones de quien aporta.
+ */
+export async function existingHtml(f, { admin = false } = {}) {
+  const { start, end } = pointsOf(f), rm = rmOf(f);
+  const index = admin ? [...await loadIndex(), ...await loadCandidates()] : await loadIndex();
+  const linked = rm && index.find((s) => s.rm === rm);
+  if (linked) return `<div class="pp-dup linked"><b>✓ ${admin ? 'Completa un tramo de RiverMap' : 'Estás completando este tramo de RiverMap'}</b>
+    <p>${esc(linked.r)} · ${esc(linked.s)}</p>${admin ? '<p>No es un tramo nuevo. Cuando su fila esté en «Rutas», márcalo como «Es el mismo» en <a href="/admin/rivermap/" target="_blank" rel="noopener">Tramos de RiverMap</a> para que no salga dos veces.</p>'
+      : `<p>Al validarla, tu ficha sustituirá a la importada.</p><button type="button" class="pp-link" data-rm-off>No es este tramo</button>`}</div>`;
+  const r = findSections(index, { river: f.river, country: f.country, start, end });
   const near = [...r.same, ...r.near.filter((s) => !r.same.includes(s))];
   const list = near.length ? near : r.river;
   if (!list.length) return '';
-  const li = (s) => `<li><b>${esc(s.r)} · ${esc(s.s)}</b> <small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g].filter(Boolean).map(esc).join(' · ')}</small><span><a href="/t/${encodeURIComponent(s.id)}/" target="_blank" rel="noopener">Ver la ficha</a> <a href="/editar/?t=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Completarla</a> <a href="/proponer/?descenso=${encodeURIComponent(s.id)}">Añadir un descenso</a></span></li>`;
+  const li = (s) => `<li><b>${esc(s.r)} · ${esc(s.s)}</b> <small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g].filter(Boolean).map(esc).join(' · ')}${rmTag(s)}</small><span>${s.wait ? '<a href="/admin/rivermap/" target="_blank" rel="noopener">Validarlo</a>' : `<a href="${sectionHref(s)}" target="_blank" rel="noopener">Ver la ficha</a>`} ${s.wait || (admin && isRm(s)) ? '' : isRm(s) ? `<button type="button" class="pp-link" data-rm="${esc(s.id)}">Completarla</button>` : `<a href="/editar/?t=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Completarla</a>`} <a href="/proponer/?descenso=${encodeURIComponent(s.id)}">Añadir un descenso</a></span></li>`;
   const title = r.same.length ? 'Parece que este tramo ya está en la guía' : near.length ? 'Hay un tramo que empieza o acaba en el mismo sitio' : 'Este río ya está en la guía';
   return `<div class="pp-dup${near.length ? ' strong' : ''}"><b>${title}</b>
     <p>${near.length ? 'Si es el mismo, no hace falta darlo de alta: añade tu descenso o completa su ficha. Si no lo es, sigue adelante.' : '¿Tu tramo es uno de estos? Si no lo es, sigue adelante.'}</p>
@@ -62,7 +119,7 @@ export const STEPS = {
       let n = 0, shown = '';
       const check = async () => {
         read();
-        const i = ++n, x = { river: f.river, country: f.country };
+        const i = ++n, x = { river: f.river, country: f.country, sources: f.sources };
         const k = JSON.stringify(x);
         if (k === shown) return;
         const h = await newHtml(x) + (whatIsNew(await loadIndex(), x).river === 'abroad' ? '' : await existingHtml(x));
@@ -85,23 +142,11 @@ export const STEPS = {
         mountDiscovery(ext, f, () => f._ext, pick);
       };
       function pick(x) {
-        const old = f._ext, sec = root.querySelector('[data-k="section"]');
-        if (old) { // quita lo que puso el anterior, si no se ha cambiado
-          for (const [k, v] of Object.entries(old.put)) if (f[k] === v) delete f[k];
-          setSource(f, null, old); delete f._ext;
-        }
-        if (x) {
-          const put = { section: x.name };
-          if (x.start) Object.assign(put, { startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: `${x.src} · ${x.name} (${x.license}) ${x.url}` });
-          if (x.km) put.km = String(x.km).replace('.', ',');
-          if (x.grade) put.difficulty = x.grade;
-          for (const k of Object.keys(put)) if (k !== 'section' && f[k]) delete put[k]; // lo escrito a mano manda
-          if (put.startLat === undefined || put.endLat === undefined) for (const k of ['startLat', 'startLon', 'endLat', 'endLon', 'pointsFrom']) delete put[k];
-          Object.assign(f, put);
-          setSource(f, { name: `${x.src} · ${f.river} · ${x.name}`, url: x.url });
-          f._ext = { url: x.url, river: riverKey(f.river), put };
-        }
-        sec.value = f.section || '';
+        applyExt(f, x);
+        synced();
+      }
+      function synced() {
+        root.querySelector('[data-k="section"]').value = f.section || '';
         read();
       }
       // Si el río ya está en la guía, el país es el suyo y no se cambia, salvo que se diga que es otro río.
@@ -146,6 +191,7 @@ export const STEPS = {
       input.addEventListener('change', () => { clearTimeout(t); clearTimeout(t2); sync(); });
       country.addEventListener('change', () => { if (!country.readOnly) own = canonicalCountry(country.value); check(); discover(); });
       box.addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) { put(b.dataset.river, b.dataset.country); sync(); } });
+      rmButtons(box, () => f, () => { country.value = countryLabel(f.country) || ''; synced(); lock(); check(); });
       if (f.river) sync();
     } },
   points: { title: '¿Dónde se entra y dónde se sale?', help: 'Con estos dos puntos dibujamos el recorrido por el río.', has: (f) => !!(f.startLat && f.endLat),
@@ -160,9 +206,10 @@ export const STEPS = {
         keepSource(f, picked);
         const i = ++n;
         const r = findSections(await loadIndex(), { river: f.river, country: f.country, ...p });
-        const h = r.same.length || r.near.length ? await existingHtml(f) : '';
+        const h = r.same.length || r.near.length || rmOf(f) ? await existingHtml(f) : '';
         if (i === n && box.isConnected) box.innerHTML = h;
       };
+      rmButtons(box, () => f, () => moved(pointsOf(f)));
       const pk = mountPicker(root.querySelector('#pp-pick'), { ...pointsOf(f), onChange: moved });
       mountSources(root.querySelector('#pp-src'), f, pk, (x) => {
         setSource(f, x.source, picked?.source); picked = x; f.pointsFrom = x.from;

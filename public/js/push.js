@@ -20,6 +20,8 @@ async function currentSub() {
 
 const post = (route, data) => fetch(`${API}/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
 
+/** Gotas ganadas al activar los push por última vez. */
+let won = 0;
 /** Activa los avisos en este dispositivo. general = false: solo para seguir tramos concretos. */
 export async function enable(general = true) {
   const perm = await Notification.requestPermission();
@@ -32,6 +34,7 @@ export async function enable(general = true) {
   }
   const r = await post('subscribe', { subscription: sub.toJSON(), general });
   if (!r.ok) throw new Error('server');
+  won = (await r.json().catch(() => ({}))).gotas || 0;
   stateCache = null;
   return sub;
 }
@@ -116,6 +119,7 @@ export async function pushSettings(box) {
   const on = !st.subscribed ? START : [...(st.general ? ['general'] : []), ...(st.kinds || []).filter((k) => k !== 'aportaciones' || sent)];
   box.innerHTML = `<p class="pd-text">Elige qué avisos te llegan a este móvil u ordenador aunque no tengas la web abierta. En la campana los verás siempre todos.</p>
     <div class="pd-topics">${TOPICS.map(([k, t]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}> <span>${t}</span></label>`).join('')}</div>
+    ${st.subscribed ? '' : '<p class="pd-text">💧 Con tu cuenta, ganas 20 gotas la primera vez que los actives.</p>'}
     <p class="pd-msg" role="status"></p><div class="pd-actions"><button type="button" class="btn${st.subscribed ? '' : ' primary'}">${st.subscribed ? 'Desactivar los push en este dispositivo' : 'Activar los push en este dispositivo'}</button></div>`;
   const btn = box.querySelector('.pd-actions button'), msg = box.querySelector('.pd-msg'), boxes = [...box.querySelectorAll('input')];
   const chosen = () => boxes.filter((x) => x.checked).map((x) => x.value);
@@ -143,7 +147,7 @@ export async function pushSettings(box) {
           : 'No se han podido activar los avisos ahora mismo. Inténtalo más tarde.';
       }
       await pushSettings(box); updateButtons();
-      const m = box.querySelector('.pd-msg'); if (m) m.textContent = error || 'Notificaciones push activadas.';
+      const m = box.querySelector('.pd-msg'); if (m) m.textContent = error || (won ? `Notificaciones push activadas. Has ganado ${won} gotas.` : 'Notificaciones push activadas.');
     };
   }
 }
