@@ -114,6 +114,24 @@ test('en la ficha pública solo sale cuando el equipo comprueba que la cuenta es
   assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM top_picks WHERE uid = 'ana'").get().n, 0);
 });
 
+test('por defecto se enseña el top 5 nuevo; el elegido como privado, el quitado y el descartado, no', async () => {
+  const { go, com, sql, env } = await site('ana', 'leo', 'eva'), shown = async (u) => (await go('mios', u)).j.show;
+  const put = (u, items, extra = { show: true }) => go('mios', u, 'PUT', { cat: 'rio', items, ...extra });
+  assert.equal(await shown('ana'), null);
+  assert.equal((await put('ana', ['ara'])).j.show, true);
+  await put('leo', ['ara'], {}); // guardado antes del cambio
+  assert.equal((await put('leo', ['sella'])).j.show, null, 'cambiarlo no lo hace público');
+  await go('ficha', 'ana', 'DELETE');
+  await put('ana', []); await put('ana', ['ara']);
+  assert.equal(await shown('ana'), false, 'quitado: no vuelve solo');
+  await put('eva', ['ara']);
+  await com('companion-proposal', 'eva', 'POST', { id: 'ana-rio', kind: 'top5', permission: true, cid: 'x'.repeat(20) });
+  sql.exec("UPDATE companion_proposals SET status = 'rejected'");
+  assert.equal(await shown('eva'), false);
+  await deleteAccount(env.DB, 'eva');
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM companions_admin WHERE key = 'top5-ver:eva'").get().n, 0);
+});
+
 test('premios: se guarda el año que acaba, una sola vez, y desde 2027', async () => {
   const p = ['a2', 'b2', 'c2', 'd2', 'e2'], { go, env } = await site(...p), db = env.DB;
   for (const x of p) await go('mios', x, 'PUT', { cat: 'rio', items: ['ara'] });
@@ -141,6 +159,18 @@ test('estrellas: «¿cómo bajaba?» se guarda sin cambiar la nota', async () =>
   assert.equal((await rate({ feel: 'high', day: '2026-05-01' })).s, 200);
   await rate({ feel: 'inventado' });
   assert.deepEqual({ ...sql.prepare('SELECT stars, feel, day, status FROM ratings').get() }, { stars: 4, feel: 'high', day: '2026-05-01', status: 'ok' });
+});
+
+test('estrellas: paisaje y aguas bravas son opcionales y no se pierden al cambiar la general', async () => {
+  const { com, sql } = await site('ana');
+  const rate = (o) => com('rate', 'ana', 'POST', { sid: 'ara-t1', stars: 4, cid: 'y'.repeat(20), ...o });
+  const row = () => ({ ...sql.prepare('SELECT stars, scenery, ww FROM ratings').get() });
+  assert.equal((await rate({})).s, 200);
+  assert.deepEqual(row(), { stars: 4, scenery: null, ww: null });
+  assert.equal((await rate({ scenery: 5, ww: 2 })).s, 200);
+  assert.equal((await rate({ stars: 3 })).s, 200);
+  assert.deepEqual(row(), { stars: 3, scenery: 5, ww: 2 });
+  for (const bad of [{ scenery: 6 }, { ww: 0 }, { ww: 'x' }]) assert.equal((await rate(bad)).s, 400);
 });
 
 test('qué puedes hacer hoy: primero valorar lo bajado; el caudal no se pregunta', () => {

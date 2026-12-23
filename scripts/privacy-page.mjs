@@ -39,7 +39,7 @@ export const SECTIONS = [
     'Si quieres que te pregunten por los tramos que conoces, publicamos tu nombre o alias y la web o el Instagram que elijas. Puedes dejar de aparecer cuando quieras.',
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
-    'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Solo salen en tu ficha pública si lo pides, y puedes retirarlos cuando quieras.',
+    'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras. Los que elegiste cuando eran privados solo salen si lo pides.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
   ['Compañeros de ruta', [
