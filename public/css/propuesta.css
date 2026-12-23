@@ -219,3 +219,12 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 /* La tarjeta es clara también en modo oscuro: bordes, campos e iconos de fecha no pueden heredar los del tema */
 .pp-step { color-scheme: light; }
 .pp-step .ds, .pp-step .ds-find { --line: #d3dde2; --panel: #fff; }
+
+/* Transporte: casillas, se pueden marcar varias */
+.pf-facts > .pf-wide { grid-column: 1 / -1; }
+.pf-wide small, .tp-box small { color: #5b6b76; font-weight: 400; font-size: 13px; }
+.tp-box { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.tp { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tp .tp-i, .pp-form .tp .tp-i { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #c9d5db; border-radius: 22px; background: #fff; color: #0f1f2a; font-size: 15px; font-weight: 400; cursor: pointer; }
+.tp .tp-i input, .pp-form .tp .tp-i input { width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; flex: none; }
+.tp .tp-i:has(input:checked) { border-color: #1565c0; background: #e7f1fb; font-weight: 600; }

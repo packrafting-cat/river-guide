@@ -57,7 +57,7 @@ function detectSplit(s, t) {
   };
   const r1 = (x) => Math.round(x * 10) / 10;
   const tr = s.transport || '';
-  const mode = WATER_RETURN.has(s.id) || /canal/i.test(tr) ? 'canal' : /bike/i.test(tr) ? 'bike' : /patinete/i.test(tr) ? 'scooter' : /coche/i.test(tr) ? 'car' : /train/i.test(tr) ? 'train' : /bus/i.test(tr) ? 'bus' : /avioneta/i.test(tr) ? 'plane' : 'walk';
+  const mode = WATER_RETURN.has(s.id) || /canal/i.test(tr) ? 'canal' : /bike/i.test(tr) ? 'bike' : /patinete/i.test(tr) ? 'scooter' : /trek/i.test(tr) ? 'walk' : /coche/i.test(tr) ? 'car' : /train/i.test(tr) ? 'train' : /bus/i.test(tr) ? 'bus' : /avioneta/i.test(tr) ? 'plane' : 'walk';
   const make = (a, b, src) => {
     if (a == null || b == null || !(b > a)) return null;
     const river = b - a, before = a, after = total - b;

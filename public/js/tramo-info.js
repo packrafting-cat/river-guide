@@ -15,18 +15,34 @@ export const TRANSPORT = {
   'Trainrafting': ['🚆', 'Tren', 'Lanzadera en tren.'],
   'Avioneta': ['🛩️', 'Avioneta', 'Se llega al río o se vuelve en avioneta, a una pista, un lago o una barra de grava. Hay que reservarla y contar con el peso del equipo y el mal tiempo.'],
   'Patinete-Packraft': ['🛴', 'Patinete', 'Lanzadera en patinete.'],
+  'Autostop': ['👍', 'Autostop', 'Lanzadera en autostop.'],
 };
+
+const TKEYS = Object.keys(TRANSPORT);
+/**
+ * Un tramo puede tener varios transportes, separados por comas («Avioneta, Packraft MultiDay»).
+ * También se admiten «;», «|» y « + » con espacios («Raft+Bike» es un solo valor).
+ * Devuelve la lista sin repetidos y siempre en el mismo orden; lo que no se conoce, al final y tal cual.
+ */
+export function splitTransport(v) {
+  const low = (x) => x.toLowerCase();
+  const parts = String(v ?? '').split(/\s*[,;|\n]\s*|\s+\+\s+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)
+    .map((x) => TKEYS.find((k) => low(k) === low(x) || low(TRANSPORT[k][1]) === low(x)) || x);
+  const rank = (x) => { const i = TKEYS.indexOf(x); return i < 0 ? TKEYS.length : i; };
+  return [...new Set(parts)].sort((a, b) => rank(a) - rank(b));
+}
 
 /** Normaliza el texto de la hoja (quita anotaciones como «Planes de futuro»). */
 export function cleanTransport(v) {
-  const t = String(v ?? '').replace(/planes de futuro/i, '').replace(/\s+/g, ' ').trim();
-  return t || null;
+  const t = String(v ?? '').replace(/planes de futuro/i, '');
+  return splitTransport(t).join(', ') || null;
 }
 
-export function transportHtml(t) {
-  if (!t) return '';
-  const [icon, label, help] = TRANSPORT[t] || ['🚐', t, ''];
-  return `<span class="transport"${help ? ` title="${esc(help)}"` : ''}><span aria-hidden="true">${icon}</span> ${esc(label)}</span>`;
+export function transportHtml(v) {
+  return splitTransport(v).map((t) => {
+    const [icon, label, help] = TRANSPORT[t] || ['🚐', t, ''];
+    return `<span class="transport"${help ? ` title="${esc(help)}"` : ''}><span aria-hidden="true">${icon}</span> ${esc(label)}</span>`;
+  }).join(' <span aria-hidden="true">+</span> ');
 }
 
 // ----------------------------------------------------------------- duración
