@@ -13,5 +13,112 @@
       "label": "Ponte di Campia",
       "note": "Estación indicada por Rivermap para este tramo. El CFR Toscana comunicó su desactivación temporal por lecturas anómalas el 16/02/2026; no se ha confirmado su reactivación. Lecturas solo orientativas: comprueba la fecha y la fuente oficial, sin aplicar los rangos de navegación."
     }
+  ],
+  "deza-t1-train-section": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "Mide aguas abajo de este tramo, a unos 10 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.",
+      "replacesOwn": true
+    }
+  ],
+  "deza-t2-alto-deza": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "Mide aguas abajo de este tramo, a unos 8 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.",
+      "replacesOwn": true
+    }
+  ],
+  "deza-t3-clasico-clase-iii": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "Mide aguas abajo de este tramo, a unos 7 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.",
+      "replacesOwn": true
+    }
+  ],
+  "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "Mide aguas abajo de este tramo, a unos 7 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.",
+      "replacesOwn": true
+    }
+  ],
+  "deza-t4-canon-del-deza-clasico-clase-iv": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "Mide aguas abajo de este tramo, a unos 5 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.",
+      "replacesOwn": true
+    }
+  ],
+  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+      "label": "Deza",
+      "note": "La estación está en el desembarque de este tramo.",
+      "direct": true
+    }
+  ],
+  "arnego-tramo-clasico": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30546",
+      "label": "Arnego-Ulla",
+      "note": "Mide unos 600 m aguas abajo del desembarque, ya en el Bajo Arnego.",
+      "replacesOwn": true
+    }
+  ],
+  "sor-t0-rego-de-santar": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+      "label": "Sor",
+      "note": "Mide aguas abajo, cerca del final del tramo T1 Ambosores: recoge también el agua que entra por el camino."
+    }
+  ],
+  "sor-t1-ambosores": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+      "label": "Sor",
+      "note": "La estación está cerca del final de este tramo.",
+      "direct": true
+    }
+  ],
+  "sor-t2-clasic": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+      "label": "Sor",
+      "note": "La estación está cerca del embarque de este tramo.",
+      "direct": true
+    }
+  ],
+  "sor-t3-clasic-lower": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
+      "label": "Sor-Baixo",
+      "note": "Mide aguas abajo de este tramo, a unos 2 km en línea recta del desembarque."
+    }
+  ],
+  "sor-t4-school-run": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
+      "label": "Sor-Baixo",
+      "note": "Mide aguas abajo de este tramo, a unos 1,5 km en línea recta del desembarque."
+    }
+  ],
+  "ulla-mitico": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30544",
+      "label": "Ulla",
+      "note": "Mide en Santiso, aguas arriba, a unos 900 m en línea recta del embarque."
+    }
+  ],
+  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": [
+    {
+      "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30554",
+      "label": "Ulla-Teo",
+      "note": "Mide aguas arriba, a unos 1,4 km en línea recta del embarque."
+    }
   ]
 }

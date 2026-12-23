@@ -11,7 +11,7 @@ import { mountDescents } from './descensos.js?v=2';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=11';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=12';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
