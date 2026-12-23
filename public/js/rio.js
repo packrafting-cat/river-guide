@@ -31,7 +31,7 @@ if (el && window.L && secs.length) {
   // Muchos tramos (país, región, cuenca): un solo fichero con todos los trazados en vez de uno por tramo.
   const many = secs.filter((s) => s.t).length > 12;
   const allTracks = many ? fetch('/data/tracks-all.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null;
-  const trackOf = (s) => (many
+  const trackOf = (s) => (many && !/^rm-/.test(s.id) // los de RiverMap no están en ese fichero (otra licencia)
     ? allTracks.then((all) => (all[s.id]?.c ? { coords: all[s.id].c } : null))
     : fetch(`/data/${/^rm-/.test(s.id) ? 'rivermap/' : ''}tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
   for (const s of secs) {

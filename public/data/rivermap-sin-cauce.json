@@ -1,0 +1,306 @@
+[
+ {
+  "id": "rm-703",
+  "rm": 703,
+  "r": "Sjoa",
+  "s": "Åsengjuvet",
+  "c": "Noruega",
+  "p": [
+   61.7041,
+   9.1748
+  ],
+  "e": [
+   61.7537,
+   9.2893
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-925",
+  "rm": 925,
+  "r": "Maronne",
+  "s": "Saint Martin Valmeroux - Retenue d'Enchanet (D42)",
+  "c": "Francia",
+  "p": [
+   45.1155,
+   2.4232
+  ],
+  "e": [
+   45.0719,
+   2.2616
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-1070",
+  "rm": 1070,
+  "r": "Naarn",
+  "s": "Obere",
+  "c": "Austria",
+  "p": [
+   48.3767,
+   14.7766
+  ],
+  "e": [
+   48.3606,
+   14.7546
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-1402",
+  "rm": 1402,
+  "r": "Etna",
+  "s": "Etnesenn - Brendabrua",
+  "c": "Noruega",
+  "p": [
+   61.0901,
+   9.5047
+  ],
+  "e": [
+   61.0396,
+   9.5515
+  ],
+  "why": "sin camino por el cauce"
+ },
+ {
+  "id": "rm-1403",
+  "rm": 1403,
+  "r": "Etna",
+  "s": "Brendabrua - Hestkinn",
+  "c": "Noruega",
+  "p": [
+   61.0395,
+   9.5515
+  ],
+  "e": [
+   61.0064,
+   9.5588
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-1342",
+  "rm": 1342,
+  "r": "Sjoa",
+  "s": "Steinholet",
+  "c": "Noruega",
+  "p": [
+   61.6243,
+   9.0034
+  ],
+  "e": [
+   61.6642,
+   9.0311
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-1264",
+  "rm": 1264,
+  "r": "Biela",
+  "s": "Bielatal - Königstein",
+  "c": "Alemania",
+  "p": [
+   50.8821,
+   14.0459
+  ],
+  "e": [
+   50.9075,
+   14.0539
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-1509",
+  "rm": 1509,
+  "r": "Rotvolla",
+  "s": "Bergskardstølen - Brendabrua",
+  "c": "Noruega",
+  "p": [
+   61.0851,
+   9.5723
+  ],
+  "e": [
+   61.0396,
+   9.5516
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4816",
+  "rm": 4816,
+  "r": "Cuileig",
+  "s": "Upper",
+  "c": "Reino Unido",
+  "p": [
+   57.7447,
+   -5.0584
+  ],
+  "e": [
+   57.7593,
+   -5.0344
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4938",
+  "rm": 4938,
+  "r": "Aubonne",
+  "s": "Poudrerie - Lac",
+  "c": "Suiza",
+  "p": [
+   46.4876,
+   6.4037
+  ],
+  "e": [
+   46.4643,
+   6.3863
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4808",
+  "rm": 4808,
+  "r": "Braan",
+  "s": "Gorge",
+  "c": "Reino Unido",
+  "p": [
+   56.5509,
+   -3.6336
+  ],
+  "e": [
+   56.5613,
+   -3.6153
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4910",
+  "rm": 4910,
+  "r": "Ebron",
+  "s": "Sendon - Confluence avec le Drac",
+  "c": "Francia",
+  "p": [
+   44.8241,
+   5.6696
+  ],
+  "e": [
+   44.8777,
+   5.6834
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4800",
+  "rm": 4800,
+  "r": "Avon",
+  "s": "Glasgow",
+  "c": "Reino Unido",
+  "p": [
+   55.7039,
+   -3.9892
+  ],
+  "e": [
+   55.7895,
+   -4.0217
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4806",
+  "rm": 4806,
+  "r": "Blackwater",
+  "s": "Perthshire",
+  "c": "Reino Unido",
+  "p": [
+   56.6965,
+   -3.4092
+  ],
+  "e": [
+   56.5626,
+   -3.3973
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-5206",
+  "rm": 5206,
+  "r": "Dezzo",
+  "s": "Dezzolo loc. Somargine - Dezzo di Scalve",
+  "c": "Italia",
+  "p": [
+   45.9988,
+   10.1152
+  ],
+  "e": [
+   45.9786,
+   10.1012
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-5091",
+  "rm": 5091,
+  "r": "Poprad",
+  "s": "Stará Ľubovňa - Mníšek nad Popradom",
+  "c": "Eslovaquia",
+  "p": [
+   49.3054,
+   20.6823
+  ],
+  "e": [
+   49.415,
+   20.7273
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-5229",
+  "rm": 5229,
+  "r": "Muota",
+  "s": "Hinteribach - Brunnen",
+  "c": "Suiza",
+  "p": [
+   47.0051,
+   8.6492
+  ],
+  "e": [
+   46.9946,
+   8.5992
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-5043",
+  "rm": 5043,
+  "r": "Irati",
+  "s": "Chalet Pedro - Lac d'Iraty",
+  "c": "España",
+  "p": [
+   43.037,
+   -1.075
+  ],
+  "e": [
+   43.0046,
+   -1.1434
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-5251",
+  "rm": 5251,
+  "r": "Waldaist",
+  "s": "Weitersfelden - Schwaighof",
+  "c": "Austria",
+  "p": [
+   48.4716,
+   14.7218
+  ],
+  "e": [
+   48.4227,
+   14.6878
+  ],
+  "why": "pendiente de calcular"
+ }
+]

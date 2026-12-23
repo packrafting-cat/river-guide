@@ -586,7 +586,7 @@ function riverPage(name, list, t, site, days = []) {
   </main>
   <script type="application/json" id="rio-data">${JSON.stringify({ river: name, map: mapData, flow: flowData }).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=5"></script>');
 }
 
 // Lista de tramos (misma tarjeta que la página del río).
@@ -654,7 +654,7 @@ function basinPage(name, list, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=5"></script>');
 }
 
 /** Índice de cuencas: /cuencas/. Primero las demarcaciones españolas; después, el resto por país. */
@@ -813,7 +813,7 @@ function placePage(g, parent, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=5"></script>');
 }
 
 /** Índice /paises/: cada país con sus regiones. */

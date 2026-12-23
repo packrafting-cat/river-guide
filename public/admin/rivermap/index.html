@@ -60,11 +60,14 @@
       <div id="list"></div>
       <button type="button" id="more" hidden>Ver más</button>
     </div>
+    <details id="nopath" hidden style="margin-top:18px"><summary><b>Publicados sin cauce</b> (<span id="nopath-n"></span>)</summary>
+      <p class="muted">RiverMap no da su trazado y no se ha podido calcular con garantías. En el mapa sale solo el embarque. Se reintenta solo; si corriges sus coordenadas en la pestaña «RiverMap» de la hoja, se vuelve a calcular.</p>
+      <ul id="nopath-l"></ul></details>
   </main>
   <div id="bar" hidden></div>
   <div id="say" role="status" hidden></div>
   <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/rivermap/rivermap.js?v=2"></script>
+  <script type="module" src="/admin/rivermap/rivermap.js?v=3"></script>
 </body>
 </html>

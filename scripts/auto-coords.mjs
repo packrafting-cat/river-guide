@@ -146,6 +146,18 @@ export function gpxRules(s, t, raw = null, opt = {}) {
   return { start, end, alts: alts.length };
 }
 
+/** Sin desembarque en la hoja: vale el sitio de Google Maps de «Fin» si es plausible. Devuelve cuántos ha rellenado. */
+export function placeEnds(sections, { raw = {}, fixed = [] } = {}) {
+  const keep = new Set(fixed);
+  let n = 0;
+  for (const s of sections) {
+    const K = raw[s.id]?.outPt;
+    if (keep.has(s.id) || s.end || s.kind !== 'river' || isSlalom(s) || !K || raw[s.id].inLink === raw[s.id].outLink || !okEnd(s.start, K)) continue;
+    s.end = r6(K); s.auto = { ...(s.auto || {}), end: 'sitio' }; n++;
+  }
+  return n;
+}
+
 /** Aplica gpxRules a todos los tramos con track y, sin GPX, rellena el desembarque con el sitio de «Fin». */
 export async function autoEnds(sections, { tracksDir, raw = {}, fixed = [], log = console.log } = {}) {
   const use = new Map(), keep = new Set(fixed);
@@ -160,11 +172,8 @@ export async function autoEnds(sections, { tracksDir, raw = {}, fixed = [], log 
     const r = gpxRules(s, t, raw[s.id], opt);
     if (r) { n.start += r.start ? 1 : 0; n.end += r.end ? 1 : 0; n.alts += r.alts; }
     if (!(s.km > 0) && t?.km > 0 && !gpxDoubt(s, t, opt)) { s.km = Math.round(t.km * 10) / 10; s.auto = { ...(s.auto || {}), km: 'gpx' }; n.km++; }
-    const K = raw[s.id]?.outPt;
-    if (!s.end && s.kind === 'river' && !isSlalom(s) && K && raw[s.id].inLink !== raw[s.id].outLink && okEnd(s.start, K)) {
-      s.end = r6(K); s.auto = { ...(s.auto || {}), end: 'sitio' }; n.place++;
-    }
   }
+  n.place = placeEnds(sections, { raw, fixed });
   log(`Coordenadas automáticas: el GPX manda en ${n.start} embarques y ${n.end} desembarques; ${n.alts} puntos alternativos; ${n.place} desembarques del sitio de «Fin»; ${n.km} distancias.`);
   return n;
 }
