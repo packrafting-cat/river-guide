@@ -32,6 +32,9 @@ export const canRole = (role, area) => Object.hasOwn(AREAS, area) && ROLES.index
 
 export const COOKIE = '__Host-rg_session';
 export const SESSION_DAYS = 30;
+/** Cuentas públicas: un año, que se renueva al usar la guía. Así casi nunca hay que volver a entrar. */
+export const USER_SESSION_DAYS = 365;
+const sessionLife = (role) => (role === 'user' ? USER_SESSION_DAYS : SESSION_DAYS) * 86400;
 const EMERGENCY_HOURS = 1;
 /** Para dar, cambiar o quitar accesos hay que haber usado la passkey hace menos de esto. */
 export const FRESH_SECONDS = 10 * 60;
@@ -119,11 +122,21 @@ export async function deny(request, env, area) {
 
 export const sessionCookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 /** Abre una sesión y devuelve la cabecera set-cookie. Sin userId es el acceso de emergencia. */
-export async function openSession(db, { userId = null, credentialId = null } = {}) {
-  const value = random(), t = now(), life = userId ? SESSION_DAYS * 86400 : EMERGENCY_HOURS * 3600;
+export async function openSession(db, { userId = null, credentialId = null, role = null } = {}) {
+  const value = random(), t = now(), life = userId ? sessionLife(role) : EMERGENCY_HOURS * 3600;
   await db.batch([
     db.prepare('DELETE FROM auth_sessions WHERE expires <= ?').bind(t),
     db.prepare('INSERT INTO auth_sessions (hash, user_id, credential_id, created, verified, expires) VALUES (?, ?, ?, ?, ?, ?)').bind(await sha(value), userId, credentialId, t, t, t + life),
   ]);
   return sessionCookie(value, life);
+}
+/**
+ * Alarga la sesión de una cuenta pública, como mucho una vez al día. Las del equipo no se alargan. No cuenta como
+ * haber usado la passkey: lo delicado la sigue pidiendo. → cabecera set-cookie, o null.
+ */
+export async function renewSession(request, db, who) {
+  if (who?.via !== 'passkey' || who.role !== 'user') return null;
+  const t = now(), life = sessionLife('user');
+  const r = await db.prepare('UPDATE auth_sessions SET expires = ? WHERE hash = ? AND expires < ? RETURNING hash').bind(t + life, who.session, t + life - 86400).first();
+  return r ? sessionCookie(cookie(request), life) : null;
 }
