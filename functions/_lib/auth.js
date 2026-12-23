@@ -25,7 +25,7 @@ export const ROLES = ['user', 'moderator', 'editor', 'owner'];
 /** Papel mínimo de cada zona. Una zona que no esté aquí no se abre a nadie. */
 export const AREAS = {
   comunidad: 'moderator', propuestas: 'moderator', backlog: 'moderator', avisos: 'moderator',
-  fotos: 'editor', gpx: 'editor', trazados: 'editor', hoja: 'editor', companeros: 'editor', regalos: 'editor', estadisticas: 'editor', sincronizar: 'editor',
+  fotos: 'editor', gpx: 'editor', trazados: 'editor', hoja: 'editor', companeros: 'editor', regalos: 'editor', estadisticas: 'editor', sincronizar: 'editor', mensajes: 'editor',
   accesos: 'owner', compras: 'owner', // quien organiza una compra gestiona solo la suya, en /compras/
 };
 export const canRole = (role, area) => Object.hasOwn(AREAS, area) && ROLES.indexOf(role) >= ROLES.indexOf(AREAS[area]);

@@ -9,6 +9,7 @@ const REPO = 'https://github.com/packrafting-cat/river-guide';
 const SECTIONS = [
   ['Herramientas de la River Guide', [
     { href: '/admin/backlog/', t: 'Backlog', d: 'Tareas del equipo: qué está pendiente, bloqueado o en curso, y quién lo lleva', k: 'backlog', a: 'backlog' },
+    { href: '/admin/mensajes/', t: 'Mensajes destacados', d: 'Novedades y avisos que salen flotando al entrar en la web', a: 'mensajes' },
     { href: '/admin/regalos/', t: 'Regalos y canjes', d: 'Qué se puede conseguir con gotas, cuánto cuesta y qué hay que entregar' },
     { href: '/admin/compras/', t: 'Compras conjuntas', d: 'Proveedores, pedidos del grupo y el enlace para que cada uno añada lo suyo', k: 'compras', a: 'compras' },
     { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Marcar quién es socio y conceder Pionero y Socio de honor' },

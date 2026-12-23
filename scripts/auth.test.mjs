@@ -281,6 +281,7 @@ const PRIVATE = [
   ['propuestas', '', 'GET', 'propuestas'], ['propuestas', 'uso', 'GET', 'propuestas'], ['propuestas', '1/status', 'POST', 'propuestas', { status: 'approved' }],
   ['propuestas', '1', 'DELETE', 'propuestas'], ['propuestas', '1', 'GET', 'propuestas'], ['propuestas', 'sync', 'GET', 'sincronizar'],
   ['push', 'admin', 'POST', 'avisos', { endpoint: 'x' }],
+  ['mensajes', 'admin', 'GET', 'mensajes'], ['mensajes', '', 'POST', 'mensajes', { title: '' }], ['mensajes', '1', 'DELETE', 'mensajes'],
   ['picks', 'auth', 'GET', 'fotos'], ['picks', 'x', 'PUT', 'fotos', {}], ['picks', 'x', 'DELETE', 'fotos'],
   ['gpx', '12345', 'PUT', 'gpx', {}], ['gpx', '12345', 'DELETE', 'gpx'],
   ['coords', '', 'GET', 'trazados'], ['coords', 'applied', 'POST', 'trazados', { ids: [] }],

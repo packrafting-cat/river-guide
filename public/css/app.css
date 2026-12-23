@@ -416,7 +416,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open .nav-toggle .l1 { transform: translateY(6px) rotate(45deg); }
 .topbar.nav-open .nav-toggle .l2 { opacity: 0; }
 .topbar.nav-open .nav-toggle .l3 { transform: translateY(-6px) rotate(-45deg); }
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
   .nav-toggle { display: inline-flex; }
   .topbar .brand-text { display: none; }
   .mainnav {
@@ -439,12 +439,12 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 }
 
 /* ---------- Nada más ancho que la pantalla en móvil ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
   html, body { overflow-x: clip; }
 }
 /* Botones de la ficha del mapa: que bajen de línea en vez de salirse */
 .to-page-row { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
   .mainnav .lang-sw { display: block; position: static; }
   .mainnav .lang-menu a { color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); padding: 8px 12px; font-size: 15px; }
   .mainnav .lang-menu a[aria-current] { background: rgba(255,255,255,.15); color: #fff !important; }
@@ -452,8 +452,6 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 /* Con el menú abierto, la cabecera (y su panel) va por encima del buscador y de los paneles del mapa */
 .topbar.nav-open { z-index: 3000; }
 
-/* El nombre junto al logo solo cuando cabe al lado del menú completo */
-@media (max-width: 1500px) and (min-width: 1101px) { .topbar .brand-text { display: none; } }
 
 /* Cuenca: enlace al SAIH de la demarcación y cadena de afluentes (basins.js) */
 .basin-link small { color: var(--muted, #667); font-weight: normal; }

@@ -1,5 +1,6 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas) y menú de hamburguesa en móvil.
 import './app-links.js';
+import { initMensajes } from './mensajes.js?v=1';
 
 // Menú de hamburguesa (mobile first): en pantallas estrechas el menú principal se abre como un panel.
 const bar = document.querySelector('.topbar');
@@ -23,7 +24,7 @@ if (bar && nav && !bar.querySelector('.nav-toggle')) {
   nav.addEventListener('click', (e) => { if (e.target.closest('a[href]:not(.lang-btn)')) set(false); });
   document.addEventListener('click', (e) => { if (bar.classList.contains('nav-open') && !bar.contains(e.target)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-  matchMedia('(min-width: 1101px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  matchMedia('(min-width: 1501px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 }
 
 const LANGS = { es: 'ES', en: 'EN', ca: 'CA', fr: 'FR', it: 'IT' };
@@ -42,3 +43,6 @@ if (box) {
   // Al cambiar de idioma, se recuerda.
   menu.addEventListener('click', (e) => { const a = e.target.closest('[data-lang]'); if (a) { try { localStorage.setItem('rg-lang', a.dataset.lang); } catch { /* nada */ } } });
 }
+
+// Mensajes destacados y campana (después del menú: la campana se coloca junto a su botón).
+initMensajes();

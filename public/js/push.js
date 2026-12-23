@@ -136,11 +136,13 @@ async function updateButtons() {
   document.querySelectorAll('[data-push]').forEach((b) => b.classList.toggle('is-on', on));
 }
 
+export async function openPush() { const d = dialog(); await render(d); if (!d.open) d.showModal(); }
+
 export function initPush() {
   // En window: si una página carga el módulo con dos ?v= distintos, los botones se conectan una sola vez.
   if (window.rgPushInit) return; window.rgPushInit = true;
-  const buttons = document.querySelectorAll('[data-push]');
-  buttons.forEach((b) => b.addEventListener('click', async () => { const d = dialog(); await render(d); d.showModal(); }));
+  // La campana de la cabecera la lleva mensajes.js: abre las novedades y, desde ahí, estos avisos.
+  document.querySelectorAll('[data-push]:not(.nav-bell)').forEach((b) => b.addEventListener('click', openPush));
   if (supported) updateButtons();
 }
 
