@@ -62,6 +62,18 @@
         "gmax": null,
         "max": 150
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K010002010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K010002010",
+        "label": "La Loire à Goudet",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4915"
+    "rivermap": "https://rivermap.org/map/?inf=4915",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9661d71f-b98c-4c81-b5b8-9f142d3d654d.Q"
   },
   "countries": null,
   "split": null,

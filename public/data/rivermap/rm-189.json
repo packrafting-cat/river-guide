@@ -62,6 +62,18 @@
         "gmax": 12,
         "max": 20
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V101501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V101501001",
+        "label": "La Valserine à Lélex [Niaizet]",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=189"
+    "rivermap": "https://rivermap.org/map/?inf=189",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/846d19c8-1921-326c-ae20-f6b3e268b279.Q"
   },
   "countries": null,
   "split": null,

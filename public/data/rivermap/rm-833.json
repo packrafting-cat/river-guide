@@ -62,6 +62,18 @@
         "gmax": 10,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P001001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P001001001",
+        "label": "La Dordogne à Saint-Sauves-d'Auvergne",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=833"
+    "rivermap": "https://rivermap.org/map/?inf=833",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0a2dc1d5-9e23-39d1-9e14-fa09b2e55201.Q"
   },
   "countries": null,
   "split": null,

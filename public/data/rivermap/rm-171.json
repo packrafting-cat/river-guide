@@ -62,6 +62,18 @@
         "gmax": 11,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200287",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Schönenbach (Hengstig)",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 3,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -269,7 +281,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=171"
+    "rivermap": "https://rivermap.org/map/?inf=171",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/69d73235-1eaa-5b63-9f93-b5a527721d6e.Q"
   },
   "countries": null,
   "split": null,

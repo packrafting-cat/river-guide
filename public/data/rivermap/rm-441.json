@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 308
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A417301001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A417301001",
+        "label": "La Cleurie à Cleurie",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=441"
+    "rivermap": "https://rivermap.org/map/?inf=441",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d42813be-9c51-41d2-a74e-e7cc8007e662"
   },
   "countries": null,
   "split": null,

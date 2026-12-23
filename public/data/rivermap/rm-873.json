@@ -62,6 +62,18 @@
         "gmax": 26,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V372401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V372401001",
+        "label": "Le Doux à Colombier-le-Vieux",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=873"
+    "rivermap": "https://rivermap.org/map/?inf=873",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6466f179-2266-30d9-ba3d-0aff3bd52a4c.Q"
   },
   "countries": null,
   "split": null,

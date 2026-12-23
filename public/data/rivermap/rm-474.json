@@ -62,6 +62,18 @@
         "gmax": 1.5,
         "max": 2.3
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201012",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Steeg",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -82,7 +94,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=474"
+    "rivermap": "https://rivermap.org/map/?inf=474",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a1ac1516-c4dc-569d-a3c6-2fe524d3ae5f.H"
   },
   "countries": null,
   "split": null,

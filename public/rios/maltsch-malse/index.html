@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/maltsch-malse/unterwald-zettwing-rm1488/">Unterwald - Zettwing</a></td><td><a href="https://rivermap.org/map/?inf=1488" target="_blank" rel="noopener" title="Rivermap · Unterwald - Zettwing">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://ehyd.gv.at" target="_blank" rel="noopener">Leopoldschlag ↗</a><small>ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Maltsch (Malše)","map":[{"id":"rm-1488","n":"Unterwald - Zettwing","p":"/rios/maltsch-malse/unterwald-zettwing-rm1488/","g":"III-IV","c":"#e0671f","s":[48.6179,14.5905],"e":[48.6036,14.5624],"t":true,"k":3.5}],"flow":[{"id":"rm-1488","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"200","good":"210","max":"220","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2,"gmin":2.1,"gmax":2.1,"max":2.2}]},"links":{"rivermap":"https://rivermap.org/map/?inf=1488"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Maltsch (Malše)","map":[{"id":"rm-1488","n":"Unterwald - Zettwing","p":"/rios/maltsch-malse/unterwald-zettwing-rm1488/","g":"III-IV","c":"#e0671f","s":[48.6179,14.5905],"e":[48.6036,14.5624],"t":true,"k":3.5}],"flow":[{"id":"rm-1488","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"200","good":"210","max":"220","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2,"gmin":2.1,"gmax":2.1,"max":2.2}],"references":[{"src":"ehyd","id":"206557","api":true,"name":"ehyd.gv.at (Austria)","url":"https://ehyd.gv.at","label":"Leopoldschlag","note":"Estación oficial del mismo río que está cerca del tramo (a unos 4,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=1488"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

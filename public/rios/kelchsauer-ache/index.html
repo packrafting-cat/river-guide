@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/kelchsauer-ache/langer-grund-mauthaus-rm521/">Langer Grund - Mauthaus</a></td><td><a href="https://rivermap.org/map/?inf=521" target="_blank" rel="noopener" title="Rivermap · Langer Grund - Mauthaus">↗</a></td></tr><tr><td><a href="/rios/kelchsauer-ache/mauthaus-campingplatz-rm520/">Mauthaus - Campingplatz</a></td><td><a href="https://rivermap.org/map/?inf=520" target="_blank" rel="noopener" title="Rivermap · Mauthaus - Campingplatz">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://ehyd.gv.at" target="_blank" rel="noopener">Hörbrunn ↗</a><small>ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 2 orientativos</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Kelchsauer Ache","map":[{"id":"rm-521","n":"Langer Grund - Mauthaus","p":"/rios/kelchsauer-ache/langer-grund-mauthaus-rm521/","g":"IV-V","c":"#1b1b1b","s":[47.3061,12.0489],"e":[47.3709,12.1301],"t":true,"k":10.3},{"id":"rm-520","n":"Mauthaus - Campingplatz","p":"/rios/kelchsauer-ache/mauthaus-campingplatz-rm520/","g":"IV","c":"#e0671f","s":[47.3709,12.1301],"e":[47.4316,12.1526],"t":true,"k":8.6}],"flow":[{"id":"rm-521","kind":"river","grade":"IV-V","flow":null,"links":{"rivermap":"https://rivermap.org/map/?inf=521"}},{"id":"rm-520","kind":"river","grade":"IV","flow":null,"links":{"rivermap":"https://rivermap.org/map/?inf=520"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Kelchsauer Ache","map":[{"id":"rm-521","n":"Langer Grund - Mauthaus","p":"/rios/kelchsauer-ache/langer-grund-mauthaus-rm521/","g":"IV-V","c":"#1b1b1b","s":[47.3061,12.0489],"e":[47.3709,12.1301],"t":true,"k":10.3},{"id":"rm-520","n":"Mauthaus - Campingplatz","p":"/rios/kelchsauer-ache/mauthaus-campingplatz-rm520/","g":"IV","c":"#e0671f","s":[47.3709,12.1301],"e":[47.4316,12.1526],"t":true,"k":8.6}],"flow":[{"id":"rm-521","kind":"river","grade":"IV-V","flow":{"references":[{"src":"ehyd","id":"201848","api":true,"name":"ehyd.gv.at (Austria)","url":"https://ehyd.gv.at","label":"Hörbrunn","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=521"}},{"id":"rm-520","kind":"river","grade":"IV","flow":{"references":[{"src":"ehyd","id":"201848","api":true,"name":"ehyd.gv.at (Austria)","url":"https://ehyd.gv.at","label":"Hörbrunn","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=520"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

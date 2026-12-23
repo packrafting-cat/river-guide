@@ -62,6 +62,18 @@
         "gmax": 12,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "211383",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Schwanberg",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1027"
+    "rivermap": "https://rivermap.org/map/?inf=1027",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b4cf9671-5c8c-5735-b9d9-ecb2c3f8e3d4.Q"
   },
   "countries": null,
   "split": null,

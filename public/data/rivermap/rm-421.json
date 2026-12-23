@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 404
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y662000301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y662000301",
+        "label": "La Roya à Breil-sur-Roya - EDF",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

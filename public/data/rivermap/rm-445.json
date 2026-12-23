@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 346
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V251501002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V251501002",
+        "label": "L'Oignin à Maillat [Pontet]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 419
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A405062001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A405062001",
+        "label": "La Moselle à Rupt-sur-Moselle",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=437"
+    "rivermap": "https://rivermap.org/map/?inf=437",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9212c97e-e73a-427c-a8ef-2728eff8e380"
   },
   "countries": null,
   "split": null,

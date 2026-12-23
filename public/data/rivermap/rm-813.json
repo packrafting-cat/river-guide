@@ -62,6 +62,18 @@
         "gmax": 50,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V415401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V415401001",
+        "label": "L'Eyrieux aux Ollières-sur-Eyrieux",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=813"
+    "rivermap": "https://rivermap.org/map/?inf=813",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/71b24f20-0560-4788-a425-c2379fb531f2.Q"
   },
   "countries": null,
   "split": null,

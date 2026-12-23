@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 259
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V101582001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V101582001",
+        "label": "La Semine à Saint-Germain-de-Joux [Les Marionnettes]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=193"
+    "rivermap": "https://rivermap.org/map/?inf=193",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e5db740f-ad94-334e-9669-13eb3a4b377e"
   },
   "countries": null,
   "split": null,

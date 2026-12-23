@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 1230
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y604201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y604201001",
+        "label": "Le Var à Entrevaux [Pont-levis]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1482"
+    "rivermap": "https://rivermap.org/map/?inf=1482",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ff0e1626-ea22-410f-bc31-86a40b930a03"
   },
   "countries": null,
   "split": null,

@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/fango/pont-de-manso-ponte-vecchiu-rm799/">Pont de Manso - Ponte Vecchiu</a></td><td><a href="https://rivermap.org/map/?inf=799" target="_blank" rel="noopener" title="Rivermap · Pont de Manso - Ponte Vecchiu">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/Y781000101" target="_blank" rel="noopener">Le Fango à Galéria ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Fango","map":[{"id":"rm-799","n":"Pont de Manso - Ponte Vecchiu","p":"/rios/fango/pont-de-manso-ponte-vecchiu-rm799/","g":"III-IV","c":"#e0671f","s":[42.3753,8.7793],"e":[42.397,8.7143],"t":true,"k":6.8}],"flow":[{"id":"rm-799","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"90","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.9,"gmin":null,"gmax":null,"max":null}]},"links":{"rivermap":"https://rivermap.org/map/?inf=799"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Fango","map":[{"id":"rm-799","n":"Pont de Manso - Ponte Vecchiu","p":"/rios/fango/pont-de-manso-ponte-vecchiu-rm799/","g":"III-IV","c":"#e0671f","s":[42.3753,8.7793],"e":[42.397,8.7143],"t":true,"k":6.8}],"flow":[{"id":"rm-799","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"90","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.9,"gmin":null,"gmax":null,"max":null}],"references":[{"src":"hubeau","id":"Y781000101","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/Y781000101","label":"Le Fango à Galéria","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=799"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

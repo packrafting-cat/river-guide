@@ -62,6 +62,18 @@
         "gmax": 0.7,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O548293002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O548293002",
+        "label": "Le Viaur à Saint-Just-sur-Viaur [Le Cambon]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1079"
+    "rivermap": "https://rivermap.org/map/?inf=1079",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/37a23f03-4331-4675-9ecf-f6be5b16bf9e.H"
   },
   "countries": null,
   "split": null,

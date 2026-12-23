@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 315
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U100401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U100401001",
+        "label": "L'Ognon à Servance [Fourguenons]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=436"
+    "rivermap": "https://rivermap.org/map/?inf=436",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/60f34e33-6f49-4711-b827-e7b6b6dfe20a"
   },
   "countries": null,
   "split": null,

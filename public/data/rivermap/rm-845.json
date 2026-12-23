@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "L532301001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/L532301001",
+        "label": "La Brame à Oradour-Saint-Genest",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=845"
+    "rivermap": "https://rivermap.org/map/?inf=845",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/38e523ac-32e9-4929-90cf-b4e4c5e8c4d2.H"
   },
   "countries": null,
   "split": null,

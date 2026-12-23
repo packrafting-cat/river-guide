@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 1234
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "X122501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X122501001",
+        "label": "Le Bès à la Javie [Esclangon-Péroure]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

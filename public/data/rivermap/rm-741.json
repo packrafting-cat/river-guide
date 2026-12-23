@@ -62,6 +62,18 @@
         "gmax": 20,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V713501701",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V713501701",
+        "label": "Le Gardon de Saint-Jean à Saint-Jean-du-Gard [Bâtiment communal]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=741"
+    "rivermap": "https://rivermap.org/map/?inf=741",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0a26ddbe-8af6-38da-859e-0a07af34c40d.Q"
   },
   "countries": null,
   "split": null,

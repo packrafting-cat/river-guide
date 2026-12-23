@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 703
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P088501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P088501001",
+        "label": "Le Mars à Bassignac [Vendes] - DREAL CVL",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=885"
+    "rivermap": "https://rivermap.org/map/?inf=885",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/63f80ce7-e4f5-3b65-abb7-246d04b63d51"
   },
   "countries": null,
   "split": null,

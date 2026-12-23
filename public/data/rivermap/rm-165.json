@@ -62,6 +62,18 @@
         "gmax": 10,
         "max": 13
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200311",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Thal (Martinsbrücke)",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 1,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=165"
+    "rivermap": "https://rivermap.org/map/?inf=165",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ea175c7f-d3e1-5abb-a6dc-b702d8b7eb1c.Q"
   },
   "countries": null,
   "split": null,

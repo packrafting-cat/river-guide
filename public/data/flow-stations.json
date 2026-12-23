@@ -96,6 +96,14 @@
   },
   {
     "src": "arso",
+    "id": "H3180",
+    "name": "Podhom",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H3180_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
     "id": "H3200",
     "name": "Sveti Janez",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H3200_g_1.html",
@@ -120,6 +128,46 @@
     "tramos": [
       "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course"
     ]
+  },
+  {
+    "src": "arso",
+    "id": "H4050",
+    "name": "Preska",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H4050_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
+    "id": "H4820",
+    "name": "Petrina",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H4820_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
+    "id": "H6020",
+    "name": "Solčava I",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H6020_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
+    "id": "H6060",
+    "name": "Nazarje",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H6060_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
+    "id": "H7029",
+    "name": "Podbukovje I",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H7029_g_1.html",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "arso",
@@ -162,6 +210,22 @@
     "tramos": [
       "koritnica-t1-fort-kluze-to-soca"
     ]
+  },
+  {
+    "src": "arso",
+    "id": "H8270",
+    "name": "Žaga",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8270_g_1.html",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "arso",
+    "id": "H8350",
+    "name": "Podroteja I",
+    "url": "https://www.arso.gov.si/vode/podatki/amp/H8350_g_1.html",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "cfr-toscana",
@@ -256,12 +320,180 @@
   },
   {
     "src": "ehyd",
+    "id": "200154",
+    "name": "Laterns",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200246",
+    "name": "Hopfreben",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200253",
+    "name": "Au",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200261",
+    "name": "Mellau",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200287",
+    "name": "Schönenbach (Hengstig)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200311",
+    "name": "Thal (Martinsbrücke)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200329",
+    "name": "Kennelbach",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200378",
+    "name": "Lech (Tannbergbrücke)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "200451",
+    "name": "Hittisau (VKW)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201012",
+    "name": "Steeg",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201095",
+    "name": "Scharnitz (Weidach)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201178",
+    "name": "Kajetansbrücke",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201194",
+    "name": "Prutz",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201293",
+    "name": "Perjen",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201392",
+    "name": "Huben",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201434",
+    "name": "Tumpen",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
     "id": "201459",
     "name": "Magerbach",
     "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=201459",
     "tramos": [
       "inn-immsterslucht"
     ]
+  },
+  {
+    "src": "ehyd",
+    "id": "201574",
+    "name": "Puig",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201624",
+    "name": "Innsbruck-Reichenau",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201822",
+    "name": "Mariathal",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201848",
+    "name": "Hörbrunn",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "201913",
+    "name": "Kitzbühel (Bahnhofsbrücke)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "ehyd",
@@ -274,12 +506,428 @@
   },
   {
     "src": "ehyd",
+    "id": "202127",
+    "name": "Klamm",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "202283",
+    "name": "Krössbach",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "203265",
+    "name": "Schwaighofbrücke",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "203307",
+    "name": "Obergäu",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "203323",
+    "name": "Golling",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "203463",
+    "name": "Viehhofen",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
     "id": "203497",
     "name": "Weißbach",
     "url": "https://www.salzburg.gv.at/wasser/hydro/#/Fliessgew%C3%A4sser?station=203497",
     "tramos": [
       "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth"
     ]
+  },
+  {
+    "src": "ehyd",
+    "id": "203901",
+    "name": "Wallnerau",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "203976",
+    "name": "Kendlbruck",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "204933",
+    "name": "Teufelmühle",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "205799",
+    "name": "Kniewas",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "205864",
+    "name": "Klaus an der Pyhrnbahn",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "205898",
+    "name": "Molln",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "206029",
+    "name": "Haid",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "206557",
+    "name": "Leopoldschlag",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "206656",
+    "name": "Zwettl an der Rodl",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "206680",
+    "name": "Weitersfelden",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "207944",
+    "name": "Zwettl (Bahnbrücke)",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "208462",
+    "name": "Ehrendorf",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "208579",
+    "name": "Hoheneich",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "210641",
+    "name": "Schladming",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "210823",
+    "name": "Admont",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "211086",
+    "name": "Gestüthof",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "211383",
+    "name": "Schwanberg",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212027",
+    "name": "Rabland",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212498",
+    "name": "Sandriesen",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212647",
+    "name": "Mauthen",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212852",
+    "name": "Miklauzhof",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212860",
+    "name": "Maitratten-Gnesau",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "212886",
+    "name": "Weitensfeld-Ost",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "230706",
+    "name": "In der Au",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "231092",
+    "name": "Lienz-Falkensteinsteg",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "ehyd",
+    "id": "231795",
+    "name": "Bozenau",
+    "url": "https://ehyd.gv.at",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A105003001",
+    "name": "L'Ill à Altkirch",
+    "url": "https://www.vigicrues.gouv.fr/station/A105003001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A201010001",
+    "name": "La Fecht à Muhlbach-sur-Munster",
+    "url": "https://www.vigicrues.gouv.fr/station/A201010001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A212020001",
+    "name": "La Weiss à Kaysersberg",
+    "url": "https://www.vigicrues.gouv.fr/station/A212020001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A235020001",
+    "name": "Le Giessen à Sélestat - Pont RD1083",
+    "url": "https://www.vigicrues.gouv.fr/station/A235020001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A405062001",
+    "name": "La Moselle à Rupt-sur-Moselle",
+    "url": "https://www.vigicrues.gouv.fr/station/A405062001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A414020201",
+    "name": "La Moselotte à Vagney [Zainvillers]",
+    "url": "https://www.vigicrues.gouv.fr/station/A414020201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "A417301001",
+    "name": "La Cleurie à Cleurie",
+    "url": "https://www.vigicrues.gouv.fr/station/A417301001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "H212202001",
+    "name": "La Cure à Marigny-l'Église [Crottefou]",
+    "url": "https://www.vigicrues.gouv.fr/station/H212202001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K001872301",
+    "name": "La Loire à Usclades-et-Rieutord - Rieutord - DREAL CVL",
+    "url": "https://www.vigicrues.gouv.fr/station/K001872301",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K003002010",
+    "name": "La Loire à Issarlès - Pont de La Borie (Amont) - DREAL CVL",
+    "url": "https://www.vigicrues.gouv.fr/station/K003002010",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K010002010",
+    "name": "La Loire à Goudet",
+    "url": "https://www.vigicrues.gouv.fr/station/K010002010",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K011403001",
+    "name": "La Gazeille à Chadron - Colempce Bas",
+    "url": "https://www.vigicrues.gouv.fr/station/K011403001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K021401001",
+    "name": "La Gagne à Saint-Germain-Laprade - Les Pandraux",
+    "url": "https://www.vigicrues.gouv.fr/station/K021401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K045401001",
+    "name": "La Dunières à Sainte-Sigolène - Vaubarlet",
+    "url": "https://www.vigicrues.gouv.fr/station/K045401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K054301001",
+    "name": "L'Ance à Beauzac - Bérard",
+    "url": "https://www.vigicrues.gouv.fr/station/K054301001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K055001010",
+    "name": "La Loire à Bas-en-Basset",
+    "url": "https://www.vigicrues.gouv.fr/station/K055001010",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K056752001",
+    "name": "La Semène à Saint-Didier-en-Velay - Le Crouzet",
+    "url": "https://www.vigicrues.gouv.fr/station/K056752001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K060001001",
+    "name": "La Loire à Saint-Just-Saint-Rambert - Barrage de Grangent",
+    "url": "https://www.vigicrues.gouv.fr/station/K060001001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K067331001",
+    "name": "La Coise à Saint-Médard-en-Forez - Moulin Brûlé",
+    "url": "https://www.vigicrues.gouv.fr/station/K067331001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K081302001",
+    "name": "L'Aix à Saint-Germain-Laval",
+    "url": "https://www.vigicrues.gouv.fr/station/K081302001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -291,6 +939,22 @@
       "allier-p2-saint-etienne-du-vigan-joncheres",
       "allier-p3-joncheres-chapeauroux"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K212301002",
+    "name": "Le Chapeauroux à Pierrefiche - Pont de Baves",
+    "url": "https://www.vigicrues.gouv.fr/station/K212301002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K217302001",
+    "name": "Le Chapeauroux à Saint-Bonnet-de-Montauroux",
+    "url": "https://www.vigicrues.gouv.fr/station/K217302001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -335,12 +999,68 @@
   },
   {
     "src": "hubeau",
+    "id": "K251401001",
+    "name": "L'Allanche à Joursac [Pont du Vernet]",
+    "url": "https://www.vigicrues.gouv.fr/station/K251401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K252301001",
+    "name": "L'Alagnon à Joursac [Le Vialard]",
+    "url": "https://www.vigicrues.gouv.fr/station/K252301001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K265401001",
+    "name": "La Couze Pavin à Saint-Floret",
+    "url": "https://www.vigicrues.gouv.fr/station/K265401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "K270081010",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/K270081010/fiche",
     "tramos": [
       "allier-p19-dallet-joze"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "K287191001",
+    "name": "La Dore à Saint-Gervais-sous-Meymont [Maison du Parc/Giroux-Dore]",
+    "url": "https://www.vigicrues.gouv.fr/station/K287191001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "K514311001",
+    "name": "La Voueize à Gouzon",
+    "url": "https://www.vigicrues.gouv.fr/station/K514311001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "L001061101",
+    "name": "La Vienne à Peyrelevade [La Rigole du Diable] - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/L001061101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "L005063001",
+    "name": "La Vienne à Eymoutiers",
+    "url": "https://www.vigicrues.gouv.fr/station/L005063001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -351,6 +1071,22 @@
       "vienne-aix-survienne-saint-victurnien",
       "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "L403301001",
+    "name": "La Rozeille à Moutier-Rozeille [Aubusson]",
+    "url": "https://www.vigicrues.gouv.fr/station/L403301001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "L532301001",
+    "name": "La Brame à Oradour-Saint-Genest",
+    "url": "https://www.vigicrues.gouv.fr/station/L532301001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -381,6 +1117,46 @@
   },
   {
     "src": "hubeau",
+    "id": "O036251001",
+    "name": "Le Salat à Soueix-Rogalle [Kercabanac]",
+    "url": "https://www.vigicrues.gouv.fr/station/O036251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O036252001",
+    "name": "Le Salat à Soueix-Rogalle [Brousset]",
+    "url": "https://www.vigicrues.gouv.fr/station/O036252001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O038401001",
+    "name": "L'Arac à Soulan [Freychet]",
+    "url": "https://www.vigicrues.gouv.fr/station/O038401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O048401001",
+    "name": "Le Lez à Engomer [Balaguères]",
+    "url": "https://www.vigicrues.gouv.fr/station/O048401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O114462001",
+    "name": "Le Vicdessos à Vicdessos",
+    "url": "https://www.vigicrues.gouv.fr/station/O114462001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "O301101001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O301101001/fiche",
@@ -408,6 +1184,30 @@
       "tarn-p5-moyen-tarn-classique",
       "tarn-p6-cocures-florac"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O306404001",
+    "name": "Le Tarnon à Vebron",
+    "url": "https://www.vigicrues.gouv.fr/station/O306404001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O308432001",
+    "name": "La Mimente à Florac",
+    "url": "https://www.vigicrues.gouv.fr/station/O308432001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O308435001",
+    "name": "La Mimente à Cassagnas",
+    "url": "https://www.vigicrues.gouv.fr/station/O308435001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -469,12 +1269,44 @@
   },
   {
     "src": "hubeau",
+    "id": "O331401002",
+    "name": "La Dourbie à Dourbies [Le Mazet]",
+    "url": "https://www.vigicrues.gouv.fr/station/O331401002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "O340101002",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O340101002/fiche",
     "tramos": [
       "tarn-les-vignes-le-rozier"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O375401001",
+    "name": "Le Rance à Saint-Sernin-sur-Rance",
+    "url": "https://www.vigicrues.gouv.fr/station/O375401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O415251001",
+    "name": "L'Agout à Brassac",
+    "url": "https://www.vigicrues.gouv.fr/station/O415251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O470403001",
+    "name": "Le Dadou à Rayssac [Saint-Jean-de-Jeanne]",
+    "url": "https://www.vigicrues.gouv.fr/station/O470403001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -487,12 +1319,44 @@
   },
   {
     "src": "hubeau",
+    "id": "O522401001",
+    "name": "L'Alzou à Villefranche-de-Rouergue [Barrage Cabal]",
+    "url": "https://www.vigicrues.gouv.fr/station/O522401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O542402003",
+    "name": "Le Céor à Saint-Just-sur-Viaur - Castelpers",
+    "url": "https://www.vigicrues.gouv.fr/station/O542402003",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "O548293002",
+    "name": "Le Viaur à Saint-Just-sur-Viaur [Le Cambon]",
+    "url": "https://www.vigicrues.gouv.fr/station/O548293002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "O560252001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O560252001/fiche",
     "tramos": [
       "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O700151002",
+    "name": "Le Lot à Bagnols-les-Bains",
+    "url": "https://www.vigicrues.gouv.fr/station/O700151002",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -505,12 +1369,220 @@
   },
   {
     "src": "hubeau",
+    "id": "P001001001",
+    "name": "La Dordogne à Saint-Sauves-d'Auvergne",
+    "url": "https://www.vigicrues.gouv.fr/station/P001001001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P011501001",
+    "name": "Le Burande à la Tour-d'Auvergne",
+    "url": "https://www.vigicrues.gouv.fr/station/P011501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P021251001",
+    "name": "Le ruisseau Grande Rhue à Égliseneuve-d'Entraigues",
+    "url": "https://www.vigicrues.gouv.fr/station/P021251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P027251002",
+    "name": "Le ruisseau Grande Rhue à Condat",
+    "url": "https://www.vigicrues.gouv.fr/station/P027251002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P030401001",
+    "name": "La Santoire à Ségur-les-Villas [La Carrière]",
+    "url": "https://www.vigicrues.gouv.fr/station/P030401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P052401001",
+    "name": "La Petite Rhue à Marchastel [Pont de la Rodde]",
+    "url": "https://www.vigicrues.gouv.fr/station/P052401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P055501001",
+    "name": "La Véronne à Riom-ès-Montagnes",
+    "url": "https://www.vigicrues.gouv.fr/station/P055501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P071401001",
+    "name": "La Diège à Chaveroche",
+    "url": "https://www.vigicrues.gouv.fr/station/P071401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P088501001",
+    "name": "Le Mars à Bassignac [Vendes] - DREAL CVL",
+    "url": "https://www.vigicrues.gouv.fr/station/P088501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P088502001",
+    "name": "Le Mars au Falgoux",
+    "url": "https://www.vigicrues.gouv.fr/station/P088502001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P142251001",
+    "name": "La Maronne à Sainte-Eulalie",
+    "url": "https://www.vigicrues.gouv.fr/station/P142251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P145401002",
+    "name": "La Bertrande à Saint-Illide - Nouvelle échelle",
+    "url": "https://www.vigicrues.gouv.fr/station/P145401002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P159251001",
+    "name": "La Maronne à Argentat [Basteyroux]",
+    "url": "https://www.vigicrues.gouv.fr/station/P159251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P171291001",
+    "name": "La Cère à Vic-sur-Cère [Comblat-le-Pont]",
+    "url": "https://www.vigicrues.gouv.fr/station/P171291001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P183401001",
+    "name": "L'Authre à Ytrac [Le Vert]",
+    "url": "https://www.vigicrues.gouv.fr/station/P183401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P190291001",
+    "name": "La Cère à Laroquebrou [Nèpes]",
+    "url": "https://www.vigicrues.gouv.fr/station/P190291001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P194291001",
+    "name": "La Cère à Gagnac-sur-Cère [Brugale]",
+    "url": "https://www.vigicrues.gouv.fr/station/P194291001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "P238001001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/P238001001/fiche",
     "tramos": [
       "dordogne-packraft-en-rio-dordogne-en-francia"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "P303101001",
+    "name": "La Vézère à Lestards [Monceaux]",
+    "url": "https://www.vigicrues.gouv.fr/station/P303101001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P319431001",
+    "name": "La Brézou à Vigeois [Pont de Bleygeat]",
+    "url": "https://www.vigicrues.gouv.fr/station/P319431001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P320101001",
+    "name": "La Vézère à Voutezac [Le Saillant]",
+    "url": "https://www.vigicrues.gouv.fr/station/P320101001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P323401001",
+    "name": "La Loyre à Voutezac [Pont de l'Aumonerie]",
+    "url": "https://www.vigicrues.gouv.fr/station/P323401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P332251001",
+    "name": "La Corrèze à Saint-Yrieix-le-Déjalat [Pont de Lanour]",
+    "url": "https://www.vigicrues.gouv.fr/station/P332251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P335252001",
+    "name": "La Corrèze à Corrèze",
+    "url": "https://www.vigicrues.gouv.fr/station/P335252001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P350251001",
+    "name": "La Corrèze à Tulle [Pont des soldats]",
+    "url": "https://www.vigicrues.gouv.fr/station/P350251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P361401001",
+    "name": "La Montane à Eyrein [Pont du Geai]",
+    "url": "https://www.vigicrues.gouv.fr/station/P361401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "P367401001",
+    "name": "La Saint-Bonnette [La Montane] à Laguenne",
+    "url": "https://www.vigicrues.gouv.fr/station/P367401001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -523,6 +1595,30 @@
   },
   {
     "src": "hubeau",
+    "id": "P634251001",
+    "name": "L'Auvézère à Cherveix-Cubas",
+    "url": "https://www.vigicrues.gouv.fr/station/P634251001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Q010001001",
+    "name": "L'Adour [Adour seul] à Asté [Pont d'Asté]",
+    "url": "https://www.vigicrues.gouv.fr/station/Q010001001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Q012006002",
+    "name": "L'Adour à Tarbes",
+    "url": "https://www.vigicrues.gouv.fr/station/Q012006002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "Q470101001",
     "name": "Station Argelès-Gazost (Gave de Pau)",
     "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
@@ -532,12 +1628,52 @@
   },
   {
     "src": "hubeau",
+    "id": "Q485000101",
+    "name": "L'Ouzom à Asson",
+    "url": "https://www.vigicrues.gouv.fr/station/Q485000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "Q515000201",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
     "tramos": [
       "ousse-campo-eslalom-de-pau"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Q633252001",
+    "name": "Le Gave d'Aspe à Osse-en-Aspe [Bedous]",
+    "url": "https://www.vigicrues.gouv.fr/station/Q633252001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Q700291001",
+    "name": "Le Gave d'Oloron à Oloron-Sainte-Marie [Pont SNCF]",
+    "url": "https://www.vigicrues.gouv.fr/station/Q700291001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Q724252001",
+    "name": "Le Saison à Licq-Athérey [Pont de Licq]",
+    "url": "https://www.vigicrues.gouv.fr/station/Q724252001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Q741291001",
+    "name": "Le Gave d'Oloron à Escos",
+    "url": "https://www.vigicrues.gouv.fr/station/Q741291001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -551,12 +1687,68 @@
   },
   {
     "src": "hubeau",
+    "id": "Q916461001",
+    "name": "La Nive des Aldudes à Saint-Étienne-de-Baïgorry",
+    "url": "https://www.vigicrues.gouv.fr/station/Q916461001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "Q931251001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Q931251001/fiche",
     "tramos": [
       "nive-irrobi-stade-d-eaux-vives-itxassou"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "U044431001",
+    "name": "La Sémouse à Saint-Loup-sur-Semouse",
+    "url": "https://www.vigicrues.gouv.fr/station/U044431001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U100401001",
+    "name": "L'Ognon à Servance [Fourguenons]",
+    "url": "https://www.vigicrues.gouv.fr/station/U100401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U102501001",
+    "name": "Le Rahin à Plancher-Bas",
+    "url": "https://www.vigicrues.gouv.fr/station/U102501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U201201001",
+    "name": "Le Doubs à Labergement-Sainte-Marie",
+    "url": "https://www.vigicrues.gouv.fr/station/U201201001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U210201002",
+    "name": "Le Doubs à Ville-du-Pont - Spey",
+    "url": "https://www.vigicrues.gouv.fr/station/U210201002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U211201001",
+    "name": "Le Doubs à Fournet-Blancheroche [La Rasse] - La Rasse",
+    "url": "https://www.vigicrues.gouv.fr/station/U211201001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -569,6 +1761,14 @@
   },
   {
     "src": "hubeau",
+    "id": "U221501501",
+    "name": "Le Dessoubre à Rosureux",
+    "url": "https://www.vigicrues.gouv.fr/station/U221501501",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "U222200501",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/U222200501/fiche",
@@ -578,12 +1778,172 @@
   },
   {
     "src": "hubeau",
+    "id": "U234502001",
+    "name": "La Savoureuse à Giromagny",
+    "url": "https://www.vigicrues.gouv.fr/station/U234502001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U242526002",
+    "name": "Le Cusancin à Baume-les-Dames - La Lavenne",
+    "url": "https://www.vigicrues.gouv.fr/station/U242526002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U260403001",
+    "name": "La Loue à Vuillafans",
+    "url": "https://www.vigicrues.gouv.fr/station/U260403001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U260406001",
+    "name": "La Loue [source canal] à Ouhans",
+    "url": "https://www.vigicrues.gouv.fr/station/U260406001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U261582002",
+    "name": "Le Lison [source] à Nans-sous-Sainte-Anne",
+    "url": "https://www.vigicrues.gouv.fr/station/U261582002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "U340403001",
+    "name": "La Seille à Voiteur [aval]",
+    "url": "https://www.vigicrues.gouv.fr/station/U340403001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V002000201",
+    "name": "Le Bon Nant à Saint-Gervais-les-Bains",
+    "url": "https://www.vigicrues.gouv.fr/station/V002000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V003201201",
+    "name": "L'Arve à Passy - Pont de la Carabote",
+    "url": "https://www.vigicrues.gouv.fr/station/V003201201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "V012000202",
     "name": "Station Samoëns [DREAL] (Giffre)",
     "url": "https://www.vigicrues.gouv.fr/station/V012000202",
     "tramos": [
       "giffre-gorges-tines-sixt-fer-a-cheval-samoens"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V014000202",
+    "name": "Le Giffre à Mieussy - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/V014000202",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V015401001",
+    "name": "Le Giffre à Marignier [Plan séraphin]",
+    "url": "https://www.vigicrues.gouv.fr/station/V015401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V015501002",
+    "name": "Le Risse à Saint-Jeoire [Pont du Risse] - 2",
+    "url": "https://www.vigicrues.gouv.fr/station/V015501002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V020542001",
+    "name": "Le Borne à Saint-Jean-de-Sixt",
+    "url": "https://www.vigicrues.gouv.fr/station/V020542001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V023502001",
+    "name": "La Menoge à Bonne [Pont D 198]",
+    "url": "https://www.vigicrues.gouv.fr/station/V023502001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V032501001",
+    "name": "La Dranse de Morzine à la Baume [Pont de Couvaloup]",
+    "url": "https://www.vigicrues.gouv.fr/station/V032501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V033401001",
+    "name": "La Dranse à Reyvroz [Bioge]",
+    "url": "https://www.vigicrues.gouv.fr/station/V033401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V101501001",
+    "name": "La Valserine à Lélex [Niaizet]",
+    "url": "https://www.vigicrues.gouv.fr/station/V101501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V101503001",
+    "name": "La Valserine à Chézery-Forens [Chézery]",
+    "url": "https://www.vigicrues.gouv.fr/station/V101503001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V101581001",
+    "name": "La Semine à Châtillon-en-Michaille [Coz]",
+    "url": "https://www.vigicrues.gouv.fr/station/V101581001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V101582001",
+    "name": "La Semine à Saint-Germain-de-Joux [Les Marionnettes]",
+    "url": "https://www.vigicrues.gouv.fr/station/V101582001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V111401001",
+    "name": "Les Usses à Musièges [Pont des Douattes]",
+    "url": "https://www.vigicrues.gouv.fr/station/V111401001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -598,12 +1958,196 @@
   },
   {
     "src": "hubeau",
+    "id": "V125501001",
+    "name": "Le Chéran à Allèves [La Charniaz]",
+    "url": "https://www.vigicrues.gouv.fr/station/V125501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "V126402301",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/V126402301/fiche",
     "tramos": [
       "fier-p6-lovagny-moye"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V151501001",
+    "name": "Le Guiers Vif à Saint-Christophe-sur-Guiers [Pont Saint-Martin]",
+    "url": "https://www.vigicrues.gouv.fr/station/V151501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V201201001",
+    "name": "L'Ain à Bourg-de-Sirod",
+    "url": "https://www.vigicrues.gouv.fr/station/V201201001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V202401001",
+    "name": "La Saine à Foncine-le-Bas",
+    "url": "https://www.vigicrues.gouv.fr/station/V202401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V203041001",
+    "name": "La Saine à Syam",
+    "url": "https://www.vigicrues.gouv.fr/station/V203041001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V203501001",
+    "name": "La Lemme à Fort-du-Plasne [Pont-de-Lemme]",
+    "url": "https://www.vigicrues.gouv.fr/station/V203501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V211401001",
+    "name": "L'Angillon à Champagnole",
+    "url": "https://www.vigicrues.gouv.fr/station/V211401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V241403001",
+    "name": "La Bienne à Morez",
+    "url": "https://www.vigicrues.gouv.fr/station/V241403001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V242056001",
+    "name": "Le Tacon à Saint-Claude",
+    "url": "https://www.vigicrues.gouv.fr/station/V242056001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V251501002",
+    "name": "L'Oignin à Maillat [Pontet]",
+    "url": "https://www.vigicrues.gouv.fr/station/V251501002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V292401001",
+    "name": "L'Albarine à Saint-Rambert-en-Bugey",
+    "url": "https://www.vigicrues.gouv.fr/station/V292401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V294201001",
+    "name": "L'Ain à Chazey-sur-Ain",
+    "url": "https://www.vigicrues.gouv.fr/station/V294201001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V352401001",
+    "name": "La Cance à Sarras",
+    "url": "https://www.vigicrues.gouv.fr/station/V352401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V353000101",
+    "name": "L'Ay à Ardoix [Pont de Rau]",
+    "url": "https://www.vigicrues.gouv.fr/station/V353000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V361401001",
+    "name": "La Galaure à Saint-Uze",
+    "url": "https://www.vigicrues.gouv.fr/station/V361401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V371402001",
+    "name": "Le Doux à Lamastre",
+    "url": "https://www.vigicrues.gouv.fr/station/V371402001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V372401001",
+    "name": "Le Doux à Colombier-le-Vieux",
+    "url": "https://www.vigicrues.gouv.fr/station/V372401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V374401301",
+    "name": "Le Duzon à Saint-Barthélemy-le-Plain [SMBVD]",
+    "url": "https://www.vigicrues.gouv.fr/station/V374401301",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V412401101",
+    "name": "L'Eyrieux à Saint-Martin-de-Valamas - La Condamine",
+    "url": "https://www.vigicrues.gouv.fr/station/V412401101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V414521001",
+    "name": "La Glueyre à Gluiras [Tisonèche]",
+    "url": "https://www.vigicrues.gouv.fr/station/V414521001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V414521101",
+    "name": "L'Eyrieux à Beauvène [Pont de Chervil]",
+    "url": "https://www.vigicrues.gouv.fr/station/V414521101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V415401001",
+    "name": "L'Eyrieux aux Ollières-sur-Eyrieux",
+    "url": "https://www.vigicrues.gouv.fr/station/V415401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V417402101",
+    "name": "L'Eyrieux à Saint-Fortunat-sur-Eyrieux [Pontpierre]",
+    "url": "https://www.vigicrues.gouv.fr/station/V417402101",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -614,6 +2158,14 @@
       "drome-t0-drome-luc-en-diois-pont-de-quart-clase-ii-iii",
       "drome-t1-drome-pont-de-quart-die-ii-iii"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V422501001",
+    "name": "Le Bès à Châtillon-en-Diois",
+    "url": "https://www.vigicrues.gouv.fr/station/V422501001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -645,12 +2197,52 @@
   },
   {
     "src": "hubeau",
+    "id": "V501401001",
+    "name": "L'Ardèche à Vogüé",
+    "url": "https://www.vigicrues.gouv.fr/station/V501401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "V501404001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/V501404001/fiche",
     "tramos": [
       "fontauliere-ardeche-todo-ruta-domingo"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V501521001",
+    "name": "La Volane à Vals-les-Bains",
+    "url": "https://www.vigicrues.gouv.fr/station/V501521001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V503502001",
+    "name": "La Baume à Rosières",
+    "url": "https://www.vigicrues.gouv.fr/station/V503502001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V504661001",
+    "name": "L'Altier à Altier [La Goulette]",
+    "url": "https://www.vigicrues.gouv.fr/station/V504661001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V504881501",
+    "name": "La Borne à Saint-Laurent-les-Bains [Pont de Nicoulaud] - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/V504881501",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -661,6 +2253,30 @@
       "ardeche-tram-del-pont-d-arc",
       "ardeche-clasico-gorgas-ardeche"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "V540402501",
+    "name": "La Cèze à Gaujac [Barrage de Sénéchas]",
+    "url": "https://www.vigicrues.gouv.fr/station/V540402501",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V541000401",
+    "name": "Le Luech à Chambon [chamboredon]",
+    "url": "https://www.vigicrues.gouv.fr/station/V541000401",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V603501001",
+    "name": "Le Toulourenc à Malaucène [Veaux]",
+    "url": "https://www.vigicrues.gouv.fr/station/V603501001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -682,6 +2298,30 @@
   },
   {
     "src": "hubeau",
+    "id": "V713501701",
+    "name": "Le Gardon de Saint-Jean à Saint-Jean-du-Gard [Bâtiment communal]",
+    "url": "https://www.vigicrues.gouv.fr/station/V713501701",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V713503501",
+    "name": "Le Gardon de Saint-Jean à Saumane",
+    "url": "https://www.vigicrues.gouv.fr/station/V713503501",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V715503501",
+    "name": "Le Gardon d'Alès à Sainte-Cécile-d'Andorge [Barrage de Sainte-Cécile-d'Andorge]",
+    "url": "https://www.vigicrues.gouv.fr/station/V715503501",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "V718401501",
     "name": "Estation Russan Gard en Vigicrues",
     "url": "https://www.vigicrues.gouv.fr/station/V718401501",
@@ -700,6 +2340,14 @@
   },
   {
     "src": "hubeau",
+    "id": "W002000102",
+    "name": "L'Isère à Séez [Malgovert] - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/W002000102",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "W004000201",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/W004000201/fiche",
@@ -715,6 +2363,54 @@
     "tramos": [
       "isere-clasico-bourg-de-saint-maurice-aime"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "W024401001",
+    "name": "Le Doron de Bozel à Moûtiers [Ponserand] - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/W024401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W100000102",
+    "name": "L'Arc à Bessans - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/W100000102",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W101401002",
+    "name": "L'Arc à Lanslebourg-Mont-Cenis",
+    "url": "https://www.vigicrues.gouv.fr/station/W101401002",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W102000201",
+    "name": "L'Arc à Bramans - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/W102000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W103000101",
+    "name": "L'Arc à Orelle [aval Pont des Chèvres] - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/W103000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W114402001",
+    "name": "Le Bréda à Pontcharra",
+    "url": "https://www.vigicrues.gouv.fr/station/W114402001",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -755,6 +2451,46 @@
   },
   {
     "src": "hubeau",
+    "id": "W271000101",
+    "name": "La Romanche à Mizoën [Chambon amont] - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/W271000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W273000102",
+    "name": "Le Vénéon à Saint-Christophe-en-Oisans [Les Etages] - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/W273000102",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W276721401",
+    "name": "La Romanche à Notre-Dame-de-Mésage",
+    "url": "https://www.vigicrues.gouv.fr/station/W276721401",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W280402001",
+    "name": "La Gresse à Gresse-en-Vercors [Pont Jacquet]",
+    "url": "https://www.vigicrues.gouv.fr/station/W280402001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "W334000101",
+    "name": "La Bourne à Saint-Just-de-Claix [Pont de Manne] - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/W334000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "X001001002",
     "name": "Station Val-des-Prés (Durance)",
     "url": "https://www.vigicrues.gouv.fr/station/X001001002",
@@ -789,6 +2525,14 @@
     "tramos": [
       "durance-t12-monetier-allemont-sisteron"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "X001501002",
+    "name": "La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture",
+    "url": "https://www.vigicrues.gouv.fr/station/X001501002",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "hubeau",
@@ -889,6 +2633,30 @@
   },
   {
     "src": "hubeau",
+    "id": "X105000302",
+    "name": "La Méouge à Châteauneuf-de-Chabre [Pommet - EDF]",
+    "url": "https://www.vigicrues.gouv.fr/station/X105000302",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "X122501001",
+    "name": "Le Bès à la Javie [Esclangon-Péroure]",
+    "url": "https://www.vigicrues.gouv.fr/station/X122501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "X211401001",
+    "name": "L'Issole à Saint-André-les-Alpes [Mourefrey] - DREAL",
+    "url": "https://www.vigicrues.gouv.fr/station/X211401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "X220202201",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/X220202201/fiche",
@@ -967,6 +2735,22 @@
   },
   {
     "src": "hubeau",
+    "id": "Y203002101",
+    "name": "La Vis à Rogues - Madières",
+    "url": "https://www.vigicrues.gouv.fr/station/Y203002101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y210001001",
+    "name": "L'Hérault à Ganges",
+    "url": "https://www.vigicrues.gouv.fr/station/Y210001001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "Y210002001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Y210002001/fiche",
@@ -998,12 +2782,244 @@
   },
   {
     "src": "hubeau",
+    "id": "Y340403001",
+    "name": "Le Vidourle à Saint-Hippolyte-du-Fort",
+    "url": "https://www.vigicrues.gouv.fr/station/Y340403001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y551404001",
+    "name": "La Siagne à Callian [Ajustadoux]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y551404001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y561501001",
+    "name": "Le Loup à Tourrettes-sur-Loup [Les Vallettes]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y561501001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y561503001",
+    "name": "Le Loup à Villeneuve-Loubet [Moulin du Loup]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y561503001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y561621601",
+    "name": "Le Loup à Roquefort-les-Pins [Pont RD 6]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y561621601",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y600203001",
+    "name": "Le Var à Villeneuve-d'Entraunes [Pont d'Enaux]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y600203001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
     "id": "Y600203601",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Y600203601/fiche",
     "tramos": [
       "var-gorges-daluis"
     ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y604201001",
+    "name": "Le Var à Entrevaux [Pont-levis]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y604201001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y612501201",
+    "name": "Le Var à Malaussène [Pont Auguste Dubois]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y612501201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y622401001",
+    "name": "La Tinée à Saint-Sauveur-sur-Tinée - Route Chapelle Sainte-Blaise",
+    "url": "https://www.vigicrues.gouv.fr/station/Y622401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y633404001",
+    "name": "La Vésubie à Utelle [Pont du Cros]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y633404001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y642401001",
+    "name": "L'Esteron à Sigale [Pont du Coude]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y642401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y643401001",
+    "name": "L'Esteron au Broc [La Clave]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y643401001",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y661405101",
+    "name": "La Roya à Fontan [Village]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y661405101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y662000301",
+    "name": "La Roya à Breil-sur-Roya - EDF",
+    "url": "https://www.vigicrues.gouv.fr/station/Y662000301",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y700000201",
+    "name": "Le Golo à Albertacce",
+    "url": "https://www.vigicrues.gouv.fr/station/Y700000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y702000201",
+    "name": "Le Golo à Omessa - Francardo2",
+    "url": "https://www.vigicrues.gouv.fr/station/Y702000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y702000401",
+    "name": "Le Golo à Morosaglia - Ponte Leccia - RT 20",
+    "url": "https://www.vigicrues.gouv.fr/station/Y702000401",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y711000201",
+    "name": "L'Asco à Morosaglia - Ponte-Leccia",
+    "url": "https://www.vigicrues.gouv.fr/station/Y711000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y721000101",
+    "name": "Le Golo à Volpajola - Barchetta",
+    "url": "https://www.vigicrues.gouv.fr/station/Y721000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y781000101",
+    "name": "Le Fango à Galéria",
+    "url": "https://www.vigicrues.gouv.fr/station/Y781000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y830000101",
+    "name": "La Gravona à Peri",
+    "url": "https://www.vigicrues.gouv.fr/station/Y830000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y842000201",
+    "name": "Le Prunelli à Cauro - Pont de l'Auberge",
+    "url": "https://www.vigicrues.gouv.fr/station/Y842000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y862000101",
+    "name": "Le Taravo à Zigliara [Pont d'Abra]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y862000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y900000101",
+    "name": "La Restonica à Corte",
+    "url": "https://www.vigicrues.gouv.fr/station/Y900000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y902000101",
+    "name": "Le Vecchio à Venaco - Pont de Noceta",
+    "url": "https://www.vigicrues.gouv.fr/station/Y902000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y910000201",
+    "name": "Le Tavignano à Piedicorte-di-Gaggio - Pont Laricio",
+    "url": "https://www.vigicrues.gouv.fr/station/Y910000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y911000201",
+    "name": "Le Tavignano à Antisanti - Pont du Faïo",
+    "url": "https://www.vigicrues.gouv.fr/station/Y911000201",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y951000101",
+    "name": "Le Travo à Solaro - Pont RD545",
+    "url": "https://www.vigicrues.gouv.fr/station/Y951000101",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "Y960000102",
+    "name": "La Solenzara à Sari-Solenzara [Canniciu] - Canniciu",
+    "url": "https://www.vigicrues.gouv.fr/station/Y960000102",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "saih-duero",
@@ -1304,6 +3320,54 @@
   },
   {
     "src": "sepa",
+    "id": "133060",
+    "name": "Auchendrane",
+    "url": "https://waterlevels.sepa.org.uk/Station/133060",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133084",
+    "name": "Fairholm",
+    "url": "https://waterlevels.sepa.org.uk/Station/133084",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133087",
+    "name": "Glen Orchy",
+    "url": "https://waterlevels.sepa.org.uk/Station/133087",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133089",
+    "name": "Glenfalloch",
+    "url": "https://waterlevels.sepa.org.uk/Station/133089",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133094",
+    "name": "Hazelbank",
+    "url": "https://waterlevels.sepa.org.uk/Station/133094",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133097",
+    "name": "Inverlochy",
+    "url": "https://waterlevels.sepa.org.uk/Station/133097",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
     "id": "133131",
     "name": "Linne nam Beathach at Victoria Bridge",
     "url": "https://waterlevels.sepa.org.uk/Station/133131",
@@ -1314,6 +3378,70 @@
       "etive-t3-dalness-falls",
       "etive-t4-lower-entero-hasta-el-mar"
     ]
+  },
+  {
+    "src": "sepa",
+    "id": "133154",
+    "name": "Drumlanrig",
+    "url": "https://waterlevels.sepa.org.uk/Station/133154",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "133168",
+    "name": "Minnoch Bridge",
+    "url": "https://waterlevels.sepa.org.uk/Station/133168",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14868",
+    "name": "Murrayfield",
+    "url": "https://waterlevels.sepa.org.uk/Station/14868",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14869",
+    "name": "Almondell",
+    "url": "https://waterlevels.sepa.org.uk/Station/14869",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14873",
+    "name": "Dalmore",
+    "url": "https://waterlevels.sepa.org.uk/Station/14873",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14880",
+    "name": "Colinton",
+    "url": "https://waterlevels.sepa.org.uk/Station/14880",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14884",
+    "name": "Polmonthill",
+    "url": "https://waterlevels.sepa.org.uk/Station/14884",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14916",
+    "name": "Gella Bridge",
+    "url": "https://waterlevels.sepa.org.uk/Station/14916",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "sepa",
@@ -1334,6 +3462,206 @@
     "tramos": [
       "tay-stanley"
     ]
+  },
+  {
+    "src": "sepa",
+    "id": "14949",
+    "name": "Moar",
+    "url": "https://waterlevels.sepa.org.uk/Station/14949",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14953",
+    "name": "Newton Bridge",
+    "url": "https://waterlevels.sepa.org.uk/Station/14953",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14956",
+    "name": "Craighall (Perth)",
+    "url": "https://waterlevels.sepa.org.uk/Station/14956",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14958",
+    "name": "Killiecrankie",
+    "url": "https://waterlevels.sepa.org.uk/Station/14958",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14959",
+    "name": "Marble Lodge",
+    "url": "https://waterlevels.sepa.org.uk/Station/14959",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14960",
+    "name": "Dalnamein",
+    "url": "https://waterlevels.sepa.org.uk/Station/14960",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14987",
+    "name": "Brockhoperig",
+    "url": "https://waterlevels.sepa.org.uk/Station/14987",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "14990",
+    "name": "Lindean",
+    "url": "https://waterlevels.sepa.org.uk/Station/14990",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "15012",
+    "name": "Sprouston",
+    "url": "https://waterlevels.sepa.org.uk/Station/15012",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234170",
+    "name": "Alford",
+    "url": "https://waterlevels.sepa.org.uk/Station/234170",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234178",
+    "name": "Camisky",
+    "url": "https://waterlevels.sepa.org.uk/Station/234178",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234189",
+    "name": "Craigard",
+    "url": "https://waterlevels.sepa.org.uk/Station/234189",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234198",
+    "name": "Delnashaugh",
+    "url": "https://waterlevels.sepa.org.uk/Station/234198",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234225",
+    "name": "Garve",
+    "url": "https://waterlevels.sepa.org.uk/Station/234225",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234274",
+    "name": "Mar Lodge",
+    "url": "https://waterlevels.sepa.org.uk/Station/234274",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234291",
+    "name": "Park",
+    "url": "https://waterlevels.sepa.org.uk/Station/234291",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234292",
+    "name": "Parkhill",
+    "url": "https://waterlevels.sepa.org.uk/Station/234292",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234305",
+    "name": "Sgodachail",
+    "url": "https://waterlevels.sepa.org.uk/Station/234305",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "234333",
+    "name": "Woodend",
+    "url": "https://waterlevels.sepa.org.uk/Station/234333",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "368014",
+    "name": "Garthdee",
+    "url": "https://waterlevels.sepa.org.uk/Station/368014",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "369554",
+    "name": "Waterside Perth",
+    "url": "https://waterlevels.sepa.org.uk/Station/369554",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "371579",
+    "name": "Inveriscandye",
+    "url": "https://waterlevels.sepa.org.uk/Station/371579",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "533744",
+    "name": "Boleside",
+    "url": "https://waterlevels.sepa.org.uk/Station/533744",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "567430",
+    "name": "Logie Bridge",
+    "url": "https://waterlevels.sepa.org.uk/Station/567430",
+    "tramos": [],
+    "lazy": true
+  },
+  {
+    "src": "sepa",
+    "id": "8402",
+    "name": "Hermitage",
+    "url": "https://waterlevels.sepa.org.uk/Station/8402",
+    "tramos": [],
+    "lazy": true
   },
   {
     "src": "smhi",

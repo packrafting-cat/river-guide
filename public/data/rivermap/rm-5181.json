@@ -62,6 +62,18 @@
         "gmax": null,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "14949",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14949",
+        "label": "Moar",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5181"
+    "rivermap": "https://rivermap.org/map/?inf=5181",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/75ab0bd4-6ae9-41a7-86dc-31696b11bf3d.H"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 1.15,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y900000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y900000101",
+        "label": "La Restonica à Corte",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=871"
+    "rivermap": "https://rivermap.org/map/?inf=871",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f4de9e2a-5175-47f4-9237-338560739d8b.H"
   },
   "countries": null,
   "split": null,

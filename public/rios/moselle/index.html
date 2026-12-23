@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/moselle/le-thillot-ferdrupt-rm437/">Le Thillot - Ferdrupt</a></td><td><a href="https://rivermap.org/map/?inf=437" target="_blank" rel="noopener" title="Rivermap · Le Thillot - Ferdrupt">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/A405062001" target="_blank" rel="noopener">La Moselle à Rupt-sur-Moselle ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Moselle","map":[{"id":"rm-437","n":"Le Thillot - Ferdrupt","p":"/rios/moselle/le-thillot-ferdrupt-rm437/","g":"I","c":"#2f9e5b","s":[47.8796,6.7586],"e":[47.9104,6.7017],"t":true,"k":7.3}],"flow":[{"id":"rm-437","kind":"river","grade":"I","flow":null,"links":{"rivermap":"https://rivermap.org/map/?inf=437"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Moselle","map":[{"id":"rm-437","n":"Le Thillot - Ferdrupt","p":"/rios/moselle/le-thillot-ferdrupt-rm437/","g":"I","c":"#2f9e5b","s":[47.8796,6.7586],"e":[47.9104,6.7017],"t":true,"k":7.3}],"flow":[{"id":"rm-437","kind":"river","grade":"I","flow":{"references":[{"src":"hubeau","id":"A405062001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/A405062001","label":"La Moselle à Rupt-sur-Moselle","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=437"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

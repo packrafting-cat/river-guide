@@ -62,6 +62,18 @@
         "gmax": 8,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K021401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K021401001",
+        "label": "La Gagne à Saint-Germain-Laprade - Les Pandraux",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5215"
+    "rivermap": "https://rivermap.org/map/?inf=5215",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/15483a31-9a7a-4074-8a7d-53aa00d14192.Q"
   },
   "countries": null,
   "split": null,

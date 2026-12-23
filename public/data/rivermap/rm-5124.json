@@ -62,6 +62,18 @@
         "gmax": 1.1,
         "max": 1.4
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "369554",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/369554",
+        "label": "Waterside Perth",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5124"
+    "rivermap": "https://rivermap.org/map/?inf=5124",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4d8edf2e-02af-4016-8ab5-817d3b849d56.H"
   },
   "countries": null,
   "split": null,

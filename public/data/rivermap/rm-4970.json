@@ -62,6 +62,18 @@
         "gmax": 12.5,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K056752001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K056752001",
+        "label": "La Semène à Saint-Didier-en-Velay - Le Crouzet",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4970"
+    "rivermap": "https://rivermap.org/map/?inf=4970",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6ccdb88b-9c5e-43c9-a348-9a29223a9d36.Q"
   },
   "countries": null,
   "split": null,

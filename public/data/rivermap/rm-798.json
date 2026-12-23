@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y960000102",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y960000102",
+        "label": "La Solenzara à Sari-Solenzara [Canniciu] - Canniciu",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=798"
+    "rivermap": "https://rivermap.org/map/?inf=798",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ad6d8a10-33ab-301e-8df4-dac679d9de65.H"
   },
   "countries": null,
   "split": null,

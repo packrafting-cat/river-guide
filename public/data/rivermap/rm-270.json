@@ -62,6 +62,18 @@
         "gmax": 2.3,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201434",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Tumpen",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=270"
+    "rivermap": "https://rivermap.org/map/?inf=270",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7fc9dec9-583c-5615-91dd-71aaecfdf0d0.H"
   },
   "countries": null,
   "split": null,

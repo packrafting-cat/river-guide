@@ -62,6 +62,18 @@
         "gmax": 1.45,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O036252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O036252001",
+        "label": "Le Salat à Soueix-Rogalle [Brousset]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 5,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1326"
+    "rivermap": "https://rivermap.org/map/?inf=1326",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4f04560e-a07f-419a-9cec-132d7973d800.H"
   },
   "countries": null,
   "split": null,

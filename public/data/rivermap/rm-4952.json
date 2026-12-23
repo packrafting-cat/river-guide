@@ -70,6 +70,18 @@
         "gmax": 1,
         "max": 2
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "368014",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/368014",
+        "label": "Garthdee",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4952"
+    "rivermap": "https://rivermap.org/map/?inf=4952",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/99e98e00-2d64-4220-bb5e-d328f82f406e.H"
   },
   "countries": null,
   "split": null,

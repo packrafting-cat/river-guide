@@ -62,6 +62,18 @@
         "gmax": 100,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "203901",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Wallnerau",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=909"
+    "rivermap": "https://rivermap.org/map/?inf=909",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f37f1243-c2bc-4567-91ef-5754e872ec21.Q"
   },
   "countries": null,
   "split": null,

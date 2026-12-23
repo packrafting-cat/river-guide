@@ -62,6 +62,18 @@
         "gmax": 25,
         "max": 80
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U211201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U211201001",
+        "label": "Le Doubs à Fournet-Blancheroche [La Rasse] - La Rasse",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=292"
+    "rivermap": "https://rivermap.org/map/?inf=292",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/976273cc-99bd-5e34-981c-796087563088.Q"
   },
   "countries": null,
   "split": null,

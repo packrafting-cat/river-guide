@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 380
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y633404001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y633404001",
+        "label": "La Vésubie à Utelle [Pont du Cros]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=409"
+    "rivermap": "https://rivermap.org/map/?inf=409",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2bb09c3d-b852-3fb0-89cc-b4c18930b2f4"
   },
   "countries": null,
   "split": null,

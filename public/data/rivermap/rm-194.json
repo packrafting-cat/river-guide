@@ -62,6 +62,18 @@
         "gmax": 39,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V101581001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V101581001",
+        "label": "La Semine à Châtillon-en-Michaille [Coz]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=194"
+    "rivermap": "https://rivermap.org/map/?inf=194",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e5db740f-ad94-334e-9669-13eb3a4b377e.Q"
   },
   "countries": null,
   "split": null,

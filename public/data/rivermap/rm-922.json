@@ -62,6 +62,18 @@
         "gmax": 6,
         "max": 7
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P055501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P055501001",
+        "label": "La Véronne à Riom-ès-Montagnes",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=922"
+    "rivermap": "https://rivermap.org/map/?inf=922",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9.Q"
   },
   "countries": null,
   "split": null,

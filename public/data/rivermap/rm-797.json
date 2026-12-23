@@ -52,7 +52,19 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": "m³/s"
+    "units": "m³/s",
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y951000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y951000101",
+        "label": "Le Travo à Solaro - Pont RD545",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
   },
   "profileRef": null,
   "image": null,
@@ -63,7 +75,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=797"
+    "rivermap": "https://rivermap.org/map/?inf=797",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/504e3b4e-6669-32ec-a23d-b2d5b7f83451.Q"
   },
   "countries": null,
   "split": null,

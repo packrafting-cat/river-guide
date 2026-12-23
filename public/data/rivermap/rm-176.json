@@ -62,6 +62,18 @@
         "gmax": 80,
         "max": 150
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200329",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Kennelbach",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -97,7 +109,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=176"
+    "rivermap": "https://rivermap.org/map/?inf=176",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/86b4d172-8f75-515b-8142-08c24f187ddc.Q"
   },
   "countries": null,
   "split": null,

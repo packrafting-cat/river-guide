@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 771
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O415251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O415251001",
+        "label": "L'Agout à Brassac",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1006"
+    "rivermap": "https://rivermap.org/map/?inf=1006",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/912744cf-8e23-41ce-9d6f-5efc648082ba"
   },
   "countries": null,
   "split": null,

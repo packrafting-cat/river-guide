@@ -62,6 +62,18 @@
         "gmax": 1,
         "max": 1.5
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "15012",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/15012",
+        "label": "Sprouston",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4879"
+    "rivermap": "https://rivermap.org/map/?inf=4879",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c35f3df7-7777-5881-b81e-8888cfbf7209.H"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 2,
         "max": 2.4
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "208462",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Ehrendorf",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1555"
+    "rivermap": "https://rivermap.org/map/?inf=1555",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/3bf5665d-261f-4a89-895b-d6086a8101c0.H"
   },
   "countries": null,
   "split": null,

@@ -70,6 +70,18 @@
         "gmax": 20,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V500403001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V500403001",
+        "label": "L'Ardèche à Meyras",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1009"
+    "rivermap": "https://rivermap.org/map/?inf=1009",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7415ad94-510e-34d1-a61f-a5603bff2c4e.Q"
   },
   "countries": null,
   "split": null,

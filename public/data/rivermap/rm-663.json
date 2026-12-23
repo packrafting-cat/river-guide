@@ -62,6 +62,18 @@
         "gmax": 0.7,
         "max": 0.8
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "231092",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Lienz-Falkensteinsteg",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=663"
+    "rivermap": "https://rivermap.org/map/?inf=663",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a9ae8e82-9716-5793-9cfd-b6d6f590d77d.H"
   },
   "countries": null,
   "split": null,

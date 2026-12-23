@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 334
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V020542001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V020542001",
+        "label": "Le Borne à Saint-Jean-de-Sixt",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

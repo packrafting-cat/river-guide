@@ -62,6 +62,18 @@
         "gmax": 0.8,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O331401002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O331401002",
+        "label": "La Dourbie à Dourbies [Le Mazet]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=720"
+    "rivermap": "https://rivermap.org/map/?inf=720",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/71e660cb-a688-4f37-b30b-6b2b27698a68.H"
   },
   "countries": null,
   "split": null,

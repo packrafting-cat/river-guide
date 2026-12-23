@@ -62,6 +62,18 @@
         "gmax": 30,
         "max": 45
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200253",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Au",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1502"
+    "rivermap": "https://rivermap.org/map/?inf=1502",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/fea1a89f-d99d-5d2f-bd7c-b2dc11d82570.Q"
   },
   "countries": null,
   "split": null,

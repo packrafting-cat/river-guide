@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 1117
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "L001061101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/L001061101",
+        "label": "La Vienne à Peyrelevade [La Rigole du Diable] - EDF",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

@@ -62,6 +62,18 @@
         "gmax": 60,
         "max": 120
       }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H6060",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H6060_g_1.html",
+        "label": "Nazarje",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 7,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=732"
+    "rivermap": "https://rivermap.org/map/?inf=732",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a8a36c0c-f691-47ae-b43d-5262ac58d49c.Q"
   },
   "countries": null,
   "split": null,

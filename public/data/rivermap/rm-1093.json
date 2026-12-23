@@ -62,6 +62,18 @@
         "gmax": 2,
         "max": 2.5
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y702000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y702000201",
+        "label": "Le Golo à Omessa - Francardo2",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1093"
+    "rivermap": "https://rivermap.org/map/?inf=1093",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d937ce95-2c28-46fb-bb07-cdf462fc813d.H"
   },
   "countries": null,
   "split": null,

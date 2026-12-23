@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 677
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "arso",
+        "id": "H4820",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H4820_g_1.html",
+        "label": "Petrina",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=734"
+    "rivermap": "https://rivermap.org/map/?inf=734",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7a896106-4f6a-4bcd-94a3-f40438c0ffe8"
   },
   "countries": null,
   "split": null,

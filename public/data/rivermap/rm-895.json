@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P027251002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P027251002",
+        "label": "Le ruisseau Grande Rhue à Condat",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=895"
+    "rivermap": "https://rivermap.org/map/?inf=895",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9.Q"
   },
   "countries": null,
   "split": null,

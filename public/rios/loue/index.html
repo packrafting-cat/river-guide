@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/loue/la-source-de-la-loue-mouthier-usine-electrique-rm293/">La source de la Loue - Mouthier (usine électrique)</a></td><td><a href="https://rivermap.org/map/?inf=293" target="_blank" rel="noopener" title="Rivermap · La source de la Loue - Mouthier (usine électrique)">↗</a></td></tr><tr><td><a href="/rios/loue/mouthier-vuillafans-rm294/">Mouthier - Vuillafans</a></td><td><a href="https://rivermap.org/map/?inf=294" target="_blank" rel="noopener" title="Rivermap · Mouthier - Vuillafans">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/U260406001" target="_blank" rel="noopener">La Loue [source canal] à Ouhans ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li><li><a href="https://www.vigicrues.gouv.fr/station/U260403001" target="_blank" rel="noopener">La Loue à Vuillafans ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Loue","map":[{"id":"rm-293","n":"La source de la Loue - Mouthier (usine électrique)","p":"/rios/loue/la-source-de-la-loue-mouthier-usine-electrique-rm293/","g":"IV-V","c":"#1b1b1b","s":[47.0108,6.2996],"e":[47.0372,6.2757],"t":true,"k":5},{"id":"rm-294","n":"Mouthier - Vuillafans","p":"/rios/loue/mouthier-vuillafans-rm294/","g":"II-III","c":"#2378c8","s":[47.0372,6.2757],"e":[47.0627,6.2235],"t":true,"k":5.8}],"flow":[{"id":"rm-293","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"11","max":"14","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":11,"gmax":11,"max":14}]},"links":{"rivermap":"https://rivermap.org/map/?inf=293"}},{"id":"rm-294","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"4","good":"20","max":"100","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":4,"gmin":20,"gmax":20,"max":100}]},"links":{"rivermap":"https://rivermap.org/map/?inf=294"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Loue","map":[{"id":"rm-293","n":"La source de la Loue - Mouthier (usine électrique)","p":"/rios/loue/la-source-de-la-loue-mouthier-usine-electrique-rm293/","g":"IV-V","c":"#1b1b1b","s":[47.0108,6.2996],"e":[47.0372,6.2757],"t":true,"k":5},{"id":"rm-294","n":"Mouthier - Vuillafans","p":"/rios/loue/mouthier-vuillafans-rm294/","g":"II-III","c":"#2378c8","s":[47.0372,6.2757],"e":[47.0627,6.2235],"t":true,"k":5.8}],"flow":[{"id":"rm-293","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"11","max":"14","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":11,"gmax":11,"max":14}],"references":[{"src":"hubeau","id":"U260406001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/U260406001","label":"La Loue [source canal] à Ouhans","note":"Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=293"}},{"id":"rm-294","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"4","good":"20","max":"100","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":4,"gmin":20,"gmax":20,"max":100}],"references":[{"src":"hubeau","id":"U260403001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/U260403001","label":"La Loue à Vuillafans","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=294"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

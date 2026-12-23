@@ -62,6 +62,18 @@
         "gmax": 24,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K252301001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K252301001",
+        "label": "L'Alagnon à Joursac [Le Vialard]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1209"
+    "rivermap": "https://rivermap.org/map/?inf=1209",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c8d310b7-c526-4294-99f2-1dfb1ac5fac8.Q"
   },
   "countries": null,
   "split": null,

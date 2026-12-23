@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 441
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "H212202001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/H212202001",
+        "label": "La Cure à Marigny-l'Église [Crottefou]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=564"
+    "rivermap": "https://rivermap.org/map/?inf=564",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5af164a3-d485-4852-84bd-09b347336264"
   },
   "countries": null,
   "split": null,

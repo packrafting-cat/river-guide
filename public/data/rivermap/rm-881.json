@@ -62,6 +62,18 @@
         "gmax": 1.7,
         "max": 1.85
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P634251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P634251001",
+        "label": "L'Auvézère à Cherveix-Cubas",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=881"
+    "rivermap": "https://rivermap.org/map/?inf=881",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e6d92107-bb86-4cb0-a3d9-8314a23e7578.H"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 20,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P159251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P159251001",
+        "label": "La Maronne à Argentat [Basteyroux]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=927"
+    "rivermap": "https://rivermap.org/map/?inf=927",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/add4e7c6-cdfd-4908-a7f8-e8bb432f01fd.Q"
   },
   "countries": null,
   "split": null,

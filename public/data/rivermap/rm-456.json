@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 318
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V015401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V015401001",
+        "label": "Le Giffre à Marignier [Plan séraphin]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM7Bs-YEms4PmFFQsogPYuR5745i9h-ZBQZ1hgp7G-7zGwY-NrwZfmUtcZ1vrIbADgnn58FoEaZsm0WGoh-I3EaUbNogrSdVQIn0HqfTCpsGGigmhCv",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7Bs-YEms4PmFFQsogPYuR5745i9h-ZBQZ1hgp7G-7zGwY-NrwZfmUtcZ1vrIbADgnn58FoEaZsm0WGoh-I3EaUbNogrSdVQIn0HqfTCpsGGigmhCv",

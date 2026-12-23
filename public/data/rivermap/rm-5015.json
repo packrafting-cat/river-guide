@@ -62,6 +62,18 @@
         "gmax": 1.5,
         "max": 2
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q724252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q724252001",
+        "label": "Le Saison à Licq-Athérey [Pont de Licq]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5015"
+    "rivermap": "https://rivermap.org/map/?inf=5015",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39fc148c-2c41-4857-98b1-2fcaf42687f1.H"
   },
   "countries": null,
   "split": null,

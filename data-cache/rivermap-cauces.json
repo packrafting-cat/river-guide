@@ -25,14 +25,14 @@
   "status": "ok",
   "km": 4.45,
   "matched": true,
-  "at": "2026-12-23T10:09:52.780Z"
+  "at": "2026-12-23T10:17:08.999Z"
  },
  "rm-1342": {
   "key": "30d77113306e",
   "status": "ok",
   "km": 5.41,
   "matched": true,
-  "at": "2026-12-23T10:09:01.664Z"
+  "at": "2026-12-23T10:17:03.089Z"
  },
  "rm-1402": {
   "key": "429a2d313515",
@@ -46,27 +46,20 @@
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
   "tries": 1,
-  "at": "2026-12-23T10:08:10.802Z"
+  "at": "2026-12-23T10:16:57.199Z"
  },
  "rm-1509": {
   "key": "099bb4098fd3",
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 1,
-  "at": "2026-12-23T10:09:58.640Z"
+  "at": "2026-12-23T10:17:14.755Z"
  },
  "rm-703": {
   "key": "42036c6e8a7d",
   "status": "ok",
   "km": 12.17,
   "matched": true,
-  "at": "2026-12-23T10:07:52.701Z"
- },
- "rm-925": {
-  "key": "40952072d0fa",
-  "status": "fail",
-  "error": "el desembarque está a 0.8 km del río",
-  "tries": 1,
-  "at": "2026-12-23T10:07:58.927Z"
+  "at": "2026-12-23T10:13:28.900Z"
  }
 }

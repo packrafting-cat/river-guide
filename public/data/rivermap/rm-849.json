@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K514311001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K514311001",
+        "label": "La Voueize à Gouzon",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=849"
+    "rivermap": "https://rivermap.org/map/?inf=849",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1f4fa967-8842-4bda-ba90-296bbe4535b8.Q"
   },
   "countries": null,
   "split": null,

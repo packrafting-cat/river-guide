@@ -62,6 +62,18 @@
         "gmax": 14,
         "max": 20
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V032501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V032501001",
+        "label": "La Dranse de Morzine à la Baume [Pont de Couvaloup]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=306"
+    "rivermap": "https://rivermap.org/map/?inf=306",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/15b3b20d-5c8e-3a17-bcd3-09973dd28764.Q"
   },
   "countries": null,
   "split": null,

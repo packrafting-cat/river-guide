@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": 1.4
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "205898",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Molln",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=938"
+    "rivermap": "https://rivermap.org/map/?inf=938",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/216ee520-661b-524c-ac8d-b7f24d1448c7.H"
   },
   "countries": null,
   "split": null,

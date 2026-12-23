@@ -62,6 +62,18 @@
         "gmax": 1.8,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y902000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y902000101",
+        "label": "Le Vecchio à Venaco - Pont de Noceta",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=575"
+    "rivermap": "https://rivermap.org/map/?inf=575",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/daec6cad-9067-4c5e-96db-c8d056a8ebe0.H"
   },
   "countries": null,
   "split": null,

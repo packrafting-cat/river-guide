@@ -62,6 +62,18 @@
         "gmax": 0.85,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K001872301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K001872301",
+        "label": "La Loire à Usclades-et-Rieutord - Rieutord - DREAL CVL",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=875"
+    "rivermap": "https://rivermap.org/map/?inf=875",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5a446c5c-7cbd-3d00-8cfe-4ea7d60153c6.H"
   },
   "countries": null,
   "split": null,

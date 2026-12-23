@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P190291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P190291001",
+        "label": "La Cère à Laroquebrou [Nèpes]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=972"
+    "rivermap": "https://rivermap.org/map/?inf=972",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/37590bf2-5d7a-485f-8ae4-d9f659a33b25.Q"
   },
   "countries": null,
   "split": null,

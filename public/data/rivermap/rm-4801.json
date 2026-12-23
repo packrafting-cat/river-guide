@@ -62,6 +62,18 @@
         "gmax": 1.5,
         "max": 2
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "14884",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14884",
+        "label": "Polmonthill",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 3,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4801"
+    "rivermap": "https://rivermap.org/map/?inf=4801",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c63c591f-0073-4330-9c33-49dff914b2ad.H"
   },
   "countries": null,
   "split": null,

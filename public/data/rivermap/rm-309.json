@@ -62,6 +62,18 @@
         "gmax": 11,
         "max": 22
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V125501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V125501001",
+        "label": "Le Chéran à Allèves [La Charniaz]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=309"
+    "rivermap": "https://rivermap.org/map/?inf=309",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/83dc48f4-f13b-3368-8266-409487848e09.Q"
   },
   "countries": null,
   "split": null,

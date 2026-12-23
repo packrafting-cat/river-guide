@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 1640
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "sepa",
+        "id": "567430",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/567430",
+        "label": "Logie Bridge",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5125"
+    "rivermap": "https://rivermap.org/map/?inf=5125",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/63aa6893-319c-4d02-8cc5-36d2ebc992ec"
   },
   "countries": null,
   "split": null,

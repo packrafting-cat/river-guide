@@ -52,7 +52,19 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": "m³/s"
+    "units": "m³/s",
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W276721401",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W276721401",
+        "label": "La Romanche à Notre-Dame-de-Mésage",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
   },
   "profileRef": null,
   "image": null,
@@ -63,7 +75,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=349"
+    "rivermap": "https://rivermap.org/map/?inf=349",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ae1494e2-6674-356c-a622-e879de430f5f.Q"
   },
   "countries": null,
   "split": null,

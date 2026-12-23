@@ -62,6 +62,18 @@
         "gmax": 30,
         "max": 200
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V503502001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V503502001",
+        "label": "La Baume à Rosières",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=804"
+    "rivermap": "https://rivermap.org/map/?inf=804",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/347fb05d-a18e-4b6b-8178-2e341d724f54.Q"
   },
   "countries": null,
   "split": null,

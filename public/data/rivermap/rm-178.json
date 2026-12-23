@@ -62,6 +62,18 @@
         "gmax": 11,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200451",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Hittisau (VKW)",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=178"
+    "rivermap": "https://rivermap.org/map/?inf=178",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/28e90b7c-bd6d-5d63-9f23-e077ba1b46cd.Q"
   },
   "countries": null,
   "split": null,

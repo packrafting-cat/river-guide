@@ -62,6 +62,18 @@
         "gmax": 9,
         "max": 12
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U102501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U102501001",
+        "label": "Le Rahin à Plancher-Bas",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=980"
+    "rivermap": "https://rivermap.org/map/?inf=980",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/38429d2c-f499-3688-93e9-63e44460b1f4.Q"
   },
   "countries": null,
   "split": null,

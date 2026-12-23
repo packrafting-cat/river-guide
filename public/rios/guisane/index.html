@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/guisane/chantemerle-briancon-rm362/">Chantemerle - Briançon</a></td><td><a href="https://rivermap.org/map/?inf=362" target="_blank" rel="noopener" title="Rivermap · Chantemerle - Briançon">↗</a></td></tr><tr><td><a href="/rios/guisane/le-casset-chantemerle-rm361/">Le Casset - Chantemerle</a></td><td><a href="https://rivermap.org/map/?inf=361" target="_blank" rel="noopener" title="Rivermap · Le Casset - Chantemerle">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/X001501002" target="_blank" rel="noopener">La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 2 orientativos</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Guisane","map":[{"id":"rm-362","n":"Chantemerle - Briançon","p":"/rios/guisane/chantemerle-briancon-rm362/","g":"IV","c":"#e0671f","s":[44.9359,6.5838],"e":[44.8984,6.6289],"t":true,"k":6},{"id":"rm-361","n":"Le Casset - Chantemerle","p":"/rios/guisane/le-casset-chantemerle-rm361/","g":"II-III","c":"#2378c8","s":[44.9846,6.4844],"e":[44.9359,6.5838],"t":true,"k":10.2}],"flow":[{"id":"rm-362","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"3","good":"5","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":3,"gmin":4,"gmax":10,"max":null}]},"links":{"rivermap":"https://rivermap.org/map/?inf=362"}},{"id":"rm-361","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"3","good":"9","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":3,"gmin":9,"gmax":9,"max":null}]},"links":{"rivermap":"https://rivermap.org/map/?inf=361"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Guisane","map":[{"id":"rm-362","n":"Chantemerle - Briançon","p":"/rios/guisane/chantemerle-briancon-rm362/","g":"IV","c":"#e0671f","s":[44.9359,6.5838],"e":[44.8984,6.6289],"t":true,"k":6},{"id":"rm-361","n":"Le Casset - Chantemerle","p":"/rios/guisane/le-casset-chantemerle-rm361/","g":"II-III","c":"#2378c8","s":[44.9846,6.4844],"e":[44.9359,6.5838],"t":true,"k":10.2}],"flow":[{"id":"rm-362","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"3","good":"5","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":3,"gmin":4,"gmax":10,"max":null}],"references":[{"src":"hubeau","id":"X001501002","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/X001501002","label":"La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture","note":"Estación oficial del mismo río que parece estar aguas arriba (a unos 9,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=362"}},{"id":"rm-361","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"3","good":"9","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":3,"gmin":9,"gmax":9,"max":null}],"references":[{"src":"hubeau","id":"X001501002","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/X001501002","label":"La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=361"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

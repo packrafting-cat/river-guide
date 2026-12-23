@@ -70,6 +70,18 @@
         "gmax": 0.66,
         "max": 0.8
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O700151002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O700151002",
+        "label": "Le Lot à Bagnols-les-Bains",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -126,7 +138,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=722"
+    "rivermap": "https://rivermap.org/map/?inf=722",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1c1a089e-029c-4e6f-b9a0-b93ee833e161.H"
   },
   "countries": null,
   "split": null,

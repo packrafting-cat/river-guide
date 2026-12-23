@@ -52,7 +52,19 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": "m³/s"
+    "units": "m³/s",
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V715503501",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V715503501",
+        "label": "Le Gardon d'Alès à Sainte-Cécile-d'Andorge [Barrage de Sainte-Cécile-d'Andorge]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 9,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
   },
   "profileRef": null,
   "image": null,
@@ -63,7 +75,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1255"
+    "rivermap": "https://rivermap.org/map/?inf=1255",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d61277a1-3900-4e1c-8964-342bc7ae2de9.Q"
   },
   "countries": null,
   "split": null,

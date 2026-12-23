@@ -62,6 +62,18 @@
         "gmax": 1.7,
         "max": 2.3
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y911000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y911000201",
+        "label": "Le Tavignano à Antisanti - Pont du Faïo",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=578"
+    "rivermap": "https://rivermap.org/map/?inf=578",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b0c23e94-04e0-4842-88f4-7ed0e6ee1c25.H"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 60,
         "max": 300
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V294201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V294201001",
+        "label": "L'Ain à Chazey-sur-Ain",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4995"
+    "rivermap": "https://rivermap.org/map/?inf=4995",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a17ffb5f-24d9-4a19-bc85-4c164c356d25.Q"
   },
   "countries": null,
   "split": null,

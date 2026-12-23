@@ -62,6 +62,18 @@
         "gmax": 1.8,
         "max": 1.9
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "206680",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Weitersfelden",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1475"
+    "rivermap": "https://rivermap.org/map/?inf=1475",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7be54328-2d42-543a-afa1-1a31237beb05.H"
   },
   "countries": null,
   "split": null,

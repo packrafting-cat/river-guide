@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V541000401",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V541000401",
+        "label": "Le Luech à Chambon [chamboredon]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1257"
+    "rivermap": "https://rivermap.org/map/?inf=1257",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/335732ee-ea0d-3d2e-93e3-0649deac8024.Q"
   },
   "countries": null,
   "split": null,

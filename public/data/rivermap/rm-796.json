@@ -62,6 +62,18 @@
         "gmax": 5,
         "max": 8
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V353000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V353000101",
+        "label": "L'Ay à Ardoix [Pont de Rau]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=796"
+    "rivermap": "https://rivermap.org/map/?inf=796",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f2d56ab0-3d51-3db2-b0b2-889a1c9622a9.Q"
   },
   "countries": null,
   "split": null,

@@ -1,6 +1,6 @@
 {
  "pages": 4256,
- "missing": 3245,
+ "missing": 3315,
  "list": [
   {
    "t": "RiverMap",
@@ -124,6 +124,17 @@
    "example": "/rios/aar/"
   },
   {
+   "t": "(Licence Ouverte (Etalab))",
+   "pages": 404,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
+  },
+  {
    "t": "Sergi Tur",
    "pages": 397,
    "langs": [
@@ -144,6 +155,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Rangos del medidor que usa RiverMap; no aplicables a la estación oficial de esta ficha.",
+   "pages": 319,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "ISBN",
@@ -177,17 +199,6 @@
     "it"
    ],
    "example": "/rios/agua-azul-shumulja/"
-  },
-  {
-   "t": "(Licence Ouverte (Etalab))",
-   "pages": 123,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Chequia",
@@ -243,6 +254,17 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "ehyd.gv.at (Austria)",
+   "pages": 84,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
   },
   {
    "t": "Luis Mora",
@@ -496,6 +518,17 @@
     "it"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/braunaubach/"
   },
   {
    "t": "Edu Muñoz",
@@ -1101,6 +1134,17 @@
     "it"
    ],
    "example": "/companeros/josep-vilella/"
+  },
+  {
+   "t": "ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 2 orientativos",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/bregenzerach/"
   },
   {
    "t": "Scottish Canoe Association",
@@ -3257,50 +3301,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Chievo - Ponte della Ferrovia",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
-  },
-  {
-   "t": "Forst (Lagundo - Marlengo)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
-  },
-  {
-   "t": "Gola di Tel/Töllschlucht",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
-  },
-  {
-   "t": "Lasa/Laas - Covelano/Göflan",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
   }
  ]
 }

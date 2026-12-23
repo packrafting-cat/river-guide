@@ -62,6 +62,18 @@
         "gmax": 40,
         "max": 60
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V374401301",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V374401301",
+        "label": "Le Duzon à Saint-Barthélemy-le-Plain [SMBVD]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=876"
+    "rivermap": "https://rivermap.org/map/?inf=876",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4bb60491-b9ef-3945-9339-4bb34fc7bff3.Q"
   },
   "countries": null,
   "split": null,

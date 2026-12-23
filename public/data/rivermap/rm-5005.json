@@ -62,6 +62,18 @@
         "gmax": 0.85,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q633252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q633252001",
+        "label": "Le Gave d'Aspe à Osse-en-Aspe [Bedous]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5005"
+    "rivermap": "https://rivermap.org/map/?inf=5005",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bbe7b14e-b706-46fd-a614-5c471f8e464a.H"
   },
   "countries": null,
   "split": null,

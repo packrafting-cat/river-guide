@@ -62,6 +62,18 @@
         "gmax": 6,
         "max": 10
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P323401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P323401001",
+        "label": "La Loyre à Voutezac [Pont de l'Aumonerie]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=832"
+    "rivermap": "https://rivermap.org/map/?inf=832",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f9fcda6c-9579-4295-804b-44defcf46a49.Q"
   },
   "countries": null,
   "split": null,

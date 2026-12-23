@@ -62,6 +62,18 @@
         "gmax": 0.9,
         "max": 1.1
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234225",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234225",
+        "label": "Garve",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4805"
+    "rivermap": "https://rivermap.org/map/?inf=4805",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/db8ee40c-3bb2-4c0c-b0a2-ed5043fb0633.H"
   },
   "countries": null,
   "split": null,

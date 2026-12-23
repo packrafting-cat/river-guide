@@ -100,7 +100,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/trziska-bistrica/dovzanova-soteska-rm723/">Dovžanova Soteska</a></td><td><a href="https://rivermap.org/map/?inf=723" target="_blank" rel="noopener" title="Rivermap · Dovžanova Soteska">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.arso.gov.si/vode/podatki/amp/H4050_g_1.html" target="_blank" rel="noopener">Preska ↗</a><small>ARSO (Eslovenia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +109,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Tržiška Bistrica","map":[{"id":"rm-723","n":"Dovžanova Soteska","p":"/rios/trziska-bistrica/dovzanova-soteska-rm723/","g":"IV-V","c":"#1b1b1b","s":[46.3856,14.3302],"e":[46.3714,14.324],"t":true,"k":2}],"flow":[{"id":"rm-723","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"12","good":"15","max":"20","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":12,"gmin":15,"gmax":15,"max":20}]},"links":{"rivermap":"https://rivermap.org/map/?inf=723"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Tržiška Bistrica","map":[{"id":"rm-723","n":"Dovžanova Soteska","p":"/rios/trziska-bistrica/dovzanova-soteska-rm723/","g":"IV-V","c":"#1b1b1b","s":[46.3856,14.3302],"e":[46.3714,14.324],"t":true,"k":2}],"flow":[{"id":"rm-723","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"12","good":"15","max":"20","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":12,"gmin":15,"gmax":15,"max":20}],"references":[{"src":"arso","id":"H4050","api":true,"name":"ARSO (Eslovenia)","url":"https://www.arso.gov.si/vode/podatki/amp/H4050_g_1.html","label":"Preska","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/map/?inf=723"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -145,7 +145,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/rio.js?v=4"></script>
+  <script type="module" src="/js/rio.js?v=5"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

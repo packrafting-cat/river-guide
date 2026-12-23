@@ -62,6 +62,18 @@
         "gmax": 0.5,
         "max": 0.7
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "371579",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/371579",
+        "label": "Inveriscandye",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4860"
+    "rivermap": "https://rivermap.org/map/?inf=4860",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c0fca9ba-3d1c-5d6e-9e8b-7899acfb2817.H"
   },
   "countries": null,
   "split": null,

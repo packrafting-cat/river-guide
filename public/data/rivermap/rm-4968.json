@@ -62,6 +62,18 @@
         "gmax": 22,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V412401101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V412401101",
+        "label": "L'Eyrieux à Saint-Martin-de-Valamas - La Condamine",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4968"
+    "rivermap": "https://rivermap.org/map/?inf=4968",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4e9eb73a-61cc-3a9f-83a3-65e1048c588d.Q"
   },
   "countries": null,
   "split": null,

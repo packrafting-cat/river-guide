@@ -62,6 +62,18 @@
         "gmax": 10,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V023502001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V023502001",
+        "label": "La Menoge à Bonne [Pont D 198]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=322"
+    "rivermap": "https://rivermap.org/map/?inf=322",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6d225bc7-2ed8-3187-bec5-37e6a41aa165.Q"
   },
   "countries": null,
   "split": null,

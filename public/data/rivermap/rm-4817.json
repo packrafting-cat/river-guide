@@ -70,6 +70,18 @@
         "gmax": 1.2,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234333",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234333",
+        "label": "Woodend",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4817"
+    "rivermap": "https://rivermap.org/map/?inf=4817",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/098534c4-5c8b-4800-a725-08022bb723d1.H"
   },
   "countries": null,
   "split": null,

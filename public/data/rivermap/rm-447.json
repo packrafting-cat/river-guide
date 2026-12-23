@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 374
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U261582002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U261582002",
+        "label": "Le Lison [source] à Nans-sous-Sainte-Anne",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=447"
+    "rivermap": "https://rivermap.org/map/?inf=447",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/83e95445-2e7e-3343-85f1-c07274e50a1a"
   },
   "countries": null,
   "split": null,

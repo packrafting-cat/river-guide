@@ -62,6 +62,18 @@
         "gmax": 1.6,
         "max": 1.7
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201574",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Puig",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=526"
+    "rivermap": "https://rivermap.org/map/?inf=526",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a68cc788-92e9-513a-bcb9-94391d24dfd4.H"
   },
   "countries": null,
   "split": null,

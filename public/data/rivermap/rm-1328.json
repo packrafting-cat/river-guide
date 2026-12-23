@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 1029
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K060001001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K060001001",
+        "label": "La Loire à Saint-Just-Saint-Rambert - Barrage de Grangent",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

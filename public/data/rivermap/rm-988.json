@@ -62,6 +62,18 @@
         "gmax": 0.9,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P303101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P303101001",
+        "label": "La Vézère à Lestards [Monceaux]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=988"
+    "rivermap": "https://rivermap.org/map/?inf=988",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ee266ffe-8015-4a1e-9354-4455e331f3e8.H"
   },
   "countries": null,
   "split": null,

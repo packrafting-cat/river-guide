@@ -62,6 +62,18 @@
         "gmax": 0.8,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P332251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P332251001",
+        "label": "La Corrèze à Saint-Yrieix-le-Déjalat [Pont de Lanour]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1084"
+    "rivermap": "https://rivermap.org/map/?inf=1084",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
   },
   "countries": null,
   "split": null,

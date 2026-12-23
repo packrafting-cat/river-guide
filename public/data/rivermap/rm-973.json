@@ -62,6 +62,18 @@
         "gmax": 9,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K045401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K045401001",
+        "label": "La Dunières à Sainte-Sigolène - Vaubarlet",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=973"
+    "rivermap": "https://rivermap.org/map/?inf=973",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ea013396-449c-4727-8524-82b094d01c6b.Q"
   },
   "countries": null,
   "split": null,

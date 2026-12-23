@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 456
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y702000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y702000201",
+        "label": "Le Golo à Omessa - Francardo2",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

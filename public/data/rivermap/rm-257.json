@@ -70,6 +70,18 @@
         "gmax": 210,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201194",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Prutz",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=257"
+    "rivermap": "https://rivermap.org/map/?inf=257",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/9485df60-6f89-5b31-8d15-0370ae7b548f.Q"
   },
   "countries": null,
   "split": null,

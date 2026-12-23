@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 305
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W273000102",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W273000102",
+        "label": "Le Vénéon à Saint-Christophe-en-Oisans [Les Etages] - DREAL",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 7,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOLOrQELb1rBoqwCrSBwCIP7jmttNrypPbJhDC30iWSsWDaBtsAhsSL30RzwtFbDqZP4a4e2PIEejNdk-8bJpfsxRvV0ifPI2VS-TRKDwUekgBMKLdM",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOLOrQELb1rBoqwCrSBwCIP7jmttNrypPbJhDC30iWSsWDaBtsAhsSL30RzwtFbDqZP4a4e2PIEejNdk-8bJpfsxRvV0ifPI2VS-TRKDwUekgBMKLdM",
@@ -73,7 +86,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=353"
+    "rivermap": "https://rivermap.org/map/?inf=353",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c2c36348-b7e9-4270-902d-62e58f72bfb8"
   },
   "countries": null,
   "split": null,

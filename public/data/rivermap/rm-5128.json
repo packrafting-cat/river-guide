@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W100000102",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W100000102",
+        "label": "L'Arc à Bessans - DREAL",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5128"
+    "rivermap": "https://rivermap.org/map/?inf=5128",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/817fc588-2de8-4d76-b2f5-1009ddff5fc1.H"
   },
   "countries": null,
   "split": null,

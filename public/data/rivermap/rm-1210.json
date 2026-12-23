@@ -62,6 +62,18 @@
         "gmax": 18,
         "max": 25
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K251401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K251401001",
+        "label": "L'Allanche à Joursac [Pont du Vernet]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1210"
+    "rivermap": "https://rivermap.org/map/?inf=1210",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b53b8af3-65cc-4265-946e-2ab2dade129e.Q"
   },
   "countries": null,
   "split": null,

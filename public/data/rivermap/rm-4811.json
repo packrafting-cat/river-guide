@@ -62,6 +62,18 @@
         "gmax": 1.4,
         "max": 1.8
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234305",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234305",
+        "label": "Sgodachail",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4811"
+    "rivermap": "https://rivermap.org/map/?inf=4811",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/59ba0665-4f0f-58ba-970d-62f922fc8e95.H"
   },
   "countries": null,
   "split": null,

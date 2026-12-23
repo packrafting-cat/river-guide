@@ -410,12 +410,20 @@
       "España",
       "Catalunya"
     ],
-    "track": null,
+    "track": {
+      "km": 28.23,
+      "matched": true
+    },
     "page": "/rios/noguera-pallaresa/sort-gerri-de-la-sal/",
     "engagement": null,
     "split": null,
     "profile": null,
-    "durationEst": null
+    "durationEst": {
+      "min": 6.5,
+      "max": 9.5,
+      "text": "6,5–9,5 h (varias jornadas)",
+      "basis": "distancia y dificultad"
+    }
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats",

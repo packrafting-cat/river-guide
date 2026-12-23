@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 952
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "212852",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Miklauzhof",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1088"
+    "rivermap": "https://rivermap.org/map/?inf=1088",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/83dd81bb-f096-585e-9f29-73a7d94ad246"
   },
   "countries": null,
   "split": null,

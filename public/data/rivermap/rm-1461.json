@@ -62,6 +62,18 @@
         "gmax": 0.7,
         "max": 0.8
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q485000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q485000101",
+        "label": "L'Ouzom à Asson",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1461"
+    "rivermap": "https://rivermap.org/map/?inf=1461",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/43eb8350-9f76-43fb-a71b-c7d645cea70a.H"
   },
   "countries": null,
   "split": null,

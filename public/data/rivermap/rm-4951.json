@@ -54,7 +54,20 @@
     "sheet": "RiverMap",
     "row": 1455
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234291",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234291",
+        "label": "Park",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -64,7 +77,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4951"
+    "rivermap": "https://rivermap.org/map/?inf=4951",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/aefaee74-e416-4279-a4cd-aaf2ee0385af"
   },
   "countries": null,
   "split": null,

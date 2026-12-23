@@ -62,6 +62,18 @@
         "gmax": 1.6,
         "max": 2.2
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P335252001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P335252001",
+        "label": "La Corrèze à Corrèze",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=801"
+    "rivermap": "https://rivermap.org/map/?inf=801",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2c9400bf-8691-41dd-b6c0-27b740a84d95.H"
   },
   "countries": null,
   "split": null,

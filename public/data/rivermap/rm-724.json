@@ -62,6 +62,18 @@
         "gmax": 150,
         "max": 200
       }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H8350",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8350_g_1.html",
+        "label": "Podroteja I",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=724"
+    "rivermap": "https://rivermap.org/map/?inf=724",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8b00a08b-2910-4a1d-aa31-31ba720f7023.Q"
   },
   "countries": null,
   "split": null,

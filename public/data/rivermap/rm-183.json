@@ -62,6 +62,18 @@
         "gmax": 8.5,
         "max": 12
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201012",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Steeg",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=183"
+    "rivermap": "https://rivermap.org/map/?inf=183",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4ae79990-a8c2-5d11-bbaf-11d1c060dc1f.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 0.8,
         "max": 1.2
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P071401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P071401001",
+        "label": "La Diège à Chaveroche",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=827"
+    "rivermap": "https://rivermap.org/map/?inf=827",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
   },
   "countries": null,
   "split": null,

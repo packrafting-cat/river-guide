@@ -62,6 +62,18 @@
         "gmax": 1.35,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201095",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Scharnitz (Weidach)",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=992"
+    "rivermap": "https://rivermap.org/map/?inf=992",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4373167f-ed88-57cc-9f53-e1f7035eb562.H"
   },
   "countries": null,
   "split": null,

@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 309
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A414020201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A414020201",
+        "label": "La Moselotte à Vagney [Zainvillers]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=438"
+    "rivermap": "https://rivermap.org/map/?inf=438",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f78c73f6-23c5-4fd7-9990-e232c668c9e9"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 65,
         "max": 120
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K055001010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K055001010",
+        "label": "La Loire à Bas-en-Basset",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1041"
+    "rivermap": "https://rivermap.org/map/?inf=1041",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ae3d6ce3-1fe4-40aa-a4c9-dda365fca433.Q"
   },
   "countries": null,
   "split": null,

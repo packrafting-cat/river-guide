@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 688
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P361401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P361401001",
+        "label": "La Montane à Eyrein [Pont du Geai]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

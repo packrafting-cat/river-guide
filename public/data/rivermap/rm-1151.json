@@ -70,6 +70,18 @@
         "gmax": 12,
         "max": 19
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "203463",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Viehhofen",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1151"
+    "rivermap": "https://rivermap.org/map/?inf=1151",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e0d275f9-d0a8-4a1b-abf7-c59fbae06876.Q"
   },
   "countries": null,
   "split": null,

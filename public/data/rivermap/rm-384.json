@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 300
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W271000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W271000101",
+        "label": "La Romanche à Mizoën [Chambon amont] - EDF",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=384"
+    "rivermap": "https://rivermap.org/map/?inf=384",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/aa07a456-1dfd-36f2-a563-04873a66240a"
   },
   "countries": null,
   "split": null,

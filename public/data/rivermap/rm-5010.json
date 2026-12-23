@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q700291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q700291001",
+        "label": "Le Gave d'Oloron à Oloron-Sainte-Marie [Pont SNCF]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5010"
+    "rivermap": "https://rivermap.org/map/?inf=5010",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
   },
   "countries": null,
   "split": null,

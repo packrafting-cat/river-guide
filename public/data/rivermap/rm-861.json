@@ -62,6 +62,18 @@
         "gmax": 1.7,
         "max": 2
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y830000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y830000101",
+        "label": "La Gravona à Peri",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=861"
+    "rivermap": "https://rivermap.org/map/?inf=861",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39199128-edf9-42e3-bc0c-e3a8ffee5b15.H"
   },
   "countries": null,
   "split": null,

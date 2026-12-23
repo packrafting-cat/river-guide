@@ -62,6 +62,18 @@
         "gmax": 15,
         "max": 20
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "203265",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Schwaighofbrücke",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=908"
+    "rivermap": "https://rivermap.org/map/?inf=908",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6ba89833-6908-45ec-8353-974c1e646eb1.Q"
   },
   "countries": null,
   "split": null,

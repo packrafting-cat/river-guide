@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 533
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201848",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Hörbrunn",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=520"
+    "rivermap": "https://rivermap.org/map/?inf=520",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ee35bdc7-d9cd-5282-85ea-3d481b1443a5"
   },
   "countries": null,
   "split": null,

@@ -70,6 +70,18 @@
         "gmax": 3,
         "max": 3.3
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201293",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Perjen",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=259"
+    "rivermap": "https://rivermap.org/map/?inf=259",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d4f91c1f-9d50-5411-855f-79498dece885.H"
   },
   "countries": null,
   "split": null,

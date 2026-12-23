@@ -62,6 +62,18 @@
         "gmax": 13,
         "max": 25
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V241403001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V241403001",
+        "label": "La Bienne à Morez",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1144"
+    "rivermap": "https://rivermap.org/map/?inf=1144",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2fe31ef5-5f25-3e5b-80ae-8606c096b403.Q"
   },
   "countries": null,
   "split": null,

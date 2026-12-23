@@ -62,6 +62,18 @@
         "gmax": 0.8,
         "max": 0.95
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "203323",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Golling",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=546"
+    "rivermap": "https://rivermap.org/map/?inf=546",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cba91b0d-de56-55e0-b74c-e21c7dbd1e95.H"
   },
   "countries": null,
   "split": null,

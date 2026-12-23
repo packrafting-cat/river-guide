@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 311
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y600203001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y600203001",
+        "label": "Le Var à Villeneuve-d'Entraunes [Pont d'Enaux]",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 7,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=400"
+    "rivermap": "https://rivermap.org/map/?inf=400",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/17f1cff9-1d45-43b7-b817-9a42e58d5560"
   },
   "countries": null,
   "split": null,

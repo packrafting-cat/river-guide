@@ -62,6 +62,18 @@
         "gmax": 25,
         "max": 50
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V292401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V292401001",
+        "label": "L'Albarine à Saint-Rambert-en-Bugey",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=977"
+    "rivermap": "https://rivermap.org/map/?inf=977",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7715d01f-994e-4236-a372-38619d1731f5.Q"
   },
   "countries": null,
   "split": null,

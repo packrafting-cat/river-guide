@@ -62,6 +62,18 @@
         "gmax": 11,
         "max": 14
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U234502001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U234502001",
+        "label": "La Savoureuse à Giromagny",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=982"
+    "rivermap": "https://rivermap.org/map/?inf=982",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a9970b64-30b1-4d55-adc3-a5806759a1fa.Q"
   },
   "countries": null,
   "split": null,

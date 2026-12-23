@@ -76,6 +76,18 @@
         "gmax": 30,
         "max": 60
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W010000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W010000101",
+        "label": "L'Isère à Landry",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -87,7 +99,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=327"
+    "rivermap": "https://rivermap.org/map/?inf=327",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/92386f45-37ac-3ea4-b96b-c83d6d7f8875.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 25,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O038401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O038401001",
+        "label": "L'Arac à Soulan [Freychet]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1320"
+    "rivermap": "https://rivermap.org/map/?inf=1320",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d5ddbf8e-bc29-3711-9316-3db773cfe6d7.Q"
   },
   "countries": null,
   "split": null,

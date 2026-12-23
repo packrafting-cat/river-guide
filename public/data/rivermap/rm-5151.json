@@ -62,6 +62,18 @@
         "gmax": 30,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V352401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V352401001",
+        "label": "La Cance à Sarras",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5151"
+    "rivermap": "https://rivermap.org/map/?inf=5151",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cfa38912-2c20-4797-bf19-12ff883f9b62.Q"
   },
   "countries": null,
   "split": null,

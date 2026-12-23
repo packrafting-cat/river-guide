@@ -62,6 +62,18 @@
         "gmax": 1.4,
         "max": 2.4
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234178",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234178",
+        "label": "Camisky",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4848"
+    "rivermap": "https://rivermap.org/map/?inf=4848",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e963f6be-b59d-556b-b422-0776bf1e3787.H"
   },
   "countries": null,
   "split": null,

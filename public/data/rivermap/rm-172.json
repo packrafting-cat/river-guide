@@ -62,6 +62,18 @@
         "gmax": 13,
         "max": 20
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200246",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Hopfreben",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=172"
+    "rivermap": "https://rivermap.org/map/?inf=172",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/53f753c8-a9a8-551f-b290-b3a3f0ae661c.Q"
   },
   "countries": null,
   "split": null,

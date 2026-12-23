@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 642
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y203002101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y203002101",
+        "label": "La Vis à Rogues - Madières",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=721"
+    "rivermap": "https://rivermap.org/map/?inf=721",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5a1fc01b-3ea2-3bba-ac61-1ef8948d03e0"
   },
   "countries": null,
   "split": null,

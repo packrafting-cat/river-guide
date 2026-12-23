@@ -279,10 +279,10 @@
         42.323656,
         1.065907
       ],
-      "km": 0,
+      "km": 28.23,
       "grade": "III-IV",
       "done": false,
-      "track": false,
+      "track": true,
       "gps": false,
       "loop": false,
       "days": [],

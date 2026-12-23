@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": 1.4
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "14956",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14956",
+        "label": "Craighall (Perth)",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4825"
+    "rivermap": "https://rivermap.org/map/?inf=4825",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/254d4d1e-8593-5e71-923d-2ce85378da66.H"
   },
   "countries": null,
   "split": null,

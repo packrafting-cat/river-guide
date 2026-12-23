@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 951
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "X105000302",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X105000302",
+        "label": "La Méouge à Châteauneuf-de-Chabre [Pommet - EDF]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -56,7 +69,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1105"
+    "rivermap": "https://rivermap.org/map/?inf=1105",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/01d128e7-3b05-305d-b36e-e769c268e3d6"
   },
   "countries": null,
   "split": null,

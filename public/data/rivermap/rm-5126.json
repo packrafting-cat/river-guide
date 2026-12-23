@@ -62,6 +62,18 @@
         "gmax": 1.1,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W101401002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W101401002",
+        "label": "L'Arc à Lanslebourg-Mont-Cenis",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5126"
+    "rivermap": "https://rivermap.org/map/?inf=5126",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8cebb2d3-cb2d-403b-ad81-cc3c93b3b3ee.H"
   },
   "countries": null,
   "split": null,

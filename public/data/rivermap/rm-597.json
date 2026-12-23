@@ -62,6 +62,18 @@
         "gmax": 1.5,
         "max": 1.9
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y862000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y862000101",
+        "label": "Le Taravo à Zigliara [Pont d'Abra]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=597"
+    "rivermap": "https://rivermap.org/map/?inf=597",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5eb70f6d-d61a-3881-923d-c37150b54758.H"
   },
   "countries": null,
   "split": null,

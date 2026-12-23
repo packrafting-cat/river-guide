@@ -62,6 +62,18 @@
         "gmax": 6,
         "max": 8
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K212301002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K212301002",
+        "label": "Le Chapeauroux à Pierrefiche - Pont de Baves",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 4,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1215"
+    "rivermap": "https://rivermap.org/map/?inf=1215",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23.Q"
   },
   "countries": null,
   "split": null,

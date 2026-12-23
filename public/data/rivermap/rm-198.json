@@ -62,6 +62,18 @@
         "gmax": 21.5,
         "max": 35
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V202401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V202401001",
+        "label": "La Saine à Foncine-le-Bas",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=198"
+    "rivermap": "https://rivermap.org/map/?inf=198",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7416000d-640a-4542-b196-0c8cddad09bd.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 0.7,
         "max": 0.9
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y340403001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y340403001",
+        "label": "Le Vidourle à Saint-Hippolyte-du-Fort",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1253"
+    "rivermap": "https://rivermap.org/map/?inf=1253",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/25af3ad8-ba46-48ba-b694-14e45dd1439b.H"
   },
   "countries": null,
   "split": null,

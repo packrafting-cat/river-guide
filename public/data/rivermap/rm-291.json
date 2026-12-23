@@ -62,6 +62,18 @@
         "gmax": 4,
         "max": 6
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U201201001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U201201001",
+        "label": "Le Doubs à Labergement-Sainte-Marie",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -149,7 +161,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=291"
+    "rivermap": "https://rivermap.org/map/?inf=291",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d8e47790-40ad-4dfe-af00-25132be06200.Q"
   },
   "countries": null,
   "split": null,

@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 328
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W280402001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W280402001",
+        "label": "La Gresse à Gresse-en-Vercors [Pont Jacquet]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

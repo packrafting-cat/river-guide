@@ -70,6 +70,18 @@
         "gmax": 200,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V501401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V501401001",
+        "label": "L'Ardèche à Vogüé",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1334"
+    "rivermap": "https://rivermap.org/map/?inf=1334",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/452e1baf-3ac5-4462-ae92-4fbc2bcfd51b.Q"
   },
   "countries": null,
   "split": null,

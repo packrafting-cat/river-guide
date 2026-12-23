@@ -62,6 +62,18 @@
         "gmax": 8,
         "max": 14
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K067331001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K067331001",
+        "label": "La Coise à Saint-Médard-en-Forez - Moulin Brûlé",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=839"
+    "rivermap": "https://rivermap.org/map/?inf=839",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e81c339a-feba-41d8-b4c0-9be6d683ba6a.Q"
   },
   "countries": null,
   "split": null,

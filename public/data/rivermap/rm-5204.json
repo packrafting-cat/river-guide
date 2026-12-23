@@ -62,6 +62,18 @@
         "gmax": 2,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O308435001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O308435001",
+        "label": "La Mimente à Cassagnas",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5204"
+    "rivermap": "https://rivermap.org/map/?inf=5204",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/12760159-6679-4b1f-b5c8-f199fc84538d.H"
   },
   "countries": null,
   "split": null,

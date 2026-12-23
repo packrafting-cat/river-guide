@@ -62,6 +62,18 @@
         "gmax": 1.8,
         "max": 2.4
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "205864",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Klaus an der Pyhrnbahn",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=929"
+    "rivermap": "https://rivermap.org/map/?inf=929",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5181d873-3b0b-56d4-940d-556a3b4ab1ad.H"
   },
   "countries": null,
   "split": null,

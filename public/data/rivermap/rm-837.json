@@ -62,6 +62,18 @@
         "gmax": 15,
         "max": 40
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P350251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P350251001",
+        "label": "La Corrèze à Tulle [Pont des soldats]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=837"
+    "rivermap": "https://rivermap.org/map/?inf=837",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5dbd49ba-c07b-4975-9118-c7be686e64bb.Q"
   },
   "countries": null,
   "split": null,

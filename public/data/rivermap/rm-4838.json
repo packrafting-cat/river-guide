@@ -62,6 +62,18 @@
         "gmax": 1.4,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "14958",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/14958",
+        "label": "Killiecrankie",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4838"
+    "rivermap": "https://rivermap.org/map/?inf=4838",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0f938091-7b03-4345-968b-dd0e7ed89b53.H"
   },
   "countries": null,
   "split": null,

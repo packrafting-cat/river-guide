@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 398
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "U242526002",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/U242526002",
+        "label": "Le Cusancin à Baume-les-Dames - La Lavenne",
+        "note": "Estación oficial del mismo río que está cerca del tramo (a unos 2,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

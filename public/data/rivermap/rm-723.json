@@ -62,6 +62,18 @@
         "gmax": 15,
         "max": 20
       }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H4050",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H4050_g_1.html",
+        "label": "Preska",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=723"
+    "rivermap": "https://rivermap.org/map/?inf=723",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/2461ea37-2c4d-49be-8cf9-976af7abb251.Q"
   },
   "countries": null,
   "split": null,

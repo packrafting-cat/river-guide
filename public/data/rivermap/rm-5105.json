@@ -62,6 +62,18 @@
         "gmax": null,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "W103000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W103000101",
+        "label": "L'Arc à Orelle [aval Pont des Chèvres] - DREAL",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5105"
+    "rivermap": "https://rivermap.org/map/?inf=5105",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/39e1d82a-f17e-4d56-b93a-66ce433625cc.H"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 2.4,
         "max": 2.5
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "206029",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Haid",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1071"
+    "rivermap": "https://rivermap.org/map/?inf=1071",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/aacb01bf-cff1-5f0a-8672-0abe4edcc569.H"
   },
   "countries": null,
   "split": null,

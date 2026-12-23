@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O048401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O048401001",
+        "label": "Le Lez à Engomer [Balaguères]",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5212"
+    "rivermap": "https://rivermap.org/map/?inf=5212",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f018c9c8-728a-4ebb-9c33-6199597f37de.Q"
   },
   "countries": null,
   "split": null,

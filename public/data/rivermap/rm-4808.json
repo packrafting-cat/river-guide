@@ -62,6 +62,18 @@
         "gmax": 0.9,
         "max": 1.15
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "8402",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/8402",
+        "label": "Hermitage",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4808"
+    "rivermap": "https://rivermap.org/map/?inf=4808",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ed14eafb-a25c-5040-86ed-3dbb5e4c39ab.H"
   },
   "countries": null,
   "split": null,

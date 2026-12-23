@@ -62,6 +62,18 @@
         "gmax": 1.1,
         "max": 1.45
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O306404001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O306404001",
+        "label": "Le Tarnon à Vebron",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=712"
+    "rivermap": "https://rivermap.org/map/?inf=712",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1df32cd2-bff2-4d86-b349-e444b6419912.H"
   },
   "countries": null,
   "split": null,

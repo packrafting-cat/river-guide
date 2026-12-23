@@ -62,6 +62,18 @@
         "gmax": 12,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y643401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y643401001",
+        "label": "L'Esteron au Broc [La Clave]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=413"
+    "rivermap": "https://rivermap.org/map/?inf=413",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0ca80546-7cdc-3bf2-abdc-c3d1c65870a2.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 35,
         "max": 55
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "200261",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Mellau",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=173"
+    "rivermap": "https://rivermap.org/map/?inf=173",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7478ed2a-0b47-5de8-ad68-d04beebc8873.Q"
   },
   "countries": null,
   "split": null,

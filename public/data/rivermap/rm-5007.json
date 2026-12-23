@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": 1.6
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Q741291001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q741291001",
+        "label": "Le Gave d'Oloron à Escos",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 6,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5007"
+    "rivermap": "https://rivermap.org/map/?inf=5007",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
   },
   "countries": null,
   "split": null,

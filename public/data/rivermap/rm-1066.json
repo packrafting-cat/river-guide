@@ -62,6 +62,18 @@
         "gmax": 2.15,
         "max": 2.25
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "204933",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Teufelmühle",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 7,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1066"
+    "rivermap": "https://rivermap.org/map/?inf=1066",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b0439a92-f831-362b-9466-bdaa4057f40d.H"
   },
   "countries": null,
   "split": null,

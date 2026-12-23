@@ -62,6 +62,18 @@
         "gmax": 0.6,
         "max": 0.9
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O375401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O375401001",
+        "label": "Le Rance à Saint-Sernin-sur-Rance",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1004"
+    "rivermap": "https://rivermap.org/map/?inf=1004",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cd8732bf-c1b9-4909-8886-b8902ff40c2e.H"
   },
   "countries": null,
   "split": null,

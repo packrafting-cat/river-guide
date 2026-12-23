@@ -62,6 +62,18 @@
         "gmax": 2.3,
         "max": 3
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "P011501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/P011501001",
+        "label": "Le Burande à la Tour-d'Auvergne",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=893"
+    "rivermap": "https://rivermap.org/map/?inf=893",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d92e80d1-ffe2-3f03-b70f-880243444630.Q"
   },
   "countries": null,
   "split": null,

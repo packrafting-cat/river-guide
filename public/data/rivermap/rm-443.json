@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 306
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A212020001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A212020001",
+        "label": "La Weiss à Kaysersberg",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
@@ -60,7 +73,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=443"
+    "rivermap": "https://rivermap.org/map/?inf=443",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f8e77c05-9c17-4744-9ab7-1cee12c46ccc"
   },
   "countries": null,
   "split": null,

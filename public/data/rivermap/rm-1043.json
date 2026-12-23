@@ -62,6 +62,18 @@
         "gmax": 35,
         "max": 50
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K287191001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K287191001",
+        "label": "La Dore à Saint-Gervais-sous-Meymont [Maison du Parc/Giroux-Dore]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -255,7 +267,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1043"
+    "rivermap": "https://rivermap.org/map/?inf=1043",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0f454ee8-d783-48b1-bd28-c6057e547cee.Q"
   },
   "countries": null,
   "split": null,

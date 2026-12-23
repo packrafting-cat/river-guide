@@ -62,6 +62,18 @@
         "gmax": 30,
         "max": 50
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "231795",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Bozenau",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=175"
+    "rivermap": "https://rivermap.org/map/?inf=175",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7478ed2a-0b47-5de8-ad68-d04beebc8873.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 0.8,
         "max": 1
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "212647",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Mauthen",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 9,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=666"
+    "rivermap": "https://rivermap.org/map/?inf=666",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8c474d9e-8c41-53d0-a897-ed5cb2880d50.H"
   },
   "countries": null,
   "split": null,

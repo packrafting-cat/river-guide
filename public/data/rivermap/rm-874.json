@@ -62,6 +62,18 @@
         "gmax": 10,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K011403001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K011403001",
+        "label": "La Gazeille à Chadron - Colempce Bas",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=874"
+    "rivermap": "https://rivermap.org/map/?inf=874",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0ba1d4a1-3855-4438-88f5-37b06073bde6.Q"
   },
   "countries": null,
   "split": null,

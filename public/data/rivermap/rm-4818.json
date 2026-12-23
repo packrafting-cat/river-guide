@@ -70,6 +70,18 @@
         "gmax": 1,
         "max": 1.2
       }
+    ],
+    "references": [
+      {
+        "src": "sepa",
+        "id": "234274",
+        "api": true,
+        "name": "SEPA (Escocia)",
+        "url": "https://waterlevels.sepa.org.uk/Station/234274",
+        "label": "Mar Lodge",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -81,7 +93,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4818"
+    "rivermap": "https://rivermap.org/map/?inf=4818",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cae40449-807f-4d72-ac4e-b16ecdec51b5.H"
   },
   "countries": null,
   "split": null,

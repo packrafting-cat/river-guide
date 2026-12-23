@@ -62,6 +62,18 @@
         "gmax": 2.3,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V414521101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V414521101",
+        "label": "L'Eyrieux à Beauvène [Pont de Chervil]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4969"
+    "rivermap": "https://rivermap.org/map/?inf=4969",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/431abecd-23f0-413a-a248-3720145c28da.H"
   },
   "countries": null,
   "split": null,

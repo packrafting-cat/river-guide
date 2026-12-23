@@ -62,6 +62,18 @@
         "gmax": 50,
         "max": 70
       }
+    ],
+    "references": [
+      {
+        "src": "arso",
+        "id": "H3180",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H3180_g_1.html",
+        "label": "Podhom",
+        "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=739"
+    "rivermap": "https://rivermap.org/map/?inf=739",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9.Q"
   },
   "countries": null,
   "split": null,

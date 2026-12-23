@@ -62,6 +62,18 @@
         "gmax": 0.9,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "Y842000201",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y842000201",
+        "label": "Le Prunelli à Cauro - Pont de l'Auberge",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=863"
+    "rivermap": "https://rivermap.org/map/?inf=863",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/925f165f-ea3f-3aa1-9f6f-379512789e8f.H"
   },
   "countries": null,
   "split": null,

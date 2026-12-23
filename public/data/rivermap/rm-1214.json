@@ -62,6 +62,18 @@
         "gmax": 12,
         "max": 18
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K217302001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K217302001",
+        "label": "Le Chapeauroux à Saint-Bonnet-de-Montauroux",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1214"
+    "rivermap": "https://rivermap.org/map/?inf=1214",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23.Q"
   },
   "countries": null,
   "split": null,

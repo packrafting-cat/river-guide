@@ -62,6 +62,18 @@
         "gmax": 3.3,
         "max": 4
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "201624",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Innsbruck-Reichenau",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=527"
+    "rivermap": "https://rivermap.org/map/?inf=527",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/c2f6bb23-390f-517f-a7f2-bd985a5df689.H"
   },
   "countries": null,
   "split": null,

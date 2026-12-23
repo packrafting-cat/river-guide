@@ -62,6 +62,18 @@
         "gmax": 10,
         "max": 15
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V151501001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V151501001",
+        "label": "Le Guiers Vif à Saint-Christophe-sur-Guiers [Pont Saint-Martin]",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=337"
+    "rivermap": "https://rivermap.org/map/?inf=337",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7280daba-b76b-36c3-930d-59f8636e83dd.Q"
   },
   "countries": null,
   "split": null,

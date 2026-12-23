@@ -46,7 +46,20 @@
     "sheet": "RiverMap",
     "row": 377
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "A105003001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/A105003001",
+        "label": "L'Ill à Altkirch",
+        "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

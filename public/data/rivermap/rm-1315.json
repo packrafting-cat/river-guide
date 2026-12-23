@@ -62,6 +62,18 @@
         "gmax": 0.25,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "O114462001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O114462001",
+        "label": "Le Vicdessos à Vicdessos",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=1315"
+    "rivermap": "https://rivermap.org/map/?inf=1315",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/07289a72-e224-440d-b5d6-cbc432e69ec4.H"
   },
   "countries": null,
   "split": null,

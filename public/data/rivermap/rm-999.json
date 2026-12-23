@@ -62,6 +62,18 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "202127",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Klamm",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -78,7 +90,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=999"
+    "rivermap": "https://rivermap.org/map/?inf=999",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/bdc2409a-2f58-518f-9bad-11a34b6b49a0.Q"
   },
   "countries": null,
   "split": null,

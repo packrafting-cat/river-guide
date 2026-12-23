@@ -62,6 +62,18 @@
         "gmax": 25,
         "max": 50
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "V033401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V033401001",
+        "label": "La Dranse à Reyvroz [Bioge]",
+        "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
+        "unconfirmed": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=302"
+    "rivermap": "https://rivermap.org/map/?inf=302",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b49e45e5-73ce-3e0d-ade8-945e713307c5.Q"
   },
   "countries": null,
   "split": null,

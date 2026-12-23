@@ -73,7 +73,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=221"
+    "rivermap": "https://rivermap.org/map/?inf=221",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/422e1f3c-f920-5984-9a3a-dee4f4c6676b.Q"
   },
   "countries": null,
   "split": null,

@@ -62,6 +62,18 @@
         "gmax": 0.0024,
         "max": null
       }
+    ],
+    "references": [
+      {
+        "src": "hubeau",
+        "id": "K003002010",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/K003002010",
+        "label": "La Loire à Issarlès - Pont de La Borie (Amont) - DREAL CVL",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=5220"
+    "rivermap": "https://rivermap.org/map/?inf=5220",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6c343b24-52a4-4332-b9cf-c2da2fb7ef78.H"
   },
   "countries": null,
   "split": null,

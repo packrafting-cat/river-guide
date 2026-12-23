@@ -62,6 +62,18 @@
         "gmax": 1.2,
         "max": 1.5
       }
+    ],
+    "references": [
+      {
+        "src": "ehyd",
+        "id": "203976",
+        "api": true,
+        "name": "ehyd.gv.at (Austria)",
+        "url": "https://ehyd.gv.at",
+        "label": "Kendlbruck",
+        "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,
@@ -73,7 +85,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4990"
+    "rivermap": "https://rivermap.org/map/?inf=4990",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d6f44d46-66b9-41f6-8401-a4f8b035f7d1.H"
   },
   "countries": null,
   "split": null,
