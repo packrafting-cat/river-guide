@@ -6,7 +6,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const when = (t) => new Date(t * 1000).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-let people = [], max = 2;
+let people = [], accounts = [], max = 2;
 
 function say(text, err) { const m = $('#msg'); m.textContent = text; m.className = `msg${err ? ' err' : ''}`; m.hidden = !text; }
 /** Hace un cambio con el botón bloqueado, avisa del resultado y vuelve a leer la página. */
@@ -32,11 +32,12 @@ $('#close').onclick = () => $('#link').close();
 
 async function load() {
   $('#app').hidden = false;
-  const [mine, team] = await Promise.all([me.user.id ? call('devices') : null, can('accesos') ? call('users') : null]);
+  const [mine, team, pub] = await Promise.all([me.user.id ? call('devices') : null, can('accesos') ? call('users') : null, can('accesos') ? call('cuentas') : null]);
   people = team?.users || [];
   $('#old').hidden = !(me.user.id && oldKey());
   $('#first').hidden = !!me.user.id || people.some((u) => u.role === 'owner' && u.devices.length);
   $('#mine').hidden = !mine; $('#team').hidden = !team || !$('#first').hidden;
+  accounts = pub?.accounts || []; $('#public').hidden = !pub; paintAccounts();
   if (mine) {
     max = mine.max;
     const n = mine.devices.length;
@@ -90,5 +91,46 @@ $('#firstForm').onsubmit = async (ev) => {
 };
 $('#oldCopy').onclick = async () => { try { await navigator.clipboard.writeText(oldKey()); say('Clave copiada. Pégala en tu gestor de contraseñas antes de borrarla.'); } catch { say('Este navegador no deja copiarla.', true); } };
 $('#oldDel').onclick = () => { if (confirm('¿Ya tienes la clave en tu gestor de contraseñas? Si no, no la podrás recuperar de aquí.')) { forgetOldKey(); $('#old').hidden = true; say('Clave borrada de este navegador.'); } };
+
+// ---------- Cuentas públicas ----------
+const plain = (v) => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const many = (n) => (n ? `${n} ${n === 1 ? 'aportación' : 'aportaciones'}` : 'sin aportaciones');
+function paintAccounts() {
+  const q = plain($('#pubQ').value), list = accounts.filter((a) => plain(a.name).includes(q));
+  $('#pubList').innerHTML = list.map((a) => `<div class="dev"><span>${esc(a.name)}<small>Alta el ${day(a.created)} · ${many(a.n)}</small></span><button type="button" class="no" data-wipe="${esc(a.id)}" aria-label="Borrar la cuenta de ${esc(a.name)}">Borrar…</button></div>`).join('')
+    || `<p class="muted">${accounts.length ? 'Ninguna cuenta con ese nombre.' : 'Todavía no hay cuentas.'}</p>`;
+}
+$('#pubQ').oninput = paintAccounts;
+const STATE = { open: 'pendiente', pending: 'pendiente', ok: 'publicada', done: 'aplicada', rejected: 'descartada', gone: 'ya no está', superseded: 'sustituida', approved: 'aprobada', imported: 'en la hoja' };
+const group = (g) => (g.items.length ? `<li><details><summary>${esc(g.label)}: <b>${g.n}</b></summary><ul>${g.items.map((x) => `<li>${esc(x.title)}${x.text ? ` · ${esc(x.text)}` : ''} <small>${esc([STATE[x.status] || '', String(x.created || '').slice(0, 10).split('-').reverse().join('/')].filter(Boolean).join(' · '))}</small></li>`).join('')}${g.n > g.items.length ? `<li>y ${g.n - g.items.length} más</li>` : ''}</ul></details></li>` : `<li>${esc(g.label)}: <b>${g.n}</b></li>`);
+let wiping = null;
+$('#pubList').onclick = async (ev) => {
+  const b = ev.target.closest('[data-wipe]');
+  if (!b) return;
+  b.disabled = true; say('');
+  try {
+    const { user, groups, kept } = await call(`cuentas/${b.dataset.wipe}`);
+    wiping = user;
+    $('#wipeT').textContent = `Borrar la cuenta de ${user.name}`;
+    $('#wipeB').innerHTML = `<p>Se borran su nombre, su email, sus dispositivos, sus gotas y ${groups.length ? 'esto:' : 'su actividad. No tiene aportaciones.'}</p>${groups.length ? `<ul>${groups.map(group).join('')}</ul>` : ''}
+      ${kept.length ? `<p><b>Se queda en la guía, sin unir a su cuenta:</b></p><ul>${kept.map(group).join('')}</ul>` : ''}
+      <p class="muted">No incluye lo que enviara sin haber entrado en su cuenta, ni los cambios ya aplicados en fichas de compañeros.</p><p><b>No se puede deshacer.</b></p>`;
+    $('#wipeL').textContent = `Escribe «${user.name}» para confirmar`;
+    $('#wipeF').reset(); $('#wipeF .msg').hidden = true; $('#wipeF .off').disabled = true;
+    $('#wipe').showModal();
+  } catch (e) { say(e.message, true); } finally { b.disabled = false; }
+};
+$('#wipeF').oninput = (ev) => { $('#wipeF .off').disabled = ev.target.value.trim() !== wiping?.name; };
+$('#wipeF [data-x]').onclick = () => $('#wipe').close();
+$('#wipeF').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const b = $('#wipeF .off'), m = $('#wipeF .msg'), u = wiping;
+  if (b.disabled || $('#wipeF').elements.name.value.trim() !== u.name) return;
+  b.disabled = true; m.hidden = true;
+  try {
+    await sensitive(`cuentas/${u.id}/borrar`, 'POST', { name: u.name });
+    $('#wipe').close(); await load(); say(`La cuenta de ${u.name} se ha borrado.`);
+  } catch (e) { m.textContent = e.message; m.hidden = false; b.disabled = false; }
+};
 
 gate(null, load);
