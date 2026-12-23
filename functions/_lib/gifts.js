@@ -52,11 +52,12 @@ export function normalizeGift(b) {
 }
 
 const USED = "(SELECT COUNT(*) FROM gift_orders o WHERE o.gift = g.id AND o.status <> 'cancelled')";
+const PENDING = "(SELECT COUNT(*) FROM gift_orders o WHERE o.gift = g.id AND o.status IN ('open', 'ready'))";
 const left = (g) => (g.units === null ? null : Math.max(0, g.units - g.used));
 /** all: también los borradores, para administración. member: con precio de socio (full es el normal). */
 export async function giftList(db, all = false, member = false) {
-  const { results } = await db.prepare(`SELECT g.*, ${USED} AS used FROM gifts g ${all ? '' : 'WHERE g.active = 1'} ORDER BY g.price, g.id`).all();
-  return results.map((g) => ({ id: g.id, name: g.name, about: g.about, price: priceFor(g.price, member), ...(member ? { full: g.price } : {}), physical: !!g.physical, left: left(g), ...(all ? { units: g.units, used: g.used, active: !!g.active } : {}) }));
+  const { results } = await db.prepare(`SELECT g.*, ${USED} AS used${all ? `, ${PENDING} AS pending` : ''} FROM gifts g ${all ? '' : 'WHERE g.active = 1'} ORDER BY g.price, g.id`).all();
+  return results.map((g) => ({ id: g.id, name: g.name, about: g.about, price: priceFor(g.price, member), ...(member ? { full: g.price } : {}), physical: !!g.physical, left: left(g), ...(all ? { units: g.units, used: g.used, pending: g.pending, active: !!g.active } : {}) }));
 }
 
 /** Lo que una cuenta ha gastado, para el saldo. */

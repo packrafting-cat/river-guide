@@ -88,10 +88,14 @@ test('entrega, nota para la persona y borrado de la cuenta', async () => {
   const { go, add, env } = await site({ ana: 500 });
   const id = await add({ name: 'Cuota', price: 100 });
   const [a, b] = [(await go('canjear', 'ana', 'POST', { gift: id })).j.order, (await go('canjear', 'ana', 'POST', { gift: id })).j.order];
+  const count = async () => { const g = (await go('admin', 'admin')).j.gifts.find((x) => x.id === id); return [g.used, g.pending]; };
+  assert.deepEqual(await count(), [2, 2]);
   await go(`admin/canje/${a.id}`, 'admin', 'POST', { status: 'ready', note: 'En el próximo encuentro' });
   assert.equal((await go(`cancelar/${a.id}`, 'ana', 'POST', {})).s, 409, 'ya preparado');
   assert.equal((await go('', 'ana')).j.orders.find((x) => x.id === a.id).note, 'En el próximo encuentro');
   await go(`admin/canje/${a.id}`, 'admin', 'POST', { status: 'done' });
+  assert.deepEqual(await count(), [2, 1], 'lo entregado cuenta como canjeado, pero ya no está por entregar');
+  assert.equal((await go('', 'ana')).j.gifts[0].pending, undefined, 'solo para administración');
   assert.equal((await go('admin', 'admin')).j.orders[0].person, 'ana');
   await deleteAccount(env.DB, 'ana');
   assert.deepEqual(env.DB.sql.prepare('SELECT uid, status FROM gift_orders ORDER BY id').all().map((x) => [x.uid, x.status]), [['', 'done'], ['', 'cancelled']]);

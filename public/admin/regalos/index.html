@@ -13,7 +13,7 @@
     header { background: #0d4f6c; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     header h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; }
     header a { color: #fff; }
-    main { max-width: 760px; margin: 0 auto; padding: 14px 14px 90px; }
+    main { max-width: 860px; margin: 0 auto; padding: 14px 14px 90px; }
     button, select, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer; background: #dfe8ec; color: #1d2b33; text-decoration: none; display: inline-flex; align-items: center; }
     button:disabled { opacity: .5; cursor: default; }
     :focus-visible { outline: 3px solid #e7a400; outline-offset: 2px; }
@@ -38,6 +38,16 @@
     form.item { display: grid; gap: 10px; } form.item label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; } form.item label.chk { display: flex; align-items: center; gap: 10px; min-height: 44px; }
     form.item input:not([type=checkbox]), .note { width: 100%; font: inherit; padding: 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; } input[type=checkbox] { width: 22px; height: 22px; }
     .code { font: 700 17px ui-monospace, monospace; } .live { border-left-color: #237046; }
+    .states { display: flex; gap: 8px; flex-wrap: wrap; } .states [aria-pressed=true] { background: #0d4f6c; color: #fff; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+    .filters label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+    .filters input, .filters select { width: 100%; min-height: 44px; font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; }
+    .bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 8px 0; } .bar p { margin: 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; box-shadow: 0 1px 2px #0002; font-size: 15px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e3eaed; } th { font-size: 13px; color: #52626c; } tr:last-child td { border-bottom: 0; }
+    td.gift { overflow-wrap: anywhere; } td small { display: block; color: #52626c; font-size: 14px; } td small.phone { display: none; }
+    .num { text-align: right; } .num, .nowrap { white-space: nowrap; } .tag { display: inline-block; border-radius: 99px; padding: 2px 10px; font-size: 13px; white-space: nowrap; background: #e3e8eb; color: #40515c; } .tag.yes { background: #d9efe2; color: #17553a; }
+    @media (max-width: 640px) { .wide { display: none; } td small.phone { display: block; margin-top: 4px; } .filters { grid-template-columns: 1fr 1fr; } td button { padding: 10px; } }
   </style>
 </head>
 <body>
@@ -45,10 +55,21 @@
     <button type="button" id="conn" class="off">○ Sin entrar</button></header>
   <main>
     <p id="msg" role="status" aria-live="polite"></p>
+    <section><h2>Regalos</h2>
+      <p class="meta">En la web solo se ven los activados. Aquí puedes verlos todos.</p>
+      <div class="states" id="states" role="group" aria-label="Estado"></div>
+      <div class="filters" id="filters">
+        <label>Buscar<input type="search" name="q" placeholder="Nombre o descripción"></label>
+        <label>Tipo<select name="kind"><option value="">Todos</option><option value="physical">Para entregar</option><option value="other">Sin entrega</option></select></label>
+        <label>Unidades<select name="stock"><option value="">Todas</option><option value="left">Quedan</option><option value="out">Agotados</option><option value="free">Sin límite</option></select></label>
+        <label>Canjes<select name="orders"><option value="">Todos</option><option value="pending">Por entregar</option><option value="some">Con canjes</option><option value="none">Sin canjes</option></select></label>
+        <label>Ordenar por<select name="sort"><option value="price">Precio</option><option value="name">Nombre</option><option value="used">Más canjeados</option></select></label>
+      </div>
+      <div class="bar"><p class="meta" id="count" role="status"></p><button type="button" id="add">Añadir un regalo</button></div>
+      <div id="gifts"></div><div id="editor"></div></section>
     <section><h2>Canjes por entregar</h2><div id="orders"></div></section>
     <details id="closed" hidden><summary>Entregados y cancelados</summary><div></div></details>
-    <section><h2>Regalos</h2><p class="meta">Solo se ven los activados. Cambiar el precio no afecta a lo ya canjeado.</p><div id="gifts"></div><button type="button" id="add">Añadir un regalo</button></section>
   </main>
-  <script type="module" src="/admin/regalos/regalos.js?v=1"></script>
+  <script type="module" src="/admin/regalos/regalos.js?v=2"></script>
 </body>
 </html>
