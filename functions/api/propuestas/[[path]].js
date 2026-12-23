@@ -19,6 +19,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
+import { askFicha } from '../../_lib/ai-ficha.js';
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
@@ -177,13 +178,6 @@ Reglas:
 - logistics: cómo se organiza (alquiler, lanzadera, permisos, refugios…), solo lo que diga el texto. Precios solo si son útiles, como orientación.
 - privateNotes: lo que sea personal o no deba publicarse (nombres de acompañantes, anécdotas), resumido.`;
 
-function parseAiJson(t) {
-  if (!t) return null;
-  if (typeof t === 'object') return t;
-  const m = String(t).match(/\{[\s\S]*\}/);
-  try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
-}
-
 /** Límite por hora compartido por la ayuda de texto y el audio. Devuelve la respuesta de error o null. */
 async function aiGate(request, env, db) {
   if (!env.AI) return json({ error: 'La ayuda con IA no está disponible ahora mismo.', code: 'no-ai' }, 501);
@@ -236,15 +230,12 @@ async function aiFill(request, env, db) {
   const fields = JSON.stringify(cleanFields(b.fields || {})).slice(0, 3000);
   if (!text.trim() && fields === '{}') return json({ error: 'Escribe algo sobre la ruta para que la IA pueda ayudarte.' }, 400);
   try {
-    const r = await env.AI.run(AI_MODEL, {
-      messages: [
-        { role: 'system', content: AI_SYSTEM },
-        { role: 'user', content: `Datos del GPX: ${stats}\nCampos ya rellenados: ${fields}\nTexto de quien aporta la ruta:\n${text}` },
-      ],
-      max_tokens: 1200, temperature: 0.2, response_format: { type: 'json_object' },
-    });
-    const out = parseAiJson(r?.response);
-    if (!out) return json({ error: 'La IA no ha devuelto una respuesta válida. Prueba otra vez.' }, 502);
+    const messages = [
+      { role: 'system', content: AI_SYSTEM },
+      { role: 'user', content: `Datos del GPX: ${stats}\nCampos ya rellenados: ${fields}\nTexto de quien aporta la ruta:\n${text}` },
+    ];
+    const out = await askFicha((response_format) => env.AI.run(AI_MODEL, { messages, max_tokens: 1200, temperature: 0.2, response_format }), console.warn);
+    if (!out) return json({ error: 'La IA no ha sabido ordenar este texto. Prueba otra vez o cuéntalo con más detalle.' }, 502);
     return json({ fields: cleanFields(out), model: AI_MODEL });
   } catch (e) {
     return json({ error: `La IA no ha podido responder ahora mismo (${String(e?.message || e).slice(0, 120)}).` }, 502);
