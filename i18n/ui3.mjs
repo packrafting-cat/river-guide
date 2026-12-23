@@ -1441,6 +1441,7 @@ export default [
   ["La guía la hacemos entre todos. Un minuto tuyo ayuda a quien baja el río después.", "We all make this guide together. One minute of your time helps whoever paddles the river next.", "La guia la fem entre tots. Un minut teu ajuda qui baixa el riu després.", "Ce guide, nous le faisons tous ensemble. Une minute de votre temps aide ceux qui descendront la rivière après vous.", "La guida la facciamo tutti insieme. Un tuo minuto aiuta chi scenderà il fiume dopo di te."],
   ["Qué puedes hacer hoy", "What you can do today", "Què pots fer avui", "Ce que vous pouvez faire aujourd'hui", "Cosa puoi fare oggi"],
   ["Tú", "You", "Tu", "Vous", "Tu"],
+  ["Tus logros", "Your achievements", "Els teus assoliments", "Vos réussites", "I tuoi traguardi"],
   ["Elige tus ríos", "Pick your rivers", "Tria els teus rius", "Choisissez vos rivières", "Scegli i tuoi fiumi"],
   ["Galardones", "Awards", "Guardons", "Récompenses", "Riconoscimenti"],
   ["💧 Gotas, insignias y regalos", "💧 Drops, badges and gifts", "💧 Gotes, insígnies i regals", "💧 Gouttes, badges et cadeaux", "💧 Gocce, distintivi e regali"],

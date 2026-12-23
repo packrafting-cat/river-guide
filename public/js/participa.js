@@ -176,6 +176,8 @@ function you() {
 }
 
 // ------------------------------------------------------------------ 3 · Elige tus ríos y top de la comunidad
+// En ordenador el top de la comunidad empieza plegado, para que todo quepa en la parte visible.
+let topOpen = !matchMedia('(min-width: 900px)').matches;
 let current = CATS.some((c) => c.id === location.hash.slice(1)) ? location.hash.slice(1) : 'rio', note = '';
 /** Por defecto el top 5 sale en la ficha: se pide solo, y el equipo comprueba una vez que la cuenta es de esa persona. */
 async function publish() {
@@ -204,10 +206,10 @@ function choose(focus = '') {
       <p class="pa-msg" role="status" data-msg>${note}</p>
       <p class="muted">${left ? `Te faltan ${left} categorías para la insignia «Jurado».` : 'Tienes la insignia «Jurado».'}</p>
       ${inProfile()}` : `<p>Para elegir hace falta una cuenta: así hay un voto por persona.</p><p class="pa-acts">${LOGIN}</p>`}</section>
-    <section><h3>Top de la comunidad</h3>${t.top ? `<p class="muted">Han elegido ${t.voters} personas</p><ol class="pa-top">${t.top.map((x) => `<li><b class="pa-pos">${x.place}</b><span>${label(c.type, x.item)}</span><small>${x.points} puntos</small></li>`).join('')}</ol>`
+    <details class="pa-com"${topOpen ? ' open' : ''}><summary><h3>Top de la comunidad</h3></summary>${t.top ? `<p class="muted">Han elegido ${t.voters} personas</p><ol class="pa-top">${t.top.map((x) => `<li><b class="pa-pos">${x.place}</b><span>${label(c.type, x.item)}</span><small>${x.points} puntos</small></li>`).join('')}</ol>`
     : `<p class="pa-locked"><span aria-hidden="true">🔒</span> <span>${MIN_VOTERS - t.voters === 1 ? 'Falta 1 persona para abrir este top' : `Faltan ${MIN_VOTERS - t.voters} personas para abrir este top`}</span></p><progress max="${MIN_VOTERS}" value="${t.voters}" aria-label="Personas que ya han elegido"></progress>`}
-      <p class="muted">El primero de cada persona suma 5 puntos y el quinto, 1. Puedes cambiarlos cuando quieras.</p></section></div>
-    ${awards()}`;
+      <p class="muted">El primero de cada persona suma 5 puntos y el quinto, 1. Puedes cambiarlos cuando quieras.</p>${awards()}</details></div>`;
+  el.querySelector('.pa-com').ontoggle = (e) => { topOpen = e.target.open; };
   note = '';
   el.querySelector('select').onchange = (e) => { current = e.target.value; choose('select'); };
   if (focus) el.querySelector(focus)?.focus({ preventScroll: true });
