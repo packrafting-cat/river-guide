@@ -127,7 +127,7 @@ function paint() {
   push.onclick = () => { shut(true); openPush(); };
   out.onclick = () => logout(out);
   const how = el('a', '', 'Cómo funciona'); how.href = '/?bienvenida=1';
-  how.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); shut(true); import('./bienvenida.js?v=2').then((m) => m.openWelcome()); };
+  how.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); shut(true); import('./bienvenida.js?v=3').then((m) => m.openWelcome()); };
   menu.append(who, mine, push, how, out, msg);
   b.onclick = () => {
     const open = menu.hidden;

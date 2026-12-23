@@ -1,7 +1,9 @@
 // Bienvenida: una invitación pequeña la primera vez que se abre el mapa y cinco fichas que se pueden saltar.
 // «Cómo funciona» (menú y pie) y /?bienvenida=1 las abren cuando se quiera. Las cifras y los ríos son los de ahora.
 // Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
-import { asksWelcome, examples, isPlainMap, liveCount } from './bienvenida-modelo.js?v=1';
+// Los enlaces de las fichas no cortan la guía: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
+// pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
+import { asksWelcome, examples, isPlainMap, liveCount, resumeStep } from './bienvenida-modelo.js?v=2';
 
 const KEY = 'rg-bienvenida';
 const seen = () => { try { return !!localStorage.getItem(KEY); } catch { return true; } };
@@ -14,9 +16,21 @@ const nf = (n) => Math.round(n).toLocaleString(lang, { useGrouping: 'always' });
 function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }
 function button(cls, text, onclick) { const b = el('button', cls, text); b.type = 'button'; b.onclick = onclick; return b; }
 function anchor(cls, text, href) { const a = el('a', cls, text); a.href = href; return a; }
+
+const STEP = 'rg-bienvenida-paso';
+const isApp = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'fullscreen'].some((m) => matchMedia(`(display-mode: ${m})`).matches);
+const pause = (n) => { try { sessionStorage.setItem(STEP, String(n)); } catch { /* sin almacenamiento */ } };
+const paused = () => { try { return resumeStep(sessionStorage.getItem(STEP), CARDS.length); } catch { return null; } };
+const unpause = () => { try { sessionStorage.removeItem(STEP); } catch { /* nada */ } };
+/** Enlace para mirar algo sin dejar la guía. */
+function detour(text, href) {
+  const a = anchor('bv-detour', text, href);
+  if (!isApp()) { a.target = '_blank'; a.rel = 'noopener'; a.title = 'Se abre en otra pestaña'; }
+  return a;
+}
 let styles;
 const css = () => (styles ||= new Promise((done) => {
-  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=1'; l.onload = l.onerror = done; document.head.append(l);
+  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=2'; l.onload = l.onerror = done; document.head.append(l);
 }));
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -44,7 +58,7 @@ const CARDS = [
     later('bv-live', ({ index, levels }) => {
       const n = liveCount(levels), ex = examples(index || [], levels);
       return [...(n ? [el('p', 'bv-count', el('b', '', nf(n)), ' ', el('span', '', 'tramos con el caudal en directo'))] : []),
-        ...(ex.length ? [p('En su nivel ideal ahora', 'bv-sub'), el('ul', 'bv-rivers', ...ex.map((s) => el('li', '', anchor('', `${s.r} · ${s.s}`, `/?t=${encodeURIComponent(s.id)}`), el('small', '', `${s.c} · ${s.g}`))))] : [])];
+        ...(ex.length ? [p('En su nivel ideal ahora', 'bv-sub'), el('ul', 'bv-rivers', ...ex.map((s) => el('li', '', detour(`${s.r} · ${s.s}`, `/?t=${encodeURIComponent(s.id)}`), el('small', '', `${s.c} · ${s.g}`))))] : [])];
     }),
     p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
   ] },
@@ -60,7 +74,7 @@ const CARDS = [
       ['🏅', 'Insignias', 'Junto a tu nombre, si quieres.'],
       ['🏆', 'Podios del año', 'Para quienes tienen ficha pública.'],
       ['🎁', 'Regalos', 'Canjea gotas cuando los haya.']]),
-    el('p', '', anchor('', 'Cómo funcionan las gotas y los regalos →', '/gotas/')),
+    el('p', '', detour('Cómo funcionan las gotas y los regalos →', '/gotas/')),
   ] },
   { icon: '🧭', title: '¿Por dónde empiezas?', body: (close) => [
     hasAccount() ? p('Ya tienes cuenta: lo que aportes suma gotas y te sigue en todos tus dispositivos.')
@@ -77,9 +91,10 @@ function search(close) {
 }
 
 let invite = null;
-export async function openWelcome() {
+/** start: ficha por la que se empieza. */
+export async function openWelcome(start = 0) {
   if (document.querySelector('.bv')) return;
-  invite?.remove(); invite = null; remember();
+  invite?.remove(); invite = null; remember(); unpause();
   await css();
   if (document.querySelector('.bv')) return;
   const d = el('dialog', 'bv'), close = () => d.close(), from = document.activeElement;
@@ -99,27 +114,47 @@ export async function openWelcome() {
     h.focus({ preventScroll: true });
   }
   d.append(el('div', 'bv-head', step, skip), art, h, body, el('div', 'bv-foot', back, dots, next));
-  // Un enlace a la misma página (p. ej. el mapa) navega igual, pero no debe dejar las fichas abiertas al volver atrás.
-  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('a')) close(); });
+  // Los enlaces que abren otra pestaña dejan la guía donde está. Los demás navegan aquí: se cierra, para no encontrarla
+  // abierta al volver atrás, y en la app se apunta por dónde iba.
+  d.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a?.target === '_blank') return;
+    if (a?.classList.contains('bv-detour')) pause(at);
+    if (a || e.target === d) close();
+  });
   d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && at < CARDS.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
   d.onclose = () => { document.documentElement.classList.remove('bv-open'); d.remove(); if (from?.isConnected && document.activeElement === document.body) from.focus(); };
   document.body.append(d); document.documentElement.classList.add('bv-open');
-  d.showModal(); show(0);
+  d.showModal(); show(start);
 }
 
 function showInvite() {
   if (invite || seen() || document.querySelector('dialog[open]')) return;
   remember();
   const close = () => { invite?.remove(); invite = null; };
-  invite = el('section', 'bv-invite', el('b', '', '¿Primera vez aquí?'), p('Te enseñamos la guía en un minuto.'), el('div', 'bv-acts', button('btn primary', 'Enséñamela', openWelcome), button('btn', 'Ahora no', close)));
+  invite = el('section', 'bv-invite', el('b', '', '¿Primera vez aquí?'), p('Te enseñamos la guía en un minuto.'), el('div', 'bv-acts', button('btn primary', 'Enséñamela', () => openWelcome()), button('btn', 'Ahora no', close)));
   invite.setAttribute('aria-label', 'Bienvenida');
   document.body.append(invite);
+}
+
+/** En la app, en la página abierta desde una ficha y en las siguientes: vuelve a la guía por donde iba. */
+async function showResume() {
+  const n = paused();
+  if (n === null || document.querySelector('.bv, .bv-resume')) return;
+  await css();
+  const bar = el('section', 'bv-resume'), end = button('bv-end', '×', () => { unpause(); bar.remove(); });
+  bar.setAttribute('aria-label', 'Bienvenida'); end.setAttribute('aria-label', 'Terminar la guía');
+  bar.append(button('bv-on', 'Seguir con la guía', () => { bar.remove(); openWelcome(n); }), end);
+  document.body.append(bar);
 }
 
 /** ready: cuando la campana ya ha decidido si sale un mensaje flotante. Si sale, la invitación espera a que se cierre. */
 export async function initWelcome(url, ready) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
+  // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
+  if (paused() !== null) { showResume(); return; }
   if (!isPlainMap(url) || seen()) return;
   await Promise.all([css(), Promise.resolve(ready).catch(() => {})]);
   // El flotante sale 1,2 s después de decidirse (mensajes.js).

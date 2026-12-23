@@ -100,7 +100,7 @@ Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este r
 
 ## Bienvenida
 
-`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú, «?» en pantallas anchas y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
+`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú, «?» en pantallas anchas y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Los enlaces para mirar algo a mitad de la guía (`detour()`) no la cortan: en el navegador se abren en otra pestaña; en la app instalada, en la misma ventana, y queda «Seguir con la guía» para volver a la misma ficha. Los botones de la última ficha sí la cierran. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
 
 ## Cabecera y cuenta
 
