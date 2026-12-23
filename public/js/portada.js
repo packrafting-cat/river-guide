@@ -1,8 +1,8 @@
-// «Ocultar» en la cabecera azul de cada apartado: deja solo el título, el buscador y las pestañas, para ganar sitio.
+// «Ocultar» en la cabecera azul de la guía y de cada apartado: deja solo el título, el buscador y las pestañas, para ganar sitio.
 // Vale para esta visita (sessionStorage), en todos los apartados. En las páginas siguientes la pliega antes de pintar el
 // script de la cabecera (scripts/cabecera-html.mjs). Estilos en css/guia.css.
 const KEY = 'rg-portada', root = document.documentElement;
-const hero = document.querySelector('.hero-index');
+const hero = document.querySelector('.hero-guide');
 if (hero) {
   const b = document.createElement('button'), text = document.createElement('span'), mark = document.createElement('span');
   b.type = 'button'; b.className = 'hero-fold'; mark.setAttribute('aria-hidden', 'true');
