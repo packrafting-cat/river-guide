@@ -1,0 +1,161 @@
+{
+ "nota": "Medidor que usa RiverMap para el rango de sus tramos: UUID de la estación → nombre y página oficial, leídos en https://graph.rivermap.org/calibration/<UUID> el 23/12/2026. url null: sin estación única. Lo usa scripts/range-gauge.mjs.",
+ "estaciones": {
+  "0424f985-c854-51d6-9a20-2e8bd7556dab": {
+   "name": "Fontaulière (estimado: dos medidores)",
+   "url": null
+  },
+  "0780e190-1ac1-4dd2-8ae0-875cfb4af86c": {
+   "name": "Embrun [La Clapière]",
+   "url": "https://www.vigicrues.gouv.fr/station/X031001001"
+  },
+  "07aa3fb8-4a39-58ad-bf4e-acddaca0602a": {
+   "name": "Ocourt",
+   "url": "https://www.hydrodaten.admin.ch/de/2210.html"
+  },
+  "0d9d4036-39a4-365a-aed6-8c989164e5c9": {
+   "name": "Vallon-Pont-d'Arc",
+   "url": "https://www.vigicrues.gouv.fr/station/V505401001"
+  },
+  "0dd8075a-2443-36af-866d-b786fd6e7670": {
+   "name": "Ossès",
+   "url": "https://www.vigicrues.gouv.fr/station/Q910251001"
+  },
+  "0e1ba0be-6899-386d-8db3-120863fccda4": {
+   "name": "Argentière-la-Bessée",
+   "url": "https://www.vigicrues.gouv.fr/station/X013001001"
+  },
+  "1a53cf83-9c77-4473-813f-defdb7638e69": {
+   "name": "Le Lauzet-Ubaye [Roche-Rousse]",
+   "url": "https://www.vigicrues.gouv.fr/station/X045401001"
+  },
+  "1b80bb72-fb63-4a6a-b32d-8979275c6d2b": {
+   "name": "Šentjakob",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H3570_g_1.html"
+  },
+  "20dd6779-c965-4815-b464-492f406044a4": {
+   "name": "Argelès-Gazost",
+   "url": "https://www.vigicrues.gouv.fr/station/Q470101001"
+  },
+  "27b75080-3319-39a3-b90f-54f8b4388f6b": {
+   "name": "Gignac [Aval]",
+   "url": "https://www.vigicrues.gouv.fr/station/Y214001002"
+  },
+  "2bc4fbe2-2e31-3813-8673-3567e5f538a4": {
+   "name": "Visoko (Fojnica)",
+   "url": "https://vodostaji.voda.ba/#4220"
+  },
+  "306b24e5-50ed-4801-8304-833e745dcfdb": {
+   "name": "Kobarid",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html"
+  },
+  "32e1e899-77e4-4ed6-8ac9-07575121d24f": {
+   "name": "Arreau-Louron",
+   "url": "https://www.vigicrues.gouv.fr/station/O016434001"
+  },
+  "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56": {
+   "name": "Naussac [La Valette]",
+   "url": "https://www.vigicrues.gouv.fr/station/K208082001"
+  },
+  "34b4337b-8111-44a7-bd10-d8ba2ad4690b": {
+   "name": "Millau [HE]",
+   "url": "https://www.vigicrues.gouv.fr/station/O340101002"
+  },
+  "3d2d23e1-de6d-4d54-a91d-d41b5ab6a390": {
+   "name": "Montricoux",
+   "url": "https://www.vigicrues.gouv.fr/station/O576251001"
+  },
+  "4b8c6c66-277c-4c43-9255-34c8e5eff5cb": {
+   "name": "Victoria Bridge",
+   "url": "https://waterlevels.sepa.org.uk/Station/133131"
+  },
+  "599fcf00-bd74-544a-b7ea-44f904ebe3ac": {
+   "name": "Bihać",
+   "url": "https://vodostaji.voda.ba/#2031"
+  },
+  "5cf56a29-73ab-3d61-9b52-bb672d72f9cb": {
+   "name": "Daljan",
+   "url": "https://vodostaji.voda.ba/#3020"
+  },
+  "6f2981ac-c765-5d0e-811d-e5b84dd36cd8": {
+   "name": "Magerbach",
+   "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=201459"
+  },
+  "6fc682a5-36ad-4ced-bb46-1950378b39e4": {
+   "name": "Cocurès",
+   "url": "https://www.vigicrues.gouv.fr/station/O303101001"
+  },
+  "7303afdb-8c65-440c-9c35-68aae9addcb8": {
+   "name": "Kršovec",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html"
+  },
+  "778e8279-48fa-57f8-ac35-e4fef0ebf9b8": {
+   "name": "Landeck Bruggen",
+   "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=202036"
+  },
+  "7bf27503-7b0b-44ce-b810-03e19fa6c636": {
+   "name": "Campertogno",
+   "url": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900"
+  },
+  "832683cd-8b21-40cd-8035-4d7aadc950a0": {
+   "name": "Log Čezsoški",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html"
+  },
+  "8adcb954-9ac5-415f-bb6d-275462c735bc": {
+   "name": "Prades [Pont amont Seuges]",
+   "url": "https://www.vigicrues.gouv.fr/station/K224082001"
+  },
+  "908eb32d-25a3-34ca-ac33-e16df3d1d65b": {
+   "name": "Cessenon-sur-Orb [Réals]",
+   "url": "https://www.vigicrues.gouv.fr/station/Y257404001"
+  },
+  "92386f45-37ac-3ea4-b96b-c83d6d7f8875": {
+   "name": "Landry",
+   "url": "https://www.vigicrues.gouv.fr/station/W010000101"
+  },
+  "93bcd61c-e118-40e8-aa03-4fef868299ca": {
+   "name": "Quillan [Pont RD118]",
+   "url": "https://www.vigicrues.gouv.fr/station/Y111201002"
+  },
+  "977684e1-0846-3b0b-b562-1cae35d461b6": {
+   "name": "Alleyras [Pont D33]",
+   "url": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche"
+  },
+  "9d62201f-ad12-4924-8ff7-75c18ee0cd5e": {
+   "name": "Saillans",
+   "url": "https://www.vigicrues.gouv.fr/station/V426401001"
+  },
+  "a325ec05-5c74-43b8-9e59-35ba72ecd971": {
+   "name": "Vieussan [Aval]",
+   "url": "https://www.vigicrues.gouv.fr/station/Y255001002"
+  },
+  "bf4b8b77-7400-56f1-9aaa-59a825b6c40a": {
+   "name": "Pitnacree",
+   "url": "https://waterlevels.sepa.org.uk/Station/14935"
+  },
+  "cce41949-6f23-3745-b6f7-07dc2512cfe8": {
+   "name": "Château-Ville-Vieille [Pont de la Chapelue]",
+   "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche"
+  },
+  "de9c3636-4628-57c5-a5a8-d401beab7676": {
+   "name": "Ballathie",
+   "url": "https://waterlevels.sepa.org.uk/Station/14937"
+  },
+  "e65eef94-47db-4f5c-9729-9511adb9e33e": {
+   "name": "Arreau-Aure",
+   "url": "https://www.vigicrues.gouv.fr/station/O014402001"
+  },
+  "e72ac84f-70b0-3a35-b56e-2bbed7330feb": {
+   "name": "Pont-de-Labeaume",
+   "url": "https://www.vigicrues.gouv.fr/station/V501404001"
+  },
+  "e8ce381f-a9b2-4644-8322-efb49d3a2b02": {
+   "name": "Ponte di Lucchio",
+   "url": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004231&type=idro"
+  },
+  "ed20e92f-ac89-343b-b521-7e4434fde62f": {
+   "name": "Dingy-Saint-Clair",
+   "url": "https://www.vigicrues.gouv.fr/station/V121401001"
+  }
+ }
+}
