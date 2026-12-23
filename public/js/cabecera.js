@@ -4,7 +4,7 @@ import { getMe } from './me.js';
 import { openPush } from './push.js?v=3';
 import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
 
-const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto';
+const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto', LETTERS = 'rg-iniciales';
 const read = (s, k) => { try { return s().getItem(k); } catch { return null; } };
 const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
 const local = () => localStorage, session = () => sessionStorage;
@@ -30,10 +30,15 @@ async function photo() {
 }
 
 function face() {
-  const f = el('span', 'acct-face'), i = el('span', '', initials(name));
-  i.translate = false; f.setAttribute('aria-hidden', 'true'); f.append(i);
+  // La que ya pinta el HTML con lo guardado: se conserva para que no parpadee.
+  let f = box.querySelector('.acct-face');
+  const letters = () => { const i = el('span', '', initials(name)); i.translate = false; f.replaceChildren(i); };
+  if (!f || (!f.querySelector('img') && f.textContent !== initials(name))) { f = el('span', 'acct-face'); letters(); }
+  f.setAttribute('aria-hidden', 'true');
   photo().then((url) => {
-    if (!url) return;
+    const now = f.querySelector('img');
+    if (!url) { if (now) letters(); return; }
+    if (now?.getAttribute('src') === url) { now.onerror = letters; if (now.complete && !now.naturalWidth) letters(); return; }
     const img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
     img.onload = () => f.replaceChildren(img); img.src = url;
   });
@@ -97,17 +102,18 @@ async function logout(b) {
     const { call } = await import('./passkey.js?v=1');
     await call('logout', 'POST', {});
   } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
-  write(local, 'rg-linked', null); write(session, 'rg-mios', null);
+  write(local, 'rg-sin-leer', null); write(local, 'rg-linked', null); write(session, 'rg-mios', null);
   apply(null);
   if (onMine) location.reload(); else box.querySelector('button').focus();
 }
 
 function paint() {
+  write(local, LETTERS, name ? initials(name) : null);
   bar.classList.remove('acct-open');
   if (!name) {
-    const b = el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
     b.onclick = () => { closeNav(); signDialog(); };
-    box.replaceChildren(b);
+    if (!old) box.replaceChildren(b);
     return;
   }
   const b = el('button', 'acct-me'), menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
@@ -149,15 +155,16 @@ export function initHeader() {
   bar = document.querySelector('.topbar');
   const nav = bar?.querySelector('.mainnav'), toggle = bar?.querySelector('.nav-toggle');
   if (!nav || !toggle) return;
-  const wide = matchMedia('(min-width: 1641px)'), end = el('div', 'nav-end');
-  const [coffee, lang, how, bell] = ['.nav-coffee', '.lang-sw', '.nav-how', '.nav-bell'].map((s) => nav.querySelector(s));
-  box = el('div', 'acct');
+  const wide = matchMedia('(min-width: 1641px)'), end = bar.querySelector('.nav-end') || el('div', 'nav-end');
+  const [coffee, lang, how, bell] = ['.nav-coffee', '.lang-sw', '.nav-how', '.nav-bell'].map((s) => bar.querySelector(s));
+  box = end.querySelector('.acct') || el('div', 'acct');
   const place = () => {
     const extra = [coffee, lang, how].filter(Boolean);
-    if (wide.matches) { end.prepend(...extra); bar.append(end); } else { nav.append(...extra.reverse()); bar.insertBefore(end, toggle); }
+    if (wide.matches) { if (extra.some((x) => x.parentNode !== end)) end.prepend(...extra); if (nav.nextElementSibling !== end) nav.after(end); }
+    else { if (extra.some((x) => x.parentNode !== nav)) nav.append(...extra.reverse()); if (end.nextElementSibling !== toggle) toggle.before(end); if (toggle.nextElementSibling !== nav) toggle.after(nav); }
   };
-  if (bell) end.append(bell);
-  end.append(box);
+  if (bell && bell.parentNode !== end) end.append(bell);
+  if (box.parentNode !== end) end.append(box);
   place(); paint(); wide.addEventListener('change', () => { shut(); place(); });
   toggle.addEventListener('click', () => shut());
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) shut(); });

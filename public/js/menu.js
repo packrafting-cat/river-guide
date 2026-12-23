@@ -5,16 +5,17 @@ import { initApp } from './instalar.js';
 
 const bar = document.querySelector('.topbar');
 const nav = bar?.querySelector('.mainnav');
-if (bar && nav && !bar.querySelector('.nav-toggle')) {
-  nav.id ||= 'mainnav';
-  const t = document.createElement('button');
+if (bar && nav && !bar.dataset.menu) {
+  bar.dataset.menu = '1'; nav.id ||= 'mainnav';
+  // Viene en el HTML (scripts/cabecera-html.mjs); se crea solo en una página guardada de antes.
+  const old = bar.querySelector('.nav-toggle'), t = old || document.createElement('button');
   t.type = 'button';
   t.className = 'nav-toggle';
   t.setAttribute('aria-controls', nav.id);
   t.setAttribute('aria-expanded', 'false');
   t.setAttribute('aria-label', 'Menú');
   t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg>';
-  bar.insertBefore(t, nav);
+  if (!old) bar.insertBefore(t, nav);
   const isOpen = () => bar.classList.contains('nav-open');
   const paint = (open) => { bar.classList.toggle('nav-open', open); t.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-lock', open); };
   const set = (open) => {

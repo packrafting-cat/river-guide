@@ -35,3 +35,12 @@ test('los textos de la cabecera están en los cuatro idiomas', async () => {
     for (const t of texts) assert.ok((d.ui || d)[t] || d[t], `${l}: ${t}`);
   }
 });
+
+test('la derecha de la cabecera va en el HTML, en la portada, en la plantilla y en las compras', async () => {
+  const { withHeader } = await import('./cabecera-html.mjs');
+  for (const p of ['index.html', 'guia/index.html', 'compra/index.html', 'compras/index.html', 'mi/index.html', 'companeros/index.html']) {
+    const html = await readFile(new URL(`../public/${p}`, import.meta.url), 'utf8');
+    assert.ok(html.includes('<div class="nav-end">'), p);
+    assert.equal(withHeader(html) === html, true, `${p}: falta node scripts/cabecera-html.mjs`);
+  }
+});

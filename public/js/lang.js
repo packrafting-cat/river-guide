@@ -14,16 +14,17 @@ const calendarLabels = {es:'Calendario y eventos',ca:'Calendari i esdeveniments'
 const calendarLocale = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
 nav?.querySelectorAll('a[href]').forEach(a => { if (/\/(?:calendario)\/$/.test(new URL(a.href, location.href).pathname)) a.textContent = calendarLabels[calendarLocale]; });
 // «Cómo funciona»: vuelve a abrir la bienvenida, en el menú y en el pie. Se añade aquí porque las páginas son estáticas.
-const howTo = () => {
-  const a = document.createElement('a');
-  a.href = '/?bienvenida=1'; a.append(Object.assign(document.createElement('span'), { textContent: 'Cómo funciona' }));
+const howTo = (a) => {
+  if (!a) {
+    a = document.createElement('a');
+    a.href = '/?bienvenida=1'; a.append(Object.assign(document.createElement('span'), { textContent: 'Cómo funciona' }));
+  }
   a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openWelcome(); });
   return a;
 };
 // En pantallas anchas el menú ya va lleno: ahí queda solo el «?» (css/app.css).
-const inMenu = howTo(), mark = document.createElement('b');
-mark.textContent = '?'; mark.setAttribute('aria-hidden', 'true'); inMenu.className = 'nav-how'; inMenu.title = 'Cómo funciona'; inMenu.prepend(mark);
-nav?.querySelector('#lang-sw')?.before(inMenu);
+const ready = bar?.querySelector('.nav-how'), inMenu = howTo(ready), mark = document.createElement('b');
+if (!ready) { mark.textContent = '?'; mark.setAttribute('aria-hidden', 'true'); inMenu.className = 'nav-how'; inMenu.title = 'Cómo funciona'; inMenu.prepend(mark); nav?.querySelector('#lang-sw')?.before(inMenu); }
 document.querySelector('footer nav:not(.social)')?.prepend(howTo());
 
 const LANGS = { es: 'ES', en: 'EN', ca: 'CA', fr: 'FR', it: 'IT' };
