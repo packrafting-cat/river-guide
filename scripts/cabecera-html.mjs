@@ -22,7 +22,7 @@ function first() {
     const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell');
     if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase();
     if (!matchMedia('(min-width: 1641px)').matches) {
-      ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); });
+      ['.nav-how', '.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); });
       bar.append(nav);
     }
     if (get('rg-con-cuenta') && get('rg-iniciales')) {

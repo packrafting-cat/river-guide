@@ -2,7 +2,7 @@
 import './app-links.js';
 import './menu.js';
 import { initMensajes } from './mensajes.js?v=2';
-import { initHeader } from './cabecera.js?v=1';
+import { initHeader } from './cabecera.js?v=2';
 import { initWelcome, openWelcome } from './bienvenida.js?v=3';
 // La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
 const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);

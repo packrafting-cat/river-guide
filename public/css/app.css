@@ -56,8 +56,13 @@ a { color: var(--accent-ink); }
 .acct-face { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border: 2px solid #9fe3dd; border-radius: 50%; background: #12364a; color: #fff; font-size: 14px; font-weight: 700; }
 .acct-face img { width: 100%; height: 100%; object-fit: cover; }
 .topbar :is(.acct-in, .acct-me, .nav-bell, .nav-toggle, .lang-btn):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 220px; max-width: min(300px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 280px; max-width: min(320px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
 .acct-menu[hidden] { display: none; }
+.acct-menu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+.acct-two { display: grid; grid-template-columns: 1fr 1fr; }
+.acct-more-links { margin: 4px 0; padding: 4px 0; border-block: 1px solid var(--line); } .acct-menu .acct-more-links a { min-height: 40px; font-size: 14px; color: var(--muted, #52656f); }
+.acct-menu .acct-two:first-of-type a { font-weight: 600; } .acct-menu a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+.acct-menu .acct-admin { background: #0d4f6c; color: #fff; font-weight: 600; margin: 4px 0; } .acct-menu .acct-admin:is(:hover, :focus-visible) { background: #12688c; }
 .acct-menu p { margin: 0; padding: 8px 12px; font-size: 14px; overflow-wrap: anywhere; } .acct-msg:empty { display: none; }
 .acct-who { margin-bottom: 4px !important; border-bottom: 1px solid var(--line); }
 .acct-menu :is(a, button) { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
@@ -84,17 +89,18 @@ a { color: var(--accent-ink); }
   .nav-end .nav-how:hover { background: rgba(255,255,255,.1); color: #fff; }
   .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-/* Hasta aquí, en francés no caben los textos completos: el café se queda en su icono. */
-@media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } .nav-end .nav-coffee .hide-sm { display: none; } }
+@media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
 
 /* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
-@media (max-width: 1919px) { .topbar .brand-text { display: none; } }
+@media (max-width: 1999px) { .topbar .brand-text { display: none; } }
 
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
 .nav-me:hover { background: rgba(255,255,255,.1); color: #fff !important; }
-.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #ffe680 !important; background: none; border: 1px solid rgba(255,230,128,.5); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
-.nav-coffee:hover { background: rgba(255,230,128,.14); }
+/* «Invítanos a un café»: siempre en amarillo y con el texto entero (decisión de Sergi, 23/12/2026). */
+.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #2b2200 !important; background: #ffdd00; border: 1px solid #e6c500; border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.nav-coffee:hover, .mainnav .nav-coffee:hover { background: #ffe633; }
+.nav-end .nav-coffee { min-height: 36px; margin: 0; box-sizing: border-box; } .nav-end .nav-coffee .hide-sm { display: inline; }
 .nav-bell { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-left: 4px; }
 .nav-bell svg { width: 16px; height: 16px; fill: currentColor; }
 .nav-bell:hover { color: #fff; background: rgba(255,255,255,.1); }
