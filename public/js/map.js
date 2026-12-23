@@ -752,6 +752,8 @@ function shareHtml(d) {
     </div></section>`;
 }
 
+/** La ficha mide 400 px de ancho: no hace falta la foto de 1.600 (el visor sí la abre entera). */
+const heroSrc = (u) => u.replace(/=w1600-h1600(?=[^/]*$)/, '=w1000-h1000');
 function detailHtml(d) {
   // Lo que decide si interesa el tramo, en una línea bajo el título: dificultad, distancia y duración.
   const key = [
@@ -787,7 +789,7 @@ function detailHtml(d) {
   const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `
-    ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(d.image)}')"><img class="hero" src="${esc(d.image)}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" loading="lazy" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
+    ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(heroSrc(d.image))}')"><img class="hero" src="${esc(heroSrc(d.image))}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" fetchpriority="high" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
     <div class="detail-pad">
       <p class="crumbs">${[
         countryList(d.country, d.countries).map((c) => `<a href="${placePath(c)}" data-crumb="pais" data-pais="${esc(c)}" title="Filtrar el mapa por ${esc(c)}">${esc(c)}</a>`).join(' · '),
@@ -978,6 +980,7 @@ function initialView() {
   }
 }
 
+const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
 (async function init() {
   try {
     all = await loadIndex();
@@ -986,9 +989,13 @@ function initialView() {
     console.error(e);
     return;
   }
-  // Un enlace a un tramo abre el mapa ya en su sitio, antes de dibujar nada.
-  const linked = state.selected && all.find((x) => x.id === state.selected);
-  if (linked) frameTramo(linked, false);
+  // Un enlace a un tramo enseña primero su ficha y su sitio en el mapa; los demás tramos y trazados, justo después.
+  if (/^rm-\d+$/.test(state.selected)) await ensureRiverMap();
+  const linked = state.selected && findTramo(state.selected);
+  if (linked) {
+    await Promise.race([select(linked.id, { fly: true, first: true }), wait(3000)]);
+    await Promise.race([new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok)); }), wait(200)]); // que se pinte (en una pestaña de fondo no hay fotogramas)
+  }
   for (const s of all) markers.set(s.id, markerFor(s));
   if (state.exp) {
     const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);
@@ -1022,8 +1029,7 @@ function initialView() {
   applyFlowFilter();
   initialView();
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
-  if (/^rm-\d+$/.test(state.selected)) await ensureRiverMap();
-  else if (state.selected && !all.some((x) => x.id === state.selected)) {
+  if (state.selected && !linked) {
     // Ficha unida a otra (descenso repetido del mismo tramo): se abre la que queda.
     const rep = await fetch('/data/repetidos.json').then((r) => r.json()).catch(() => ({}));
     if (rep[state.selected]) state.selected = rep[state.selected];
@@ -1031,6 +1037,6 @@ function initialView() {
   if (state.selected) {
     const s = findTramo(state.selected);
     if (s && !s.rm && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
-    select(state.selected, { fly: true, first: true });
+    if (!linked) select(state.selected, { fly: true, first: true });
   }
 })();
