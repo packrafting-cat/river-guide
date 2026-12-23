@@ -75,10 +75,20 @@
   "flow": {
     "gauge": "Station Embrun [La Clapière] (Durance)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X031001001",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "50",
+    "good": "120",
+    "max": "200",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 50,
+        "gmin": 120,
+        "gmax": 120,
+        "max": 200
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "X031001001",
