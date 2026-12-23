@@ -35,7 +35,9 @@ const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h
     <form id="ask"><label>Tu nombre y apellido<input name="name" maxlength="60" autocomplete="name" required></label><button class="btn primary">Pedir acceso</button></form></details></section>`
   : '<section class="bc-card"><h2>Esta compra ya no admite más gente</h2><p>Si ya habías pedido algo, abre el enlace en el mismo móvil u ordenador que usaste entonces.</p></section>');
 
-const form = (x = {}) => `<form id="item" data-id="${x.id || ''}">
+/** Se abre en otra pestaña: lo que ya se ha escrito sigue aquí. */
+const shop = (s) => (s?.web ? `<p class="bc-shop"><a class="btn" href="${esc(s.web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(s.name)} ↗</a><span class="bc-muted">Busca el producto y, si quieres, copia su enlace para pegarlo aquí.</span></p>` : '');
+const form = (x = {}) => `${shop(data.buy.supplier)}<form id="item" data-id="${x.id || ''}">
   <div class="bc-row"><label>Cantidad<input name="qty" type="number" inputmode="numeric" min="1" max="99" value="${x.qty || 1}" required></label>
   <label>¿Qué quieres?<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <label>Talla, color u otra variante (opcional)<input name="variant" maxlength="120" value="${esc(x.variant)}"></label>

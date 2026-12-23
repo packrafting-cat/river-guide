@@ -36,3 +36,4 @@
 .bc-steps { margin: 0 0 14px; padding: 0; list-style: none; } .bc-steps li { position: relative; padding: 5px 0 5px 28px; color: var(--muted); }
 .bc-steps li::before { content: '○'; position: absolute; left: 4px; } .bc-steps .past::before { content: '✓'; color: var(--accent-ink); } .bc-steps .now { color: var(--ink); font-weight: 700; } .bc-steps .now::before { content: '●'; color: var(--accent-ink); }
 .bc-view { border: 2px dashed var(--accent); } .bc-view [aria-pressed=true] { background: #0d6f6a; border-color: #0d6f6a; color: #fff; }
+.bc-shop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
