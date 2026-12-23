@@ -6,11 +6,17 @@ export function photoURL(value) {
     return u.protocol === 'https:' && !u.username && !u.password && u.href.length <= 2048 ? u.href : '';
   } catch { return ''; }
 }
+// Un avatar recortado vive en nuestra web (companion-avatars.js); el resto son enlaces HTTPS.
+const ownAvatar = value => typeof value === 'string' && /^\/api\/companions\/avatar\/[a-z0-9][a-z0-9-]{0,119}\/[0-9a-f]{32}$/.test(value);
+const unit = n => typeof n === 'number' && n >= 0 && n <= 1;
+/** crop: x, y de 0 (izquierda, arriba) a 1 (derecha, abajo); z, zoom de 1 a 5. */
+const cropOf = c => c && unit(c.x) && unit(c.y) && typeof c.z === 'number' && c.z >= 1 && c.z <= 5 ? { x: c.x, y: c.y, z: c.z } : null;
 export function normalizePhoto(photo) {
   if (!photo || typeof photo !== 'object') return null;
-  const url = photoURL(photo.url);
+  const url = ownAvatar(photo.url) ? photo.url : photoURL(photo.url);
   if (!url) return null;
-  return { url, source: photoURL(photo.source), title: String(photo.title || '').slice(0,200), credit: String(photo.credit || '').slice(0,200) };
+  const original = photoURL(photo.original), crop = cropOf(photo.crop);
+  return { url, source: photoURL(photo.source), title: String(photo.title || '').slice(0,200), credit: String(photo.credit || '').slice(0,200), ...(original && crop ? { original, crop } : {}) };
 }
 export function normalizePhotoSelection(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
