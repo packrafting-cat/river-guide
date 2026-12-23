@@ -1,0 +1,131 @@
+/**
+ * Compras conjuntas: proveedores, compras, quién participa y qué pide cada uno.
+ *
+ * El enlace de una compra lo puede abrir cualquiera que lo tenga, así que hasta decir quién eres solo se ven la
+ * presentación y los nombres abreviados. El primer navegador que elige un nombre se lo queda (se guarda la huella de su
+ * clave); solo la administración puede liberarlo. Los teléfonos y las notas de proveedores no salen nunca de /admin/.
+ *
+ * El repositorio es público: aquí solo van datos que el proveedor ya publica en su web.
+ */
+import { random } from './auth.js';
+import { STATUS, SHIPPING, DISCOUNT, HIDDEN, introFor } from '../../public/js/compra-textos.js';
+
+export const LIMITS = { people: 200, pending: 30, items: 40 };
+
+const SUPPLIERS = [
+  ['Current Raft', 'Tim Eggen', 'Alemania', 'https://currentraft.com', 'current-raft@t-online.de', 'en'],
+  ['Mekong', '', 'Francia', 'https://mekongpackraft.com', 'olivier@mekongpackraft.com', 'fr'],
+  ['Prokayaker', 'Quim', 'España', 'https://www.prokayaker.es', '', 'es'],
+];
+const FIRST = {
+  title: 'Bolsas de proa estancas',
+  intro: `${introFor({ title: 'bolsas de proa estancas', supplier: 'Current Raft' })}
+
+Precios de su web, con IVA y sin descuento ni portes (23/12/2026):
+• 25 L: 59,99 €
+• 40 L: 69,99 €
+• 60 L: 99,99 €
+
+Colores: amarillo, azul, azul claro, negro, verde oscuro, verde oliva, rojo, naranja y gris.
+
+Ver la bolsa: https://currentraft.com/products/bugtasche-bowbag-25l-40l-60l-wasserdicht-waterproof`,
+};
+
+const ready = new WeakSet();
+export async function ensureBuys(db) {
+  if (ready.has(db)) return;
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS buy_suppliers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, contact TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', web TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT 'es', phone TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, updated TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS buys (id INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT NOT NULL UNIQUE, supplier INTEGER NOT NULL, title TEXT NOT NULL, intro TEXT NOT NULL, shipping TEXT NOT NULL DEFAULT '', discount TEXT NOT NULL DEFAULT '', deadline TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'draft', created TEXT NOT NULL, updated TEXT NOT NULL)"),
+    // status: invited (propuesto, nadie lo ha elegido) · joined · pending (pide acceso) · rejected
+    db.prepare("CREATE TABLE IF NOT EXISTS buy_members (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, companion TEXT, name TEXT NOT NULL, status TEXT NOT NULL, keyhash TEXT, hidden INTEGER NOT NULL DEFAULT 0, donate INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, UNIQUE (buy, companion))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS buy_items (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, member INTEGER NOT NULL, qty INTEGER NOT NULL, what TEXT NOT NULL, variant TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created TEXT NOT NULL, updated TEXT NOT NULL)"),
+    db.prepare('CREATE INDEX IF NOT EXISTS buy_items_buy ON buy_items(buy)'),
+    ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
+    db.prepare("INSERT OR IGNORE INTO buys (id, token, supplier, title, intro, created, updated) VALUES (1, ?, 1, ?, ?, '', '')").bind(random(18), FIRST.title, FIRST.intro),
+  ]);
+  ready.add(db);
+}
+
+export const clean = (s, max) => String(s ?? '').replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const cleanText = (s, max) => String(s ?? '').replace(/\r\n?/g, '\n').replace(/[^\P{Cc}\n]/gu, ' ').trim().slice(0, max);
+/** '' si está vacío, null si no es una dirección web. */
+export function webUrl(v) {
+  const s = clean(v, 500);
+  if (!s) return '';
+  try { const u = new URL(/^[a-z][a-z\d+.-]*:/i.test(s) ? s : `https://${s}`); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') && !u.username ? u.href : null; } catch { return null; }
+}
+
+export function normalizeSupplier(b) {
+  const s = { name: clean(b.name, 80), contact: clean(b.contact, 80), country: clean(b.country, 60), web: webUrl(b.web), email: clean(b.email, 120), lang: ['es', 'en', 'fr'].includes(b.lang) ? b.lang : 'es', phone: clean(b.phone, 40), note: cleanText(b.note, 1000), active: b.active === false ? 0 : 1 };
+  if (!s.name) return { error: 'Falta el nombre del proveedor.' };
+  if (s.web === null) return { error: 'La web no parece una dirección válida.' };
+  if (s.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) return { error: 'El email no parece válido.' };
+  return s;
+}
+export function normalizeBuy(b) {
+  const x = { supplier: Number(b.supplier), title: clean(b.title, 100), intro: cleanText(b.intro, 4000), shipping: cleanText(b.shipping, 400), discount: cleanText(b.discount, 400), deadline: clean(b.deadline, 10), status: b.status || 'draft' };
+  if (!x.title) return { error: 'Falta el nombre de la compra.' };
+  if (!Number.isInteger(x.supplier)) return { error: 'Elige un proveedor.' };
+  if (x.deadline && (!/^\d{4}-\d\d-\d\d$/.test(x.deadline) || Number.isNaN(Date.parse(x.deadline)))) return { error: 'La fecha límite no es válida.' };
+  if (!Object.hasOwn(STATUS, x.status)) return { error: 'Estado no válido.' };
+  return x;
+}
+export function normalizeItem(b) {
+  const x = { qty: Number(b.qty), what: clean(b.what, 200), variant: clean(b.variant, 120), url: webUrl(b.url), note: clean(b.note, 400) };
+  if (!Number.isInteger(x.qty) || x.qty < 1 || x.qty > 99) return { error: 'La cantidad tiene que ser un número entero, de 1 a 99.' };
+  if (!x.what) return { error: 'Escribe qué quieres pedir.' };
+  if (x.url === null) return { error: 'El enlace del producto no parece una dirección válida.' };
+  return x;
+}
+
+/** Hoy en Madrid. La fecha límite se incluye entera. */
+export const today = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(d);
+export const isOpen = (buy) => buy.status === 'open' && (!buy.deadline || today() <= buy.deadline);
+
+const brief = (name) => {
+  const w = name.split(' ');
+  return w.length > 1 && /^\p{Lu}/u.test(w[1]) ? `${w[0]} ${w[1][0]}.` : name; // «Dani de Zaragoza» se queda igual
+};
+/** { id: nombre e inicial }; si dos coinciden, el nombre entero. */
+export function shortNames(people) {
+  const n = new Map();
+  for (const p of people) n.set(brief(p.name), (n.get(brief(p.name)) || 0) + 1);
+  return Object.fromEntries(people.map((p) => [p.id, n.get(brief(p.name)) > 1 ? p.name : brief(p.name)]));
+}
+
+/** Lo que ve quien abre el enlace. Sin haber entrado: ni pedidos ni quién participa. */
+export async function guestView(db, buy, me) {
+  const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
+  const people = (await db.prepare("SELECT id, name, status, hidden, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
+  const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
+  const out = {
+    buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: buy.shipping || SHIPPING, discount: buy.discount || DISCOUNT, supplier },
+    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate },
+  };
+  if (me?.status !== 'joined') return { ...out, people: people.map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
+  const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note FROM buy_items WHERE buy = ? ORDER BY id').bind(buy.id).all();
+  return { ...out, items: results.map(({ member, ...x }) => ({ ...x, mine: member === me.id, who: member !== me.id && hidden.has(member) ? HIDDEN : names[member] || HIDDEN })) };
+}
+
+/** Añade o cambia un pedido. member: de quién es. */
+export async function saveItem(db, buy, member, body, id = null) {
+  const x = normalizeItem(body), t = new Date().toISOString();
+  if (x.error) return { error: x.error, status: 400 };
+  const v = [x.qty, x.what, x.variant, x.url, x.note];
+  if (id) {
+    const r = await db.prepare('UPDATE buy_items SET qty = ?, what = ?, variant = ?, url = ?, note = ?, updated = ? WHERE id = ? AND buy = ? AND member = ?').bind(...v, t, id, buy.id, member).run();
+    return r.meta.changes ? { id } : { error: 'Este pedido ya no existe.', status: 404 };
+  }
+  const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?9 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
+  return r ? { id: r.id } : { error: 'Has llegado al máximo de productos por persona.', status: 409 };
+}
+
+/** Compañeros para el desplegable del panel: nombre actual, sin los fusionados ni los quitados. */
+export async function companionNames(db) {
+  const read = async (k) => { const r = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind(k).first().catch(() => null); return r?.body ? JSON.parse(r.body) : {}; };
+  const [data, dec] = await Promise.all([read('data'), read('decisions')]), all = new Map();
+  for (const c of data.companions || []) all.set(c.id, c);
+  for (const [id, c] of Object.entries(dec.comp || {})) all.set(id, { ...(all.get(id) || { id }), ...c });
+  return [...all.values()].filter((c) => c.id && c.name && !c.mergeInto && !c.deleted).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+}

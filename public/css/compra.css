@@ -1,0 +1,35 @@
+/* Página de invitados de una compra conjunta. */
+.hero-guide:has(+ .bc) { padding: 34px 0 26px; }
+.hero-guide:has(+ .bc) h1 { font-size: clamp(28px, 6vw, 44px); overflow-wrap: anywhere; }
+.bc { max-width: 800px; padding-top: 18px; }
+.bc + .bc { padding-bottom: 40px; padding-top: 0; }
+.bc-card { background: #fff; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 18px; margin: 0 0 16px; overflow-wrap: anywhere; }
+.bc-card h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+.bc-card p { line-height: 1.55; margin: 0 0 12px; } .bc-card p:last-child { margin-bottom: 0; }
+.bc-intro { white-space: pre-line; }
+.bc-muted { color: var(--muted); font-size: 15px; }
+.bc-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+.bc .btn { min-height: 44px; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.bc-names .btn { width: 100%; }
+.bc-names .btn small { display: block; font-weight: 400; font-size: 13px; }
+.bc .btn:disabled { opacity: .6; cursor: default; }
+.bc label { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+.bc label.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 16px; min-height: 44px; padding: 8px 0; }
+.bc label.chk input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; }
+.bc input:not([type=checkbox]), .bc textarea { width: 100%; min-height: 46px; font: inherit; font-size: 16px; font-weight: 400; padding: 10px 12px; border: 1px solid #8a9ca7; border-radius: 8px; background: #fff; color: var(--ink); }
+.bc form { display: grid; gap: 14px; }
+.bc-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: end; }
+.bc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.bc-list { list-style: none; margin: 0; padding: 0; }
+.bc-list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; } .bc-list li:first-child { border-top: 0; padding-top: 0; }
+.bc-list .who { color: var(--muted); font-size: 15px; }
+.bc-list .mine { display: inline-block; background: #d9f1ef; color: #0b4e4a; border-radius: 99px; padding: 1px 9px; font-size: 13px; font-weight: 600; margin-left: 6px; }
+.bc-list .bc-acts { margin-top: 6px; }
+.bc-err { background: #fbe3e0; color: #7d1f14; border-radius: 8px; padding: 10px 12px; } .bc-ok { background: #ddf2e5; color: #14502f; border-radius: 8px; padding: 10px 12px; }
+.bc [hidden] { display: none !important; }
+.bc :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bc details summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+[data-theme=dark] .bc-card { background: #172a35; }
+[data-theme=dark] .bc input:not([type=checkbox]), [data-theme=dark] .bc textarea { background: #0f1c24; border-color: #5b7482; }
+[data-theme=dark] .bc-list .mine { background: #174a48; color: #c9f3ef; }
+.bc .btn.primary { background: #0d6f6a; border-color: #0d6f6a; color: #fff; }

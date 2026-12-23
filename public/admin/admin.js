@@ -10,6 +10,7 @@ const SECTIONS = [
   ['Herramientas de la River Guide', [
     { href: '/admin/backlog/', t: 'Backlog', d: 'Tareas del equipo: qué está pendiente, bloqueado o en curso, y quién lo lleva', k: 'backlog', a: 'backlog' },
     { href: '/admin/regalos/', t: 'Regalos y canjes', d: 'Qué se puede conseguir con gotas, cuánto cuesta y qué hay que entregar' },
+    { href: '/admin/compras/', t: 'Compras conjuntas', d: 'Proveedores, pedidos del grupo y el enlace para que cada uno añada lo suyo', k: 'compras', a: 'compras' },
     { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Marcar quién es socio y conceder Pionero y Socio de honor' },
     { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision', a: 'comunidad' },
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos', a: 'fotos' },
@@ -67,7 +68,12 @@ async function load() {
   const props = can('propuestas') && await j('/api/propuestas');
   const hoja = can('hoja') && await j('/api/hoja/summary');
   const back = can('backlog') && await j('/api/backlog');
+  const buys = can('compras') && await j('/api/compras/admin');
   const stats = {};
+  if (buys) {
+    const live = buys.buys.filter((b) => b.status === 'open'), wait = buys.buys.reduce((n, b) => n + b.pending, 0);
+    stats.compras = { n: live.length, alert: wait > 0, sub: `${live.length === 1 ? '1 abierta' : `${live.length} abiertas`}${wait ? ` · ${wait} piden acceso` : ''}` };
+  }
   if (back) {
     const c = (st) => back.tasks.filter((t) => t.status === st).length;
     stats.backlog = { n: back.tasks.length - c('done'), sub: `${c('doing')} en curso · ${c('todo')} pendientes · ${c('blocked')} bloqueadas` };

@@ -286,7 +286,7 @@ const PRIVATE = [
   ['coords', '', 'GET', 'trazados'], ['coords', 'applied', 'POST', 'trazados', { ids: [] }],
   ['hoja', '', 'GET', 'hoja'], ['hoja', 'summary', 'GET', 'hoja'], ['hoja', 'marks/x', 'PUT', 'hoja', { mark: 'luego' }],
   ['companions', 'data', 'GET', 'companeros'], ['companions', 'decisions', 'GET', 'companeros'], ['companions', 'photos', 'GET', 'companeros'],
-  ['stats', '', 'GET', 'estadisticas'], ['regalos', 'admin', 'GET', 'regalos'], ['patos', 'admin', 'GET', 'comunidad'], ['referencias', 'admin', 'GET', 'regalos'], ['regalos', 'admin/regalo', 'POST', 'regalos', { name: 'T', price: 1 }],
+  ['stats', '', 'GET', 'estadisticas'], ['compras', 'admin', 'GET', 'compras'], ['compras', 'admin/compra/1/enlace', 'POST', 'compras', {}], ['regalos', 'admin', 'GET', 'regalos'], ['patos', 'admin', 'GET', 'comunidad'], ['referencias', 'admin', 'GET', 'regalos'], ['regalos', 'admin/regalo', 'POST', 'regalos', { name: 'T', price: 1 }],
 ];
 test('cada API privada respeta el papel, y la clave de los procesos automáticos sigue valiendo', async () => {
   const env = setup(), who = {};
