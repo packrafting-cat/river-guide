@@ -187,7 +187,9 @@
     "name": "Log Čezsoški",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html",
     "tramos": [
+      "soca-t1-koritnica-t2-soca-to-slap-boka",
       "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+      "soca-t1-camping-liza-koritnica-sprenica-1",
       "soca-t2-sprenica-1-tronovo-1",
       "soca-t3-slalom-section-tronovo1-tronov2"
     ]
@@ -195,9 +197,11 @@
   {
     "src": "arso",
     "id": "H8080",
-    "name": "Kobarid I",
+    "name": "Kobarid",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
     "tramos": [
+      "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+      "soca-t2-sprenica-1-tronovo-1",
       "soca-t5-otona-section-otona-puente-napoleon",
       "soca-t6-kobarid-tolmin"
     ]
@@ -1182,9 +1186,10 @@
   {
     "src": "hubeau",
     "id": "O016434001",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/O016434001/fiche",
+    "name": "Arreau-Louron",
+    "url": "https://www.vigicrues.gouv.fr/station/O016434001",
     "tramos": [
+      "neste-du-louron-t1-adervielle-centrale-d-avajan",
       "neste-du-louron-t2-centrale-d-avajan-centrale-d-arreau"
     ]
   },
@@ -1419,6 +1424,15 @@
     "id": "O560252001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O560252001/fiche",
+    "tramos": [
+      "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "O576251001",
+    "name": "Montricoux",
+    "url": "https://www.vigicrues.gouv.fr/station/O576251001",
     "tramos": [
       "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey"
     ]
@@ -1755,7 +1769,8 @@
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Q910251001/fiche",
     "tramos": [
       "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
-      "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou"
+      "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+      "nive-irrobi-stade-d-eaux-vives-itxassou"
     ]
   },
   {
@@ -2243,9 +2258,11 @@
   {
     "src": "hubeau",
     "id": "V426401001",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/V426401001/fiche",
+    "name": "Saillans",
+    "url": "https://www.vigicrues.gouv.fr/station/V426401001",
     "tramos": [
+      "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+      "drome-de-die-a-salhans-trainrafting",
       "drome-t3-drome-saillans-aouste-sur-sye-clase-ii"
     ]
   },
@@ -2316,6 +2333,16 @@
     "url": "https://www.vigicrues.gouv.fr/station/V504881501",
     "tramos": [],
     "lazy": true
+  },
+  {
+    "src": "hubeau",
+    "id": "V505401001",
+    "name": "Vallon-Pont-d'Arc",
+    "url": "https://www.vigicrues.gouv.fr/station/V505401001",
+    "tramos": [
+      "ardeche-tram-del-pont-d-arc",
+      "ardeche-clasico-gorgas-ardeche"
+    ]
   },
   {
     "src": "hubeau",
@@ -2434,7 +2461,8 @@
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/W010000101/fiche",
     "tramos": [
-      "isere-clasico-bourg-de-saint-maurice-aime"
+      "isere-clasico-bourg-de-saint-maurice-aime",
+      "isere-campo-slalom-bourg-de-sant-maurice"
     ]
   },
   {
@@ -2654,6 +2682,7 @@
     "url": "https://www.vigicrues.gouv.fr/station/X031001001",
     "tramos": [
       "durance-clasico-confluencia-gil-a-embrun",
+      "durance-t4-gorge-de-prelles-prelles-l-argentiere",
       "durance-t5-l-argentiere-la-roche-de-rame",
       "durance-t7-saint-crepin-saint-clement",
       "durance-slalom-st-clement",
@@ -2692,6 +2721,9 @@
     "url": "https://www.vigicrues.gouv.fr/station/X045401001",
     "tramos": [
       "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+      "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
+      "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
+      "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
       "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac"
     ]
   },
@@ -2850,6 +2882,15 @@
       "orb-t1-colombieres-tarassac",
       "orb-t2-tarassac-ceps",
       "orb-t3-ceps-cessenon",
+      "orb-t4-campo-eslalon-aire-de-reals"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Y257404001",
+    "name": "Cessenon-sur-Orb [Réals]",
+    "url": "https://www.vigicrues.gouv.fr/station/Y257404001",
+    "tramos": [
       "orb-t4-campo-eslalon-aire-de-reals"
     ]
   },
@@ -3851,6 +3892,16 @@
     "tramos": [
       "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
       "una-t1-martin-brod-a-kulen-vakuf"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "2031",
+    "name": "Bihać",
+    "url": "https://vodostaji.voda.ba/#2031",
+    "tramos": [
+      "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
+      "una-kostel-to-bosanska-krupa"
     ]
   },
   {

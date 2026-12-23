@@ -92,6 +92,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "O016434001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O016434001",
+        "label": "Arreau-Louron"
+      },
+      {
+        "src": "hubeau",
         "id": "O015431001",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

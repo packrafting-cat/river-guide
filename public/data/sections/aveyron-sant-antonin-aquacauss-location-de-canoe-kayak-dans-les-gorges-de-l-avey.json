@@ -93,6 +93,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "O576251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/O576251001",
+        "label": "Montricoux"
+      },
+      {
+        "src": "hubeau",
         "id": "O560252001",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

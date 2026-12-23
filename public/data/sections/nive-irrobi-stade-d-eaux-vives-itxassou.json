@@ -101,6 +101,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "Q910251001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Q910251001",
+        "label": "Ossès"
+      },
+      {
+        "src": "hubeau",
         "id": "Q931251001",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

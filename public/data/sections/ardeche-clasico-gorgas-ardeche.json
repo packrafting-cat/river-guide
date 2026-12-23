@@ -117,6 +117,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "V505401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V505401001",
+        "label": "Vallon-Pont-d'Arc"
+      },
+      {
+        "src": "hubeau",
         "id": "V506401001",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

@@ -610,7 +610,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "aar-thun-berna": {
       "gps": true,
@@ -727,7 +727,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "fontauliere-ardeche-todo-ruta-domingo": {
       "gps": true,

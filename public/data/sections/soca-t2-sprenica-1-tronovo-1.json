@@ -116,6 +116,14 @@
     "stations": [
       {
         "src": "arso",
+        "id": "H8080",
+        "api": true,
+        "name": "ARSO (Eslovenia)",
+        "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
+        "label": "Kobarid"
+      },
+      {
+        "src": "arso",
         "id": "H8060",
         "api": true,
         "name": "ARSO (Eslovenia)",

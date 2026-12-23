@@ -122,6 +122,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "W010000101",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/W010000101",
+        "label": "Landry"
+      },
+      {
+        "src": "hubeau",
         "id": "W004000201",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

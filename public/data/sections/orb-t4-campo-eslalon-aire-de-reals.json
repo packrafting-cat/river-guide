@@ -96,6 +96,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "Y257404001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/Y257404001",
+        "label": "Cessenon-sur-Orb [Réals]"
+      },
+      {
+        "src": "hubeau",
         "id": "Y255001002",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",

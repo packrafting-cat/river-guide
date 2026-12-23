@@ -79,6 +79,14 @@
     "stations": [
       {
         "src": "voda-ba",
+        "id": "2031",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#2031",
+        "label": "Bihać"
+      },
+      {
+        "src": "voda-ba",
         "id": "2060",
         "api": true,
         "name": "AVP Sava (Bosnia)",

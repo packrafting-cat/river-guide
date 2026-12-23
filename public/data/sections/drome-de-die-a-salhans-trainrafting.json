@@ -106,6 +106,14 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "V426401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/V426401001",
+        "label": "Saillans"
+      },
+      {
+        "src": "hubeau",
         "id": "V428701202",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",
