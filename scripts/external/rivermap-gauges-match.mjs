@@ -38,7 +38,7 @@ export function matchGauge(section, stations) {
   return out.sort((a, b) => (b.where === 'on') - (a.where === 'on') || a.km - b.km);
 }
 
-const PLACE = { on: 'está en este mismo tramo', near: 'está junto al tramo', up: 'está aguas arriba', down: 'está aguas abajo' };
+const PLACE = { on: 'está en este mismo tramo', near: 'está cerca del tramo', up: 'parece estar aguas arriba', down: 'parece estar aguas abajo' };
 export function gaugeNote(m) {
   const n = String(m.km).replace('.', ',');
   return `Estación oficial del mismo río que ${PLACE[m.where]}${m.where === 'on' ? '' : ` (a unos ${n} km en línea recta)`}. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.`;

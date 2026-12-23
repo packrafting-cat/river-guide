@@ -21,7 +21,7 @@ test('primero la estación del propio tramo; lejos no se propone', () => {
   const m = matchGauge(s, [st('arriba', "L'Isère", 45, 5.98), st('dentro', "L'Isère", 45.001, 6.05), st('lejos', "L'Isère", 45.3, 6)]);
   assert.deepEqual(m.map((x) => [x.id, x.where]), [['dentro', 'on'], ['arriba', 'up']]);
   assert.equal(nearLine([45, 6.13], line).where, 'down');
-  assert.match(gaugeNote(m[1]), /aguas arriba \(a unos 1,6 km/); assert.match(gaugeNote(m[0]), /No se ha confirmado/);
+  assert.match(gaugeNote(m[1]), /parece estar aguas arriba \(a unos 1,6 km/); assert.match(gaugeNote(m[0]), /No se ha confirmado/);
 });
 
 const g = { src: 'hubeau', id: 'X031001001', url: 'https://www.vigicrues.gouv.fr/station/X031001001', label: 'Embrun', note: 'Sin confirmar.' };
