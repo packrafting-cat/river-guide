@@ -12,6 +12,8 @@
  *   POST /api/push/flow-alerts  → (GitHub Actions, OIDC) mira el caudal de los tramos con aviso por caudal y
  *                                  prepara el mensaje de los que acaban de entrar «en su punto».
  *                                  Devuelve { alerts: [{ sid, messageId, title }] }; ?dry=1 no guarda nada.
+ *   POST /api/push/digest       → resumen diario de lo que espera revisión. Lo puede pedir cualquiera: solo sale una
+ *                                  vez al día, a los dispositivos de administración, y la respuesta no dice qué hay
  *   POST /api/push/admin        → { endpoint } marca el dispositivo de alguien del equipo (zona «avisos»)
  *   POST /api/push/notify       → envía un aviso. Solo GitHub Actions del repo, con token OIDC.
  *                                  Cuerpo: { message: {title, body, url}, topic? } o { messageId, cursor, topic? }.
@@ -28,6 +30,7 @@
 import { enc, fromB64u, schema, vapid, saveMessage, pushTo } from '../../_lib/push.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
+import { sendDigest } from '../../_lib/digest.js';
 
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'river-guide-notify';
@@ -189,6 +192,7 @@ export async function onRequest(context) {
       if (err) return json({ error: `no autorizado: ${err}` }, 401);
       return json(await flowAlerts(db, env, request));
     }
+    if (m === 'POST' && route === 'digest') { await sendDigest(db); return json({ ok: true }); }
     if (m === 'GET' && route === 'status') return json({ ok: true, subscribers: (await db.prepare('SELECT COUNT(*) AS n FROM subs').first()).n });
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {

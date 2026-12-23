@@ -111,3 +111,10 @@ jobs:
             git commit -m "avisos: rutas nuevas anunciadas"
             git pull --rebase --autostash -X theirs -q && git push
           fi
+
+      # Resumen diario a quien modera. La guía decide si toca (una vez al día, desde las 8 de Madrid) y si hay
+      # algo pendiente. Lo piden varios procesos porque GitHub no es puntual con los horarios.
+      - name: Resumen de lo que espera revisión
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: curl -fsS --max-time 60 -X POST "${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}/api/push/digest"
