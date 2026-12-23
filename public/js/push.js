@@ -113,9 +113,9 @@ export async function pushSettings(box) {
   if (Notification.permission === 'denied') { p('Has bloqueado las notificaciones para esta web. Puedes permitirlas en los ajustes del navegador (icono del candado junto a la dirección) y volver aquí.'); return; }
   const st = await pushState(), sent = st.communityNoticeCount || st.proposalCount;
   const on = !st.subscribed ? START : [...(st.general ? ['general'] : []), ...(st.kinds || []).filter((k) => k !== 'aportaciones' || sent)];
-  box.innerHTML = `<p class="pd-text">${st.subscribed ? 'Elige qué notificaciones quieres recibir en este dispositivo.' : 'Elige qué quieres recibir en este dispositivo, aunque la web esté cerrada, y actívalo.'}</p>
+  box.innerHTML = `<p class="pd-text">Elige qué avisos te llegan a este móvil u ordenador aunque no tengas la web abierta. En la campana los verás siempre todos.</p>
     <div class="pd-topics">${TOPICS.map(([k, t]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}> <span>${t}</span></label>`).join('')}</div>
-    <p class="pd-msg" role="status"></p><div class="pd-actions"><button type="button" class="btn${st.subscribed ? '' : ' primary'}">${st.subscribed ? 'Desactivar en este dispositivo' : 'Activar notificaciones'}</button></div>`;
+    <p class="pd-msg" role="status"></p><div class="pd-actions"><button type="button" class="btn${st.subscribed ? '' : ' primary'}">${st.subscribed ? 'Desactivar los push en este dispositivo' : 'Activar los push en este dispositivo'}</button></div>`;
   const btn = box.querySelector('.pd-actions button'), msg = box.querySelector('.pd-msg'), boxes = [...box.querySelectorAll('input')];
   const chosen = () => boxes.filter((x) => x.checked).map((x) => x.value);
   if (st.subscribed) {
@@ -142,7 +142,7 @@ export async function pushSettings(box) {
           : 'No se han podido activar los avisos ahora mismo. Inténtalo más tarde.';
       }
       await pushSettings(box); updateButtons();
-      const m = box.querySelector('.pd-msg'); if (m) m.textContent = error || 'Notificaciones activadas.';
+      const m = box.querySelector('.pd-msg'); if (m) m.textContent = error || 'Notificaciones push activadas.';
     };
   }
 }
@@ -154,9 +154,9 @@ function dialog() {
   d.id = 'push-dialog';
   d.className = 'push-dialog';
   d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form>
-    <h2>Notificaciones en este dispositivo</h2>
+    <h2>Notificaciones push en este dispositivo</h2>
     <div class="pd-body"></div>
-    <p class="pd-small">En la campana lo verás todo, también lo que no actives aquí. Guardamos la dirección técnica de avisos de tu navegador y lo que eliges, unidos a tu cuenta si has entrado con ella. Puedes desactivarlo cuando quieras.</p>`;
+    <p class="pd-small">Guardamos la dirección técnica de avisos de tu navegador y lo que eliges, unidos a tu cuenta si has entrado con ella. Puedes desactivarlo cuando quieras.</p>`;
   document.body.appendChild(d);
   return d;
 }
