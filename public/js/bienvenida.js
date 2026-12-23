@@ -6,6 +6,8 @@ import { asksWelcome, examples, isPlainMap, liveCount } from './bienvenida-model
 const KEY = 'rg-bienvenida';
 const seen = () => { try { return !!localStorage.getItem(KEY); } catch { return true; } };
 const remember = () => { try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ } };
+/** Ya ha entrado en este dispositivo (la misma señal que usa la cabecera): no se le pide que cree una cuenta. */
+const hasAccount = () => { try { return !!localStorage.getItem('rg-con-cuenta'); } catch { return false; } };
 const lang = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
 const nf = (n) => Math.round(n).toLocaleString(lang, { useGrouping: 'always' });
 
@@ -61,8 +63,10 @@ const CARDS = [
     el('p', '', anchor('', 'Cómo funcionan las gotas y los regalos →', '/gotas/')),
   ] },
   { icon: '🧭', title: '¿Por dónde empiezas?', body: (close) => [
-    p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
-    el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), anchor('btn', '👤 Crea tu cuenta', '/mi/#cuenta')),
+    hasAccount() ? p('Ya tienes cuenta: lo que aportes suma gotas y te sigue en todos tus dispositivos.')
+      : p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
+    el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), 
+      hasAccount() ? anchor('btn', '🙌 Participa: qué puedes hacer hoy', '/participa/') : anchor('btn', '👤 Crea tu cuenta', '/mi/#cuenta')),
     p('Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.', 'bv-note'),
   ] },
 ];
