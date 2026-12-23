@@ -1,6 +1,7 @@
 // /participa/: qué puedes hacer hoy, tus gotas, tu top 5, el top de la comunidad y el próximo artículo.
 import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, riverId, suggestions } from './preferidos-modelo.js?v=1';
 import { cid } from './comunidad.js?v=6';
+import { getSettings } from './settings.js?v=3';
 import { loadAccount } from './cuenta.js?v=2';
 import { descentsOf, getMe } from './me.js';
 import { mountRiver } from './regalos.js?v=1';
@@ -102,6 +103,8 @@ function rate(el, sid, more, focus = false) {
   let stars = 0;
   const msg = (t) => { const m = el.querySelector('[data-msg]'); if (m) m.textContent = t; };
   const post = (extra = {}) => send('/api/community/rate', 'POST', { sid, stars, cid: cid(), day, ...extra });
+  // La ficha enseña lo que ya has puesto (la misma clave que js/comunidad.js).
+  const remember = (extra = {}) => { try { const all = JSON.parse(localStorage.getItem('rg-ratings')) || {}; all[sid] = { stars, text: '', name: '', ...extra }; localStorage.setItem('rg-ratings', JSON.stringify(all)); } catch { /* sin almacenamiento */ } };
   const wire = () => { const n = el.querySelector('[data-next]'); if (n) n.onclick = () => { turn = 0; today(true); }; };
   el.innerHTML = `${day.length === 10 ? `<p class="muted">Lo bajaste el ${day.split('-').reverse().join('/')}</p>` : ''}${head}<p>¿Qué te pareció?</p>
     <div class="pa-stars" role="group" aria-label="Tu nota">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-label="${n} de 5">★</button>`).join('')}</div>
@@ -112,7 +115,7 @@ function rate(el, sid, more, focus = false) {
     stars = Number(b.dataset.star);
     el.querySelectorAll('[data-star]').forEach((x) => { x.classList.toggle('is-on', Number(x.dataset.star) <= stars); x.disabled = true; });
     try { await post(); } catch (e) { msg(e.message); el.querySelectorAll('[data-star]').forEach((x) => { x.disabled = false; }); return; }
-    rated.add(sid);
+    rated.add(sid); remember();
     el.innerHTML = `${head}<p><b>¡Gracias!</b> <span>¿Cómo bajaba?</span></p>
       <div class="ds-chips" role="group" aria-label="Sensación de agua">${[['low', '🟦 Poca agua'], ['ok', '🟩 En su punto'], ['high', '🟥 Mucha agua'], ['', 'No lo sé']].map(([k, t]) => `<button type="button" data-feel="${k}">${t}</button>`).join('')}</div><p class="pa-msg" role="status" data-msg></p>`;
     el.focus({ preventScroll: true });
@@ -120,8 +123,23 @@ function rate(el, sid, more, focus = false) {
       if (f.dataset.feel) try { await post({ feel: f.dataset.feel }); } catch (e) { msg(e.message); return; }
       const can = stars === 5 && account && !(picks.tramo || []).includes(sid) && (picks.tramo || []).length < SIZE;
       el.innerHTML = `${head}<p><b>¡Apuntado!</b> ${can ? '<span>Le has puesto un 5: ¿lo añades a tus mejores tramos?</span>' : '<span>Si quieres, cuenta algo más.</span>'}</p>
-        <p class="pa-acts">${can ? '<button type="button" class="btn primary" data-add>Añadir a mi top 5</button>' : ''}<a class="btn" href="/?t=${encodeURIComponent(sid)}">Escribir un comentario</a><a class="btn" href="/proponer/?descenso">Añadir fotos del descenso</a><button type="button" class="btn" data-next>Seguir</button></p><p class="pa-msg" role="status" data-msg></p>`;
+        ${can ? '<p class="pa-acts"><button type="button" class="btn primary" data-add>Añadir a mi top 5</button></p>' : ''}
+        <form class="pa-comment" novalidate><label><span>Tu comentario (opcional)</span><textarea rows="3" maxlength="1000" placeholder="Nivel de agua, consejos… Se publica cuando lo revisemos."></textarea></label>
+          <label><span>Tu nombre o alias (opcional)</span><input maxlength="60" autocomplete="nickname" value="${esc(getSettings().alias || account?.name || '')}"></label>
+          <button class="btn">Enviar comentario</button></form>
+        <p class="pa-acts"><a class="btn" href="/proponer/?descenso=${encodeURIComponent(sid)}">Añadir fotos del descenso</a><button type="button" class="btn" data-next>Seguir</button></p><p class="pa-msg" role="status" data-msg></p>`;
       wire(); el.focus({ preventScroll: true });
+      // Se escribe aquí mismo. Va con las estrellas: es la misma valoración que en la ficha.
+      const form = el.querySelector('.pa-comment'), [area, who] = form.querySelectorAll('textarea, input'), go = form.querySelector('button');
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const text = area.value.trim(), name = who.value.trim();
+        if (!text) { msg('Escribe algo antes de enviarlo.'); area.focus(); return; }
+        go.disabled = true; msg('Enviando…');
+        try { await post({ text, name, ...(f.dataset.feel ? { feel: f.dataset.feel } : {}) }); } catch (x) { msg(x.message); go.disabled = false; return; }
+        remember({ text, name });
+        form.remove(); msg('¡Gracias! Publicaremos tu comentario cuando lo revisemos.');
+      };
       const add = el.querySelector('[data-add]');
       if (add) add.onclick = async () => { add.disabled = true; try { await save('tramo', [...(picks.tramo || []), sid]); current = 'tramo'; choose(); msg('Añadido a «Mejor tramo».'); add.remove(); } catch (e) { msg(e.message); add.disabled = false; } };
     }; });

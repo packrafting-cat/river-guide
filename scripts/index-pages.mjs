@@ -195,9 +195,9 @@ function riversPage(rivers, total, t, site, imported) {
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
-    desc: `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
+    desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.${more ? ` <span>Además, ${thousands(more)} ríos importados de RiverMap.</span>` : ''}`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…')
+  }) + hero('Índice de ríos', more ? `<span>${thousands(all)} ríos: ${rivers.length} de la guía y ${thousands(more)} importados de RiverMap.</span> <span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.` : `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…')
     + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -211,9 +211,9 @@ function sectionsPage(list, rivers, t, site, imported) {
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
-    desc: `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
+    desc: imported.length ? `${thousands(list.length + imported.length)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat y ${thousands(imported.length)} importados de RiverMap. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.${imported.length ? ` <span>Además, ${thousands(imported.length)} tramos importados de RiverMap.</span>` : ''}`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…')
+  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…')
     + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -769,8 +769,8 @@ export async function participatePage(publicDir, site) {
     <section class="sect"><h2>Entre todos</h2><div class="pa-kpis" id="pa-cifras"></div><section class="mi-me" id="pa-rio">${wait}</section></section>
     <section class="sect"><h2>Galardones</h2><ul class="pa-links"><li><a href="/podios/">🏅 Podios del año</a></li><li><a href="/gotas/">💧 Gotas, insignias y regalos</a></li><li><a href="/estadisticas/">📊 Estadísticas</a></li></ul></section>
     <section class="sect" id="pa-aporta"><h2>Más formas de aportar</h2><ul class="pa-links"><li><a href="/proponer/">➕ Aporta una ruta</a></li><li><a href="/proponer/?descenso">🛶 Añade un descenso</a></li><li><a href="/reto/">🌊 Pon nivel a tu río</a></li></ul><p class="muted">Para avisar de un peligro o corregir un dato, abre la ficha del tramo.</p></section>`,
-    script: '/js/participa.js?v=1',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+    script: '/js/participa.js?v=2',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=4">\n</head>');
 }
 
 export async function privacyPage(publicDir, site) {

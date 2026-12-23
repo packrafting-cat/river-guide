@@ -27,6 +27,7 @@ const placeLink = (p) => placePath(p.pais, p.region);
   counts.sections = visible.length;
   counts.rivers = countRivers(visible.map((s) => s.r));
   counts.countries = new Set(visible.flatMap((s) => countryList(s.c, s.cs))).size;
+  counts.km = Math.round(visible.reduce((a, s) => a + (s.k || 0), 0));
   document.querySelectorAll('#stats [data-k]').forEach((el) => { el.textContent = fmt.format(counts[el.dataset.k] ?? 0); });
   if (meta?.generatedAt) {
     document.getElementById('updated').textContent =
@@ -34,11 +35,17 @@ const placeLink = (p) => placePath(p.pais, p.region);
   }
 
   const imported = importedByCountry(rm);
-  const rmLine = document.getElementById('stats-rm');
-  if (rm.length && rmLine) {
-    rmLine.querySelector('b').textContent = `Además, ${big(rm.length)} tramos importados de RiverMap`;
-    rmLine.querySelector('span').textContent = `${big(countRivers(rm.map((s) => s.r)))} ríos en ${big(imported.size)} países`;
-    rmLine.hidden = false;
+  // Con los importados, cada cifra es el total y debajo dice cuánto es de cada fuente. Un río o un país que está en las dos no se repite.
+  if (rm.length) {
+    const own = { ...counts };
+    counts.sections += rm.length;
+    counts.rivers = countRivers([...visible, ...rm].map((s) => s.r));
+    counts.countries = new Set([...visible.flatMap((s) => countryList(s.c, s.cs)), ...imported.keys()]).size;
+    counts.km = Math.round([...visible, ...rm].reduce((a, s) => a + (s.k || 0), 0));
+    document.querySelectorAll('#stats [data-k]').forEach((el) => {
+      const k = el.dataset.k, part = (label, n) => { const e = document.createElement('small'); e.append(Object.assign(document.createElement('span'), { textContent: label }), ` ${big(n)}`); return e; };
+      el.replaceChildren(big(counts[k]), part('Guía', own[k]), part('RiverMap', counts[k] - own[k]));
+    });
   }
 
   // Países → regiones. Un tramo de Catalunya sale en España y en Catalunya (88).
