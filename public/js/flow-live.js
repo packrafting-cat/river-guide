@@ -73,6 +73,7 @@ function optionsFor(d) {
   const list = stations.map(toOption);
   if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
   list.push(...(f.references || []).map(s => toOption({ ...s, reference: true })));
+  if (d.links?.rivermapGauge) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
   if (d.links?.rivermap && !list.some((o) => o.url === d.links.rivermap)) list.push({ key: `link:${d.links.rivermap}`, api: false, url: d.links.rivermap, label: 'Rivermap · tramo (solo enlace)' });
   return list;
 }
@@ -326,7 +327,7 @@ export async function mountFlowStatus(el, d) {
   const api = opts.filter((o) => o.api);
   const ranges = rangesOf(d.flow);
   const links = opts.filter((o) => !o.api);
-  const ownLinks = links.filter(l => !l.label.startsWith('Rivermap · tramo'));
+  const ownLinks = links.filter(l => !/^river ?map · /i.test(l.label));
   const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
 
   if (!api.length) {
@@ -395,6 +396,7 @@ export async function mountFlowStatus(el, d) {
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
+          ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
           ${o.reference && ownLinks.length ? `<small>Medidor propio: ${linkHtml(ownLinks)}</small>` : ""}
         </div>
       </div>`;

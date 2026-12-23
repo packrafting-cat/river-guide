@@ -366,7 +366,7 @@ async function refreshAll(db, env, request) {
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
   await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('refresh', ?1)").bind(String(Date.now())).run();
-  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed);
+  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed && !s.lazy);
   const { results } = await db.prepare('SELECT * FROM flow_stations').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
   const late = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
@@ -422,7 +422,7 @@ async function ingest(db, env, request) {
 }
 
 async function status(db, env, request) {
-  const list = [...(await stationList(env, request)).values()];
+  const list = [...(await stationList(env, request)).values()].filter((s) => !s.lazy);
   const { results } = await db.prepare('SELECT key, fetched, last_t, last_q, last_h, error, n_ok, n_err, (SELECT COUNT(*) FROM flow_readings r WHERE r.key = s.key) AS n FROM flow_stations s').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
   return json({
@@ -456,6 +456,7 @@ async function levels(db, env, request) {
   const references = new Map();
   let late = 0;
   for (const [key, s] of allowedList) {
+    if (s.lazy) continue; // solo se consulta al abrir la ficha
     if (SOURCES[s.src] && !SOURCES[s.src].pushed && now - (rows.get(key)?.fetched || 0) > TTL) late++;
     for (const id of s.referenceTramos || []) {
       if (!references.has(id)) references.set(id, []);

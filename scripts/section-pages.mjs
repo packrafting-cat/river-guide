@@ -339,7 +339,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor propio${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : (s.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : (s.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
         ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}
@@ -397,7 +397,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=30"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=31"></script>');
 }
 
 const mainBasin = (list) => {
@@ -586,7 +586,7 @@ function riverPage(name, list, t, site, days = []) {
   </main>
   <script type="application/json" id="rio-data">${JSON.stringify({ river: name, map: mapData, flow: flowData }).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
 }
 
 // Lista de tramos (misma tarjeta que la página del río).
@@ -654,7 +654,7 @@ function basinPage(name, list, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
 }
 
 /** Índice de cuencas: /cuencas/. Primero las demarcaciones españolas; después, el resto por país. */
@@ -813,7 +813,7 @@ function placePage(g, parent, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=3"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=4"></script>');
 }
 
 /** Índice /paises/: cada país con sus regiones. */
