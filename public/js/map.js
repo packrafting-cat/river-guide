@@ -110,13 +110,14 @@ const cluster = L.markerClusterGroup({
 });
 const plainPoints = L.layerGroup();
 // Los tramos propios y los de RiverMap comparten grupo, para que cada círculo cuente todos los que hay debajo.
-// «pointsLayer» y «riverMapLayer» solo dicen qué se quiere ver.
+// «pointsLayer» dice si se ven los puntos (de las dos fuentes) y «riverMapLayer», si se incluyen los tramos de RiverMap.
 const pointsLayer = L.layerGroup();
 const sharedPoints = L.layerGroup([clusterOn ? cluster : plainPoints]).addTo(map);
 function fillPoints(list, rm = []) {
   cluster.clearLayers();
   plainPoints.clearLayers();
-  const ms = (map.hasLayer(pointsLayer) ? list.map((s) => markers.get(s.id)).filter(Boolean) : []).concat(rm.map((s) => s.m));
+  // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
+  const ms = map.hasLayer(pointsLayer) ? list.map((s) => markers.get(s.id)).filter(Boolean).concat(rm.map((s) => s.m)) : [];
   if (clusterOn) cluster.addLayers(ms); else ms.forEach((m) => plainPoints.addLayer(m));
 }
 /** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
