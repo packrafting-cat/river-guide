@@ -35,6 +35,7 @@ import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from 
 import { notifyAdmins } from '../../_lib/push.js';
 import { deny, whoami } from '../../_lib/auth.js';
 import { identity, browserId, accountId, countOf, proposalOwner, signupOpen } from '../../_lib/accounts.js';
+import { spentBy } from '../../_lib/gifts.js';
 import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
@@ -405,7 +406,7 @@ async function mine(request, env, db) {
   if (who?.id) {
     await proposalOwner(db);
     await catchUp(db, hc, sectionReader(env, request));
-    const rows = (await awardsOf(db, [hc]))[hc], b = balance(rows);
+    const rows = (await awardsOf(db, [hc]))[hc], b = balance(rows, undefined, await spentBy(db, who.id));
     account.gotas = { ...b, history: b.history.slice(0, 100) };
     account.badges = badgesOf(rows);
     account.unlinked = await countOf(db, await browserId(cid));

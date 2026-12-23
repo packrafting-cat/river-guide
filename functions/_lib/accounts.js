@@ -7,6 +7,7 @@
  * Al unir un navegador a la cuenta, sus filas pasan de lo primero a lo segundo.
  */
 import { sha as shaB64, whoami } from './auth.js';
+import { giftsOnDelete } from './gifts.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -77,6 +78,7 @@ export async function linkBrowser(db, uid, cid, proposals = []) {
 /** Borra la cuenta. Lo que aportó se queda en la guía, sin nombre, email ni nada que lo una a la persona. */
 export async function deleteAccount(db, uid) {
   const id = accountId(uid), names = new Set((await present(db)).map(([t]) => t)), run = [];
+  const tables = new Set((await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((x) => x.name));
   const set = (t, sql) => { if (names.has(t)) run.push(db.prepare(`UPDATE ${t} SET ${sql}, cid = NULL WHERE cid = ?`).bind(id)); };
   set('ratings', "name = '', ip = ''");
   set('corrections', "email = '', credit = '', ip = ''");
@@ -86,6 +88,7 @@ export async function deleteAccount(db, uid) {
   for (const t of ['companion_proposals', 'cover_proposals', 'votes', 'community_notice_subs']) if (names.has(t)) run.push(db.prepare(`DELETE FROM ${t} WHERE cid = ?${t === 'companion_proposals' || t === 'cover_proposals' ? " AND status IN ('open', 'pending')" : ''}`).bind(id));
   if (names.has('companion_proposals')) run.push(db.prepare('UPDATE companion_proposals SET name = NULL, email = NULL, cid = NULL WHERE cid = ?').bind(id));
   if (names.has('cover_proposals')) run.push(db.prepare('UPDATE cover_proposals SET email = NULL, cid = NULL WHERE cid = ?').bind(id));
+  for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const t of ['auth_sessions', 'auth_credentials', 'auth_invites', 'auth_emails', 'auth_email_codes']) run.push(db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(uid));
   run.push(db.prepare("DELETE FROM auth_users WHERE id = ? AND role = 'user'").bind(uid));
   await db.batch(run);
