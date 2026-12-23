@@ -1,6 +1,6 @@
 // Solo indicadores calculados a partir de las fichas públicas; nunca filas, nombres, enlaces ni notas privadas.
 export function buildDashboardQuality(sections) {
-  const sourceKeys=['wikiloc','rivermap','eauxVives','eauxVivesSection','wwGuide','riverApp','trailCode','whitewaterGuidebook','bhWhiteWater','topoDirk','riverGuru','kayakingSpain','kayakingSpainPdf','blog'];
+  const sourceKeys=['wikiloc','rivermap','eauxVives','eauxVivesSection','wwGuide','riverApp','trailCode','whitewaterGuidebook','bhWhiteWater','mayanWhitewater','topoDirk','riverGuru','kayakingSpain','kayakingSpainPdf','blog'];
   return {schema:1, sections:Object.fromEntries(sections.map(s=>{
     const l=s.links||{}, f=s.flow||{};
     return [s.id, {

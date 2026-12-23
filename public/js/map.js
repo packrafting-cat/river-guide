@@ -691,7 +691,7 @@ const videosHtml = (list) => (list?.length ? `<ul class="videos">${list.map((v) 
   const id = ytId(v.url);
   return `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : '<span class="v-ico">🎬</span>'}<span>${esc(v.title || 'Vídeo')}</span></a></li>`;
 }).join('')}</ul>` : '');
-const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "bhWhiteWaterGpx": "bh-white-water", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
+const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "mayanWhitewater": "mayan-whitewater", "bhWhiteWaterGpx": "bh-white-water", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
 const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
@@ -704,6 +704,7 @@ const LINKS = [
   ['trailCode', 'The Trail Code'],
   ['whitewaterGuidebook', 'Whitewater Guidebook'],
   ['bhWhiteWater', 'BH White Water'],
+  ['mayanWhitewater', 'Mayan Whitewater'],
   ['bhWhiteWaterGpx', 'GPX original · BH White Water'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],

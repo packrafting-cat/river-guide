@@ -42,7 +42,7 @@ const colorFor = (s) => (s.flatwater ? AT : gradeColor(s.gmax));
 /** Icono de RiverMap delante de los tramos importados, en las listas. */
 const rmIcon = (s) => (s.rivermap ? '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="RiverMap" title="Tramo de RiverMap" width="14" height="14"> ' : '');
 const KIND = { river: 'Río', lake: 'Lago / embalse', sea: 'Mar' };
-const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
+const SRC_ICON = {"blog": "packrafting-cat", "photos": "google-photos", "photos2": "google-photos", "whitewaterGuidebook": "whitewater-guidebook", "bhWhiteWater": "bh-white-water", "mayanWhitewater": "mayan-whitewater", "rivermap": "rivermap", "wwGuide": "whitewater-guide", "riverApp": "riverapp", "eauxVives": "eaux-vives", "eauxVivesSection": "eaux-vives", "kayakingSpain": "kayaking-spain", "kayakingSpainPdf": "kayaking-spain", "wikiloc": "wikiloc", "trailCode": "trailcode", "myMaps": "google-my-maps", "video": "youtube"};
 const srcIcon = (k) => (SRC_ICON[k] ? `<img class="src-ico" src="/img/fuentes/${SRC_ICON[k]}.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">` : '');
 const LINKS = [
   ['blog', 'Artículo en el blog', 'primary'],
@@ -55,6 +55,7 @@ const LINKS = [
   ['trailCode', 'The Trail Code'],
   ['whitewaterGuidebook', 'Whitewater Guidebook'],
   ['bhWhiteWater', 'BH White Water'],
+  ['mayanWhitewater', 'Mayan Whitewater'],
   ['kayakingSpain', 'River Guru · Kayaking Spain'],
   ['kayakingSpainPdf', 'Guía Kayaking Spain (PDF)'],
   ['topoDirk', 'Topo Dirk©'],
@@ -77,17 +78,18 @@ let FUENTES = new Map();
 // Libros (/data/libros.json): completan las citas del tramo con autor, editorial, año, idioma, ISBN, portada y descripción.
 let LIBROS = new Map();
 const fullBooks = (list) => list.map((r) => { const b = LIBROS.get(r.id); if (!b) return r; const { tramos, ...meta } = b; return { ...meta, ...r }; });
-const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', myMaps: 'google-my-maps' };
+const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', mayanWhitewater: 'mayan-whitewater', myMaps: 'google-my-maps' };
 /** 53 · Fuentes y créditos de la ficha: de dónde sale cada dato, con su licencia cuando la conocemos. */
 export function creditsHtml(s) {
   const li = [];
   const lic = (id) => { const f = FUENTES.get(id); return f?.license && f.license.length < 60 && f.license !== '©' ? ` <small>(${esc(f.license)})</small>` : ''; };
   const src = (id, fallback) => { const f = FUENTES.get(id); return f ? `<a href="/fuentes/#${esc(id)}">${esc(f.name)}</a>${lic(id)}` : esc(fallback || id); };
   if (s.rivermap) li.push(`<b>Datos del tramo:</b> <a href="${riverMapUrl(s.rivermap.id)}" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>${s.rivermap.date ? ` · extracto del ${esc(s.rivermap.date)}` : ''}. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.`);
+  else if (s.dataSource === 'mayan-whitewater') li.push(`<b>Datos del tramo:</b> <a href="${esc(s.links?.mayanWhitewater || 'https://www.mayanwhitewater.com/')}" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
-  const ext = [...new Set(Object.keys(s.links || {}).map((k) => LINK_SRC[k]).filter((id) => id && id !== 'wikiloc'))];
+  const ext = [...new Set(Object.keys(s.links || {}).map((k) => LINK_SRC[k]).filter((id) => id && id !== 'wikiloc' && id !== s.dataSource))];
   if (ext.length) li.push(`<b>Información enlazada:</b> ${ext.map((id) => src(id)).join(', ')}. Solo enlazamos: el contenido es de cada fuente.`);
   if (s.books?.length) li.push(`<b>Bibliografía:</b> ${s.books.map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">${esc(b.title)}</a>`).join(', ')}.`);
   if (s.topo) li.push(`<b>Topo:</b> ${src('topos-dirk', 'Topos Dirk©')}, de Dirk Höwing.`);
@@ -509,7 +511,7 @@ function riverPage(name, list, t, site, days = []) {
   for (const [k, lbl] of [['eauxVives', 'Eaux-Vives · río'], ['riverApp', 'RiverApp · río']]) {
     for (const s of list) { const u = s.links?.[k]; if (u && !seenU.has(u)) { seenU.add(u); riverLinks.push(`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${srcIcon(k)}${lbl}</a>`); } }
   }
-  const SRC_COLS = [['rivermap', 'Rivermap'], ['eauxVivesSection', 'Eaux-Vives'], ['wwGuide', 'whitewater.guide'], ['trailCode', 'The Trail Code'], ['whitewaterGuidebook', 'Whitewater Guidebook'], ['bhWhiteWater', 'BH White Water'], ['kayakingSpain', 'Kayaking Spain'], ['wikiloc', 'Wikiloc']];
+  const SRC_COLS = [['rivermap', 'Rivermap'], ['eauxVivesSection', 'Eaux-Vives'], ['wwGuide', 'whitewater.guide'], ['trailCode', 'The Trail Code'], ['whitewaterGuidebook', 'Whitewater Guidebook'], ['bhWhiteWater', 'BH White Water'], ['mayanWhitewater', 'Mayan Whitewater'], ['kayakingSpain', 'Kayaking Spain'], ['wikiloc', 'Wikiloc']];
   const usedCols = SRC_COLS.filter(([k]) => list.some((s) => s.links?.[k]));
 
   // --- Vídeos sin repetir
