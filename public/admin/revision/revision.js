@@ -1,0 +1,139 @@
+// Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
+import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
+import { LABELS } from '/js/ficha-editable.js?v=11';
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KEY = 'rg-fotos-v2';
+let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
+const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
+const api = (path, body) => fetch(`/api/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username ? u.href : ''; } catch { return ''; } };
+const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
+
+const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta' };
+const DONE = { descent: 'ok', comment: 'ok', correction: 'done' };
+let names = new Map(), items = [], fixed = null;
+
+function summary(it) {
+  const { x } = it;
+  if (it.type === 'comment') return `${'★'.repeat(x.stars)}${'☆'.repeat(5 - x.stars)} · ${esc(x.name || 'Anónimo')}\n${esc(x.text)}`;
+  if (it.type === 'correction') return esc(x.text);
+  if (it.type === 'proposal') {
+    const f = Object.entries(x.fields || {}).filter(([k, v]) => v && typeof v !== 'object' && k !== 'privateNotes');
+    return x.kind === 'edit' ? f.map(([k, v]) => `<b>${esc(LABELS[k] || k)}:</b> ${x.orig?.[k] ? `<s>${esc(String(x.orig[k]).slice(0, 200))}</s> → ` : ''}${esc(String(v).slice(0, 400))}`).join('\n') : esc(String(x.fields?.description || '').slice(0, 400));
+  }
+  const e = x.extra || {}, unit = (f) => (f.on === 'h' ? 'm' : 'm³/s');
+  const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[e.feel];
+  return [
+    `<b>${esc(day(x.day.length === 10 ? x.day : '') || x.day || 'Sin fecha')}</b>${e.time ? ` · ${esc(e.time)}` : ''}`,
+    x.companions?.length ? `Con ${esc(x.companions.join(', '))}` : '',
+    e.flow ? `Caudal: ${esc(String(e.flow.v).replace('.', ','))} ${unit(e.flow)}${e.flow.check && !e.flow.check.ok ? ` (ese día el medidor marcó entre ${esc(e.flow.check.min)} y ${esc(e.flow.check.max)})` : ''}` : '',
+    feel ? `Sensación: ${feel}` : '',
+    e.portage ? `Porteos: ${e.portage === 'no' ? 'no hubo' : esc(e.portages || 'sí')}` : '',
+    e.hazards ? `Obstáculos: ${esc(e.hazards)}` : '',
+    e.minutes ? `Duración: ${Math.floor(e.minutes / 60)} h ${e.minutes % 60} min` : '',
+    e.craft?.length ? `Embarcación: ${esc(e.craft.join(', '))}` : '',
+    e.notes ? `Notas: ${esc(e.notes)}` : '',
+    ...(x.albums || []).map((u) => https(u)).filter(Boolean).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`),
+  ].filter(Boolean).join('\n');
+}
+
+function card(it, i) {
+  const s = names.get(it.sid), { x } = it;
+  const title = s ? `${s.r} · ${s.s}` : it.sid || [x.fields?.river, x.fields?.section].filter(Boolean).join(' · ') || 'Sin nombre';
+  const when = it.days === 0 ? 'hoy' : it.days === 1 ? 'hace 1 día' : `hace ${it.days} días`;
+  return `<article class="item l${it.level}" data-i="${i}">
+    ${it.sid ? `<a class="where" href="/?t=${encodeURIComponent(it.sid)}" target="_blank" rel="noopener">${esc(title)}</a>` : `<span class="where">${esc(title)}</span>`}
+    <p class="meta">${it.type === 'proposal' ? (x.kind === 'edit' ? 'Mejora de la ficha' : 'Ruta nueva') : TYPE[it.type]} · <span${it.days > TARGET_DAYS ? ' class="late"' : ''}>${when}</span>${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p>
+    <p class="text">${summary(it)}</p>
+    ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
+    ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
+    <div class="acts">${it.type === 'proposal' ? '<a class="btn" href="/admin/propuestas/">Abrir en Rutas propuestas</a>'
+      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : 'Publicar'}</button><button type="button" class="no" data-no>Descartar</button>${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
+    <div class="reject" hidden></div>
+  </article>`;
+}
+
+const say = (t) => { $('#msg').textContent = t; };
+const setStatus = async (it, status, note) => {
+  const r = await api(`community/admin/${it.type}/${it.id}`, { status, note }).catch(() => null);
+  if (r?.ok) return true;
+  say((await r?.json().catch(() => null))?.error || 'No se ha podido guardar.');
+  return false;
+};
+
+$('#list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'), el = e.target.closest('.item');
+  if (!b || !el) return;
+  const it = items[Number(el.dataset.i)], box = el.querySelector('.reject');
+  if (b.hasAttribute('data-no')) {
+    if (it.type === 'comment') { if (confirm('¿Descartar el comentario? Las estrellas siguen contando.')) act(b, it, 'rejected'); return; }
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      box.innerHTML = `<label>Motivo (lo verá en Mi guía)<select><option value="">Sin motivo</option>${REASONS.map((r) => `<option>${esc(r)}</option>`).join('')}<option value="*">Escribir otro…</option></select></label><textarea rows="2" maxlength="300" aria-label="Otro motivo" hidden></textarea><button type="button" class="no" data-reject>Descartar</button>`;
+      const sel = box.querySelector('select'), ta = box.querySelector('textarea');
+      sel.onchange = () => { ta.hidden = sel.value !== '*'; if (!ta.hidden) ta.focus(); };
+      sel.focus();
+    }
+  } else if (b.hasAttribute('data-reject')) {
+    const v = box.querySelector('select').value;
+    act(b, it, 'rejected', v === '*' ? box.querySelector('textarea').value : v);
+  } else if (b.hasAttribute('data-ok')) act(b, it, DONE[it.type]);
+  else if (b.hasAttribute('data-anon')) { b.disabled = true; await uncredit(it.type, it.id); }
+});
+async function act(b, it, status, note = '') {
+  b.disabled = true;
+  if (await setStatus(it, status, note)) { say(status === 'rejected' ? 'Descartado.' : 'Guardado.'); await load(); } else b.disabled = false;
+}
+async function uncredit(kind, id) {
+  const r = await api(`community/admin/credit/${kind}/${id}`, { credit: '' }).catch(() => null);
+  say(r?.ok ? 'Nombre quitado: la aportación queda como anónima.' : 'No se ha podido guardar.');
+  await load();
+}
+$('#credits').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { b.disabled = true; uncredit(b.dataset.kind, b.dataset.id); } });
+
+$('#bulk button').addEventListener('click', async (e) => {
+  const list = items.filter((x) => x.clean);
+  if (!list.length || !confirm(`¿Publicar ${list.length} ${list.length === 1 ? 'aportación' : 'aportaciones'}? Han pasado todas las comprobaciones, pero nadie las ha leído todavía.`)) return;
+  e.target.disabled = true;
+  let n = 0;
+  for (const it of list) { say(`Publicando ${n + 1} de ${list.length}…`); if (!await setStatus(it, DONE[it.type])) break; n++; }
+  await load();
+  if (n === list.length) say(n === 1 ? 'Publicada 1 aportación.' : `Publicadas ${n} aportaciones.`);
+  else say(`Publicadas ${n} de ${list.length}. La siguiente ha fallado: vuelve a intentarlo.`);
+  e.target.disabled = false;
+});
+
+function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
+$('#conn').addEventListener('click', () => {
+  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
+  if (t == null) return;
+  token = t.trim(); saveToken(token); load();
+});
+
+async function load() {
+  fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
+  const [data, com, pro] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null)]);
+  setConn(!!com?.ok);
+  if (!com?.ok) { $('#sum').textContent = com?.status === 401 ? 'Pulsa «Sin conectar» y escribe la clave de administración.' : 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
+  if (!data) { $('#sum').textContent = 'No se ha podido cargar la guía, y sin ella no se puede comprobar nada. Recarga la página.'; return; }
+  const c = await com.json(), p = pro?.ok ? (await pro.json()).proposals || [] : [];
+  const [index, calendar] = data;
+  names = new Map(index.map((s) => [s.id, s]));
+  items = reviewQueue({ community: c, proposals: p, index, calendar });
+  const late = items.filter((x) => x.days > TARGET_DAYS).length, clean = items.filter((x) => x.clean).length;
+  $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : 'No hay nada por revisar.';
+  $('#bulk').hidden = !clean;
+  $('#bulk p').textContent = clean === 1 ? '1 aportación ha pasado todas las comprobaciones.' : `${clean} aportaciones han pasado todas las comprobaciones.`;
+  $('#list').innerHTML = LEVELS.map((t, l) => {
+    const g = items.map((x, i) => [x, i]).filter(([x]) => x.level === l);
+    return g.length ? `<section><h2>${t} (${g.length})</h2>${g.map(([x, i]) => card(x, i)).join('')}</section>` : '';
+  }).join('');
+  const photos = (c.coverProposals || []).length, people = (c.companionProposals || []).length;
+  $('#other').innerHTML = photos + people ? `Aparte, en <a href="/admin/comunidad/">Comunidad</a> hay ${[photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '', people ? `${people} ${people === 1 ? 'propuesta' : 'propuestas'} de compañeros` : ''].filter(Boolean).join(' y ')} por revisar.` : '';
+  const pub = [...(c.closed || []).filter((x) => x.status === 'done').map((x) => ['correction', x]), ...(c.descentsClosed || []).filter((x) => x.status === 'ok').map((x) => ['descent', x]), ...p.filter((x) => x.status === 'imported').map((x) => ['proposal', x])].filter(([, x]) => x.credit);
+  $('#credits').hidden = !pub.length;
+  $('#credits div').innerHTML = pub.map(([k, x]) => `<div class="item"><b>${esc(x.credit)}</b><p class="meta">${TYPE[k]} · ${esc(names.get(x.sid) ? `${names.get(x.sid).r} · ${names.get(x.sid).s}` : x.sid)}</p><div class="acts"><button type="button" data-kind="${k}" data-id="${esc(x.id)}">Quitar el nombre</button></div></div>`).join('');
+}
+load();

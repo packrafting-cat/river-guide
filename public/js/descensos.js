@@ -2,6 +2,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
 import { cid } from './comunidad.js?v=6';
+import { creditHtml, mountCredit, readCredit } from './credits.js?v=1';
 import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=1';
 
 const API = '/api/community';
@@ -53,6 +54,7 @@ function openForm(d) {
     <p class="ds-what"><span>Un descenso es un día en que bajaste este tramo.</span> <a href="/editar/?t=${encodeURIComponent(d.id)}">¿Quieres corregir la ficha del tramo? Edítala aquí</a></p>
     <form class="ds-form" novalidate>
       <div data-ds></div>
+      ${creditHtml()}
       <p class="cm-sub">Se publicará en la ficha cuando lo revisemos. Pon solo nombres de personas que estén de acuerdo en aparecer.</p>
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="cm-msg" role="alert"></p>
@@ -61,12 +63,13 @@ function openForm(d) {
   document.body.appendChild(dlg);
   dlg.addEventListener('close', () => dlg.remove());
   const f = dlg.querySelector('.ds-form'), form = mountDescentForm(f.querySelector('[data-ds]'), { sid: d.id, onChange: () => { f.querySelector('.cm-msg').textContent = ''; } });
+  mountCredit(f);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = f.querySelector('.cm-msg'), btn = f.querySelector('[type=submit]'), bad = form.check();
     if (bad) { msg.textContent = bad.text; bad.el.focus(); return; }
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await sendDescent(d.id, form.get(), cid(), f.elements.web.value);
+    const r = await sendDescent(d.id, { ...form.get(), credit: readCredit(f) }, cid(), f.elements.web.value);
     if (r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
       mountCommunityNotices(f, cid());

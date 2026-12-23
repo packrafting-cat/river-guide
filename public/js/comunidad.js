@@ -1,3 +1,4 @@
+import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
@@ -124,17 +125,19 @@ function correctionDialog(d) {
     <form class="cm-fix" novalidate>
       <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; hay un árbol atravesado en el km 4 (fecha)…"></textarea></label>
       <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      ${creditHtml()}
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cm-actions"><button type="submit" class="btn primary">Enviar</button></div>
       <p class="cm-msg" role="status"></p>
     </form>`);
   const f = dlg.querySelector('form.cm-fix');
+  mountCredit(f);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = f.querySelector('.cm-msg');
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, cid: cid(), web: f.web.value }) }).catch(() => null);
+    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, credit: readCredit(f), cid: cid(), web: f.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
@@ -269,6 +272,7 @@ export function bindCommunity(root, d) {
   }
   // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
+  if (block) mountCredits(block, d.id);
   if (block) { bindForm(block, d); loadBlock(block, d); }
 }
 

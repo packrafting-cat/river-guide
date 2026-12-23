@@ -1,0 +1,46 @@
+/**
+ * Agradecimientos en la ficha: el nombre o alias con el que quiere salir quien aporta algo. Es opcional; vacío = anónimo.
+ * Se guarda con la aportación (columna «credit») y solo se publica mientras esté aprobada: si se retira, deja de salir.
+ */
+const TABLES = {
+  correction: { table: 'corrections', ok: 'done', at: 'created' },
+  descent: { table: 'descents', ok: 'ok', at: 'created' },
+  proposal: { table: 'proposals', ok: 'imported', at: 'created' },
+};
+export const creditKinds = Object.keys(TABLES);
+
+/** Nombre en una sola línea, sin enlaces, correos ni teléfonos (no es sitio para publicarlos). */
+export function cleanCredit(v) {
+  const s = String(v ?? '').replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (!/\p{L}/u.test(s) || /[<>@]|:\/\/|www\.|\.(com|cat|es|org|net|info)\b/i.test(s) || /(\d[\s.-]?){7}/.test(s)) return '';
+  return [...s].slice(0, 40).join('').trim();
+}
+
+/** Añade la columna a una tabla que ya existe. */
+export async function creditColumn(db, table) {
+  try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN credit TEXT`).run(); } catch { /* ya existe */ }
+}
+
+export async function setCredit(db, kind, id, credit) {
+  const t = TABLES[kind];
+  const r = await db.prepare(`UPDATE ${t.table} SET credit = ? WHERE id = ?`).bind(cleanCredit(credit), id).run();
+  return !!r.meta.changes;
+}
+
+/** → [{ name, kinds: ['correction', 'descent', 'proposal'] }], por orden de la primera aportación. */
+export async function tramoCredits(db, sid) {
+  const rows = [];
+  for (const [kind, t] of Object.entries(TABLES)) {
+    try {
+      const { results } = await db.prepare(`SELECT credit, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status = ? AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, t.ok).all();
+      rows.push(...results.map((x) => ({ ...x, kind })));
+    } catch { /* la tabla de propuestas se crea con la primera */ }
+  }
+  const out = new Map();
+  for (const x of rows.sort((a, b) => a.at.localeCompare(b.at))) {
+    const k = x.credit.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    if (!out.has(k)) out.set(k, { name: x.credit, kinds: [] });
+    if (!out.get(k).kinds.includes(x.kind)) out.get(k).kinds.push(x.kind);
+  }
+  return [...out.values()].slice(0, 60);
+}

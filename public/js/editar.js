@@ -2,6 +2,7 @@
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
 import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=11';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
+import { creditHtml, mountCredit, readCredit } from '/js/credits.js?v=1';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -39,6 +40,7 @@ async function start() {
     <section class="pp-step">
       <h2>Tus datos</h2>
       ${contactHtml('Tu nombre o alias')}
+      ${creditHtml()}
       <label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise mis cambios y los use en The River Guide. Mi email no se publica.</span></label>
     </section>
     <div class="pp-bar"><span class="grow" id="meter">Sin cambios todavía.</span><button type="button" class="pp-btn" id="send">Enviar la mejora</button></div>`;
@@ -53,6 +55,7 @@ async function start() {
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) loadGpx(e.dataTransfer.files[0]); });
   input.addEventListener('change', () => input.files[0] && loadGpx(input.files[0]));
   mountContact(root);
+  mountCredit(root);
   $('#send').addEventListener('click', send);
 }
 
@@ -90,7 +93,7 @@ async function send() {
   const b = $('#send'); b.disabled = true;
   try {
     const r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
+      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: readCredit(root), contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact({ name: $('#cname').value.trim(), email: $('#cmail').value.trim() }, $('#cremember').checked);
