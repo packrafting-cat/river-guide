@@ -29,6 +29,9 @@
  *   POST   /api/auth/users/<id>/revoke       retira el acceso al momento                         (responsable)
  *   DELETE /api/auth/users/<id>              borra a alguien sin acceso                          (responsable)
  *   DELETE /api/auth/users/<id>/devices/<id> quita un dispositivo perdido                        (responsable)
+ *   GET    /api/auth/cuentas                 cuentas públicas y cuántas aportaciones tienen      (responsable)
+ *   GET    /api/auth/cuentas/<id>            todo lo de una cuenta: qué se borra y qué se queda  (responsable)
+ *   POST   /api/auth/cuentas/<id>/borrar     { name } borra la cuenta y sus aportaciones         (responsable)
  *   GET    /api/auth/socios                  socios invitados                                    (responsable)
  *   POST   /api/auth/socios                  { people: [{ name, email, number, paid, lang }] }   (responsable)
  *   PUT    /api/auth/socios/<id>             { name?, email?, number?, paid?, lang? }            (responsable)
@@ -41,7 +44,7 @@ import {
 } from '../../_lib/auth.js';
 import { ALGS, RP_NAME, mainOrigin, readClientData, relyingParty, verifyAssertion, verifyRegistration } from '../../_lib/webauthn.js';
 import { cleanCredit } from '../../_lib/credits.js';
-import { deleteAccount, linkBrowser, signupAllowed, signupOpen } from '../../_lib/accounts.js';
+import { accountContents, deleteAccount, linkBrowser, publicAccounts, signupAllowed, signupOpen } from '../../_lib/accounts.js';
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
 import { memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
@@ -387,6 +390,22 @@ async function users(request, db, who, [id, action, sub], body) {
   return fail('no encontrado', 404);
 }
 
+/** Cuentas públicas, para la persona responsable. Las del equipo no salen ni se borran aquí. */
+async function publicOnes(request, db, [id, action], body) {
+  const m = request.method;
+  if (m === 'GET' && !id) return json({ accounts: await publicAccounts(db) });
+  const it = id && await accountContents(db, id);
+  if (!it) return fail('Esa cuenta ya no está, o es del equipo.', 404);
+  if (m === 'GET' && !action) return json(it);
+  if (m === 'POST' && action === 'borrar') {
+    if (body.name !== it.user.name) return fail('El nombre no coincide con el de la cuenta.');
+    await pushSchema(db);
+    await deleteAccount(db, id, { all: true });
+    return json({ ok: true });
+  }
+  return fail('no encontrado', 404);
+}
+
 export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB;
   if (!db) return fail('falta la base de datos D1 (binding DB)', 500);
@@ -441,11 +460,12 @@ export async function onRequest({ request, env, params, waitUntil }) {
     if (m === 'DELETE' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
     return account(request, db, who, body);
   }
-  if (area === 'devices' || area === 'users' || area === 'socios') {
+  if (area === 'devices' || area === 'users' || area === 'socios' || area === 'cuentas') {
     if (area !== 'devices') { const no = await deny(request, env, 'accesos'); if (no) return no; }
     else if (!who?.id) return fail('Entra con tu passkey.', 401);
     // Un móvil olvidado con la sesión abierta no basta para dar ni quitar accesos.
     if (m !== 'GET' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
+    if (area === 'cuentas') return publicOnes(request, db, rest, body);
     if (area === 'socios') {
       if (!mailReady(env)) return fail('El email todavía no está disponible.', 503, 'mail');
       const r = await members({ request, env, db, path: rest, body, notify: (x) => notifyAdmins(db, x) });

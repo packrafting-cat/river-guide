@@ -438,6 +438,43 @@ test('borrar la cuenta pide la passkey reciente; el equipo no puede hacerlo desd
   assert.equal((await staff.go('account', 'DELETE')).s, 409);
   assert.equal((await staff.go('me')).j.account.staff, true);
 });
+test('administración borra una cuenta pública con sus aportaciones, y nada de las demás', async () => {
+  const env = openSite(), C = at(community, 'community'), P = at(propuestas, 'propuestas'), ana = browser(env), leo = browser(env), sql = env.DB.sql;
+  await join(ana, await device(), 'Ana'); await join(leo, await device(), 'Leo');
+  for (const go of [ana, leo]) {
+    await go('rate', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', stars: 4 }, C); await go('vote', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', on: true }, C);
+    await go('correction', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', text: 'El puente está más abajo' }, C);
+    for (const d of ['Uno', 'Dos']) await go('', 'POST', { kind: 'edit', sid: 'rio-a', fields: { description: d }, orig: {}, contact: { name: 'X' } }, P);
+  }
+  const all = (t, c = '*') => sql.prepare(`SELECT ${c} FROM ${t} ORDER BY 1`).all(), id = sql.prepare("SELECT id FROM auth_users WHERE name = 'Ana'").get().id, cid = `u:${id}`;
+  const [p1, p2] = sql.prepare('SELECT id FROM proposals WHERE cid = ? ORDER BY id').all(cid).map((x) => x.id);
+  sql.prepare("UPDATE proposals SET status = 'imported' WHERE id = ?").run(p1);
+  for (const p of [p1, p2]) sql.prepare("INSERT INTO gpx (wid, name, pts, n, km) VALUES (?, 'x', '[]', 0, 0)").run(`p${p}`);
+  sql.exec('CREATE TABLE IF NOT EXISTS awards (kind TEXT, ref INTEGER, cat TEXT, points INTEGER, sid TEXT, river TEXT, day TEXT, complete INTEGER DEFAULT 0, at TEXT)');
+  for (const c of all('corrections')) sql.prepare("INSERT INTO awards (kind, ref, cat, points, at) VALUES ('correction', ?, 'correction', 20, '')").run(c.id);
+
+  assert.equal((await browser(env)('cuentas')).s, 401); assert.equal((await leo('cuentas')).s, 403);
+  assert.equal((await (await person(env, 'editor')).go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).s, 403);
+  const boss = await person(env, 'owner');
+  assert.deepEqual((await boss.go('cuentas')).j.accounts.map((a) => [a.name, a.n]).sort(), [['Ana', 5], ['Leo', 5]]);
+  const it = (await boss.go(`cuentas/${id}`)).j;
+  assert.deepEqual([it.groups.map((g) => [g.label, g.n]), it.kept.map((g) => [g.label, g.n])], [[['Valoraciones', 1], ['Votos', 1], ['Correcciones', 1], ['Rutas y mejoras', 1]], [['Rutas y mejoras', 1]]]);
+  const staff = sql.prepare("SELECT id, name FROM auth_users WHERE role = 'owner'").get();
+  assert.equal((await boss.go(`cuentas/${staff.id}/borrar`, 'POST', { name: staff.name })).s, 404, 'el equipo no se borra aquí');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Leo' })).s, 400);
+  sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).j.code, 'verify');
+  assert.equal((await boss.go('cuentas')).j.accounts.length, 2, 'nada borrado todavía');
+  sql.exec('UPDATE auth_sessions SET verified = verified + 3600');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).s, 200);
+
+  assert.deepEqual(['ratings', 'votes', 'corrections', 'awards'].map((t) => all(t).length), [1, 1, 1, 1]);
+  assert.deepEqual(all('gpx', 'wid').map((x) => x.wid), [`p${p1}`], 'el GPX de la ruta aceptada sigue');
+  assert.equal(all('proposals').length, 3); assert.deepEqual([sql.prepare('SELECT cid, name FROM proposals WHERE id = ?').get(p1)].map((x) => [x.cid, x.name]), [[null, null]]);
+  for (const t of ['auth_users', 'auth_credentials', 'auth_sessions', 'proposals', 'ratings', 'votes', 'corrections']) assert.ok(!JSON.stringify(all(t)).includes(id), t);
+  assert.equal((await ana('me')).j.account, null); assert.equal((await leo('me')).j.account.name, 'Leo');
+  assert.equal((await boss.go(`cuentas/${id}`)).s, 404);
+});
 test('límite de altas por conexión', async () => {
   const env = openSite(), headers = { 'cf-connecting-ip': '192.0.2.1' }; let last;
   for (let i = 0; i < 21; i++) last = await browser(env)('signup/options', 'POST', { name: 'Ana' }, { headers });
