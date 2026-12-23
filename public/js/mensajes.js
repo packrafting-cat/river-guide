@@ -1,6 +1,6 @@
 // Mensajes destacados: un flotante al entrar, y la campana de la cabecera para volver a leerlos.
 // Lo leído se guarda en este navegador (localStorage «rg-mensajes») y, con cuenta, también en ella. Se escriben en /admin/mensajes/.
-import { KINDS as WRITTEN, PERSONAL, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=1';
+import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=2';
 import { deviceEndpoint, openPush } from './push.js?v=3';
 
 const KINDS = { ...WRITTEN, ...PERSONAL };
@@ -15,7 +15,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function css() {
   return new Promise((done) => {
     if (document.querySelector('link[data-mensajes]')) return done();
-    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=1'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
+    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=2'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
     document.head.append(l);
   });
 }
@@ -27,6 +27,12 @@ function link(m) {
   if (!url.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener'; }
   return a;
 }
+function picture(m) {
+  if (!m.img) return null;
+  const i = el('img', 'mz-img'); i.alt = m.img.alt || ''; i.decoding = 'async'; i.style.aspectRatio = (SHAPES[m.img.r] || SHAPES['16:9'])[0];
+  i.onerror = () => i.remove(); i.src = m.img.src;
+  return i;
+}
 const tag = (m) => { const [icon, name] = KINDS[m.kind] || KINDS.novedad, t = el('p', 'mz-kind'), i = el('span', '', icon); i.setAttribute('aria-hidden', 'true'); t.append(i, ' ', el('span', '', name)); return t; };
 
 /** El flotante. more: cuántos quedan por leer. También lo usa la vista previa de /admin/mensajes/. */
@@ -35,6 +41,7 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
   c.setAttribute('aria-label', 'Mensaje destacado');
   x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = onClose;
   c.append(x, tag(m), el('h2', '', m.title));
+  const pic = picture(m); if (pic) c.append(pic);
   if (m.body) c.append(el('p', 'mz-body', m.body));
   const a = link(m);
   if (a) { a.addEventListener('click', onClose); acts.append(a); }
@@ -88,6 +95,21 @@ function arrival() {
   return /^m\d{1,9}$/.test(ref) ? Number(ref.slice(1)) : /^a\d{1,12}$/.test(ref) ? ref : null;
 }
 
+/** Una entrada de la lista de la campana. También la usa la vista previa de /admin/mensajes/. */
+export function entry(m, isNew) {
+  const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
+  const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }));
+  li.dataset.kind = m.kind; t.dateTime = m.date; k.append(' · ', t);
+  if (isNew) { li.className = 'is-new'; k.append(' ', el('b', 'mz-new', 'Sin leer')); }
+  head.append(k, el('h3', '', m.title)); box.append(head);
+  // La imagen se pide al abrir la entrada, no al abrir la lista.
+  if (m.img) box.addEventListener('toggle', () => { const pic = picture(m); if (pic) head.after(pic); }, { once: true });
+  if (m.body) box.append(el('p', 'mz-body', m.body));
+  const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
+  li.append(box);
+  return li;
+}
+
 /** fresh: sin leer · focus: la que sale ya abierta · onRead(ids): al abrir una o al marcarlas todas. */
 function panel(list, failed, { fresh, focus, onRead }) {
   const d = el('dialog', 'push-dialog mz-panel');
@@ -101,17 +123,10 @@ function panel(list, failed, { fresh, focus, onRead }) {
   const seen = (li) => { li.className = ''; li.querySelector('.mz-new')?.remove(); all.hidden = !ul.querySelector('.is-new'); };
   all.onclick = () => { ul.querySelectorAll('.is-new').forEach(seen); onRead(fresh); d.querySelector('.pd-close button').focus(); };
   for (const m of list) {
-    const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
-    const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }));
-    li.dataset.kind = m.kind; t.dateTime = m.date; k.append(' · ', t);
-    if (fresh.includes(m.id)) { li.className = 'is-new'; k.append(' ', el('b', 'mz-new', 'Sin leer')); }
-    head.append(k, el('h3', '', m.title)); box.append(head);
-    if (m.body) box.append(el('p', 'mz-body', m.body));
-    const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
+    const li = entry(m, fresh.includes(m.id)), box = li.firstChild;
     // Solo cuenta como leída al abrirla.
     box.addEventListener('toggle', () => { if (box.open && li.className) { seen(li); onRead([m.id]); } });
     if (m.id === focus) box.open = true;
-    li.append(box);
     ul.append(li);
   }
   // Filtro por tipo: solo los tipos que hay, y solo si hay más de uno.
@@ -177,7 +192,8 @@ export async function initMensajes() {
     return share(ids);
   };
   const styles = css();
-  const got = fetch('/api/mensajes').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
+  // Desde una notificación, la lista guardada en el navegador puede no tener todavía ese mensaje.
+  const got = fetch('/api/mensajes', from ? { cache: 'reload' } : {}).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
     .then((j) => { list = j.messages.map((m) => inLang(m, lang)); }).catch(() => { failed = true; });
   const merge = async (fresh) => { const d = await mine(fresh); own = d.items; keep(readSome(now.state, d.read)); };
   const openList = async (focus) => {

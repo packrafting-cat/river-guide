@@ -31,7 +31,7 @@ export const BADGES = [
   { id: 'explorador', steps: [5, 25, 75], count: (r) => new Set(r.filter((x) => x.cat === 'descent' && x.river).map((x) => x.river)).size },
   { id: 'mamapato', steps: [3, 10, 30], count: (r, x) => x.led },
   { id: 'patito', steps: [1], count: (r, x) => x.followed },
-  { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.at)).length },
+  { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.sent || a.at)).length },
   { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
   { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
 ];
@@ -65,7 +65,7 @@ export function descentPoints(date, albums, extra, { ranged = true, sent = new D
 /** Categorías de una ruta propuesta. En una mejora se suma cada tipo de dato una vez; un tramo nuevo vale por el conjunto. */
 export function proposalCats(kind, fields, hasGpx) {
   if (kind !== 'edit') return ['section'];
-  const keys = Object.keys(fields || {}).filter((k) => fields[k] && fields[k] !== '(vacío)' && !['story', 'privateNotes', 'descent', 'date', 'companions'].includes(k));
+  const keys = Object.keys(fields || {}).filter((k) => fields[k] && fields[k] !== '(vacío)' && !['story', 'privateNotes', 'descent', 'date', 'companions', 'flowSource'].includes(k));
   const flow = (k) => /^flow/.test(k), point = (k) => /^(start|end)(Lat|Lon)$/.test(k);
   return [keys.some(flow) && 'range', (hasGpx || keys.some(point)) && 'gpx', keys.some((k) => !flow(k) && !point(k)) && 'correction'].filter(Boolean);
 }
@@ -103,13 +103,13 @@ export async function settle(db, kind, id, status, ctx, { live = false, cat, at 
   return rows.reduce((n, r) => n + r.points, 0);
 }
 
-/** Filas de una o varias identidades: { [cid]: filas }. */
+/** Filas de una o varias identidades: { [cid]: filas }. sent: cuándo se envió, que es lo que cuenta para el reto. */
 export async function awardsOf(db, ids) {
   const out = Object.fromEntries(ids.map((x) => [x, []]));
   if (!ids.length) return out;
   await ensureAwards(db);
   for (const [kind, s] of Object.entries(SOURCES)) {
-    const { results } = await db.prepare(`SELECT s.cid, a.* FROM awards a JOIN ${s.table} s ON s.id = a.ref WHERE a.kind = ? AND s.cid IN (${ids.map(() => '?')})`).bind(kind, ...ids).all().catch(() => ({ results: [] }));
+    const { results } = await db.prepare(`SELECT s.cid, s.created AS sent, a.* FROM awards a JOIN ${s.table} s ON s.id = a.ref WHERE a.kind = ? AND s.cid IN (${ids.map(() => '?')})`).bind(kind, ...ids).all().catch(() => ({ results: [] }));
     for (const { cid, complete, ...r } of results) out[cid].push({ ...r, full: !!complete });
   }
   return out;

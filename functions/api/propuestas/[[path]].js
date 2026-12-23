@@ -68,7 +68,7 @@ async function ensure(db) {
 // Campos que acepta una propuesta (todos texto). El email y las notas privadas nunca se publican.
 const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
   'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
-  'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'pointsFrom', 'sources', 'wikilocUrl', 'photosUrl', 'videoUrl',
+  'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'flowSource', 'pointsFrom', 'sources', 'wikilocUrl', 'photosUrl', 'videoUrl',
   'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park', 'descent'];
 /** Datos del descenso de quien aporta la ruta (JSON); la fecha va en «date». */
 function cleanDescent(v) {
@@ -332,7 +332,7 @@ export async function onRequest({ request, env, params }) {
     if (!edit) await countUse(db, g ? 'enviada-gpx' : 'enviada-sin-gpx');
     try {
       const what = edit ? `Mejora de ${sid}` : 'Nueva ruta propuesta';
-      await notifyAdmins(db, { title: what, body: `${edit ? `${Object.keys(fields).length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
+      await notifyAdmins(db, { title: what, body: `${edit ? `${Object.keys(fields).filter((k) => k !== 'flowSource').length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
     } catch { /* sin avisos */ }
     return json({ id: row.id, key, gpx: g ? `p${row.id}` : null, km: g?.km ?? null });
   }
