@@ -118,3 +118,4 @@
 .pa-cols .sect .vote-btn, .pa-cols ~ .sect .vote-btn { border-radius: 999px; min-height: 44px; align-self: center; flex: none; }
 @media (max-width: 480px) { .pa-kpis { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } #pa-cifras { grid-template-columns: 1fr 1fr; } }
 #actividad-top li [translate=no] { flex: 1; min-width: 0; overflow-wrap: anywhere; } #actividad-top li > span:first-child { min-width: 1.4em; text-align: center; }
+#actividad { scroll-margin-top: 80px; }
