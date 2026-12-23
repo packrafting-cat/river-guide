@@ -11,7 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker, searchKey } from './rivermap-layer.js?v=3';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=4';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -433,7 +433,7 @@ function buildLegend() {
   const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${FLOW_LEVELS.filter((l) => l.id !== 'stale').map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
   $('#legend').innerHTML = flow + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
-    + '<span class="legend-rm" title="Tramo importado de RiverMap"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span>';
+    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span>';
 }
 
 /** Filtro por caudal: carga los niveles la primera vez; si no llegan, lo dice en el panel. */
