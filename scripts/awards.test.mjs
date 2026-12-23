@@ -96,12 +96,12 @@ test('al aprobar se ganan, al retirar se pierden, y el saldo solo lo ve su dueñ
   assert.equal((await go(`${p.id}/status`, { status: 'imported' }, { admin: true, ...P })).j.gotas, 60);
   let m = await mine('ana');
   assert.equal(m.gotas.total, 179); assert.equal(m.gotas.history.length, 6);
-  assert.deepEqual(m.badges.filter((b) => b.level).map((b) => b.id), ['vigia', 'aforador']);
+  assert.deepEqual(m.badges.filter((b) => b.level && b.id !== 'niveles').map((b) => b.id), ['vigia', 'aforador']);
   assert.equal((await mine('leo')).gotas.total, 0);
   assert.equal((await mine()).gotas, undefined, 'sin cuenta no hay saldo');
 
   const credits = (await go('credits/rio-a')).j.credits;
-  assert.deepEqual(credits[0].badges, [{ id: 'vigia', level: 1 }, { id: 'aforador', level: 1 }]);
+  assert.deepEqual(credits[0].badges.filter((b) => b.id !== 'niveles'), [{ id: 'vigia', level: 1 }, { id: 'aforador', level: 1 }]);
   assert.ok(!/179|points|cid|u:/.test(JSON.stringify(credits)), 'en público, solo insignias');
 
   await set('hazard', q.hazards[0].id, { status: 'rejected' });
@@ -116,4 +116,9 @@ test('al aprobar se ganan, al retirar se pierden, y el saldo solo lo ve su dueñ
   env.DB.sql.exec("DELETE FROM awards WHERE kind = 'correction'"); // aprobado antes de que existieran las gotas
   m = await mine('ana');
   assert.deepEqual([m.gotas.total, m.badges.find((b) => b.id === 'vigia').level, m.badges.find((b) => b.id === 'editor').n], [9, 1, 2]);
+});
+test('insignia del reto: solo rangos aprobados entre sus fechas, y sin niveles', () => {
+  const b = (d) => badgesOf([row({ cat: 'range', at: at(d) })]).find((x) => x.id === 'niveles');
+  assert.deepEqual([b('2026-12-22').level, b('2026-12-23').level, b('2027-03-31').level, b('2027-04-01').level], [0, 1, 1, 0]);
+  assert.equal(b('2027-01-10').next, null);
 });

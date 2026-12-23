@@ -1,5 +1,5 @@
 // «Tus gotas» y «Tus insignias» en /mi/. Solo las ve cada persona; las insignias también salen junto a su nombre en las fichas.
-import { BADGE, palas } from './insignias.js?v=1';
+import { BADGE, SINGLE, palas } from './insignias.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (s) => s.slice(0, 10).split('-').reverse().join('/');
@@ -18,6 +18,6 @@ export function gotasHtml(g, badges, name) {
     <details><summary>Cuánto vale cada aportación</summary><ul class="gt-list">${VALUES.map(([t, v]) => `<li><span>${t}</span><b>${v}</b></li>`).join('')}</ul>
       <p class="muted">Solo cuenta lo aprobado. Entre descensos y fotos, como mucho 100 gotas al mes. Un descenso de hace más de un año vale la mitad. No se premia bajar ríos más difíciles, con más agua ni más rápido.</p></details>
     <h2 class="gt-h">🏅 Tus insignias</h2>
-    <ul class="bd-list">${badges.map((b) => { const [icon, title, how] = BADGE[b.id] || ['', '', '']; return `<li class="${b.level ? '' : 'is-off'}"><span class="bd-icon" aria-hidden="true">${icon}</span><div><b>${title}</b> ${palas(b.level, true)}<br><small>${how}</small><br><small>${b.next ? `${b.n} de ${b.next}` : `${b.n}`}</small></div></li>`; }).join('')}</ul>
+    <ul class="bd-list">${badges.map((b) => { const [icon, title, how] = BADGE[b.id] || ['', '', '']; return `<li class="${b.level ? '' : 'is-off'}"><span class="bd-icon" aria-hidden="true">${icon}</span><div><b>${title}</b> ${SINGLE.has(b.id) ? (b.level ? '<span class="mi-tag ok">Conseguida</span>' : '') : palas(b.level, true)}<br><small>${how}</small>${SINGLE.has(b.id) ? '' : `<br><small>${b.next ? `${b.n} de ${b.next}` : `${b.n}`}</small>`}</div></li>`; }).join('')}</ul>
     <p class="muted">Tus insignias salen junto a tu nombre en las fichas donde elegiste aparecer en los agradecimientos.</p></section>`;
 }
