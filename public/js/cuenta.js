@@ -69,7 +69,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
-        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p></details>`;
+        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {
       const name = f.elements.name.value.trim();

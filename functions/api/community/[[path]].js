@@ -499,9 +499,9 @@ export async function onRequest({ request, env, params }) {
   const route = (params.path || []).join('/');
   const m = request.method;
   try {
-    if (Math.random() < 0.02) {
+    if (Math.random() < 0.02) { // /privacidad/ dice este plazo
       const old = new Date(Date.now() - 7 * 864e5).toISOString();
-      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
+      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
     }
     if(m==='GET'&&route==='covers')return listCovers(db);
     if(m==='POST'&&route==='cover-proposal')return addCover(request,env,db);

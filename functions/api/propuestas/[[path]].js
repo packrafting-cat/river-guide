@@ -306,6 +306,7 @@ export async function onRequest({ request, env, params }) {
       const ok = sid && /^[a-z0-9-]+$/.test(sid) && env.ASSETS && (await env.ASSETS.fetch(new URL(`/data/sections/${sid}.json`, url)).then((r) => r.ok).catch(() => false));
       if (!ok) return json({ error: 'Tramo no encontrado' }, 404);
     }
+    await db.prepare('UPDATE proposals SET iph = NULL WHERE iph IS NOT NULL AND created < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
     const iph = await ipHash(request);
     const recent = await db.prepare('SELECT COUNT(*) AS n FROM proposals WHERE iph = ? AND created > ?').bind(iph, new Date(Date.now() - 3600e3).toISOString()).first();
     if ((recent?.n || 0) >= 10 && !await allowed(request, env, 'propuestas')) return json({ error: 'Demasiadas propuestas en poco tiempo. Prueba más tarde.' }, 429);

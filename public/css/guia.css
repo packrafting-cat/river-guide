@@ -245,3 +245,9 @@ a.cal-item:hover b { text-decoration: underline; }
 .idx-recent-kind.is-new { color:#145c40; background:#d9f3e5; }
 .idx-recent-kind.is-descent { color:#1b5378; background:#dceef8; }
 .idx-recent-date { line-height:1.55; }
+
+/* /privacidad/ */
+.prv .sect { max-width: 760px; padding: 26px 0 0; }
+.prv .sect h2 { font-size: 21px; }
+.prv ul { margin: 8px 0 0; padding-left: 20px; }
+.prv li { margin: 0 0 10px; line-height: 1.55; overflow-wrap: anywhere; }

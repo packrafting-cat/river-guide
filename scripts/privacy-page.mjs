@@ -1,0 +1,66 @@
+/**
+ * /privacidad/: qué datos trata la guía. Tiene que decir lo que hace el código: si se guarda algo nuevo, se cambia aquí
+ * y se pone la fecha. Cada texto va entero en su etiqueta, sin negritas dentro, para que se traduzca (i18n/privacidad.mjs).
+ */
+export const UPDATED = '23/12/2026';
+const MAIL = '<a href="mailto:info@packrafting.cat">info@packrafting.cat</a>';
+
+export const SECTIONS = [
+  ['Lo esencial', [
+    'Puedes usar toda la guía sin cuenta y sin darnos ningún dato.',
+    'No vendemos datos, no ponemos anuncios y no te seguimos por otras webs.',
+    'Los textos y datos que envías se revisan antes de publicarse, salvo los avisos de peligro, que salen al momento sin decir quién los envía.',
+    'Puedes pedirnos en cualquier momento que quitemos tu nombre o tus datos.',
+  ]],
+  ['Qué guardamos y para qué', [
+    'Lo que envías: valoraciones, comentarios, correcciones, descensos, avisos de peligro, rutas, GPX y fotos. Sirve para mejorar la guía. Revisa que un GPX no empiece en tu casa.',
+    'Tu nombre o alias, si lo escribes. En los agradecimientos solo sale si marcas la casilla.',
+    'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
+    'Los nombres de quienes te acompañaron en un descenso. Solo se publican los de quienes ya tienen ficha de compañero; los demás se cuentan sin nombrarlos.',
+    'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
+    'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
+    'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
+    'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
+    'Cuántas veces se abre cada ficha, sin saber quién lo hace, y estadísticas de visitas de Cloudflare sin cookies.',
+  ]],
+  ['Si tienes una cuenta', [
+    'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
+    'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
+    'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
+    'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
+  ]],
+  ['Compañeros de ruta', [
+    'Las fichas de compañeros, los descensos y las estadísticas muestran nombres de personas que han remado con Packrafting.cat. Si sales tú y no quieres, escríbenos y te quitamos.',
+  ]],
+  ['Lo que se queda en tu navegador', [
+    'Tus favoritos, listas, ajustes y borradores se guardan en tu dispositivo, no en nuestros servidores. Se borran al borrar los datos del navegador.',
+    'Solo usamos una cookie propia, la que mantiene abierta tu sesión si tienes cuenta. Dura hasta un año y se quita al salir.',
+    'Tu ubicación solo se usa si la pides en el mapa, y no nos llega.',
+  ]],
+  ['Quién más interviene', [
+    'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
+    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección o recuperar una cuenta.',
+    'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
+    'Los mapas, el tiempo, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, Google, Wikiloc, Spotify, YouTube y Ghost. Al cargarlos ven tu dirección IP, y algunas pueden usar sus propias cookies.',
+    'Las rutas validadas se guardan también en una hoja de Google. No incluye emails de cuentas.',
+  ]],
+  ['Por qué podemos hacerlo y cuánto tiempo', [
+    'Tratamos tus datos porque nos los das para un fin concreto (tu consentimiento o el uso de tu cuenta) y, en el caso de los límites contra abusos y las estadísticas, por nuestro interés en que la guía funcione y sea segura.',
+    'Las aportaciones se conservan mientras sean útiles para la guía, y el email que las acompaña mientras exista la aportación o hasta que pidas quitarlo. Los datos de la cuenta, hasta que la borres.',
+  ]],
+  ['Tus derechos', [
+    'Puedes pedir ver, corregir, borrar, limitar o llevarte tus datos, oponerte a que los usemos y retirar tu consentimiento. Escríbenos y te respondemos en un mes como máximo.',
+    'Para crear una cuenta o enviar datos personales hay que tener 14 años o más, o hacerlo con tu madre, tu padre o quien te tutele.',
+    'Si crees que no lo hacemos bien, puedes reclamar ante la Agencia Española de Protección de Datos.',
+  ]],
+];
+export const TITLE = 'Privacidad', LEAD = 'Qué datos guarda The River Guide, para qué y cómo quitarlos.', DESC = 'Qué datos guarda The River Guide by Packrafting.cat, para qué, cuánto tiempo y cómo pedir que se borren.';
+
+export const privacyMain = () => `<main class="wrap idx prv">
+    <p class="muted"><span>Última actualización:</span> <span>${UPDATED}</span></p>
+    ${SECTIONS.map(([h, items]) => `<section class="sect"><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('\n    ')}
+    <section class="sect"><h2>Quién es responsable</h2><p>ASOCIACIÓN PACKRAFTING CAT · NIF G24741274 · RNA 632266</p><p><span>Para cualquier cosa sobre tus datos:</span> ${MAIL}</p>
+      <p><a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a></p></section>
+  </main>
+
+  `;
