@@ -1,5 +1,6 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
 import { DONATE, HIDDEN, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=3';
+import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -42,7 +43,7 @@ const form = (x = {}) => `${shop(data.buy.supplier)}<form id="item" data-id="${x
   <label>¿Qué quieres?<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <div class="bc-two"><label>Talla, color u otra variante (opcional)<input name="variant" maxlength="120" value="${esc(x.variant)}"></label>
   <label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" placeholder="59,99" value="${plainEuros(x.price)}"></label></div>
-  <label>Enlace del producto en la web del proveedor (opcional)<input name="url" inputmode="url" maxlength="500" value="${esc(x.url)}"></label>
+  <label>Enlace del producto en la web del proveedor (opcional)${linkField('url', x.url)}</label>
   <label>Comentarios (opcional)<textarea name="note" rows="2" maxlength="400">${esc(x.note)}</textarea></label>
   <div class="bc-acts"><button class="btn primary">${x.id ? 'Guardar los cambios' : 'Añadir a la lista'}</button>${x.id ? '<button type="button" class="btn" data-stop>Dejarlo como estaba</button>' : ''}</div></form>`;
 

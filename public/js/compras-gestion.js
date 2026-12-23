@@ -1,6 +1,7 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
 import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, plainEuros, supplierOrder } from '/js/compra-textos.js?v=3';
+import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -40,7 +41,7 @@ function home() {
 const supplierForm = (s = { lang: 'es', active: 1 }) => `<form class="item" id="supplier" data-id="${s.id || ''}"><b>${s.id ? `Editar: ${esc(s.name)}` : 'Proveedor nuevo'}</b>
   <label>Nombre<input name="name" maxlength="80" value="${esc(s.name)}" required></label>
   <div class="two"><label>Persona de contacto<input name="contact" maxlength="80" value="${esc(s.contact)}"></label><label>País<input name="country" maxlength="60" value="${esc(s.country)}"></label></div>
-  <div class="two"><label>Tienda (dirección web)<input name="web" inputmode="url" value="${esc(s.web)}"></label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
+  <div class="two"><label>Tienda (dirección web)${linkField('web', s.web)}</label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
   <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma del pedido<select name="lang">${opts(LANG, s.lang)}</select></label></div>
   <label>Notas (solo se ven aquí)<textarea name="note" rows="3" maxlength="1000">${esc(s.note)}</textarea></label>
   <label class="chk"><input type="checkbox" name="active"${s.active ? ' checked' : ''}> Se puede elegir en compras nuevas</label>
@@ -54,7 +55,7 @@ function buyForm(b) {
   return `<form class="item" id="buy" data-id="${b.id || ''}">
   <label>Qué compramos<input name="title" maxlength="100" value="${esc(b.title)}" placeholder="Por ejemplo: bolsas de proa estancas" required></label>
   <div class="two"><label>Proveedor<select name="supplier">${opts(sup, b.supplier)}</select></label>${all && list.organizers?.length ? `<label>Quién la organiza<select name="organizer">${opts(org, b.organizer || list.me.id)}</select></label>` : ''}</div>
-  <div class="two" id="other" hidden><label>Nombre del proveedor<input name="newName" maxlength="80"></label><label>Dirección de su tienda<input name="newWeb" inputmode="url" maxlength="500"></label></div>
+  <div class="two" id="other" hidden><label>Nombre del proveedor<input name="newName" maxlength="80"></label><label>Dirección de su tienda${linkField('newWeb', '')}</label></div>
   <label>Fecha límite (opcional; ese día aún se puede pedir)<input name="deadline" type="date" value="${esc(b.deadline)}"></label>
   <label>Presentación<textarea name="intro" rows="10" maxlength="4000">${esc(b.intro)}</textarea></label>
   <button type="button" data-intro>Escribir la presentación de nuevo</button>
@@ -86,7 +87,7 @@ const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id
   ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat y cuenta como uno más al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
   <div class="two"><label>Cantidad<input name="qty" type="number" min="1" max="99" value="${x.qty || 1}" required></label><label>Producto<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" value="${plainEuros(x.price)}"></label></div>
-  <label>Enlace<input name="url" inputmode="url" value="${esc(x.url)}"></label>
+  <label>Enlace${linkField('url', x.url)}</label>
   <label>Comentarios<input name="note" maxlength="400" value="${esc(x.note)}"></label>
   <div class="acts"><button class="ok">Guardar</button>${x.id ? '<button type="button" data-close>Cerrar</button>' : ''}</div></form>`;
 

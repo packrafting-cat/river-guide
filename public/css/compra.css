@@ -48,3 +48,4 @@
 .bc-shop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .bc-club { background: #0b2230; object-fit: contain; padding: 4px; }
 @media (max-width: 640px) { .bc-kpis div { padding: 8px; font-size: 13px; } }
+.link-field { display: flex; gap: 10px; align-items: center; } .link-field input { flex: 1; min-width: 0; } .link-field a { flex: none; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; } .link-field a[hidden] { display: none; }

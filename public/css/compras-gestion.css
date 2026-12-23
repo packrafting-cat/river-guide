@@ -50,3 +50,4 @@ summary { cursor: pointer; padding: 10px 0; font-weight: 600; } button:disabled 
 .pay { border-top: 1px solid #e3eaed; padding: 12px 0; display: grid; gap: 8px; } .pay:first-child { border-top: 0; padding-top: 0; } .pay label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; } .pay small { font-weight: 400; color: #52626c; }
 .page-guide main { max-width: 860px; padding-top: 18px; padding-bottom: 60px; color: #1d2b33; }
 [data-theme=dark] .page-guide main { background: #f4f6f7; border-radius: 12px; margin: 16px auto; color-scheme: light; } [data-theme=dark] .page-guide main :is(input, select, textarea) { background: #fff; color: #1d2b33; border-color: #b9c6cd; }
+.link-field { display: flex; gap: 10px; align-items: center; } .link-field input { flex: 1; min-width: 0; } .link-field a { flex: none; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; } .link-field a[hidden] { display: none; }
