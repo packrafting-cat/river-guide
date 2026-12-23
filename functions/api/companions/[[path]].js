@@ -6,11 +6,16 @@
  *   GET  /api/companions/data       la lee el panel. Zona «companeros».
  *   GET  /api/companions/decisions  decisiones guardadas en el panel (publicar, avatar, fusiones, listas por fila).
  *   PUT  /api/companions/decisions  guarda las decisiones. Zona «companeros».
+ *   GET  /api/companions/photos     avatar y galería elegidos por compañero; PUT los guarda. Zona «companeros».
+ *   POST /api/companions/avatar/<id>          guarda el avatar ya recortado (JPEG) → { url }. Zona «companeros».
+ *   GET  /api/companions/avatar/<id>/<huella> la imagen: pública solo si es el avatar actual de una ficha publicada.
+ *   GET  /api/companions/source?u=  trae una foto de Google Fotos o del blog para recortarla. Zona «companeros».
  *   GET  /api/companions/public-lists  ríos favoritos y ríos donde quiere ir, aprobados para la ficha pública.
  *
  * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
 import { photoId, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
+import { fetchSource, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
@@ -27,7 +32,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -74,9 +79,30 @@ export async function onRequest({ request, env, params }) {
     const [data, decisions, selected] = await Promise.all([read('data'),read('decisions'),photos()]);
     return json(publicPhotoSelections(selected, data.companions, decisions.comp));
   }
+  if (key === 'avatar' && m === 'GET') {
+    await ensure(db);
+    const [, id, hash] = params.path, admin = !!await allowed(request, env, 'companeros');
+    const img = params.path.length === 3 ? await readAvatar(db, id, hash, admin) : null;
+    if (!img) return json({ error: 'no encontrado' }, 404);
+    return new Response(img, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': admin ? 'private, max-age=3600' : 'public, max-age=3600' } });
+  }
   const no = await deny(request, env, 'companeros');
   if (no) return no;
   await ensure(db);
+
+  if (key === 'source') {
+    if (m !== 'GET') return json({ error: 'método no permitido' }, 405);
+    const r = await fetchSource(new URL(request.url).searchParams.get('u'));
+    if (r.error) return json({ error: r.error }, r.status);
+    return new Response(r.body, { headers: { 'content-type': r.type, 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=3600' } });
+  }
+  if (key === 'avatar') {
+    if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
+    const id = params.path[1];
+    if (params.path.length !== 2 || !photoId(id) || !(await read('data')).companions?.some((c) => c.id === id)) return json({ error: 'compañero no encontrado' }, 404);
+    const r = await saveAvatar(db, id, request);
+    return r.error ? json({ error: r.error }, r.status) : json({ ok: true, url: r.url });
+  }
 
   if (key === 'photos') {
     if (m === 'GET') return json(await photos());
@@ -93,7 +119,9 @@ export async function onRequest({ request, env, params }) {
     // Merge top-level photo fields atomically, retaining independent avatar/gallery choices.
     await db.prepare("INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = CASE WHEN json_type(excluded.body, '$.avatar') IS NOT NULL AND json_type(excluded.body, '$.gallery') IS NOT NULL THEN excluded.body WHEN json_type(excluded.body, '$.avatar') IS NOT NULL THEN json_set(companions_admin.body, '$.avatar', json_extract(excluded.body, '$.avatar')) ELSE json_set(companions_admin.body, '$.gallery', json_extract(excluded.body, '$.gallery')) END, updated = excluded.updated")
       .bind(record, JSON.stringify(selection), new Date().toISOString()).run();
-    return json({ok:true, selection:await read(record)});
+    const saved = await read(record);
+    if (Object.hasOwn(selection, 'avatar')) await sweepAvatars(db, id, saved.avatar?.url);
+    return json({ok:true, selection:saved});
   }
 
   if (m === 'GET') {

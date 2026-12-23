@@ -78,10 +78,80 @@ export async function linkBrowser(db, uid, cid, proposals = []) {
   if (run.length) await db.batch(run);
 }
 
-/** Borra la cuenta. Lo que aportó se queda en la guía, sin nombre, email ni nada que lo una a la persona. */
-export async function deleteAccount(db, uid) {
+/**
+ * Lo que puede tener una cuenta, para verlo antes de borrarla. sql: columnas de título, texto, estado y fecha; award: su tipo en «awards».
+ * keep: lo que no se borra. Una ruta ya aceptada está en la guía y su ficha usa el GPX, así que solo se le quita el autor.
+ */
+const CONTRIB = {
+  ratings: { label: 'Valoraciones', sql: "sid AS title, stars || ' ★ ' || COALESCE(text, '') AS text, status, created" },
+  votes: { label: 'Votos', sql: "sid AS title, '' AS text, '' AS status, created" },
+  corrections: { label: 'Correcciones', award: 'correction', sql: 'sid AS title, text, status, created' },
+  descents: { label: 'Descensos', award: 'descent', sql: 'sid AS title, date AS text, status, created' },
+  hazards: { label: 'Avisos de peligro', award: 'hazard', sql: 'sid AS title, COALESCE(text, place) AS text, status, created' },
+  companion_proposals: { label: 'Cambios en fichas de compañeros', sql: 'label AS title, kind AS text, status, created' },
+  cover_proposals: { label: 'Fotos de portada', award: 'cover', sql: "label AS title, COALESCE(title, '') AS text, status, created" },
+  proposals: { label: 'Rutas y mejoras', award: 'proposal', keep: "status IN ('approved', 'imported')", sql: "COALESCE(sid, 'Ruta nueva') AS title, 'n.º ' || id AS text, status, created" },
+};
+const tableNames = async (db) => new Set((await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((x) => x.name));
+
+/** Cuentas públicas que alguien ha estrenado, con cuántas aportaciones tiene cada una. */
+export async function publicAccounts(db) {
+  const { results } = await db.prepare("SELECT id, name, created FROM auth_users WHERE role = 'user' AND status = 'active' ORDER BY created DESC").all(), n = new Map();
+  for (const [t] of (await present(db)).filter(([x]) => CONTRIB[x])) {
+    for (const r of (await db.prepare(`SELECT cid, COUNT(*) AS n FROM ${t} WHERE cid LIKE 'u:%' GROUP BY cid`).all()).results) n.set(r.cid, (n.get(r.cid) || 0) + r.n);
+  }
+  return results.map((u) => ({ ...u, n: n.get(accountId(u.id)) || 0 }));
+}
+
+/** Todo lo de una cuenta pública: groups se borra; kept se queda sin autor. → null si no es una cuenta pública. */
+export async function accountContents(db, uid) {
+  const user = await db.prepare("SELECT id, name, created FROM auth_users WHERE id = ? AND role = 'user' AND status = 'active'").bind(uid).first();
+  if (!user) return null;
+  const id = accountId(uid), names = await tableNames(db), groups = [], kept = [];
+  await proposalOwner(db);
+  for (const [t, o] of Object.entries(CONTRIB)) {
+    if (!names.has(t)) continue;
+    const read = async (extra) => {
+      const { results } = await db.prepare(`SELECT ${o.sql} FROM ${t} WHERE cid = ?${extra} ORDER BY created DESC`).bind(id).all();
+      return results.length ? [{ label: o.label, n: results.length, items: results.slice(0, 50).map((x) => ({ ...x, text: String(x.text || '').slice(0, 200) })) }] : [];
+    };
+    groups.push(...await read(o.keep ? ` AND COALESCE(status, '') NOT IN ('approved', 'imported')` : ''));
+    if (o.keep) kept.push(...await read(` AND ${o.keep}`));
+  }
+  const count = async (t, sql) => (names.has(t) ? (await db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ${sql}`).bind(uid).first()).n : 0);
+  const add = (list, label, n) => { if (n) list.push({ label, n, items: [] }); };
+  add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
+  add(groups, 'Fila en la lista de socios', await count('socios', 'uid = ?'));
+  add(kept, 'Regalos pedidos (los pendientes se cancelan)', await count('gift_orders', 'uid = ?'));
+  add(kept, 'Salidas de Mamá Pato aprobadas', await count('duck_outings', "uid = ? AND status <> 'open'"));
+  if (names.has('buy_members') && (await db.prepare('PRAGMA table_info(buy_members)').all()).results.some((c) => c.name === 'uid')) add(kept, 'Pedidos en compras conjuntas (siguen con el nombre que puso)', await count('buy_members', 'uid = ?'));
+  return { user, groups, kept };
+}
+
+/** Borra las aportaciones, con sus gotas y sus GPX. Van delante de borrar la cuenta, en la misma operación. */
+function purge(db, id, names) {
+  const run = [];
+  for (const [t, o] of Object.entries(CONTRIB)) {
+    if (!names.has(t)) continue;
+    const mine = `cid = ?${o.keep ? " AND COALESCE(status, '') NOT IN ('approved', 'imported')" : ''}`;
+    if (o.award && names.has('awards')) run.push(db.prepare(`DELETE FROM awards WHERE kind = '${o.award}' AND ref IN (SELECT id FROM ${t} WHERE ${mine})`).bind(id));
+    if (t === 'proposals') {
+      if (names.has('gpx')) run.push(db.prepare(`DELETE FROM gpx WHERE wid IN (SELECT 'p' || id FROM proposals WHERE ${mine})`).bind(id));
+      if (names.has('proposal_subs')) run.push(db.prepare(`DELETE FROM proposal_subs WHERE proposal_id IN (SELECT id FROM proposals WHERE ${mine})`).bind(id));
+    }
+    run.push(db.prepare(`DELETE FROM ${t} WHERE ${mine}`).bind(id));
+  }
+  return run;
+}
+
+/**
+ * Borra la cuenta. Lo que aportó se queda en la guía, sin nombre, email ni nada que lo una a la persona.
+ * all: borra también lo que aportó (solo desde administración).
+ */
+export async function deleteAccount(db, uid, { all = false } = {}) {
   const id = accountId(uid), names = new Set((await present(db)).map(([t]) => t)), run = [];
-  const tables = new Set((await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((x) => x.name));
+  const tables = await tableNames(db);
+  if (all) run.push(...purge(db, id, tables));
   const set = (t, sql) => { if (names.has(t)) run.push(db.prepare(`UPDATE ${t} SET ${sql}, cid = NULL WHERE cid = ?`).bind(id)); };
   set('ratings', "name = '', ip = ''");
   set('corrections', "email = '', credit = '', ip = ''");

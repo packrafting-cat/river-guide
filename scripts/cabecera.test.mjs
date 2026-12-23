@@ -27,7 +27,7 @@ test('la sesión se comprueba de vez en cuando, no en cada página', () => {
 });
 
 test('los textos de la cabecera están en los cuatro idiomas', async () => {
-  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Notificaciones push', 'Cómo funciona', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Nombre o alias', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Pon un nombre o alias.', 'Las passkeys no funcionan en esta dirección.'];
+  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Ajustes', 'Más apartados', 'Estadísticas', 'Compañeros', 'Podios', 'Gotas y regalos', 'Compras conjuntas', 'Notificaciones push', 'Cómo funciona', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Nombre o alias', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Pon un nombre o alias.', 'Las passkeys no funcionan en esta dirección.'];
   const src = await readFile(new URL('../public/js/cabecera.js', import.meta.url), 'utf8');
   for (const t of texts) assert.ok(src.includes(t), t);
   for (const l of ['en', 'ca', 'fr', 'it']) {
@@ -42,5 +42,14 @@ test('la derecha de la cabecera va en el HTML, en la portada, en la plantilla y 
     const html = await readFile(new URL(`../public/${p}`, import.meta.url), 'utf8');
     assert.ok(html.includes('<div class="nav-end">'), p);
     assert.equal(withHeader(html) === html, true, `${p}: falta node scripts/cabecera-html.mjs`);
+  }
+});
+
+// El menú principal no se cambia sin preguntar antes a Sergi: «Aporta» se perdió una vez al añadir «Participa».
+test('«Participa» y «Aporta» van juntos y destacados en el menú principal', async () => {
+  for (const p of ['index.html', 'guia/index.html', 'rios/index.html', 'proponer/index.html', 'participa/index.html']) {
+    const html = await readFile(new URL(`../public/${p}`, import.meta.url), 'utf8');
+    const nav = html.slice(html.indexOf('<nav class="mainnav"'), html.indexOf('</nav>'));
+    assert.match(nav, /<a href="\/participa\/"[^>]*nav-cta[^>]*>🙌 Participa<\/a>\s*<a href="\/proponer\/"[^>]*nav-cta[^>]*>➕ Aporta<\/a>/, p);
   }
 });

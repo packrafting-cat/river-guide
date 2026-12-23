@@ -11,8 +11,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { gaugeSummary } from './gauges.mjs';
 import { gradientOutliers } from './gradients.mjs';
-import { altFix, gpxKey } from './alt-points.mjs';
-import { distKm } from './points.mjs';
+import { altFix, gpxKey, ON_RIVER } from './alt-points.mjs';
+import { distKm, project } from './points.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,7 +78,7 @@ function placeFixes(s, r, gps, cause) {
 }
 const PLACE_FAR = 3; // km: un sitio de Inicio/Fin más lejos que esto de su coordenada merece una revisión
 
-export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {}, gradStats = null, cols = null, gaugeSuggest = null, extra = null } = {}) {
+export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public', 'data'), cacheFile = path.join(ROOT, 'data-cache', 'tracks.json'), raw = {}, gradStats = null, cols = null, gaugeSuggest = null, extra = null, fixed = [] } = {}) {
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const missing = [];
   const issues = [];
@@ -126,14 +126,17 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     const lm = raw[s.id]?.loopSheet; // columna «Circular» de la hoja (s/n); si está vacía, se detecta
     const loop = lm === 's' ? true : lm === 'n' ? false : dist(a, b) < 0.3;
     if (loop) { counts.loops++; }
+    if (fixed.includes(s.id)) { counts.coherent++; continue; } // coordenadas-fijas.json: manda la hoja, ya decidido
     const ds = dist(s.start, a);
     const de = s.end ? dist(s.end, b) : null;
     const rs = dist(s.start, b);
     const re = s.end ? dist(s.end, a) : null;
     const prop = { gpxStart: pt(a), gpxEnd: pt(b) };
     let kind = null, msg = null;
+    // Circular: el GPX suele empezar donde se deja el coche. Si el embarque está en el recorrido, está bien.
+    const startOn = loop && project(t.coords, s.start).d <= ON_RIVER;
     if (loop) {
-      if (ds > TOL) { kind = 'inicio'; msg = `ruta circular: el embarque está a ${r1(ds)} km del GPX`; }
+      if (ds > TOL && !startOn) { kind = 'inicio'; msg = `ruta circular: el embarque está a ${r1(ds)} km del GPX`; }
     } else if (!s.end) {
       counts.endFromGpx++;
       kind = ds > TOL && rs > TOL ? 'inicio+sinfin' : 'sinfin';
@@ -166,7 +169,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
       if (ds > TOL && kind !== 'invertido') fixes.push({ k: 'startGpx', l: 'Embarque = principio del GPX', conf: s.end && de <= TOL ? 'media' : 'baja', start: pt(a) });
       if (s.end && ds > TOL && de > TOL && kind !== 'invertido') fixes.push({ k: 'bothGpx', l: 'Embarque y desembarque = los del GPX', conf: 'baja', start: pt(a), end: pt(b) });
     } else {
-      if (ds > TOL) fixes.push({ k: 'startGpx', l: 'Embarque = principio del GPX (ruta circular)', conf: 'media', start: pt(a) });
+      if (ds > TOL && !startOn) fixes.push({ k: 'startGpx', l: 'Embarque = principio del GPX (ruta circular)', conf: 'media', start: pt(a) });
       if (!s.end && low) fixes.push({ k: 'endLow', l: `Desembarque = punto más bajo del GPX (${Math.round(low.ele)} m)`, conf: 'media', end: low.p, why: 'en una ruta circular el río suele acabar en el punto más bajo' });
     }
     if (ds > TOL && dist(swap(s.start), a) <= TOL) fixes.unshift({ k: 'swapStart', l: 'Intercambiar latitud y longitud del embarque', conf: 'alta', start: swap(s.start) });
@@ -186,7 +189,7 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
     const placeFar = pl && !pl.same && (((pl.in?.d ?? 0) > PLACE_FAR && !isAlt(pl.in?.p)) || ((pl.out?.d ?? 0) > PLACE_FAR && !isAlt(pl.out?.p)));
     if (s.slalom && !kind) continue; // slalom: sin revisión de desembarque
     if (kind || fixes.length || (loop && !s.end) || placeFar) {
-      review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : alt && !placeFar ? 'alternativo' : 'lugar', msg, cause, km: s.km || null, ...(shared > 1 ? { shared } : {}), ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
+      review.push({ ...base, kind: kind ? (loop ? 'circular' : kind) : loop ? 'circular' : !s.end ? 'sinFin' : alt && !placeFar ? 'alternativo' : 'lugar', msg, cause, km: s.km || null, ...(shared > 1 ? { shared } : {}), ...(startOn ? { startOn: 1 } : {}), ds: r1(ds), de: de == null ? null : r1(de), loop: loop ? 1 : 0,
         endRaw: r0 ? [r0.endLat, r0.endLon] : null, gps: { a: pt(a), b: pt(b), km: t.km ?? null, low: low ? { p: low.p, ele: Math.round(low.ele), at: Math.round((low.i / low.n) * 100) } : null }, places: pl, fixes });
     }
   }

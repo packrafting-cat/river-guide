@@ -10,8 +10,8 @@
   "putIn": "Guesthouse Kapija Kanjona",
   "takeOut": "Confluencia con el río Piva",
   "start": [
-    43.12795,
-    19.31134
+    43.051835,
+    19.385913
   ],
   "end": [
     43.348884,
@@ -263,9 +263,6 @@
     "nicolas",
     "miguel-angel-hernandez"
   ],
-  "auto": {
-    "start": "gpx"
-  },
   "countries": null,
   "track": {
     "km": 58.96,

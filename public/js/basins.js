@@ -57,9 +57,9 @@ export function basinHtml(basin, chain) {
   const name = basinName(basin);
   const page = basinPath(basin);
   const main = (page ? `<a class="basin-page" href="${page}" title="Todos los tramos de la cuenca">${esc(name)}</a>` : esc(name))
-    + (es ? ` <a class="basin-link" href="${esc(es.url)}" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación ${esc(es.name)} (${esc(es.code)}): ${esc(es.org)}"><small>· ${esc(es.src)} ↗</small></a>` : '');
+    + (es ? ` <a class="basin-link fact-sub" href="${esc(es.url)}" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación ${esc(es.name)} (${esc(es.code)}): ${esc(es.org)}"><small>${esc(es.src)} ↗</small></a>` : '');
   const sub = chain && norm(chain) !== norm(basin)
-    ? `<span class="basin-chain" title="Del río principal al afluente">${esc(chain)}</span>`
+    ? `<span class="basin-chain fact-note" title="Del río principal al afluente">${esc(chain)}</span>`
     : '';
   return main + sub;
 }

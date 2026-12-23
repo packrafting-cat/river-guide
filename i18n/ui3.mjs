@@ -1431,7 +1431,10 @@ export default [
   ["🔎 Busca un río", "🔎 Find a river", "🔎 Busca un riu", "🔎 Chercher une rivière", "🔎 Cerca un fiume"],
   ["🛶 Añade un descenso", "🛶 Add a descent", "🛶 Afegeix un descens", "🛶 Ajouter une descente", "🛶 Aggiungi una discesa"],
   ["👤 Crea tu cuenta", "👤 Create your account", "👤 Crea el teu compte", "👤 Créer votre compte", "👤 Crea il tuo account"],
-  ["Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.", "See this again any time: “How it works” in the menu, or the “?” button on large screens.", "Torna-la a veure quan vulguis: «Com funciona» al menú, o el botó «?» en pantalles grans.", "À revoir quand vous voulez : « Comment ça marche » dans le menu, ou le bouton « ? » sur grand écran.", "Rivedila quando vuoi: «Come funziona» nel menu, o il pulsante «?» sugli schermi grandi."],
+  ["Vuelve a verla cuando quieras: «Cómo funciona», en el menú de tu cuenta o al pie de las páginas.", "See this again any time: “How it works”, in your account menu or at the foot of the pages.", "Torna-la a veure quan vulguis: «Com funciona», al menú del teu compte o al peu de les pàgines.", "À revoir quand vous voulez : « Comment ça marche », dans le menu de votre compte ou en bas des pages.", "Rivedila quando vuoi: «Come funziona», nel menu del tuo account o in fondo alle pagine."],
+  ["Se abre en otra pestaña", "Opens in a new tab", "S'obre en una altra pestanya", "S'ouvre dans un nouvel onglet", "Si apre in un'altra scheda"],
+  ["Seguir con la guía", "Continue the tour", "Continua amb la guia", "Reprendre la visite", "Continua con la guida"],
+  ["Terminar la guía", "End the tour", "Acaba la guia", "Terminer la visite", "Termina la guida"],
   // Participa
   ["Participa", "Take part", "Participa", "Participez", "Partecipa"],
   ["🙌 Participa", "🙌 Take part", "🙌 Participa", "🙌 Participez", "🙌 Partecipa"],
@@ -1620,5 +1623,19 @@ export default [
   ["No soy yo: salir de esta cuenta", "This is not me: sign out", "No soc jo: sortir d'aquest compte", "Ce n'est pas moi : me déconnecter", "Non sono io: esci da questo account"],
   ["Hecho: tu cuenta ya es de socio.", "Done: your account is now a member account.", "Fet: el teu compte ja és de soci.", "C'est fait : votre compte est désormais un compte de membre.", "Fatto: il tuo account è ora da socio."],
   ["Esta invitación ya se ha usado, ha caducado o hay otra más nueva. Mira si tienes un email más reciente o pídenos otra.", "This invitation has already been used, has expired or there is a newer one. Check for a more recent email or ask us for another.", "Aquesta invitació ja s'ha fet servir, ha caducat o n'hi ha una de més nova. Mira si tens un correu més recent o demana'ns-en una altra.", "Cette invitation a déjà été utilisée, a expiré ou une plus récente existe. Vérifiez si vous avez un e-mail plus récent ou demandez-nous-en une autre.", "Questo invito è già stato usato, è scaduto o ce n'è uno più recente. Controlla se hai un'email più recente o chiedicene un altro."],
+
+  // Descensos en la ficha del mapa
+  ["Ver los descensos", "See the descents", "Mostra els descensos", "Voir les descentes", "Vedi le discese"],
+  ["~Ver los {n} descensos", "See all {n} descents", "Mostra els {n} descensos", "Voir les {n} descentes", "Vedi le {n} discese"],
+  ["Aún no lo hemos bajado.", "We have not paddled it yet.", "Encara no l'hem baixat.", "Nous ne l'avons pas encore descendu.", "Non l'abbiamo ancora disceso."],
+  ["No se han podido cargar los descensos. Inténtalo más tarde.", "The descents could not be loaded. Try again later.", "No s'han pogut carregar els descensos. Torna-ho a provar més tard.", "Impossible de charger les descentes. Réessayez plus tard.", "Impossibile caricare le discese. Riprova più tardi."],
+
+  // Menú de la cuenta
+  ["Podios", "Podiums", "Podis", "Podiums", "Podi"],
+  ["Gotas y regalos", "Drops and gifts", "Gotes i regals", "Gouttes et cadeaux", "Gocce e regali"],
+  ["Material", "Gear", "Material", "Matériel", "Attrezzatura"],
+  ["Administrar", "Manage the guide", "Administrar", "Administrer", "Amministra"],
+  ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
+  ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
   ["Dispositivos y recuperación", "Devices and recovery", "Dispositius i recuperació", "Appareils et récupération", "Dispositivi e recupero"],
 ];

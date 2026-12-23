@@ -3,6 +3,7 @@
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
+import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=21';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=3';
 import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -39,6 +40,14 @@ function select(field, value, options, ph) {
   return `<select class="pf-sel" data-f="${field}"><option value="">${esc(ph)}</option>${opts.map(([v, l]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(l)}</option>`).join('')}${value && !known ? `<option selected>${esc(value)}</option>` : ''}</select>`;
 }
 
+/** Casillas de transporte: se pueden marcar varias. attr: atributo con el nombre del campo. */
+export function transportPicker(value, attr) {
+  const on = splitTransport(value);
+  const all = [...Object.keys(TRANSPORT), ...on.filter((x) => !TRANSPORT[x])];
+  return `<div class="tp" role="group" aria-label="Transporte" data-multi ${attr}>${all.map((k) => `<label class="tp-i"><input type="checkbox" value="${esc(k)}"${on.includes(k) ? ' checked' : ''}><span aria-hidden="true">${TRANSPORT[k]?.[0] || '🚐'}</span> <span>${esc(TRANSPORTS[k] || k)}</span></label>`).join('')}</div>`;
+}
+export const readMulti = (el) => [...el.querySelectorAll('input:checked')].map((x) => x.value).join(', ');
+
 function profileSvg(track) {
   const pts = track.filter((p) => p[2] != null);
   if (pts.length < 10) return '';
@@ -70,7 +79,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <label><span>Dificultad</span>${select('difficulty', f.difficulty, GRADES, 'Elige…')}</label>
       <label><span>Distancia</span><span class="pf-num">${editable('km', f.km, 'km')} km</span></label>
       <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
-      <label><span>Lanzadera / logística</span>${select('transport', f.transport, TRANSPORTS, 'Elige…')}</label>
+      <div class="pf-fact pf-wide"><span>Lanzadera / logística</span><small>Puedes marcar varios</small>${transportPicker(f.transport, 'data-f="transport"')}</div>
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
       ${admin && !changed ? `<label><span>Fecha del descenso</span><input class="pf-in" type="${/^\d{4}(-\d{2})?$/.test(f.date || '') ? 'text' : 'date'}" data-f="date" value="${esc(f.date || '')}"></label>` : ''}
       <div class="pf-fact" role="group" aria-label="Aguas bravas"><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></div>
@@ -103,7 +112,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
 
   const read = () => {
     root.querySelectorAll('[data-f]').forEach((el) => {
-      const v = el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
+      const v = 'multi' in el.dataset ? readMulti(el) : el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
       if (v) f[el.dataset.f] = el.dataset.f === 'country' ? canonicalCountry(v) : v; else delete f[el.dataset.f];
     });
     return f;
@@ -159,7 +168,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if ('multi' in el.dataset) { el.outerHTML = transportPicker(v, `data-f="${k}"`); f[k] = splitTransport(v).join(', '); } else if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
       root.querySelectorAll('[data-stars]').forEach((box) => { if (box.dataset.stars in nf) paintStars(box); });
       if ('sources' in nf) { const b = root.querySelector('#pf-sources'); b.hidden = !nf.sources; b.querySelector('ul').innerHTML = sourcesHtml(f); }
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }

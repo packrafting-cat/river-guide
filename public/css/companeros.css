@@ -231,6 +231,7 @@
 [data-theme=dark] .cp-kpis dd { color:#9fd8e3; }
 [data-theme=dark] .cp-jump { background:#0b1d26; }
 [data-theme=dark] .cp-nudge { background:#1d3340; border-color:#2f4b59; }
+[data-theme=dark] .cp-others-hint { color:#9fd8e3; }
 
 @media (max-width:640px) {
   .cp-profile { grid-template-columns:1fr; justify-items:center; text-align:center; padding:18px 14px; }

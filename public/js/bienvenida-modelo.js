@@ -17,3 +17,5 @@ export function examples(index, levels, max = 3) {
 }
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
+/** Ficha guardada por la que seguir (0…total-1), o null si no hay ninguna o no vale. */
+export const resumeStep = (saved, total) => (/^\d$/.test(saved ?? '') && Number(saved) < total ? Number(saved) : null);

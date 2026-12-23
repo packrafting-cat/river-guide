@@ -1,6 +1,6 @@
 // Cabecera de las páginas de compras conjuntas: campana y cuenta, como en el resto de la guía (allí lo monta lang.js).
 import './menu.js';
-import { initHeader } from './cabecera.js?v=1';
+import { initHeader } from './cabecera.js?v=2';
 import { initMensajes } from './mensajes.js?v=2';
 
 const nav = document.querySelector('.mainnav');
