@@ -17,6 +17,34 @@ const outside = (e) => { if (pop && !pop.contains(e.target) && e.target !== owne
 const onKey = (e) => { if (e.key === 'Escape') close(); };
 
 /**
+ * Pone el botón a la derecha del nombre del río si caben los dos en una línea; si no, lo deja en su sitio.
+ * Se vuelve a mirar cuando cambia el ancho de la ficha o el del botón (al traducirse).
+ */
+export function placeHazard(btn, title) {
+  if (!btn || !title) return;
+  const row = document.createElement('div');
+  row.className = 'title-row';
+  title.before(row);
+  row.append(title);
+  const home = document.createComment('peligros');
+  btn.before(home);
+  const place = () => {
+    if (!row.clientWidth) return;
+    const text = document.createRange();
+    text.selectNodeContents(title);
+    // Con el botón fuera, el nombre ocupa las líneas que necesita: si ya son dos, no hay sitio.
+    if (btn.parentNode === row) home.after(btn);
+    const box = text.getBoundingClientRect();
+    const oneLine = box.height < parseFloat(getComputedStyle(title).fontSize) * 2;
+    if (oneLine && box.width + 10 + btn.offsetWidth <= row.clientWidth) row.append(btn);
+  };
+  place();
+  const seen = new ResizeObserver(place);
+  seen.observe(row);
+  seen.observe(btn);
+}
+
+/**
  * @param {HTMLElement} btn  botón que abre el aviso
  * @param {{text: string, blog?: string, draft?: boolean, title?: string}} info
  */
