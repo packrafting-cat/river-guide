@@ -95,9 +95,10 @@ a { color: var(--accent-ink); }
 @media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
 @media (min-width: 1641px) and (max-width: 1759px) { .mainnav > a { padding-inline: 6px; } }
 
-/* El lema, solo en pantallas muy anchas. Sin sitio para el nombre (móvil, y francés con la barra justa), queda el emblema
-   y el enlace a Packrafting.cat vuelve al menú. */
-@media (max-width: 2119px) { .brand-tag { display: none; } }
+/* El lema va siempre bajo el nombre, salvo con la barra justa (en francés, más larga). Sin sitio para el nombre (móvil, y
+   francés con la barra justa), queda el emblema y el enlace a Packrafting.cat vuelve al menú. */
+@media (min-width: 1641px) and (max-width: 1759px) { .brand-tag { display: none; } }
+@media (min-width: 1641px) and (max-width: 1959px) { .topbar:lang(fr) .brand-tag { display: none; } }
 @media (min-width: 860px) { .mainnav .nav-pc { display: none; } }
 @media (max-width: 859px) { .topbar .brand-text { display: none; } }
 @media (min-width: 1641px) and (max-width: 1779px) { .topbar:lang(fr) .brand-text { display: none; } .topbar:lang(fr) .mainnav .nav-pc { display: block; } }
