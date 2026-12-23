@@ -11,6 +11,7 @@
  * El repositorio es público: aquí solo van datos que el proveedor ya publica en su web.
  */
 import { ensureAuth, random } from './auth.js';
+import { reference } from './compras-tienda.js';
 import { publicPhotoSelections } from './companion-photos.js';
 import { ensureReferences } from './references.js';
 import { CLUB, CLUB_NAME, PAYMENTS, STATUS, HIDDEN, accounts, cents, discountText, introFor, shippingText } from '../../public/js/compra-textos.js';
@@ -41,7 +42,7 @@ Ver la bolsa: https://currentraft.com/products/bugtasche-bowbag-25l-40l-60l-wass
 const ADDED = [
   "ALTER TABLE buys ADD COLUMN organizer TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN payinfo TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN review TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT',
-  'ALTER TABLE buy_items ADD COLUMN price INTEGER', 'ALTER TABLE buys ADD COLUMN ship_cents INTEGER', 'ALTER TABLE buys ADD COLUMN disc REAL', // céntimos y %
+  'ALTER TABLE buy_items ADD COLUMN price INTEGER', 'ALTER TABLE buy_items ADD COLUMN ref TEXT', 'ALTER TABLE buys ADD COLUMN ship_cents INTEGER', 'ALTER TABLE buys ADD COLUMN disc REAL', // céntimos y %
 ];
 /** Frase que llevaban las presentaciones hasta el 23/12/2026. */
 const OLD_LINE = '\n\nApuntarte no te compromete: te confirmaremos el precio final antes de hacer el pedido.';
@@ -79,7 +80,7 @@ export function webUrl(v) {
 }
 
 export function normalizeSupplier(b) {
-  const s = { name: clean(b.name, 80), contact: clean(b.contact, 80), country: clean(b.country, 60), web: webUrl(b.web), email: clean(b.email, 120), lang: ['es', 'en', 'fr'].includes(b.lang) ? b.lang : 'es', phone: clean(b.phone, 40), note: cleanText(b.note, 1000), active: b.active === false ? 0 : 1 };
+  const s = { name: clean(b.name, 80), contact: clean(b.contact, 80), country: clean(b.country, 60), web: webUrl(b.web), email: clean(b.email, 120), lang: ['es', 'ca', 'en', 'fr'].includes(b.lang) ? b.lang : 'es', phone: clean(b.phone, 40), note: cleanText(b.note, 1000), active: b.active === false ? 0 : 1 };
   if (!s.name) return { error: 'Falta el nombre del proveedor.' };
   if (s.web === null) return { error: 'La web no parece una dirección válida.' };
   if (s.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) return { error: 'El email no parece válido.' };
@@ -152,6 +153,16 @@ export async function guestView(db, buy, me, manage = '') {
   };
 }
 
+/** Pedidos de una compra con lo que dice la tienda de cada enlace. Los que aún no se han podido mirar se miran ahora. */
+export async function itemsWithRef(db, buy, shop) {
+  const { results } = await db.prepare('SELECT * FROM buy_items WHERE buy = ? ORDER BY id').bind(buy).all();
+  await Promise.all(results.filter((x) => x.ref == null).slice(0, 10).map(async (x) => {
+    x.ref = await reference(x.url, shop);
+    if (x.ref != null) await db.prepare('UPDATE buy_items SET ref = ? WHERE id = ? AND url = ?').bind(x.ref, x.id, x.url).run();
+  }));
+  return results.map((x) => ({ ...x, ref: x.ref ? JSON.parse(x.ref) : null }));
+}
+
 /** Participante que representa a la asociación en una compra; se crea la primera vez. → id */
 export async function clubMember(db, buy) {
   await db.prepare("INSERT OR IGNORE INTO buy_members (buy, companion, name, status, created) VALUES (?, ?, ?, 'joined', ?)").bind(buy, CLUB, CLUB_NAME, new Date().toISOString()).run();
@@ -162,12 +173,13 @@ export async function clubMember(db, buy) {
 export async function saveItem(db, buy, member, body, id = null) {
   const x = normalizeItem(body), t = new Date().toISOString();
   if (x.error) return { error: x.error, status: 400 };
-  const v = [x.qty, x.what, x.variant, x.url, x.note, x.price];
+  const shop = x.url ? (await db.prepare('SELECT s.web FROM buys b JOIN buy_suppliers s ON s.id = b.supplier WHERE b.id = ?').bind(buy.id).first())?.web : '';
+  const v = [x.qty, x.what, x.variant, x.url, x.note, x.price, await reference(x.url, shop)];
   if (id) {
-    const r = await db.prepare('UPDATE buy_items SET qty = ?, what = ?, variant = ?, url = ?, note = ?, price = ?, updated = ? WHERE id = ? AND buy = ? AND member = ?').bind(...v, t, id, buy.id, member).run();
+    const r = await db.prepare('UPDATE buy_items SET qty = ?, what = ?, variant = ?, url = ?, note = ?, price = ?, ref = ?, updated = ? WHERE id = ? AND buy = ? AND member = ?').bind(...v, t, id, buy.id, member).run();
     return r.meta.changes ? { id } : { error: 'Este pedido ya no existe.', status: 404 };
   }
-  const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, price, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?10 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
+  const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, price, ref, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?11 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
   return r ? { id: r.id } : { error: 'Has llegado al máximo de productos por persona.', status: 409 };
 }
 

@@ -70,21 +70,38 @@ export function groupMessage(kind, { title, supplier, deadline, link }) {
 }
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
-/** Junta lo que es igual (producto, variante, enlace y comentario) y suma las cantidades. Sin nombres. */
+/**
+ * Junta lo que es igual y suma las cantidades. Sin nombres ni precios. Si la tienda reconoce el enlace (ref), manda su
+ * nombre, su variante y su referencia; si no, sale lo que escribió cada persona.
+ */
 export function grouped(items) {
   const by = new Map();
   for (const x of items) {
-    const k = JSON.stringify([norm(x.what), norm(x.variant), x.url || '', norm(x.note)]);
-    if (by.has(k)) by.get(k).qty += x.qty; else by.set(k, { what: x.what, variant: x.variant, url: x.url, note: x.note, qty: x.qty });
+    const known = x.ref?.name || x.ref?.sku, g = known ? { what: x.ref.title, variant: x.ref.name, sku: x.ref.sku, url: '', note: x.note || '' } : { what: x.what, variant: x.variant || '', sku: '', url: x.url || '', note: x.note || '' };
+    const k = JSON.stringify([norm(g.what), norm(g.variant), g.sku, g.url, norm(g.note)]);
+    if (by.has(k)) by.get(k).qty += x.qty; else by.set(k, { ...g, qty: x.qty });
   }
-  return [...by.values()].sort((a, b) => a.what.localeCompare(b.what, 'es') || String(a.variant).localeCompare(String(b.variant), 'es', { numeric: true }));
+  return [...by.values()].sort((a, b) => a.what.localeCompare(b.what, 'es') || a.variant.localeCompare(b.variant, 'es', { numeric: true }));
 }
 const ORDER = {
-  es: ['Hola:', 'Este es nuestro pedido conjunto:', 'Total de unidades', '¿Nos podéis pasar el precio con descuento, los portes a España en un solo envío y el plazo de entrega?', 'Gracias,'],
-  en: ['Hello,', 'This is our group order:', 'Total units', 'Could you send us the discounted price, the shipping cost to Spain in one parcel and the delivery time?', 'Thank you,'],
-  fr: ['Bonjour,', 'Voici notre commande groupée :', 'Total des unités', 'Pouvez-vous nous indiquer le prix remisé, les frais de port vers l’Espagne en un seul envoi et le délai de livraison ?', 'Merci,'],
+  es: { hi: 'Hola', quote: 'Este es nuestro pedido conjunto:', order: 'Confirmamos nuestro pedido conjunto, con las condiciones acordadas:', total: 'Total de unidades', ref: 'ref.', note: 'nota', bye: 'Gracias,',
+    ask: ['¿Nos podéis enviar vuestra oferta con el descuento, los portes a España en un solo envío y el plazo de entrega? Decidnos también si algo no está disponible.'], ship: ['Dirección de envío:', '[escribe aquí la dirección]', '', 'Avisadnos cuando salga el envío, con el número de seguimiento, y mandadnos la factura.'] },
+  ca: { hi: 'Hola', quote: 'Aquesta és la nostra comanda conjunta:', order: 'Confirmem la nostra comanda conjunta, amb les condicions acordades:', total: 'Total d’unitats', ref: 'ref.', note: 'nota', bye: 'Gràcies,',
+    ask: ['Ens podeu enviar la vostra oferta amb el descompte, els ports a Espanya en un sol enviament i el termini de lliurament? Digueu-nos també si algun producte no està disponible.'], ship: ['Adreça d’enviament:', '[escribe aquí la dirección]', '', 'Aviseu-nos quan surti l’enviament, amb el número de seguiment, i envieu-nos la factura.'] },
+  en: { hi: 'Hello', quote: 'This is our group order:', order: 'We confirm our group order, on the terms we agreed:', total: 'Total units', ref: 'ref.', note: 'note', bye: 'Thank you,',
+    ask: ['Could you please send us your offer with the discount, the shipping cost to Spain in one single parcel and the delivery time? Please also tell us if anything is not available.'], ship: ['Shipping address:', '[escribe aquí la dirección]', '', 'Please let us know when it ships, with the tracking number, and send us the invoice.'] },
+  fr: { hi: 'Bonjour', quote: 'Voici notre commande groupée :', order: 'Nous confirmons notre commande groupée, aux conditions convenues :', total: 'Total des unités', ref: 'réf.', note: 'note', bye: 'Merci,',
+    ask: ['Pouvez-vous nous envoyer votre offre avec la remise, les frais de port vers l’Espagne en un seul envoi et le délai de livraison ? Dites-nous aussi si un article n’est pas disponible.'], ship: ['Adresse de livraison :', '[escribe aquí la dirección]', '', 'Merci de nous prévenir lors de l’expédition, avec le numéro de suivi, et de nous envoyer la facture.'] },
 };
-export function supplierOrder(items, lang = 'es') {
-  const t = ORDER[lang] || ORDER.es, list = grouped(items);
-  return `${t[0]}\n\n${t[1]}\n\n${list.map((x) => `- ${x.qty} × ${x.what}${x.variant ? ` (${x.variant})` : ''}${x.note ? ` · ${x.note}` : ''}${x.url ? `\n  ${x.url}` : ''}`).join('\n')}\n\n${t[2]}: ${list.reduce((n, x) => n + x.qty, 0)}\n\n${t[3]}\n\n${t[4]}\nPackrafting.cat`;
+/** kind: 'quote' pide oferta · 'order' confirma el pedido. Nunca lleva precios. */
+export function supplierOrder(items, { lang = 'es', kind = 'quote', contact = '', from = '' } = {}) {
+  const t = ORDER[lang] || ORDER.es, list = grouped(items), out = [`${t.hi}${contact ? ` ${contact.split(' ')[0]}` : ''},`, '', t[kind], ''];
+  let last = null;
+  for (const x of list) {
+    if (x.sku || !x.url) { if (x.what !== last) { if (last !== null) out.push(''); out.push(x.what); last = x.what; } } else if (last !== null) { out.push(''); last = null; }
+    const name = x.sku || !x.url ? x.variant || x.what : `${x.what}${x.variant ? ` (${x.variant})` : ''}`;
+    out.push(`- ${x.qty} × ${name}${x.sku ? ` (${t.ref} ${x.sku})` : ''}${x.note ? ` · ${t.note}: ${x.note}` : ''}`);
+    if (x.url) out.push(`  ${x.url}`);
+  }
+  return [...out, '', `${t.total}: ${list.reduce((n, x) => n + x.qty, 0)}`, '', ...(kind === 'order' ? t.ship : t.ask), '', t.bye, `${from ? `${from} · ` : ''}Packrafting.cat`].join('\n');
 }

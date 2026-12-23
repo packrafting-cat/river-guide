@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/compras/[[path]].js';
 import { ensureBuys, shortNames, today, webUrl } from '../functions/_lib/compras.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
+import { productLink } from '../functions/_lib/compras-tienda.js';
 import { accounts, cents, grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -280,6 +281,37 @@ test('quien organiza puede cambiar los pedidos de los demás desde la lista; los
   assert.equal((await by('nadie')(`mias/pedido/${item}`, 'PUT', { qty: 5, what: 'x' })).s, 404);
   assert.equal((await ana()).j.items[0].qty, 2);
 });
+test('enlace de un producto: solo de la tienda del proveedor', () => {
+  const shop = 'https://currentraft.com/es/collections/all', at = (u) => productLink(u, shop);
+  assert.deepEqual(at('https://www.currentraft.com/es/products/bolsa-60?variant=12&x=1'), { api: 'https://www.currentraft.com/products/bolsa-60.json', page: 'https://www.currentraft.com/es/products/bolsa-60', variant: '12' });
+  assert.equal(at('https://currentraft.com/collections/x/products/bolsa').api, 'https://currentraft.com/products/bolsa.json');
+  for (const u of ['https://otra.example/products/a', 'https://currentraft.com.otra.example/products/a', 'https://currentraft.com:8080/products/a', 'https://currentraft.com/pages/a', 'http://169.254.169.254/products/a', 'x', '']) assert.equal(at(u), null, u);
+});
+test('la tienda pone nombre y referencia en la lista del proveedor, sin precios; si falla, se reintenta', async (t) => {
+  const { enter, read, admin, id, as } = await site(), ana = await enter('ana'), leo = await enter('leo'), real = globalThis.fetch;
+  let up = false; const asked = [];
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async (u) => { asked.push(String(u)); return up ? Response.json({ product: { title: 'Bugtasche', variants: [{ id: 1, title: '60l / schwarz', sku: 'B-60', price: '99.99', price_currency: 'EUR' }, { id: 2, title: '25l / rot', sku: 'B-25', price: '59.99', price_currency: 'USD' }] } }) : new Response('', { status: 503 }); };
+  const url = 'https://currentraft.com/es/products/bolsa?variant=1';
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa negra', url, price: '99,99' });
+  up = true;
+  await leo('pedido', 'POST', { qty: 2, what: 'Bolsa de proa 60', variant: 'Negra', url });
+  await leo('pedido', 'POST', { qty: 1, what: 'Parche', url: 'https://otra.example/products/parche' });
+  const { items } = await read(); // aquí se vuelve a mirar el de Ana
+  assert.deepEqual(items.map((x) => x.ref?.sku), ['B-60', 'B-60', undefined]);
+  assert.ok(asked.every((u) => u === 'https://currentraft.com/products/bolsa.json'));
+  for (const kind of ['quote', 'order']) {
+    const m = supplierOrder(items, { lang: 'en', kind, contact: 'Tim Eggen', from: 'Sergi' });
+    assert.match(m, /^Hello Tim,/); assert.match(m, /Bugtasche\n- 3 × 60l \/ schwarz \(ref\. B-60\)/); assert.match(m, /- 1 × Parche\n {2}https:\/\/otra/); assert.match(m, /Total units: 4/);
+    assert.doesNotMatch(m, /€|EUR|99|Ana|Leo|Negra/);
+  }
+  for (const [lang, hi] of [['es', /Hola[^]*Total de unidades/], ['ca', /Hola[^]*comanda conjunta/], ['fr', /Bonjour[^]*commande groupée/]]) for (const kind of ['quote', 'order']) { const m = supplierOrder(items, { lang, kind }); assert.match(m, hi); assert.doesNotMatch(m, /€|99/); }
+  assert.equal((await admin('proveedor/3', 'PUT', { name: 'Prokayaker', lang: 'ca' })).s, 200);
+  assert.equal((await admin()).j.suppliers.find((x) => x.id === 3).lang, 'ca');
+  const p = (await ana(`producto`)).j; assert.equal(p.product, null);
+  assert.equal((await as()('producto')).s, 401);
+  assert.equal((await admin(`compra/${id}/producto`)).s, 200);
+});
 test('avatares: solo de quien tiene ficha pública y enseña su nombre', async () => {
   const { env, enter } = await site(), { sql } = env.DB, url = 'https://img.example/ana.jpg';
   sql.exec('CREATE TABLE companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)');
@@ -295,7 +327,7 @@ test('avatares: solo de quien tiene ficha pública y enseña su nombre', async (
 test('textos: la lista del proveedor suma lo igual y no lleva nombres', () => {
   const items = [{ qty: 1, what: 'Bolsa 40 L', variant: 'Rojo', url: '', note: '' }, { qty: 2, what: 'bolsa  40 l', variant: 'rojo', url: '', note: '' }, { qty: 1, what: 'Bolsa 40 L', variant: 'Azul', url: '', note: '' }];
   assert.deepEqual(grouped(items).map((x) => [x.variant, x.qty]), [['Azul', 1], ['Rojo', 3]]);
-  assert.match(supplierOrder(items, 'en'), /Total units: 4/);
+  assert.match(supplierOrder(items, { lang: 'en' }), /Total units: 4/);
   assert.match(groupMessage('open', { title: 'Bolsas', supplier: 'X', deadline: '2027-01-10', link: 'https://a/b' }), /domingo, 10 de enero/);
   assert.deepEqual(shortNames([{ id: 1, name: 'Ana Ruiz' }, { id: 2, name: 'Ana Roca' }, { id: 3, name: 'Dani de Zaragoza' }]), { 1: 'Ana Ruiz', 2: 'Ana Roca', 3: 'Dani de Zaragoza' });
   assert.equal(webUrl('data:text/html,x'), null);

@@ -1,7 +1,8 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
-import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=3';
-import { face } from '/js/compra-cara.js?v=1';
+import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=4';
+import { face } from '/js/compra-cara.js?v=2';
+import { FOUND, lookUp } from '/js/compra-producto.js?v=1';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -9,7 +10,7 @@ const view = $('#view');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const say = (t, bad = false) => { const m = $('#msg'); m.textContent = t; m.className = t ? (bad ? 'bad' : 'good') : ''; };
-const LANG = { es: 'Castellano', en: 'Inglés', fr: 'Francés' };
+const LANG = { en: 'Inglés', fr: 'Francés', ca: 'Catalán', es: 'Castellano' };
 const HELD = ['proposed', 'rejected'];
 let request = fetch, base = '', all = false, published = null;
 let list = { suppliers: [], buys: [], companions: [] }, cur = null, picked = new Map(), dirty = false;
@@ -43,7 +44,7 @@ const supplierForm = (s = { lang: 'es', active: 1 }) => `<form class="item" id="
   <label>Nombre<input name="name" maxlength="80" value="${esc(s.name)}" required></label>
   <div class="two"><label>Persona de contacto<input name="contact" maxlength="80" value="${esc(s.contact)}"></label><label>País<input name="country" maxlength="60" value="${esc(s.country)}"></label></div>
   <div class="two"><label>Tienda (dirección web)${linkField('web', s.web)}</label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
-  <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma del pedido<select name="lang">${opts(LANG, s.lang)}</select></label></div>
+  <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma de los mensajes<select name="lang">${opts(LANG, s.lang)}</select></label></div>
   <label>Notas (solo se ven aquí)<textarea name="note" rows="3" maxlength="1000">${esc(s.note)}</textarea></label>
   <label class="chk"><input type="checkbox" name="active"${s.active ? ' checked' : ''}> Se puede elegir en compras nuevas</label>
   <div class="acts"><button class="ok">Guardar</button><button type="button" data-close>Cerrar</button></div></form>`;
@@ -68,7 +69,7 @@ function buyForm(b) {
   <div class="acts"><button class="ok">${b.id ? 'Guardar' : all ? 'Crear la compra' : 'Enviar la propuesta'}</button>${b.status === 'rejected' ? '<button type="submit" value="resend">Guardar y volver a proponerla</button>' : ''}</div></form>`;
 }
 const things = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-const itemRow = (x, locked) => `<tr><td><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="meta">${esc(x.note)}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
+const itemRow = (x, locked) => `<tr><td><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="meta">${esc(x.note)}</span>` : ''}${x.ref?.name || x.ref?.sku ? `<br><span class="meta">En la tienda: ${esc([x.ref.name, x.ref.sku].filter(Boolean).join(' · '))}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
     ${locked ? '' : `<span class="acts"><button type="button" data-item="${x.id}" aria-label="Cambiar ${esc(x.what)}">Cambiar</button><button type="button" data-drop="${x.id}" aria-label="Quitar ${esc(x.what)}">Quitar</button></span>`}</td>
   <td class="num">${x.qty}</td><td class="num wide">${x.price == null ? '—' : euros(x.price)}</td><td class="num">${x.price == null ? '<span class="meta">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small class="phone">${euros(x.price)} c/u</small>` : ''}`}</td></tr>`;
 /** Los pedidos por persona, con su pago y su entrega, y los totales de la compra. */
@@ -102,7 +103,7 @@ const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id
   ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat y cuenta como uno más al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
   <div class="two"><label>Cantidad<input name="qty" type="number" min="1" max="99" value="${x.qty || 1}" required></label><label>Producto<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" value="${plainEuros(x.price)}"></label></div>
-  <label>Enlace${linkField('url', x.url)}</label>
+  <label>Enlace${linkField('url', x.url)}</label>${FOUND}
   <label>Comentarios<input name="note" maxlength="400" value="${esc(x.note)}"></label>
   <div class="acts"><button class="ok">Guardar</button>${x.id ? '<button type="button" data-close>Cerrar</button>' : ''}</div></form>`;
 
@@ -116,6 +117,15 @@ function pickList() {
   $('#byhand').hidden = typed.length < 2; $('#byhand').textContent = `Añadir a mano: «${typed}»`;
 }
 const share = (label, text) => `<details><summary>${label}</summary><pre>${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Abrir en WhatsApp</a></div></details>`;
+
+/** Los dos mensajes para el proveedor, en el idioma elegido. */
+function mails(lang) {
+  const s = supplierOf(cur.buy.supplier) || {}, from = list.buys.find((x) => x.id === cur.buy.id)?.organizer_name;
+  return [['quote', 'Pedir oferta'], ['order', 'Confirmar el pedido']].map(([kind, t]) => {
+    const text = supplierOrder(cur.items, { lang, kind, contact: s.contact, from });
+    return `<details data-mail="${kind}"><summary>${t}</summary>${kind === 'order' ? '<p class="meta">Pon la dirección de envío antes de enviarlo.</p>' : ''}<pre lang="${lang}">${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button>${s.email ? `<a class="btn" href="mailto:${esc(s.email)}?body=${encodeURIComponent(text)}">Abrir en el correo</a>` : ''}</div></details>`;
+  }).join('');
+}
 
 function detail() {
   const { buy: b, people, items } = cur, s = supplierOf(b.supplier) || {};
@@ -139,7 +149,8 @@ function detail() {
       ${Object.entries(kinds).map(([k, t]) => share(t, groupMessage(k, m))).join('')}</div></section>`}
     <section><h2>Pedidos, pagos y entregas</h2>${orders(cur)}
       <div id="editor"></div><details><summary>Apuntar un pedido por otra persona</summary>${itemForm()}</details>${all ? `<details><summary>Añadir un producto para la asociación</summary>${itemForm({}, true)}</details>` : ''}
-      ${items.length ? `<details class="item"><summary>Lista para ${esc(s.name)}</summary><p class="meta">Sin nombres. Lo que escribe cada persona sale tal cual.</p><pre>${esc(supplierOrder(items, s.lang))}</pre><div class="acts"><button type="button" data-copy>Copiar</button></div></details>` : ''}</section>
+      ${items.length ? `<div class="item"><b>Mensajes para ${esc(s.name)}</b><p class="meta">Sin nombres ni precios. Si el enlace de un producto se reconoce en su tienda, sale con su nombre y su referencia; si no, sale lo que escribió cada persona.</p>
+        <label class="meta">Idioma de los mensajes<select id="tongue">${opts(LANG, s.lang)}</select></label><div id="mails">${mails(s.lang)}</div></div>` : ''}</section>
     <section><h2>Datos de la compra</h2>${buyForm(b)}</section>`;
   view.dataset.buy = b.id;
   for (const x of view.querySelectorAll('details > summary')) if (unfolded.includes(x.textContent)) x.parentElement.open = true;
@@ -201,7 +212,7 @@ view.addEventListener('click', async (e) => {
 view.addEventListener('input', (e) => {
   if (e.target.id === 'q') return pickList();
   if (e.target.closest('#pick')) { const c = list.companions.find((x) => x.id === e.target.value); if (e.target.checked) picked.set(c.id, c.name); else picked.delete(c.id); return pickList(); }
-  if (e.target.dataset.pay || e.target.closest('#state')) return undefined;
+  if (e.target.dataset.pay || e.target.id === 'tongue' || e.target.closest('#state')) return undefined;
   dirty = true;
   const f = e.target.closest('#buy');
   if (f && e.target.name === 'supplier') $('#other').hidden = e.target.value !== 'new';
@@ -212,6 +223,13 @@ view.addEventListener('input', (e) => {
   return undefined;
 });
 view.addEventListener('change', async (e) => {
+  if (e.target.id === 'tongue') {
+    const open = [...view.querySelectorAll('[data-mail][open]')].map((x) => x.dataset.mail);
+    $('#mails').innerHTML = mails(e.target.value);
+    for (const k of open) $(`[data-mail=${k}]`).open = true;
+    return;
+  }
+  if (e.target.name === 'url' && e.target.form.id === 'item') { lookUp(e.target.form, async (u) => (await call(`/compra/${cur.buy.id}/producto?url=${encodeURIComponent(u)}`))?.product); return; }
   const id = e.target.dataset.pay;
   if (!id) return;
   const old = cur.people.find((p) => p.id === Number(id)).paid;
