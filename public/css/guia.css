@@ -87,15 +87,16 @@
 /* Índices de ríos y tramos */
 .hero-index { position: relative; padding: 44px 0 28px; }
 /* «Ocultar» (js/portada.js): plegada, la cabecera es una línea con el título, el buscador y las pestañas. */
-.hero-fold { position: absolute; z-index: 2; top: 0; right: max(12px, calc((100% - 1120px) / 2 + 12px)); display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: #d6e6ee; font: inherit; font-size: 13px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-.hero-fold:hover { color: #fff; text-decoration: underline; } .hero-fold:focus-visible { outline: 3px solid #fff; outline-offset: -4px; border-radius: 10px; }
+.hero-fold { position: absolute; z-index: 2; top: 7px; right: max(20px, calc((100% - 1120px) / 2 + 20px)); display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid rgba(255,255,255,.35); border-radius: 15px; background: rgba(11,34,48,.78); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hero-fold::before { content: ''; position: absolute; inset: -8px; } /* zona de toque de 44 px */
+.hero-fold:hover { background: #0b2230; border-color: #fff; } .hero-fold:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* !important: /mi/ lleva sus propias medidas, con un id en el selector (mi.css). */
 .hero-min .hero-index { padding: 0 !important; }
 .hero-min .hero-index::after, .hero-min .hero-index > .wrap > :not(h1, .idx-search, .idx-cp, .me-tabs, .src-jump) { display: none; }
-.hero-min .hero-index > .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 44px; padding-right: 110px; }
+.hero-min .hero-index > .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 44px; padding-right: 130px; }
 .hero-min .hero-index.hero-index h1 { max-width: 100%; margin: 0; padding: 8px 0; font-size: 18px !important; line-height: 1.3; letter-spacing: 0; }
 .hero-min .hero-index :is(.idx-search, .idx-cp, .me-tabs, .src-jump) { margin: 4px 0 !important; } .hero-min .hero-index .idx-search { flex: 0 1 420px; }
-@media (max-width: 720px) { .hero-min .hero-index > .wrap { padding-right: 20px; } .hero-min .hero-index.hero-index h1 { flex: 1 0 100%; padding-right: 90px; } .hero-min .hero-index .idx-search { flex: 1 1 100%; } .hero-min .hero-index > .wrap:has(> :is(.idx-search, .me-tabs, .src-jump)) { padding-bottom: 6px; } }
+@media (max-width: 720px) { .hero-min .hero-index > .wrap { padding-right: 20px; } .hero-min .hero-index.hero-index h1 { flex: 1 0 100%; padding-right: 104px; } .hero-min .hero-index .idx-search { flex: 1 1 100%; } .hero-min .hero-index > .wrap:has(> :is(.idx-search, .me-tabs, .src-jump)) { padding-bottom: 6px; } }
 .idx-search { display: flex; align-items: center; gap: 10px; margin-top: 20px; max-width: 560px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 14px; }
 .idx-search input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; padding: 10px 0; background: transparent; color: var(--ink); min-width: 0; }
 .idx-search output { font-size: 13px; color: var(--muted); white-space: nowrap; padding-right: 8px; }
