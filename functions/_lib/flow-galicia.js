@@ -10,11 +10,19 @@ const num = (v) => {
   return Number.isFinite(n) && n > -9999 ? n : null;
 };
 
+/** Estructura de una respuesta inesperada, para el diagnóstico: solo nombres de campos y códigos de estación, nunca otros valores. */
+const shape = (j) => {
+  if (!j || typeof j !== 'object') return `respuesta: ${typeof j}`;
+  const list = Array.isArray(j) ? j : Object.values(j).find(Array.isArray);
+  const ids = (list || []).map((x) => x?.idEstacion ?? x?.ide ?? x?.id).filter((x) => /^\d+$/.test(String(x))).slice(0, 12);
+  return `campos: ${Object.keys(j).slice(0, 6).join(',')}; filas: ${list ? list.length : 'no'}; de fila: ${Object.keys(list?.[0] || {}).join(',')}; códigos: ${ids.join(',')}`.slice(0, 230);
+};
+
 export function parseGalicia(j, id) {
   const list = j?.listEstadoActual || [];
   // Nunca la lectura de otra estación: sin coincidencia, solo vale una fila única que no diga de qué estación es.
   const e = list.find((x) => String(x.idEstacion) === String(id)) || (list.length === 1 && list[0].idEstacion == null ? list[0] : null);
-  if (!e) throw new Error(`MeteoGalicia: sin datos de la estación ${id}`);
+  if (!e) throw new Error(`MeteoGalicia: sin datos de la estación ${id} (${shape(j)})`);
   const t = Date.parse(`${String(e.dataUTC).slice(0, 19)}Z`);
   if (!Number.isFinite(t)) throw new Error(`MeteoGalicia: lectura sin fecha en la estación ${id}`);
   const h = num(e.valorNivel);
