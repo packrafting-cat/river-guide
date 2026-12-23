@@ -1629,4 +1629,11 @@ export default [
   ["~Ver los {n} descensos", "See all {n} descents", "Mostra els {n} descensos", "Voir les {n} descentes", "Vedi le {n} discese"],
   ["Aún no lo hemos bajado.", "We have not paddled it yet.", "Encara no l'hem baixat.", "Nous ne l'avons pas encore descendu.", "Non l'abbiamo ancora disceso."],
   ["No se han podido cargar los descensos. Inténtalo más tarde.", "The descents could not be loaded. Try again later.", "No s'han pogut carregar els descensos. Torna-ho a provar més tard.", "Impossible de charger les descentes. Réessayez plus tard.", "Impossibile caricare le discese. Riprova più tardi."],
+
+  // Menú de la cuenta
+  ["Podios", "Podiums", "Podis", "Podiums", "Podi"],
+  ["Gotas y regalos", "Drops and gifts", "Gotes i regals", "Gouttes et cadeaux", "Gocce e regali"],
+  ["Material", "Gear", "Material", "Matériel", "Attrezzatura"],
+  ["Administrar", "Manage the guide", "Administrar", "Administrer", "Amministra"],
+  ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
 ];

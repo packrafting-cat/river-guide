@@ -1,10 +1,10 @@
-// Zona derecha de la cabecera: café, idioma, «?», campana y cuenta. En pantallas estrechas, café, idioma y «Cómo funciona» van en el menú.
+// Zona derecha de la cabecera: café, idioma, «?», campana y cuenta. Sin sitio para la barra ancha, idioma y «Cómo funciona» van en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
 import { getMe } from './me.js';
 import { openPush } from './push.js?v=3';
 import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
 
-const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto', LETTERS = 'rg-iniciales';
+const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto', LETTERS = 'rg-iniciales', STAFF = 'rg-equipo';
 const read = (s, k) => { try { return s().getItem(k); } catch { return null; } };
 const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
 const local = () => localStorage, session = () => sessionStorage;
@@ -12,6 +12,8 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const onMine = /^(\/(en|ca|fr|it))?\/mi\//.test(location.pathname);
 
 let name = read(local, FLAG) ? read(local, NAME) || '' : '';
+// Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.
+let staff = !!name && read(local, STAFF) === '1';
 let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
 
 /** Foto pública de la ficha que esta persona ha dicho que es suya. Hoy no hay fotos propias de la cuenta. */
@@ -121,14 +123,21 @@ function paint() {
   b.append(face());
   menu.id = 'acct-menu'; menu.hidden = true;
   const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n);
-  const mine = el('a', '', 'Mi guía'); mine.href = window.rgPath?.('/mi/') || '/mi/';
+  const link = (text, href, cls) => { const a = el('a', cls, text); a.href = window.rgPath?.(href) || href; if (location.pathname === a.pathname) a.setAttribute('aria-current', 'page'); return a; };
+  const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
+  mine.append(link('Mi guía', '/mi/'), link('Ajustes', '/ajustes/'));
+  more.setAttribute('role', 'group'); more.setAttribute('aria-label', 'Más apartados');
+  // Lo que no está en el menú principal.
+  more.append(...[['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']].map(([t, h]) => link(t, h)));
   const push = el('button', '', 'Notificaciones push'), out = el('button', 'acct-out', 'Cerrar sesión'), msg = el('p', 'acct-msg');
   push.type = out.type = 'button'; msg.setAttribute('role', 'status');
   push.onclick = () => { shut(true); openPush(); };
   out.onclick = () => logout(out);
   const how = el('a', '', 'Cómo funciona'); how.href = '/?bienvenida=1';
   how.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); shut(true); import('./bienvenida.js?v=3').then((m) => m.openWelcome()); };
-  menu.append(who, mine, push, how, out, msg);
+  menu.append(who, mine, more, push, how);
+  if (staff) { const a = el('a', 'acct-admin', 'Administrar'); a.href = '/admin/'; menu.append(a); }
+  menu.append(out, msg);
   b.onclick = () => {
     const open = menu.hidden;
     if (open) closeNav();
@@ -141,8 +150,10 @@ const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelect
 /** account: { name } o null. */
 function apply(account) {
   write(local, FLAG, account ? '1' : null); write(local, NAME, account ? account.name : null); write(session, SEEN, String(Date.now()));
-  const next = account?.name || '';
-  if (next !== name) { name = next; paint(); document.dispatchEvent(new Event('rg:sesion')); }
+  const next = account?.name || '', team = account && !('staff' in account) ? staff : !!account?.staff, other = next !== name;
+  write(local, STAFF, team ? '1' : null);
+  if (other || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
+  if (other) document.dispatchEvent(new Event('rg:sesion'));
 }
 async function check() {
   try {
@@ -155,17 +166,22 @@ export function initHeader() {
   bar = document.querySelector('.topbar');
   const nav = bar?.querySelector('.mainnav'), toggle = bar?.querySelector('.nav-toggle');
   if (!nav || !toggle) return;
-  const wide = matchMedia('(min-width: 1641px)'), end = bar.querySelector('.nav-end') || el('div', 'nav-end');
+  const wide = matchMedia('(min-width: 1641px)'), roomy = matchMedia('(min-width: 720px)'), end = bar.querySelector('.nav-end') || el('div', 'nav-end');
   const [coffee, lang, how, bell] = ['.nav-coffee', '.lang-sw', '.nav-how', '.nav-bell'].map((s) => bar.querySelector(s));
   box = end.querySelector('.acct') || el('div', 'acct');
   const place = () => {
     const extra = [coffee, lang, how].filter(Boolean);
     if (wide.matches) { if (extra.some((x) => x.parentNode !== end)) end.prepend(...extra); if (nav.nextElementSibling !== end) nav.after(end); }
-    else { if (extra.some((x) => x.parentNode !== nav)) nav.append(...extra.reverse()); if (end.nextElementSibling !== toggle) toggle.before(end); if (toggle.nextElementSibling !== nav) toggle.after(nav); }
+    else {
+      const inMenu = roomy.matches ? extra.filter((x) => x !== coffee) : extra;
+      if (inMenu.some((x) => x.parentNode !== nav)) nav.append(...inMenu.reverse());
+      if (coffee && roomy.matches && coffee.parentNode !== end) end.prepend(coffee);
+      if (end.nextElementSibling !== toggle) toggle.before(end); if (toggle.nextElementSibling !== nav) toggle.after(nav);
+    }
   };
   if (bell && bell.parentNode !== end) end.append(bell);
   if (box.parentNode !== end) end.append(box);
-  place(); paint(); wide.addEventListener('change', () => { shut(); place(); });
+  place(); paint(); for (const q of [wide, roomy]) q.addEventListener('change', () => { shut(); place(); });
   toggle.addEventListener('click', () => shut());
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) shut(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
