@@ -52,6 +52,12 @@ test('los proveedores enlazan a su tienda; lo cambiado a mano se respeta', async
   const web = Object.fromEntries((await admin()).j.suppliers.map((s) => [s.id, s.web]));
   assert.deepEqual(web, { 1: 'https://currentraft.com/es/collections/all', 2: 'https://otra.example/', 3: 'https://www.prokayaker.es/shop/' });
 });
+test('Mekong pasa de la lista de packrafts a la de accesorios', async () => {
+  const { env, admin } = await site();
+  env.DB.sql.exec("UPDATE buy_suppliers SET web = 'https://www.mekongpackraft.com/nos-packrafts/' WHERE id = 2");
+  await ensureBuys({ ...env.DB });
+  assert.equal((await admin()).j.suppliers.find((s) => s.id === 2).web, 'https://www.mekongpackraft.com/accessoires/');
+});
 test('sin decir quién eres solo se ven la presentación y los nombres abreviados', async () => {
   const { as, enter, env } = await site(), ana = await enter('ana');
   env.DB.sql.exec("UPDATE buy_suppliers SET phone = '600111222', note = 'secreto'");
