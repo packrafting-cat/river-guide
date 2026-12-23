@@ -18,9 +18,9 @@ export async function noticePreference(db, cid, endpoint, on) {
   return { subscribed: !!await db.prepare('SELECT 1 FROM community_notice_subs WHERE cid=? AND endpoint=?').bind(cid, endpoint).first() };
 }
 
-const sections = { companion: 'companeros', correction: 'correcciones', descent: 'descensos', cover: 'portadas', hazard: 'peligros' };
+const sections = { companion: 'companeros', correction: 'correcciones', descent: 'descensos', cover: 'portadas', hazard: 'peligros', gift: 'regalos' };
 /** Llamar únicamente después de una transición de estado confirmada. No expone datos personales en el aviso. */
-export async function notifyCommunityAccepted(db, cid, kind) {
+export async function notifyCommunityAccepted(db, cid, kind, text = {}) {
   if (!cid || !Object.hasOwn(sections, kind)) return { sent: 0 };
   try {
     await schema(db);
@@ -30,6 +30,7 @@ export async function notifyCommunityAccepted(db, cid, kind) {
       title: '¡Tu propuesta ha sido aceptada!',
       body: 'Gracias por contribuir a River Guide. Consulta el estado de tu aportación en Mi guía.',
       url: '/mi/#' + sections[kind],
+      ...text,
     });
     return await pushTo(db, results.map(x => x.endpoint), mid, { targeted: true });
   } catch {

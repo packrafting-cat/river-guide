@@ -124,12 +124,15 @@ const addMonths = (iso, n) => { const d = new Date(iso); d.setUTCMonth(d.getUTCM
 /**
  * Saldo a partir de las filas. Descensos y fotos: MONTH_CAP al mes entre los dos, y el mismo tramo una vez al día.
  * Tras EXPIRY_MONTHS sin aportar nada, el saldo vuelve a cero; una aportación lo renueva entero.
+ * spent: canjes sin cancelar, [{ price, at, name }]. Canjear no renueva el saldo.
  */
-export function balance(rows, now = new Date().toISOString()) {
+export function balance(rows, now = new Date().toISOString(), spent = []) {
   const month = {}, seen = new Set(), history = [];
   let total = 0, last = '';
-  for (const r of [...rows].sort((a, b) => a.at.localeCompare(b.at) || a.kind.localeCompare(b.kind) || a.ref - b.ref)) {
+  const events = [...rows, ...spent.map((x) => ({ ...x, kind: 'zz', ref: 0, spend: true }))].sort((a, b) => a.at.localeCompare(b.at) || a.kind.localeCompare(b.kind) || a.ref - b.ref);
+  for (const r of events) {
     if (last && addMonths(last, EXPIRY_MONTHS) <= r.at) total = 0;
+    if (r.spend) { total -= r.price; history.push({ cat: 'gift', name: r.name, at: r.at, points: -r.price }); continue; }
     last = r.at;
     let p = r.points, why = '';
     if (r.cat === 'descent') {
@@ -147,6 +150,8 @@ export function balance(rows, now = new Date().toISOString()) {
   }
   const expires = last ? addMonths(last, EXPIRY_MONTHS) : null;
   if (expires && expires <= now) total = 0;
+  // Si se retira una aportación ya gastada, se debe la diferencia; en pantalla nunca sale un saldo negativo.
+  total = Math.max(0, total);
   return { total, expires: total ? expires : null, month: month[now.slice(0, 7)] || 0, history: history.reverse() };
 }
 

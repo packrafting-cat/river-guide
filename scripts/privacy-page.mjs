@@ -27,6 +27,7 @@ export const SECTIONS = [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
     'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
+    'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
   ['Compañeros de ruta', [
