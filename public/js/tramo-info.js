@@ -100,6 +100,8 @@ export function trackFact(s, fmt) {
   if (s.split || t.loop) return ['Total', `<span title="${esc('Distancia total del GPX: el río más la aproximación o la vuelta.')}">${fmt(t.km)}</span>`];
   if (s.km && Math.abs(t.km - s.km) <= Math.max(0.5, 0.1 * s.km)) return null;
   const gps = /gpx/i.test(t.source || '') || !!s.gpxId || !!s.links?.gpx;
+  // El GPX es de una ruta que incluye este tramo y sigue más allá: sin decirlo, los km parecen un error.
+  if (gps && s.km && t.km > 1.5 * s.km && t.km - s.km > 3) return ['Track GPS', `<span class="fact-note fact-long"><span>Es de una ruta más larga:</span> ${fmt(t.km)}</span>`];
   return [gps ? 'Track GPS' : 'Por el cauce', fmt(t.km)];
 }
 
@@ -330,8 +332,12 @@ export function riverMapNote(s) {
   if (!r) return '';
   const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const kind = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' }[r.type];
-  const spots = r.spots && `<span>Pasos concretos:</span> ${e(String(r.spots).replace(/^\(+|\)+$/g, ''))}`;
-  return `<p class="rm-note"><a class="rm-tag" href="${riverMapUrl(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${r.ban
+  // La X es, en las guías de aguas bravas, un paso infranqueable. RiverMap no la define en su web: se avisa con «suele».
+  const marks = String(r.spots || '').replace(/^\(+|\)+$/g, '').split(',').map((x) => x.trim()).filter(Boolean);
+  const nx = marks.filter((x) => x.toUpperCase() === 'X').length, rest = marks.filter((x) => x.toUpperCase() !== 'X');
+  const spots = rest.length ? `<span>Pasos concretos:</span> ${e(rest.join(', '))}` : '';
+  return `<p class="rm-note"><a class="rm-tag" href="${riverMapUrl(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${nx
+    ? `<div class="rm-ban"><b>⚠️ ${nx === 1 ? 'Un paso marcado con una X' : `${nx} pasos marcados con una X`}.</b> <span>En las guías suele ser un paso infranqueable, que hay que portear. RiverMap no dice dónde está: localízalo antes de embarcar.</span></div>` : ''}${r.ban
     ? '<div class="rm-ban"><b>⛔ Posible prohibición.</b> <span>RiverMap señala este tramo como prohibido o ilegal. Comprueba la normativa vigente antes de ir: puede no estar permitido navegarlo.</span></div>' : ''}${r.indirect
     ? '<p class="note">El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.</p>' : ''}`;
 }

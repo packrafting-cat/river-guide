@@ -1,5 +1,5 @@
 // Bienvenida: una invitación pequeña la primera vez que se abre el mapa y cinco fichas que se pueden saltar.
-// «Cómo funciona» (menú y pie) y /?bienvenida=1 las abren cuando se quiera. Las cifras y los ríos son los de ahora.
+// «Cómo funciona» (menú de la cuenta y pie) y /?bienvenida=1 las abren cuando se quiera. Las cifras y los ríos son los de ahora.
 // Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
 // Los enlaces de las fichas no cortan la guía: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
@@ -81,7 +81,7 @@ const CARDS = [
       : p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
     el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), 
       hasAccount() ? anchor('btn', '🙌 Participa: qué puedes hacer hoy', '/participa/') : anchor('btn', '👤 Crea tu cuenta', '/mi/#cuenta')),
-    p('Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.', 'bv-note'),
+    p('Vuelve a verla cuando quieras: «Cómo funciona», en «Entrar», en el menú de tu cuenta o al pie de las páginas.', 'bv-note'),
   ] },
 ];
 /** En el mapa, cierra y deja el cursor en el buscador; en otra página, lleva al mapa. */

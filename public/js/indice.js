@@ -1,6 +1,6 @@
 // Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo, ordenar y agrupar.
-// La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
-// este script solo reorganiza los mismos elementos en el navegador.
+// La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO); este script la reorganiza
+// en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
 import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
 import { colorFor } from './config.js';
 import { getSettings } from './settings.js';
@@ -23,10 +23,12 @@ const params = new URLSearchParams(location.search);
 const sortSel = $('#idx-sort');
 const groupSel = $('#idx-group');
 const listBox = $('#idx-list');
-const rows = listBox ? $$('[data-q]', listBox) : [];
+// Cada fila: sus datos (`dataset`) y su elemento (`node`). Las importadas solo traen `html` hasta que toca pintarlas.
+const rows = listBox ? $$('[data-q]', listBox).map((node) => ({ dataset: node.dataset, node })) : [];
+const managed = !!(sortSel && groupSel && rows.length);
 
 const num = (el, k) => (el.dataset[k] === '' || el.dataset[k] == null ? null : Number(el.dataset[k]));
-const byRiver = (a, b) => coll.compare(a.dataset.r, b.dataset.r);
+const byRiver = (a, b) => (a.pos ?? 0) - (b.pos ?? 0) || coll.compare(a.dataset.r, b.dataset.r); // `pos`: puesto por orden alfabético (rank)
 // Los que no tienen dato van siempre al final, sea cual sea el sentido.
 const byNum = (k, dir) => (a, b) => {
   const x = num(a, k), y = num(b, k);
@@ -90,25 +92,84 @@ const groupOrder = (g, s) => (g === 'dif' && s === 'dif-desc' ? -1 : 1);
 
 const slug = (s) => norm(s.replace(/★+☆*/, (x) => `estrellas-${x.replace(/☆/g, '').length}`)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
 
-function regroup() {
-  const s = sortSel.value, g = groupSel.value;
-  const sorted = [...rows].sort(SORTS[s] || byRiver);
-  const groups = new Map();
-  for (const el of sorted) {
-    const got = GROUPS[g](el);
-    // En el segundo grupo y siguientes va una copia: el mismo elemento no puede estar en dos sitios.
-    (Array.isArray(got[0]) ? got : [got]).forEach(([key, label], i) => {
-      if (!groups.has(key)) groups.set(key, { key, label, items: [] });
-      groups.get(key).items.push(i ? el.cloneNode(true) : el);
-    });
+/** Comparar nombres con acentos es lento: se hace una vez y después se ordena por el puesto. */
+let ranked = 0;
+function rank() {
+  if (ranked === rows.length) return;
+  for (const row of rows) row.pos = null;
+  [...rows].sort((a, b) => coll.compare(a.dataset.r, b.dataset.r)).forEach((row, i) => { row.pos = i; });
+  ranked = rows.length;
+}
+
+// --------------------------------------------------------- pintar por tandas
+const FIRST = 40, BATCH = 25; // de entrada, algo más de lo que cabe en una pantalla grande
+const whenIdle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 300 }) : (f) => setTimeout(() => f({ timeRemaining: () => 0 }), 16);
+let jobs = [], paint = 0, waiting = false;
+
+/** Elementos de unas filas; los que faltan se crean de una vez. */
+function nodesOf(list) {
+  const missing = list.filter((row) => !row.node);
+  if (missing.length) {
+    nodes(missing.map((row) => row.html).join('')).forEach((el, i) => { missing[i].node = el; missing[i].html = null; });
+    if (!isRivers) missing.forEach(mark);
   }
+  return list.map((row) => row.node);
+}
+function fill(job, n) {
+  const list = job.items.slice(job.at, job.at + n), els = nodesOf(list.map((x) => x.row));
+  job.at += list.length;
+  job.box.append(...els.map((el, i) => {
+    const { row, open } = list[i];
+    if (isRivers) el.open = open;
+    // Un tramo que sale en dos grupos (país): en el segundo va una copia, el mismo elemento no puede estar en dos sitios.
+    if (row.paint === paint) return el.cloneNode(true);
+    row.paint = paint;
+    return el;
+  }));
+}
+function fillRest() {
+  if (waiting || !jobs.length) return;
+  waiting = true;
+  whenIdle((d) => {
+    waiting = false;
+    do {
+      while (jobs.length && jobs[0].at >= jobs[0].items.length) jobs.shift();
+      if (jobs.length) fill(jobs[0], BATCH);
+    } while (jobs.length && d.timeRemaining() > 6);
+    fillRest();
+  });
+}
+/** Alto aproximado de un grupo sin pintar, para que la barra de desplazamiento y los saltos a una letra no bailen. */
+function groupHeight(n, width) {
+  const [min, gap, h] = isRivers ? [320, 10, 72] : [340, 8, 96];
+  return Math.ceil(n / Math.max(1, Math.floor((width + gap) / (min + gap)))) * (h + gap) + 65;
+}
+// Al saltar a una letra que aún no está, se pinta en ese momento (y la anterior, que asoma por arriba).
+listBox?.addEventListener('click', (e) => {
+  const id = e.target.closest('.az a')?.getAttribute('href')?.slice(1), i = id ? jobs.findIndex((x) => x.id === id) : -1;
+  if (i >= 0) for (const job of jobs.slice(Math.max(0, i - 1), i + 1)) fill(job, Infinity);
+});
+
+/** Filtra, ordena, agrupa y pinta la lista. */
+function render() {
+  const s = sortSel.value, g = groupSel.value, f = filters();
+  rank();
+  const found = rows.filter((row) => f.test(row.dataset)).sort(SORTS[s] || byRiver);
+  const groups = new Map();
+  found.forEach((row, i) => {
+    const item = { row, open: f.words.length > 0 && i < 12 }, got = GROUPS[g](row);
+    for (const [key, label] of Array.isArray(got[0]) ? got : [got]) {
+      if (!groups.has(key)) groups.set(key, { key, label, items: [] });
+      groups.get(key).items.push(item);
+    }
+  });
   const dir = groupOrder(g, s);
   // «Sin grado» / «Sin valorar» / «Sin país» siempre al final.
   const last = (x) => x.key === 9 || x.key === '~' || x.label === 'Sin país';
   const list = [...groups.values()].sort((a, b) => (last(a) - last(b)) ||
     (typeof a.key === 'number' ? (a.key - b.key) * dir : coll.compare(String(a.key), String(b.key))));
 
-  const frag = document.createDocumentFragment();
+  const width = listBox.clientWidth, frag = document.createDocumentFragment();
   if (g !== 'no' && list.length > 1) {
     const nav = document.createElement('nav');
     nav.className = 'az' + (g === 'letra' ? '' : ' az-wide');
@@ -116,136 +177,133 @@ function regroup() {
     nav.innerHTML = list.map((x) => `<a href="#g-${slug(x.label)}">${esc(x.label)}</a>`).join('');
     frag.appendChild(nav);
   }
+  paint++;
+  jobs = [];
+  let left = FIRST;
   for (const x of list) {
     const sec = document.createElement('section');
     sec.className = 'az-group';
     sec.dataset.group = '';
+    sec.style.containIntrinsicSize = `auto ${groupHeight(x.items.length, width)}px`;
     if (g !== 'no') {
       sec.id = `g-${slug(x.label)}`;
       const h = document.createElement('h2');
-      h.innerHTML = `${esc(x.label)} <small>${x.items.length}</small>`;
+      h.innerHTML = `${esc(x.label)} <small>${big(x.items.length)}</small>`;
       sec.appendChild(h);
     }
-    const ol = document.createElement(isRivers ? 'div' : 'ol');
-    ol.className = isRivers ? 'rivers' : 'sections';
-    ol.append(...x.items);
-    sec.appendChild(ol);
+    const box = document.createElement(isRivers ? 'div' : 'ol'), job = { id: sec.id, box, items: x.items, at: 0 };
+    box.className = isRivers ? 'rivers' : 'sections';
+    if (left > 0) { fill(job, left); left -= job.at; }
+    if (job.at < x.items.length) jobs.push(job);
+    sec.appendChild(box);
     frag.appendChild(sec);
   }
   listBox.replaceChildren(frag);
-  setParam('orden', s === 'rio' ? '' : s);
-  setParam('grupo', g === 'letra' ? '' : g);
-  if (input) apply();
+  showCount(found.length, f);
+  setParams({ orden: s === 'rio' ? '' : s, grupo: g === 'letra' ? '' : g, ...f.params });
+  fillRest();
 }
 
 // ------------------------------------------------------------------------- filtro
-function setParam(k, v) {
+/** Todos de una vez: Safari corta con un error si la dirección se cambia muchas veces seguidas. */
+function setParams(o) {
   const url = new URL(location.href);
-  if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
-  history.replaceState(null, '', url);
+  for (const [k, v] of Object.entries(o)) if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+  if (url.href !== location.href) history.replaceState(null, '', url);
 }
 
-function apply() {
-  const words = norm(input.value).split(/\s+/).filter(Boolean);
+/** Lo que hay elegido ahora: `test` dice si una fila pasa. */
+function filters() {
+  const words = norm(input?.value).split(/\s+/).filter(Boolean);
   const img = $('#idx-img')?.value ?? '';
   const fav = $('#idx-fav')?.value === '1';
   const cp = $('#idx-cp')?.value || '';
   const favs = fav ? favSet() : null;
   const src = srcSel?.value || '', pais = paisSel?.value || '';
   const rated = ratingSels.filter((x) => x.value !== '').map((x) => [x.dataset.rating, Number(x.value)]);
-  let n = 0;
-  const seen = new Set(); // un tramo que sale en dos países cuenta una vez
-  for (const el of $$('[data-q]')) {
-    const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp))
+  const test = (d) => {
+    const el = { dataset: d };
+    return words.every((w) => d.q.includes(w)) && (img === '' || d.img === img) && (!fav || favs.has(d.id)) && (!cp || (d.cp || '').split(' ').includes(cp))
       && (!src || sourcesOf(el).includes(src)) && (!pais || countriesOf(el).includes(pais))
       && rated.every(([k, min]) => (min ? starsOf(el, k) >= min : !starsOf(el, k)));
-    el.hidden = !ok;
-    const key = el.dataset.id || el;
-    if (ok && !seen.has(key)) { seen.add(key); n++; }
-    if (isRivers) el.open = words.length > 0 && ok && n <= 12;
-  }
-  for (const g of $$('[data-group]')) {
-    const shown = $$('[data-q]:not([hidden])', g).length, small = $('h2 small', g), jump = g.id && $(`.az a[href="#${g.id}"]`);
-    g.hidden = !shown;
-    if (small) small.textContent = big(shown);
-    if (jump) jump.hidden = !shown;
-  }
-  if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length || img !== '' || fav || cp || src || pais || rated.length ? `${big(n)} de ${total}` : total;
-  if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
-  setParam('q', words.length ? input.value : '');
-  setParam('fav', fav ? '1' : '');
-  setParam('con', cp);
-  setParam('fuente', src);
-  setParam('pais', pais);
-  for (const x of ratingSels) setParam(`min-${x.dataset.rating}`, x.value);
-  setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
+  };
+  const params = { q: words.length ? input.value : '', fav: fav ? '1' : '', con: cp, fuente: src, pais, imagen: img === '1' ? 'con' : img === '0' ? 'sin' : '' };
+  for (const x of ratingSels) params[`min-${x.dataset.rating}`] = x.value;
+  return { words, fav, test, params, any: !!(words.length || img !== '' || fav || cp || src || pais || rated.length) };
 }
-
+function showCount(n, f) {
+  if (out) out.textContent = f.any ? `${big(n)} de ${total}` : total;
+  if (!empty) return;
+  empty.hidden = n > 0;
+  empty.textContent = f.fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
+}
 // Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
 let community = null;
-function decorate(els) {
-  const favs = favSet();
-  for (const el of els) {
-    const id = el.dataset.id, r = community?.r?.[id];
-    if (favs.has(id) && !$('.fav-mark', el)) $('.tags', el)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
-    if (r) el.dataset.cv = r[1];
-    if (community?.v?.[id]) el.dataset.vt = community.v[id];
+const favs = favSet();
+function mark({ dataset, node }) {
+  if (favs.has(dataset.id) && !$('.fav-mark', node)) $('.tags', node)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
+}
+function decorate(list) {
+  for (const row of list) {
+    const d = row.dataset, r = community?.r?.[d.id];
+    if (row.node) mark(row); // las que faltan, al crearlas
+    if (r) d.cv = r[1];
+    if (community?.v?.[d.id]) d.vt = community.v[d.id];
   }
 }
 if (rows.length && !isRivers) {
   decorate(rows);
   fetch('/api/community/stats').then((r) => r.json()).then((st) => {
     community = st; decorate(rows);
-    if (['com', 'votes'].includes(sortSel?.value)) regroup();
+    if (['com', 'votes'].includes(sortSel?.value)) render();
   }).catch(() => {});
 }
 
-if (sortSel && groupSel && rows.length) {
+if (managed) {
   if (SORTS[params.get('orden')]) sortSel.value = params.get('orden');
   if (GROUPS[params.get('grupo')]) groupSel.value = params.get('grupo');
-  sortSel.addEventListener('change', regroup);
-  groupSel.addEventListener('change', regroup);
-  if (sortSel.value !== 'rio' || groupSel.value !== 'letra') regroup();
+  sortSel.addEventListener('change', render);
+  groupSel.addEventListener('change', render);
 }
 
-if (input) {
+if (managed && input) {
   const q = params.get('q');
   const imgSel = $('#idx-img');
   if (imgSel) {
     const v = params.get('imagen');
     imgSel.value = v === 'con' ? '1' : v === 'sin' ? '0' : '';
-    imgSel.addEventListener('change', apply);
+    imgSel.addEventListener('change', render);
   }
   const favSel = $('#idx-fav');
-  if (favSel) { favSel.value = params.get('fav') === '1' ? '1' : ''; favSel.addEventListener('change', apply); }
+  if (favSel) { favSel.value = params.get('fav') === '1' ? '1' : ''; favSel.addEventListener('change', render); }
   for (const x of ratingSels) {
     const v = params.get(`min-${x.dataset.rating}`);
     if (v && [...x.options].some((o) => o.value === v)) x.value = v;
-    x.addEventListener('change', apply);
+    x.addEventListener('change', render);
   }
   if (q) input.value = q;
-  if (q || ratingSels.some((x) => x.value) || imgSel?.value || favSel?.value) apply();
-  input.addEventListener('input', apply);
+  if (q || sortSel.value !== 'rio' || groupSel.value !== 'letra' || ratingSels.some((x) => x.value) || imgSel?.value || favSel?.value) render();
+  input.addEventListener('input', render);
 }
 
 // ------------------------------------------------------- fuente y país (tramos de RiverMap)
 // Los importados no van en el HTML: son más del triple que los nuestros y se añaden aquí, desde /data/rivermap.json.
+// Sus elementos se crean al pintarlos (nodesOf); hasta entonces solo son datos.
 const kmText = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
-const attr = (o) => Object.entries(o).map(([k, v]) => ` data-${k}="${esc(v ?? '')}"`).join('');
+const row = (o, html) => ({ dataset: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v ?? '')])), node: null, html });
 const gradeTag = (s) => `<i class="gb" translate="no" style="background:${colorFor(s)}">${esc(s.g || '–')}</i>`;
 const RM_TAG = '<span class="bm rm">RiverMap</span>';
 const nodes = (html) => { const t = document.createElement('template'); t.innerHTML = html; return [...t.content.children]; };
 
 function importedSections(list) {
-  return nodes(list.map((s) => {
+  return list.map((s) => {
     const cs = countryList(s.c, s.cs);
-    return `<li${attr({ id: s.id, src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 })}><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`;
-  }).join(''));
+    return row({ id: s.id, src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`);
+  });
 }
 /** Un río que ya está en la guía no se repite: sus tramos importados se añaden al final de su lista. */
 function importedRivers(list) {
-  const groups = new Map(), own = new Map(rows.map((el) => [riverSlugOf(el.dataset.r), el])), html = [];
+  const groups = new Map(), own = new Map(rows.map((x) => [riverSlugOf(x.dataset.r), x.node])), added = [];
   for (const s of list) { const k = riverSlugOf(s.r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
   for (const [slugName, l] of groups) {
     l.sort((a, b) => coll.compare(a.s || '', b.s || ''));
@@ -259,10 +317,10 @@ function importedRivers(list) {
       $('summary', el).insertAdjacentHTML('beforeend', `<em class="rm-more">${l.length === 1 ? '1 tramo de RiverMap' : `${l.length} tramos de RiverMap`}</em>`);
       $('ul', el).insertAdjacentHTML('beforeend', items);
     } else {
-      html.push(`<details class="river"${attr({ src: 'rivermap', cs: cs.join('|'), r: norm(l[0].r), q })}><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span><em class="rm-more">RiverMap</em></summary><ul>${items}</ul><p class="river-links"><a class="river-map" href="/rios/${slugName}/">Página del río →</a><a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`);
+      added.push(row({ src: 'rivermap', cs: cs.join('|'), r: norm(l[0].r), q }, `<details class="river"><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span><em class="rm-more">RiverMap</em></summary><ul>${items}</ul><p class="river-links"><a class="river-map" href="/rios/${slugName}/">Página del río →</a><a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`));
     }
   }
-  return nodes(html.join(''));
+  return added;
 }
 function fillCountries() {
   const n = new Map(), want = paisSel.value || params.get('pais') || '';
@@ -274,20 +332,20 @@ function fillCountries() {
 let importing = null;
 /** Se piden una sola vez, y solo si se van a ver. Si falla, queda lo nuestro y se puede volver a intentar. */
 const addImported = () => (importing ||= fetch('/data/rivermap.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({ sections }) => {
-  const els = isRivers ? importedRivers(sections) : importedSections(sections);
-  rows.push(...els);
-  if (!isRivers) decorate(els);
+  const added = isRivers ? importedRivers(sections) : importedSections(sections);
+  rows.push(...added);
+  if (!isRivers) decorate(added);
   fillCountries();
 }).catch(() => { importing = null; }));
 
-if (srcSel && paisSel && rows.length) {
+if (managed && srcSel && paisSel) {
   const count = () => { total = isRivers ? `${big(countRivers(rows.map((el) => el.dataset.r)))} ríos` : `${big(rows.length)} tramos`; };
-  const show = async () => { if (srcSel.value !== 'guia') await addImported(); count(); regroup(); };
+  const show = async () => { if (srcSel.value !== 'guia') await addImported(); count(); render(); };
   const want = params.get('fuente') ?? (getSettings().rivermap ? '' : 'guia');
   if ([...srcSel.options].some((o) => o.value === want)) srcSel.value = want;
   fillCountries();
   srcSel.addEventListener('change', show);
-  paisSel.addEventListener('change', apply);
+  paisSel.addEventListener('change', render);
   show();
   // En el móvil, el resto de filtros se abre con un botón.
   const more = $('#idx-more'), box = $('#idx-tools');
@@ -300,17 +358,18 @@ if (srcSel && paisSel && rows.length) {
 // Solo los compañeros que han aceptado salir en la web (/data/companeros.json). Se oculta si no hay ninguno.
 (async () => {
   const sel = $('#idx-cp');
-  if (!sel || !input) return;
+  if (!sel || !managed) return;
   const list = await fetch('/data/companeros.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  const present = new Set($$('[data-cp]').flatMap((el) => el.dataset.cp.split(' ')));
+  const present = new Set(rows.flatMap((x) => (x.dataset.cp ? x.dataset.cp.split(' ') : [])));
   const opts = list.filter((c) => present.has(c.id));
+  sel.disabled = !opts.length;
+  sel.closest('label').hidden = !opts.length;
   if (!opts.length) return;
   sel.insertAdjacentHTML('beforeend', opts.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join(''));
-  sel.closest('label').hidden = false;
   const want = params.get('con');
   if (want && opts.some((c) => c.id === want)) sel.value = want;
-  sel.addEventListener('change', apply);
-  if (sel.value) apply();
+  sel.addEventListener('change', render);
+  if (sel.value) render();
 })();
 
 
@@ -334,15 +393,14 @@ async function showRecentSections() {
   const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
   const MODES = { all: 'Todas', new: 'Nuevos tramos', descent: 'Descensos' };
   let mode = Object.hasOwn(MODES, params.get('novedades')) ? params.get('novedades') : 'all';
-  const section = document.createElement('section');
-  section.className = 'idx-recent';
+  const section = $('#idx-recent');
+  if (!section) return;
   section.setAttribute('aria-labelledby', 'idx-recent-heading');
   section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">Últimas novedades</h2><a id="idx-recent-link" href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? 'Ver todos los tramos' : 'Ver todas las novedades'} →</a></div>
     <div class="idx-recent-modes" role="group" aria-label="Tipo de novedad">${Object.entries(MODES).map(([v, label]) => `<button type="button" class="idx-recent-mode" data-mode="${v}" aria-pressed="${v === mode}">${label}</button>`).join('')}</div>
     <div class="idx-recent-results" aria-live="polite"><p class="idx-recent-loading">Cargando novedades…</p></div>`;
-  ($('#idx-tools') || listBox).before(section);
   const byId = new Map(rows.map(row => [row.dataset.id, row]));
-  const getCard = id => byId.get(id)?.querySelector('a.card');
+  const getCard = id => { const row = byId.get(id); return row && nodesOf([row])[0].querySelector('a.card'); };
   const [news, descents] = await Promise.allSettled([
     fetch('/feed.xml', { cache: 'no-cache' }).then(async response => {
       if (!response.ok) throw new Error('feed');
@@ -412,7 +470,7 @@ async function showRecentSections() {
   if (full && hits.length) document.body.classList.add('idx-recent-only');
   section.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
     mode = btn.dataset.mode;
-    setParam('novedades', mode === 'all' ? '' : mode);
+    setParams({ novedades: mode === 'all' ? '' : mode });
     render();
   }));
   render();
@@ -435,12 +493,11 @@ async function showRecentRivers() {
     it: ['Ultimi fiumi aggiunti', 'Vedi tutti i fiumi', 'Vedi tutti i fiumi aggiunti', 'Caricamento…', 'Impossibile caricare gli ultimi fiumi.', 'Nessun nuovo fiume registrato.', 'Nuovo fiume'],
   };
   const labels = translations[lang] || translations.es;
-  const section = document.createElement('section');
-  section.className = 'idx-recent';
+  const section = $('#idx-recent');
+  if (!section) return;
   section.setAttribute('aria-labelledby', 'idx-recent-heading');
   section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">${labels[0]}</h2><a href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? labels[1] : labels[2]} →</a></div>
     <div class="idx-recent-results" aria-live="polite"><p class="muted">${labels[3]}</p></div>`;
-  ($('#idx-tools') || listBox).before(section);
   const result = section.querySelector('.idx-recent-results');
   try {
     const response = await fetch('/data/river-added.json', { cache: 'no-cache' });
@@ -454,7 +511,8 @@ async function showRecentRivers() {
     const list = document.createElement('ol');
     list.className = 'sections ' + (full ? 'idx-recent-all' : 'idx-recent-grid');
     const format = new Intl.DateTimeFormat(locale[lang] || 'es-ES', { dateStyle: 'medium', timeZone: 'UTC' });
-    for (const { row, date } of (full ? hits : hits.slice(0, 3))) {
+    for (const { row: hit, date } of (full ? hits : hits.slice(0, 3))) {
+      const row = nodesOf([hit])[0];
       const riverLink = row.querySelector('.river-links a.river-map');
       if (!riverLink) continue;
       const name = row.querySelector('summary b')?.textContent || '';

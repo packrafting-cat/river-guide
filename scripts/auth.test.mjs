@@ -11,6 +11,7 @@ import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
 import { purgeMembers } from '../functions/_lib/members.js';
+import { companionOf, groupOf } from '../public/admin/socios/cuentas.js';
 import { readMembers } from '../public/admin/socios/leer.js';
 import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
 
@@ -289,6 +290,7 @@ const PRIVATE = [
   ['coords', '', 'GET', 'trazados'], ['coords', 'applied', 'POST', 'trazados', { ids: [] }],
   ['hoja', '', 'GET', 'hoja'], ['hoja', 'summary', 'GET', 'hoja'], ['hoja', 'marks/x', 'PUT', 'hoja', { mark: 'luego' }],
   ['companions', 'data', 'GET', 'companeros'], ['companions', 'decisions', 'GET', 'companeros'], ['companions', 'photos', 'GET', 'companeros'],
+  ['companions', 'avatar/x', 'POST', 'companeros', {}], ['companions', 'source', 'GET', 'companeros'],
   ['stats', '', 'GET', 'estadisticas'], ['compras', 'admin', 'GET', 'compras'], ['compras', 'admin/compra/1/enlace', 'POST', 'compras', {}], ['regalos', 'admin', 'GET', 'regalos'], ['patos', 'admin', 'GET', 'comunidad'], ['referencias', 'admin', 'GET', 'regalos'], ['regalos', 'admin/regalo', 'POST', 'regalos', { name: 'T', price: 1 }],
 ];
 test('cada API privada respeta el papel, y la clave de los procesos automáticos sigue valiendo', async () => {
@@ -436,6 +438,43 @@ test('borrar la cuenta pide la passkey reciente; el equipo no puede hacerlo desd
   const staff = await person(env, 'owner');
   assert.equal((await staff.go('account', 'DELETE')).s, 409);
   assert.equal((await staff.go('me')).j.account.staff, true);
+});
+test('administración borra una cuenta pública con sus aportaciones, y nada de las demás', async () => {
+  const env = openSite(), C = at(community, 'community'), P = at(propuestas, 'propuestas'), ana = browser(env), leo = browser(env), sql = env.DB.sql;
+  await join(ana, await device(), 'Ana'); await join(leo, await device(), 'Leo');
+  for (const go of [ana, leo]) {
+    await go('rate', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', stars: 4 }, C); await go('vote', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', on: true }, C);
+    await go('correction', 'POST', { sid: 'rio-a', cid: 'navegador-de-prueba-1', text: 'El puente está más abajo' }, C);
+    for (const d of ['Uno', 'Dos']) await go('', 'POST', { kind: 'edit', sid: 'rio-a', fields: { description: d }, orig: {}, contact: { name: 'X' } }, P);
+  }
+  const all = (t, c = '*') => sql.prepare(`SELECT ${c} FROM ${t} ORDER BY 1`).all(), id = sql.prepare("SELECT id FROM auth_users WHERE name = 'Ana'").get().id, cid = `u:${id}`;
+  const [p1, p2] = sql.prepare('SELECT id FROM proposals WHERE cid = ? ORDER BY id').all(cid).map((x) => x.id);
+  sql.prepare("UPDATE proposals SET status = 'imported' WHERE id = ?").run(p1);
+  for (const p of [p1, p2]) sql.prepare("INSERT INTO gpx (wid, name, pts, n, km) VALUES (?, 'x', '[]', 0, 0)").run(`p${p}`);
+  sql.exec('CREATE TABLE IF NOT EXISTS awards (kind TEXT, ref INTEGER, cat TEXT, points INTEGER, sid TEXT, river TEXT, day TEXT, complete INTEGER DEFAULT 0, at TEXT)');
+  for (const c of all('corrections')) sql.prepare("INSERT INTO awards (kind, ref, cat, points, at) VALUES ('correction', ?, 'correction', 20, '')").run(c.id);
+
+  assert.equal((await browser(env)('cuentas')).s, 401); assert.equal((await leo('cuentas')).s, 403);
+  assert.equal((await (await person(env, 'editor')).go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).s, 403);
+  const boss = await person(env, 'owner');
+  assert.deepEqual((await boss.go('cuentas')).j.accounts.map((a) => [a.name, a.n]).sort(), [['Ana', 5], ['Leo', 5]]);
+  const it = (await boss.go(`cuentas/${id}`)).j;
+  assert.deepEqual([it.groups.map((g) => [g.label, g.n]), it.kept.map((g) => [g.label, g.n])], [[['Valoraciones', 1], ['Votos', 1], ['Correcciones', 1], ['Rutas y mejoras', 1]], [['Rutas y mejoras', 1]]]);
+  const staff = sql.prepare("SELECT id, name FROM auth_users WHERE role = 'owner'").get();
+  assert.equal((await boss.go(`cuentas/${staff.id}/borrar`, 'POST', { name: staff.name })).s, 404, 'el equipo no se borra aquí');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Leo' })).s, 400);
+  sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).j.code, 'verify');
+  assert.equal((await boss.go('cuentas')).j.accounts.length, 2, 'nada borrado todavía');
+  sql.exec('UPDATE auth_sessions SET verified = verified + 3600');
+  assert.equal((await boss.go(`cuentas/${id}/borrar`, 'POST', { name: 'Ana' })).s, 200);
+
+  assert.deepEqual(['ratings', 'votes', 'corrections', 'awards'].map((t) => all(t).length), [1, 1, 1, 1]);
+  assert.deepEqual(all('gpx', 'wid').map((x) => x.wid), [`p${p1}`], 'el GPX de la ruta aceptada sigue');
+  assert.equal(all('proposals').length, 3); assert.deepEqual([sql.prepare('SELECT cid, name FROM proposals WHERE id = ?').get(p1)].map((x) => [x.cid, x.name]), [[null, null]]);
+  for (const t of ['auth_users', 'auth_credentials', 'auth_sessions', 'proposals', 'ratings', 'votes', 'corrections']) assert.ok(!JSON.stringify(all(t)).includes(id), t);
+  assert.equal((await ana('me')).j.account, null); assert.equal((await leo('me')).j.account.name, 'Leo');
+  assert.equal((await boss.go(`cuentas/${id}`)).s, 404);
 });
 test('límite de altas por conexión', async () => {
   const env = openSite(), headers = { 'cf-connecting-ip': '192.0.2.1' }; let last;
@@ -588,6 +627,8 @@ test('socios: la vista previa no envía nada; al aceptar queda la cuenta, el ema
   const me = (await e.go('me')).j; assert.deepEqual([me.account.name, me.account.email, me.areas], ['Eva M.', 'e•••@example.com', []]);
   assert.equal(count(env, "ref_honors WHERE kind = 'socio'"), 1);
   [p] = (await go('socios')).j.people; assert.deepEqual([p.state, p.email], ['accepted', '']);
+  assert.equal(groupOf(p), 'joined'); assert.deepEqual({ ...p.account, id: 0, created: 0 }, { id: 0, name: 'Eva M.', team: false, created: 0, email: true, member: true, n: 0 });
+  env.DB.sql.exec(`INSERT INTO votes (sid, cid, created) VALUES ('x', 'u:${p.account.id}', '2026')`); assert.equal((await go('socios')).j.people[0].account.n, 1);
   assert.equal((await go(`socios/${p.id}/send`, 'POST', {})).s, 409);
   await browser(env)('recover', 'POST', { email: 'eva@example.com' }); assert.match(sent.at(-1).m.TextPart, /#recuperar=/, 'y el email sirve para recuperarla');
   await go(`socios/${p.id}`, 'PUT', { paid: false }); assert.equal(count(env, 'ref_honors'), 0);
@@ -598,6 +639,7 @@ test('socios: quien ya tiene cuenta no crea otra', async (t) => {
   // Con el email ya confirmado: se une sin enviar nada.
   const a = browser(env); await join(a, await device()); await a('email', 'PUT', { email: 'a@example.com' }); await a('email/confirm', 'POST', { code: sent[0].code });
   assert.equal((await go('socios', 'POST', { people: [{ ...eva, email: 'a@example.com' }] })).j.results[0].result, 'account'); assert.equal(count(env, 'ref_honors'), 1); assert.equal(sent.length, 1);
+  assert.equal(groupOf((await go('socios')).j.people[0]), 'had', 'no ha aceptado nada: ya tenía cuenta');
   // Con la sesión abierta y sin email: une la invitación.
   const b = browser(env); await join(b, await device(), 'Leo');
   let code = await invited({ ...eva, email: 'b@example.com' });
@@ -637,6 +679,12 @@ test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el e
   assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
   assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
   for (const l of ['es', 'en', 'ca', 'fr', 'it']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+});
+test('socios: la ficha de compañero solo se une por nombre completo y único', () => {
+  const list = [{ id: 'eva', name: 'Eva Mar Soler' }, { id: 'leo', name: 'Leo' }, { id: 'a1', name: 'Ana Río' }, { id: 'a2', name: 'Ana Rio' }], id = (...x) => companionOf(...x, list)?.id ?? null;
+  assert.equal(id('EVA  mar Soler', 'Evita'), 'eva'); assert.equal(id('Otra Persona', 'Eva Mar Soler'), 'eva');
+  assert.equal(id('Leo', 'Leo'), null); assert.equal(id('Ana Río', 'Ana'), null); assert.equal(id('Nadie Más', undefined), null);
+  assert.equal(groupOf({ state: 'sent', sent: 1 }), 'sent');
 });
 test('socios: lo pegado de la hoja se queda en nombre, email, número y pago', () => {
   const row = (n, a, e, num, paid) => ['1/1/2026', n, a, '12345678Z', e, '600000000', '"C/ Mayor, 1\n2.º ""B"""', 'Sí', '', num, paid, '30'].join('\t');

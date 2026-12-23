@@ -74,9 +74,12 @@ Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay 
 - **Alta**: la persona responsable crea un enlace de un solo uso (3 días; 1 hora para el segundo dispositivo). El código va detrás de `#`, así que no llega a los registros del servidor. Cada persona tiene dos dispositivos como máximo.
 - **Primera vez, o si se pierden los dos dispositivos**: `/admin/` → «Acceso de emergencia» con `ADMIN_TOKEN` (una hora) → `/admin/accesos/`.
 - **Retirar**: borra sus passkeys, sesiones, enlaces y avisos de moderación; la siguiente petición ya falla. Siempre queda una persona responsable.
+- **Cuentas públicas** (en `/admin/accesos/`, solo responsable): «Borrar…» enseña todo lo que tiene la cuenta y, al escribir su nombre, la borra con sus aportaciones, sus gotas y sus GPX (`deleteAccount` con `all`, en `functions/_lib/accounts.js`). Se quedan sin autor las rutas ya aceptadas, porque su ficha usa el GPX, y los regalos, salidas y compras que cuentan para otras personas. Los descensos ya publicados salen del calendario en la siguiente sincronización. Quien borra su propia cuenta desde «Mi guía» deja sus aportaciones, sin nombre.
 - **Sesión**: 30 días, en una cookie `HttpOnly`. Para cambiar accesos se vuelve a pedir la passkey si hace más de 10 minutos que no se usa.
 - **`ADMIN_TOKEN`** queda para los procesos automáticos (`Authorization: Bearer …`, p. ej. los Apps Script) y para emergencias. Los workflows de GitHub usan OIDC y no pasan por aquí.
 - **Dominio**: las passkeys están ligadas a `packrafting.cat` y solo se aceptan desde la guía. Si la guía cambia de subdominio, añade la dirección nueva en la variable `AUTH_ORIGINS` de Cloudflare Pages (`https://…`, separadas por comas) y siguen valiendo. En las vistas previas (`*.river-guide.pages.dev`) y en `localhost` las passkeys son propias de esa dirección, solo para probar.
+
+Barra de arriba (`public/admin/barra.js`): la monta `session.js` en el hueco `#rg-barra` que cada página lleva justo después de `<body>`, con parte del menú público y el menú de la cuenta. Va en un shadow root para no chocar con los estilos de cada página. Una página nueva de /admin/ necesita ese hueco; si no llama a `gate()`, que llame a `showAccount()`.
 
 Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso (papeles en `ROLES`, zonas en `AREAS`). Una función nueva empieza con `const no = await deny(request, env, 'zona'); if (no) return no;`, siempre con `await`. `functions/_lib/webauthn.js` verifica las firmas, `functions/api/auth/` es la API y `public/js/passkey.js` la parte del navegador; ninguno de los tres depende de `/admin/`, salvo los enlaces de alta. En el panel, cada página llama a `gate('zona', cargar)` de `public/admin/session.js`. Los usuarios públicos serían filas de `auth_users` con el papel `user`, que no abre ninguna zona; faltaría su propio registro. Tablas `auth_*` en D1: se crean solas y guardan un nombre, sin email; de enlaces y sesiones solo la huella.
 
@@ -100,13 +103,15 @@ Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este r
 
 ## Bienvenida
 
-`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú, «?» en pantallas anchas y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Los enlaces para mirar algo a mitad de la guía (`detour()`) no la cortan: en el navegador se abren en otra pestaña; en la app instalada, en la misma ventana, y queda «Seguir con la guía» para volver a la misma ficha. Los botones de la última ficha sí la cierran. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
+`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú de la cuenta y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Los enlaces para mirar algo a mitad de la guía (`detour()`) no la cortan: en el navegador se abren en otra pestaña; en la app instalada, en la misma ventana, y queda «Seguir con la guía» para volver a la misma ficha. Los botones de la última ficha sí la cierran. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
 
 ## Cabecera y cuenta
 
 La derecha de la cabecera va escrita en el HTML de todas las páginas, con un script corto que la completa antes de pintar con lo guardado en el navegador (`rg-iniciales`, `rg-foto`, `rg-sin-leer`, `rg-push-on`): así no parpadea al cambiar de página. Sale de `scripts/cabecera-html.mjs`; tras cambiarlo, `node scripts/cabecera-html.mjs` pone al día todas las páginas (se puede repetir). El estado de los push se vuelve a preguntar como mucho cada diez minutos.
 
-`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, «?», campana y cuenta. Por debajo de 1.641 px, café, idioma y «Cómo funciona» van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
+**Cabecera azul de la guía y los apartados** (`public/js/portada.js`): «Ocultar» la deja en una línea con el título, el buscador y las pestañas. Vale para esa visita (`sessionStorage`, `rg-portada`) y para todos los apartados; el script de la cabecera la pliega antes de pintar.
+
+`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, campana y cuenta. Por debajo de 1.641 px, café e idioma van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
 
 ## La guía como app
 
@@ -116,6 +121,14 @@ La derecha de la cabecera va escrita en el HTML de todas las páginas, con un sc
 - El menú de hamburguesa está en `public/js/menu.js`. Las páginas de compras cargan solo ese, sin el resto de la cabecera.
 
 Pruebas: `node --test scripts/instalar.test.mjs`.
+
+### De dónde vienen las visitas
+
+`public/js/origen.js` (reglas en `origen-modelo.js`) reconoce la fuente al llegar: `?utm_source=`, la página anterior y la app en la que se abre (Instagram, Facebook…). La guarda en la pestaña y manda al servidor solo su nombre (`instagram`, `chatgpt`, `web:dominio`), nunca la dirección completa. En la D1: `visit_sources` (visitas) y `tramo_sources` (fichas, por cómo se abren: `mapa`, `guia` o `fuera`). Se ve en `/admin/estadisticas/`. Para añadir una fuente, una línea en `SOURCES`. Pruebas: `node --test scripts/origen.test.mjs`.
+
+### Avatares de compañeros (`/admin/companeros/fotos/`)
+
+Se llega desde cada fila de `/admin/companeros/` («Elegir avatar») y se vuelve a la misma fila con los mismos filtros. Al elegir una foto se abre el encuadre (`encuadre.js`, reglas en `encuadre-modelo.js`): zoom, posición horizontal y vertical, arrastrar y vista previa en redondo. En la D1 (`companion_avatars`) se guarda solo el recorte de 512 × 512; el enlace a la foto original y su encuadre quedan en la selección, que es privada, para poder cambiarlo. La imagen es pública solo si es el avatar actual de una ficha publicada. Google Fotos no deja leer sus imágenes desde el navegador, así que `GET /api/companions/source` las trae, solo para administración y solo de los sitios conocidos. Pruebas: `node --test scripts/companion-avatars.test.mjs`.
 
 ## Mensajes destacados (/admin/mensajes/)
 
@@ -177,11 +190,13 @@ Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://gi
 
 **Aportar una ruta sin GPX (`/proponer/`)**: cuatro entradas a la misma ficha editable: con el GPX, paso a paso (`public/js/ruta-asistente.js`), con texto o audio, o ficha en blanco. El embarque y el desembarque se marcan en el mapa (`public/js/point-picker.js`) y se avisa si el río o el tramo ya están en la guía (`public/js/tramo-existente.js`). Sin GPX hacen falta el río y, además, los dos puntos o un texto. `/api/puntos` sugiere embarques y desembarques de whitewater.guide (solo tramos con licencia Creative Commons sin «ND»; las regiones CC BY-NC obligan a revisar esto si la guía pasa a ser comercial). El rango ideal de caudal va a las columnas opcionales «Caudal Ideal Min» y «Caudal Ideal Max». El texto y el audio usan Workers AI (binding `AI` en Cloudflare Pages); el audio no se guarda. `proposal_use` (D1) cuenta qué opción se usa, sin identificar a nadie.
 
+**Duplicados al aportar**: `/proponer/` compara con la guía y con los tramos importados de RiverMap (`loadIndex` en `public/js/tramo-existente.js`), por nombre del río (también los dobles, como «Rhône / Rotten»), país y puntos. «Completarla» en un tramo de RiverMap crea una propuesta que lo lleva en sus fuentes; no copia su dificultad. `/admin/propuestas/` mira además los tramos en naranja sin validar. Al pasar a «Rutas» una propuesta que completa un tramo de RiverMap, márcalo como «Es el mismo» en `/admin/rivermap/`. Pruebas: `node --test scripts/proponer.test.mjs`.
+
 **Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (papel de editor o `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
 
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.
-2. Framework preset: **None** · Build command: *(vacío)* · Build output directory: **`public`**.
+2. Framework preset: **None** · Build command: **`npm run build --if-present`** · Build output directory: **`public`**. La compilación (`scripts/build.mjs`) une y minifica el JavaScript y el CSS en `/a/`, con la huella en el nombre, y el navegador los guarda un año. Con la orden vacía la guía se publica igual, sin compilar. En local no hace falta.
 3. Custom domains → `kayak-whitewater-river-guide.packrafting.cat`.
 
 ### 3. (Opcional) Actualización inmediata al editar la hoja

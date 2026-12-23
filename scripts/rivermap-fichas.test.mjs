@@ -47,12 +47,16 @@ test('los créditos citan RiverMap y la licencia ODbL', () => {
 test('en un tramo de RiverMap no se ofrece editar la ficha ni pedir el artículo', async () => {
   // comunidad.js es del navegador: se prueba solo la botonera, con lo mínimo de su entorno.
   const src = await readFile(new URL('../public/js/comunidad.js', import.meta.url), 'utf8');
-  const body = src.match(/export function communityBar\(d\) \{[\s\S]*?\n\}/)[0].replace('export ', '');
+  const body = src.match(/export function communityBar\(d[^\n]*\{\n[\s\S]*?\n\}/)[0].replace('export ', '');
   const bar = new Function('favorites', 'wishlist', 'esc', 'goLabel', 'flowWatchable', 'published', `${body}; return communityBar;`)(
     () => new Set(), () => new Set(), String, () => '', () => false, () => false);
-  const rm = bar({ id: 'rm-7' }), own = bar({ id: 'ara-x' });
-  assert.doesNotMatch(rm, /\/editar\/|data-want/); assert.match(rm, /data-fix/);
-  assert.match(own, /\/editar\//); assert.match(own, /data-want/);
+  for (const opt of [undefined, { compact: true }]) {
+    const rm = bar({ id: 'rm-7' }, opt), own = bar({ id: 'ara-x' }, opt);
+    assert.doesNotMatch(rm, /\/editar\/|data-want/); assert.match(rm, /data-fix/);
+    assert.match(own, /\/editar\//); assert.match(own, /data-want/);
+    // Avisar de un peligro queda siempre a la vista, fuera de «Más».
+    assert.match(own.replace(/<details[\s\S]*<\/details>/, ''), /data-danger/);
+  }
 });
 
 test('los enlaces a tramos van a su página, no al mapa: la app instalada de RiverMap ignora el tramo', () => {
@@ -61,4 +65,11 @@ test('los enlaces a tramos van a su página, no al mapa: la app instalada de Riv
     assert.equal(riverMapLink(u), page); assert.equal(riverMapId(u), 1121);
   }
   for (const u of ['https://maps.app.goo.gl/abc?inf=3', 'https://rivermap.org/', null]) { assert.equal(riverMapLink(u), u); assert.equal(riverMapId(u), null); }
+});
+
+test('la X de RiverMap sale como aviso, aparte de los grados de los pasos', () => {
+  const h = (spots) => riverMapNote({ rivermap: { id: 7, spots } });
+  assert.match(h('(X)'), /Un paso marcado con una X/); assert.doesNotMatch(h('(X)'), /Pasos concretos/);
+  assert.match(h('(V+,X,X)'), /Pasos concretos:<\/span> V\+/); assert.match(h('(V+,X,X)'), /2 pasos marcados con una X/);
+  assert.doesNotMatch(h('(V)'), /marcado/); assert.doesNotMatch(h(null), /marcado|Pasos concretos/);
 });

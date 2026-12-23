@@ -1,6 +1,6 @@
 {
  "pages": 4262,
- "missing": 3366,
+ "missing": 3364,
  "list": [
   {
    "t": "Menú",
@@ -410,6 +410,17 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
+   "t": "III+",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
+  },
+  {
    "t": "Laia Vidal",
    "pages": 30,
    "langs": [
@@ -441,17 +452,6 @@
     "it"
    ],
    "example": "/companeros/fredy/"
-  },
-  {
-   "t": "III+",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "Javi",

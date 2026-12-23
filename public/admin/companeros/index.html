@@ -34,6 +34,8 @@
     .cp-filters label.cp-check { display:flex; align-items:center; gap:4px; }
     .cp-filters input[type=search] { max-width:100%; box-sizing:border-box; }
     .av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #dfe7eb; display: inline-block; vertical-align: middle; }
+    .cp-photo { display: flex; align-items: center; gap: 8px; min-height: 44px; width: 150px; text-decoration: none; border-radius: 8px; padding: 2px 4px; } .cp-photo:hover { background: #e3f0f6; } .cp-photo b { display: block; font-size: 13px; line-height: 1.25; } .cp-photo small { color: #5b6b76; font-size: 12px; }
+    .cp-photo .av { flex: none; line-height: 40px; text-align: center; font-weight: 700; color: #40515c; } tr.here td { background: #dff3f1; }
     .av.big { width: 72px; height: 72px; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .chip { background: #e3f0f6; border-radius: 999px; padding: 1px 4px 1px 9px; font-size: 13px; white-space: nowrap; }
@@ -54,8 +56,8 @@
     textarea { width: 100%; min-height: 220px; font: 12.5px ui-monospace, monospace; }
   </style>
 </head>
-<body>
-  <header><h1>👥 Compañeros de ruta</h1><a href="/admin/">← Administración</a><a href="/admin/companeros/fotos/">📷 Selector de fotos y avatares</a><a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=1340412500" target="_blank" rel="noopener">Pestaña «Compañeros» ↗</a></header>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header><h1>👥 Compañeros de ruta</h1><a href="/admin/">← Administración</a><a href="/admin/companeros/fotos/">📷 Avatares y fotos</a><a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=1340412500" target="_blank" rel="noopener">Pestaña «Compañeros» ↗</a></header>
   <main>
     <p id="err" class="muted"></p>
     <div id="app" hidden>
@@ -97,7 +99,7 @@
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=5"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=6"></script>
 </body>
 </html>
 

@@ -4,7 +4,7 @@
  *   GET    /api/preferidos                → { cats: { <cat>: { voters, top } }, awards, figures } resultado de la comunidad (público)
  *   GET    /api/preferidos/ficha/<id>     → { picks } top 5 de un compañero que ha querido publicarlo (público)
  *   GET    /api/preferidos/mios           → { picks, profile, show } los míos; show: sale en mi ficha sin pedirlo (cuenta)
- *   PUT    /api/preferidos/mios           { cat, items, show? } cambia una categoría            (cuenta)
+ *   PUT    /api/preferidos/mios           { cat, items } cambia una categoría                   (cuenta)
  *   DELETE /api/preferidos/ficha          deja de enseñarlos en mi ficha                        (cuenta)
  */
 import { whoami } from '../../_lib/auth.js';
@@ -32,7 +32,7 @@ export async function onRequest({ request, env, params }) {
     if (m === 'GET') return json({ picks: await picksOf(db, who.id), profile: await profileOf(db, who.id), show: await showByDefault(db, who.id) });
     if (m !== 'PUT') return fail('método no permitido', 405);
     const b = await request.json().catch(() => null) || {};
-    const r = await savePicks(db, who.id, b.cat, b.items, (cat, items) => known(env, request, cat, items), t, b.show === true);
+    const r = await savePicks(db, who.id, b.cat, b.items, (cat, items) => known(env, request, cat, items), t);
     return r.error ? fail(r.error) : json({ ok: true, show: await showByDefault(db, who.id) });
   } catch (e) { console.error('preferidos:', e?.message); return fail('No se ha podido completar. Inténtalo más tarde.', 500); }
 }

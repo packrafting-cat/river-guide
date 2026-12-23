@@ -29,7 +29,26 @@ async function load() {
   if (!DATA.companions.length) $('#err').textContent = 'Todavía no hay datos: aparecen después de la siguiente sincronización de la hoja.';
   else $('#err').textContent = `Datos de la sincronización del ${new Date(DATA.updated).toLocaleString('es-ES')}.`;
   $('#app').hidden = false; $('#bar').hidden = false;
-  renderAll();
+  const kept = restoreFilters(); renderAll(); backTo(new URL(location.href).searchParams.get('c'), kept);
+}
+
+// Al volver de los avatares: los mismos filtros y la misma persona a la vista.
+const FILTERS = ['q1', 'f-publication', 'f-avatar', 'f-data', 'f-socio', 'only-notes'], KEEP = 'rg-comp-filtros';
+function keepFilters() { try { sessionStorage.setItem(KEEP, JSON.stringify(FILTERS.map((id) => { const e = $(`#${id}`); return e.type === 'checkbox' ? e.checked : e.value; }))); } catch { /* sin almacenamiento */ } }
+function restoreFilters() {
+  if (!new URL(location.href).searchParams.has('c')) return false;
+  try { JSON.parse(sessionStorage.getItem(KEEP)).forEach((v, i) => { const e = $(`#${FILTERS[i]}`); if (typeof v === 'boolean') e.checked = v; else e.value = v; }); return true; } catch { return false; }
+}
+function backTo(id, kept) {
+  if (!id) return;
+  history.replaceState(null, '', location.pathname);
+  const c = active().find((x) => x.id === id), row = () => $(`#t-comp tr[data-id="${CSS.escape(id)}"]`);
+  if (!c) return;
+  // Con «Sin avatar», quien acaba de tenerlo sale de la lista: se dice y se sigue con los demás.
+  if (!row() && kept) { $('#err').textContent = `${c.name} ya no entra en los filtros${c.avatar ? ': tiene avatar' : ''}.`; $('.cp-filters').scrollIntoView({ block: 'start' }); return; }
+  if (!row()) { $('#q1').value = c.name; for (const f of FILTERS.slice(1, 5)) $(`#${f}`).value = 'all'; $('#only-notes').checked = false; renderComp(); }
+  const tr = row(); if (!tr) return;
+  tr.classList.add('here'); tr.scrollIntoView({ block: 'center' }); $('.cp-photo', tr)?.focus({ preventScroll: true });
 }
 
 let saveTimer = null;
@@ -77,10 +96,10 @@ function renderComp() {
   const others = active();
   const list = filterCompanions(others, { query: $('#q1').value, publication: $('#f-publication').value, avatar: $('#f-avatar').value, data: $('#f-data').value, socio: $('#f-socio').value, notes: $('#only-notes').checked, decisions: DEC.comp });
   $('#comp-count').textContent = `${list.length} de ${others.length} compañeros`;
-  $('#t-comp').innerHTML = `<tr><th></th><th>Nombre</th><th>Variantes (separadas por «;»)</th><th>Socio</th><th>Publicar</th><th class="n">Descensos</th><th>Fechas</th><th>Notas</th><th></th></tr>${list.map((c) => {
+  $('#t-comp').innerHTML = `<tr><th>Avatar</th><th>Nombre</th><th>Variantes (separadas por «;»)</th><th>Socio</th><th>Publicar</th><th class="n">Descensos</th><th>Fechas</th><th>Notas</th><th></th></tr>${list.map((c) => {
     const ch = !!DEC.comp[c.id];
     return `<tr data-id="${esc(c.id)}"${ch ? ' class="changed"' : ''}>
-      <td><a class="photo-link" href="/admin/companeros/fotos/?c=${encodeURIComponent(c.id)}" title="Elegir avatar y galería">${c.avatar ? `<img class="av" src="${esc(avatarUrl(c.avatar))}" alt="" referrerpolicy="no-referrer">` : '<span class="av"></span>'}</a><br><a class="muted" href="/admin/companeros/fotos/?c=${encodeURIComponent(c.id)}">${c.gallery?.length || 0} fotos</a></td>
+      <td>${c.orig ? `<a class="cp-photo" href="/admin/companeros/fotos/?c=${encodeURIComponent(c.id)}">${c.avatar ? `<img class="av" src="${esc(avatarUrl(c.avatar))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="av">${esc((c.name || '?').charAt(0))}</span>`}<span><b>${c.avatar ? 'Cambiar avatar' : 'Elegir avatar'}</b><small>${c.gallery?.length ? `${c.gallery.length} en la galería` : 'Sin galería'}</small></span></a>` : '<small class="muted">Avatar: tras la próxima sincronización</small>'}</td>
       <td><input type="text" data-f="name" value="${esc(c.name)}"></td>
       <td><input type="text" data-f="variants" value="${esc((c.variants || []).join('; '))}"></td>
       <td><input type="checkbox" data-f="socio"${c.socio ? ' checked' : ''}></td>
@@ -142,6 +161,7 @@ $('#t-comp').addEventListener('change', (e) => {
   tr.classList.add('changed'); renderAllLight();
 });
 $('#t-comp').addEventListener('click', (e) => {
+  if (e.target.closest('.cp-photo')) { keepFilters(); return; }
   const tr = e.target.closest('tr[data-id]'); if (!tr) return;
 
   if (e.target.closest('[data-del]') && confirm('¿Quitar de la lista? Úsalo para cosas que no son personas (p. ej. «Compañía»).')) { setComp(tr.dataset.id, { deleted: true }); renderAll(); }

@@ -27,20 +27,20 @@
   <meta name="twitter:title" content="Weißer Main · Waldschlucht · The River Guide">
   <meta name="twitter:description" content="Grado III-IV · 5,8 km · Alemania">
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
-  <link rel="stylesheet" href="/css/app.css?v=37">
+  <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=21">
+  <link rel="stylesheet" href="/css/tramo.css?v=22">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Alemania","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/alemania/"},{"@type":"ListItem","position":3,"name":"Weißer Main","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/wei-er-main/"},{"@type":"ListItem","position":4,"name":"Waldschlucht","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/wei-er-main/waldschlucht-rm1226/"}]}</script>
 </head>
 <body class="page-guide page-tramo">
   <header class="topbar">
-    <a class="brand" href="/guia/" title="The River Guide by Packrafting.cat">
-      <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
-      <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
-    </a>
+    <div class="brand">
+      <a class="brand-logo" href="/guia/" title="The River Guide by Packrafting.cat"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="The River Guide" height="44"></a>
+      <span class="brand-text"><span class="brand-name"><a href="/guia/">The River Guide</a> <span class="brand-by">by <a class="brand-pc" href="https://packrafting.cat" target="_blank" rel="noopener">Packrafting.cat</a></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </div>
     <nav class="mainnav" id="mainnav" aria-label="Principal">
       <a href="/">Mapa</a>
       <a href="/guia/">Guía y regiones</a>
@@ -49,14 +49,15 @@
       <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
       <a href="/expediciones/" class="hide-sm">Expediciones</a>
       <a href="/libros/" class="hide-sm">Libros</a>
-      <a href="/participa/" class="hide-sm" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
+      <a href="/participa/" class="hide-sm nav-cta" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
+      <a href="/proponer/" class="hide-sm nav-cta" title="Aporta un descenso o un tramo">➕ Aporta</a>
       <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
-      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Packrafting.cat</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm nav-pc">Packrafting.cat</a>
       <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
     </nav>
-    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><a class="nav-how" href="/?bienvenida=1" title="Cómo funciona"><b aria-hidden="true">?</b><span>Cómo funciona</span></a><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
     <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
-    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.nav-how', '.lang-sw', '.nav-coffee'].forEach((s) => { if ($(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (sessionStorage.getItem('rg-portada') === '0') document.documentElement.classList.add('hero-min'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
   </header>
 
   
@@ -87,7 +88,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="5.8">5,8 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Descensos</dt><dd>0</dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade" style="background:#e0671f">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="5.8">5,8 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
@@ -156,7 +157,7 @@
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
             <p class="tr-none">Aún no lo hemos bajado: los datos son de RiverMap.</p>
             <ul class="tr-descents" data-descents hidden></ul>
-            <p class="tr-add"><button type="button" class="btn primary" data-add-descent>+ Añadir un descenso</button></p>
+            <p class="tr-add"><button type="button" class="btn" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=Informaci%C3%B3n%20del%20tramo%20Wei%C3%9Fer%20Main%20%C2%B7%20Waldschlucht" data-share-info>Compártela con nosotros →</a></p>
           </section>
           
@@ -210,8 +211,8 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=33"></script>
+  <script type="module" src="/js/tramo.js?v=36"></script>
   <script type="module" src="/js/push.js?v=3"></script>
-  <script type="module" src="/js/lang.js?v=2"></script>
+  <script type="module" src="/js/lang.js?v=3"></script>
 </body>
 </html>

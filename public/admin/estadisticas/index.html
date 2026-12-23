@@ -32,6 +32,13 @@
     .help { font-size: 14px; }
     .help ol { padding-left: 20px; margin: 6px 0; }
     .lock { background: #fff; border-radius: 10px; padding: 24px; text-align: center; box-shadow: 0 1px 3px #0002; margin-top: 30px; }
+    .h2row { display: flex; justify-content: space-between; align-items: end; gap: 10px; } .h2row select { margin-bottom: 8px; }
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .groups div { border-left: 4px solid var(--g); padding: 2px 10px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 6px; } .groups b { font-size: 21px; font-variant-numeric: tabular-nums; } .groups span { grid-column: 1 / -1; font-size: 13px; } .groups small { grid-row: 1; grid-column: 2; color: #5b6b76; }
+    .g-redes { --g: #c13584; } .g-ia { --g: #6b4fbb; } .g-buscador { --g: #2378c8; } .g-nuestras { --g: #19a7a0; } .g-web { --g: #8a6d3b; } .g-directo { --g: #7b8a93; } .g-guia { --g: #b6c2c9; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--g); margin-right: 6px; }
+    .srcs { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; } .src { font-size: 12px; padding: 0 7px; border-radius: 99px; border: 1px solid var(--g); color: #1d2b33; }
+    @media (max-width: 600px) { table { font-size: 13px; } th, td { padding-inline: 3px; } main { padding-inline: 10px; } .box { overflow-x: auto; } }
     svg text { font: 11px system-ui, sans-serif; fill: #5b6b76; }
     .legend { display: flex; gap: 14px; font-size: 13px; color: #5b6b76; margin-top: 4px; }
     .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
@@ -39,7 +46,7 @@
     details summary { cursor: pointer; font-weight: 600; color: #0d4f6c; }
   </style>
 </head>
-<body>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
   <header>
     <h1>Estadísticas · The River Guide</h1>
     <a href="/admin/">← Administración</a>
@@ -62,11 +69,12 @@
       <h2>Día a día</h2>
       <div class="box"><div id="chart"></div>
         <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div>
-      <h2>Tramos más vistos</h2>
-      <div class="box"><p class="muted">Fichas abiertas en el mapa y fichas completas (/rios/…). Cada navegador cuenta una vez por tramo y sesión.</p><div id="tramos"></div></div>
+      <h2>De dónde vienen</h2>
+      <div class="box" id="sources"></div>
+      <div class="h2row"><h2>Tramos más vistos</h2><select id="only" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option><option value="redes">Redes y mensajería</option><option value="ia">IA</option><option value="buscador">Buscadores</option><option value="nuestras">Nuestras webs</option><option value="web">Otras webs</option><option value="directo">Directo</option></select></div>
+      <div class="box"><p class="muted">Una vez por tramo y sesión. Cómo se abre: tocando el <b>mapa</b>, desde <b>otra página</b> de la guía o por un <b>enlace</b> directo de fuera; debajo del nombre, desde dónde. Cómo se abren se mide desde el 23/12/2026; el total es anterior.</p><div id="tramos"></div></div>
       <div class="cols">
         <div><h2>Páginas más vistas</h2><div class="box" id="pages"></div></div>
-        <div><h2>Procedencia</h2><div class="box" id="referers"></div></div>
         <div><h2>Países</h2><div class="box" id="countries"></div></div>
         <div><h2>Dispositivos y navegadores</h2><div class="box" id="devices"></div></div>
       </div>
@@ -85,11 +93,13 @@
             <li>Volver a desplegar (o esperar a la siguiente sincronización) y recargar esta página.</li>
           </ol>
           <p><b>Tramos más vistos</b> sale de un contador propio en la base de datos D1 (tabla <code>tramo_views</code>): solo guarda día, tramo, vía (mapa o ficha completa) y número de aperturas. Sin IP, sin cookies y sin identificador. Funciona sin configurar nada.</p>
+          <p><b>De dónde vienen</b> sale de un contador propio (tablas <code>visit_sources</code> y <code>tramo_sources</code>). Mira la etiqueta del enlace, la página anterior y la app en la que se abre; guarda solo el nombre de la fuente. Límites: WhatsApp y muchas apps no dicen nada y salen como «Directo», y las respuestas con IA de Google cuentan como Google. Aquí no salen las veces que una IA lee la guía para responder, solo la gente que llega desde ella.</p>
+          <p>Para no perder ninguna, añade la etiqueta al enlace que compartas: <code>?utm_source=instagram</code>, <code>?utm_source=whatsapp</code>… (o <code>&amp;utm_source=…</code> si ya lleva «?»).</p>
           <p>Web Analytics cuenta solo navegadores reales que ejecutan JavaScript y puede muestrear con mucho tráfico; las cifras son orientativas.</p>
         </details>
       </div>
     </div>
   </main>
-  <script type="module" src="/admin/estadisticas/estadisticas.js?v=3"></script>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=4"></script>
 </body>
 </html>

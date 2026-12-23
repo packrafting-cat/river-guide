@@ -146,13 +146,14 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   }
 
   invite = '';
-  el.innerHTML = `<h2>👤 Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p>
+  // Plegado para no empujar el resto de la página. devices() lo abre si aún hay algo que hacer para no perder la cuenta.
+  el.innerHTML = `<div class="ac-head"><div><h2>👤 Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p></div>
+    <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${msg}
-    <div data-devices></div>
-    ${a.staff || !state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
-    <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div>
-    ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : '<details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details>'}`;
+    ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
+    ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
+    <details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details></details>`}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
   const mf = $('[data-mail]');
   if (mf) mf.onsubmit = act(mf.querySelector('button'), async () => {
@@ -181,6 +182,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     const box = $('[data-devices]'), d = await call('devices').catch(() => null);
     if (!d || !box) return;
     const one = d.devices.length < 2;
+    if (one && !a.email && !d.devices[0]?.synced) $('[data-manage]').open = true;
     box.innerHTML = `<h3>Dispositivos</h3><ul class="ac-dev">${d.devices.map((x) => `<li><span><b>${esc(x.label)}</b>${x.current ? ' <small>este</small>' : ''}<br><small>Añadido el ${day(x.created)}</small></span>${one ? '' : `<button type="button" class="btn-link" data-del="${esc(x.id)}">Quitar</button>`}</li>`).join('')}</ul>
       ${one ? `<p>${a.email ? 'Si lo pierdes, podrás volver a entrar con tu email.' : d.devices[0]?.synced ? 'Tu passkey se guarda también en tu cuenta de Google, Apple o tu gestor de contraseñas. Aun así, conviene añadir otro dispositivo.' : '⚠️ Tu passkey solo está en este dispositivo. Si lo pierdes, no podremos recuperar tu cuenta: añade otro.'}</p>` : ''}
       ${d.devices.length < d.max ? '<button type="button" class="btn" data-add>Añadir otro dispositivo</button><div data-url hidden><p>Abre este enlace en el otro dispositivo. Vale una hora y una sola vez. No lo compartas con nadie: da acceso a tu cuenta.</p><input readonly aria-label="Enlace para el otro dispositivo"><button type="button" class="btn" data-copy>Copiar el enlace</button></div>' : ''}`;

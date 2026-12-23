@@ -61,17 +61,18 @@ const published = (d) => d.blogState === 'published';
 
 // ------------------------------------------------------------------- HTML
 /** Botonera de comunidad para una ficha. */
-export function communityBar(d) {
+/** `compact` (ficha del mapa): a la vista, guardar, seguir y avisar de un peligro; lo demás, en «Más». */
+export function communityBar(d, { compact = false } = {}) {
   const fav = favorites().has(d.id), go = wishlist().has(d.id);
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
     <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
     <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
-    ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
+    ${compact ? '<details class="cm-more"><summary class="cm-btn">Más</summary><div>' : ''}${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     ${/^rm-/.test(d.id) ? '' : `<a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>`}
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
+    ${published(d) || /^rm-/.test(d.id) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}${compact ? '</div></details>' : ''}
     <button type="button" class="cm-btn" data-danger title="¿Has visto un árbol cruzado u otro peligro? Avisa a los demás">⚠️ <span>Avisar de un peligro</span></button>
-    ${published(d) || /^rm-/.test(d.id) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
   </div>`;
 }
 
