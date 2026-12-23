@@ -316,7 +316,14 @@ function rangesOf(f) {
   return r ? [{ src: 'Rivermap', on: r.on, min: r.min, gmin: r.good?.[0] ?? null, gmax: r.good?.[1] ?? null, max: r.max }] : [];
 }
 const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
-const rangeText = (r) => [r.min != null && `mín. ${fmtV(r.min, r.on)}`, r.gmin != null && `ideal ${r.gmin === r.gmax ? fmtV(r.gmin, r.on) : `${fmtV(r.gmin, r.on)}–${fmtV(r.gmax, r.on)}`}`, r.max != null && `máx. ${fmtV(r.max, r.on)}`].filter(Boolean).join(' · ');
+/** Partes del rango con el nivel al que corresponde cada una (mismos colores que LEVELS y el mapa). */
+const rangeParts = (r) => [
+  r.min != null && ['low', `mín. ${fmtV(r.min, r.on)}`],
+  r.gmin != null && ['good', `ideal ${r.gmin === r.gmax ? fmtV(r.gmin, r.on) : `${fmtV(r.gmin, r.on).replace(/ \S+$/, '')}–${fmtV(r.gmax, r.on)}`}`],
+  r.max != null && ['vhigh', `máx. ${fmtV(r.max, r.on)}`],
+].filter(Boolean);
+const rangeText = (r) => rangeParts(r).map(([, t]) => t).join(' · ');
+const rangeHtml = (r) => rangeParts(r).map(([c, t]) => `<span class="fs-r ${c}">${esc(t)}</span>`).join(' · ');
 
 /** Resumen del estado de navegación en `el` (un <div data-flow-status>) para el tramo `d`. */
 export async function mountFlowStatus(el, d) {
@@ -380,6 +387,7 @@ export async function mountFlowStatus(el, d) {
 
   const T = x.trend?.[on];
   const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
+  const gaugeUrl = x.station?.url || o.url; // la página de la estación que da esta lectura
   const draw = () => {
     const lv = levelOf(v, r);
     const L2 = lv ? LEVELS[lv] : null;
@@ -394,8 +402,8 @@ export async function mountFlowStatus(el, d) {
         <div class="fs-main">
           <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
-          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
-          ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>` : esc(o.label)}</small>`}
+          ${r ? `<small class="fs-range">${rangeHtml(r)}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
           ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
