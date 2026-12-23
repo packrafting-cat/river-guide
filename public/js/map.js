@@ -133,7 +133,7 @@ function arrangeLines() {
 }
 
 // Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
-// los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ven todos los puntos.
+// los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ve todo suelto.
 let clusterOn = SET.cluster !== false;
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
@@ -151,18 +151,55 @@ const plainPoints = L.layerGroup();
 // «pointsLayer» dice si se ven los puntos (de las dos fuentes) y «riverMapLayer», si se incluyen los tramos de RiverMap.
 const pointsLayer = L.layerGroup();
 const sharedPoints = L.layerGroup([clusterOn ? cluster : plainPoints]).addTo(map);
+// Hay una sola agrupación para «Puntos de inicio», «Trazados» y «Caudal actual»: basta con que una esté activa. Los
+// tramos que están dentro de un círculo no se dibujan aparte; al acercarse salen del círculo con su punto y su línea.
+const anyLayerOn = () => [pointsLayer, tracksLayer, flowLayer].some((l) => map.hasLayer(l));
 let shown = [];
+let clustered = new Map(); // id del tramo → su marcador en la agrupación
+const ghosts = new Map();
+/** Sin «Puntos de inicio», el tramo cuenta en su círculo con un marcador que no se ve ni se puede pulsar. */
+function ghost(s) {
+  if (!ghosts.has(s.id)) ghosts.set(s.id, L.circleMarker(s.p, { ...CANVAS, radius: 1, stroke: false, fill: false, interactive: false }));
+  return ghosts.get(s.id);
+}
+/** ¿Está el tramo dentro de un círculo con el zoom actual? «__parent» es el círculo más pequeño que lo contiene. */
+const grouped = (s) => clusterOn && clustered.get(s.id)?.__parent?._zoom >= map.getZoom();
+const hasFlowLine = (s) => s.t === 'river' && !!tracksData?.[s.id] && flowReady();
 function fillPoints(list, rm = []) {
   // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
-  const ms = map.hasLayer(pointsLayer) ? list.map((s) => markers.get(s.id)).filter(Boolean).concat(rm.map((s) => s.m)) : [];
+  const points = map.hasLayer(pointsLayer), tracks = map.hasLayer(tracksLayer), flow = map.hasLayer(flowLayer);
+  let pairs = [];
+  if (points) pairs = list.map((s) => [s.id, markers.get(s.id)]).concat(rm.map((s) => [s.id, s.m])).filter(([, m]) => m);
+  else if (clusterOn) {
+    pairs = list.filter((s) => s.p && ((tracks && tracksData?.[s.id]) || (flow && hasFlowLine(s))))
+      .concat(tracks ? rm.filter((s) => s.p && s.f && rmTracksData?.[s.id]) : []).map((s) => [s.id, ghost(s)]);
+  }
+  const ms = pairs.map(([, m]) => m);
   // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
   const target = clusterOn ? cluster : plainPoints;
   if (shown.target === target && shown.length === ms.length && ms.every((m, i) => m === shown[i])) return;
   shown = ms; shown.target = target;
+  clustered = new Map(pairs);
   cluster.clearLayers();
   plainPoints.clearLayers();
   if (clusterOn) cluster.addLayers(ms); else ms.forEach((m) => plainPoints.addLayer(m));
 }
+/** Pinta puntos, círculos, trazados y caudal. Los círculos van primero: deciden qué líneas se ven. */
+let painted = [];
+function paint(list = filtered(), rm = visibleRiverMap()) {
+  painted = list;
+  fillPoints(list, rm);
+  renderTracks(list);
+  renderFlow(list);
+}
+// Al cambiar el zoom, unos tramos entran en los círculos y otros salen. Desde el 11 ya no se agrupa y no cambia nada.
+let lineZoom = null;
+map.on('zoomend', () => {
+  const z = Math.min(map.getZoom(), cluster.options.disableClusteringAtZoom);
+  if (z === lineZoom) return;
+  lineZoom = z;
+  if (clusterOn && painted.length + (rmAll?.length || 0)) { renderTracks(painted); renderFlow(painted); }
+});
 /** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
 function setClustering(on) {
   if (on === clusterOn) return;
@@ -215,10 +252,10 @@ function rmTrackLine(s, c) {
 function renderRmTracks() {
   const on = map.hasLayer(tracksLayer) && map.hasLayer(riverMapLayer) && rmAll;
   if (on && !rmTracksData) {
-    rmTracksLoading ||= fetch('/data/rivermap/trazados-mapa.json').then((r) => r.json()).then((j) => j.tracks || {}).catch(() => ({})).then((d) => { rmTracksData = d; renderRmTracks(); });
+    rmTracksLoading ||= fetch('/data/rivermap/trazados-mapa.json').then((r) => r.json()).then((j) => j.tracks || {}).catch(() => ({})).then((d) => { rmTracksData = d; paint(); });
     return;
   }
-  const list = on ? rmFiltered().filter((s) => s.f && rmTracksData[s.id]) : [];
+  const list = on ? rmFiltered().filter((s) => s.f && rmTracksData[s.id] && !grouped(s)) : [];
   for (const s of list) if (!rmLines.has(s.id)) rmLines.set(s.id, rmTrackLine(s, rmTracksData[s.id]));
   if (syncLines(rmLines, new Set(list.map((s) => s.id)))) arrangeLines();
 }
@@ -226,14 +263,14 @@ function renderTracks(list) {
   renderRmTracks();
   if (!tracksData) return;
   const showTracks = map.hasLayer(tracksLayer), showReturns = map.hasLayer(returnsLayer);
-  const own = showTracks ? list.filter((s) => tracksData[s.id]) : [];
+  const own = showTracks ? list.filter((s) => tracksData[s.id] && !grouped(s)) : [];
   for (const s of own) if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, tracksData[s.id]));
   if (syncLines(trackLines, new Set(own.map((s) => s.id)))) arrangeLines();
   returnsLayer.clearLayers();
   if (!showReturns) return;
   for (const s of list) {
     const t = tracksData[s.id];
-    if (t?.v) {
+    if (t?.v && !grouped(s)) {
       if (!returnLines.has(s.id)) returnLines.set(s.id, returnLine(s, t));
       returnsLayer.addLayer(returnLines.get(s.id));
     }
@@ -244,7 +281,7 @@ const flowLayer = L.layerGroup();
 function renderFlow(list) {
   flowLayer.clearLayers();
   if (!tracksData || !flowReady() || !map.hasLayer(flowLayer)) return;
-  const items = list.filter((s) => s.t === 'river' && tracksData[s.id]).map((s) => ({ s, l: flowOf(s).l }));
+  const items = list.filter((s) => hasFlowLine(s) && !grouped(s)).map((s) => ({ s, l: flowOf(s).l }));
   // Los que no tienen dato van debajo, más finos y con trazo discontinuo.
   const noData = (l) => l === 'none' || l === 'stale' || l === 'reference';
   items.sort((a, b) => noData(b.l) - noData(a.l));
@@ -257,10 +294,10 @@ function renderFlow(list) {
   arrangeLines();
 }
 /** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
-const onLevels = () => (state.flow.size ? render() : renderFlow(filtered()));
+const onLevels = () => (state.flow.size ? render() : paint());
 async function showFlowLayer() {
   await Promise.all([ensureTracksData(), ensureLevels(onLevels)]);
-  renderFlow(filtered());
+  paint();
 }
 // La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
 if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
@@ -372,12 +409,12 @@ map.on('overlayadd overlayremove', async (e) => {
   if (e.layer === pointsLayer) { render(); return; }
   if (e.layer === flowLayer) {
     buildLegend();
-    if (e.type === 'overlayadd') await showFlowLayer();
+    if (e.type === 'overlayadd') await showFlowLayer(); else paint();
     return;
   }
   if (e.layer === tracksLayer || e.layer === returnsLayer) {
     if (e.type === 'overlayadd') await ensureTracksData();
-    renderTracks(filtered());
+    paint();
   }
 });
 const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
@@ -390,13 +427,13 @@ const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)'
     + `<label title="Cuando el mapa está alejado, los tramos muy cercanos se muestran como un círculo con el número de tramos. Se recuerda en este navegador (también en Ajustes)."><input type="checkbox" class="leaflet-control-layers-selector"${clusterOn ? ' checked' : ''}> <span>Agrupar tramos cercanos en un número</span></label>`;
   const box = row.querySelector('input');
   L.DomEvent.disableClickPropagation(row);
-  // Sin «Puntos de inicio» no hay nada que agrupar: la casilla sale sin marcar y, al marcarla, vuelven también los puntos.
-  const syncBox = () => { box.checked = clusterOn && map.hasLayer(pointsLayer); };
+  // Sin puntos, trazados ni caudal no hay nada que agrupar: la casilla sale sin marcar y, al marcarla, vuelven los puntos.
+  const syncBox = () => { box.checked = clusterOn && anyLayerOn(); };
   syncBox();
-  map.on('overlayadd overlayremove', (e) => { if (e.layer === pointsLayer) syncBox(); });
+  map.on('overlayadd overlayremove', (e) => { if ([pointsLayer, tracksLayer, flowLayer].includes(e.layer)) syncBox(); });
   box.addEventListener('change', () => {
     setClustering(box.checked);
-    if (box.checked && !map.hasLayer(pointsLayer)) map.addLayer(pointsLayer);
+    if (box.checked && !anyLayerOn()) map.addLayer(pointsLayer);
   });
 }
 
@@ -456,9 +493,7 @@ function render({ fit = false } = {}) {
   syncCredit();
   const list = filtered();
   const rm = visibleRiverMap();
-  fillPoints(list, rm);
-  renderTracks(list);
-  renderFlow(list);
+  paint(list, rm);
   $('#count').textContent = `${list.length + rm.length} tramos`;
   const n = activeFilterCount();
   const badge = $('#filter-badge');
@@ -975,7 +1010,7 @@ function initialView() {
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
   if (layersOn.has('caudales')) { map.addLayer(flowLayer); showFlowLayer(); }
   layersReady = true;
-  if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => renderTracks(filtered()));
+  if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => paint());
   buildChips();
   refreshSelects();
   bindFilters();
