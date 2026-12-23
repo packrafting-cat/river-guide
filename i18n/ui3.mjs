@@ -1058,4 +1058,7 @@ export default [
   ["⚠️ Mis avisos de peligro", "⚠️ My hazard alerts", "⚠️ Els meus avisos de perill", "⚠️ Mes alertes de danger", "⚠️ I miei avvisi di pericolo"],
   ["No has avisado de ningún peligro.", "You have not reported any hazards.", "No has avisat de cap perill.", "Vous n'avez signalé aucun danger.", "Non hai segnalato nessun pericolo."],
   ["Ya no está", "No longer there", "Ja no hi és", "Plus présent", "Non c'è più"],
+  ["Qué tramos se ven", "Which sections to show", "Quins trams es veuen", "Quels tronçons afficher", "Quali tratti mostrare"],
+  ["además de los de nuestra guía", "as well as those in our guide", "a més dels de la nostra guia", "en plus de ceux de notre guide", "oltre a quelli della nostra guida"],
+  ["Tramo importado de RiverMap", "Section imported from RiverMap", "Tram importat de RiverMap", "Tronçon importé de RiverMap", "Tratto importato da RiverMap"],
 ];

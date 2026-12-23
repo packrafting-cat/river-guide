@@ -56,10 +56,11 @@ function syncUrl() {
   if (state.all) p.set('todos', '1');
   if (state.pending) p.set('pendientes', '1');
   if (state.done) p.set('realizados', '1');
-  if (state.onlyRm) p.set('fuente', 'rivermap');
+  if (state.onlyRm) p.set('fuente', 'rivermap'); else if (!layersOn.has('rivermap')) p.set('fuente', 'guia');
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
-  if (!(layersOn.size === 1 && layersOn.has('puntos'))) p.set('capa', [...layersOn].join(',') || 'ninguna');
+  const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
+  if (!(other.length === 1 && other[0] === 'puntos')) p.set('capa', other.join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
@@ -96,7 +97,6 @@ map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#ff
 
 // Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
 // los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ven todos los puntos.
-// La capa «Puntos de inicio» (pointsLayer) contiene una de las dos: el grupo con agrupación o el simple.
 let clusterOn = SET.cluster !== false;
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
@@ -109,20 +109,23 @@ const cluster = L.markerClusterGroup({
   },
 });
 const plainPoints = L.layerGroup();
-const pointsLayer = L.layerGroup([clusterOn ? cluster : plainPoints]);
-function fillPoints(list) {
+// Los tramos propios y los de RiverMap comparten grupo, para que cada círculo cuente todos los que hay debajo.
+// «pointsLayer» y «riverMapLayer» solo dicen qué se quiere ver.
+const pointsLayer = L.layerGroup();
+const sharedPoints = L.layerGroup([clusterOn ? cluster : plainPoints]).addTo(map);
+function fillPoints(list, rm = []) {
   cluster.clearLayers();
   plainPoints.clearLayers();
-  const ms = list.map((s) => markers.get(s.id)).filter(Boolean);
+  const ms = (map.hasLayer(pointsLayer) ? list.map((s) => markers.get(s.id)).filter(Boolean) : []).concat(rm.map((s) => s.m));
   if (clusterOn) cluster.addLayers(ms); else ms.forEach((m) => plainPoints.addLayer(m));
 }
 /** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
 function setClustering(on) {
   if (on === clusterOn) return;
   clusterOn = on;
-  pointsLayer.clearLayers();
-  pointsLayer.addLayer(on ? cluster : plainPoints);
-  fillPoints(filtered());
+  sharedPoints.clearLayers();
+  sharedPoints.addLayer(on ? cluster : plainPoints);
+  render();
   setSettings({ cluster: on });
 }
 
@@ -200,8 +203,11 @@ async function showFlowLayer() {
 }
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : ['puntos']);
+// RiverMap se ve de entrada, salvo que se quite en Ajustes, en las capas o en el enlace (?fuente=guia).
+if (params.get('fuente') === 'guia' || (!params.has('fuente') && !SET.rivermap && !(params.get('capa') || '').includes('rivermap'))) layersOn.delete('rivermap');
+else layersOn.add('rivermap');
 function saveLayers() {
-  try { localStorage.setItem('rg-capa', [...layersOn].join(',')); } catch { /* sin almacenamiento */ }
+  try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
 // Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
@@ -211,19 +217,15 @@ const stationsLayer = L.layerGroup();
 const extLoaded = { guias: false, estaciones: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
 const riverMapLayer = L.layerGroup([], { attribution: 'Tramos: <a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)' });
-const rmCluster = L.markerClusterGroup({
-  showCoverageOnHover: false, maxClusterRadius: 50, disableClusteringAtZoom: 11,
-  iconCreateFunction: (c) => L.divIcon({ html: `<span>${c.getChildCount()}</span>`, className: 'rm-cluster', iconSize: [46, 34] }),
-});
-riverMapLayer.addLayer(rmCluster);
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
-let rmAll = null;
+let rmAll = null, rmLinks = {}, booting = true;
 async function ensureRiverMap() {
   if (rmAll) return;
   // Lo que ya está en la hoja manda; lo recién validado en /admin/rivermap/ se añade mientras no haya pasado por ella.
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [file, fresh] = await Promise.all([get('/data/rivermap.json'), get('/api/rivermap/capa')]);
   const d = { source: file?.source || fresh?.source }, known = new Set([...(file?.sections || []).map((s) => s.uuid), ...(file?.off || [])]);
+  rmLinks = fresh?.links || {}; // tramos nuestros enlazados con RiverMap en el panel: su ficha lo cita como fuente
   rmAll = [...(file?.sections || []), ...(fresh?.sections || []).filter((s) => !known.has(s.uuid))].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
@@ -232,13 +234,9 @@ function rmFiltered() {
   return rmAll.filter((s) => (!state.country || inCountry(s, state.country)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
     && (!state.kinds.size || state.kinds.has('river')) && matches(s, state.q));
 }
-function renderRiverMap() {
-  if (!map.hasLayer(riverMapLayer) || !rmAll) return [];
-  const list = rmFiltered();
+function visibleRiverMap() {
   rmTracks.clearLayers();
-  rmCluster.clearLayers();
-  rmCluster.addLayers(list.map((s) => s.m));
-  return list;
+  return map.hasLayer(riverMapLayer) && rmAll ? rmFiltered() : [];
 }
 /** Filtro «Fuente»: guía propia, guía + RiverMap o solo RiverMap. Va unido a la capa del selector. */
 async function setSource(v) {
@@ -281,7 +279,8 @@ async function loadExternal(key) {
 map.on('overlayadd overlayremove', async (e) => {
   if (e.layer === riverMapLayer) {
     if (e.type === 'overlayadd') { layersOn.add('rivermap'); await ensureRiverMap(); } else { layersOn.delete('rivermap'); state.onlyRm = false; }
-    syncSource(); saveLayers(); render();
+    if (!booting) { setSettings({ rivermap: layersOn.has('rivermap') }); saveLayers(); }
+    syncSource(); refreshSelects(); render();
     return;
   }
   const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
@@ -294,6 +293,7 @@ map.on('overlayadd overlayremove', async (e) => {
   if (!key) return;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
   saveLayers();
+  if (e.layer === pointsLayer) { render(); return; }
   if (e.layer === flowLayer) {
     buildLegend();
     if (e.type === 'overlayadd') await showFlowLayer();
@@ -370,10 +370,10 @@ function activeFilterCount() {
 let firstRender = true;
 function render({ fit = false } = {}) {
   const list = filtered();
-  fillPoints(list);
+  const rm = visibleRiverMap();
+  fillPoints(list, rm);
   renderTracks(list);
   renderFlow(list);
-  const rm = renderRiverMap();
   $('#count').textContent = `${list.length + rm.length} tramos`;
   const n = activeFilterCount();
   const badge = $('#filter-badge');
@@ -409,7 +409,8 @@ function countBy(list, key) {
 
 function refreshSelects() {
   const base = all.filter(byStatus);
-  fillSelect($('#f-country'), countCountries(base), state.country, 'Todos');
+  const rm = layersOn.has('rivermap') && rmAll ? rmAll : [];
+  fillSelect($('#f-country'), countCountries(state.onlyRm ? rm : base.concat(rm)), state.country, 'Todos');
   fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
   fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
 }
@@ -430,7 +431,8 @@ function buildChips() {
 function buildLegend() {
   const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${FLOW_LEVELS.filter((l) => l.id !== 'stale').map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
   $('#legend').innerHTML = flow + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
-    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>';
+    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
+    + '<span class="legend-rm" title="Tramo importado de RiverMap"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span>';
 }
 
 /** Filtro por caudal: carga los niveles la primera vez; si no llegan, lo dice en el panel. */
@@ -722,6 +724,7 @@ async function select(id, { fly = true } = {}) {
   try {
     const d = await loadSection(id);
     if (state.selected !== id) return;
+    if (rmLinks[id] && !d.links?.rivermap) d.links = { ...d.links, rivermap: `https://rivermap.org/map/?inf=${rmLinks[id]}` };
     body.innerHTML = detailHtml(d);
     // 52 · Rápidos, peligros y otros puntos en el mapa (solo los situados).
     for (const p of (d.points || []).filter((x) => x.lat != null && /hazard|rapid|weir|portage/.test(x.type))) {
@@ -843,8 +846,9 @@ function initialView() {
     } else state.exp = '';
   }
   if (layersOn.has('puntos')) map.addLayer(pointsLayer);
-  if (state.onlyRm) layersOn.add('rivermap');
-  if (layersOn.has('rivermap')) { await ensureRiverMap(); map.addLayer(riverMapLayer); }
+  // Los de RiverMap llegan después y se añaden solos: no retrasan el mapa. Si solo se piden ellos, se esperan.
+  if (state.onlyRm) await ensureRiverMap();
+  if (layersOn.has('rivermap')) { map.addLayer(riverMapLayer); ensureRiverMap().finally(() => { booting = false; }); } else booting = false;
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);

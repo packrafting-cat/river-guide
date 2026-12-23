@@ -58,6 +58,7 @@ test('capa pública: solo lo añadido, sin datos internos; al deshacer desaparec
   await call('', { items: [item(1), item(2, { action: 'discard', data: null }), item(3, { action: 'same', target: 'mio' }), item(4, { data: data({ id: 5110, s: 'Upper / Illegal', prohibited: true }) })] });
   const r = await anon('capa');
   assert.deepEqual([r.status, r.sections.map((s) => s.id), r.sections[1].ban, r.sections[0].flow.u], [200, ['rm-1268', 'rm-5110'], 1, 'cm']);
+  assert.deepEqual(r.links, { mio: 1268 });
   assert.ok(!/updated|light|hash|sem/i.test(Object.keys(r.sections[0]).join()));
   await call('', { items: [item(1, { action: 'none', data: null })] });
   assert.equal((await anon('capa')).sections.length, 1);

@@ -15,7 +15,7 @@ export function flowText(f) {
 }
 export function popupHtml(s, source) {
   const nav = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
-  const facts = [TYPE[s.ty], s.g && `Dificultad ${s.g}${s.sp ? ` (${s.sp})` : ''}`, s.k && `${nf(s.k)} km`, s.c].filter(Boolean).map(esc).join(' · ');
+  const facts = [TYPE[s.ty], s.g && `Dificultad ${s.g}${s.sp ? ` (${s.sp.replace(/^\(+|\)+$/g, '')})` : ''}`, s.k && `${nf(s.k)} km`, s.c].filter(Boolean).map(esc).join(' · ');
   // El aviso de prohibición sale siempre, aunque alguien edite la descripción en la hoja.
   const desc = s.ban ? s.d.replace(/^⚠️ Posible prohibición:.*?navegarlo\.\s*/, '') : s.d;
   return `<div class="rm-pop"><span class="rm-tag"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> Tramo de RiverMap</span><br>

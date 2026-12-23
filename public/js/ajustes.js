@@ -19,6 +19,8 @@ function render() {
     <section class="aj-card"><h2>🗺️ Mapa</h2>
       <h3>Tipo de mapa</h3><div class="aj-row">${radio('base', '', [['topo', 'Topográfico'], ['osm', 'Callejero'], ['sat', 'Satélite']], s.base)}</div>
       <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}${check('layer-caudales', 'Caudal actual en el cauce', s.layers.includes('caudales'))}${check('layer-vueltas', '↻ Vueltas de las rutas circulares', s.layers.includes('vueltas'))}</div>
+      <h3>Qué tramos se ven</h3><div class="aj-row aj-col">${check('rivermap', '<img src="/img/fuentes/rivermap.png" alt="" width="16" height="16"> Tramos de RiverMap', s.rivermap, 'además de los de nuestra guía')}
+        ${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster, 'con el mapa alejado')}</div>
       <h3>Vista al abrir el mapa</h3><div class="aj-row">${radio('view', '', [['default', 'La de siempre (Europa)'], ['last', 'La última que miré'], ['location', 'Mi ubicación'], ['place', 'Un país o región']], s.view)}</div>
       <div class="aj-row aj-place"${s.view === 'place' ? '' : ' hidden'}>
         <label>País <select name="pais"><option value="">—</option>${countries.map((c) => `<option${c === s.place.pais ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
@@ -28,7 +30,6 @@ function render() {
         <label class="aj-opt">Dificultad máxima <select name="maxGrade"><option value="0"${s.maxGrade == 0 ? ' selected' : ''}>Todas</option><option value="4"${s.maxGrade == 4 ? ' selected' : ''}>Hasta grado IV (ocultar V o más)</option><option value="3"${s.maxGrade == 3 ? ' selected' : ''}>Hasta grado III</option><option value="2"${s.maxGrade == 2 ? ' selected' : ''}>Hasta grado II</option></select></label>
         ${check('onlyAT', 'Ver solo aguas tranquilas (AT)', s.onlyAT)}
         ${check('showUnverified', 'Mostrar también los tramos sin verificar', s.showUnverified)}
-        ${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster, 'con el mapa alejado')}
       </div>
     </section>
 
@@ -98,7 +99,7 @@ function read(f) {
     view: fd.get('view') || 'default',
     place: { pais: fd.get('pais') || '', region: fd.get('region') || '' },
     maxGrade: Number(fd.get('maxGrade') || 0),
-    onlyAT: f.onlyAT.checked, showUnverified: f.showUnverified.checked, cluster: f.cluster.checked,
+    onlyAT: f.onlyAT.checked, showUnverified: f.showUnverified.checked, cluster: f.cluster.checked, rivermap: f.rivermap.checked,
     click: fd.get('click') || 'panel',
     weather: fd.get('weather') || 'openmeteo',
     hide: { meteo: f['hide-meteo'].checked, perfil: f['hide-perfil'].checked, galeria: f['hide-galeria'].checked, comunidad: f['hide-comunidad'].checked, apoyo: f['hide-apoyo'].checked },
