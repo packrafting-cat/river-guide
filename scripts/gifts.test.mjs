@@ -106,3 +106,18 @@ test('normalizeGift', () => {
   assert.deepEqual(normalizeGift({ name: ' Topo ', price: 5, units: '3', physical: true }), { name: 'Topo', about: '', price: 5, physical: 1, units: 3, active: 0 });
   for (const x of [{ price: 5 }, { name: 'x', price: 0 }, { name: 'x', price: 1.5 }, { name: 'x', price: null }, { name: 'x', price: 5, units: -1 }]) assert.ok(normalizeGift(x).error);
 });
+test('precio de socio: un 20 % menos al canjear; ganar, igual', async () => {
+  const { ensureReferences, setHonor } = await import('../functions/_lib/references.js'), { priceFor } = await import('../functions/_lib/gifts.js');
+  assert.deepEqual([priceFor(100, true), priceFor(99, true), priceFor(1, true), priceFor(100, false)], [80, 80, 1, 100]);
+  const { go, add, env } = await site({ ana: 85, leo: 85, pau: 85 }), t = new Date().toISOString(); await ensureReferences(env.DB);
+  const id = await add({ name: 'Pegatinas', price: 100 });
+  await setHonor(env.DB, 'ana', 'socio', true, t); await setHonor(env.DB, 'pau', 'honor', true, t);
+  assert.deepEqual((await go('', 'ana')).j.gifts.map((g) => [g.price, g.full]), [[80, 100]]); assert.deepEqual((await go('', 'leo')).j.gifts.map((g) => [g.price, g.full]), [[100, undefined]]);
+  assert.equal((await go('canjear', 'leo', 'POST', { gift: id })).s, 409);
+  assert.equal((await go('canjear', 'pau', 'POST', { gift: id })).s, 201, 'socio de honor también');
+  const o = (await go('canjear', 'ana', 'POST', { gift: id })).j.order; assert.equal((await go('', 'ana')).j.gotas, 5);
+  await setHonor(env.DB, 'ana', 'socio', false, t);
+  assert.equal((await go('', 'ana')).j.gotas, 5, 'dejar de ser socio no cambia lo ya canjeado');
+  await go(`cancelar/${o.id}`, 'ana', 'POST', {}); assert.equal((await go('', 'ana')).j.gotas, 85, 'se devuelve lo que se pagó');
+  assert.equal((await go('admin', 'admin')).j.gifts.find((g) => g.id === id).price, 100);
+});

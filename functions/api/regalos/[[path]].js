@@ -1,7 +1,7 @@
 /**
  * Regalos que se consiguen con gotas (_lib/gifts.js).
  *
- *   GET  /api/regalos                    → { gotas, gifts, orders, physicalFrom } de mi cuenta
+ *   GET  /api/regalos                    → { gotas, gifts, orders, physicalFrom } de mi cuenta, con mi precio
  *   POST /api/regalos/canjear            { gift } → aparta las gotas y da un código
  *   POST /api/regalos/cancelar/<id>      cancela un canje mío que todavía no está preparado; las gotas vuelven
  *   GET  /api/regalos/rio                → { total, n, goals } las gotas de todos (público, cuando las cuentas están abiertas)
@@ -14,6 +14,7 @@
 import { deny, whoami } from '../../_lib/auth.js';
 import { accountId, signupOpen } from '../../_lib/accounts.js';
 import { ORDER_STATUSES, commonRiver, ensureGifts, giftList, gotasOf, normalizeGift, ordersOf, physicalFrom, redeem } from '../../_lib/gifts.js';
+import { ensureReferences, isMember } from '../../_lib/references.js';
 import { notifyAdmins } from '../../_lib/push.js';
 import { notifyCommunityAccepted } from '../../_lib/community-notices.js';
 
@@ -58,6 +59,7 @@ export async function onRequest({ request, env, params }) {
   if (!db) return fail('falta la base de datos D1 (binding DB)', 500);
   try {
     await ensureGifts(db);
+    await ensureReferences(db);
     if (area === 'rio' && m === 'GET') {
       const who = await whoami(request, env);
       if (!signupOpen(request, env) && !who) return fail('no encontrado', 404);
@@ -68,7 +70,7 @@ export async function onRequest({ request, env, params }) {
 
     const who = await whoami(request, env), t = new Date().toISOString();
     if (!who?.id) return fail('Entra en tu cuenta para ver los regalos.', 401);
-    if (!area && m === 'GET') return json({ gotas: await gotasOf(db, who.id, t), gifts: await giftList(db), orders: await ordersOf(db, who.id), physicalFrom: await physicalFrom(db, who.id, t) });
+    if (!area && m === 'GET') return json({ gotas: await gotasOf(db, who.id, t), gifts: await giftList(db, false, await isMember(db, who.id)), orders: await ordersOf(db, who.id), physicalFrom: await physicalFrom(db, who.id, t) });
     if (area === 'canjear' && m === 'POST') {
       if (!Number.isInteger(body.gift)) return fail('Regalo no válido.');
       const r = await redeem(db, who.id, body.gift, t);

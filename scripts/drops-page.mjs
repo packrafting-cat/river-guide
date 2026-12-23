@@ -3,7 +3,7 @@
  * (functions/_lib/awards.js y gifts.js), para que la página no se quede vieja. Cada texto va entero en su etiqueta.
  */
 import { BADGES, DESCENT, EXPIRY_MONTHS, MONTH_CAP, POINTS } from '../functions/_lib/awards.js';
-import { PHYSICAL_MONTHS, RIVER_GOALS } from '../functions/_lib/gifts.js';
+import { MEMBER_DISCOUNT, PHYSICAL_MONTHS, RIVER_GOALS } from '../functions/_lib/gifts.js';
 import { BADGE, SINGLE, palas } from '../public/js/insignias.js';
 
 const nf = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
@@ -29,7 +29,8 @@ export const dropsBody = () => `<section class="sect"><h2>En tres pasos</h2><ol>
     <section class="sect"><h2>Regalos</h2><ul>
       <li>Al canjear, tus gotas se apartan y recibes un código.</li>
       <li>Los regalos se recogen en los encuentros. Si prefieres que te lo enviemos, el envío lo pagas tú.</li>
-      <li>Se puede pedir un regalo físico cada ${PHYSICAL_MONTHS === 3 ? 'tres' : PHYSICAL_MONTHS} meses.</li></ul></section>
+      <li>Se puede pedir un regalo físico cada ${PHYSICAL_MONTHS === 3 ? 'tres' : PHYSICAL_MONTHS} meses.</li>
+      <li>Los socios de Packrafting.cat pagan un ${MEMBER_DISCOUNT} % menos de gotas. Ganan las mismas que los demás.</li></ul></section>
     <section class="sect"><h2>Entre todos</h2><ul>
       <li>Las gotas de todos llenan el río común, con metas en ${RIVER_GOALS.map(nf).join(', ').replace(/, ([^,]*)$/, ' y $1')}. Nadie pierde las suyas.</li>
       <li>Cada pocos meses hay un reto con su propia insignia.</li></ul><p><a href="/reto/">Reto en marcha: pon nivel a tu río →</a></p></section>`;

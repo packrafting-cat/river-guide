@@ -4,8 +4,8 @@
  *   GET  /api/referencias/tramo/<id>   → { people: [{ name, contact }] } a quién preguntar (público, con las cuentas abiertas)
  *   GET  /api/referencias              → { on, contact, sids } mi permiso y los tramos que conozco
  *   PUT  /api/referencias              { on, contact } da o retira el permiso
- *   GET  /api/referencias/admin        → { people, max } cuentas que han aportado algo aprobado        (zona «regalos»)
- *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor', on }                          (zona «regalos»)
+ *   GET  /api/referencias/admin        → { people, max } todas las cuentas activas                     (zona «regalos»)
+ *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor' | 'socio', on }                (zona «regalos»)
  */
 import { deny, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
@@ -35,7 +35,7 @@ export async function onRequest({ request, env, params }) {
       }
       const [list, users, honors] = await Promise.all([contributors(db), db.prepare("SELECT id, name FROM auth_users WHERE status = 'active'").all(), db.prepare('SELECT uid, kind FROM ref_honors').all()]);
       const has = (uid, k) => honors.results.some((x) => x.uid === uid && x.kind === k), first = new Map(list.map((x) => [x.uid, x]));
-      return json({ max: HONORS.pionero.max, people: users.results.filter((u) => first.has(u.id) || has(u.id, 'honor') || has(u.id, 'pionero')).map((u) => ({ uid: u.id, name: u.name, first: first.get(u.id)?.first || null, n: first.get(u.id)?.n || 0, pionero: has(u.id, 'pionero'), honor: has(u.id, 'honor') })).sort((a, b) => String(a.first || '9').localeCompare(String(b.first || '9'))) });
+      return json({ max: HONORS.pionero.max, people: users.results.map((u) => ({ uid: u.id, name: u.name, first: first.get(u.id)?.first || null, n: first.get(u.id)?.n || 0, pionero: has(u.id, 'pionero'), honor: has(u.id, 'honor'), socio: has(u.id, 'socio') })).sort((a, b) => String(a.first || '9').localeCompare(String(b.first || '9')) || a.name.localeCompare(b.name, 'es')) });
     }
     const who = await whoami(request, env);
     if (!who?.id) return fail('Entra en tu cuenta.', 401);

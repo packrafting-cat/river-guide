@@ -10,7 +10,7 @@ const SECTIONS = [
   ['Herramientas de la River Guide', [
     { href: '/admin/backlog/', t: 'Backlog', d: 'Tareas del equipo: qué está pendiente, bloqueado o en curso, y quién lo lleva', k: 'backlog', a: 'backlog' },
     { href: '/admin/regalos/', t: 'Regalos y canjes', d: 'Qué se puede conseguir con gotas, cuánto cuesta y qué hay que entregar' },
-    { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Conceder Pionero y Socio de honor a quienes han aportado' },
+    { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Marcar quién es socio y conceder Pionero y Socio de honor' },
     { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision', a: 'comunidad' },
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos', a: 'fotos' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx', a: 'gpx' },
