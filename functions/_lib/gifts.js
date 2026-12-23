@@ -6,10 +6,14 @@
  */
 import { accountId } from './accounts.js';
 import { awardsOf, balance } from './awards.js';
+import { isMember } from './references.js';
 
 export const ORDER_STATUSES = ['open', 'ready', 'done', 'cancelled'];
 /** Un regalo físico por persona cada tres meses. */
 export const PHYSICAL_MONTHS = 3;
+/** Los socios pagan menos gotas por los regalos. No cambia insignias, podios ni lo que se gana. */
+export const MEMBER_DISCOUNT = 20;
+export const priceFor = (price, member) => (member ? Math.max(1, Math.ceil((price * (100 - MEMBER_DISCOUNT)) / 100)) : price);
 /** Metas del río común, en gotas de todos. */
 export const RIVER_GOALS = [1000, 5000, 10000];
 
@@ -49,9 +53,10 @@ export function normalizeGift(b) {
 
 const USED = "(SELECT COUNT(*) FROM gift_orders o WHERE o.gift = g.id AND o.status <> 'cancelled')";
 const left = (g) => (g.units === null ? null : Math.max(0, g.units - g.used));
-export async function giftList(db, all = false) {
+/** all: también los borradores, para administración. member: con precio de socio (full es el normal). */
+export async function giftList(db, all = false, member = false) {
   const { results } = await db.prepare(`SELECT g.*, ${USED} AS used FROM gifts g ${all ? '' : 'WHERE g.active = 1'} ORDER BY g.price, g.id`).all();
-  return results.map((g) => ({ id: g.id, name: g.name, about: g.about, price: g.price, physical: !!g.physical, left: left(g), ...(all ? { units: g.units, used: g.used, active: !!g.active } : {}) }));
+  return results.map((g) => ({ id: g.id, name: g.name, about: g.about, price: priceFor(g.price, member), ...(member ? { full: g.price } : {}), physical: !!g.physical, left: left(g), ...(all ? { units: g.units, used: g.used, active: !!g.active } : {}) }));
 }
 
 /** Lo que una cuenta ha gastado, para el saldo. */
@@ -84,12 +89,13 @@ export async function redeem(db, uid, giftId, now) {
   if (left(g) === 0) return { error: 'Este regalo se ha agotado.', status: 409 };
   const seen = (await db.prepare('SELECT COUNT(*) AS n FROM gift_orders WHERE uid = ?').bind(uid).first()).n;
   if (g.physical && await physicalFrom(db, uid, now)) return { error: 'Solo se puede pedir un regalo físico cada tres meses.', status: 409 };
-  if (await gotasOf(db, uid, now) < g.price) return { error: 'No tienes gotas suficientes para este regalo.', status: 409 };
+  const price = priceFor(g.price, await isMember(db, uid));
+  if (await gotasOf(db, uid, now) < price) return { error: 'No tienes gotas suficientes para este regalo.', status: 409 };
   // Todo se vuelve a comprobar al guardar: dos peticiones a la vez no gastan dos veces las mismas gotas ni pasan de las unidades.
   const row = await db.prepare(`INSERT INTO gift_orders (uid, gift, name, price, physical, code, status, created)
-    SELECT ?1, g.id, g.name, g.price, g.physical, ?3, 'open', ?4 FROM gifts g
+    SELECT ?1, g.id, g.name, ?7, g.physical, ?3, 'open', ?4 FROM gifts g
     WHERE g.id = ?2 AND g.active = 1 AND g.price = ?5 AND (g.units IS NULL OR ${USED} < g.units) AND (SELECT COUNT(*) FROM gift_orders WHERE uid = ?1) = ?6
-    RETURNING id, name, code`).bind(uid, giftId, newCode(), now, g.price, seen).first();
+    RETURNING id, name, code`).bind(uid, giftId, newCode(), now, g.price, seen, price).first();
   return row ? { order: row } : { error: 'Algo ha cambiado mientras lo pedías. Vuelve a intentarlo.', status: 409 };
 }
 

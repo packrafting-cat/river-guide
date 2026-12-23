@@ -2,13 +2,14 @@
  * Reconocimientos que no se ganan con gotas:
  *   - «Conoce este tramo»: quien lo ha bajado 3 días distintos en 24 meses (descensos aprobados) y quiere que le pregunten.
  *     Se calcula al leer: quien deja de bajarlo deja de salir. Nunca se dice cuántas veces.
- *   - Pionero y Socio de honor: los concede la asociación en /admin/reconocimientos/.
+ *   - Pionero y Socio de honor: los concede la asociación en /admin/reconocimientos/. Ahí se marca también quién es socio,
+ *     que no es una insignia: solo baja el precio de los regalos.
  */
 import { accountId } from './accounts.js';
 import { duckCounts } from './ducks.js';
 
 export const KNOWS = { days: 3, months: 24 };
-export const HONORS = { pionero: { max: 50 }, honor: { max: null } };
+export const HONORS = { pionero: { max: 50 }, honor: { max: null }, socio: { max: null } };
 
 const ready = new WeakSet();
 export async function ensureReferences(db) {
@@ -48,6 +49,9 @@ export async function badgeExtras(db, ids) {
   if (uids.length) for (const r of (await db.prepare(`SELECT uid, kind FROM ref_honors WHERE uid IN (${uids.map(() => '?')})`).bind(...uids).all().catch(() => ({ results: [] }))).results) out[accountId(r.uid)][r.kind] = 1;
   return out;
 }
+
+/** ¿Paga precio de socio? También los de honor. */
+export const isMember = async (db, uid) => !!await db.prepare("SELECT 1 AS x FROM ref_honors WHERE uid = ? AND kind IN ('socio', 'honor') LIMIT 1").bind(uid).first().catch(() => null);
 
 /** Concede o retira. → { ok } o { error } */
 export async function setHonor(db, uid, kind, on, now) {

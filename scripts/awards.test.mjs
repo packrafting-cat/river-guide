@@ -129,5 +129,5 @@ test('aviso de caducidad: dos meses antes', async () => {
 });
 test('/gotas/ dice los números de las reglas', async () => {
   const { dropsBody } = await import('./drops-page.mjs'), html = dropsBody();
-  for (const x of ['hasta 25', '100 gotas al mes', 'tras 24 meses', '1.000, 5.000 y 10.000', 'cada tres meses', '3 · 10 · 30']) assert.ok(html.includes(x), x);
+  for (const x of ['hasta 25', '100 gotas al mes', 'tras 24 meses', '1.000, 5.000 y 10.000', 'cada tres meses', '3 · 10 · 30', 'un 20 % menos']) assert.ok(html.includes(x), x);
 });
