@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { buildIndexPages } from './index-pages.mjs';
 import { writeChallenge } from './challenge.mjs';
 import { riverAddedDates } from './river-recent.mjs';
-import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable } from './section-pages.mjs';
+import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable, importedPlaces } from './section-pages.mjs';
 import { basinPath } from '../public/js/basins.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -143,13 +143,13 @@ async function updateLastmod(sections, cacheFile, seen) {
  * sitemap.xml con cada página en los cinco idiomas: una <url> por idioma y, en cada una, los
  * enlaces hreflang a todas las versiones (lo que recomienda Google para webs multiidioma).
  */
-function sitemap(sections, site, lastmod, imported = []) {
+export function sitemap(sections, site, lastmod, imported = []) {
   const verified = sections.filter((s) => s.verified);
   const day = (t) => (t ? t.slice(0, 10) : '');
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
   const all = newest(verified);
   const pages = [
-    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/estadisticas/', '/expediciones/', '/borradores/', '/fuentes/', '/material/', '/eventos/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/reto/', '/podios/', '/gotas/'].map((p) => ({ p, t: all })),
+    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/estadisticas/', '/expediciones/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/reto/', '/podios/', '/gotas/'].map((p) => ({ p, t: all })),
   ];
   const byRiver = new Map();
   for (const s of verified) {
@@ -165,6 +165,7 @@ function sitemap(sections, site, lastmod, imported = []) {
     if (placeIndexable(g)) pages.push({ p: g.path, t: newest(g.list.filter((s) => s.verified)) });
     for (const r of g.regions.values()) if (placeIndexable(r)) pages.push({ p: r.path, t: newest(r.list.filter((s) => s.verified)) });
   }
+  for (const g of importedPlaces(sections, imported)) pages.push({ p: g.path }); // países que solo tienen tramos de RiverMap
   for (const s of verified) pages.push({ p: s.page, t: lastmod[s.id] });
   // Tramos de RiverMap y ríos que solo tienen tramos suyos.
   for (const p of new Set(imported.map((s) => `/rios/${riverSlug(s)}/`))) if (!byRiver.has(p)) pages.push({ p });
@@ -193,7 +194,7 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
   await writeIfChanged(path.join(publicDir, 'data', 'river-added.json'), JSON.stringify(riverAddedDates(sections, seen, baseline), null, 2) + '\n');
   await writeChallenge(sections, { publicDir, writeIfChanged });
-  await buildIndexPages(sections, { publicDir, site, writeIfChanged });
+  await buildIndexPages(sections, { publicDir, site, writeIfChanged, imported });
   await buildSectionPages(sections, { publicDir, site, writeIfChanged, imported });
   const lastmod = await updateLastmod(sections, path.join(cacheDir, 'lastmod.json'), seen);
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemap(sections, site, lastmod, imported));

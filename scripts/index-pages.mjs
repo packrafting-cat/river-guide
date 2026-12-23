@@ -11,7 +11,7 @@ import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
-import { countryList } from '../public/js/places.js';
+import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 import { stockPhoto } from '../public/js/event-photos.js';
@@ -105,7 +105,22 @@ const avgRating = (list, k) => {
   return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100 : '';
 };
 
+const SOURCE_FILTERS = `<label>Fuente
+        <select id="idx-src">
+          <option value="">Guía + RiverMap</option>
+          <option value="guia">Guía de Packrafting.cat</option>
+          <option value="rivermap">Solo RiverMap</option>
+        </select>
+      </label>
+      <label>País
+        <select id="idx-pais"><option value="">Todos</option></select>
+      </label>
+      <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
+const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>`;
+const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+
 const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
+      ${SOURCE_FILTERS}
       <label>Ordenar por
         <select id="idx-sort">
           <option value="rio">Río (A–Z)</option>
@@ -123,6 +138,7 @@ const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
     </div>`;
 
 const SORT_BAR = `<div class="idx-tools" id="idx-tools">
+      ${SOURCE_FILTERS}
       <label>Ordenar por
         <select id="idx-sort">
           <option value="rio">Río (A–Z)</option>
@@ -164,12 +180,13 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
 
 const letterNav = (letters) => `<nav class="az" aria-label="Índice alfabético">${letters.map((l) => `<a href="#l-${l}">${l}</a>`).join('')}</nav>`;
 
-function riversPage(rivers, total, t, site) {
+function riversPage(rivers, total, t, site, imported) {
+  const all = countRivers([...rivers.map((r) => r.name), ...imported.map((s) => s.river)]), more = all - rivers.length;
   const letters = [...new Set(rivers.map((r) => r.letter))];
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <div class="rivers">${rivers.filter((r) => r.letter === L).map((r) => `
-        <details class="river" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
+        <details class="river" data-cs="${esc(r.places.join('|'))}" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
           <summary><b>${esc(r.name)}</b><small>${esc(r.places.join(' · '))}</small><span>${r.list.length} ${r.list.length === 1 ? 'tramo' : 'tramos'}${r.km ? ` · ${fmtKm(r.km)} km` : ''}</span></summary>
           <ul>${r.list.map((s) => `<li><a href="${tLink(s)}">${thumb(s)}${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
           <p class="river-links"><a class="river-map" href="/rios/${r.slug}/">Página del río ${esc(r.name)} →</a><a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Verlo en el mapa →</a></p>
@@ -180,11 +197,11 @@ function riversPage(rivers, total, t, site) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${rivers.length} ríos`, 'Filtra por río, país o tramo…')
-    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de ríos', `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.${more ? ` <span>Además, ${thousands(more)} ríos importados de RiverMap.</span>` : ''}`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…')
+    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
-function sectionsPage(list, rivers, t, site) {
+function sectionsPage(list, rivers, t, site, imported) {
   const letters = [...new Set(list.map((s) => letterOf(s.river)))];
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
@@ -196,8 +213,8 @@ function sectionsPage(list, rivers, t, site) {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${list.length} tramos`, 'Filtra por río, tramo, región, grado…')
-    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de tramos', `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.${imported.length ? ` <span>Además, ${thousands(imported.length)} tramos importados de RiverMap.</span>` : ''}`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…')
+    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
@@ -752,7 +769,7 @@ export async function privacyPage(publicDir, site) {
 }
 
 let publicDirG = 'public';
-export async function buildIndexPages(sections, { publicDir, site, writeIfChanged }) {
+export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
   publicDirG = publicDir;
   const list = sections.filter((s) => s.verified && s.river)
     .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
@@ -774,8 +791,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   const withPic = (html, img) => (img ? html.replace('<section class="hero-guide hero-index">', `<section class="hero-guide hero-index hero-pic" style="--hero-img:url('${img}')">`) : html);
   const [tr, ts] = [await template(publicDir, 'rios'), await template(publicDir, 'tramos')];
   let n = 0;
-  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site), pic(1)))) n++;
-  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'rios', 'index.html'), withPic(riversPage(rivers, list.length, tr, site, imported), pic(1)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site, imported), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;

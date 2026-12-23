@@ -34,3 +34,29 @@ export function countriesOf(s, known = new Set()) {
   }
   return out;
 }
+
+/**
+ * Lo mismo para los tramos de RiverMap, que no traen región: Escocia y Catalunya se deducen del embarque con una
+ * frontera aproximada (unos pocos km de margen). Devuelve null si el tramo solo cuenta en su país.
+ */
+const SCO_BORDER = [[-5.3, 54.6], [-3.6, 54.8], [-3.05, 54.99], [-2.86, 55.08], [-2.69, 55.17], [-2.35, 55.36], [-2.17, 55.47], [-2.3, 55.63], [-2.03, 55.81], [-1.9, 55.81]]; // [lon, lat]
+const CAT_BORDER = [[40.52, 0.5], [40.72, 0.25], [41.1, 0.22], [41.35, 0.36], [41.75, 0.36], [41.95, 0.6], [42.2, 0.7], [42.5, 0.71], [42.7, 0.67], [42.86, 0.66]]; // [lat, lon]
+function edge(line, x) {
+  const i = line.findIndex(([a]) => a >= x);
+  if (i <= 0) return null;
+  const [a, b] = [line[i - 1], line[i]];
+  return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+}
+export function countriesAt(country, start) {
+  if (!start) return null;
+  const [lat, lon] = start;
+  if (country === 'Reino Unido') {
+    const y = lon < -5.3 ? 55.3 : edge(SCO_BORDER, lon) ?? 59; // al oeste, Kintyre y las islas; al este, Orkney y Shetland
+    return lat > y ? ['Reino Unido', 'Escocia'] : null;
+  }
+  if (country === 'España') {
+    const x = edge(CAT_BORDER, lat);
+    return x !== null && lon > x ? ['España', 'Catalunya'] : null;
+  }
+  return null;
+}

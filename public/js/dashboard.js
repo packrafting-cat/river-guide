@@ -1,4 +1,5 @@
-import { countries, riverKey, catalogFilter, eventFilter, aggregate, ranking, quality, descents, competitors, number } from './dashboard-model.js';
+import { importedMapHref } from './places.js';
+import { countries, riverKey, catalogFilter, eventFilter, aggregate, ranking, quality, importedSummary, descents, competitors, number } from './dashboard-model.js';
 
 const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n==null?'—':new Intl.NumberFormat('es-ES',{maximumFractionDigits:d}).format(n);
@@ -73,10 +74,10 @@ function showQuality(parent,index,all,model,labels){
   const p=el('p','dash-muted');p.append('Para resolver los casos, abre ',link('Administración de trazados','/admin/trazados/'),' o ',link('Medidores','/admin/medidores/'),'.');parent.append(p);
 }
 async function start(){
-  const [index,events,profiles,contributors,sources,audit,stations,alerts,snapshot,meta,levels,ratings,approx]=await Promise.all([
+  const [index,events,profiles,contributors,sources,audit,stations,alerts,snapshot,meta,levels,ratings,approx,rivermap]=await Promise.all([
     json('/data/index.json'),json('/data/calendar.json'),data('companeros'),data('colaboradores'),data('fuentes'),
     data('auditoria'),data('flow-stations'),data('flow-alerts'),data('dashboard-quality'),data('meta'),
-    json('/api/flow/levels',true),json('/api/community/stats',true),data('descensos-aprox')
+    json('/api/flow/levels',true),json('/api/community/stats',true),data('descensos-aprox'),isQuality?null:data('rivermap')
   ]);
   if(!Array.isArray(index)||!Array.isArray(events))throw Error('Formato de datos inesperado');
   const activity=events.concat(Array.isArray(approx)?approx:[]);
@@ -98,7 +99,14 @@ async function start(){
     const root=$('results');root.replaceChildren();
     if(isQuality){showQuality(root,catalog,index,model,labels);return;}
     heading(root,'La guía','El catálogo se filtra por territorio y tipo de agua, no por el año ni por quién ha remado.');
-    cards(root,[['Tramos',fmt(a.sections),fmt(a.verified)+' verificados'],['Ríos',fmt(a.rivers),'Ríos distintos agrupados por país principal'],['Países y territorios',fmt(a.countries),'Incluye territorios y tramos fronterizos'],['Regiones',fmt(a.regions),'País y región'],['Cuencas',fmt(a.basins),'Con cuenca documentada'],['Km catalogados',fmt(a.catalogKm,1)+' km','Tramos verificados']]);
+    cards(root,[['Tramos',fmt(a.sections),fmt(a.verified)+' verificados'],['Ríos',fmt(a.rivers),'Los mismos del índice Ríos A–Z'],['Países y territorios',fmt(a.countries),'Incluye territorios y tramos fronterizos'],['Regiones',fmt(a.regions),'País y región'],['Cuencas',fmt(a.basins),'Con cuenca documentada'],['Km catalogados',fmt(a.catalogKm,1)+' km','Tramos verificados']]);
+    const rm=importedSummary(rivermap?.sections,f);
+    if(rm){
+      const n=v=>v.toLocaleString('es-ES',{useGrouping:'always'}),p=el('p','dash-muted dash-rm');
+      const text=rm.sections===1?'Además, 1 tramo importado de RiverMap':'Además, '+n(rm.sections)+' tramos importados de RiverMap';
+      p.append(el('b','',text),' · ',el('span','',n(rm.rivers)+(rm.rivers===1?' río':' ríos')),' · ',el('span','','No cuentan en estas cifras.'),' ',link('Verlos en el mapa →',importedMapHref(f.country)));
+      root.append(p);
+    }
     heading(root,'Actividad registrada','Los filtros de año, grupo y persona afectan a los descensos y las visitas físicas, no a las cifras del catálogo. Los registros aproximados, si existen, se incluyen sin convertirlos en días precisos.');
     cards(root,[['Descensos',fmt(a.descents),'Repeticiones registradas incluidas'],['Kilómetros remados',a.km==null?'—':fmt(a.km,1)+' km',fmt(a.kmCoverage)+' / '+fmt(a.activeRecords)+' registros con distancia (remada o de ficha)'],['Horas remadas',a.hours==null?'—':fmt(a.hours,1)+' h',fmt(a.hoursCoverage)+' registros con duración real'],['Días de actividad',fmt(a.days),'Fechas distintas'],['Tramos descendidos',fmt(a.done),'Identificadores distintos registrados'],['Visitas físicas',fmt(a.visits),'Visitas sin descenso registrado'],['Participantes identificados',profiles?fmt(a.people):'—','Perfiles públicos de descensos seleccionados'],['Participaciones',profiles?fmt(a.participations):'—','Descensos por participante identificado; no se suman al total de descensos']]);
     const geo=el('div','dash-columns');root.append(geo);

@@ -28,11 +28,13 @@
     }
     if (el.tagName === 'A') { const h = el.getAttribute('href'); const p = prefixPath(h, lang); if (p !== h) el.setAttribute('href', p); }
   }
+  // translate="no": nombres propios (ríos y tramos importados); buscarlos uno a uno en el diccionario frena la página.
+  const proper = (n) => n.nodeType === 1 && n.getAttribute('translate') === 'no';
   function walk(root) {
     if (root.nodeType === 3) return textNode(root);
-    if (root.nodeType !== 1 || SKIP.has(root.nodeName)) return;
+    if (root.nodeType !== 1 || SKIP.has(root.nodeName) || proper(root)) return;
     element(root);
-    const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, (n) => (proper(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
     for (let n = it.nextNode(); n; n = it.nextNode()) { if (n.nodeType === 3) textNode(n); else if (!SKIP.has(n.nodeName)) element(n); }
   }
   walk(document.body);
