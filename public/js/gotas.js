@@ -6,9 +6,9 @@ const day = (s) => s.slice(0, 10).split('-').reverse().join('/');
 /** Se avisa cuando faltan dos meses para que caduquen. */
 export const expiresSoon = (iso, now = Date.now()) => { if (!iso) return false; const d = new Date(iso); d.setUTCMonth(d.getUTCMonth() - 2); return d.getTime() <= now; };
 const nf = (n) => n.toLocaleString('es-ES');
-const CAT = { hazard: 'Aviso de peligro', range: 'Rango de caudal', section: 'Tramo nuevo', correction: 'Corrección', gpx: 'GPX o acceso', photo: 'Foto', descent: 'Descenso', gift: 'Canje' };
+const CAT = { hazard: 'Aviso de peligro', range: 'Rango de caudal', section: 'Tramo nuevo', correction: 'Corrección', gpx: 'GPX o acceso', photo: 'Foto', descent: 'Descenso', gift: 'Canje', push: 'Notificaciones push activadas' };
 const WHY = { cap: 'Llegaste al máximo del mes en descensos y fotos', repeated: 'Ya contaba otro descenso ese día en este tramo' };
-const VALUES = [['Aviso de peligro confirmado', '50'], ['Rango de caudal con su fuente', '40'], ['Tramo nuevo completo', '40'], ['Corrección de una ficha', '20'], ['GPX o puntos de acceso', '20'], ['Descenso, según los datos que lleve', 'hasta 25'], ['Foto elegida', '5']];
+const VALUES = [['Aviso de peligro confirmado', '50'], ['Rango de caudal con su fuente', '40'], ['Tramo nuevo completo', '40'], ['Corrección de una ficha', '20'], ['GPX o puntos de acceso', '20'], ['Descenso, según los datos que lleve', 'hasta 25'], ['Foto elegida', '5'], ['Activar las notificaciones push, una sola vez', '20']];
 
 /** g: { total, expires, month, history } · badges: [{ id, level, n, next }] · name(sid): nombre del tramo. */
 export function gotasHtml(g, badges, name) {
@@ -21,6 +21,6 @@ export function gotasHtml(g, badges, name) {
     <div class="gt-foot"><p><span>Solo lo ves tú.</span> ${g.expires ? `<span>Caducan el ${day(g.expires)} si no aportas nada más; con una sola aportación se renuevan todas.</span>` : '<span>Ganas gotas cuando aprobamos lo que envías.</span>'} <span>Tus insignias salen junto a tu nombre en las fichas donde elegiste aparecer en los agradecimientos.</span></p>
     ${g.history.length ? `<details><summary>Historial</summary><ul class="gt-list">${g.history.map((x) => `<li><span><b>${CAT[x.cat] || ''}</b>${x.sid ? ` · <a href="/?t=${encodeURIComponent(x.sid)}">${esc(name(x.sid))}</a>` : x.name ? ` · <span>${esc(x.name)}</span>` : ''}<br><small>${day(x.at)}</small>${x.why ? `<br><small>${WHY[x.why]}</small>` : ''}</span><b>${x.points < 0 ? `−${-x.points}` : `+${x.points}`}</b></li>`).join('')}</ul><p class="muted">Lo que aportaste antes de que hubiera gotas aparece con 0, pero cuenta para las insignias.</p></details>` : ''}
     <details><summary>Cuánto vale cada aportación</summary><ul class="gt-list">${VALUES.map(([t, v]) => `<li><span>${t}</span><b>${v}</b></li>`).join('')}</ul>
-      <p class="muted">Solo cuenta lo aprobado. Entre descensos y fotos, como mucho 100 gotas al mes. Un descenso de hace más de un año vale la mitad. No se premia bajar ríos más difíciles, con más agua ni más rápido.</p></details>
+      <p class="muted">Las aportaciones cuentan cuando las aprobamos. Entre descensos y fotos, como mucho 100 gotas al mes. Un descenso de hace más de un año vale la mitad. No se premia bajar ríos más difíciles, con más agua ni más rápido.</p></details>
     <a href="/gotas/">Cómo funcionan las gotas y las insignias →</a></div></section>`;
 }

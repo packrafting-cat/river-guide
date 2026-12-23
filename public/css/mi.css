@@ -86,7 +86,7 @@
 /* /podios/ y «Tramos que conoces» */
 .pd-year { display: inline-grid; gap: 4px; font-weight: 600; margin-top: 18px; } .pd-year select { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .pd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
-.pd-grid section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; } .pd-grid h2 { font-size: 18px; margin: 0 0 6px; }
+.pd-grid section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; } .pd-grid :is(h2, h3) { font-size: 18px; margin: 0 0 6px; }
 .pd-grid ol { list-style: none; margin: 0; padding: 0; } .pd-grid li { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; } .pd-grid li a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #conozco .btn { min-height: 44px; } #conozco input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
 
@@ -129,3 +129,5 @@
 .pa-cols .sect, .pa-cols ~ .sect { padding-block: 14px; margin-block: 0 14px; scroll-margin-top: 64px; } .pa-cols .sect > h2, .pa-cols ~ .sect > h2 { margin: 0 0 10px; }
 .pa-cols .sect .vote-btn, .pa-cols ~ .sect .vote-btn { border-radius: 999px; min-height: 44px; align-self: center; flex: none; }
 @media (max-width: 480px) { .pa-kpis { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } #pa-cifras { grid-template-columns: 1fr 1fr; } }
+#actividad-top li [translate=no] { flex: 1; min-width: 0; overflow-wrap: anywhere; } #actividad-top li > span:first-child { min-width: 1.4em; text-align: center; }
+#actividad { scroll-margin-top: 80px; }

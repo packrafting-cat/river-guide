@@ -752,7 +752,7 @@ export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
-    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1', extra: STATS_TABS('podios'),
+    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p><section class="sect" id="actividad"><h2>Quién más usa la guía</h2><p>Ríos, tramos y días de este año. Solo sale quien lo pide, y no da gotas.</p><div id="actividad-top"><p class="loading">Cargando…</p></div></section>', script: '/js/podios.js?v=2', extra: STATS_TABS('podios'),
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
