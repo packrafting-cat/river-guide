@@ -12,7 +12,7 @@ const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toL
 const say = (t, bad = false) => { const m = $('#msg'); m.textContent = t; m.className = t ? (bad ? 'bad' : 'good') : ''; };
 const LANG = { en: 'Inglés', fr: 'Francés', ca: 'Catalán', es: 'Castellano' };
 const HELD = ['proposed', 'rejected'];
-let request = fetch, base = '', all = false, published = null;
+let request = fetch, base = '', all = false, published = null; // compañeros con ficha pública
 let list = { suppliers: [], buys: [], companions: [] }, cur = null, picked = new Map(), dirty = false;
 
 async function call(path = '', method = 'GET', body) {
@@ -96,7 +96,17 @@ function orders({ people, items, buy }) {
     ${sum.missing ? `<p class="meta late">${gap(sum.missing)}: el total será mayor.</p>` : ''}<p class="meta">Los importes pueden cambiar cuando se confirmen los portes y el descuento. Los pones en «Datos de la compra».</p>`;
 }
 const date = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'numeric', year: 'numeric' });
-const personRow = (p, n) => `<div class="person"><span><b>${esc(p.name)}</b><small class="meta"> ${p.status === 'pending' ? 'Pide acceso' : p.status === 'rejected' ? 'No aprobada' : p.linked ? 'Ha entrado' : 'Aún no ha entrado'}${n ? ` · ${n} ${n === 1 ? 'producto' : 'productos'}` : ''}${p.hidden ? ' · no enseña su nombre' : ''}${p.donate ? ' · dona su descuento' : ''}</small></span>
+const profile = (c, text) => `<a href="/companeros/${encodeURIComponent(c.id)}/" target="_blank" rel="noopener">${text}</a>`;
+/** Quién es: enlace a su ficha si es pública y, para quien pide acceso, compañeros con un nombre parecido. */
+function whois(p) {
+  const c = published.find((x) => x.id === p.companion);
+  if (c) return `${[c.socio && 'Socio', c.descents && `${things(c.descents, 'descenso', 'descensos')}${c.last ? `, el último el ${date(`${c.last}T12:00`)}` : ''}`].filter(Boolean).join(' · ')}${c.socio || c.descents ? ' · ' : ''}${profile(c, 'Ver su ficha ↗')}`;
+  if (p.companion) return 'Compañero sin ficha pública';
+  const words = plain(p.name).split(/\s+/).filter((w) => w.length > 2);
+  const like = published.filter((x) => plain(x.name).split(/\s+/).some((w) => words.includes(w))).slice(0, 3);
+  return `No está enlazado con ningún compañero${like.length ? `. ¿Puede ser ${like.map((x) => profile(x, `${esc(x.name)} ↗`)).join(' o ')}?` : ''}`;
+}
+const personRow = (p, n) => `<div class="person"><span class="bc-who">${face({ who: p.name, avatar: p.avatar })}<span><b>${esc(p.name)}</b><small class="meta"> ${p.status === 'pending' ? '<span class="late">Pide acceso</span>' : p.status === 'rejected' ? 'No aprobada' : p.linked ? 'Ha entrado' : 'Aún no ha entrado'}${n ? ` · ${things(n, 'producto', 'productos')}` : ''}${p.paid ? ' · ha pagado' : ''}${p.hidden ? ' · no enseña su nombre' : ''}${p.donate ? ' · dona su descuento' : ''}</small><br><small class="meta">${whois(p)}</small></span></span>
   <span class="acts">${p.status === 'pending' || p.status === 'rejected' ? `<button type="button" class="ok" data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
 const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id="${x.id || ''}" data-club="${club ? 1 : ''}"><b>${x.id ? 'Cambiar un pedido' : club ? 'Añadir un producto para la asociación' : 'Apuntar un pedido por otra persona'}</b>
   ${supplierOf(cur.buy.supplier)?.web ? `<a href="${esc(supplierOf(cur.buy.supplier).web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(supplierOf(cur.buy.supplier).name)} ↗</a>` : ''}
@@ -110,7 +120,7 @@ const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id
 function pickList() {
   const q = plain($('#q')?.value).trim(), inside = new Set(cur.people.map((p) => p.companion));
   const found = list.companions.filter((c) => !inside.has(c.id) && (!q || plain(c.name).includes(q)));
-  $('#pick').innerHTML = found.map((c) => `<label><input type="checkbox" value="${esc(c.id)}"${picked.has(c.id) ? ' checked' : ''}> ${esc(c.name)}</label>`).join('') || '<p class="empty">Nadie más con ese nombre en la lista. Puedes añadirlo a mano.</p>';
+  $('#pick').innerHTML = found.map((c) => `<label><input type="checkbox" value="${esc(c.id)}"${picked.has(c.id) ? ' checked' : ''}> ${esc(c.name)}${published.some((x) => x.id === c.id) ? ` ${profile(c, 'ficha ↗')}` : ''}</label>`).join('') || '<p class="empty">Nadie más con ese nombre en la lista. Puedes añadirlo a mano.</p>';
   $('#invite').textContent = picked.size ? `Añadir a ${picked.size} ${picked.size === 1 ? 'persona' : 'personas'}` : 'Añadir';
   $('#invite').disabled = !picked.size;
   const typed = $('#q').value.trim();
@@ -142,7 +152,7 @@ function detail() {
   view.innerHTML = `<p><a href="#">← Todas las compras</a></p><h2>${esc(b.title)}</h2>
     ${state}${b.status === 'draft' ? '<p class="bulk">Es un borrador: el enlace no funciona hasta que cambies el estado a «Abierta».</p>' : ''}
     <p><a class="btn" href="/compra/#vista=${b.id}" target="_blank" rel="noopener">👁 Vista previa de lo que ven los invitados</a></p>
-    <section><h2>Personas</h2><div class="item">${people.filter((p) => p.id !== club).map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
+    <section><h2>Personas</h2>${people.length ? `<p class="meta">Han entrado ${people.filter((p) => p.linked && p.status === 'joined').length} de ${people.filter((p) => ['invited', 'joined'].includes(p.status) && p.id !== club).length}. Quien no está en la lista puede pedir acceso desde el enlace y sale aquí para que lo apruebes.</p>` : ''}<div class="item">${people.filter((p) => p.id !== club).map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
       <details class="item"${people.length ? '' : ' open'}><summary>Proponer personas</summary><label>Buscar en compañeros<input id="q" class="search" type="search" autocomplete="off"></label><div class="pick" id="pick"></div>
       <div class="acts"><button type="button" class="ok" id="invite"></button><button type="button" id="byhand" hidden></button></div></details></section>
     ${held ? '' : `<section><h2>Enlace y mensajes</h2><div class="item"><pre>${esc(link)}</pre><div class="acts"><button type="button" data-copy>Copiar el enlace</button><button type="button" data-relink>Cambiar el enlace</button></div>
@@ -164,7 +174,8 @@ async function open() {
   if (!l) return;
   list = l;
   // Quien no administra elige entre los compañeros que ya son públicos.
-  if (!all) list.companions = published ??= await fetch('/data/companeros.json').then((r) => r.json()).then((d) => d.map(({ id: i, name }) => ({ id: i, name })).sort((a, b) => a.name.localeCompare(b.name, 'es'))).catch(() => []);
+  published ??= await fetch('/data/companeros.json').then((r) => r.json()).catch(() => []);
+  if (!all) list.companions = published.map(({ id: i, name }) => ({ id: i, name })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
   if (/^\d+$/.test(id)) {
     if (cur?.buy.id !== Number(id)) picked = new Map();
     const d = await call(`/compra/${id}`);
