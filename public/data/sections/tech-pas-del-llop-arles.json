@@ -1,0 +1,91 @@
+{
+  "id": "tech-pas-del-llop-arles",
+  "river": "Tech",
+  "section": "Pas del Llop – Arles",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": "Pirineos Orientales",
+  "basin": "Tech",
+  "basinChain": null,
+  "putIn": "Pont del Pas del Llop, debajo del puente de la D3, orilla izquierda",
+  "takeOut": "Arles, confluencia del Tech y el Riuferrer",
+  "start": [
+    42.438194,
+    2.593982
+  ],
+  "end": [
+    42.453398,
+    2.629743
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "topo": {
+    "name": "Tech",
+    "url": null
+  },
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (ene 2026): WW II-III. En un rápido con dos brazos, el izquierdo no deja reconocer; el derecho está bien. En Arles hay un puente sifón que se portea por la orilla izquierda. La garganta de más arriba es WW III-IV-V-X y no la hicieron. Bajaron con 8 m³/s en Arles.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1092
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 5.53,
+    "matched": true
+  },
+  "page": "/rios/tech/pas-del-llop-arles/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

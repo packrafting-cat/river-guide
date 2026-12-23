@@ -1,0 +1,76 @@
+{
+  "id": "iregua-islallana-ebro",
+  "river": "Iregua",
+  "section": "Islallana – Ebro",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Iregua",
+  "putIn": "Islallana (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Desembocadura en el Ebro (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    42.3229,
+    -2.51429
+  ],
+  "end": [
+    42.466344,
+    -2.411268
+  ],
+  "km": 20,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Iregua",
+    "url": null
+  },
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "El croquis de Dirk (mar 2024) solo lo nombra como WW II, sin detalle: comprobar presas y azudes antes de bajar.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1096
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 20.06,
+    "matched": true
+  },
+  "page": "/rios/iregua/islallana-ebro/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

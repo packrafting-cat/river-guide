@@ -1,10 +1,10 @@
 {
- "pages": 4262,
- "missing": 3376,
+ "pages": 4300,
+ "missing": 3383,
  "list": [
   {
    "t": "Menú",
-   "pages": 3704,
+   "pages": 3727,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2273,
+   "pages": 2288,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2273,
+   "pages": 2288,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1855,
+   "pages": 1869,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "(Licence Ouverte (Etalab))",
-   "pages": 404,
+   "pages": 405,
    "langs": [
     "en",
     "ca",
@@ -147,7 +147,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 397,
+   "pages": 398,
    "langs": [
     "en",
     "ca",
@@ -158,7 +158,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 396,
+   "pages": 397,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 229,
+   "pages": 233,
    "langs": [
     "en",
     "ca",
@@ -191,7 +191,7 @@
   },
   {
    "t": "Rivers Publishing",
-   "pages": 188,
+   "pages": 192,
    "langs": [
     "en",
     "ca",
@@ -212,6 +212,17 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
+   "t": "White Water Pyrenees",
+   "pages": 99,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Rivières nature en France",
    "pages": 98,
    "langs": [
@@ -221,6 +232,17 @@
     "it"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Patrick Santal (Association Rivières Sauvages)",
+   "pages": 98,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "Laurent Nicolet",
@@ -234,26 +256,26 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "White Water Pyrenees",
-   "pages": 95,
+   "t": "Topo Dirk©",
+   "pages": 96,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/libros/"
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 94,
+   "t": "Topo:",
+   "pages": 96,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/ara/broto-fiscal/"
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "ehyd.gv.at (Austria)",
@@ -265,28 +287,6 @@
     "it"
    ],
    "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
-  },
-  {
-   "t": "Topo Dirk©",
-   "pages": 81,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
-  },
-  {
-   "t": "Topo:",
-   "pages": 81,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Luis Mora",
@@ -598,7 +598,7 @@
   },
   {
    "t": "Dirk Howing",
-   "pages": 21,
+   "pages": 22,
    "langs": [
     "en",
     "ca",

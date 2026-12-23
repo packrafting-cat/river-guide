@@ -1,0 +1,78 @@
+{
+  "id": "kura-mtkvari-t1-upper-del-puente-de-mirashkhani-a-khertvisi",
+  "river": "Kura (Mtkvari)",
+  "section": "T1 Upper del puente de Mirashkhani a Khertvisi",
+  "country": "Georgia",
+  "region": null,
+  "area": null,
+  "basin": "Kura",
+  "basinChain": null,
+  "putIn": "Puente de Mirashkhani (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Aguas arriba de Khertvisi y de la CHE Paravani (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    41.34,
+    43.25504
+  ],
+  "end": [
+    41.46409,
+    43.29143
+  ],
+  "km": 20,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "topo": {
+    "name": "Kura",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Según el croquis de Dirk (sep 2025): los 14 km de Vardzia a Khertvisi son WW III+, con el cañón de Tmogvi; los 6 km de Mirashkhani a Vardzia no los hicieron. El caudal depende de desembalses hidroeléctricos aguas arriba, en Turquía.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 752
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mtkravi"
+  },
+  "countries": null,
+  "track": {
+    "km": 19.58,
+    "matched": true
+  },
+  "page": "/rios/kura-mtkvari/t1-upper-del-puente-de-mirashkhani-a-khertvisi/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "bellos-salida-canyon-cinca-escalona",
+  "river": "Bellós",
+  "section": "Salida canyon - Cinca (Escalona)",
+  "country": "España",
+  "region": "Aragón",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Cinca › Bellós",
+  "putIn": "Fuente de los Baños (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Escalona, orilla izquierda, entre los puentes (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    42.51602,
+    0.1048
+  ],
+  "end": [
+    42.49686,
+    0.14441
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Bellós",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (nov 2026): rápido técnico 50 m después del embarque (reconocer, porteo por la orilla derecha); salto de 1 m que se reconoce por la derecha; tres bloques gigantes de conglomerado con riesgo de sifón; presa por encima de Puyarruego, no navegable y de mala salida, con porteo por la izquierda y cuerda fija. No hay estación de medida: bajaron con el mínimo.",
+  "description": "Tramo de 5 km de la Fuente de los Baños a Escalona, según el croquis de Dirk Höwing. En invierno la carretera de acceso está cerrada con barrera. Puntos de entrada y salida aproximados, por comprobar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1058
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 4.97,
+    "matched": true
+  },
+  "page": "/rios/bellos/salida-canyon-cinca-escalona/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

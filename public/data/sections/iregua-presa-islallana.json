@@ -1,0 +1,76 @@
+{
+  "id": "iregua-presa-islallana",
+  "river": "Iregua",
+  "section": "Presa – Islallana",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Iregua",
+  "putIn": "Debajo de la presa (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Islallana (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    42.2974,
+    -2.56144
+  ],
+  "end": [
+    42.3229,
+    -2.51429
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Iregua",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "El croquis de Dirk (mar 2024) lo nombra como WW III+, con 75 m de desnivel y varias presas, sin detalle de los pasos: reconocer. Mínimo 8 m³/s.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1095
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 5.85,
+    "matched": true
+  },
+  "page": "/rios/iregua/presa-islallana/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

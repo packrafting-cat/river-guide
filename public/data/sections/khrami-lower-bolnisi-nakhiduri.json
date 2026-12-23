@@ -1,0 +1,79 @@
+{
+  "id": "khrami-lower-bolnisi-nakhiduri",
+  "river": "Khrami",
+  "section": "Lower Khrami: Bolnisi – Nakhiduri",
+  "country": "Georgia",
+  "region": "Kvemo Kartli",
+  "area": null,
+  "basin": "Kura",
+  "basinChain": null,
+  "putIn": "Puente al norte de Bolnisi (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Nakhiduri (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    41.50547,
+    44.53817
+  ],
+  "end": [
+    41.47527,
+    44.70167
+  ],
+  "km": 17,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Topos Dirk© (croquis privado)",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Croquis de julio de 2025: tramo de obras de presa de unos 3 km, rápidos nuevos entre bloques de roca cortante (III–IV según Dirk), caudal escaso tras presa. A km 11 figura una posible salida futura, no un acceso confirmado. Desembalses hidroeléctricos variables; comprobar estado actual.",
+  "description": "Valle natural apartado de la carretera. El croquis de Dirk marca 17 km y altitudes aproximadas 540–410 m. Primer sector de 7 km con rápidos técnicos entre bloques (III+), puente destruido como referencia; de km 7 a 11, II–III. Entre km 11 y 14 constaban obras de presa en julio de 2025; el mapa marca presa hacia el km 15,5. Nakhiduri es referencia final. No utilizar el dibujo como navegación en directo.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 1088
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-georgia-khrami-river",
+    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Khrami"
+  },
+  "countries": null,
+  "track": {
+    "km": 17.2,
+    "matched": true
+  },
+  "page": "/rios/khrami/lower-bolnisi-nakhiduri/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}
