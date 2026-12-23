@@ -980,6 +980,46 @@
     ]
   },
   {
+    "id": "durance-slalom-l-argentiere-la-bessee",
+    "river": "Durance",
+    "section": "Slalom L'Argentière la Bessée",
+    "grade": "III",
+    "url": "/rios/durance/slalom-l-argentiere-la-bessee/",
+    "stations": [
+      "hubeau:X013001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 50,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "durance-slalom-st-clement",
+    "river": "Durance",
+    "section": "Slalom St.Clément",
+    "grade": "III",
+    "url": "/rios/durance/slalom-st-clement/",
+    "stations": [
+      "hubeau:X031001001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 50,
+        "gmin": 120,
+        "gmax": 120,
+        "max": 200
+      }
+    ]
+  },
+  {
     "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
     "river": "Durance",
     "section": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",

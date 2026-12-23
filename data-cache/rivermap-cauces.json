@@ -80,8 +80,8 @@
   "key": "8a311c794792",
   "status": "fail",
   "error": "el desembarque está a 0.5 km del río",
-  "tries": 1,
-  "at": "2026-12-23T10:24:04.639Z"
+  "tries": 2,
+  "at": "2026-12-23T12:45:30.885Z"
  },
  "rm-4910": {
   "key": "dcc22a101ab2",
