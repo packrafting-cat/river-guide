@@ -24,7 +24,8 @@ test('descenso: cada dato suma; el tope es 25; el caudal vale doble sin rango; l
 });
 test('rutas propuestas: categorías', () => {
   assert.deepEqual(proposalCats('new', { river: 'x', flowMin: '1' }, true), ['section']);
-  assert.deepEqual(proposalCats('edit', { flowMin: '1', flowMax: '3' }, false), ['range']);
+  assert.deepEqual(proposalCats('edit', { flowMin: '1', flowMax: '3', flowSource: 'x' }, false), ['range']);
+  assert.deepEqual(proposalCats('edit', { flowSource: 'x' }, false), []);
   assert.deepEqual(proposalCats('edit', { startLat: '1', description: 'x', story: 'x' }, false), ['gpx', 'correction']);
   assert.deepEqual(proposalCats('edit', { story: 'x', flowMin: '(vacío)' }, false), []);
 });
@@ -121,6 +122,9 @@ test('insignia del reto: solo rangos aprobados entre sus fechas, y sin niveles',
   const b = (d) => badgesOf([row({ cat: 'range', at: at(d) })]).find((x) => x.id === 'niveles');
   assert.deepEqual([b('2026-12-22').level, b('2026-12-23').level, b('2027-03-31').level, b('2027-04-01').level], [0, 1, 1, 0]);
   assert.equal(b('2027-01-10').next, null);
+  // Cuenta el día del envío, aunque se apruebe después.
+  const c = (sent, d) => badgesOf([row({ cat: 'range', at: at(d), sent: at(sent) })]).find((x) => x.id === 'niveles').level;
+  assert.deepEqual([c('2027-03-31', '2027-04-10'), c('2026-12-22', '2026-12-24')], [1, 0]);
 });
 test('aviso de caducidad: dos meses antes', async () => {
   const { expiresSoon } = await import('../public/js/gotas.js');

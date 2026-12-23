@@ -367,7 +367,9 @@ export async function mountFlowStatus(el, d) {
   const other = o.reference || (o.key !== ownApi[0]?.key && ranges.length > 0);
   const own = other ? [] : ranges;
   const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
-  const on = L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h';
+  // Si el primero es el de Packrafting.cat, manda también en la magnitud (igual que judge de _lib/flow-alerts.js).
+  const lead = own[0]?.src === 'Packrafting.cat' && L[own[0].on] != null ? own[0].on : null;
+  const on = lead || (L.q != null && (qR.length || !hR.length || L.h == null) ? 'q' : 'h');
   const v = on === 'q' ? L.q : L.h;
   const t = (on === 'q' ? L.tq : L.th) || L.t;
   const stale = Date.now() - t > staleH(x) * 36e5;
@@ -394,7 +396,7 @@ export async function mountFlowStatus(el, d) {
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${esc(rangeText(r))}</small>` : ''}
-          ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
+          ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
           ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
           ${o.reference && ownLinks.length ? `<small>Medidor propio: ${linkHtml(ownLinks)}</small>` : ""}

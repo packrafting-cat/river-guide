@@ -14,7 +14,7 @@ else {
   const by = new Map(index.map((s) => [s.id, s])), left = data.left.map((id) => by.get(id)).filter(Boolean), total = data.ids.length, done = total - data.left.length;
   const groups = new Map();
   for (const s of left) { const c = mainCountry(s.c, s.cs) || s.c || ''; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(s); }
-  const row = (s) => `<li data-q="${esc(plain([s.r, s.s, s.rg, s.c].join(' ')))}"><a href="/?t=${encodeURIComponent(s.id)}"><b>${esc(s.r)}</b> · ${esc(s.s)}</a><a class="btn" href="/editar/?t=${encodeURIComponent(s.id)}">Poner el rango</a></li>`;
+  const row = (s) => `<li data-q="${esc(plain([s.r, s.s, s.rg, s.c].join(' ')))}"><a href="/?t=${encodeURIComponent(s.id)}"><b>${esc(s.r)}</b> · ${esc(s.s)}</a><a class="btn" href="/editar/?t=${encodeURIComponent(s.id)}#rango">Poner el rango</a></li>`;
   box.innerHTML = `<section class="sect"><p class="gt-total"><b>${done}</b> <span>de ${total} tramos</span></p>
       <progress max="${total}" value="${done}" aria-label="Tramos con rango"></progress>
       <p class="muted">Del ${day(CHALLENGE.from)} al ${day(CHALLENGE.to)}</p></section>

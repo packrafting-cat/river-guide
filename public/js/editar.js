@@ -1,7 +1,8 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
-import { mountFicha, sectionToFields, diffFields, LABELS } from '/js/ficha-editable.js?v=11';
+import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=12';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
+import { FLOW_KEYS, rangeError } from '/js/rango.js?v=1';
 import { creditHtml, mountCredit, readCredit } from '/js/credits.js?v=1';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 
@@ -45,7 +46,7 @@ async function start() {
     </section>
     <div class="pp-bar"><span class="grow" id="meter">Sin cambios todavía.</span><button type="button" class="pp-btn" id="send">Enviar la mejora</button></div>`;
   ficha = mountFicha($('#ficha'), {
-    fields: orig, track, onChange: meter,
+    fields: orig, track, onChange: meter, ranges: otherRanges(sec),
     storyTitle: '📝 Comentario para el equipo', storyPh: 'Explica qué has cambiado y por qué (cuándo lo bajaste, con qué caudal…). No se publica.',
     changed: (k, f) => k in diffFields({ [k]: orig[k] }, { [k]: f[k] }, [k]),
   });
@@ -57,6 +58,7 @@ async function start() {
   mountContact(root);
   mountCredit(root);
   $('#send').addEventListener('click', send);
+  if (location.hash === '#rango') $('#rango').scrollIntoView({ block: 'start' });
 }
 
 function meter() {
@@ -77,7 +79,16 @@ async function loadGpx(file) {
   } catch (e) { $('#gpxinfo').textContent = e.message || 'No se ha podido leer el GPX.'; }
 }
 
-const errors = formErrors(() => contactErrors(root));
+/** El rango va entero y con su fuente, pero solo si se ha tocado. */
+function rangeErrors() {
+  const f = ficha.get(), c = changes();
+  if (!f.flowSource && !FLOW_KEYS.some((k) => k in c)) return [];
+  const e = FLOW_KEYS.some((k) => f[k]) || FLOW_KEYS.some((k) => k in c) ? rangeError(f) : { key: 'flowMin', text: 'Completa el rango: mínimo, ideal desde, ideal hasta y máximo.' };
+  if (!e) return [];
+  const el = $(`#ficha [data-f="${e.key}"]`);
+  return [{ id: 'range', el, box: el.closest('.pf-grid'), text: e.text }];
+}
+const errors = formErrors(() => [...rangeErrors(), ...contactErrors(root)]);
 root.addEventListener('change', () => errors.update());
 root.addEventListener('input', () => errors.update());
 
@@ -89,7 +100,8 @@ async function send() {
   if (!errors.run()) return;
   for (const k of Object.keys(c)) if (!c[k]) c[k] = '(vacío)'; // borrado a propósito
   if (f.story) c.story = f.story;
-  const before = Object.fromEntries(Object.keys(c).filter((k) => k !== 'story').map((k) => [k, orig[k] ?? '']));
+  if (f.flowSource && FLOW_KEYS.some((k) => k in c)) c.flowSource = f.flowSource;
+  const before = Object.fromEntries(Object.keys(c).filter((k) => k !== 'story' && k !== 'flowSource').map((k) => [k, orig[k] ?? '']));
   const b = $('#send'); b.disabled = true;
   try {
     const r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
@@ -98,7 +110,7 @@ async function send() {
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact({ name: $('#cname').value.trim(), email: $('#cmail').value.trim() }, $('#cremember').checked);
     remember({ id: d.id, key: d.key, name: `Mejora: ${sec.river} · ${sec.section}`, date: new Date().toISOString(), kind: 'edit', sid });
-    root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido tu mejora de <b>${esc(sec.river)} · ${esc(sec.section)}</b> (${Object.keys(c).filter((k) => k !== 'story').length + (gpxText ? 1 : 0)} cambios). La revisaremos y, si todo cuadra, la verás en la ficha.</p>
+    root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido tu mejora de <b>${esc(sec.river)} · ${esc(sec.section)}</b> (${Object.keys(c).filter((k) => k !== 'story' && k !== 'flowSource').length + (gpxText ? 1 : 0)} cambios). La revisaremos y, si todo cuadra, la verás en la ficha.</p>
       <p><a class="pp-btn" href="${esc(sec.page || `/?t=${sid}`)}">Volver a la ficha</a> <a class="pp-btn alt" href="/mi/">Ver mis aportaciones</a></p></section>`;
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }
 }

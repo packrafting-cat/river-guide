@@ -40,11 +40,13 @@ const fmt = (v, on) => (v == null ? '' : on === 'q' ? `${nf(v)} m³/s` : `${nf(v
 /**
  * Magnitud y rango como en la ficha: caudal si hay (preferido), salvo que los rangos solo estén en nivel
  * y haya nivel; el rango es el primero de esa magnitud (el que la ficha enseña por defecto).
+ * Si el primero es el de Packrafting.cat, manda también en la magnitud, siempre que haya lectura de ella.
  */
 export function judge(last, ranges) {
   if (!last || (last.q == null && last.h == null)) return null;
   const qR = ranges.filter((r) => r.on === 'q'), hR = ranges.filter((r) => r.on === 'h');
-  const on = last.q != null && (qR.length || !hR.length || last.h == null) ? 'q' : 'h';
+  const lead = ranges[0]?.src === 'Packrafting.cat' && last[ranges[0].on] != null ? ranges[0].on : null;
+  const on = lead || (last.q != null && (qR.length || !hR.length || last.h == null) ? 'q' : 'h');
   const r = (on === 'q' ? qR : hR)[0] || null;
   const v = on === 'q' ? last.q : last.h;
   const t = (on === 'q' ? last.tq : last.th) || last.t;

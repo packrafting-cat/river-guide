@@ -1,9 +1,10 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue } from '/js/ficha-editable.js?v=11';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=12';
 import { thin } from '/js/gpx-stats.js?v=1';
 import { sourceList } from '/js/puntos-fuentes.js?v=3';
-import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=8';
+import { existingHtml, newHtml } from '/js/ruta-asistente.js?v=9';
+import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=2';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
@@ -54,7 +55,7 @@ function renderList() {
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
   $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
-    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -142,7 +143,7 @@ async function open(id) {
       ${cur.fields.pointsFrom ? `<span>Puntos tomados de: ${esc(cur.fields.pointsFrom)}</span>` : ''}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
     ${!preview && ['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
-    ${edit ? `<h3>Cambios propuestos</h3><div id="diff"></div>` : ''}
+    ${edit ? `<h3>Cambios propuestos</h3><div id="range"></div><div id="diff"></div>` : ''}
     ${edit || preview ? '' : '<div id="dup"></div>'}
     <div id="ficha"></div>
     ${descentInfo(cur)}
@@ -163,7 +164,7 @@ async function open(id) {
   const startFields = edit ? { ...base, ...cur.fields } : cur.fields;
   for (const [k, v] of Object.entries(startFields)) if (v === '(vacío)') delete startFields[k];
   ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, pick: !edit && !preview, onChange: () => { if (ficha) meter(); },
-    ...(edit ? { storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
+    ...(edit ? { ranges: otherRanges(sec), storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
   if (!edit && !preview) Promise.all([newHtml(cur.fields), existingHtml(cur.fields)]).then((h) => {
@@ -178,7 +179,7 @@ async function open(id) {
   } else if (['approved','imported'].includes(cur.status)) renderPublicLink(cur);
   $('#save').onclick = save;
   $('#ai').onclick = ai;
-  $('#approve').onclick = async () => { if (await save()) { await status('approved'); showInstructions(); } };
+  $('#approve').onclick = async () => { const w = rangeWarning(); if (w && !confirm(`${w}\n\n¿Aprobar de todos modos?`)) return; if (await save()) { await status('approved'); showInstructions(); } };
   $('#reject').onclick = async () => { const note = prompt('Motivo (opcional, solo para ti):', ''); if (note !== null) status('rejected', note); };
   $('#imported').onclick = markImported;
   if ($('#reopen')) $('#reopen').onclick = () => status('pending');
@@ -202,8 +203,19 @@ function renderDiff() {
   const d = diffFields(base, ficha.get());
   el.innerHTML = Object.keys(d).length ? `<table class="pf-diff"><thead><tr><th>Apartado</th><th>Ahora en la guía</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(base[k] || '—')}</td><td class="new">${esc(d[k] || '(vacío)')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
 }
+/** Solo cabe un rango de Packrafting.cat por tramo: avisa si ya lo hay o si alguien más ha propuesto otro. */
+function rangeWarning() {
+  if (cur?.kind !== 'edit' || !touchesRange(diffFields(base, ficha.get()))) return '';
+  const own = ownRange(sec?.flow), out = [];
+  if (own) out.push(`Este tramo ya tiene un rango de Packrafting.cat (${rangeText(own)}). Si aplicas este en la hoja, lo sustituye.`);
+  const others = all.filter((p) => p.id !== cur.id && p.sid === cur.sid && ['pending', 'approved'].includes(p.status) && touchesRange(p.fields));
+  if (others.length) out.push(`Hay más propuestas de rango para este tramo: ${others.map((p) => `#${p.id} (${p.name || 'anónimo'})`).join(', ')}. Solo puede quedar uno.`);
+  return out.join('\n');
+}
 function meter() {
   renderDiff();
+  const w = rangeWarning();
+  if ($('#range')) $('#range').innerHTML = w ? `<p class="msg err">⚠️ ${esc(w).replace(/\n/g, '<br>')}</p>` : '';
   if (cur?.kind === 'edit') { const n = Object.keys(diffFields(base, ficha.get())).length + (cur.gpx ? 1 : 0); $('#meter').textContent = `${n} cambio${n === 1 ? '' : 's'} respecto a la ficha publicada`; return; }
   const c = ficha.completeness();
   const f = ficha.get();
@@ -217,7 +229,7 @@ async function save() {
     const d = diffFields(base, fields);
     // Para el servidor, un campo borrado se guarda como «(vacío)» para no confundirlo con «sin cambios».
     for (const k of Object.keys(d)) if (!d[k]) d[k] = '(vacío)';
-    fields = { ...d, ...(fields.story ? { story: fields.story } : {}), ...(fields.privateNotes ? { privateNotes: fields.privateNotes } : {}) };
+    fields = { ...d, ...(fields.story ? { story: fields.story } : {}), ...(fields.flowSource ? { flowSource: fields.flowSource } : {}), ...(fields.privateNotes ? { privateNotes: fields.privateNotes } : {}) };
   }
   const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields, replace: cur.kind === 'edit' }) });
   if (!r.ok) { msg('No se ha podido guardar.', true); return false; }
@@ -302,6 +314,7 @@ function editInstructions() {
     const nv = v === '(vacío)' ? '' : v;
     return `- «${h}»: «${String(sheetValue(k, base[k]) || '').replace(/\n/g, ' ⏎ ')}» → «${String(sheetValue(k, nv) || '(dejar vacía)').replace(/\n/g, ' ⏎ ')}»`;
   });
+  if (touchesRange(d) && ownRange(sec?.flow)) lines.push('- Ojo: este rango sustituye al que ya había de Packrafting.cat.');
   if (cur.gpx) lines.push(`- «GPX»: ${SITE}/api/gpx/${cur.gpx}.gpx y «KML»: ${SITE}/api/gpx/${cur.gpx}.kml (GPX nuevo aportado)`);
   return [
     `Claude: aplica en la hoja de The River Guide la mejora aprobada #${cur.id} de la ficha «${sec ? `${sec.river} · ${sec.section}` : cur.sid}» (propuesta por ${cur.name || 'un colaborador'}).`,

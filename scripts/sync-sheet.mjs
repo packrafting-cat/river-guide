@@ -393,7 +393,7 @@ function buildSection(get, id, sourceRow) {
   if (stations.length) flow.stations = stations;
   // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
   if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
-    flow.ranges = flow.ranges.filter((x) => x.on === 'q');
+    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Packrafting.cat'); // el nuestro se pone para el medidor en directo
     if (!flow.ranges.length) delete flow.ranges;
   }
 
@@ -702,6 +702,8 @@ async function main() {
  * construcción, descripción, peligros, dificultad, distancia, embarques, caudal, descensos nuevos
  * y fotos. Guarda la «huella» de cada tramo en data-cache/follow-fp.json.
  */
+/** Qué rango manda no es una novedad del tramo: la huella los ordena siempre igual. */
+const ownLast = (l) => [...l.filter((r) => r.src !== 'Packrafting.cat'), ...l.filter((r) => r.src === 'Packrafting.cat')];
 async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
@@ -713,7 +715,7 @@ async function followUpdates(sections) {
     if (!s.verified) continue;
     const fp = {
       blog: s.blogState || '', desc: sha(s.description || ''), hz: sha(s.highlights || ''), grade: s.grade || '', km: s.km || '',
-      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify({ ...(s.flow || {}), stations: undefined })), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
+      put: sha(`${s.putIn}|${s.takeOut}|${s.start}|${s.end}`), flow: sha(JSON.stringify({ ...(s.flow || {}), ...(s.flow?.ranges ? { ranges: ownLast(s.flow.ranges) } : {}), stations: undefined })), n: descents.get(s.id) || 0, ph: (s.gallery || []).length,
     };
     next[s.id] = fp;
     const o = prev && prev[s.id];

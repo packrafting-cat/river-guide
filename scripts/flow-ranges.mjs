@@ -41,7 +41,8 @@ function threePoints(src, [a, o, z], u) {
 
 /**
  * rivermap: [min, ideal «20-70», max, unidad de la hoja] · rmUnits: unidad del extracto oficial · ww, riverapp: [min, óptimo, max]
- * sheet: [min, max, ideal min, ideal max] → { ranges, units (de RiverMap: 'm³/s', 'cm', 'm' o null), doubtful: [fuentes sin unidad clara] }
+ * sheet: [min, max, ideal min, ideal max]. El primero de `ranges` es el que manda en la ficha, el mapa y los avisos.
+ * → { ranges, units (de RiverMap: 'm³/s', 'cm', 'm' o null), doubtful: [fuentes sin unidad clara] }
  */
 export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = [], sheet = [] }) {
   const out = [], doubtful = [];
@@ -75,7 +76,8 @@ export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = 
     let r = { src: 'Packrafting.cat', on: u === 'q' ? 'q' : 'h', min: a ?? null, gmin: i ?? j ?? null, gmax: j ?? i ?? null, max: z ?? null };
     // Un ideal que no cuadra no debe tirar el mínimo y el máximo.
     if (!ordered(r)) r = { ...r, gmin: null, gmax: null };
-    if (top(r) != null && ordered(r)) out.push(r);
+    // El nuestro está validado: manda sobre los demás. Si le falta el mínimo o el máximo, va el último.
+    if (top(r) != null && ordered(r)) out[r.min != null && r.max != null ? 'unshift' : 'push'](r);
   }
   return { ranges: out, units: unit === 'q' ? 'm³/s' : unit, doubtful };
 }
