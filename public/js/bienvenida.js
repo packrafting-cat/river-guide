@@ -63,7 +63,7 @@ const CARDS = [
   { icon: '🧭', title: '¿Por dónde empiezas?', body: (close) => [
     p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
     el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), anchor('btn', '👤 Crea tu cuenta', '/mi/#cuenta')),
-    p('Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en el ordenador.', 'bv-note'),
+    p('Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.', 'bv-note'),
   ] },
 ];
 /** En el mapa, cierra y deja el cursor en el buscador; en otra página, lleva al mapa. */

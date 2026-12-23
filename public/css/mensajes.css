@@ -31,9 +31,11 @@
 .mz-all { display: block; margin-top: 8px; color: var(--accent-ink, #0d6f6a); } .mz-all[hidden] { display: none; }
 .mz-link { display: inline-block; padding: 8px 0 2px; font-size: 14.5px; font-weight: 600; }
 .mz-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e2e8ec); } .mz-foot .btn { margin-top: 8px; min-height: 40px; }
-@media (max-width: 1500px) {
-  .topbar > .nav-bell { justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border-radius: 10px; }
-  .topbar > .nav-bell svg { width: 20px; height: 20px; } .topbar > .nav-bell .hide-sm { display: none; }
+/* Fuera del menú y sin encoger: se ve siempre, por largo que sea el menú en otros idiomas. */
+.topbar > .nav-bell { flex: none; justify-content: center; width: 44px; height: 44px; margin-left: 0; padding: 0; border-radius: 10px; }
+.topbar > .nav-bell svg { width: 20px; height: 20px; } .topbar > .nav-bell .hide-sm { display: none; }
+@media (max-width: 1640px) {
+  .topbar > .nav-bell { margin-left: auto; }
   .topbar > .nav-bell + .nav-toggle { margin-left: 0; }
 }
 @media (max-width: 600px) {

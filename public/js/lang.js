@@ -39,7 +39,7 @@ if (bar && nav && !bar.querySelector('.nav-toggle')) {
   nav.addEventListener('click', (e) => { if (e.target.closest('a[href]:not(.lang-btn)')) set(false); });
   document.addEventListener('click', (e) => { if (bar.classList.contains('nav-open') && !bar.contains(e.target)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-  matchMedia('(min-width: 1501px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  matchMedia('(min-width: 1641px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 }
 
 const LANGS = { es: 'ES', en: 'EN', ca: 'CA', fr: 'FR', it: 'IT' };
