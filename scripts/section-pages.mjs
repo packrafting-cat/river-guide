@@ -179,6 +179,7 @@ function restCrew(s, rows, all) {
 function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   // Días en el río: los del calendario o, si no hay ninguno, la fecha de la hoja.
   const days = rows.map((x) => x.d);
+  const all = [...new Set([...days, ...(rows.cm || [])])].sort().reverse(); // con los de la comunidad
   const url = `${site}${s.page}`;
   const title = `${s.river} · ${s.section}`;
   const place = [s.area, s.region, s.country].filter(Boolean).join(', ');
@@ -203,7 +204,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
     rates.length && ['Valoración', rates.map(([k, n]) => `<span class="fact-rate"><span>${k}</span> <span class="stars">${stars(n)}</span></span>`).join('')],
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
-    ['Descensos', `<a href="#descensos">${days.length}</a>${days.length ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(fmtDate(days[0]))}</span>` : ''}`],
+    ['Descensos', `<a href="#descensos">${all.length}</a>${all.length ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(fmtDate(all[0]))}</span>` : ''}`],
   ].filter(Boolean);
   const f = s.flow || {};
   const live = (f.stations || []).length > 0 || (f.references || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
@@ -396,7 +397,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=35"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=36"></script>');
 }
 
 const mainBasin = (list) => {
@@ -903,8 +904,9 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   // Un elemento por día: compañeros («p»), los que no salen con nombre («po») y álbumes («f») de sus filas.
   const descentsOf = (x) => {
-    const byDay = new Map();
+    const byDay = new Map(), cm = [];
     for (const e of new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])) {
+      if (e.cm) cm.push(e.d);
       if (e.cm) continue; // los de la comunidad los pinta js/descensos.js con todos sus datos
       const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set(), info: [] };
       for (const id of e.p || []) o.ids.add(id);
@@ -922,6 +924,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
       if (!rows[0].albums.length) rows[0].albums = [...new Set([x.links?.photos, x.links?.photos2].filter(Boolean))];
       if (!rows[0].others) rows[0].others = x.companionsOthers || 0;
     }
+    rows.cm = cm;
     return rows;
   };
   PLACES = new Set([...placeGroups(sections), ...importedPlaces(sections, imported)].map((g) => g.path));
