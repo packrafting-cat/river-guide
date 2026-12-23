@@ -101,15 +101,15 @@
   "key": "b1b346ec6b7a",
   "status": "fail",
   "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
-  "tries": 1,
-  "at": "2026-12-23T11:48:31.626Z"
+  "tries": 2,
+  "at": "2026-12-23T14:56:59.557Z"
  },
  "rm-5091": {
   "key": "5caab16b89b4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-23T11:28:22.623Z"
+  "tries": 2,
+  "at": "2026-12-23T14:56:53.764Z"
  },
  "rm-5206": {
   "key": "fb46d6326de3",
