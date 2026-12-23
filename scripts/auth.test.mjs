@@ -11,6 +11,7 @@ import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
 import { purgeMembers } from '../functions/_lib/members.js';
+import { companionOf, groupOf } from '../public/admin/socios/cuentas.js';
 import { readMembers } from '../public/admin/socios/leer.js';
 import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
 
@@ -626,6 +627,8 @@ test('socios: la vista previa no envía nada; al aceptar queda la cuenta, el ema
   const me = (await e.go('me')).j; assert.deepEqual([me.account.name, me.account.email, me.areas], ['Eva M.', 'e•••@example.com', []]);
   assert.equal(count(env, "ref_honors WHERE kind = 'socio'"), 1);
   [p] = (await go('socios')).j.people; assert.deepEqual([p.state, p.email], ['accepted', '']);
+  assert.equal(groupOf(p), 'joined'); assert.deepEqual({ ...p.account, id: 0, created: 0 }, { id: 0, name: 'Eva M.', team: false, created: 0, email: true, member: true, n: 0 });
+  env.DB.sql.exec(`INSERT INTO votes (sid, cid, created) VALUES ('x', 'u:${p.account.id}', '2026')`); assert.equal((await go('socios')).j.people[0].account.n, 1);
   assert.equal((await go(`socios/${p.id}/send`, 'POST', {})).s, 409);
   await browser(env)('recover', 'POST', { email: 'eva@example.com' }); assert.match(sent.at(-1).m.TextPart, /#recuperar=/, 'y el email sirve para recuperarla');
   await go(`socios/${p.id}`, 'PUT', { paid: false }); assert.equal(count(env, 'ref_honors'), 0);
@@ -636,6 +639,7 @@ test('socios: quien ya tiene cuenta no crea otra', async (t) => {
   // Con el email ya confirmado: se une sin enviar nada.
   const a = browser(env); await join(a, await device()); await a('email', 'PUT', { email: 'a@example.com' }); await a('email/confirm', 'POST', { code: sent[0].code });
   assert.equal((await go('socios', 'POST', { people: [{ ...eva, email: 'a@example.com' }] })).j.results[0].result, 'account'); assert.equal(count(env, 'ref_honors'), 1); assert.equal(sent.length, 1);
+  assert.equal(groupOf((await go('socios')).j.people[0]), 'had', 'no ha aceptado nada: ya tenía cuenta');
   // Con la sesión abierta y sin email: une la invitación.
   const b = browser(env); await join(b, await device(), 'Leo');
   let code = await invited({ ...eva, email: 'b@example.com' });
@@ -675,6 +679,12 @@ test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el e
   assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
   assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
   for (const l of ['es', 'en', 'ca', 'fr', 'it']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+});
+test('socios: la ficha de compañero solo se une por nombre completo y único', () => {
+  const list = [{ id: 'eva', name: 'Eva Mar Soler' }, { id: 'leo', name: 'Leo' }, { id: 'a1', name: 'Ana Río' }, { id: 'a2', name: 'Ana Rio' }], id = (...x) => companionOf(...x, list)?.id ?? null;
+  assert.equal(id('EVA  mar Soler', 'Evita'), 'eva'); assert.equal(id('Otra Persona', 'Eva Mar Soler'), 'eva');
+  assert.equal(id('Leo', 'Leo'), null); assert.equal(id('Ana Río', 'Ana'), null); assert.equal(id('Nadie Más', undefined), null);
+  assert.equal(groupOf({ state: 'sent', sent: 1 }), 'sent');
 });
 test('socios: lo pegado de la hoja se queda en nombre, email, número y pago', () => {
   const row = (n, a, e, num, paid) => ['1/1/2026', n, a, '12345678Z', e, '600000000', '"C/ Mayor, 1\n2.º ""B"""', 'Sí', '', num, paid, '30'].join('\t');

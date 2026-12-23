@@ -2,33 +2,53 @@
 import { gate, sensitive } from '/admin/session.js?v=1';
 import { call } from '/js/passkey.js?v=1';
 import { readMembers } from './leer.js?v=1';
+import { initials, photoOf } from '/js/cabecera-modelo.js';
+import { companionOf, groupOf } from './cuentas.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const say = (t) => { $('#msg').textContent = t; };
 const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
-const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', accepted: 'Con cuenta' };
+const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta' };
 const RESULT = { exists: 'ya estaba en la lista', repeated: 'email repetido', email: 'email mal escrito', name: 'nombre no válido' };
-let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false;
+let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false;
 
 async function load() {
   people = (await call('socios')).people;
   picked = new Set([...picked].filter((id) => people.some((p) => p.id === id && p.state !== 'accepted')));
   paint();
+  if (!asked && people.some((p) => p.account)) { // fotos y fichas públicas: si fallan, quedan las iniciales
+    asked = true;
+    const get = (u, no) => fetch(u).then((r) => (r.ok ? r.json() : no)).catch(() => no);
+    [roster, photos] = await Promise.all([get('/data/companeros.json', []), get('/api/companions/public-photos', {})]);
+    paint();
+  }
+}
+/** Cuenta de quien ya la tiene: foto o iniciales, enlaces y lo que se sabe de ella. */
+function account(p) {
+  const a = p.account;
+  if (!a) return { face: '', html: '' };
+  const c = companionOf(p.name, a.name, roster), url = c && photoOf(c.id, roster, photos);
+  const facts = [a.name !== p.name && `En la guía: ${a.name}`, a.team && 'Equipo', a.n ? `${a.n} ${a.n === 1 ? 'aportación' : 'aportaciones'}` : 'Sin aportaciones', a.email ? 'Con email de recuperación' : 'Sin email de recuperación', p.paid && !a.member && 'Sin la marca de socio'].filter(Boolean);
+  return {
+    face: url ? `<img class="face" src="${esc(url)}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">` : `<span class="face" aria-hidden="true">${esc(initials(a.name))}</span>`,
+    html: `<p class="meta">${esc(facts.join(' · '))}</p><p class="links"><a href="/admin/accesos/#cuenta=${encodeURIComponent(a.id)}">Ver su cuenta</a>${c ? `<a href="/companeros/${esc(c.id)}/">Ficha de compañero: ${esc(c.name)}</a>` : ''}</p>`,
+  };
 }
 const refresh = () => load().catch((e) => say(e.message));
 
 function paint() {
-  const n = (s) => people.filter((p) => p.state === s).length;
-  $('#sum').textContent = people.length ? `En la lista: ${people.length}. Con cuenta: ${n('accepted')}. Pendientes de aceptar: ${n('sent')}. Caducadas: ${n('expired')}. Sin invitar: ${n('new')}.` : 'Todavía no hay nadie en la lista. Añade a los socios desde la hoja de altas.';
+  const n = (s) => people.filter((p) => groupOf(p) === s).length;
+  $('#sum').textContent = people.length ? `En la lista: ${people.length}. Con cuenta: ${n('joined') + n('had')}. Pendientes de aceptar: ${n('sent')}. Caducadas: ${n('expired')}. Sin invitar: ${n('new')}.` : 'Todavía no hay nadie en la lista. Añade a los socios desde la hoja de altas.';
   if (show && !n(show)) show = '';
   $('#filters').innerHTML = people.length ? [['', 'Todos', people.length], ...Object.entries(STATE).map(([k, t]) => [k, t, n(k)])].filter((x) => x[2]).map(([k, t, c]) => `<button type="button" data-f="${k}" aria-pressed="${k === show}">${t} (${c})</button>`).join('') + (people.some((p) => p.state === 'new') ? '<button type="button" data-all>Marcar los que están sin invitar</button>' : '') : '';
-  $('#list').innerHTML = people.filter((p) => !show || p.state === show).map((p) => {
-    const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: `Con cuenta desde el ${day(p.accepted || 0)}` }[p.state];
+  $('#list').innerHTML = people.filter((p) => !show || groupOf(p) === show).sort((a, b) => (show === 'joined' ? b.accepted - a.accepted : 0)).map((p) => {
+    const acc = account(p);
+    const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: groupOf(p) === 'joined' ? `Aceptó la invitación el ${day(p.accepted || 0)}` : `Ya tenía cuenta${p.account ? ` desde el ${day(p.account.created)}` : ''}` }[p.state];
     return `<article class="item ${p.state === 'accepted' ? 'live' : p.state === 'sent' ? 'sent' : ''}" data-id="${esc(p.id)}">
-      ${p.state === 'accepted' ? `<b>${esc(p.name)}</b>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
-      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}</p>
+      ${p.state === 'accepted' ? `<div class="who">${acc.face}<b>${esc(p.name)}</b></div>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
+      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}</p>${acc.html}
       <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
       <button type="button" data-del>Quitar</button></div></article>`;

@@ -3,8 +3,8 @@
  *
  * Que el top 5 salga en la ficha de un compañero lo aprueba el equipo una vez (propuesta «top5»), porque las cuentas no
  * están unidas a las fichas: se guarda qué cuenta es en companions_admin («top5:<compañero>» → { uid }). El uid no se publica.
- * Por defecto se enseña. «top5-ver:<uid>» → { show } guarda si la persona empezó su top sabiendo que sale en su ficha
- * (true) o ha pedido que no salga (false). Sin esa fila, lo eligió cuando se le decía que solo lo veía ella: no se enseña solo.
+ * Por defecto se enseña siempre, también el que se eligió cuando era privado (Sergi, 23/12/2026): la página lo avisa y se
+ * puede retirar. «top5-ver:<uid>» → { show: false } guarda quién ha pedido que no salga.
  */
 import { CATS, FIRST_AWARDS, SIZE, catOf, fits, rank, riverId } from '../../public/js/preferidos-modelo.js';
 import { photoId } from './companion-photos.js';
@@ -44,13 +44,12 @@ export async function known(env, request, cat, items) {
   return left.every((x) => has(rm, x));
 }
 
-/** Cambia una categoría entera. show: la página ya avisa de que sale en la ficha. → { ok } o { error } */
-export async function savePicks(db, uid, catId, items, check, now, show = false) {
+/** Cambia una categoría entera. → { ok } o { error } */
+export async function savePicks(db, uid, catId, items, check, now) {
   const cat = catOf(catId);
   if (!cat || !Array.isArray(items) || items.length > SIZE || items.some((x) => typeof x !== 'string' || !/^[a-z0-9-]{1,140}$/.test(x)) || new Set(items).size !== items.length) return { error: 'Datos no válidos.' };
   if (items.length && !await check(cat, items)) return { error: 'Alguno ya no está en la guía. Recarga la página.' };
   await db.batch([
-    ...(show && items.length ? [db.prepare("INSERT OR IGNORE INTO companions_admin (key, body, updated) SELECT 'top5-ver:' || ?1, '{\"show\":true}', ?2 WHERE NOT EXISTS (SELECT 1 FROM top_picks WHERE uid = ?1)").bind(uid, now)] : []),
     db.prepare('DELETE FROM top_picks WHERE uid = ? AND cat = ?').bind(uid, catId),
     ...items.map((x, i) => db.prepare('INSERT INTO top_picks (uid, cat, pos, item, updated) VALUES (?, ?, ?, ?, ?)').bind(uid, catId, i + 1, x, now)),
   ]);
@@ -113,11 +112,10 @@ export async function profileOf(db, uid) {
   const open = await db.prepare("SELECT companion FROM companion_proposals WHERE cid = ? AND kind = 'top5' AND status = 'open' ORDER BY id DESC").bind(`u:${uid}`).first().catch(() => null);
   return open ? { companion: open.companion, status: 'open' } : null;
 }
-/** ¿Se pide solo que salga en la ficha? null: no se sabe (nuevo, o lo eligió como privado). false: lo ha quitado, o el equipo lo descartó. */
+/** ¿Se pide solo que salga en la ficha? No, si lo ha quitado o el equipo lo descartó. */
 export async function showByDefault(db, uid) {
   const r = await db.prepare("SELECT body FROM companions_admin WHERE key = 'top5-ver:' || ?").bind(uid).first();
-  if (!r) return null;
-  if (JSON.parse(r.body).show !== true) return false;
+  if (r && JSON.parse(r.body).show !== true) return false;
   return !await db.prepare("SELECT 1 AS x FROM companion_proposals WHERE cid = ? AND kind = 'top5' AND status = 'rejected' LIMIT 1").bind(`u:${uid}`).first().catch(() => null);
 }
 export async function hideFromProfile(db, uid) {
