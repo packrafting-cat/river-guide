@@ -77,7 +77,8 @@ function proposal(x, ctx) {
   // En una ruta nueva es normal que se hable de presas o árboles; en una mejora suele ser el cambio.
   return { level: x.kind === 'edit' ? (isHazard(...text) ? 0 : 1) : 2, checks: c, bulk: false };
 }
-const RULES = { descent, comment, correction, proposal };
+const hazard = (x, ctx) => ({ level: 0, checks: ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }], bulk: false });
+const RULES = { hazard, descent, comment, correction, proposal };
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
@@ -90,6 +91,7 @@ export function reviewQueue({ community = {}, proposals = [], index = [], calend
     descents: [...(community.descents || []), ...(community.descentsClosed || [])],
   };
   const all = [
+    ...(community.hazards || []).map((x) => ['hazard', x]),
     ...(community.descents || []).map((x) => ['descent', x]),
     ...(community.corrections || []).map((x) => ['correction', x]),
     ...(community.comments || []).map((x) => ['comment', x]),

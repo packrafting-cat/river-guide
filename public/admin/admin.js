@@ -79,7 +79,7 @@ async function load() {
     stats.propuestas = { n: by('pending'), alert: by('pending') > 0, sub: `${by('pending')} por revisar · ${by('approved')} aprobadas sin pasar a la hoja · ${by('imported')} en la hoja` };
   }
   if (com && props) {
-    const n = com.comments.length + com.corrections.length + (com.descents || []).length + props.proposals.filter((x) => x.status === 'pending').length;
+    const n = (com.hazards || []).length + com.comments.length + com.corrections.length + (com.descents || []).length + props.proposals.filter((x) => x.status === 'pending').length;
     stats.revision = { n, alert: n > 0, sub: n ? 'por revisar' : 'todo revisado' };
   }
   if (gpx && wl) {
