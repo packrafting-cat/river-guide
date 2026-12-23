@@ -11,8 +11,10 @@ export const CAPS = {
   day: 150, month: 4500,
   /** Confirmar direcciones no puede gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
-  /** Por dirección y por conexión. */
-  address: 3, ipHour: 10,
+  /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
+  address: { verify: 5, recover: 3 },
+  /** Por conexión. */
+  ipHour: 10,
 };
 const WARN = 0.8;
 
@@ -45,8 +47,8 @@ async function reserve(db, kind, who, t) {
     WHERE (SELECT COUNT(*) FROM mail_log WHERE at > ?1 - 2678400) < ?5
       AND (SELECT COUNT(*) FROM mail_log WHERE at >= ?4) < ?6
       AND (?2 <> 'verify' OR (SELECT COUNT(*) FROM mail_log WHERE at >= ?4 AND kind = 'verify') < ?7)
-      AND (SELECT COUNT(*) FROM mail_log WHERE at > ?1 - 86400 AND who = ?3) < ?8
-    RETURNING id`).bind(t, kind, who, dayStart(t), CAPS.month, CAPS.day, CAPS.verifyDay, CAPS.address).first();
+      AND (SELECT COUNT(*) FROM mail_log WHERE at > ?1 - 86400 AND who = ?3 AND kind = ?2 AND failed = 0) < ?8
+    RETURNING id`).bind(t, kind, who, dayStart(t), CAPS.month, CAPS.day, CAPS.verifyDay, CAPS.address[kind]).first();
   return r?.id || null;
 }
 
@@ -83,11 +85,11 @@ export function compose(kind, lang, url) {
 
 /**
  * Envía uno. to: dirección; who: su huella. notify(m): aviso al equipo cuando se gasta el 80 % del día.
- * → 'sent' · 'full' (sin sitio, o demasiados a esa dirección) · 'failed'
+ * → 'sent' · 'address' (demasiados a esa dirección) · 'full' (sin sitio para nadie) · 'failed'
  */
 export async function sendMail(db, env, { kind, to, who, lang, url, t, notify }) {
   const id = await reserve(db, kind, who, t);
-  if (!id) return 'full';
+  if (!id) return await roomFor(db, kind, t) ? 'address' : 'full';
   if (notify) {
     const { n } = await db.prepare('SELECT COUNT(*) AS n FROM mail_log WHERE at >= ?').bind(dayStart(t)).first();
     if (n === Math.ceil(CAPS.day * WARN)) await notify({ title: 'Emails automáticos', body: `Hoy se han enviado ${n} de ${CAPS.day}. Al llegar al tope se paran hasta mañana.`, url: '/admin/accesos/' }).catch(() => {});

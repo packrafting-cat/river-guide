@@ -491,11 +491,21 @@ test('email: una dirección, una cuenta; pide passkey reciente; el equipo no se 
   const off = openSite(), g = browser(off); await join(g, await device());
   assert.deepEqual([(await g('me')).j.mail, (await g('email', 'PUT', { email: 'x@example.com' })).s, (await g('recover', 'POST', { email: 'x@example.com' })).s], [false, 503, 503], 'sin claves, apagado');
 });
+test('emails: tope por dirección, con su propio mensaje y sin gastar el enlace anterior ni la recuperación', async (t) => {
+  const sent = mailbox(t), env = mailSite(), a = browser(env), put = () => a('email', 'PUT', { email: 'x@example.com' });
+  await join(a, await device());
+  for (let i = 0; i < CAPS.address.verify; i++) assert.equal((await put()).s, 200);
+  const no = await put(); assert.deepEqual([no.s, no.j.code], [429, 'address']); assert.match(no.j.error, /esta dirección/);
+  assert.equal((await a('email/confirm', 'POST', { code: sent.at(-2).code })).s, 410, 'solo vale el último enlace');
+  assert.equal((await a('email/confirm', 'POST', { code: sent.at(-1).code })).s, 200, 'que sigue valiendo tras el aviso');
+  await browser(env)('recover', 'POST', { email: 'x@example.com' });
+  assert.match(sent.at(-1).m.TextPart, /#recuperar=/, 'y aún se puede recuperar la cuenta');
+});
 test('emails: topes por dirección, por conexión, del día y del mes, y sitio reservado para recuperar', async (t) => {
   const sent = mailbox(t), env = mailSite(), notes = []; await browser(env)('me');
   const day = 86400 * 20000, send = (kind, n, at = day + 100) => sendMail(env.DB, env, { kind, to: 'x@example.com', who: `w${n}`, lang: 'es', url: `https://x/#correo=${'a'.repeat(43)}`, t: at, notify: async (m) => notes.push(m) });
   const many = async (kind, from, n, at) => { const r = []; for (let i = 0; i < n; i++) r.push(await send(kind, from + i, at)); return r.filter((x) => x === 'sent').length; };
-  assert.deepEqual([await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno')], ['sent', 'sent', 'sent', 'full']);
+  assert.deepEqual([await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno'), await send('recover', 'uno')], ['sent', 'sent', 'sent', 'address']);
   assert.equal(await many('verify', 0, 120), CAPS.verifyDay);
   assert.equal(await many('recover', 1000, 80), CAPS.day - CAPS.verifyDay - 3);
   assert.equal(sent.length, CAPS.day); assert.ok(CAPS.day < 200 && CAPS.month < 6000);
