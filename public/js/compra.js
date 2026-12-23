@@ -1,6 +1,7 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=3';
-import { face } from '/js/compra-cara.js?v=1';
+import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=4';
+import { face } from '/js/compra-cara.js?v=2';
+import { FOUND, lookUp } from '/js/compra-producto.js?v=1';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -44,7 +45,7 @@ const form = (x = {}) => `${shop(data.buy.supplier)}<form id="item" data-id="${x
   <label>¿Qué quieres?<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <div class="bc-two"><label>Talla, color u otra variante (opcional)<input name="variant" maxlength="120" value="${esc(x.variant)}"></label>
   <label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" placeholder="59,99" value="${plainEuros(x.price)}"></label></div>
-  <label>Enlace del producto en la web del proveedor (opcional)${linkField('url', x.url)}</label>
+  <label>Enlace del producto en la web del proveedor (opcional)${linkField('url', x.url)}</label>${FOUND}
   <label>Comentarios (opcional)<textarea name="note" rows="2" maxlength="400">${esc(x.note)}</textarea></label>
   <div class="bc-acts"><button class="btn primary">${x.id ? 'Guardar los cambios' : 'Añadir a la lista'}</button>${x.id ? '<button type="button" class="btn" data-stop>Dejarlo como estaba</button>' : ''}</div></form>`;
 
@@ -153,6 +154,7 @@ app.addEventListener('submit', (e) => {
   else run(async () => { await call(`/pedido${f.dataset.id ? `/${f.dataset.id}` : ''}`, f.dataset.id ? 'PUT' : 'POST', { ...v, qty: Number(v.qty) }, f.dataset.id ? data.manage : undefined); editing = null; }, f.dataset.id ? 'Cambios guardados.' : 'Añadido a la lista.', b);
 });
 app.addEventListener('change', async (e) => {
+  if (e.target.name === 'url' && !preview) { lookUp(e.target.form, async (u) => (await call(`/producto?url=${encodeURIComponent(u)}`)).product); return; }
   if (!e.target.dataset.opt || preview) return;
   const box = e.target, on = (k) => $(`[data-opt=${k}]`).checked;
   box.disabled = true;

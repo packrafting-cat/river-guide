@@ -9,6 +9,7 @@
  *   PUT    /api/compras/p/<enlace>/yo            { hidden, donate }
  *   POST   /api/compras/p/<enlace>/pedido        { qty, what, variant?, price?, url?, note? } price en euros, por unidad
  *   PUT    /api/compras/p/<enlace>/pedido/<id>   lo mismo · DELETE lo quita
+ *   GET    /api/compras/p/<enlace>/producto?url=  qué producto de la tienda es un enlace (también …/compra/<id>/producto)
  * Gestión. Con /admin/ (zona «compras»), todas las compras. Con /mias/, las que organiza la cuenta que ha entrado:
  *   GET    …                       → { can, me, suppliers, buys, companions?, organizers? }
  *   POST   …/compra                crea; desde /mias/ queda propuesta hasta que se valida { …, newSupplier? }
@@ -27,7 +28,8 @@
 import { canRole, deny, random, sha, whoami } from '../../_lib/auth.js';
 import { accountId } from '../../_lib/accounts.js';
 import { notifyCommunityAccepted } from '../../_lib/community-notices.js';
-import { LIMITS, avatars, clean, companionNames, clubMember, ensureBuys, guestView, isOpen, isPayment, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
+import { readProduct } from '../../_lib/compras-tienda.js';
+import { LIMITS, avatars, clean, companionNames, clubMember, ensureBuys, guestView, isOpen, isPayment, itemsWithRef, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
 import { CLUB } from '../../../public/js/compra-textos.js';
 import { isMember } from '../../_lib/references.js';
 import { notifyAdmins } from '../../_lib/push.js';
@@ -35,6 +37,11 @@ import { notifyAdmins } from '../../_lib/push.js';
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (error, status = 400) => json({ error }, status);
 const ID = /^\d{1,9}$/;
+const shopOf = async (db, buy) => (await db.prepare('SELECT web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first())?.web || '';
+/** ?url= → { product } con sus variantes, o { product: null } si no se reconoce. Solo mira la tienda del proveedor. */
+async function product(request, db, buy) {
+  return json({ product: await readProduct(String(new URL(request.url).searchParams.get('url') || '').slice(0, 500), await shopOf(db, buy)) || null });
+}
 const ONLY_ADMIN = 'Los productos para la asociación solo los cambia quien administra la guía.';
 const HELD = ['proposed', 'rejected'];
 /** Aviso a quien organiza: a su cuenta y, si es responsable de la guía, a los dispositivos de administración. */
@@ -75,6 +82,7 @@ async function guest(request, env, db, [token, what, id], body) {
   }
 
   if (me?.status !== 'joined') return fail('Primero di quién eres.', 401);
+  if (what === 'producto' && m === 'GET') return product(request, db, buy);
   if (what === 'yo' && m === 'PUT') {
     await db.prepare('UPDATE buy_members SET hidden = ?, donate = ? WHERE id = ?').bind(body.hidden ? 1 : 0, body.donate ? 1 : 0, me.id).run();
     return json({ ok: true });
@@ -123,10 +131,10 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     if (m === 'GET' && buy && !sub) {
       const [people, items, faces] = await Promise.all([
         db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, keyhash IS NOT NULL AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
-        db.prepare('SELECT * FROM buy_items WHERE buy = ? ORDER BY id').bind(n).all(),
+        shopOf(db, buy).then((web) => itemsWithRef(db, n, web)),
         avatars(db),
       ]);
-      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results.map((p) => ({ ...p, avatar: faces[p.companion] || '' })), items: items.results });
+      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results.map((p) => ({ ...p, avatar: faces[p.companion] || '' })), items });
     }
     if ((m === 'POST' && !id) || (m === 'PUT' && buy && !sub)) {
       const fresh = !buy, propose = fresh ? !all : body.resend === true && buy.status === 'rejected';
@@ -165,6 +173,7 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
       return json({ ok: true });
     }
     if (m === 'POST' && buy && sub === 'asociacion' && all) return done(await saveItem(db, buy, await clubMember(db, n), body), 201);
+    if (m === 'GET' && buy && sub === 'producto') return product(request, db, buy);
     if (m === 'POST' && buy && sub === 'enlace') {
       await db.prepare('UPDATE buys SET token = ?, updated = ? WHERE id = ?').bind(random(18), t, n).run();
       return json({ ok: true });
