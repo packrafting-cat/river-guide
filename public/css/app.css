@@ -39,6 +39,9 @@ a { color: var(--accent-ink); }
 .mainnav { display: flex; gap: 4px; }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
+/* «Participa» y «Aporta»: destacados, siempre juntos. En el menú de hamburguesa comparten fila. */
+.mainnav .nav-cta { color: #c3f0ec; font-weight: 700; background: rgba(159,227,221,.14); box-shadow: inset 0 0 0 1px rgba(159,227,221,.5); }
+.mainnav .nav-cta:is(:hover, [aria-current]) { color: #fff; background: rgba(159,227,221,.3); }
 /* «Cómo funciona» (js/lang.js): texto en el menú de hamburguesa, solo «?» en la barra ancha. */
 .nav-how b { display: none; }
 
@@ -481,11 +484,13 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
   .topbar .brand-text { display: none; }
   .mainnav {
     position: fixed; left: 0; right: 0; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 1001;
-    flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px 8px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
     max-height: calc(100dvh - var(--top)); overflow-y: auto; overscroll-behavior: contain;
     background: var(--deep); box-shadow: 0 12px 24px rgba(0,0,0,.3);
     opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s, transform .18s, visibility .18s;
   }
+  .mainnav > * { grid-column: 1 / -1; }
+  .mainnav > .nav-cta { grid-column: auto; margin: 4px 0; text-align: center; }
   .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
   .mainnav a, .mainnav .hide-sm { display: block; }
   .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }

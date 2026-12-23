@@ -44,3 +44,12 @@ test('la derecha de la cabecera va en el HTML, en la portada, en la plantilla y 
     assert.equal(withHeader(html) === html, true, `${p}: falta node scripts/cabecera-html.mjs`);
   }
 });
+
+// El menú principal no se cambia sin preguntar antes a Sergi: «Aporta» se perdió una vez al añadir «Participa».
+test('«Participa» y «Aporta» van juntos y destacados en el menú principal', async () => {
+  for (const p of ['index.html', 'guia/index.html', 'rios/index.html', 'proponer/index.html', 'participa/index.html']) {
+    const html = await readFile(new URL(`../public/${p}`, import.meta.url), 'utf8');
+    const nav = html.slice(html.indexOf('<nav class="mainnav"'), html.indexOf('</nav>'));
+    assert.match(nav, /<a href="\/participa\/"[^>]*nav-cta[^>]*>🙌 Participa<\/a>\s*<a href="\/proponer\/"[^>]*nav-cta[^>]*>➕ Aporta<\/a>/, p);
+  }
+});
