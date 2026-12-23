@@ -20,20 +20,31 @@
 .bc form { display: grid; gap: 14px; }
 .bc-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: end; }
 .bc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
-.bc-list { list-style: none; margin: 0; padding: 0; }
-.bc-list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; } .bc-list li:first-child { border-top: 0; padding-top: 0; }
-.bc-list .who { color: var(--muted); font-size: 15px; }
-.bc-list .mine { display: inline-block; background: #d9f1ef; color: #0b4e4a; border-radius: 99px; padding: 1px 9px; font-size: 13px; font-weight: 600; margin-left: 6px; }
-.bc-list .bc-acts { margin-top: 6px; }
+.bc .mine { display: inline-block; background: #d9f1ef; color: #0b4e4a; border-radius: 99px; padding: 1px 9px; font-size: 13px; font-weight: 600; margin-left: 6px; }
+.bc-table { width: 100%; border-collapse: collapse; margin: 4px 0 16px; line-height: 1.45; }
+.bc-table th { font-size: 13px; color: var(--muted); text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--line); }
+.bc-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } .bc-table .is-mine { background: #f0faf9; }
+.bc-table .num { text-align: right; white-space: nowrap; } .bc-table small { display: block; color: var(--muted); font-size: 13px; }
+.bc-table .bc-acts { margin-top: 8px; } .bc-who { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.bc-face { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-size: 15px; font-weight: 700; object-fit: cover; }
+.bc-table .phone { display: none; }
+.bc-kpis { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin: 0 0 14px; } .bc-kpis div { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--muted); } .bc-kpis b { display: block; font-size: 22px; line-height: 1.25; color: var(--ink); }
+.bc-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 28px; margin-bottom: 12px; } .bc-sums h3 { font-size: 16px; margin: 6px 0; } .bc-sums dl { margin: 0 0 8px; }
+.bc-sums dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); } .bc-sums dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .bc-sums .sum { font-weight: 700; border-top-width: 2px; }
+.bc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: end; }
+@media (max-width: 640px) { .bc-table .wide { display: none; } .bc-table small.phone { display: block; } .bc-table .bc-who.phone { display: flex; margin-bottom: 6px; } .bc-table td, .bc-table th { padding-left: 4px; padding-right: 4px; } .bc-kpis b { font-size: 19px; } }
 .bc-err { background: #fbe3e0; color: #7d1f14; border-radius: 8px; padding: 10px 12px; } .bc-ok { background: #ddf2e5; color: #14502f; border-radius: 8px; padding: 10px 12px; }
 .bc [hidden] { display: none !important; }
 .bc :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .bc details summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
 [data-theme=dark] .bc-card { background: #172a35; }
 [data-theme=dark] .bc input:not([type=checkbox]), [data-theme=dark] .bc textarea { background: #0f1c24; border-color: #5b7482; }
-[data-theme=dark] .bc-list .mine { background: #174a48; color: #c9f3ef; }
+[data-theme=dark] .bc-table .is-mine { background: #14333a; }
+[data-theme=dark] .bc .mine { background: #174a48; color: #c9f3ef; }
 .bc .btn.primary { background: #0d6f6a; border-color: #0d6f6a; color: #fff; }
 .bc-steps { margin: 0 0 14px; padding: 0; list-style: none; } .bc-steps li { position: relative; padding: 5px 0 5px 28px; color: var(--muted); }
 .bc-steps li::before { content: '○'; position: absolute; left: 4px; } .bc-steps .past::before { content: '✓'; color: var(--accent-ink); } .bc-steps .now { color: var(--ink); font-weight: 700; } .bc-steps .now::before { content: '●'; color: var(--accent-ink); }
 .bc-view { border: 2px dashed var(--accent); } .bc-view [aria-pressed=true] { background: #0d6f6a; border-color: #0d6f6a; color: #fff; }
 .bc-shop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.bc-club { background: #0b2230; object-fit: contain; padding: 4px; }
+@media (max-width: 640px) { .bc-kpis div { padding: 8px; font-size: 13px; } }

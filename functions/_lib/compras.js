@@ -11,8 +11,9 @@
  * El repositorio es público: aquí solo van datos que el proveedor ya publica en su web.
  */
 import { ensureAuth, random } from './auth.js';
+import { publicPhotoSelections } from './companion-photos.js';
 import { ensureReferences } from './references.js';
-import { PAYMENTS, STATUS, SHIPPING, DISCOUNT, HIDDEN, introFor } from '../../public/js/compra-textos.js';
+import { CLUB, CLUB_NAME, PAYMENTS, STATUS, HIDDEN, accounts, cents, discountText, introFor, shippingText } from '../../public/js/compra-textos.js';
 
 export const LIMITS = { people: 200, pending: 30, items: 40 };
 
@@ -40,6 +41,7 @@ Ver la bolsa: https://currentraft.com/products/bugtasche-bowbag-25l-40l-60l-wass
 const ADDED = [
   "ALTER TABLE buys ADD COLUMN organizer TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN payinfo TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN review TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT',
+  'ALTER TABLE buy_items ADD COLUMN price INTEGER', 'ALTER TABLE buys ADD COLUMN ship_cents INTEGER', 'ALTER TABLE buys ADD COLUMN disc REAL', // céntimos y %
 ];
 /** Frase que llevaban las presentaciones hasta el 23/12/2026. */
 const OLD_LINE = '\n\nApuntarte no te compromete: te confirmaremos el precio final antes de hacer el pedido.';
@@ -85,6 +87,13 @@ export function normalizeSupplier(b) {
 }
 export function normalizeBuy(b) {
   const x = { supplier: Number(b.supplier), title: clean(b.title, 100), intro: cleanText(b.intro, 4000), shipping: cleanText(b.shipping, 400), discount: cleanText(b.discount, 400), payinfo: cleanText(b.payinfo, 600), deadline: clean(b.deadline, 10), status: b.status || 'draft' };
+  // Si no vienen, se dejan como estaban.
+  if (b.ship !== undefined) { x.ship_cents = cents(b.ship); if (Number.isNaN(x.ship_cents)) return { error: 'Los portes tienen que ser una cantidad en euros, como 12,50.' }; }
+  if (b.disc !== undefined) {
+    const d = String(b.disc ?? '').replace(/[\s%]/g, '').replace(',', '.');
+    x.disc = d === '' ? null : Number(d);
+    if (x.disc !== null && !(/^\d{1,3}(\.\d{1,2})?$/.test(d) && x.disc <= 100)) return { error: 'El descuento tiene que ser un porcentaje, de 0 a 100.' };
+  }
   if (!x.title) return { error: 'Falta el nombre de la compra.' };
   if (!Number.isInteger(x.supplier)) return { error: 'Elige un proveedor.' };
   if (x.deadline && (!/^\d{4}-\d\d-\d\d$/.test(x.deadline) || Number.isNaN(Date.parse(x.deadline)))) return { error: 'La fecha límite no es válida.' };
@@ -92,9 +101,10 @@ export function normalizeBuy(b) {
   return x;
 }
 export function normalizeItem(b) {
-  const x = { qty: Number(b.qty), what: clean(b.what, 200), variant: clean(b.variant, 120), url: webUrl(b.url), note: clean(b.note, 400) };
+  const x = { qty: Number(b.qty), what: clean(b.what, 200), variant: clean(b.variant, 120), url: webUrl(b.url), note: clean(b.note, 400), price: cents(b.price) };
   if (!Number.isInteger(x.qty) || x.qty < 1 || x.qty > 99) return { error: 'La cantidad tiene que ser un número entero, de 1 a 99.' };
   if (!x.what) return { error: 'Escribe qué quieres pedir.' };
+  if (Number.isNaN(x.price)) return { error: 'El precio tiene que ser una cantidad en euros, como 59,99.' };
   if (x.url === null) return { error: 'El enlace del producto no parece una dirección válida.' };
   return x;
 }
@@ -118,27 +128,42 @@ export function shortNames(people) {
 export async function guestView(db, buy, me) {
   const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
   const organizer = (await db.prepare('SELECT name FROM auth_users WHERE id = ?').bind(buy.organizer).first())?.name || 'Packrafting.cat';
-  const people = (await db.prepare("SELECT id, name, status, hidden, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
+  const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
   const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
   const out = {
-    buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: buy.shipping || SHIPPING, discount: buy.discount || DISCOUNT, supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
+    buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: shippingText(buy), discount: discountText(buy), supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
     me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
   };
-  if (me?.status !== 'joined') return { ...out, people: people.map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
-  const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note FROM buy_items WHERE buy = ? ORDER BY id').bind(buy.id).all();
-  return { ...out, items: results.map(({ member, ...x }) => ({ ...x, mine: member === me.id, who: member !== me.id && hidden.has(member) ? HIDDEN : names[member] || HIDDEN })) };
+  if (me?.status !== 'joined') return { ...out, people: people.filter((p) => p.companion !== CLUB).map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
+  const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note, price FROM buy_items WHERE buy = ? ORDER BY (SELECT MIN(f.id) FROM buy_items f WHERE f.buy = buy_items.buy AND f.member = buy_items.member), id').bind(buy.id).all();
+  const club = people.find((p) => p.companion === CLUB)?.id, faces = await avatars(db), face = Object.fromEntries(people.map((p) => [p.id, faces[p.companion] || '']));
+  // Lo que dona cada persona solo sale en sus propias cuentas.
+  const { each, donated, ...totals } = accounts(results, buy, new Set(me.donate ? [me.id] : []));
+  return {
+    ...out, totals: { ...totals, people: totals.people - (each[club] ? 1 : 0), club: !!each[club], disc: buy.disc, mine: each[me.id] || null },
+    items: results.map(({ member, ...x }) => {
+      const secret = member !== me.id && hidden.has(member);
+      return { ...x, mine: member === me.id, who: secret ? HIDDEN : names[member] || HIDDEN, avatar: secret ? '' : face[member] || '', ...(member === club ? { club: true } : {}) };
+    }),
+  };
+}
+
+/** Participante que representa a la asociación en una compra; se crea la primera vez. → id */
+export async function clubMember(db, buy) {
+  await db.prepare("INSERT OR IGNORE INTO buy_members (buy, companion, name, status, created) VALUES (?, ?, ?, 'joined', ?)").bind(buy, CLUB, CLUB_NAME, new Date().toISOString()).run();
+  return (await db.prepare('SELECT id FROM buy_members WHERE buy = ? AND companion = ?').bind(buy, CLUB).first()).id;
 }
 
 /** Añade o cambia un pedido. member: de quién es. */
 export async function saveItem(db, buy, member, body, id = null) {
   const x = normalizeItem(body), t = new Date().toISOString();
   if (x.error) return { error: x.error, status: 400 };
-  const v = [x.qty, x.what, x.variant, x.url, x.note];
+  const v = [x.qty, x.what, x.variant, x.url, x.note, x.price];
   if (id) {
-    const r = await db.prepare('UPDATE buy_items SET qty = ?, what = ?, variant = ?, url = ?, note = ?, updated = ? WHERE id = ? AND buy = ? AND member = ?').bind(...v, t, id, buy.id, member).run();
+    const r = await db.prepare('UPDATE buy_items SET qty = ?, what = ?, variant = ?, url = ?, note = ?, price = ?, updated = ? WHERE id = ? AND buy = ? AND member = ?').bind(...v, t, id, buy.id, member).run();
     return r.meta.changes ? { id } : { error: 'Este pedido ya no existe.', status: 404 };
   }
-  const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?9 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
+  const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, price, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?10 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
   return r ? { id: r.id } : { error: 'Has llegado al máximo de productos por persona.', status: 409 };
 }
 
@@ -146,10 +171,19 @@ export const isPayment = (v) => v === '' || Object.hasOwn(PAYMENTS, v);
 /** Cuentas que pueden organizar: el equipo y los socios. */
 export const organizers = async (db) => (await db.prepare("SELECT id, name FROM auth_users u WHERE status = 'active' AND (role <> 'user' OR EXISTS (SELECT 1 FROM ref_honors h WHERE h.uid = u.id AND h.kind IN ('socio', 'honor'))) ORDER BY name COLLATE NOCASE").all()).results;
 
+const stored = async (db, k) => { const r = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind(k).first().catch(() => null); return r?.body ? JSON.parse(r.body) : {}; };
+/** { id de compañero: foto }. Solo quien tiene ficha pública, igual que en /companeros/. */
+export async function avatars(db) {
+  const [data, dec, rows] = await Promise.all([stored(db, 'data'), stored(db, 'decisions'), db.prepare("SELECT key, body FROM companions_admin WHERE key LIKE 'photo:%'").all().catch(() => ({ results: [] }))]);
+  const picked = Object.fromEntries(rows.results.map((x) => [x.key.slice(6), JSON.parse(x.body)])), out = {};
+  const all = Object.fromEntries((data.companions || []).map((c) => [c.id, { avatar: c.avatar ? { url: c.avatar } : null, ...picked[c.id] }]));
+  for (const [id, p] of Object.entries(publicPhotoSelections(all, data.companions, dec.comp))) if (p.avatar?.url) out[id] = p.avatar.url;
+  return out;
+}
+
 /** Compañeros para el desplegable del panel: nombre actual, sin los fusionados ni los quitados. */
 export async function companionNames(db) {
-  const read = async (k) => { const r = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind(k).first().catch(() => null); return r?.body ? JSON.parse(r.body) : {}; };
-  const [data, dec] = await Promise.all([read('data'), read('decisions')]), all = new Map();
+  const [data, dec] = await Promise.all([stored(db, 'data'), stored(db, 'decisions')]), all = new Map();
   for (const c of data.companions || []) all.set(c.id, c);
   for (const [id, c] of Object.entries(dec.comp || {})) all.set(id, { ...(all.get(id) || { id }), ...c });
   return [...all.values()].filter((c) => c.id && c.name && !c.mergeInto && !c.deleted).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, 'es'));

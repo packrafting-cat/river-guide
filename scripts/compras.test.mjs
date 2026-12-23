@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/compras/[[path]].js';
 import { ensureBuys, shortNames, today, webUrl } from '../functions/_lib/compras.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
-import { grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
+import { accounts, cents, grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 function d1() {
@@ -134,7 +134,7 @@ test('administración: apunta pedidos por otros y puede cambiar el enlace', asyn
   assert.equal((await admin('proveedor', 'POST', { name: 'X', web: 'javascript:1' })).s, 400);
 });
 /** Cuentas: jefe (responsable), ed (editor), soci (socio) y nadie (cuenta sin más). */
-async function accounts() {
+async function team() {
   const x = await site(), { env, go } = x, { sql } = env.DB, cookie = {};
   await ensureAuth(env.DB);
   for (const [i, [id, role]] of [['jefe', 'owner'], ['ed', 'editor'], ['soci', 'user'], ['nadie', 'user']].entries()) {
@@ -149,7 +149,7 @@ async function accounts() {
 }
 const plan = { supplier: 2, title: 'Palas', intro: 'Hola' };
 test('proponer: solo socios y equipo; no se abre hasta que se valida, y después la gestiona quien la propuso', async () => {
-  const { by, go, env } = await accounts(), soci = by('soci'), jefe = by('jefe');
+  const { by, go, env } = await team(), soci = by('soci'), jefe = by('jefe');
   assert.equal((await go('mias')).s, 401);
   assert.equal((await by('nadie')('mias/compra', 'POST', plan)).s, 403);
   assert.equal((await by('nadie')('mias')).j.can, false);
@@ -172,7 +172,7 @@ test('proponer: solo socios y equipo; no se abre hasta que se valida, y después
   assert.equal(env.DB.sql.prepare("SELECT organizer FROM buys WHERE id = 1").get().organizer, 'jefe');
 });
 test('quien organiza solo ve y cambia sus compras, sin teléfonos ni notas de proveedores', async () => {
-  const { by, id, buy, who, admin, enter } = await accounts(), soci = by('soci');
+  const { by, id, buy, who, admin, enter } = await team(), soci = by('soci');
   const item = (await (await enter('ana'))('pedido', 'POST', { qty: 1, what: 'Bolsa' })).j.id;
   const calls = [[`compra/${id}`], [`compra/${id}`, 'PUT', buy], [`compra/${id}/enlace`, 'POST', {}], [`compra/${id}/gente`, 'POST', { people: [{ name: 'Eva Mar' }] }],
     [`persona/${who.ana}`, 'POST', { action: 'remove' }], [`persona/${who.ana}`, 'POST', { action: 'pay', method: 'bizum' }], [`pedido/${item}`, 'PUT', { qty: 1, what: 'x' }], [`pedido/${item}`, 'DELETE'], ['pedido', 'POST', { member: who.ana, qty: 1, what: 'x' }], ['proveedor', 'POST', { name: 'X' }]];
@@ -187,7 +187,7 @@ test('quien organiza solo ve y cambia sus compras, sin teléfonos ni notas de pr
   assert.equal((await admin(`compra/${id}`, 'PUT', { ...buy, organizer: 'nadie' })).s, 400);
 });
 test('un proveedor nuevo no sale para los demás hasta que se valida la compra', async () => {
-  const { by } = await accounts(), soci = by('soci');
+  const { by } = await team(), soci = by('soci');
   const id = (await soci('mias/compra', 'POST', { ...plan, supplier: 'new', newSupplier: { name: 'Remos', web: 'remos.example' } })).j.id;
   const names = async (a) => (await by(a)('mias')).j.suppliers.map((s) => s.name);
   assert.ok(!(await names('ed')).includes('Remos')); assert.ok((await names('soci')).includes('Remos'));
@@ -209,7 +209,7 @@ test('pagos y entregas: persona a persona; cada una solo ve lo suyo', async () =
   assert.deepEqual([(await row()).paid, (await row()).paid_at, (await row()).delivered_at], ['', null, null]);
 });
 test('vista previa: también en borrador, sin guardar nada; cómo pagar solo se ve dentro', async () => {
-  const { by, admin, go, env } = await accounts();
+  const { by, admin, go, env } = await team();
   await admin('compra/1', 'PUT', { supplier: 1, title: 'Bolsas', intro: 'Hola', payinfo: 'Bizum 123' });
   const n = env.DB.sql.prepare('SELECT COUNT(*) AS n FROM buy_members').get().n, { j } = await by('jefe')('vista/1');
   assert.equal(j.before.buy.open, true); assert.equal(j.before.buy.payinfo, undefined); assert.equal(j.before.me, null);
@@ -223,6 +223,57 @@ test('las presentaciones ya guardadas pierden la frase de «no te compromete»',
   await ensureBuys({ ...env.DB });
   assert.equal(sql.prepare('SELECT intro FROM buys WHERE id = 1').get().intro, 'Uno\n\nDos');
   assert.doesNotMatch(groupMessage('open', { title: 'a', supplier: 'b', deadline: '', link: 'c' }), /compromete/);
+});
+test('precio opcional: se guarda en céntimos, se quita y los totales salen sin perder céntimos', async () => {
+  for (const [v, c] of [['59,99', 5999], ['1.299,50 €', 129950], ['12', 1200], ['', null], [null, null]]) assert.equal(cents(v), c);
+  for (const v of ['gratis', '-5', '1,234', '1e3']) assert.ok(Number.isNaN(cents(v)), v);
+  const { enter, admin, id, buy, read } = await site(), ana = await enter('ana'), leo = await enter('leo'), pau = await enter('pau');
+  assert.equal((await ana('pedido', 'POST', { qty: 1, what: 'x', price: 'gratis' })).s, 400);
+  await ana('pedido', 'POST', { qty: 2, what: 'Bolsa', price: '50' });
+  await leo('pedido', 'POST', { qty: 1, what: 'Bolsa', price: '20,01' });
+  const last = (await pau('pedido', 'POST', { qty: 1, what: 'Parche' })).j.id;
+  let t = (await ana()).j.totals;
+  assert.deepEqual([t.people, t.units, t.missing, t.sum, t.discount, t.shipping, t.total], [3, 4, 1, 12001, null, null, 12001]);
+  await admin(`compra/${id}`, 'PUT', { ...buy, ship: '10', disc: '10' });
+  t = (await ana()).j.totals;
+  assert.deepEqual([t.discount, t.shipping, t.total], [1200, 1000, 11801]);
+  assert.deepEqual(t.mine, { sum: 10000, missing: 0, shipping: 334, discount: 1000, total: 9334 });
+  await ana('yo', 'PUT', { donate: true });
+  assert.equal((await ana()).j.totals.mine.total, 10334); assert.equal((await ana()).j.totals.total, 11801);
+  assert.equal((await leo()).j.totals.donated, undefined);
+  await admin(`compra/${id}`, 'PUT', { ...buy, status: 'closed' }); // cambiar el estado no borra portes ni descuento
+  assert.deepEqual([(await read()).buy.ship_cents, (await read()).buy.disc], [1000, 10]);
+  assert.equal((await admin(`compra/${id}`, 'PUT', { ...buy, disc: '120' })).s, 400);
+  assert.equal((await admin(`pedido/${last}`, 'PUT', { qty: 1, what: 'Parche', price: '' })).s, 200);
+  const a = accounts([{ member: 1, qty: 1, price: 100 }, { member: 2, qty: 1, price: 100 }, { member: 3, qty: 1, price: 100 }], { ship_cents: 1000, disc: null });
+  assert.equal(Object.values(a.each).reduce((n, e) => n + e.shipping, 0), 1000);
+});
+test('productos para la asociación: solo los toca la administración y nadie puede entrar con ese nombre', async () => {
+  const { by, admin, id, buy, read, as, enter } = await team(), soci = by('soci'), ana = await enter('ana');
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa', price: '10' });
+  const item = (await admin(`compra/${id}/asociacion`, 'POST', { qty: 3, what: 'Cordinos', price: '5' })).j.id;
+  await admin(`compra/${id}`, 'PUT', { ...buy, organizer: 'soci', ship: '9' });
+  const club = (await read()).people.find((p) => p.companion === '@asociacion');
+  for (const [path, ...r] of [[`pedido/${item}`, 'PUT', { qty: 1, what: 'x' }], [`pedido/${item}`, 'DELETE'], ['pedido', 'POST', { member: club.id, qty: 1, what: 'x' }], [`persona/${club.id}`, 'POST', { action: 'remove' }]]) assert.equal((await soci(`mias/${path}`, ...r)).s, 403, path);
+  assert.equal((await soci(`mias/compra/${id}/asociacion`, 'POST', { qty: 1, what: 'x' })).s, 404);
+  assert.equal((await as()('entrar', 'POST', { member: club.id })).s, 409);
+  assert.ok(!(await as()()).j.people.some((p) => p.id === club.id));
+  const { items, totals } = (await ana()).j;
+  assert.deepEqual([items[1].who, items[1].club, totals.people, totals.club, totals.total, totals.mine.shipping], ['Packrafting.cat', true, 1, true, 3400, 450]);
+  assert.equal((await admin(`pedido/${item}`, 'DELETE')).s, 200);
+  assert.equal((await ana()).j.totals.club, false);
+});
+test('avatares: solo de quien tiene ficha pública y enseña su nombre', async () => {
+  const { env, enter } = await site(), { sql } = env.DB, url = 'https://img.example/ana.jpg';
+  sql.exec('CREATE TABLE companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)');
+  const put = (k, v) => sql.prepare('INSERT INTO companions_admin VALUES (?, ?, ?)').run(k, JSON.stringify(v), '');
+  put('data', { companions: [{ id: 'ana', name: 'Ana Ruiz', publish: true }, { id: 'leo', name: 'Leo Vila', publish: false }] });
+  for (const k of ['ana', 'leo']) put(`photo:${k}`, { avatar: { url: `https://img.example/${k}.jpg` } });
+  const ana = await enter('ana'), leo = await enter('leo');
+  await ana('pedido', 'POST', { qty: 1, what: 'a' }); await leo('pedido', 'POST', { qty: 1, what: 'b' });
+  assert.deepEqual((await leo()).j.items.map((x) => x.avatar), [url, '']);
+  await ana('yo', 'PUT', { hidden: true });
+  assert.doesNotMatch(JSON.stringify((await leo()).j), /ana\.jpg/);
 });
 test('textos: la lista del proveedor suma lo igual y no lleva nombres', () => {
   const items = [{ qty: 1, what: 'Bolsa 40 L', variant: 'Rojo', url: '', note: '' }, { qty: 2, what: 'bolsa  40 l', variant: 'rojo', url: '', note: '' }, { qty: 1, what: 'Bolsa 40 L', variant: 'Azul', url: '', note: '' }];

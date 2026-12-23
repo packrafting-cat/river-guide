@@ -1,6 +1,6 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
-import { DISCOUNT, PAYMENTS, SHIPPING, STATUS, groupMessage, introFor, linkOf, longDay, supplierOrder } from '/js/compra-textos.js?v=2';
+import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, plainEuros, supplierOrder } from '/js/compra-textos.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -58,30 +58,35 @@ function buyForm(b) {
   <label>Fecha límite (opcional; ese día aún se puede pedir)<input name="deadline" type="date" value="${esc(b.deadline)}"></label>
   <label>Presentación<textarea name="intro" rows="10" maxlength="4000">${esc(b.intro)}</textarea></label>
   <button type="button" data-intro>Escribir la presentación de nuevo</button>
-  <label>Portes (vacío: «${esc(SHIPPING)}»)<textarea name="shipping" rows="2" maxlength="400">${esc(b.shipping)}</textarea></label>
-  <label>Descuento (vacío: «${esc(DISCOUNT)}»)<textarea name="discount" rows="2" maxlength="400">${esc(b.discount)}</textarea></label>
+  <div class="two"><label>Portes en total, en euros (opcional)<input name="ship" inputmode="decimal" maxlength="12" placeholder="15,00" value="${plainEuros(b.ship_cents)}"></label><label>Descuento del proveedor, en % (opcional)<input name="disc" inputmode="decimal" maxlength="6" placeholder="10" value="${esc(String(b.disc ?? '').replace('.', ','))}"></label></div>
+  <p class="meta">Con estos dos datos, la app calcula el total y lo que le toca a cada persona.</p>
+  <label>Texto sobre los portes (vacío: «${esc(SHIPPING)}»)<textarea name="shipping" rows="2" maxlength="400">${esc(b.shipping)}</textarea></label>
+  <label>Texto sobre el descuento (vacío: «${esc(DISCOUNT)}»)<textarea name="discount" rows="2" maxlength="400">${esc(b.discount)}</textarea></label>
   <label>Cómo pagar (opcional; solo lo ve quien ya ha entrado)<textarea name="payinfo" rows="3" maxlength="600" placeholder="Por ejemplo: a qué cuenta o a qué número de Bizum, y qué poner en el concepto">${esc(b.payinfo)}</textarea></label>
   <div class="acts"><button class="ok">${b.id ? 'Guardar' : all ? 'Crear la compra' : 'Enviar la propuesta'}</button>${b.status === 'rejected' ? '<button type="submit" value="resend">Guardar y volver a proponerla</button>' : ''}</div></form>`;
 }
 /** Quién ha pagado y a quién se le ha entregado, persona a persona. */
-function money(people, items) {
+function money(people, items, buy) {
   const who = people.filter((p) => items.some((x) => x.member === p.id));
   if (!who.length) return '<p class="empty">Aquí saldrá cada persona cuando haya pedidos.</p>';
   const paid = who.filter((p) => p.paid).length, given = who.filter((p) => p.delivered_at).length;
-  return `<p class="meta">Han pagado ${paid} de ${who.length} · Entregado a ${given} de ${who.length}</p><div class="item">${who.map((p) => `<div class="pay"><span><b>${esc(p.name)}</b><br><small>${items.filter((x) => x.member === p.id).map((x) => `${x.qty} × ${esc(x.what)}${x.variant ? ` (${esc(x.variant)})` : ''}`).join(' · ')}</small></span>
+  const sum = accounts(items, buy, new Set(people.filter((p) => p.donate).map((p) => p.id))), open = who.filter((p) => !p.paid).reduce((n, p) => n + sum.each[p.id].total, 0);
+  const due = ({ sum: s, missing, total }) => (s ? `Le toca pagar ${euros(total)}${missing ? `, sin contar ${missing} ${missing === 1 ? 'producto' : 'productos'} sin precio` : ''}` : 'Sin precio todavía');
+  return `<p class="meta">Total estimado: ${euros(sum.total)}${sum.missing ? ` (faltan precios de ${sum.missing})` : ''} · Pendiente de cobrar: ${euros(open)}${sum.donated ? ` · Donado a la asociación: ${euros(sum.donated)}` : ''}</p><p class="meta">Han pagado ${paid} de ${who.length} · Entregado a ${given} de ${who.length}</p><div class="item">${who.map((p) => `<div class="pay"><span><b>${esc(p.name)}</b><br><small>${items.filter((x) => x.member === p.id).map((x) => `${x.qty} × ${esc(x.what)}${x.variant ? ` (${esc(x.variant)})` : ''}`).join(' · ')}</small><br><b>${due(sum.each[p.id])}</b></span>
     <label>Pago<select data-pay="${p.id}">${opts({ '': 'No ha pagado', ...PAYMENTS }, p.paid)}</select>${p.paid_at ? `<small>Marcado el ${date(p.paid_at)}</small>` : ''}</label>
     <button type="button" class="${p.delivered_at ? 'ok' : ''}" data-deliver="${p.id}" data-on="${p.delivered_at ? '' : '1'}" aria-pressed="${!!p.delivered_at}">${p.delivered_at ? `✓ Entregado el ${date(p.delivered_at)}` : 'Marcar como entregado'}</button></div>`).join('')}</div>`;
 }
 const date = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const personRow = (p, n) => `<div class="person"><span><b>${esc(p.name)}</b><small class="meta"> ${p.status === 'pending' ? 'Pide acceso' : p.status === 'rejected' ? 'No aprobada' : p.linked ? 'Ha entrado' : 'Aún no ha entrado'}${n ? ` · ${n} ${n === 1 ? 'producto' : 'productos'}` : ''}${p.hidden ? ' · no enseña su nombre' : ''}${p.donate ? ' · dona su descuento' : ''}</small></span>
   <span class="acts">${p.status === 'pending' || p.status === 'rejected' ? `<button type="button" class="ok" data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
-const itemRow = (x, name) => `<div class="person"><span><b>${x.qty} × ${esc(x.what)}</b>${x.variant ? ` · ${esc(x.variant)}` : ''}<small class="meta"> ${esc(name)}</small>${x.note ? `<br>${esc(x.note)}` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto</a>` : ''}</span>
-  <span class="acts"><button type="button" data-item="${x.id}">Cambiar</button><button type="button" data-drop="${x.id}">Quitar</button></span></div>`;
-const itemForm = (x = {}) => `<form class="item" id="item" data-id="${x.id || ''}"><b>${x.id ? 'Cambiar un pedido' : 'Apuntar un pedido por otra persona'}</b>
+const itemRow = (x, name, locked) => `<div class="person"><span><b>${x.qty} × ${esc(x.what)}</b>${x.variant ? ` · ${esc(x.variant)}` : ''}<small class="meta"> ${esc(name)} · ${x.price == null ? 'sin precio' : `${euros(x.price)} por unidad`}</small>${x.note ? `<br>${esc(x.note)}` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto</a>` : ''}</span>
+  ${locked ? '' : `<span class="acts"><button type="button" data-item="${x.id}">Cambiar</button><button type="button" data-drop="${x.id}">Quitar</button></span>`}</div>`;
+const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id="${x.id || ''}" data-club="${club ? 1 : ''}"><b>${x.id ? 'Cambiar un pedido' : club ? 'Añadir un producto para la asociación' : 'Apuntar un pedido por otra persona'}</b>
   ${supplierOf(cur.buy.supplier)?.web ? `<a href="${esc(supplierOf(cur.buy.supplier).web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(supplierOf(cur.buy.supplier).name)} ↗</a>` : ''}
-  ${x.id ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status)).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
+  ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat y cuenta como uno más al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
   <div class="two"><label>Cantidad<input name="qty" type="number" min="1" max="99" value="${x.qty || 1}" required></label><label>Producto<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
-  <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Enlace<input name="url" inputmode="url" value="${esc(x.url)}"></label></div>
+  <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" value="${plainEuros(x.price)}"></label></div>
+  <label>Enlace<input name="url" inputmode="url" value="${esc(x.url)}"></label>
   <label>Comentarios<input name="note" maxlength="400" value="${esc(x.note)}"></label>
   <div class="acts"><button class="ok">Guardar</button>${x.id ? '<button type="button" data-close>Cerrar</button>' : ''}</div></form>`;
 
@@ -99,6 +104,7 @@ const share = (label, text) => `<details><summary>${label}</summary><pre>${esc(t
 function detail() {
   const { buy: b, people, items } = cur, s = supplierOf(b.supplier) || {}, name = Object.fromEntries(people.map((p) => [p.id, p.name]));
   const { token } = b, link = linkOf(location.origin, token), m = { title: b.title, supplier: s.name, deadline: b.deadline, link };
+  const club = people.find((p) => p.companion === CLUB)?.id;
   const count = (id) => items.filter((x) => x.member === id).length;
   const kinds = { open: 'Mensaje para abrirla', remind: 'Recordatorio', closed: 'Mensaje de cierre', ordered: 'Pedido hecho al proveedor', shipped: 'El proveedor ha confirmado el envío', received: 'Ha llegado' };
   const held = HELD.includes(b.status);
@@ -110,15 +116,15 @@ function detail() {
   view.innerHTML = `<p><a href="#">← Todas las compras</a></p><h2>${esc(b.title)}</h2>
     ${state}${b.status === 'draft' ? '<p class="bulk">Es un borrador: el enlace no funciona hasta que cambies el estado a «Abierta».</p>' : ''}
     <p><a class="btn" href="/compra/#vista=${b.id}" target="_blank" rel="noopener">👁 Vista previa de lo que ven los invitados</a></p>
-    <section><h2>Personas</h2><div class="item">${people.map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
+    <section><h2>Personas</h2><div class="item">${people.filter((p) => p.id !== club).map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
       <details class="item"${people.length ? '' : ' open'}><summary>Proponer personas</summary><label>Buscar en compañeros<input id="q" class="search" type="search" autocomplete="off"></label><div class="pick" id="pick"></div>
       <div class="acts"><button type="button" class="ok" id="invite"></button><button type="button" id="byhand" hidden></button></div></details></section>
     ${held ? '' : `<section><h2>Enlace y mensajes</h2><div class="item"><pre>${esc(link)}</pre><div class="acts"><button type="button" data-copy>Copiar el enlace</button><button type="button" data-relink>Cambiar el enlace</button></div>
       ${Object.entries(kinds).map(([k, t]) => share(t, groupMessage(k, m))).join('')}</div></section>`}
-    <section><h2>Pedidos · ${((n) => `${n} ${n === 1 ? 'unidad' : 'unidades'}`)(items.reduce((n, x) => n + x.qty, 0))}</h2><div class="item">${items.map((x) => itemRow(x, name[x.member])).join('') || '<p class="empty">Todavía no hay pedidos.</p>'}</div>
-      <div id="editor"></div><details><summary>Apuntar un pedido por otra persona</summary>${itemForm()}</details>
+    <section><h2>Pedidos · ${((n) => `${n} ${n === 1 ? 'unidad' : 'unidades'}`)(items.reduce((n, x) => n + x.qty, 0))}</h2><div class="item">${items.map((x) => itemRow(x, x.member === club ? 'Packrafting.cat · para la asociación' : name[x.member], x.member === club && !all)).join('') || '<p class="empty">Todavía no hay pedidos.</p>'}</div>
+      <div id="editor"></div><details><summary>Apuntar un pedido por otra persona</summary>${itemForm()}</details>${all ? `<details><summary>Añadir un producto para la asociación</summary>${itemForm({}, true)}</details>` : ''}
       ${items.length ? `<details class="item"><summary>Lista para ${esc(s.name)}</summary><p class="meta">Sin nombres. Lo que escribe cada persona sale tal cual.</p><pre>${esc(supplierOrder(items, s.lang))}</pre><div class="acts"><button type="button" data-copy>Copiar</button></div></details>` : ''}</section>
-    <section><h2>Pagos y entregas</h2>${money(people, items)}</section>
+    <section><h2>Pagos y entregas</h2>${money(people, items, b)}</section>
     <section><h2>Datos de la compra</h2>${buyForm(b)}</section>`;
   view.dataset.buy = b.id;
   for (const x of view.querySelectorAll('details > summary')) if (unfolded.includes(x.textContent)) x.parentElement.open = true;
@@ -207,7 +213,7 @@ view.addEventListener('submit', async (e) => {
   }
   dirty = false; b.disabled = true;
   const r = f.id === 'supplier' ? await call(`/proveedor${to}`, id ? 'PUT' : 'POST', { ...d, active: f.elements.active.checked })
-    : f.id === 'item' ? await call(`/pedido${to}`, id ? 'PUT' : 'POST', { ...d, qty: Number(d.qty), member: Number(d.member) })
+    : f.id === 'item' ? await call(f.dataset.club ? `/compra/${cur.buy.id}/asociacion` : `/pedido${to}`, id ? 'PUT' : 'POST', { ...d, qty: Number(d.qty), member: Number(d.member) })
       : await call(`/compra${to}`, id ? 'PUT' : 'POST', d);
   b.disabled = false;
   if (!r) { dirty = true; return; }

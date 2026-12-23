@@ -7,7 +7,45 @@ export const PICKUP = 'Las compras conjuntas se recogen según se haya pactado c
 export const SHIPPING = 'Los portes se dividen entre las personas que hacen el pedido.';
 export const DISCOUNT = 'Aún no sabemos el descuento. El proveedor suele concretarlo al hacer el pedido, según la cantidad y los productos.';
 export const DONATE = 'Es voluntario y solo lo ve quien organiza la compra.';
+/** Participante especial: lo que se compra para la asociación. Solo lo añade quien administra la guía. */
+export const CLUB = '@asociacion', CLUB_NAME = 'Packrafting.cat';
 export const HIDDEN = 'Alguien del grupo';
+
+/** '59,99', '1.299 €' → céntimos. '' → null. Si no se entiende, NaN. */
+export function cents(v) {
+  let s = String(v ?? '').replace(/[\s€]/g, '');
+  if (!s) return null;
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) s = s.replace(/\./g, '');
+  return /^\d{1,5}([.,]\d{1,2})?$/.test(s) ? Math.round(Number(s.replace(',', '.')) * 100) : NaN;
+}
+export const euros = (c) => (c / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+/** Para volver a ponerlo en un formulario. */
+export const plainEuros = (c) => (c == null ? '' : (c / 100).toFixed(2).replace('.', ','));
+export const percent = (d) => `${String(d).replace('.', ',')} %`;
+export const shippingText = (b) => b.shipping || (b.ship_cents == null ? SHIPPING : `Los portes cuestan ${euros(b.ship_cents)} y se dividen entre las personas que hacen el pedido.`);
+export const discountText = (b) => b.discount || (b.disc == null ? DISCOUNT : `El proveedor nos hace un ${percent(b.disc)} de descuento.`);
+/**
+ * Cuentas de una compra, en céntimos. Los portes se reparten a partes iguales entre quienes piden algo, sin perder céntimos.
+ * items: [{ member, qty, price }] · donors: quienes donan su descuento, que lo pagan igual.
+ * → { people, units, missing, sum, discount, shipping, total, donated, each: { [member]: { sum, discount, shipping, total, missing } } }
+ */
+export function accounts(items, { ship_cents: ship = null, disc = null } = {}, donors = new Set()) {
+  const each = {};
+  for (const x of items) {
+    const e = each[x.member] ??= { sum: 0, missing: 0 };
+    if (x.price == null) e.missing += x.qty; else e.sum += x.price * x.qty;
+  }
+  const ids = Object.keys(each), out = { people: ids.length, units: items.reduce((n, x) => n + x.qty, 0), missing: 0, sum: 0, discount: disc == null ? null : 0, shipping: ship, donated: 0 };
+  ids.forEach((id, i) => {
+    const e = each[id], off = Math.round((e.sum * (disc || 0)) / 100), gives = donors.has(Number(id));
+    e.shipping = ship == null ? null : Math.floor(ship / ids.length) + (i < ship % ids.length ? 1 : 0);
+    e.discount = disc == null ? null : gives ? 0 : off;
+    e.total = e.sum - (e.discount || 0) + (e.shipping || 0);
+    out.sum += e.sum; out.missing += e.missing; if (disc != null) out.discount += off; if (gives) out.donated += off;
+  });
+  out.total = out.sum - (out.discount || 0) + (ids.length ? ship || 0 : 0);
+  return { ...out, each };
+}
 
 export const longDay = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) : '');
 export const linkOf = (origin, token) => `${origin}/compra/#${token}`;

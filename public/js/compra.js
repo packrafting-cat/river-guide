@@ -1,5 +1,5 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, longDay } from '/js/compra-textos.js?v=2';
+import { DONATE, HIDDEN, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -40,15 +40,39 @@ const shop = (s) => (s?.web ? `<p class="bc-shop"><a class="btn" href="${esc(s.w
 const form = (x = {}) => `${shop(data.buy.supplier)}<form id="item" data-id="${x.id || ''}">
   <div class="bc-row"><label>Cantidad<input name="qty" type="number" inputmode="numeric" min="1" max="99" value="${x.qty || 1}" required></label>
   <label>¿Qué quieres?<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
-  <label>Talla, color u otra variante (opcional)<input name="variant" maxlength="120" value="${esc(x.variant)}"></label>
+  <div class="bc-two"><label>Talla, color u otra variante (opcional)<input name="variant" maxlength="120" value="${esc(x.variant)}"></label>
+  <label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" placeholder="59,99" value="${plainEuros(x.price)}"></label></div>
   <label>Enlace del producto en la web del proveedor (opcional)<input name="url" inputmode="url" maxlength="500" value="${esc(x.url)}"></label>
   <label>Comentarios (opcional)<textarea name="note" rows="2" maxlength="400">${esc(x.note)}</textarea></label>
   <div class="bc-acts"><button class="btn primary">${x.id ? 'Guardar los cambios' : 'Añadir a la lista'}</button>${x.id ? '<button type="button" class="btn" data-stop>Dejarlo como estaba</button>' : ''}</div></form>`;
 
-const line = (x) => `<li><span><b>${x.qty} × ${esc(x.what)}</b>${x.variant ? ` · ${esc(x.variant)}` : ''}</span>
-  <span class="who">${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : ''}</span>
-  ${x.note ? `<span>${esc(x.note)}</span>` : ''}${x.url ? `<span><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a></span>` : ''}
-  ${x.mine && data.buy.open ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}">Cambiar</button><button type="button" class="btn" data-del="${x.id}">Quitar</button></span>` : ''}</li>`;
+const COLORS = ['#0d6f6a', '#7a4a00', '#5b3f8c', '#8a2f4b', '#2c5f2d', '#0d4f6c'];
+/** Foto si la persona tiene ficha pública con foto; si no, sus iniciales. */
+function face(x) {
+  if (x.club) return '<img class="bc-face bc-club" src="/img/favicon.svg" alt="" width="40" height="40">';
+  if (/^https:/.test(x.avatar)) return `<img class="bc-face" src="${esc(/googleusercontent\.com/.test(x.avatar) ? `${x.avatar.replace(/=[^/=]*$/, '')}=w80-h80-p` : x.avatar)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`;
+  const anon = x.who === HIDDEN, letters = anon ? '?' : x.who.split(' ').filter((w) => /^\p{Lu}/u.test(w)).slice(0, 2).map((w) => w[0]).join('') || x.who[0].toUpperCase();
+  return `<span class="bc-face" aria-hidden="true" style="background:${anon ? '#5b6b76' : COLORS[[...x.who].reduce((n, c) => n + c.codePointAt(0), 0) % COLORS.length]}">${esc(letters)}</span>`;
+}
+const person = (x) => `${face(x)}<span>${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : x.club ? '<span class="mine">Asociación</span>' : ''}</span>`;
+const line = (x) => `<tr${x.mine ? ' class="is-mine"' : ''}><td class="wide"><span class="bc-who">${person(x)}</span></td>
+  <td><span class="bc-who phone">${person(x)}</span><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="bc-muted">${esc(x.note)}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
+  ${x.mine && data.buy.open ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}">Cambiar</button><button type="button" class="btn" data-del="${x.id}">Quitar</button></span>` : ''}</td>
+  <td class="num">${x.qty}</td><td class="num wide">${x.price == null ? '—' : euros(x.price)}</td>
+  <td class="num">${x.price == null ? '<span class="bc-muted">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small class="phone">${euros(x.price)} c/u</small>` : ''}`}</td></tr>`;
+
+const less = (c) => (c ? `−${euros(c)}` : euros(0));
+const row = (t, v, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><dt>${t}</dt><dd>${v}</dd></div>`;
+/** Totales de la compra y lo que le toca a quien mira. */
+function sums(t) {
+  const wait = '<span class="bc-muted">por confirmar</span>', some = t.missing < t.units;
+  const gap = (n) => `Falta el precio de ${n} ${n === 1 ? 'producto' : 'productos'}: el total será mayor.`;
+  const m = t.mine;
+  return `<div class="bc-kpis"><div><b>${t.people}</b>${t.people === 1 ? 'persona' : 'personas'}${t.club ? ' + asociación' : ''}</div><div><b>${t.units}</b>${t.units === 1 ? 'producto' : 'productos'}</div><div><b>${some ? euros(t.total) : '—'}</b>total estimado</div></div>
+    <div class="bc-sums"><section><h3>Entre todos</h3><dl>${row('Productos', some ? euros(t.sum) : wait)}${row(`Descuento${t.disc == null ? '' : ` (${percent(t.disc)})`}`, t.discount == null ? wait : less(t.discount))}${row('Portes', t.shipping == null ? wait : euros(t.shipping))}${row('Total estimado', some ? euros(t.total) : wait, 'sum')}</dl>${t.missing ? `<p class="bc-muted">${gap(t.missing)}</p>` : ''}</section>
+    ${m ? `<section><h3>Tu parte</h3><dl>${row('Tus productos', m.sum ? euros(m.sum) : wait)}${row('Tu descuento', m.discount == null ? wait : data.me.donate ? 'donado' : less(m.discount))}${row('Tus portes', m.shipping == null ? wait : euros(m.shipping))}${row('Te tocaría pagar', m.sum ? euros(m.total) : wait, 'sum')}</dl>${m.missing ? `<p class="bc-muted">${gap(m.missing)}</p>` : ''}</section>` : ''}</div>
+    <p class="bc-muted">Los portes se reparten a partes iguales${t.club ? ', también con la asociación' : ''}. Son cálculos orientativos con los precios que ha puesto cada persona; el importe definitivo lo confirma quien organiza.</p>`;
+}
 
 const day = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 /** Por dónde va la compra, y si esta persona ha pagado y recogido lo suyo. */
@@ -62,10 +86,9 @@ function progress(d) {
 
 function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
-  const units = d.items.reduce((n, i) => n + i.qty, 0);
   return `${d.buy.open ? `<section class="bc-card" id="edit"><h2>${x ? 'Cambia tu pedido' : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
-  <section class="bc-card"><h2>Lo que se ha pedido${units ? ` · ${units} ${units === 1 ? 'unidad' : 'unidades'}` : ''}</h2>
-    ${d.items.length ? `<ul class="bc-list">${d.items.map(line).join('')}</ul>` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
+  <section class="bc-card"><h2>Lo que se ha pedido</h2>
+    ${d.items.length ? `<table class="bc-table"><thead><tr><th scope="col" class="wide">Quién</th><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${d.items.map(line).join('')}</tbody></table>${sums(d.totals)}` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
   ${progress(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
     <label class="chk"><input type="checkbox" data-opt="hidden"${d.me.hidden ? ' checked' : ''}><span>No enseñar mi nombre a los demás. Quien organiza la compra sí lo verá.</span></label>
@@ -131,7 +154,7 @@ app.addEventListener('change', async (e) => {
   if (!e.target.dataset.opt || preview) return;
   const box = e.target, on = (k) => $(`[data-opt=${k}]`).checked;
   box.disabled = true;
-  try { await call('/yo', 'PUT', { hidden: on('hidden'), donate: on('donate') }); data.me.hidden = on('hidden'); data.me.donate = on('donate'); } catch (err) { box.checked = !box.checked; alert(err.message); }
+  try { await call('/yo', 'PUT', { hidden: on('hidden'), donate: on('donate') }); data.me.hidden = on('hidden'); data.me.donate = on('donate'); await load(); } catch (err) { box.checked = !box.checked; alert(err.message); }
   box.disabled = false;
 });
 
