@@ -390,7 +390,14 @@ const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)'
     + `<label title="Cuando el mapa está alejado, los tramos muy cercanos se muestran como un círculo con el número de tramos. Se recuerda en este navegador (también en Ajustes)."><input type="checkbox" class="leaflet-control-layers-selector"${clusterOn ? ' checked' : ''}> <span>Agrupar tramos cercanos en un número</span></label>`;
   const box = row.querySelector('input');
   L.DomEvent.disableClickPropagation(row);
-  box.addEventListener('change', () => setClustering(box.checked));
+  // Sin «Puntos de inicio» no hay nada que agrupar: la casilla sale sin marcar y, al marcarla, vuelven también los puntos.
+  const syncBox = () => { box.checked = clusterOn && map.hasLayer(pointsLayer); };
+  syncBox();
+  map.on('overlayadd overlayremove', (e) => { if (e.layer === pointsLayer) syncBox(); });
+  box.addEventListener('change', () => {
+    setClustering(box.checked);
+    if (box.checked && !map.hasLayer(pointsLayer)) map.addLayer(pointsLayer);
+  });
 }
 
 const selectionLayer = L.layerGroup().addTo(map);
