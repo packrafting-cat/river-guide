@@ -1,4 +1,5 @@
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=1';
+import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
@@ -68,6 +69,7 @@ export function communityBar(d) {
     ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
+    <button type="button" class="cm-btn" data-danger title="¿Has visto un árbol cruzado u otro peligro? Avisa a los demás">⚠️ <span>Avisar de un peligro</span></button>
     ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
   </div>`;
 }
@@ -268,6 +270,8 @@ export function bindCommunity(root, d) {
     });
     const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
     bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
+    mountHazards(bar, d.id);
+    bar.querySelector('[data-danger]')?.addEventListener('click', () => hazardDialog(d, cid(), () => mountHazards(bar, d.id)));
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }
   // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
