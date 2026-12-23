@@ -1,6 +1,6 @@
 // Escribir y programar los mensajes destacados de la web.
 import { api as request, gate } from '/admin/session.js?v=1';
-import { KINDS, LANGS, safeUrl } from '/js/mensajes-modelo.js?v=1';
+import { KINDS, LANGS, quiet, safeUrl } from '/js/mensajes-modelo.js?v=1';
 import { card } from '/js/mensajes.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -39,6 +39,7 @@ function data(status) {
   return { ...Object.fromEntries(FIELDS.map((k) => [k, f[k].value])), tr, status };
 }
 function preview() {
+  f.mode.disabled = quiet(f.kind.value); if (f.mode.disabled) f.mode.value = 'lista';
   const m = data();
   $('#preview').replaceChildren(card({ ...m, title: m.title || 'Título del mensaje', url: safeUrl(m.url) }));
 }

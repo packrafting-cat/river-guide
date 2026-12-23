@@ -1,5 +1,7 @@
 // Mensajes destacados: qué se enseña y qué cuenta como leído. Sin DOM: lo usan la web, el servidor y las pruebas.
-export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], funcion: ['🛠️', 'Nueva función'], evento: ['📅', 'Evento'] };
+export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], funcion: ['🛠️', 'Nueva función'], correccion: ['🔧', 'Corrección'], evento: ['📅', 'Evento'] };
+/** Las correcciones se quedan en la lista: ni flotan ni suman al número de la campana. */
+export const quiet = (kind) => kind === 'correccion';
 export const LANGS = ['ca', 'en', 'fr', 'it'];
 export const LIMITS = { title: 80, body: 400, cta: 40, url: 300 };
 
@@ -28,10 +30,10 @@ export function plan(list, state) {
   const waiting = list.filter((m) => m.live && m.pop && !st.r.includes(m.id) && !st.f.includes(m.id));
   const show = pick(waiting);
   if (!state) st.r = list.filter((m) => m !== show).map((m) => m.id);
-  return { show, state: st, unread: list.filter((m) => m.live && !st.r.includes(m.id)).map((m) => m.id) };
+  return { show, state: st, unread: list.filter((m) => m.live && !quiet(m.kind) && !st.r.includes(m.id)).map((m) => m.id) };
 }
 const add = (a, ids) => [...new Set([...a, ...ids])].slice(-300);
-/** Al cerrar el flotante: ese queda leído y los demás que esperaban ya no saltan; siguen con el punto en la campana. */
-export const closed = (list, st, id) => ({ r: add(st.r, [id]), f: add(st.f, list.filter((m) => m.live && m.pop).map((m) => m.id)) });
-/** Al abrir la lista: todo leído. */
-export const allRead = (list, st) => ({ r: add(st.r, list.map((m) => m.id)), f: st.f });
+/** Al cerrar el flotante (id) o al pasar a la lista (sin id): ese queda leído y los demás que esperaban ya no saltan; siguen con el punto en la campana. */
+export const closed = (list, st, id) => ({ r: add(st.r, id ? [id] : []), f: add(st.f, list.filter((m) => m.live && m.pop).map((m) => m.id)) });
+/** Al abrir una en la lista, o con lo leído en otro dispositivo de la misma cuenta. */
+export const readSome = (st, ids) => ({ r: add(st.r, ids), f: st.f });

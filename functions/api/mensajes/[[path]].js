@@ -1,15 +1,17 @@
 /**
  * Mensajes destacados de la web (novedades, eventos y avisos importantes). Datos en D1 (tabla mensajes).
  *
- *   GET    /api/mensajes         → público: { messages } publicados y ya empezados, del más nuevo al más antiguo (20)
+ *   GET    /api/mensajes         → público: { messages } publicados y ya empezados, del último año, del más nuevo al más antiguo (90)
  *   GET    /api/mensajes/admin   → todos, también borradores y programados
  *   POST   /api/mensajes         → crea
  *   PUT    /api/mensajes/<id>    → guarda el mensaje entero
  *   DELETE /api/mensajes/<id>
- * Salvo la lista pública, todo necesita la zona «mensajes» (_lib/auth.js).
+ *   GET    /api/mensajes/leidos  → { ids } leídos por esta cuenta, o { ids: null } sin cuenta
+ *   POST   /api/mensajes/leidos  → { ids } los apunta como leídos en la cuenta
+ * Salvo la lista pública y lo leído de cada uno, todo necesita la zona «mensajes» (_lib/auth.js).
  */
 import { deny, whoami } from '../../_lib/auth.js';
-import { KINDS, LANGS, LIMITS, isLive, safeUrl } from '../../../public/js/mensajes-modelo.js';
+import { KINDS, LANGS, LIMITS, isLive, quiet, safeUrl } from '../../../public/js/mensajes-modelo.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache },
@@ -37,6 +39,7 @@ function read(b) {
     for (const k of ['title', 'body', 'cta']) { const v = clean(b.tr?.[l]?.[k], LIMITS[k]); if (v) t[k] = v; }
     if (Object.keys(t).length) tr[l] = t;
   }
+  if (quiet(m.kind)) m.mode = 'lista';
   m.tr = JSON.stringify(tr);
   return { m };
 }
@@ -44,15 +47,30 @@ const COLS = ['kind', 'mode', 'status', 'starts', 'ends', 'title', 'body', 'url'
 
 export async function onRequest({ request, env, params }) {
   const db = env.DB, path = params.path || [], key = path[0] || '', method = request.method;
-  const open = method === 'GET' && !path.length;
-  if (!open) { const no = await deny(request, env, 'mensajes'); if (no) return no; }
+  const open = method === 'GET' && !path.length, mine = path.length === 1 && key === 'leidos';
+  if (!open && !mine) { const no = await deny(request, env, 'mensajes'); if (no) return no; }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   if (path.length > 1) return json({ error: 'no existe' }, 404);
   await db.prepare('CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, starts TEXT NOT NULL, ends TEXT NOT NULL, title TEXT NOT NULL, body TEXT, url TEXT, cta TEXT, tr TEXT, by TEXT, created TEXT, updated TEXT)').run();
 
+  if (mine) {
+    const who = await whoami(request, env);
+    if (method === 'GET' && !who?.id) return json({ ids: null });
+    if (!who?.id) return json({ error: 'no autorizado' }, 401);
+    await db.prepare('CREATE TABLE IF NOT EXISTS mensajes_leidos (uid TEXT NOT NULL, mid INTEGER NOT NULL, PRIMARY KEY (uid, mid))').run();
+    if (method === 'GET') {
+      const { results } = await db.prepare('SELECT mid FROM mensajes_leidos WHERE uid = ? ORDER BY mid DESC LIMIT 300').bind(who.id).all();
+      return json({ ids: results.map((r) => r.mid) });
+    }
+    if (method !== 'POST') return json({ error: 'no existe' }, 404);
+    const b = await request.json().catch(() => null), ids = (Array.isArray(b?.ids) ? b.ids : []).filter(Number.isSafeInteger).slice(0, 90); // D1 admite 100 valores por consulta
+    // Solo mensajes que existen: nadie puede llenar la tabla con números inventados.
+    if (ids.length) await db.prepare(`INSERT OR IGNORE INTO mensajes_leidos (uid, mid) SELECT ?, id FROM mensajes WHERE id IN (${ids.map(() => '?').join(', ')})`).bind(who.id, ...ids).run();
+    return json({ ok: true });
+  }
   if (open) {
     const day = today();
-    const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts <= ? ORDER BY starts DESC, id DESC LIMIT 20").bind(day).all();
+    const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts <= ? AND ends >= date(?, '-1 year') ORDER BY starts DESC, id DESC LIMIT 90").bind(day, day).all();
     // Cinco minutos en el navegador: lo pide cada página que se abre.
     return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, day), pop: m.mode === 'flotante' })) }, 200, 'public, max-age=300');
   }

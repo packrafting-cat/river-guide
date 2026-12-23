@@ -93,6 +93,7 @@ export async function deleteAccount(db, uid) {
   for (const q of ducksOnDelete) if (tables.has('duck_outings')) run.push(db.prepare(q).bind(uid));
   for (const q of referencesOnDelete) if (tables.has('ref_people')) run.push(db.prepare(q).bind(uid));
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
+  if (tables.has('mensajes_leidos')) run.push(db.prepare('DELETE FROM mensajes_leidos WHERE uid = ?').bind(uid));
   for (const t of ['auth_sessions', 'auth_credentials', 'auth_invites', 'auth_emails', 'auth_email_codes']) run.push(db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(uid));
   run.push(db.prepare("DELETE FROM auth_users WHERE id = ? AND role = 'user'").bind(uid));
   await db.batch(run);

@@ -34,17 +34,17 @@
   <main>
     <p id="msg" class="msg" role="status" hidden></p>
     <div id="panel" hidden>
-      <p class="hint">Cada visitante ve flotar un solo mensaje al entrar. Cuando lo cierra no vuelve a salir, y puede releerlo en la campana de la cabecera.</p>
+      <p class="hint">Cada visitante ve flotar un solo mensaje al entrar. Cuando lo cierra no vuelve a salir, y puede releerlo en la campana de la cabecera durante un año.</p>
       <button type="button" id="new" class="ok">Escribir un mensaje</button>
       <form id="form" hidden novalidate>
         <h2 id="ft">Mensaje nuevo</h2>
         <label>Título<input name="title" maxlength="80"></label>
         <label>Texto<textarea name="body" rows="4" maxlength="400"></textarea><small>En el móvil se ven tres líneas y un botón «Leer más».</small></label>
         <div class="two">
-          <label>Tipo<select name="kind"></select><small>Si coinciden varios, «Importante» sale primero.</small></label>
+          <label>Tipo<select name="kind"></select><small>Si coinciden varios, «Importante» sale primero. Las correcciones solo salen en la campana y no suman al número.</small></label>
           <label>Dónde sale<select name="mode"><option value="flotante">Flotante y campana</option><option value="lista">Solo en la campana</option></select></label>
           <label>Desde<input name="starts" type="date"></label>
-          <label>Hasta<input name="ends" type="date"><small>Después deja de flotar, pero sigue en la campana.</small></label>
+          <label>Hasta<input name="ends" type="date"><small>Después deja de flotar, pero sigue un año en la campana.</small></label>
           <label>Enlace (opcional)<input name="url" maxlength="300" inputmode="url" placeholder="/reto/ o https://…"></label>
           <label>Texto del botón<input name="cta" maxlength="40" placeholder="Ver más"></label>
         </div>

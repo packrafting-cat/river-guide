@@ -1360,4 +1360,6 @@ export default [
   ["Recibe una notificación en este dispositivo cuando añadamos un tramo.", "Get a notification on this device when we add a section.", "Rep una notificació en aquest dispositiu quan afegim un tram.", "Recevez une notification sur cet appareil quand nous ajoutons un tronçon.", "Ricevi una notifica su questo dispositivo quando aggiungiamo un tratto."],
   ["Nueva función", "New feature", "Nova funció", "Nouvelle fonction", "Nuova funzione"],
   ["Filtrar por tipo", "Filter by type", "Filtra per tipus", "Filtrer par type", "Filtra per tipo"],
+  ["Marcar todas como leídas", "Mark all as read", "Marca-les totes com a llegides", "Tout marquer comme lu", "Segna tutte come lette"],
+  ["Sin leer", "Unread", "Sense llegir", "Non lu", "Da leggere"],
 ];

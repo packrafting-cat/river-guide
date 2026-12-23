@@ -1,6 +1,6 @@
 // Mensajes destacados: un flotante al entrar, y la campana de la cabecera para volver a leerlos.
-// Lo leído se guarda solo en este navegador (localStorage «rg-mensajes»). Se escriben en /admin/mensajes/.
-import { KINDS, allRead, closed, inLang, plan, safeUrl } from './mensajes-modelo.js?v=1';
+// Lo leído se guarda en este navegador (localStorage «rg-mensajes») y, con cuenta, también en ella. Se escriben en /admin/mensajes/.
+import { KINDS, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=1';
 import { openPush } from './push.js?v=3';
 
 const KEY = 'rg-mensajes';
@@ -49,22 +49,37 @@ export function fit(c) {
   if (p && b.hidden && p.scrollHeight > p.clientHeight + 2) b.hidden = false;
 }
 
-function panel(list, failed, fresh) {
+/** Lo leído en la cuenta: [] si no hay cuenta o no se puede consultar. */
+const remote = () => fetch('/api/mensajes/leidos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { signed = !!j.ids; return j.ids || []; }).catch(() => []);
+let signed = false;
+function share(ids) {
+  if (signed && ids.length) fetch('/api/mensajes/leidos', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }) }).catch(() => {});
+}
+
+/** fresh: sin leer · focus: la que sale ya abierta · onRead(ids): al abrir una o al marcarlas todas. */
+function panel(list, failed, { fresh, focus, onRead }) {
   const d = el('dialog', 'push-dialog mz-panel');
   d.setAttribute('aria-labelledby', 'mz-t');
   const f = el('form', 'pd-close'), x = el('button', '', '×'); f.method = 'dialog'; x.setAttribute('aria-label', 'Cerrar'); f.append(x);
   const h = el('h2', '', 'Novedades y avisos'); h.id = 'mz-t';
   d.append(f, h);
   if (!list.length) d.append(el('p', 'mz-empty', failed ? 'No se han podido cargar los mensajes. Inténtalo más tarde.' : 'No hay mensajes por ahora.'));
-  const ul = el('ul', 'mz-items');
+  const ul = el('ul', 'mz-items'), all = el('button', 'mz-list mz-all', 'Marcar todas como leídas');
+  all.type = 'button'; all.hidden = !fresh.length;
+  const seen = (li) => { li.className = ''; li.querySelector('.mz-new')?.remove(); all.hidden = !ul.querySelector('.is-new'); };
+  all.onclick = () => { ul.querySelectorAll('.is-new').forEach(seen); onRead(fresh); d.querySelector('.pd-close button').focus(); };
   for (const m of list) {
-    const li = el('li', fresh.includes(m.id) ? 'is-new' : '');
-    li.dataset.kind = m.kind;
-    const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })), k = tag(m);
-    t.dateTime = m.date; k.append(' · ', t);
-    li.append(k, el('h3', '', m.title));
-    if (m.body) li.append(el('p', 'mz-body', m.body));
-    const a = link(m); if (a) { a.className = 'mz-link'; li.append(a); }
+    const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
+    const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }));
+    li.dataset.kind = m.kind; t.dateTime = m.date; k.append(' · ', t);
+    if (fresh.includes(m.id)) { li.className = 'is-new'; k.append(' ', el('b', 'mz-new', 'Sin leer')); }
+    head.append(k, el('h3', '', m.title)); box.append(head);
+    if (m.body) box.append(el('p', 'mz-body', m.body));
+    const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
+    // Solo cuenta como leída al abrirla.
+    box.addEventListener('toggle', () => { if (box.open && li.className) { seen(li); onRead([m.id]); } });
+    if (m.id === focus) box.open = true;
+    li.append(box);
     ul.append(li);
   }
   // Filtro por tipo: solo los tipos que hay, y solo si hay más de uno.
@@ -82,7 +97,7 @@ function panel(list, failed, fresh) {
     }
     d.append(bar);
   }
-  if (list.length) d.append(ul);
+  if (list.length) d.append(all, ul);
   const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Avisos de rutas nuevas'); b.type = 'button';
   b.onclick = () => { d.close(); openPush(); };
   foot.append(el('p', 'pd-small', 'Recibe una notificación en este dispositivo cuando añadamos un tramo.'), b);
@@ -103,6 +118,7 @@ export async function initMensajes() {
   const place = () => (narrow.matches ? bar.insertBefore(bell, bar.querySelector('.nav-toggle')) : nav.append(bell));
   place(); narrow.addEventListener('change', place);
 
+  let start; const ready = new Promise((done) => { start = done; });
   let list = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;
   const dot = () => {
     const n = now.unread.length;
@@ -120,17 +136,21 @@ export async function initMensajes() {
   const styles = css();
   const got = fetch('/api/mensajes').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
     .then((j) => { list = j.messages.map((m) => inLang(m, lang)); }).catch(() => { failed = true; });
-  const openList = async () => {
-    await Promise.all([styles, got]);
+  const merge = async () => { const ids = await remote(); if (ids.length) keep(readSome(now.state, ids)); };
+  const openList = async (focus) => {
+    await Promise.all([styles, got, ready]);
+    if (!failed && !signed) await merge(); // puede haber entrado en su cuenta después de cargar la página
     if (document.querySelector('.mz-panel')) return;
-    const fresh = now.unread; hide(); panel(list, failed, fresh);
-    if (!failed) keep(allRead(list, now.state));
+    hide();
+    panel(list, failed, { fresh: now.unread, focus, onRead: (ids) => { share(ids); keep(readSome(now.state, ids)); } });
   };
-  bell.addEventListener('click', openList);
+  bell.addEventListener('click', () => openList());
 
   await Promise.all([styles, got]);
-  if (failed) return;
+  if (failed) { start(); return; }
   now = plan(list, load());
+  if (now.unread.length) await merge(); // sin nada pendiente no hace falta preguntar
+  start();
   // Sin almacenamiento no se podría recordar que está leído, y saldría en cada página: mejor solo la campana.
   const canSave = save(now.state);
   dot(); ring();
@@ -139,7 +159,7 @@ export async function initMensajes() {
   setTimeout(() => {
     // Puede haberse leído mientras tanto, aquí o en otra pestaña.
     if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) return;
-    box = card(m, { more: now.unread.length - 1, onClose: () => { hide(); keep(closed(list, load() || now.state, m.id)); }, onList: openList });
+    box = card(m, { more: now.unread.length - 1, onClose: () => { hide(); share([m.id]); keep(closed(list, load() || now.state, m.id)); }, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
     document.body.append(box); fit(box);
   }, 1200);
 }

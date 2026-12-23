@@ -3,9 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest, today } from '../functions/api/mensajes/[[path]].js';
-import { allRead, closed, inLang, plan, safeUrl } from '../public/js/mensajes-modelo.js';
+import { ensureAuth, openSession } from '../functions/_lib/auth.js';
+import { EMAIL_TABLES } from '../functions/_lib/emails.js';
+import { deleteAccount } from '../functions/_lib/accounts.js';
+import { closed, inLang, plan, readSome, safeUrl } from '../public/js/mensajes-modelo.js';
 
 const M = (id, o = {}) => ({ id, kind: 'novedad', live: true, pop: true, ...o });
+const ago = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const TOKEN = 'clave-de-prueba';
 function client() {
   const db = new DatabaseSync(':memory:');
@@ -26,7 +30,6 @@ test('primera visita: un solo mensaje, y los antiguos ya cuentan como leídos', 
 test('al cerrar no vuelve a flotar ninguno de los que esperaban, pero siguen sin leer en la campana', () => {
   const list = [M(5), M(4), M(3)], st = closed(list, plan(list, { r: [3], f: [] }).state, 5), p = plan(list, st);
   assert.equal(p.show, null); assert.deepEqual(p.unread, [4]);
-  assert.deepEqual(plan(list, allRead(list, st)).unread, []);
   assert.equal(plan([M(6), ...list], st).show.id, 6); // uno nuevo sí
 });
 test('lo importante va primero; lo terminado y lo de solo lista no flota', () => {
@@ -43,9 +46,9 @@ test('la API pública solo enseña lo publicado y ya empezado, sin datos interno
   const go = client();
   assert.deepEqual((await go('', 'GET', null, '')).messages, []);
   await go('', 'POST', msg({ title: 'A' })); await go('', 'POST', msg({ title: 'B', status: 'draft' })); await go('', 'POST', msg({ title: 'C', starts: '2098-01-01' }));
-  await go('', 'POST', msg({ title: 'D', starts: '2025-01-01', ends: '2025-01-02' }));
+  await go('', 'POST', msg({ title: 'D', starts: ago(40), ends: ago(30) }));
   const r = await go('', 'GET', null, '');
-  assert.deepEqual(r.messages.map((m) => [m.title, m.live]), [['A', true], ['D', false]]);
+  assert.deepEqual(r.messages.map((m) => [m.title, m.live]), [['D', false], ['A', true]]);
   assert.deepEqual([r.cache, 'by' in r.messages[0], (await go('admin')).messages.length], ['public, max-age=300', false, 4]);
   for (const [p, m] of [['admin', 'GET'], ['', 'POST'], ['1', 'PUT'], ['1', 'DELETE']]) assert.equal((await go(p, m, m[0] === 'P' ? msg() : null, '')).s, 401);
 });
@@ -58,3 +61,38 @@ test('valida, edita y borra', async () => {
   assert.equal((await go(String(message.id), 'DELETE')).s, 200); assert.equal((await go(String(message.id), 'DELETE')).s, 404);
 });
 test('el día cambia a medianoche en España', () => assert.deepEqual([today(new Date('2026-12-23T22:59:00Z')), today(new Date('2026-12-23T23:01:00Z'))], ['2026-12-23', '2026-12-24']));
+test('las correcciones solo salen en la lista, y lo de hace más de un año ya no', async () => {
+  const p = plan([M(1, { kind: 'correccion', pop: false })], { r: [], f: [] });
+  assert.deepEqual([p.show, p.unread], [null, []]);
+  const go = client();
+  assert.equal((await go('', 'POST', msg({ kind: 'correccion' }))).message.mode, 'lista');
+  await go('', 'POST', msg({ title: 'Vieja', starts: '2020-01-01', ends: '2020-02-01' }));
+  assert.equal((await go('', 'GET', null, '')).messages.length, 1); assert.equal((await go('admin')).messages.length, 2);
+});
+test('abrir una descuenta solo esa', () => {
+  const list = [M(3), M(2), M(1)];
+  assert.deepEqual(plan(list, readSome({ r: [], f: [] }, [2])).unread, [3, 1]);
+});
+test('con cuenta, lo leído se comparte entre dispositivos, cada uno ve lo suyo y se borra con la cuenta', async () => {
+  const sql = new DatabaseSync(':memory:');
+  const st = (q, a = []) => ({ q, a, bind: (...b) => st(q, b), run: async () => sql.prepare(q).run(...a), all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) || null });
+  const DB = { prepare: (q) => st(q), batch: async (l) => { for (const x of l) await x.run(); } }, env = { DB, ADMIN_TOKEN: TOKEN };
+  await ensureAuth(DB); for (const q of EMAIL_TABLES) await DB.prepare(q).run();
+  const device = async (uid, dev) => {
+    sql.prepare("INSERT OR IGNORE INTO auth_users VALUES (?, ?, 'user', 'active', 1, NULL)").run(uid, uid);
+    sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'k', -7, 1)").run(dev, uid);
+    return (await openSession(DB, { userId: uid, credentialId: dev, role: 'user' })).split(';')[0];
+  };
+  const go = async (cookie, method = 'GET', ids, origin = 'https://x', path = ['leidos']) => {
+    const r = await onRequest({ request: new Request('https://x/api/mensajes/leidos', { method, headers: { ...(cookie ? { cookie } : { authorization: `Bearer ${path[0] ? '' : TOKEN}` }), origin }, body: ids && JSON.stringify(path[0] ? { ids } : ids) }), env, params: { path } });
+    return { s: r.status, ...(await r.json()) };
+  };
+  await go('', 'POST', msg(), 'https://x', []); await go('', 'POST', msg(), 'https://x', []);
+  const movil = await device('ana', 'a1'), pc = await device('ana', 'a2'), leo = await device('leo', 'l1');
+  assert.equal((await go('')).ids, null); assert.equal((await go('', 'POST', [1])).s, 401);
+  assert.equal((await go(movil, 'POST', [1, 99, 'x', 1])).s, 200);
+  assert.deepEqual([(await go(pc)).ids, (await go(leo)).ids], [[1], []]);
+  assert.equal((await go(pc, 'POST', [2], 'https://blog.packrafting.cat')).s, 401); // desde otra web, no
+  await deleteAccount(DB, 'ana');
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM mensajes_leidos').get().n, 0);
+});
