@@ -11,13 +11,16 @@ const local = () => localStorage, session = () => sessionStorage;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const onMine = /^(\/(en|ca|fr|it))?\/mi\//.test(location.pathname);
 
+/** Lo que no está en el menú principal. También lo usa la barra de /admin/ (admin/barra.js). */
+export const MORE = [['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']];
+
 let name = read(local, FLAG) ? read(local, NAME) || '' : '';
 // Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.
 let staff = !!name && read(local, STAFF) === '1';
 let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
 
 /** Foto pública de la ficha que esta persona ha dicho que es suya. Hoy no hay fotos propias de la cuenta. */
-async function photo() {
+export async function photo() {
   const id = getMe();
   if (!id) return '';
   let c = null;
@@ -127,8 +130,7 @@ function paint() {
   const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
   mine.append(link('Mi guía', '/mi/'), link('Ajustes', '/ajustes/'));
   more.setAttribute('role', 'group'); more.setAttribute('aria-label', 'Más apartados');
-  // Lo que no está en el menú principal.
-  more.append(...[['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']].map(([t, h]) => link(t, h)));
+  more.append(...MORE.map(([t, h]) => link(t, h)));
   const push = el('button', '', 'Notificaciones push'), out = el('button', 'acct-out', 'Cerrar sesión'), msg = el('p', 'acct-msg');
   push.type = out.type = 'button'; msg.setAttribute('role', 'status');
   push.onclick = () => { shut(true); openPush(); };
