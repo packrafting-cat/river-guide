@@ -6,11 +6,11 @@ import { labels as companionLabels, publishLists } from './companion-proposals.j
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
-import { loadAccount, mountAccount } from './cuenta.js?v=3';
+import { loadAccount, mountAccount } from './cuenta.js?v=4';
 import { mountPermission } from './conocen.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
-import { gotasHtml } from './gotas.js?v=2';
+import { gotasHtml } from './gotas.js?v=3';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -148,8 +148,8 @@ async function render(giftNote = '', duckNote = '') {
   const comments = r.filter((x) => x.text);
   await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
+    ${mine.gotas ? `<div class="mi-bar"><a class="btn primary" href="/participa/"><span class="mi-long">🙌 Participa: qué puedes hacer hoy</span><span class="mi-short">🙌 Participa</span></a><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav></div>` : ''}
     <section class="mi-me" id="cuenta"></section>
-    ${mine.gotas ? `<p><a class="btn primary" href="/participa/">🙌 Participa: qué puedes hacer hoy</a></p><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>` : ''}
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
