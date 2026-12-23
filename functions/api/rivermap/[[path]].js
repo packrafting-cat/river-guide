@@ -25,9 +25,16 @@ export async function onRequest({ request, env, params }) {
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   // Lo único público: los tramos validados, con los mismos campos que /data/rivermap.json.
   if (request.method === 'GET' && params.path?.length === 1 && params.path[0] === 'capa') {
-    const { results } = await db.prepare("SELECT uuid, action, target, light, data, updated, in_sheet FROM rivermap_decisions WHERE action IN ('add', 'variant')").all().catch(() => ({ results: [] }));
-    const sections = results.map((x) => riverMapSection(order(x)?.row || {})).filter(Boolean);
-    return new Response(JSON.stringify({ source: RIVERMAP_SOURCE, sections }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+    // Se pide en cada visita al mapa: se guarda un minuto en la caché de Cloudflare para no leer la base de datos cada vez.
+    const store = globalThis.caches?.default, key = new Request(new URL('/api/rivermap/capa', request.url));
+    const hit = await store?.match(key);
+    if (hit) return hit;
+    const { results } = await db.prepare("SELECT uuid, action, target, light, data, updated, in_sheet FROM rivermap_decisions WHERE action IN ('add', 'variant', 'same')").all().catch(() => ({ results: [] }));
+    const sections = results.filter((x) => x.action !== 'same').map((x) => riverMapSection(order(x)?.row || {})).filter(Boolean);
+    const links = Object.fromEntries(results.filter((x) => x.action === 'same' && x.data).map((x) => [x.target, JSON.parse(x.data).id]));
+    const res = new Response(JSON.stringify({ source: RIVERMAP_SOURCE, sections, links }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+    await store?.put(key, res.clone());
+    return res;
   }
   const no = await deny(request, env, 'hoja');
   if (no) return no;

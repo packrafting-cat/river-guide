@@ -1103,4 +1103,7 @@ export default [
   ["Este enlace ya se ha usado, ha caducado o se ha sustituido por otro. Pide uno nuevo.", "This link has been used, has expired or was replaced by another. Ask for a new one.", "Aquest enllaç ja s'ha fet servir, ha caducat o s'ha substituït per un altre. Demana'n un de nou.", "Ce lien a déjà été utilisé, a expiré ou a été remplacé. Demandez-en un nouveau.", "Questo link è già stato usato, è scaduto o è stato sostituito. Chiedine uno nuovo."],
   ["La petición ha caducado. Vuelve a intentarlo.", "The request has expired. Try again.", "La petició ha caducat. Torna-ho a provar.", "La demande a expiré. Réessayez.", "La richiesta è scaduta. Riprova."],
   ["Sin conexión. Vuelve a intentarlo.", "No connection. Try again.", "Sense connexió. Torna-ho a provar.", "Pas de connexion. Réessayez.", "Nessuna connessione. Riprova."],
+  ["Qué tramos se ven", "Which sections to show", "Quins trams es veuen", "Quels tronçons afficher", "Quali tratti mostrare"],
+  ["además de los de nuestra guía", "as well as those in our guide", "a més dels de la nostra guia", "en plus de ceux de notre guide", "oltre a quelli della nostra guida"],
+  ["Tramo importado de RiverMap", "Section imported from RiverMap", "Tram importat de RiverMap", "Tronçon importé de RiverMap", "Tratto importato da RiverMap"],
 ];
