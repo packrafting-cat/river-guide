@@ -41,3 +41,33 @@ export async function askFicha(run, log = () => {}) {
   if (!answered && error) throw error;
   return null;
 }
+
+const flat = (c) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const LETTER = /[\p{L}\p{N}]/u;
+/** Busca un nombre como palabras enteras, sin acentos ni mayúsculas, y lo devuelve tal como está escrito en el texto ('' si no está). */
+export function asWritten(name, text) {
+  const chars = [...String(text || '')], map = [];
+  let plain = '';
+  chars.forEach((c, i) => { for (const x of flat(c)) { plain += x; map.push(i); } });
+  const want = flat(String(name || '')).trim();
+  if (!want) return '';
+  for (let at = plain.indexOf(want); at >= 0; at = plain.indexOf(want, at + 1)) {
+    const end = at + want.length;
+    if (LETTER.test(plain[at - 1] || ' ') || LETTER.test(plain[end] || ' ')) continue;
+    return chars.slice(map[at], map[end - 1] + 1).join('').normalize('NFC');
+  }
+  return '';
+}
+
+/**
+ * El río lo dice la persona, no la IA: el modelo llegó a cambiar «Ter» por «Galligants». Si el nombre no está en lo que ha escrito,
+ * se toma el de «río X» del propio texto y, si tampoco, se deja vacío para preguntarlo.
+ */
+export function checkRiver(fields, text) {
+  if (!fields.river) return fields;
+  const { river, ...rest } = fields;
+  const name = String(river).replace(/^(r[ií]o|riu|river|rivi[eè]re|fiume)\s+/i, '');
+  const said = asWritten(name, text)
+    || String(text || '').match(/(?:^|[^\p{L}])(?:[Rr][ií]o|[Rr]iu|[Rr]ivière|[Ff]iume)\s+((?:\p{Lu}[\p{L}'’·-]*)(?:\s+\p{Lu}[\p{L}'’·-]*)*)/u)?.[1];
+  return said ? { ...rest, river: said } : rest;
+}
