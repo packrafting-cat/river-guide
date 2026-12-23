@@ -6,6 +6,7 @@
  * no invitarlo dos veces. uid es la cuenta: hasta que acepta, una con estado «invited», que no puede entrar.
  */
 import { now, random, sha } from './auth.js';
+import { accountId, contributionCounts } from './accounts.js';
 import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, mailLang, sendMail } from './mail.js';
@@ -80,14 +81,24 @@ const view = async (env, r, t) => ({
   email: r.enc ? await open(env, r.enc, r.id).then(mask, () => '•••') : '',
 });
 
+/** La cuenta de quien ya la tiene: { [uid]: { id, name, team, created, email, member, n } }. email: si tiene uno para recuperarla, nunca cuál. */
+async function accountsOf(db) {
+  const [{ results }, n] = await Promise.all([
+    db.prepare(`SELECT u.id, u.name, u.role, u.created, EXISTS (SELECT 1 FROM auth_emails e WHERE e.user_id = u.id) AS email, EXISTS (SELECT 1 FROM ref_honors h WHERE h.uid = u.id AND h.kind IN ('socio', 'honor')) AS member
+      FROM auth_users u WHERE u.status = 'active' AND u.id IN (SELECT uid FROM socios WHERE accepted IS NOT NULL)`).all(),
+    contributionCounts(db),
+  ]);
+  return Object.fromEntries(results.map((u) => [u.id, { id: u.id, name: u.name, team: u.role !== 'user', created: u.created, email: !!u.email, member: !!u.member, n: n.get(accountId(u.id)) || 0 }]));
+}
+
 /** → { data, status } o { error, status } */
 export async function members({ request, env, db, path: [id, action], body, notify }) {
   const m = request.method, t = now(), no = (error, status = 400) => ({ error, status });
   await ensureMembers(db);
   if (!id && m === 'GET') {
     await purgeMembers(db, t);
-    const { results } = await db.prepare('SELECT * FROM socios ORDER BY number IS NULL, number, name').all();
-    return { data: { people: await Promise.all(results.map((r) => view(env, r, t))), days: INVITE_DAYS } };
+    const { results } = await db.prepare('SELECT * FROM socios ORDER BY number IS NULL, number, name').all(), acc = results.some((r) => r.accepted) ? await accountsOf(db) : {};
+    return { data: { people: await Promise.all(results.map(async (r) => ({ ...await view(env, r, t), account: (r.accepted && acc[r.uid]) || null }))), days: INVITE_DAYS } };
   }
   if (!id && m === 'POST') {
     const list = Array.isArray(body.people) ? body.people : [];
