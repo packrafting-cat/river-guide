@@ -98,6 +98,7 @@ export async function deleteAccount(db, uid) {
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
   if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));
+  if (tables.has('buy_notices')) run.push(db.prepare('UPDATE buy_members SET uid = NULL WHERE uid = ?').bind(uid));
   if (tables.has('mensajes_leidos')) run.push(db.prepare('DELETE FROM mensajes_leidos WHERE uid = ?').bind(uid));
   for (const t of ['auth_sessions', 'auth_credentials', 'auth_invites', 'auth_emails', 'auth_email_codes']) run.push(db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(uid));
   run.push(db.prepare("DELETE FROM auth_users WHERE id = ? AND role = 'user'").bind(uid));

@@ -1383,6 +1383,8 @@ export default [
   ["Funciones nuevas de la web", "New website features", "Funcions noves del web", "Nouvelles fonctions du site", "Nuove funzioni del sito"],
   ["Tramos que sigo: cambios y caudal", "Sections I follow: changes and flow", "Trams que segueixo: canvis i cabal", "Tronçons que je suis : changements et débit", "Tratti che seguo: modifiche e portata"],
   ["Mis aportaciones: cuando las revisemos", "My contributions: once we review them", "Les meves aportacions: quan les revisem", "Mes contributions : une fois vérifiées", "I miei contributi: quando li verifichiamo"],
+  ["Compras conjuntas", "Group orders", "Compres conjuntes", "Commandes groupées", "Acquisti di gruppo"],
+  ["Compras conjuntas: las mías y las que organizo", "Group orders: mine and the ones I organise", "Compres conjuntes: les meves i les que organitzo", "Commandes groupées : les miennes et celles que j'organise", "Acquisti di gruppo: i miei e quelli che organizzo"],
   ["Desactivar los push en este dispositivo", "Turn off push on this device", "Desactiva els push en aquest dispositiu", "Désactiver les push sur cet appareil", "Disattiva le push su questo dispositivo"],
   ["Activar los push en este dispositivo", "Turn on push on this device", "Activa els push en aquest dispositiu", "Activer les push sur cet appareil", "Attiva le push su questo dispositivo"],
   ["Notificaciones push activadas.", "Push notifications are on.", "Notificacions push activades.", "Notifications push activées.", "Notifiche push attivate."],

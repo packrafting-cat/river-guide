@@ -30,7 +30,7 @@
  */
 
 import { enc, fromB64u, schema, vapid, saveMessage, pushTo } from '../../_lib/push.js';
-import { allowed, deny } from '../../_lib/auth.js';
+import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 import { sendDigest } from '../../_lib/digest.js';
 import { PUSH_KINDS, deviceId, kindsOf, record, wantKind } from '../../_lib/avisos.js';
@@ -104,10 +104,13 @@ async function state(request, db) {
   return json({ proposalCount: p?.n || 0, communityNoticeCount: c?.n || 0, subscribed: !!sub, general: !!(sub && sub.general), kinds: sub ? kindsOf(sub.kinds) : [], admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
 }
 
-async function prefs(request, db) {
+async function prefs(request, env, db) {
   const { endpoint, general, kinds } = await request.json();
   if (!endpoint || typeof general !== 'boolean' || !Array.isArray(kinds)) return json({ error: 'datos no válidos' }, 400);
   const r = await db.prepare('UPDATE subs SET general = ?, kinds = ? WHERE endpoint = ?').bind(general ? 1 : 0, PUSH_KINDS.filter((k) => kinds.includes(k)).join(','), endpoint).run();
+  // Los de compras van a la cuenta: se une ya, sin esperar a la próxima vez que se mire la campana.
+  const uid = kinds.includes('compras') && (await whoami(request, env))?.id;
+  if (uid) await db.prepare('UPDATE subs SET uid = ? WHERE endpoint = ?').bind(uid, endpoint).run();
   return r.meta.changes ? json({ ok: true }) : json({ error: 'primero hay que activar los avisos en este dispositivo' }, 400);
 }
 
@@ -200,7 +203,7 @@ export async function onRequest(context) {
     if (m === 'POST' && route === 'subscribe') return subscribe(request, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
     if (m === 'POST' && route === 'state') return state(request, db);
-    if (m === 'POST' && route === 'prefs') return prefs(request, db);
+    if (m === 'POST' && route === 'prefs') return prefs(request, env, db);
     if (m === 'POST' && route === 'follow') return follow(request, env, db);
     if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);
     if (m === 'POST' && route === 'notify') return notify(request, env, db);

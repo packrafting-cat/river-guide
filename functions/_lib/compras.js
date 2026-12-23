@@ -41,7 +41,7 @@ Ver la bolsa: https://currentraft.com/products/bugtasche-bowbag-25l-40l-60l-wass
 
 const ADDED = [
   "ALTER TABLE buys ADD COLUMN organizer TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN payinfo TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN review TEXT NOT NULL DEFAULT ''",
-  "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT',
+  "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT', 'ALTER TABLE buy_members ADD COLUMN uid TEXT', // cuenta con la que ha abierto la compra: para avisarle
   'ALTER TABLE buy_items ADD COLUMN price INTEGER', 'ALTER TABLE buy_items ADD COLUMN ref TEXT', 'ALTER TABLE buys ADD COLUMN ship_cents INTEGER', 'ALTER TABLE buys ADD COLUMN disc REAL', // céntimos y %
 ];
 /** Frase que llevaban las presentaciones hasta el 23/12/2026. */
@@ -57,6 +57,9 @@ export async function ensureBuys(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS buy_members (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, companion TEXT, name TEXT NOT NULL, status TEXT NOT NULL, keyhash TEXT, hidden INTEGER NOT NULL DEFAULT 0, donate INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, UNIQUE (buy, companion))"),
     db.prepare("CREATE TABLE IF NOT EXISTS buy_items (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, member INTEGER NOT NULL, qty INTEGER NOT NULL, what TEXT NOT NULL, variant TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created TEXT NOT NULL, updated TEXT NOT NULL)"),
     db.prepare('CREATE INDEX IF NOT EXISTS buy_items_buy ON buy_items(buy)'),
+    // Avisos (compras-avisos.js): cambios en los pedidos por contar, y lo ya avisado o cuándo se entró en un estado.
+    db.prepare('CREATE TABLE IF NOT EXISTS buy_news (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, name TEXT NOT NULL, act TEXT NOT NULL, at TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS buy_notices (buy INTEGER NOT NULL, what TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (buy, what))'),
     ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
     ...BEFORE.map(([id, old]) => db.prepare('UPDATE buy_suppliers SET web = ? WHERE id = ? AND web IN (?, ?)').bind(SUPPLIERS[id - 1][3], id, old, `${old}/`)),
     db.prepare("INSERT OR IGNORE INTO buys (id, token, supplier, title, intro, created, updated) VALUES (1, ?, 1, ?, ?, '', '')").bind(random(18), FIRST.title, FIRST.intro),
@@ -136,7 +139,7 @@ export async function guestView(db, buy, me, manage = '') {
   const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
   const out = {
     buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: shippingText(buy), discount: discountText(buy), supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
-    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
+    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, account: !!me.uid, ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
   };
   if (me?.status !== 'joined') return { ...out, people: people.filter((p) => p.companion !== CLUB).map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
   const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note, price FROM buy_items WHERE buy = ? ORDER BY (SELECT MIN(f.id) FROM buy_items f WHERE f.buy = buy_items.buy AND f.member = buy_items.member), id').bind(buy.id).all();

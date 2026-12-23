@@ -1,6 +1,6 @@
 /**
  * Historial personal de la campana: lo que se avisa de un tramo que sigues («tramos») o de lo que has enviado
- * («aportaciones»). El texto está en «messages»; aquí, de quién es y si está leído. Se guarda tres meses.
+ * («aportaciones»), y de tus compras conjuntas («compras», _lib/compras-avisos.js). El texto está en «messages»; aquí, de quién es y si está leído. Se guarda tres meses.
  *
  * cid, de quién es: «u:<cuenta>», la huella del navegador (como en las aportaciones, _lib/accounts.js) o
  * «e:<dirección de avisos>» si es un dispositivo sin cuenta. La tabla la crea schema() de _lib/push.js.
@@ -10,7 +10,7 @@ const since = () => new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
 export const deviceId = (endpoint) => `e:${endpoint}`;
 
 /** Tipos de push que un dispositivo puede elegir. «general» (tramos nuevos) va en su propia columna. */
-export const PUSH_KINDS = ['importante', 'novedad', 'funcion', 'evento', 'tramos', 'aportaciones'];
+export const PUSH_KINDS = ['importante', 'novedad', 'funcion', 'evento', 'tramos', 'aportaciones', 'compras'];
 /** Quien activó los avisos antes de poder elegir solo aceptó tramos nuevos, lo que sigue y lo que envía. */
 const BEFORE = ['tramos', 'aportaciones'];
 export const kindsOf = (value) => (value == null ? BEFORE : String(value).split(',').filter((k) => PUSH_KINDS.includes(k)));

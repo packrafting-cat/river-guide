@@ -7,7 +7,8 @@
  *   PUT    /api/mensajes/<id>    → guarda el mensaje entero
  *   DELETE /api/mensajes/<id>
  *   POST   /api/mensajes/<id>/push → envía el siguiente lote por push (zona «push»). { sent, done }; se repite hasta done
- *   POST   /api/mensajes/enviar  → abierto: envía el siguiente lote de los programados por push que ya han empezado. { pending }
+ *   POST   /api/mensajes/enviar  → abierto: envía el siguiente lote de los programados por push que ya han empezado
+ *                                y, cuando no queda ninguno, los avisos de compras conjuntas que tocan. { pending }
  *   POST   /api/mensajes/imagen  → guarda un JPEG (?original=1: la foto sin recortar). { id }
  *   GET    /api/mensajes/imagen/<id> → la recortada es pública; la original («s…»), no
  *   POST   /api/mensajes/mios    → { endpoint?, cid? } → { account, read, items }: lo leído en la cuenta y el historial personal
@@ -17,6 +18,7 @@
 import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { browserId } from '../../_lib/accounts.js';
 import { PUSH_KINDS, deviceId, markSeen, mine } from '../../_lib/avisos.js';
+import { buyTick } from '../../_lib/compras-avisos.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
 import { pushTo, saveMessage, schema } from '../../_lib/push.js';
@@ -110,7 +112,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
   }
-  if (due) return json({ pending: await sendDue(db) });
+  if (due) { const pending = await sendDue(db); if (!pending) await buyTick(db); return json({ pending }); }
   if (own) {
     if (method !== 'POST') return json({ error: 'no existe' }, 404);
     await schema(db);

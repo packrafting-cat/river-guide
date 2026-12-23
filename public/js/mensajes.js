@@ -95,6 +95,9 @@ function arrival() {
   return /^m\d{1,9}$/.test(ref) ? Number(ref.slice(1)) : /^a\d{1,12}$/.test(ref) ? ref : null;
 }
 
+/** Para las páginas sin campana (/admin/compras/). */
+export async function readArrival() { const from = arrival(); if (from) await share([from]); }
+
 /** Una entrada de la lista de la campana. También la usa la vista previa de /admin/mensajes/. */
 export function entry(m, isNew) {
   const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);

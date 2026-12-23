@@ -87,8 +87,9 @@ export const deviceEndpoint = async () => (await currentSub().catch(() => null))
 const TOPICS = [
   ['general', 'Tramos nuevos en la guía'], ['importante', 'Importante: peligros y avisos urgentes'], ['novedad', 'Novedades'], ['funcion', 'Funciones nuevas de la web'], ['evento', 'Eventos'],
   ['tramos', 'Tramos que sigo: cambios y caudal'], ['aportaciones', 'Mis aportaciones: cuando las revisemos'],
+  ['compras', 'Compras conjuntas: las mías y las que organizo'],
 ];
-const START = ['general', 'importante', 'tramos', 'aportaciones'];
+const START = ['general', 'importante', 'tramos', 'aportaciones', 'compras'];
 
 async function savePrefs(on) {
   const sub = await currentSub();

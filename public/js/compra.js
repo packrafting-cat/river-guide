@@ -3,6 +3,7 @@ import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plain
 import { face } from '/js/compra-cara.js?v=3';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
+import { openPush } from '/js/push.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -95,6 +96,11 @@ function gift(d) {
     <p class="bc-muted">${sum ? 'Pagarías el precio sin descuento, más tus portes.' : 'Aún no sabemos el descuento. Te diremos cuánto es y podrás cambiar de idea.'} Es voluntario y solo lo ve quien organiza la compra. También puedes <a href="https://www.packrafting.cat/hazte-socio/" target="_blank" rel="noopener">hacerte socio ↗</a>.</p></section>`;
 }
 
+/** Los avisos van a la cuenta. Sin ella se puede pedir igual. */
+const bell = (d) => `<section class="bc-card" id="avisos"><h2>🔔 Avisos de esta compra</h2>${d.me.account
+    ? `<p>Te avisaremos en la campana cuando la compra avance, cuando se apunte tu pago y cuando puedas recoger tu pedido. Si quieres, también te puede llegar a este móvil u ordenador: marca «Compras conjuntas».</p><p class="bc-acts"><button type="button" class="btn" data-push-open>Elegir avisos en este dispositivo</button></p>`
+    : `<p>Entra con tu cuenta de la guía y te avisaremos cuando la compra avance, cuando se apunte tu pago y cuando puedas recoger tu pedido. Para pedir no te hace falta.</p><p class="bc-acts"><button type="button" class="btn" data-sign>Entrar o crear una cuenta</button></p><p class="bc-muted">Si creas una cuenta nueva, vuelve después a abrir este enlace.</p>`}</section>`;
+
 function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
   return `${d.buy.open || x ? `<section class="bc-card" id="edit"><h2>${x ? (x.mine ? 'Cambia tu pedido' : `Cambia el pedido de ${esc(x.who)}`) : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
@@ -103,6 +109,7 @@ function inside(d) {
     ${d.items.length ? `<table class="bc-table"><thead><tr><th scope="col" class="wide">Quién</th><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${d.items.map(line).join('')}</tbody></table>${sums(d.totals)}` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
   ${gift(d)}
   ${progress(d)}
+  ${bell(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
     <label class="chk"><input type="checkbox" data-opt="hidden"${d.me.hidden ? ' checked' : ''}><span>No enseñar mi nombre a los demás. Quien organiza la compra sí lo verá.</span></label>
     ${d.items.some((i) => i.mine) ? '' : `<p><button type="button" class="btn" data-leave>No soy ${esc(d.me.name)}</button></p>`}</section>`;
@@ -148,6 +155,8 @@ app.addEventListener('click', (e) => {
   const v = b.dataset;
   if (v.view) { data = preview[v.view]; editing = null; paint(); $(`[data-view=${v.view}]`).focus(); return; }
   if (preview) return;
+  if ('pushOpen' in v) { openPush(); return; }
+  if ('sign' in v) { const go = document.querySelector('.acct-in'); if (go) go.click(); else load(); return; }
   if (v.person) { const who = data.items.find((i) => i.person === Number(v.person)).who; run(() => call(`/persona/${v.person}`, 'POST', { action: 'pay', method: v.paid }, data.manage), v.paid ? `Pago de ${who} guardado: ${PAYMENTS[v.paid]}.` : `${who}: marcado como no pagado.`, b); return; }
   if ('donate' in v) { run(() => call('/yo', 'PUT', { hidden: data.me.hidden, donate: !!v.donate }), '', b).then((ok) => { if (ok) { $('.bc-gift').scrollIntoView({ block: 'center' }); $('.bc-gift button').focus({ preventScroll: true }); } }); return; }
   if (v.me) run(async () => setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key), 'Ya estás dentro.', b);
@@ -193,4 +202,6 @@ async function start() {
   }
 }
 addEventListener('hashchange', start);
+// Al entrar desde la cabecera, la compra se une a la cuenta. Con algo a medio escribir, no se repinta.
+document.addEventListener('rg:sesion', () => { if (data?.me && !preview && !$('#item [name=what]')?.value) load().catch(() => {}); });
 start();

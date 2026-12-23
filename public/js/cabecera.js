@@ -136,7 +136,7 @@ const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelect
 function apply(account) {
   write(local, FLAG, account ? '1' : null); write(local, NAME, account ? account.name : null); write(session, SEEN, String(Date.now()));
   const next = account?.name || '';
-  if (next !== name) { name = next; paint(); }
+  if (next !== name) { name = next; paint(); document.dispatchEvent(new Event('rg:sesion')); }
 }
 async function check() {
   try {

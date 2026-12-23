@@ -5,6 +5,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/compras/[[path]].js';
 import { ensureBuys, shortNames, today, webUrl } from '../functions/_lib/compras.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
+import { buyTick } from '../functions/_lib/compras-avisos.js';
+import { mine } from '../functions/_lib/avisos.js';
+import { schema as pushSchema } from '../functions/_lib/push.js';
+import { deleteAccount } from '../functions/_lib/accounts.js';
+import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { productLink } from '../functions/_lib/compras-tienda.js';
 import { accounts, cents, grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
 
@@ -338,4 +343,104 @@ test('textos: la lista del proveedor suma lo igual y no lleva nombres', () => {
   assert.match(groupMessage('open', { title: 'Bolsas', supplier: 'X', deadline: '2027-01-10', link: 'https://a/b' }), /domingo, 10 de enero/);
   assert.deepEqual(shortNames([{ id: 1, name: 'Ana Ruiz' }, { id: 2, name: 'Ana Roca' }, { id: 3, name: 'Dani de Zaragoza' }]), { 1: 'Ana Ruiz', 2: 'Ana Roca', 3: 'Dani de Zaragoza' });
   assert.equal(webUrl('data:text/html,x'), null);
+});
+
+/* ---------- avisos ---------- */
+/** Compra con cuentas: Olga organiza, Ana y Leo piden. Los push se cuentan en «sent». */
+async function noticed(t, opts = {}) {
+  const s = await site(), { env, go, id, token, who } = s, sent = [];
+  const real = globalThis.fetch; globalThis.fetch = async (u) => { sent.push(String(u)); return new Response('', { status: 201 }); }; t.after(() => { globalThis.fetch = real; });
+  await ensureAuth(env.DB); await pushSchema(env.DB);
+  const cookies = {};
+  for (const [u, role] of [['olga', opts.role || 'user'], ['ana', 'user'], ['leo', 'user']]) {
+    env.DB.sql.prepare('INSERT INTO auth_users VALUES (?, ?, ?, ?, 1, NULL)').run(u, u, role, 'active');
+    env.DB.sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'x', -7, 1)").run(`c${u}`, u);
+    cookies[u] = (await openSession(env.DB, { userId: u, credentialId: `c${u}`, role })).split(';')[0];
+    env.DB.sql.prepare("INSERT INTO subs (endpoint, keys, created, general, kinds, uid) VALUES (?, '{}', '', 0, 'compras', ?)").run(`https://push.example/${u}`, u);
+  }
+  env.DB.sql.prepare('UPDATE buys SET organizer = ? WHERE id = ?').run('olga', id);
+  const as = async (n, signed = true) => {
+    const h = signed ? { cookie: cookies[n], origin: SITE } : {}, key = (await go(`p/${token}/entrar`, 'POST', { member: who[n] }, h)).j.key;
+    return (path = '', method, body) => go(`p/${token}/${path}`, method, body, { 'x-buy-key': key, ...h });
+  };
+  const olga = (path, method, body) => go(`mias/${path}`, method, body, { cookie: cookies.olga, origin: SITE });
+  const bell = async (u) => (await mine(env.DB, [`u:${u}`])).reverse();
+  const at = (h, days = 0) => new Date(Date.parse(`${today()}T${h}:00Z`) + days * 864e5);
+  return { ...s, sent, as, olga, bell, at };
+}
+const later = (env, days) => env.DB.sql.exec(`UPDATE buy_notices SET at = strftime('%Y-%m-%dT%H:%M:%fZ', at, '-${days} days'); UPDATE buy_news SET at = strftime('%Y-%m-%dT%H:%M:%fZ', at, '-${days} days')`);
+
+test('avisos: los cambios en los pedidos llegan juntos a quien organiza, y no de noche', async (t) => {
+  const { env, as, bell, sent, at, id } = await noticed(t), ana = await as('ana'), leo = await as('leo', false);
+  const item = (await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' })).j.id;
+  await ana('pedido', 'POST', { qty: 1, what: 'Pala' }); await ana(`pedido/${item}`, 'PUT', { qty: 2, what: 'Bolsa' });
+  await leo('pedido', 'POST', { qty: 1, what: 'Casco' });
+  await buyTick(env.DB, new Date(Date.parse(`${today()}T11:00Z`)));
+  assert.equal((await bell('olga')).length, 0, 'recién hecho, espera por si hay más');
+  later(env, 1);
+  await buyTick(env.DB, at('02:00')); assert.equal((await bell('olga')).length, 0);
+  await buyTick(env.DB, at('11:00')); await buyTick(env.DB, at('11:15'));
+  const [n, ...rest] = await bell('olga');
+  assert.equal(rest.length, 0);
+  assert.deepEqual([n.kind, n.title, n.body, n.url], ['compras', '🛒 4 cambios en los pedidos: Bolsas', 'Ana Ruiz: 2 añadidos, 1 cambiado · Leo Vila: 1 añadido', `/compras/#${id}`]);
+  assert.deepEqual(sent, ['https://push.example/olga']);
+});
+test('avisos: el estado llega una vez, solo a quien ha pedido con su cuenta y no a quien lo cambia', async (t) => {
+  const { env, as, bell, olga, buy, id, token, sent } = await noticed(t), ana = await as('ana'), leo = await as('leo', false);
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' }); await leo('pedido', 'POST', { qty: 1, what: 'Bolsa' });
+  assert.deepEqual([(await ana()).j.me.account, (await leo()).j.me.account], [true, false]);
+  for (const status of ['closed', 'open', 'closed', 'ordered', 'received', 'done']) assert.equal((await olga(`compra/${id}`, 'PUT', { ...buy, status })).s, 200);
+  await olga(`compra/${id}`, 'PUT', { ...buy, status: 'done', title: 'Otro nombre' });
+  const list = await bell('ana');
+  assert.deepEqual(list.map((n) => n.title), ['✅ Compra cerrada: Bolsas', '🧾 Pedido hecho: Bolsas', '📦 Ya puedes recoger tu pedido: Bolsas']);
+  assert.equal(list[0].url, `/compra/#${token}`);
+  assert.deepEqual([(await bell('leo')).length, (await bell('olga')).length, sent.length], [0, 0, 3]);
+  env.DB.sql.exec("UPDATE subs SET kinds = 'tramos'");
+  await olga(`compra/${id}`, 'PUT', { ...buy, status: 'cancelled' });
+  assert.deepEqual([(await bell('ana')).length, sent.length], [4, 3], 'sin ese tipo activado, solo campana');
+});
+test('avisos: pago apuntado una vez; al liberar el nombre, la cuenta se separa', async (t) => {
+  const { as, bell, olga, who, env } = await noticed(t), ana = await as('ana'); await ana(); // al abrirla con la sesión, queda unida
+  for (const method of ['bizum', '', 'deposit']) await olga(`persona/${who.ana}`, 'POST', { action: 'pay', method });
+  assert.deepEqual((await bell('ana')).map((n) => n.title), ['💶 Pago recibido: Bolsas']);
+  assert.doesNotMatch(JSON.stringify(await bell('ana')), /€|\d,\d\d/);
+  await olga(`persona/${who.ana}`, 'POST', { action: 'release' });
+  assert.equal(env.DB.sql.prepare('SELECT uid FROM buy_members WHERE id = ?').get(who.ana).uid, null);
+});
+test('avisos: plazo, pagos y entregas pendientes, una vez cada uno', async (t) => {
+  const { env, as, bell, olga, buy, id, at } = await noticed(t), ana = await as('ana');
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' }); env.DB.sql.exec('DELETE FROM buy_news');
+  const titles = async () => (await bell('olga')).map((n) => n.title.replace(': Bolsas', ''));
+  const run = async (days = 0) => { await buyTick(env.DB, at('11:00', days)); await buyTick(env.DB, at('12:00', days)); };
+  await olga(`compra/${id}`, 'PUT', { ...buy, deadline: at('11:00', 5).toISOString().slice(0, 10) });
+  await run(); assert.deepEqual(await titles(), []);
+  await olga(`compra/${id}`, 'PUT', { ...buy, deadline: at('11:00', 1).toISOString().slice(0, 10) });
+  await run(); assert.deepEqual(await titles(), ['⏰ Se acaba el plazo']);
+  assert.match((await bell('olga'))[0].body, /Ha pedido 1 persona\./);
+  await run(2); assert.deepEqual(await titles(), ['⏰ Se acaba el plazo', '⏰ Ha terminado el plazo']);
+  await olga(`compra/${id}`, 'PUT', { ...buy, status: 'closed' }); await run(1); assert.equal((await titles()).length, 2);
+  await run(4); assert.equal((await titles()).at(-1), '💶 Pagos pendientes');
+  await olga(`compra/${id}`, 'PUT', { ...buy, status: 'received' }); await run(8); await run(9);
+  assert.deepEqual((await titles()).slice(2), ['💶 Pagos pendientes', '📦 Entregas pendientes']);
+});
+test('avisos: quien pide acceso llega al momento, y a la responsable también en sus dispositivos de administración', async (t) => {
+  const { env, as, go, token, bell, sent } = await noticed(t, { role: 'owner' });
+  env.DB.sql.exec("INSERT INTO subs (endpoint, keys, created, admin) VALUES ('https://push.example/admin', '{}', '', 1)");
+  await go(`p/${token}/acceso`, 'POST', { name: 'Nil Ferrer' });
+  assert.deepEqual((await bell('olga')).map((n) => n.title), ['🛒 Nil Ferrer pide acceso']);
+  assert.match((await bell('olga'))[0].url, /^\/admin\/compras\/#/);
+  assert.deepEqual(sent.sort(), ['https://push.example/admin', 'https://push.example/olga']);
+  assert.ok(await as('ana'));
+});
+test('avisos: si el proveedor de push falla, el pedido se guarda igual; al borrar la cuenta se separa la compra', async (t) => {
+  const { env, as, olga, id, buy } = await noticed(t), ana = await as('ana');
+  globalThis.fetch = async () => { throw new Error('caído'); };
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' });
+  assert.equal((await olga(`compra/${id}`, 'PUT', { ...buy, status: 'closed' })).s, 200);
+  env.DB.sql.exec('DROP TABLE buy_news');
+  assert.equal((await olga(`compra/${id}`, 'PUT', { ...buy, status: 'open' })).s, 200);
+  assert.equal((await ana('pedido', 'POST', { qty: 1, what: 'Pala' })).s, 201);
+  for (const q of EMAIL_TABLES) env.DB.sql.exec(q);
+  await deleteAccount(env.DB, 'ana');
+  assert.equal(env.DB.sql.prepare("SELECT COUNT(*) AS n FROM buy_members WHERE uid = 'ana'").get().n, 0);
 });
